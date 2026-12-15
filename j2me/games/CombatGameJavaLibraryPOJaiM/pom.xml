@@ -1,0 +1,142 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>CombatGameJavaLibraryPOMJai</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>CombatGameJavaLibraryPOMJai</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+
+        -->
+
+        <module>../../games/TickableJavaLibraryJaiM</module>
+
+        <module>../../games/CommonHeadsUpDisplayLibraryJaiM</module>
+
+        <module>../../../physics/MovementJavaLibraryJaiM</module>
+        <!--        -->
+        <module>../../games/PartsJavaLibraryJaiM</module>
+        <module>../../games/PickupGameJavaLibraryJaiM</module>
+
+        <module>../../../allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryJaiM</module>
+        <module>../../../allbinary_src/licensing/FileLicenseInitInfoJavaLibraryJaiM</module>
+        <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibraryJaiM</module>
+
+        <module>../../games/licensing/PartnerJ2MEJavaLibraryJaiM</module>
+        <!--<module>../../games/licensing/PartnerHTMLJavaLibraryJaiM</module>-->
+        <!--<module>../../games/licensing/PartnerAndroidJavaLibraryJaiM</module>-->
+        <module>../../games/licensing/NoGameLicensingJavaLibraryJaiM</module>
+        <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryJaiM</module>
+        <!--<module>../../games/licensing/GameLicensingOnlyNormalJavaLibraryJaiM</module>-->
+        <module>../../games/licensing/GameLicensingBaseJavaLibraryJaiM</module>
+
+        <!--
+        <module>../../games/GameScoresBaseLibraryJaiM</module>
+        <module>../../games/GameScoresBaseHTMLLibraryJaiM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryJaiM</module>
+        -->
+        <module>../../games/GameScoresLocalJavaLibraryJaiM</module>
+        <!--<module>../../games/GameScoresRemoteAndLocalJavaLibraryJaiM</module>-->
+
+        <module>../../../store/ThirdPartyStoreJavaLibraryJaiM</module>
+        <module>../../../store/NoThirdPartyStoreJavaLibraryJaiM</module>
+
+        <module>../../media/graphics/layer/CollisionLayerJavaLibraryJaiM</module>
+        <module>../../games/CollisionLibraryJaiM</module>
+
+        <module>../../games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryJaiM</module>
+
+        <module>../../games/PickupLayerJavaLibraryJaiM</module>
+
+        <module>../../games/DamageGameJavaLibraryJaiM</module>
+        <module>../../games/DropJavaLibraryJaiM</module>
+        <module>../../games/WeaponLayerJavaLibraryJaiM</module>
+
+        <module>../../games/CombatGameJavaLibraryJaiM</module>
+        <module>../../games/LifeJavaLibraryJaiM</module>
+
+        <module>../../games/CommonHeadsUpDisplayCombatGameLibraryJaiM</module>
+        <module>../../games/LifeOrDeathDataJavaLibraryJaiM</module>
+
+        <module>../../games/BasicWeaponPartsJavaLibraryJaiM</module>
+        <module>../../games/weapon/WeaponPropertiesJavaLibraryJaiM</module>
+
+        <module>../../games/weapon/WeaponMineJavaLibraryJaiM</module>
+
+        <!--
+        <module>../../media/graphics/effects/fireworks/FireworksJavaLibraryJaiM</module>
+        -->
+
+        <module>../../media/graphics/geography/map/TerrainEventJavaLibraryJaiM</module>
+
+<!--
+        <module>../../media/graphics/geography/map/BasicPlatformGeographicMapJavaLibraryJaiM</module>
+        -->
+
+        <!--
+        <module>../../media/graphics/geography/map/RaceTrackJaiP</module>
+        -->
+
+        <!--
+        XmlRpcJavaLibrary
+        RemoteXmlRpcJavaLibrary
+
+        Since POMs are built before the other libs is it best to handle this differently
+        ../../
+        <module>../../../../workjai/j2me/games/strategy/rts/RTSGameJavaLibraryJaiP</module>
+        -->
+
+        <module>../../media/graphics/OtherGraphicsMediaLibraryJaiP</module>
+
+        <module>../../input/NoTouchButtonResourceAnimationJavaLibraryJaiM</module>
+        <module>../../input/TouchButtonResourceAnimationJavaLibraryJaiM</module>
+        <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibraryJaiM</module>
+
+        <module>../../input/TrackingEventJavaLibraryJaiM</module>
+        <module>../../../game/behavior/BehaviorLibraryJaiP</module>
+
+        <module>../../media/sound/OtherSoundMediaLibraryJaiP</module>
+
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryJaiM</module>
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryJaiM</module>
+        <!--<module>../../input/AllBinaryMagneticFieldSensorJavaLibraryJaiM</module>-->
+        <!--<module>../../android/VirtualKeyboardJavaLibraryJaiM</module>-->
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+

@@ -1,0 +1,123 @@
+// Generated Code Do Not Modify
+
+//@class JcLogConfigTypeFactory class
+//@sel Z_jinit__JcLogConfigTypeFactory_0
+//@fld Q_f__NO__DESCRIPTION
+//@fld Q_f__INIT__SERVER
+//@fld Q_f__LOBBY__SERVER
+//@fld Q_f__GAME__SERVER
+//@fld Q_f__GAME__SIMULATOR
+//@fld Q_f__CUSTOM__TYPES
+jsv_JcLogConfigTypeFactory: [1] JV;
+X_JcLogConfigTypeFactory_f_instance :: 0;
+jsd_JcLogConfigTypeFactory :: () {
+    jsv_JcLogConfigTypeFactory[0] = JNULL;
+}
+jci_JcLogConfigTypeFactory: bool;
+jdc_JcLogConfigTypeFactory: *JDesc;
+jdesc_JcLogConfigTypeFactory :: () -> *JDesc {
+    if jdc_JcLogConfigTypeFactory return jdc_JcLogConfigTypeFactory;
+    d := jr_desc_new("JcLogConfigTypeFactory", "org.allbinary.logic.communication.log.config.type", "class", jhas_JcLogConfigTypeFactory, jdisp_JcLogConfigTypeFactory, jnewi_JcLogConfigTypeFactory);
+    jdc_JcLogConfigTypeFactory = d;
+    jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__NO__DESCRIPTION, JNULL);
+    jr_add_slot(d, Q_f__INIT__SERVER, JNULL);
+    jr_add_slot(d, Q_f__LOBBY__SERVER, JNULL);
+    jr_add_slot(d, Q_f__GAME__SERVER, JNULL);
+    jr_add_slot(d, Q_f__GAME__SIMULATOR, JNULL);
+    jr_add_slot(d, Q_f__CUSTOM__TYPES, JNULL);
+    jr_link(d);
+    return d;
+}
+jss_JcLogConfigTypeFactory :: () {
+    s_JcLogConfigTypeFactory_m_jclinit_0();
+}
+jnewi_JcLogConfigTypeFactory :: () -> JV {
+    return s_JcLogConfigTypeFactory_m_jnew_0();
+}
+jhas_JcLogConfigTypeFactory :: (s: s32) -> bool {
+    if s == {
+        case Z_jinit__JcLogConfigTypeFactory_0; return true;
+    }
+    return false;
+}
+jdisp_JcLogConfigTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
+    if s == {
+        case Z_jinit__JcLogConfigTypeFactory_0; return i_JcLogConfigTypeFactory_m_jinit__JcLogConfigTypeFactory_0(jthis);
+    }
+    return jr_no_method(jthis, s);
+}
+s_JcLogConfigTypeFactory_m_jclinit_0 :: () -> JV {
+    jt1: JV;
+    if !jci_JcLogConfigTypeFactory {
+        jci_JcLogConfigTypeFactory = true;
+        jt1 = s_JcLogConfigTypeFactory_m_jnew_0();
+        if jxp return JNULL;
+        jsv_JcLogConfigTypeFactory[X_JcLogConfigTypeFactory_f_instance] = jt1;
+    }
+    return JNULL;
+}
+s_JcLogConfigTypeFactory_m_jm__getInstance_0 :: () -> JV {
+    jt1: JV;
+    s_JcLogConfigTypeFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jsv_JcLogConfigTypeFactory[X_JcLogConfigTypeFactory_f_instance];
+    return jt1;
+}
+s_JcLogConfigTypeFactory_m_jnew_0 :: () -> JV {
+    jt1: JV;
+    s_JcLogConfigTypeFactory_m_jclinit_0();
+    if jxp return JNULL;
+    s_JcLogConfigTypeFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_alloc(jdesc_JcLogConfigTypeFactory(), false);
+    i_JcLogConfigTypeFactory_m_jinit__JcLogConfigTypeFactory_0(jt1);
+    if jxp return JNULL;
+    return jt1;
+}
+i_JcLogConfigTypeFactory_m_jinit__JcLogConfigTypeFactory_0 :: (jthis: JV) -> JV {
+    jt1, jt2, jt3: JV;
+    jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__NO__DESCRIPTION, jr_s("No Description"));
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__NO__DESCRIPTION);
+    if jxp return JNULL;
+    jt2 = s_JcLogConfigType_m_jnew_2(jr_s("Init Server"), jt1);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__INIT__SERVER, jt2);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__NO__DESCRIPTION);
+    if jxp return JNULL;
+    jt2 = s_JcLogConfigType_m_jnew_2(jr_s("Lobby Server"), jt1);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__LOBBY__SERVER, jt2);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__NO__DESCRIPTION);
+    if jxp return JNULL;
+    jt2 = s_JcLogConfigType_m_jnew_2(jr_s("Game Server"), jt1);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__GAME__SERVER, jt2);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__NO__DESCRIPTION);
+    if jxp return JNULL;
+    jt2 = s_JcLogConfigType_m_jnew_2(jr_s("Game Simulator"), jt1);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__GAME__SIMULATOR, jt2);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__NO__DESCRIPTION);
+    if jxp return JNULL;
+    jt2 = s_JcLogConfigType_m_jnew_2(jr_s("Custom Types"), jt1);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__CUSTOM__TYPES, jt2);
+    if jxp return JNULL;
+    jss_JcLogConfigTypes();
+    if jxp return JNULL;
+    jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
+    jt2 = jr_getf(jthis, Q_f__INIT__SERVER);
+    if jxp return JNULL;
+    jt3 = jr_send(jt1, Z_jm__add_1, JV.[jt2]);
+    if jxp return JNULL;
+    return JNULL;
+}
+

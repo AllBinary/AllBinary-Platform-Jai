@@ -1,0 +1,76 @@
+// Generated Code Do Not Modify
+
+//@class JcSingleSensorGameUpdateProcessor class
+//@sel Z_jinit__JcSingleSensorGameUpdateProcessor_0
+//@sel Z_jm__process_1
+//@sel Z_jm__sendNotifications_1
+jsv_JcSingleSensorGameUpdateProcessor: [1] JV;
+jsd_JcSingleSensorGameUpdateProcessor :: () {
+}
+jci_JcSingleSensorGameUpdateProcessor: bool;
+jdc_JcSingleSensorGameUpdateProcessor: *JDesc;
+jdesc_JcSingleSensorGameUpdateProcessor :: () -> *JDesc {
+    if jdc_JcSingleSensorGameUpdateProcessor return jdc_JcSingleSensorGameUpdateProcessor;
+    d := jr_desc_new("JcSingleSensorGameUpdateProcessor", "org.allbinary.input.gyro", "class", jhas_JcSingleSensorGameUpdateProcessor, jdisp_JcSingleSensorGameUpdateProcessor, jnewi_JcSingleSensorGameUpdateProcessor);
+    jdc_JcSingleSensorGameUpdateProcessor = d;
+    jr_set_super(d, jdesc_JcSensorGameUpdateProcessor());
+    jr_link(d);
+    return d;
+}
+jss_JcSingleSensorGameUpdateProcessor :: () {
+    s_JcSingleSensorGameUpdateProcessor_m_jclinit_0();
+}
+jnewi_JcSingleSensorGameUpdateProcessor :: () -> JV {
+    return s_JcSingleSensorGameUpdateProcessor_m_jnew_0();
+}
+jhas_JcSingleSensorGameUpdateProcessor :: (s: s32) -> bool {
+    if s == {
+        case Z_jinit__JcSingleSensorGameUpdateProcessor_0; return true;
+        case Z_jm__process_1; return true;
+        case Z_jm__sendNotifications_1; return true;
+    }
+    return false;
+}
+jdisp_JcSingleSensorGameUpdateProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
+    if s == {
+        case Z_jinit__JcSingleSensorGameUpdateProcessor_0; return i_JcSingleSensorGameUpdateProcessor_m_jinit__JcSingleSensorGameUpdateProcessor_0(jthis);
+        case Z_jm__process_1; return i_JcSingleSensorGameUpdateProcessor_m_jm__process_1(jthis, a[0]);
+        case Z_jm__sendNotifications_1; return i_JcSingleSensorGameUpdateProcessor_m_jm__sendNotifications_1(jthis, a[0]);
+    }
+    return jr_no_method(jthis, s);
+}
+s_JcSingleSensorGameUpdateProcessor_m_jclinit_0 :: () -> JV {
+    jt1: JV;
+    if !jci_JcSingleSensorGameUpdateProcessor {
+        jci_JcSingleSensorGameUpdateProcessor = true;
+        jt1 = s_JcSensorGameUpdateProcessor_m_jclinit_0();
+        if jxp return JNULL;
+    }
+    return JNULL;
+}
+s_JcSingleSensorGameUpdateProcessor_m_jnew_0 :: () -> JV {
+    jt1: JV;
+    s_JcSingleSensorGameUpdateProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    s_JcSingleSensorGameUpdateProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_alloc(jdesc_JcSingleSensorGameUpdateProcessor(), false);
+    i_JcSingleSensorGameUpdateProcessor_m_jinit__JcSingleSensorGameUpdateProcessor_0(jt1);
+    if jxp return JNULL;
+    return jt1;
+}
+i_JcSingleSensorGameUpdateProcessor_m_jinit__JcSingleSensorGameUpdateProcessor_0 :: (jthis: JV) -> JV {
+    jt1: JV;
+    jt1 = i_JcSensorGameUpdateProcessor_m_jinit__JcSensorGameUpdateProcessor_0(jthis);
+    if jxp return JNULL;
+    return JNULL;
+}
+i_JcSingleSensorGameUpdateProcessor_m_jm__process_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__anyType: JV = a1;
+    return JNULL;
+}
+i_JcSingleSensorGameUpdateProcessor_m_jm__sendNotifications_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__anyType: JV = a1;
+    return JNULL;
+}
+

@@ -1,0 +1,192 @@
+// Generated Code Do Not Modify
+
+//@class JcAllBinaryMediaManager class
+//@sel Z_jinit__JcAllBinaryMediaManager_0
+jsv_JcAllBinaryMediaManager: [1] JV;
+X_JcAllBinaryMediaManager_f_THIS :: 0;
+jsd_JcAllBinaryMediaManager :: () {
+    jsv_JcAllBinaryMediaManager[0] = JNULL;
+}
+jci_JcAllBinaryMediaManager: bool;
+jdc_JcAllBinaryMediaManager: *JDesc;
+jdesc_JcAllBinaryMediaManager :: () -> *JDesc {
+    if jdc_JcAllBinaryMediaManager return jdc_JcAllBinaryMediaManager;
+    d := jr_desc_new("JcAllBinaryMediaManager", "org.allbinary.media.audio", "class", jhas_JcAllBinaryMediaManager, jdisp_JcAllBinaryMediaManager, jnewi_JcAllBinaryMediaManager);
+    jdc_JcAllBinaryMediaManager = d;
+    jr_set_super(d, jdesc_JObject());
+    jr_link(d);
+    return d;
+}
+jss_JcAllBinaryMediaManager :: () {
+    s_JcAllBinaryMediaManager_m_jclinit_0();
+}
+jnewi_JcAllBinaryMediaManager :: () -> JV {
+    return s_JcAllBinaryMediaManager_m_jnew_0();
+}
+jhas_JcAllBinaryMediaManager :: (s: s32) -> bool {
+    if s == {
+        case Z_jinit__JcAllBinaryMediaManager_0; return true;
+    }
+    return false;
+}
+jdisp_JcAllBinaryMediaManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
+    if s == {
+        case Z_jinit__JcAllBinaryMediaManager_0; return i_JcAllBinaryMediaManager_m_jinit__JcAllBinaryMediaManager_0(jthis);
+    }
+    return jr_no_method(jthis, s);
+}
+s_JcAllBinaryMediaManager_m_jclinit_0 :: () -> JV {
+    if !jci_JcAllBinaryMediaManager {
+        jci_JcAllBinaryMediaManager = true;
+        jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS] = jr_s("AllBinaryMediaManagerHTML5");
+    }
+    return JNULL;
+}
+s_JcAllBinaryMediaManager_m_jnew_0 :: () -> JV {
+    jt1: JV;
+    s_JcAllBinaryMediaManager_m_jclinit_0();
+    if jxp return JNULL;
+    s_JcAllBinaryMediaManager_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_alloc(jdesc_JcAllBinaryMediaManager(), false);
+    i_JcAllBinaryMediaManager_m_jinit__JcAllBinaryMediaManager_0(jt1);
+    if jxp return JNULL;
+    return jt1;
+}
+i_JcAllBinaryMediaManager_m_jinit__JcAllBinaryMediaManager_0 :: (jthis: JV) -> JV {
+    jt1: JV;
+    jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryMediaManager_m_jm__isMuted_0 :: () -> JV {
+    s_JcAllBinaryMediaManager_m_jclinit_0();
+    if jxp return JNULL;
+    return jB(false);
+}
+s_JcAllBinaryMediaManager_m_jm__setMuted_1 :: (a1: JV) -> JV {
+    v_l__aMuted: JV = a1;
+    s_JcAllBinaryMediaManager_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryMediaManager_m_jm__update_0 :: () -> JV {
+    s_JcAllBinaryMediaManager_m_jclinit_0();
+    if jxp return JNULL;
+    return jB(true);
+}
+s_JcAllBinaryMediaManager_m_jm__init_1 :: (a1: JV) -> JV {
+    v_l__soundsFactoryInterface: JV = a1;
+    v_l__logUtil: JV;
+    v_l__commonString: JV;
+    jt1, jt2, jt3, jt4: JV;
+    s_JcAllBinaryMediaManager_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcLogUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    v_l__logUtil = jt1;
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0();
+    if jxp return JNULL;
+    v_l__commonString = jt1;
+    jt1 = jr_getf(v_l__commonString, Q_f__START);
+    if jxp return JNULL;
+    jt2 = jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS];
+    jt3 = jr_getf(v_l__commonString, Q_f__INIT);
+    if jxp return JNULL;
+    jt4 = jr_send(v_l__logUtil, Z_jm__putF_3, JV.[jt1, jt2, jt3]);
+    if jxp return JNULL;
+    jt1 = s_JcProgressCanvasFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__addNormalPortion_2, JV.[jI(50), jr_s("Media Manager")]);
+    if jxp return JNULL;
+    jt1 = s_JcSounds_m_jnew_1(v_l__soundsFactoryInterface);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__init_0, JV.[]);
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryMediaManager_m_jm__shutdown_1 :: (a1: JV) -> JV {
+    v_l__soundsFactoryInterface: JV = a1;
+    jt1, jt2: JV;
+    s_JcAllBinaryMediaManager_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSounds_m_jnew_1(v_l__soundsFactoryInterface);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__stopAll_0, JV.[]);
+    if jxp return JNULL;
+    jt1 = s_JcSounds_m_jnew_1(v_l__soundsFactoryInterface);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__closeAll_0, JV.[]);
+    if jxp return JNULL;
+    jt1 = s_JcTsUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__gc_0, JV.[]);
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryMediaManager_m_jm__createPlayer_1 :: (a1: JV) -> JV {
+    v_l__resource: JV = a1;
+    jt1, jt2, jt3, jt4: JV;
+    s_JcAllBinaryMediaManager_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcFeatures_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = s_JcGameFeatureFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt3 = jr_getf(jt2, Q_f__SOUND);
+    if jxp return JNULL;
+    jt4 = jr_send(jt1, Z_jm__isFeature_1, JV.[jt3]);
+    if jxp return JNULL;
+    if jr_tb(jt4) {
+        jt1 = s_JcTsUtil_m_jm__getInstance_0();
+        if jxp return JNULL;
+        jss_JcManager();
+        if jxp return JNULL;
+        jt2 = jsv_JcManager[X_JcManager_f_TONE__DEVICE__LOCATOR];
+        jt3 = jr_send(jt1, Z_jm__compareTo_2, JV.[v_l__resource, jt2]);
+        if jxp return JNULL;
+        if jr_jeq(jt3, jI(0)) {
+            jt1 = s_JcManager_m_jm__createPlayer_1(v_l__resource);
+            if jxp return JNULL;
+            return jt1;
+        } else {
+            jt1 = jr_send(v_l__resource, Z_jm__length_0, JV.[]);
+            if jxp return JNULL;
+            jt2 = jr_op_sub_i(jt1, jI(4));
+            if jxp return JNULL;
+            jt3 = jr_send(v_l__resource, Z_jm__substring_2, JV.[jI(0), jt2]);
+            if jxp return JNULL;
+            jt4 = s_JcManager_m_jm__createPlayer_1(jt3);
+            if jxp return JNULL;
+            return jt4;
+        }
+    } else {
+        jss_JcNoPlayer();
+        if jxp return JNULL;
+        jt1 = jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER];
+        return jt1;
+    }
+    return JNULL;
+}
+s_JcAllBinaryMediaManager_m_jm__playTone_3 :: (a1: JV, a2: JV, a3: JV) -> JV {
+    v_l__frequency: JV = a1;
+    v_l__time: JV = a2;
+    v_l__volume: JV = a3;
+    jt1, jt2, jt3, jt4: JV;
+    s_JcAllBinaryMediaManager_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcFeatures_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = s_JcGameFeatureFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt3 = jr_getf(jt2, Q_f__SOUND);
+    if jxp return JNULL;
+    jt4 = jr_send(jt1, Z_jm__isFeature_1, JV.[jt3]);
+    if jxp return JNULL;
+    if jr_tb(jt4) {
+        jt1 = s_JcManager_m_jm__playTone_3(v_l__frequency, v_l__time, v_l__volume);
+        if jxp return JNULL;
+    }
+    return JNULL;
+}
+

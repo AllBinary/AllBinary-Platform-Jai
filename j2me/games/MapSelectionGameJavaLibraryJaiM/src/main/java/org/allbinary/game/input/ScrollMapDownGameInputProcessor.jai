@@ -1,0 +1,74 @@
+// Generated Code Do Not Modify
+
+//@class JcScrollMapDownGameInputProcessor class
+//@sel Z_jinit__JcScrollMapDownGameInputProcessor_1
+//@sel Z_jm__processEvent_2
+jsv_JcScrollMapDownGameInputProcessor: [1] JV;
+jsd_JcScrollMapDownGameInputProcessor :: () {
+}
+jci_JcScrollMapDownGameInputProcessor: bool;
+jdc_JcScrollMapDownGameInputProcessor: *JDesc;
+jdesc_JcScrollMapDownGameInputProcessor :: () -> *JDesc {
+    if jdc_JcScrollMapDownGameInputProcessor return jdc_JcScrollMapDownGameInputProcessor;
+    d := jr_desc_new("JcScrollMapDownGameInputProcessor", "org.allbinary.game.input", "class", jhas_JcScrollMapDownGameInputProcessor, jdisp_JcScrollMapDownGameInputProcessor, jr_no_new_instance);
+    jdc_JcScrollMapDownGameInputProcessor = d;
+    jr_set_super(d, jdesc_JcScrollMapGameInputProcessor());
+    jr_link(d);
+    return d;
+}
+jss_JcScrollMapDownGameInputProcessor :: () {
+    s_JcScrollMapDownGameInputProcessor_m_jclinit_0();
+}
+jhas_JcScrollMapDownGameInputProcessor :: (s: s32) -> bool {
+    if s == {
+        case Z_jinit__JcScrollMapDownGameInputProcessor_1; return true;
+        case Z_jm__processEvent_2; return true;
+    }
+    return false;
+}
+jdisp_JcScrollMapDownGameInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
+    if s == {
+        case Z_jinit__JcScrollMapDownGameInputProcessor_1; return i_JcScrollMapDownGameInputProcessor_m_jinit__JcScrollMapDownGameInputProcessor_1(jthis, a[0]);
+        case Z_jm__processEvent_2; return i_JcScrollMapDownGameInputProcessor_m_jm__processEvent_2(jthis, a[0], a[1]);
+    }
+    return jr_no_method(jthis, s);
+}
+s_JcScrollMapDownGameInputProcessor_m_jclinit_0 :: () -> JV {
+    jt1: JV;
+    if !jci_JcScrollMapDownGameInputProcessor {
+        jci_JcScrollMapDownGameInputProcessor = true;
+        jt1 = s_JcScrollMapGameInputProcessor_m_jclinit_0();
+        if jxp return JNULL;
+    }
+    return JNULL;
+}
+s_JcScrollMapDownGameInputProcessor_m_jnew_1 :: (a1: JV) -> JV {
+    v_l__scrollMapPlayerGameInput: JV = a1;
+    jt1: JV;
+    s_JcScrollMapDownGameInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    s_JcScrollMapDownGameInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_alloc(jdesc_JcScrollMapDownGameInputProcessor(), false);
+    i_JcScrollMapDownGameInputProcessor_m_jinit__JcScrollMapDownGameInputProcessor_1(jt1, v_l__scrollMapPlayerGameInput);
+    if jxp return JNULL;
+    return jt1;
+}
+i_JcScrollMapDownGameInputProcessor_m_jinit__JcScrollMapDownGameInputProcessor_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__scrollMapPlayerGameInput: JV = a1;
+    jt1: JV;
+    jt1 = i_JcScrollMapGameInputProcessor_m_jinit__JcScrollMapGameInputProcessor_1(jthis, v_l__scrollMapPlayerGameInput);
+    if jxp return JNULL;
+    return JNULL;
+}
+i_JcScrollMapDownGameInputProcessor_m_jm__processEvent_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
+    v_l__allbinaryLayerManager: JV = a1;
+    v_l__gameKeyEvent: JV = a2;
+    jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__scrollMapPlayerGameInput);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__down_0, JV.[]);
+    if jxp return JNULL;
+    return JNULL;
+}
+

@@ -1,0 +1,624 @@
+// Generated Code Do Not Modify
+
+//@class JcTransformInfoEntity class
+//@sel Z_jinit__JcTransformInfoEntity_3
+//@sel Z_jm__insert_1
+//@sel Z_jm__delete_1
+//@sel Z_jm__get_3
+//@sel Z_jm__getObjectConfigs_1
+//@sel Z_jm__getNames_1
+//@sel Z_jm__createTableStatement_0
+//@sel Z_jm__createTable_0
+//@sel Z_jm__update_1
+//@sel Z_jm__dropTable_0
+//@fld Q_f__logUtil__TransformInfoEntity
+//@fld Q_f__tableName__TransformInfoEntity
+//@fld Q_f__abeClientInformation
+//@fld Q_f__transformInfoFactoryInterface
+//@fld Q_f__transformInfoObjectConfigAndManipulatorFactoryInterface
+//@fld Q_f__transformInfoObjectConfigGeneratorFactoryInterface
+jsv_JcTransformInfoEntity: [1] JV;
+jsd_JcTransformInfoEntity :: () {
+}
+jci_JcTransformInfoEntity: bool;
+jdc_JcTransformInfoEntity: *JDesc;
+jdesc_JcTransformInfoEntity :: () -> *JDesc {
+    if jdc_JcTransformInfoEntity return jdc_JcTransformInfoEntity;
+    d := jr_desc_new("JcTransformInfoEntity", "org.allbinary.data.tables.transform.info", "class", jhas_JcTransformInfoEntity, jdisp_JcTransformInfoEntity, jr_no_new_instance);
+    jdc_JcTransformInfoEntity = d;
+    jr_set_super(d, jdesc_JcAbSqlBean());
+    jr_add_interface_name(d, "JcTransformInfoEntityInterface");
+    jr_add_slot(d, Q_f__logUtil__TransformInfoEntity, JNULL);
+    jr_add_slot(d, Q_f__tableName__TransformInfoEntity, JNULL);
+    jr_add_slot(d, Q_f__abeClientInformation, JNULL);
+    jr_add_slot(d, Q_f__transformInfoFactoryInterface, JNULL);
+    jr_add_slot(d, Q_f__transformInfoObjectConfigAndManipulatorFactoryInterface, JNULL);
+    jr_add_slot(d, Q_f__transformInfoObjectConfigGeneratorFactoryInterface, JNULL);
+    jr_link(d);
+    return d;
+}
+jss_JcTransformInfoEntity :: () {
+    s_JcTransformInfoEntity_m_jclinit_0();
+}
+jhas_JcTransformInfoEntity :: (s: s32) -> bool {
+    if s == {
+        case Z_jinit__JcTransformInfoEntity_3; return true;
+        case Z_jm__insert_1; return true;
+        case Z_jm__delete_1; return true;
+        case Z_jm__get_3; return true;
+        case Z_jm__getObjectConfigs_1; return true;
+        case Z_jm__getNames_1; return true;
+        case Z_jm__createTableStatement_0; return true;
+        case Z_jm__createTable_0; return true;
+        case Z_jm__update_1; return true;
+        case Z_jm__dropTable_0; return true;
+    }
+    return false;
+}
+jdisp_JcTransformInfoEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
+    if s == {
+        case Z_jinit__JcTransformInfoEntity_3; return i_JcTransformInfoEntity_m_jinit__JcTransformInfoEntity_3(jthis, a[0], a[1], a[2]);
+        case Z_jm__insert_1; return i_JcTransformInfoEntity_m_jm__insert_1(jthis, a[0]);
+        case Z_jm__delete_1; return i_JcTransformInfoEntity_m_jm__delete_1(jthis, a[0]);
+        case Z_jm__get_3; return i_JcTransformInfoEntity_m_jm__get_3(jthis, a[0], a[1], a[2]);
+        case Z_jm__getObjectConfigs_1; return i_JcTransformInfoEntity_m_jm__getObjectConfigs_1(jthis, a[0]);
+        case Z_jm__getNames_1; return i_JcTransformInfoEntity_m_jm__getNames_1(jthis, a[0]);
+        case Z_jm__createTableStatement_0; return i_JcTransformInfoEntity_m_jm__createTableStatement_0(jthis);
+        case Z_jm__createTable_0; return i_JcTransformInfoEntity_m_jm__createTable_0(jthis);
+        case Z_jm__update_1; return i_JcTransformInfoEntity_m_jm__update_1(jthis, a[0]);
+        case Z_jm__dropTable_0; return i_JcTransformInfoEntity_m_jm__dropTable_0(jthis);
+    }
+    return jr_no_method(jthis, s);
+}
+s_JcTransformInfoEntity_m_jclinit_0 :: () -> JV {
+    jt1: JV;
+    if !jci_JcTransformInfoEntity {
+        jci_JcTransformInfoEntity = true;
+        jt1 = s_JcAbSqlBean_m_jclinit_0();
+        if jxp return JNULL;
+    }
+    return JNULL;
+}
+s_JcTransformInfoEntity_m_jnew_3 :: (a1: JV, a2: JV, a3: JV) -> JV {
+    v_l__transformInfoObjectConfigGeneratorFactoryInterface: JV = a1;
+    v_l__transformInfoObjectConfigAndManipulatorFactoryInterface: JV = a2;
+    v_l__transformInfoFactoryInterface: JV = a3;
+    jt1: JV;
+    s_JcTransformInfoEntity_m_jclinit_0();
+    if jxp return JNULL;
+    s_JcTransformInfoEntity_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_alloc(jdesc_JcTransformInfoEntity(), false);
+    i_JcTransformInfoEntity_m_jinit__JcTransformInfoEntity_3(jt1, v_l__transformInfoObjectConfigGeneratorFactoryInterface, v_l__transformInfoObjectConfigAndManipulatorFactoryInterface, v_l__transformInfoFactoryInterface);
+    if jxp return JNULL;
+    return jt1;
+}
+i_JcTransformInfoEntity_m_jinit__JcTransformInfoEntity_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    v_l__transformInfoObjectConfigGeneratorFactoryInterface: JV = a1;
+    v_l__transformInfoObjectConfigAndManipulatorFactoryInterface: JV = a2;
+    v_l__transformInfoFactoryInterface: JV = a3;
+    jt1, jt2: JV;
+    jt1 = s_JcUserDbInitInfo_m_jnew_0();
+    if jxp return JNULL;
+    jt2 = i_JcAbSqlBean_m_jinit__JcAbSqlBean_1(jthis, jt1);
+    if jxp return JNULL;
+    jt1 = s_JcLogUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__logUtil__TransformInfoEntity, jt1);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__tableName__TransformInfoEntity, jr_s("transforminfo"));
+    if jxp return JNULL;
+    jt1 = s_JcServiceClientInformationInterfaceFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__abeClientInformation, jt1);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__tableName__TransformInfoEntity);
+    if jxp return JNULL;
+    jt2 = jr_send(jthis, Z_jm__setTableName_1, JV.[jt1]);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__transformInfoObjectConfigGeneratorFactoryInterface, v_l__transformInfoObjectConfigGeneratorFactoryInterface);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__transformInfoObjectConfigAndManipulatorFactoryInterface, v_l__transformInfoObjectConfigAndManipulatorFactoryInterface);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__transformInfoFactoryInterface, v_l__transformInfoFactoryInterface);
+    if jxp return JNULL;
+    return JNULL;
+}
+i_JcTransformInfoEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__values: JV = a1;
+    v_l__e: JV;
+    jt1, jt2, jt3, jt4, jt5: JV;
+    jex1: JV;
+    while jty1 := true {
+        jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__insert_1, JV.[v_l__values]);
+        if jxp break jty1;
+        jss_JcLogConfigTypes();
+        if jxp break jty1;
+        jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
+        if jxp break jty1;
+        jt3 = jr_getf(jt2, Q_f__SQLLOGGING);
+        if jxp break jty1;
+        jt4 = jr_send(jt1, Z_jm__contains_1, JV.[jt3]);
+        if jxp break jty1;
+        if jr_tb(jt4) {
+            jt1 = jr_getf(jthis, Q_f__logUtil__TransformInfoEntity);
+            if jxp break jty1;
+            jt2 = jr_getf(jthis, Q_f__commonStrings);
+            if jxp break jty1;
+            jt3 = jr_getf(jt2, Q_f__SUCCESS);
+            if jxp break jty1;
+            jt4 = jr_getf(jthis, Q_f__INSERT);
+            if jxp break jty1;
+            jt5 = jr_send(jt1, Z_jm__putF_3, JV.[jt3, jthis, jt4]);
+            if jxp break jty1;
+        }
+        break jty1;
+    }
+    if jxp {
+        jex1 = jxv;
+        if jr_catch_match(jex1, string.["JcException"]) {
+            jxp = false;
+            jxv = JNULL;
+            v_l__e = jex1;
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+            jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
+            if jxp return JNULL;
+            jt3 = jr_getf(jt2, Q_f__SQLLOGGING);
+            if jxp return JNULL;
+            jt4 = jr_send(jt1, Z_jm__contains_1, JV.[jt3]);
+            if jxp return JNULL;
+            if jr_tb(jt4) {
+                jt1 = jr_getf(jthis, Q_f__logUtil__TransformInfoEntity);
+                if jxp return JNULL;
+                jt2 = jr_getf(jthis, Q_f__commonStrings);
+                if jxp return JNULL;
+                jt3 = jr_getf(jt2, Q_f__FAILURE);
+                if jxp return JNULL;
+                jt4 = jr_getf(jthis, Q_f__INSERT);
+                if jxp return JNULL;
+                jt5 = jr_send(jt1, Z_jm__put_4, JV.[jt3, jthis, jt4, v_l__e]);
+                if jxp return JNULL;
+            }
+        }
+    }
+    if jxp return JNULL;
+    return JNULL;
+}
+i_JcTransformInfoEntity_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__value: JV = a1;
+    v_l__e: JV;
+    jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jex1: JV;
+    while jty1 := true {
+        jt1 = s_JcTransformInfoData_m_jm__getInstance_0();
+        if jxp break jty1;
+        jt2 = jr_getf(jt1, Q_f__NAME);
+        if jxp break jty1;
+        jt3 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__deleteWhere_2, JV.[jt2, v_l__value]);
+        if jxp break jty1;
+        jss_JcLogConfigTypes();
+        if jxp break jty1;
+        jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
+        if jxp break jty1;
+        jt3 = jr_getf(jt2, Q_f__SQLLOGGING);
+        if jxp break jty1;
+        jt4 = jr_send(jt1, Z_jm__contains_1, JV.[jt3]);
+        if jxp break jty1;
+        if jr_tb(jt4) {
+            jt1 = jr_getf(jthis, Q_f__logUtil__TransformInfoEntity);
+            if jxp break jty1;
+            jt2 = jr_getf(jthis, Q_f__commonStrings);
+            if jxp break jty1;
+            jt3 = jr_getf(jt2, Q_f__SUCCESS);
+            if jxp break jty1;
+            jt4 = jr_getf(jthis, Q_f__commonStrings);
+            if jxp break jty1;
+            jt5 = jr_getf(jt4, Q_f__delete);
+            if jxp break jty1;
+            jt6 = jr_send(jt1, Z_jm__putF_3, JV.[jt3, jthis, jt5]);
+            if jxp break jty1;
+        }
+        break jty1;
+    }
+    if jxp {
+        jex1 = jxv;
+        if jr_catch_match(jex1, string.["JcException"]) {
+            jxp = false;
+            jxv = JNULL;
+            v_l__e = jex1;
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+            jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
+            if jxp return JNULL;
+            jt3 = jr_getf(jt2, Q_f__SQLLOGGING);
+            if jxp return JNULL;
+            jt4 = jr_send(jt1, Z_jm__contains_1, JV.[jt3]);
+            if jxp return JNULL;
+            if jr_tb(jt4) {
+                jt1 = jr_getf(jthis, Q_f__logUtil__TransformInfoEntity);
+                if jxp return JNULL;
+                jt2 = jr_getf(jthis, Q_f__commonStrings);
+                if jxp return JNULL;
+                jt3 = jr_getf(jt2, Q_f__FAILURE);
+                if jxp return JNULL;
+                jt4 = jr_getf(jthis, Q_f__commonStrings);
+                if jxp return JNULL;
+                jt5 = jr_getf(jt4, Q_f__delete);
+                if jxp return JNULL;
+                jt6 = jr_send(jt1, Z_jm__put_4, JV.[jt3, jthis, jt5, v_l__e]);
+                if jxp return JNULL;
+            }
+        }
+    }
+    if jxp return JNULL;
+    return JNULL;
+}
+i_JcTransformInfoEntity_m_jm__get_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    v_l__name: JV = a1;
+    v_l__propertiesHashMap: JV = a2;
+    v_l__pageContext: JV = a3;
+    v_l__transformInfoData: JV;
+    v_l__keysAndValues: JV;
+    v_l__hashMap: JV;
+    v_l__anyType: JV;
+    v_l__string: JV;
+    v_l__objectData: JV;
+    jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcTransformInfoData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    v_l__transformInfoData = jt1;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
+    if jxp return JNULL;
+    v_l__keysAndValues = jt2;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__NAME);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__keysAndValues, Z_jm__put_2, JV.[jt1, v_l__name]);
+    if jxp return JNULL;
+    jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__getRow_1, JV.[v_l__keysAndValues]);
+    if jxp return JNULL;
+    v_l__hashMap = jt1;
+    if !jr_jeq(v_l__hashMap, JNULL) {
+        jt1 = jr_getf(v_l__transformInfoData, Q_f__OBJECTCONFIG);
+        if jxp return JNULL;
+        jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
+        if jxp return JNULL;
+        v_l__anyType = jt2;
+        if !jr_jeq(v_l__anyType, JNULL) {
+            v_l__string = v_l__anyType;
+            jt1 = jr_getf(v_l__transformInfoData, Q_f__OBJECTCONFIG);
+            if jxp return JNULL;
+            jt2 = s_JcEncoder_m_jm__decode_1(v_l__string);
+            if jxp return JNULL;
+            jt3 = jr_rt_newString_1(jt2);
+            if jxp return JNULL;
+            jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
+            if jxp return JNULL;
+        }
+        jt1 = jr_getf(v_l__transformInfoData, Q_f__DATA);
+        if jxp return JNULL;
+        jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
+        if jxp return JNULL;
+        v_l__objectData = jt2;
+        if !jr_jeq(v_l__objectData, JNULL) {
+            v_l__string = v_l__objectData;
+            jt1 = jr_getf(v_l__transformInfoData, Q_f__DATA);
+            if jxp return JNULL;
+            jt2 = s_JcEncoder_m_jm__decode_1(v_l__string);
+            if jxp return JNULL;
+            jt3 = jr_rt_newString_1(jt2);
+            if jxp return JNULL;
+            jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
+            if jxp return JNULL;
+        }
+        jt1 = jr_getf(jthis, Q_f__transformInfoFactoryInterface);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__getInstance_3, JV.[v_l__hashMap, v_l__propertiesHashMap, v_l__pageContext]);
+        if jxp return JNULL;
+        return jt2;
+    } else {
+        return JNULL;
+    }
+    return JNULL;
+}
+i_JcTransformInfoEntity_m_jm__getObjectConfigs_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__storeName: JV = a1;
+    v_l__objectConfigVector: JV;
+    v_l__objectConfigColumnVector: JV;
+    v_l__size: JV;
+    v_l__i: JV;
+    v_l__objectConfigString: JV;
+    jt1, jt2, jt3, jt4, jt5: JV;
+    jb1: bool;
+    jt1 = s_JcBasicArrayListD_m_jnew_0();
+    if jxp return JNULL;
+    v_l__objectConfigVector = jt1;
+    jt1 = s_JcTransformInfoData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__OBJECTCONFIG);
+    if jxp return JNULL;
+    jt3 = s_JcStoreFrontData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_getf(jt3, Q_f__NAME);
+    if jxp return JNULL;
+    jt5 = jr_send(jthis, Z_jm__getColumnWhere_3, JV.[jt2, jt4, v_l__storeName]);
+    if jxp return JNULL;
+    v_l__objectConfigColumnVector = jt5;
+    jt1 = jr_send(v_l__objectConfigColumnVector, Z_jm__size_0, JV.[]);
+    if jxp return JNULL;
+    v_l__size = jt1;
+    v_l__i = jI(0);
+    while jl1 := true {
+        jt1 = v_l__i;
+        jb1 = jr_lt(jt1, v_l__size);
+        if jxp return JNULL;
+        if !(jb1) break jl1;
+        jt1 = jr_send(v_l__objectConfigColumnVector, Z_jm__get_1, JV.[v_l__i]);
+        if jxp return JNULL;
+        v_l__objectConfigString = jt1;
+        jt1 = s_JcEncoder_m_jm__decode_1(v_l__objectConfigString);
+        if jxp return JNULL;
+        jt2 = jr_rt_newString_1(jt1);
+        if jxp return JNULL;
+        v_l__objectConfigString = jt2;
+        jt1 = jr_getf(jthis, Q_f__transformInfoObjectConfigAndManipulatorFactoryInterface);
+        if jxp return JNULL;
+        jt2 = jr_getf(jthis, Q_f__abeClientInformation);
+        if jxp return JNULL;
+        jt3 = s_JcDomDocumentHelper_m_jm__create_1(v_l__objectConfigString);
+        if jxp return JNULL;
+        jt4 = jr_send(jt1, Z_jm__getInstance_3, JV.[jt2, jthis, jt3]);
+        if jxp return JNULL;
+        jt5 = jr_send(v_l__objectConfigVector, Z_jm__add_1, JV.[jt4]);
+        if jxp return JNULL;
+        v_l__i = jr_inc(v_l__i, #char "i", jI(1));
+        if jxp return JNULL;
+    }
+    return v_l__objectConfigVector;
+}
+i_JcTransformInfoEntity_m_jm__getNames_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__storeName: JV = a1;
+    v_l__viewNameVector: JV;
+    v_l__columnVector: JV;
+    v_l__size: JV;
+    v_l__i: JV;
+    v_l__viewNameString: JV;
+    jt1, jt2, jt3, jt4, jt5: JV;
+    jb1: bool;
+    jt1 = s_JcBasicArrayListD_m_jnew_0();
+    if jxp return JNULL;
+    v_l__viewNameVector = jt1;
+    jt1 = s_JcTransformInfoData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NAME);
+    if jxp return JNULL;
+    jt3 = s_JcStoreFrontData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_getf(jt3, Q_f__NAME);
+    if jxp return JNULL;
+    jt5 = jr_send(jthis, Z_jm__getColumnWhere_3, JV.[jt2, jt4, v_l__storeName]);
+    if jxp return JNULL;
+    v_l__columnVector = jt5;
+    jt1 = jr_send(v_l__columnVector, Z_jm__size_0, JV.[]);
+    if jxp return JNULL;
+    v_l__size = jt1;
+    v_l__i = jI(0);
+    while jl1 := true {
+        jt1 = v_l__i;
+        jb1 = jr_lt(jt1, v_l__size);
+        if jxp return JNULL;
+        if !(jb1) break jl1;
+        jt1 = jr_send(v_l__columnVector, Z_jm__get_1, JV.[v_l__i]);
+        if jxp return JNULL;
+        v_l__viewNameString = jt1;
+        jt1 = jr_send(v_l__viewNameVector, Z_jm__add_1, JV.[v_l__viewNameString]);
+        if jxp return JNULL;
+        v_l__i = jr_inc(v_l__i, #char "i", jI(1));
+        if jxp return JNULL;
+    }
+    return v_l__viewNameVector;
+}
+i_JcTransformInfoEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
+    v_l__transformInfoData: JV;
+    v_l__stringBuffer: JV;
+    jt1, jt2, jt3: JV;
+    jt1 = s_JcTransformInfoData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    v_l__transformInfoData = jt1;
+    jt1 = s_JcStringMaker_m_jnew_0();
+    if jxp return JNULL;
+    v_l__stringBuffer = jt1;
+    jt1 = jr_getf(jthis, Q_f__sqlStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__CREATE__TABLE);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__tableName__TransformInfoEntity);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__START);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__NAME);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__MAX__CHAR__COLUMN__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = s_JcStoreFrontData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NAME);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__MAX__CHAR__COLUMN__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__OBJECTFILENAME);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__MAX__CHAR__COLUMN__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__OBJECT);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__BLOB__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__OBJECTCONFIGFILENAME);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__MAX__CHAR__COLUMN__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__OBJECTCONFIG);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__BLOB__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__TEMPLATEFILENAME);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__MAX__CHAR__COLUMN__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__TEMPLATE);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__BLOB__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__DATAFILENAME);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__MAX__CHAR__COLUMN__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__DATA);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__BLOB__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = s_JcEntryData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__LASTMODIFIED);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = s_JcEntryData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__TIMECREATED);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlTypeStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__MAX__BIG__INT__UNSIGNED__NOT__NULL);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__PRIMARY__KEY);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_getf(v_l__transformInfoData, Q_f__NAME);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__sqlStrings);
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__END);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
+    if jxp return JNULL;
+    jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
+    if jxp return JNULL;
+    return jt1;
+}
+i_JcTransformInfoEntity_m_jm__createTable_0 :: (jthis: JV) -> JV {
+    jt1, jt2: JV;
+    jt1 = jr_send(jthis, Z_jm__createTableStatement_0, JV.[]);
+    if jxp return JNULL;
+    jt2 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__createTable_1, JV.[jt1]);
+    if jxp return JNULL;
+    return jt2;
+}
+i_JcTransformInfoEntity_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__updatedValues: JV = a1;
+    jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jt1 = s_JcTransformInfoData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NAME);
+    if jxp return JNULL;
+    jt3 = s_JcTransformInfoData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_getf(jt3, Q_f__NAME);
+    if jxp return JNULL;
+    jt5 = jr_send(v_l__updatedValues, Z_jm__get_1, JV.[jt4]);
+    if jxp return JNULL;
+    jt6 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__updateWhere_3, JV.[jt2, jt5, v_l__updatedValues]);
+    if jxp return JNULL;
+    return JNULL;
+}
+i_JcTransformInfoEntity_m_jm__dropTable_0 :: (jthis: JV) -> JV {
+    jt1: JV;
+    jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__dropTable_0, JV.[]);
+    if jxp return JNULL;
+    return jt1;
+}
+

@@ -1,0 +1,40 @@
+// Generated Code Do Not Modify
+
+//@class JcConstants interface
+jsv_JcConstants: [1] JV;
+X_JcConstants_f_BUNDLE__SYMBOLICNAME :: 0;
+jsd_JcConstants :: () {
+    jsv_JcConstants[0] = JNULL;
+}
+jci_JcConstants: bool;
+jdc_JcConstants: *JDesc;
+jdesc_JcConstants :: () -> *JDesc {
+    if jdc_JcConstants return jdc_JcConstants;
+    d := jr_desc_new("JcConstants", "org.osgi.framework", "interface", jhas_JcConstants, jdisp_JcConstants, jr_no_new_instance);
+    jdc_JcConstants = d;
+    jr_set_super(d, jdesc_JObject());
+    jr_link(d);
+    return d;
+}
+jss_JcConstants :: () {
+    s_JcConstants_m_jclinit_0();
+}
+jhas_JcConstants :: (s: s32) -> bool {
+    return false;
+}
+jdisp_JcConstants :: (s: s32, jthis: JV, a: [] JV) -> JV {
+    return jr_no_method(jthis, s);
+}
+s_JcConstants_m_jclinit_0 :: () -> JV {
+    jt1, jt2: JV;
+    if !jci_JcConstants {
+        jci_JcConstants = true;
+        jt1 = s_JcStringUtil_m_jm__getInstance_0();
+        if jxp return JNULL;
+        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+        if jxp return JNULL;
+        jsv_JcConstants[X_JcConstants_f_BUNDLE__SYMBOLICNAME] = jt2;
+    }
+    return JNULL;
+}
+

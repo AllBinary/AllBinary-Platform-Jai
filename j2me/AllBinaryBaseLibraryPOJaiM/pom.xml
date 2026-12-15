@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMJai</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMJai</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryJaiM</module>
+        <module>../TempBaseJavaLibraryJaiM</module>
+        
+        <module>../../allbinary_src/LogJaiM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcJaiM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryJaiM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryJaiM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryJaiM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryJaiM</module>
+
+        <module>../ExceptionHTMLJavaLibraryJaiM</module>
+        <module>../J2MEExceptionLibraryJaiM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryJaiM</module>
+        <module>../J2MEUtilJavaLibraryJaiM</module>
+        <module>../J2MEColorJavaLibraryJaiM</module>
+        <module>../EventJ2MELibraryJaiM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryJaiM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryJaiM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryJaiM</module>
+        <!--<module>../../allbinary_src/LogAndroidJavaLibraryJaiM</module>-->
+        <module>../logging/LoggingNoneJaiM</module>
+        <module>../logging/LoggingJ2MEAllJaiM</module>
+        <module>../logging/LoggingJ2MEExceptionJaiM</module>
+        <!--<module>../logging/LoggingAndroidAllJaiM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionJaiM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryJaiM</module>
+        
+        <module>../lib/BaseMathLibraryJaiM</module>
+        <module>../lib/BasicMathLibraryJaiM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryJaiM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibraryJaiM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryJaiM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryJaiM</module>
+        <module>../time/TimeJavaLibraryJaiM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryJaiM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryJaiM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryJaiM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryJaiM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryJaiM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOJaiM</module>
+
+        <module>../lib/TrigBaseLibraryJaiM</module>
+
+    </modules>
+
+</project>
+

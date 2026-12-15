@@ -1,0 +1,32 @@
+// Generated Code Do Not Modify
+
+//@class JcEthernetInterface interface
+jsv_JcEthernetInterface: [1] JV;
+jsd_JcEthernetInterface :: () {
+}
+jci_JcEthernetInterface: bool;
+jdc_JcEthernetInterface: *JDesc;
+jdesc_JcEthernetInterface :: () -> *JDesc {
+    if jdc_JcEthernetInterface return jdc_JcEthernetInterface;
+    d := jr_desc_new("JcEthernetInterface", "org.allbinary.logic.system.hardware.components.interfaces", "interface", jhas_JcEthernetInterface, jdisp_JcEthernetInterface, jr_no_new_instance);
+    jdc_JcEthernetInterface = d;
+    jr_set_super(d, jdesc_JObject());
+    jr_link(d);
+    return d;
+}
+jss_JcEthernetInterface :: () {
+    s_JcEthernetInterface_m_jclinit_0();
+}
+jhas_JcEthernetInterface :: (s: s32) -> bool {
+    return false;
+}
+jdisp_JcEthernetInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
+    return jr_no_method(jthis, s);
+}
+s_JcEthernetInterface_m_jclinit_0 :: () -> JV {
+    if !jci_JcEthernetInterface {
+        jci_JcEthernetInterface = true;
+    }
+    return JNULL;
+}
+
