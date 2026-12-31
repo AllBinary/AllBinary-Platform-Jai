@@ -1,0 +1,123 @@
+# java module AllBinaryOnJ2SEPlatformJavaLibrary
+^J2MEOnlyJavaLibrary org/allbinary/TsUtil.jai TsUtil: the real implementation a whole-program compile needs (AllBinaryJ2MELibrary calls getByteArray/getRecord; TempBase's TsUtil is the minimal copy; the Java modules link lazily)
+^NoneOnlyJavaLibrary org/allbinary/TsUtil.jai TsUtil: the real implementation when J2MEOnlyJavaLibrary has no copy here
+^LogJ2SEJavaLibrary org/allbinary/logic/io/path/AbPathData.jai AbPathData: the real implementation a whole-program compile needs (AbFilePath of BasePreloaderFileJavaLibrary calls getNameFromPath/getExtension/getExtensionIndex; LogJ2ME's copy lacks them; ChaiScript integration precedent)
+AllBinaryOnJ2SEBasePlatformJavaLibrary
+J2MEJsInteropCompatibilityJavaLibrary
+LogJ2SEJavaLibrary
+CommonJavaLibrary
+J2SEExceptionLibrary
+ApplicationStatisticsJ2SELibrary
+TimeJavaLibrary
+ApplicationStatisticsJavaLibrary
+ContentNoneJavaLibrary
+GameConfigurationJ2MEJavaLibrary
+ClientInfoBaseJavaLibrary
+BaseSystemJavaLibrary
+GameInputPersistanceLibrary
+BasePreloaderJ2MEJavaLibrary
+GameScoresBaseJ2MELibrary
+J2SEForJ2MEJavaLibrary
+J2SEPolyglotForJ2MEJavaLibrary
+J2MEWindowingJavaLibrary
+NoSensorJavaLibrary
+NoSystemJavaLibrary
+NoHardwareJavaLibrary
+BaseHardwareJavaLibrary
+BaseOperatingSystemJavaLibrary
+NoVibrateJavaLibrary
+AllBinaryVibrationJavaLibrary
+PartnerJ2MEJavaLibrary
+ScreenCaptureNoneJavaLibrary
+ThreadJ2MELibrary
+CombatGameJavaLibrary
+AllBinaryJ2MELibrary
+allbinary_src_designpatterns_src
+TrigBaseLibrary
+GraphBaseJavaLibrary
+GameJ2MELibrary
+GameScoresBaseJavaLibrary
+ArtificialIntelligenceLibrary
+GameSoundsJavaLibrary
+AnimationResourceJavaLibrary
+LayerPlacementLibrary
+GameResourceJavaLibrary
+AllBinaryLayerJavaLibrary
+ThreadLibrary
+AnimationLibrary
+TrigJ2MELibrary
+BasicMathLibrary
+VelocityLibrary
+GameInputLibrary
+CollisionLibrary
+GroupLibrary
+PreGameJ2MEJavaLibrary
+ScreenCaptureJavaLibrary
+J2MEColorJavaLibrary
+GameAnimationJavaLibrary
+RotationAnimationJavaLibrary
+GameConfigurationJavaLibrary
+CollisionLayerJavaLibrary
+PickupGameJavaLibrary
+DamageGameJavaLibrary
+GameNotificationJavaLibrary
+PartsJavaLibrary
+J2MEUtilJavaLibrary
+Log
+BaseMathLibrary
+WeaponLayerJavaLibrary
+WeaponPropertiesJavaLibrary
+TickableJavaLibrary
+MovementJavaLibrary
+GameIntermissionLibrary
+DropJavaLibrary
+GameConfigurationFormJavaLibrary
+FormBaseJavaLibrary
+FormValidationJavaLibrary
+NoTransitionAnimationJavaLibrary
+TransitionAnimationJavaLibrary
+J2SEMediaMIDPMinimalJavaLibrary
+BasicPlayerJavaLibrary
+NoPlayerJavaLibrary
+SoundJ2MELibrary
+MediaData
+ResourceLibrary
+NoGyroSensorJavaLibrary
+AllBinarySensorJavaLibrary
+VectorThreeDimensionalLibrary
+MicroEmulatorCustomUIJavaLibrary
+NullJ2MELibrary
+MicroEmulatorCustomUIPreJavaLibrary
+FormJavaLibrary
+NoGameLicensingJavaLibrary
+ClientInfoLicensingJavaLibrary
+HardCodedLicenseInitInfoJavaLibrary
+DebugJavaLibrary
+GameInputPCMotionJavaLibrary
+EventJ2MELibrary
+BaseCacheJavaLibrary
+TouchButtonJavaLibrary
+TouchScreenJavaLibrary
+TouchButtonBaseJavaLibrary
+MotionGestureBaseJavaLibrary
+TouchJ2MENoneJavaLibrary
+TouchScreenJ2MEJavaLibrary
+MotionGestureJavaLibrary
+TouchButtonMappingJavaLibrary
+ProgressJ2MEJavaLibrary
++PolyglotOnlyJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++LogJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++OpenGLESBaseJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++OpenGLNoneJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++OpenGLNoneOtherJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++ApplicationStatisticsJ2MELibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++TempBaseJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++TempJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++ImageCacheJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++NullCustomUIPreJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++GameResourceNoneJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++PCResourceLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++microemu-javase-null default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++FormJMEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2MEExceptionLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2MEForJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily

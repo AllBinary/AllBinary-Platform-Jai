@@ -1,0 +1,61 @@
+# java module FileSQLAllBinaryJavaLibrary
+^J2MEOnlyJavaLibrary org/allbinary/TsUtil.jai TsUtil: the real implementation a whole-program compile needs (AllBinaryJ2MELibrary calls getByteArray/getRecord; TempBase's TsUtil is the minimal copy; the Java modules link lazily)
+^NoneOnlyJavaLibrary org/allbinary/TsUtil.jai TsUtil: the real implementation when J2MEOnlyJavaLibrary has no copy here
+^LogJ2SEJavaLibrary org/allbinary/logic/io/path/AbPathData.jai AbPathData: the real implementation a whole-program compile needs (AbFilePath of BasePreloaderFileJavaLibrary calls getNameFromPath/getExtension/getExtensionIndex; LogJ2ME's copy lacks them; ChaiScript integration precedent)
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+SQLAllBinaryJavaLibrary
+BasePreloaderJ2MEJavaLibrary
+allbinary_src_designpatterns_src
+PreLoaderJavaLibrary
+TokenizerJavaLibrary
+BasicLogConfigTypeJavaLibrary
+DataJavaLibrary
+BaseDataJavaLibrary
+BasePreloaderFileJavaLibrary
+JavaUtilLibrary
+PreLoaderFileJavaLibrary
+BasicSecurityJavaLibrary
+SimpleCryptLibrary
+FileAdvancedJavaLibrary
+InitInfoJavaLibrary
+BasePreloaderJavaLibrary
+DocumentObjectModelJavaLibrary
+DataTableInterfaces
+J2MEUtilJavaLibrary
+BaseMathLibrary
+FileJ2SEJavaLibrary
+FileJavaLibrary
++LogJ2SEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2SEExceptionLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++GameConfigurationJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2SEForJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++PolyglotOnlyJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2MEWindowingJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++NoSystemJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++NoHardwareJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++ThreadJ2MELibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++MicroEmulatorCustomUIJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++TouchJ2MENoneJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++LogJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++OpenGLESBaseJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++OpenGLNoneJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++OpenGLNoneOtherJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++ApplicationStatisticsJ2MELibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++TempBaseJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++TempJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++ImageCacheJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++NullCustomUIPreJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++GameResourceNoneJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++PCResourceLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++microemu-javase-null default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++FormJMEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2MEExceptionLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2MEForJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++NullJ2MELibrary default real implementation order for a whole-program compile: NullJ2MELibrary's lcdui copies before microemu-midp-for-polyglot (the Java order picks them so in 102 module decisions)
++MotionGestureBaseJavaLibrary default real implementation order for a whole-program compile: the real input copy before the No* stub module (Java order decides so where it has both; PowerShell s6 desktop decisions)
++TouchButtonJavaLibrary default real implementation order for a whole-program compile: the real input copy before the No* stub module (Java order decides so where it has both; PowerShell s6 desktop decisions)
++TouchScreenJavaLibrary default real implementation order for a whole-program compile: the real input copy before the No* stub module (Java order decides so where it has both; PowerShell s6 desktop decisions)
++GameInputPersistanceLibrary default real implementation order for a whole-program compile: the real input persistence before the GameInputNoPersistance stub module

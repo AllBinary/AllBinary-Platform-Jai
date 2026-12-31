@@ -1,0 +1,128 @@
+# java module MapSelectionGameJavaLibrary
+^J2MEOnlyJavaLibrary org/allbinary/TsUtil.jai TsUtil: the real implementation a whole-program compile needs (AllBinaryJ2MELibrary calls getByteArray/getRecord; TempBase's TsUtil is the minimal copy; the Java modules link lazily)
+^NoneOnlyJavaLibrary org/allbinary/TsUtil.jai TsUtil: the real implementation when J2MEOnlyJavaLibrary has no copy here
+^LogJ2SEJavaLibrary org/allbinary/logic/io/path/AbPathData.jai AbPathData: the real implementation a whole-program compile needs (AbFilePath of BasePreloaderFileJavaLibrary calls getNameFromPath/getExtension/getExtensionIndex; LogJ2ME's copy lacks them; ChaiScript integration precedent)
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+FullScreenNoneJavaLibrary
+GameAnimationJavaLibrary
+AnimationLibrary
+RotationAnimationJavaLibrary
+AnimationResourceJavaLibrary
+LayerPlacementLibrary
+VectorThreeDimensionalLibrary
+AllBinaryLayerJavaLibrary
+GameLicensingBaseJavaLibrary
+GameJ2MELibrary
+ThreadLibrary
+GameScoresBaseJavaLibrary
+EventJ2MELibrary
+BaseCacheJavaLibrary
+TrigJ2MELibrary
+ArtificialIntelligenceLibrary
+GameInputLibrary
+GameIntermissionLibrary
+GroupLibrary
+AllBinarySensorJavaLibrary
+GameConfigurationFormJavaLibrary
+FormBaseJavaLibrary
+FormValidationJavaLibrary
+ApplicationStatisticsJavaLibrary
+GameSoundsJavaLibrary
+GameResourceJavaLibrary
+MediaData
+GameNotificationJavaLibrary
+ThirdPartyStoreJavaLibrary
+ContentNoneJavaLibrary
+ClientInfoLicensingJavaLibrary
+ClientInfoBaseJavaLibrary
+BaseHardwareJavaLibrary
+BaseSystemJavaLibrary
+BaseOperatingSystemJavaLibrary
+GameLicensingOnlyDemoJavaLibrary
+NoThirdPartyStoreJavaLibrary
+PreGameJ2MEJavaLibrary
+ScreenCaptureJavaLibrary
+NullCustomUIJavaLibrary
+NullCustomUIPreJavaLibrary
+GameConfigurationJavaLibrary
+ThreadJ2MELibrary
+J2MEUtilJavaLibrary
+BaseMathLibrary
+BasicMathLibrary
+FormJavaLibrary
+BasePreloaderJ2MEJavaLibrary
+allbinary_src_designpatterns_src
+TimeJavaLibrary
+J2MEColorJavaLibrary
+AllBinaryJ2MELibrary
+NullJ2MELibrary
+SoundJ2MELibrary
+NoPlayerJavaLibrary
+BasicPlayerJavaLibrary
+TrigBaseLibrary
+GraphBaseJavaLibrary
+RaceTrackGeographicMapLibrary
+DamageGameJavaLibrary
+PartsJavaLibrary
+DropJavaLibrary
+CollisionLibrary
+PickupGameJavaLibrary
+CollisionLayerJavaLibrary
+FrictionJavaLibrary
+VelocityLibrary
+PickupLayerJavaLibrary
+GeographicMapLibrary
+AllBinaryTiledLayerJavaLibrary
+AllBinaryImageAnimationJavaLibrary
+GeographicPathFindingLibrary
+PreGameSelectionJavaLibrary
+microemu-midp
+microemu-cldc
++LogJ2SEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++J2SEExceptionLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program links (AllBinaryOnJ2SEPlatform class path line 5) (s7)
++GameConfigurationJ2MEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++GameInputPersistanceLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++GameScoresBaseJ2MELibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++J2SEForJ2MEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++PolyglotOnlyJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++J2MEWindowingJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++NoSensorJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++NoSystemJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++NoHardwareJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++ScreenCaptureNoneJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++J2SEMediaMIDPMinimalJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++NoGyroSensorJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++MicroEmulatorCustomUIJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++DebugJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++GameInputPCMotionJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++TouchButtonJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++TouchButtonBaseJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++MotionGestureBaseJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++TouchJ2MENoneJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++MotionGestureJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++TouchButtonMappingJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++ProgressJ2MEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++AdvertisementClientNoneJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++AllBinaryGameClientBaseNullJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++ApplicationStatisticsJ2MELibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++FormJMEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++GameInputPCJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++GameLicensingNullJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++GameResourceNoneJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++ImageCacheJ2MEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++ImageJ2MEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++LogJ2MEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++NoSWTJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++OpenGLESBaseJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++OpenGLNoneJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++OpenGLNoneOtherJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++PCResourceLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++TempBaseJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++TempJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++microemu-javase-null real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++J2MEExceptionLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2MEForJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++TouchScreenJavaLibrary default real implementation order for a whole-program compile: the real input copy before the No* stub module (Java order decides so where it has both; PowerShell s6 desktop decisions)

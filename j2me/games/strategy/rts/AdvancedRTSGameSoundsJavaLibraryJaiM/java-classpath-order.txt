@@ -1,0 +1,54 @@
+# java module AdvancedRTSGameSoundsJavaLibrary
+^J2MEOnlyJavaLibrary org/allbinary/TsUtil.jai TsUtil: the real implementation a whole-program compile needs (AllBinaryJ2MELibrary calls getByteArray/getRecord; TempBase's TsUtil is the minimal copy; the Java modules link lazily)
+^NoneOnlyJavaLibrary org/allbinary/TsUtil.jai TsUtil: the real implementation when J2MEOnlyJavaLibrary has no copy here
+^LogJ2SEJavaLibrary org/allbinary/logic/io/path/AbPathData.jai AbPathData: the real implementation a whole-program compile needs (AbFilePath of BasePreloaderFileJavaLibrary calls getNameFromPath/getExtension/getExtensionIndex; LogJ2ME's copy lacks them; ChaiScript integration precedent)
+junit
+LoggingJ2MEAll
+Log
+CommonJavaLibrary
+GameSoundsJavaLibrary
+SoundJ2MELibrary
+BasicMathLibrary
+NoPlayerJavaLibrary
+BasicPlayerJavaLibrary
+TimeJavaLibrary
+allbinary_src_designpatterns_src
+J2MEUtilJavaLibrary
+BaseMathLibrary
++GameConfigurationJ2MEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++PolyglotOnlyJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++J2MEWindowingJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++NoSystemJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++NoHardwareJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++ThreadJ2MELibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++GameConfigurationJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++J2SEMediaMIDPMinimalJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent) (s5)
++ResourceLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java): the copy the desktop program or the dependency that uses it links (s6)
++NullJ2MELibrary NullCanvas/NullCommandListener/NullImage: the NullJ2ME copies every module with a Java order uses (s5)
++TouchJ2MENoneJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++ProgressJ2MEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++LogJ2MEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++TempBaseJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++NullCustomUIPreJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++J2MEForJ2MEJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++ApplicationStatisticsJ2MELibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++TempJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++OpenGLESBaseJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++OpenGLNoneJavaLibrary real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++microemu-midp real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++microemu-jsr-135 real implementation needed up front in Jai (whole-program compile; PowerShell s6 decision) (lazily linked in Java; Zsh precedent); explicit entries ordered by the Java class path of the final desktop program AllBinaryOnJ2SEPlatformJavaLibraryM (s5)
++LogJ2SEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2SEExceptionLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2SEForJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++MicroEmulatorCustomUIJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++OpenGLNoneOtherJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++ImageCacheJ2MEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++GameResourceNoneJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++PCResourceLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++microemu-javase-null default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++FormJMEJavaLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++J2MEExceptionLibrary default real implementation order for a whole-program compile (the PowerShell s6 desktop program list, then J2MEForJ2ME): a copy the Java module links lazily
++MotionGestureBaseJavaLibrary default real implementation order for a whole-program compile: the real input copy before the No* stub module (Java order decides so where it has both; PowerShell s6 desktop decisions)
++TouchButtonJavaLibrary default real implementation order for a whole-program compile: the real input copy before the No* stub module (Java order decides so where it has both; PowerShell s6 desktop decisions)
++TouchScreenJavaLibrary default real implementation order for a whole-program compile: the real input copy before the No* stub module (Java order decides so where it has both; PowerShell s6 desktop decisions)
++GameInputPersistanceLibrary default real implementation order for a whole-program compile: the real input persistence before the GameInputNoPersistance stub module
