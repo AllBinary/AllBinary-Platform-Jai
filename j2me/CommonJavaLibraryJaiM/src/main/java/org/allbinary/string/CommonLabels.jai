@@ -23,6 +23,7 @@ jsd_JcCommonLabels :: () {
     jsv_JcCommonLabels[0] = JNULL;
 }
 jci_JcCommonLabels: bool;
+jcf_JcCommonLabels: bool;
 jdc_JcCommonLabels: *JDesc;
 jdesc_JcCommonLabels :: () -> *JDesc {
     if jdc_JcCommonLabels return jdc_JcCommonLabels;
@@ -65,13 +66,26 @@ jdisp_JcCommonLabels :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommonLabels_m_jclinit_0 :: () -> JV {
+jcb_JcCommonLabels :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommonLabels_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCommonLabels[X_JcCommonLabels_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCommonLabels_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommonLabels {
+        jr_init_failed(jdesc_JcCommonLabels());
+        return JNULL;
+    }
     if !jci_JcCommonLabels {
         jci_JcCommonLabels = true;
-        jt1 = s_JcCommonLabels_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCommonLabels[X_JcCommonLabels_f_instance] = jt1;
+        jcb_JcCommonLabels();
+        if jxp {
+            jcf_JcCommonLabels = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

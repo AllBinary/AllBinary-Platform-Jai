@@ -11,6 +11,7 @@ jsd_JcNullSpecialAnimationFactory :: () {
     jsv_JcNullSpecialAnimationFactory[0] = JNULL;
 }
 jci_JcNullSpecialAnimationFactory: bool;
+jcf_JcNullSpecialAnimationFactory: bool;
 jdc_JcNullSpecialAnimationFactory: *JDesc;
 jdesc_JcNullSpecialAnimationFactory :: () -> *JDesc {
     if jdc_JcNullSpecialAnimationFactory return jdc_JcNullSpecialAnimationFactory;
@@ -46,13 +47,26 @@ jdisp_JcNullSpecialAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullSpecialAnimationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNullSpecialAnimationFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullSpecialAnimationFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullSpecialAnimationFactory[X_JcNullSpecialAnimationFactory_f_NULL__SPECIAL__ANIMATION__FACTORY] = jt1;
+    return JNULL;
+}
+s_JcNullSpecialAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullSpecialAnimationFactory {
+        jr_init_failed(jdesc_JcNullSpecialAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcNullSpecialAnimationFactory {
         jci_JcNullSpecialAnimationFactory = true;
-        jt1 = s_JcNullSpecialAnimationFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullSpecialAnimationFactory[X_JcNullSpecialAnimationFactory_f_NULL__SPECIAL__ANIMATION__FACTORY] = jt1;
+        jcb_JcNullSpecialAnimationFactory();
+        if jxp {
+            jcf_JcNullSpecialAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -31,6 +31,7 @@ jsv_JcMotionGestureConfiguration: [1] JV;
 jsd_JcMotionGestureConfiguration :: () {
 }
 jci_JcMotionGestureConfiguration: bool;
+jcf_JcMotionGestureConfiguration: bool;
 jdc_JcMotionGestureConfiguration: *JDesc;
 jdesc_JcMotionGestureConfiguration :: () -> *JDesc {
     if jdc_JcMotionGestureConfiguration return jdc_JcMotionGestureConfiguration;
@@ -100,9 +101,22 @@ jdisp_JcMotionGestureConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionGestureConfiguration :: () -> JV {
+    return JNULL;
+}
 s_JcMotionGestureConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionGestureConfiguration {
+        jr_init_failed(jdesc_JcMotionGestureConfiguration());
+        return JNULL;
+    }
     if !jci_JcMotionGestureConfiguration {
         jci_JcMotionGestureConfiguration = true;
+        jcb_JcMotionGestureConfiguration();
+        if jxp {
+            jcf_JcMotionGestureConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -22,6 +22,7 @@ jsv_JcHudTimer: [1] JV;
 jsd_JcHudTimer :: () {
 }
 jci_JcHudTimer: bool;
+jcf_JcHudTimer: bool;
 jdc_JcHudTimer: *JDesc;
 jdesc_JcHudTimer :: () -> *JDesc {
     if jdc_JcHudTimer return jdc_JcHudTimer;
@@ -69,9 +70,22 @@ jdisp_JcHudTimer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHudTimer :: () -> JV {
+    return JNULL;
+}
 s_JcHudTimer_m_jclinit_0 :: () -> JV {
+    if jcf_JcHudTimer {
+        jr_init_failed(jdesc_JcHudTimer());
+        return JNULL;
+    }
     if !jci_JcHudTimer {
         jci_JcHudTimer = true;
+        jcb_JcHudTimer();
+        if jxp {
+            jcf_JcHudTimer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

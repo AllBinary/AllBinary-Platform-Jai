@@ -7,6 +7,7 @@ jsv_JcTaxModuleInterface: [1] JV;
 jsd_JcTaxModuleInterface :: () {
 }
 jci_JcTaxModuleInterface: bool;
+jcf_JcTaxModuleInterface: bool;
 jdc_JcTaxModuleInterface: *JDesc;
 jdesc_JcTaxModuleInterface :: () -> *JDesc {
     if jdc_JcTaxModuleInterface return jdc_JcTaxModuleInterface;
@@ -33,9 +34,22 @@ jdisp_JcTaxModuleInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTaxModuleInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTaxModuleInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTaxModuleInterface {
+        jr_init_failed(jdesc_JcTaxModuleInterface());
+        return JNULL;
+    }
     if !jci_JcTaxModuleInterface {
         jci_JcTaxModuleInterface = true;
+        jcb_JcTaxModuleInterface();
+        if jxp {
+            jcf_JcTaxModuleInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

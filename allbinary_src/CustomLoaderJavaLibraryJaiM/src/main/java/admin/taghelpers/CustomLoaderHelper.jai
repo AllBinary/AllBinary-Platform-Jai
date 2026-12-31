@@ -11,6 +11,7 @@ jsv_JcCustomLoaderHelper: [1] JV;
 jsd_JcCustomLoaderHelper :: () {
 }
 jci_JcCustomLoaderHelper: bool;
+jcf_JcCustomLoaderHelper: bool;
 jdc_JcCustomLoaderHelper: *JDesc;
 jdesc_JcCustomLoaderHelper :: () -> *JDesc {
     if jdc_JcCustomLoaderHelper return jdc_JcCustomLoaderHelper;
@@ -46,9 +47,22 @@ jdisp_JcCustomLoaderHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomLoaderHelper :: () -> JV {
+    return JNULL;
+}
 s_JcCustomLoaderHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomLoaderHelper {
+        jr_init_failed(jdesc_JcCustomLoaderHelper());
+        return JNULL;
+    }
     if !jci_JcCustomLoaderHelper {
         jci_JcCustomLoaderHelper = true;
+        jcb_JcCustomLoaderHelper();
+        if jxp {
+            jcf_JcCustomLoaderHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

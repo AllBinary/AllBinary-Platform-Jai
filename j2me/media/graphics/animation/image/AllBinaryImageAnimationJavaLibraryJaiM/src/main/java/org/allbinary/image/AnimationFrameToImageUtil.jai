@@ -10,6 +10,7 @@ jsd_JcAnimationFrameToImageUtil :: () {
     jsv_JcAnimationFrameToImageUtil[0] = JNULL;
 }
 jci_JcAnimationFrameToImageUtil: bool;
+jcf_JcAnimationFrameToImageUtil: bool;
 jdc_JcAnimationFrameToImageUtil: *JDesc;
 jdesc_JcAnimationFrameToImageUtil :: () -> *JDesc {
     if jdc_JcAnimationFrameToImageUtil return jdc_JcAnimationFrameToImageUtil;
@@ -41,13 +42,26 @@ jdisp_JcAnimationFrameToImageUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAnimationFrameToImageUtil_m_jclinit_0 :: () -> JV {
+jcb_JcAnimationFrameToImageUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimationFrameToImageUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAnimationFrameToImageUtil[X_JcAnimationFrameToImageUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAnimationFrameToImageUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnimationFrameToImageUtil {
+        jr_init_failed(jdesc_JcAnimationFrameToImageUtil());
+        return JNULL;
+    }
     if !jci_JcAnimationFrameToImageUtil {
         jci_JcAnimationFrameToImageUtil = true;
-        jt1 = s_JcAnimationFrameToImageUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAnimationFrameToImageUtil[X_JcAnimationFrameToImageUtil_f_instance] = jt1;
+        jcb_JcAnimationFrameToImageUtil();
+        if jxp {
+            jcf_JcAnimationFrameToImageUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -21,6 +21,7 @@ jsv_JcAndroidTitleProgressBar: [1] JV;
 jsd_JcAndroidTitleProgressBar :: () {
 }
 jci_JcAndroidTitleProgressBar: bool;
+jcf_JcAndroidTitleProgressBar: bool;
 jdc_JcAndroidTitleProgressBar: *JDesc;
 jdesc_JcAndroidTitleProgressBar :: () -> *JDesc {
     if jdc_JcAndroidTitleProgressBar return jdc_JcAndroidTitleProgressBar;
@@ -69,12 +70,25 @@ jdisp_JcAndroidTitleProgressBar :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidTitleProgressBar_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidTitleProgressBar :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProgressCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAndroidTitleProgressBar_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidTitleProgressBar {
+        jr_init_failed(jdesc_JcAndroidTitleProgressBar());
+        return JNULL;
+    }
     if !jci_JcAndroidTitleProgressBar {
         jci_JcAndroidTitleProgressBar = true;
-        jt1 = s_JcProgressCanvas_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAndroidTitleProgressBar();
+        if jxp {
+            jcf_JcAndroidTitleProgressBar = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -386,6 +400,7 @@ jsv_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable: [1] JV;
 jsd_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable :: () {
 }
 jci_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable: bool;
+jcf_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable: bool;
 jdc_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable: *JDesc;
 jdesc_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable :: () -> *JDesc {
     if jdc_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable return jdc_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable;
@@ -414,9 +429,22 @@ jdisp_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable :: (s: s32,
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable {
+        jr_init_failed(jdesc_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable());
+        return JNULL;
+    }
     if !jci_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable {
         jci_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable = true;
+        jcb_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable();
+        if jxp {
+            jcf_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -496,6 +524,7 @@ jsv_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable: [1] J
 jsd_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable :: () {
 }
 jci_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable: bool;
+jcf_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable: bool;
 jdc_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable: *JDesc;
 jdesc_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable :: () -> *JDesc {
     if jdc_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable return jdc_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable;
@@ -524,9 +553,22 @@ jdisp_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable :: (
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable {
+        jr_init_failed(jdesc_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable());
+        return JNULL;
+    }
     if !jci_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable {
         jci_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable = true;
+        jcb_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable();
+        if jxp {
+            jcf_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -618,6 +660,7 @@ jsv_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable: [1] JV;
 jsd_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable :: () {
 }
 jci_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable: bool;
+jcf_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable: bool;
 jdc_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable: *JDesc;
 jdesc_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable :: () -> *JDesc {
     if jdc_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable return jdc_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable;
@@ -646,9 +689,22 @@ jdisp_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable :: (s: s32, jthis:
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable {
+        jr_init_failed(jdesc_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable());
+        return JNULL;
+    }
     if !jci_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable {
         jci_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable = true;
+        jcb_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable();
+        if jxp {
+            jcf_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -728,6 +784,7 @@ jsv_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable: [1] JV;
 jsd_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable :: () {
 }
 jci_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable: bool;
+jcf_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable: bool;
 jdc_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable: *JDesc;
 jdesc_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable :: () -> *JDesc {
     if jdc_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable return jdc_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable;
@@ -756,9 +813,22 @@ jdisp_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable :: (s: s32, jth
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable {
+        jr_init_failed(jdesc_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable());
+        return JNULL;
+    }
     if !jci_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable {
         jci_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable = true;
+        jcb_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable();
+        if jxp {
+            jcf_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

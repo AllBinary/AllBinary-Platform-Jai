@@ -10,6 +10,7 @@ jsd_JcAndroidInfoFactory :: () {
     jsv_JcAndroidInfoFactory[0] = JNULL;
 }
 jci_JcAndroidInfoFactory: bool;
+jcf_JcAndroidInfoFactory: bool;
 jdc_JcAndroidInfoFactory: *JDesc;
 jdesc_JcAndroidInfoFactory :: () -> *JDesc {
     if jdc_JcAndroidInfoFactory return jdc_JcAndroidInfoFactory;
@@ -40,13 +41,26 @@ jdisp_JcAndroidInfoFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidInfoFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidInfoFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAndroidInfoFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAndroidInfoFactory[X_JcAndroidInfoFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAndroidInfoFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidInfoFactory {
+        jr_init_failed(jdesc_JcAndroidInfoFactory());
+        return JNULL;
+    }
     if !jci_JcAndroidInfoFactory {
         jci_JcAndroidInfoFactory = true;
-        jt1 = s_JcAndroidInfoFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAndroidInfoFactory[X_JcAndroidInfoFactory_f_instance] = jt1;
+        jcb_JcAndroidInfoFactory();
+        if jxp {
+            jcf_JcAndroidInfoFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

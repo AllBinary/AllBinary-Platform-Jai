@@ -11,6 +11,7 @@ jsv_JcRTSLayerInfoPaintable: [1] JV;
 jsd_JcRTSLayerInfoPaintable :: () {
 }
 jci_JcRTSLayerInfoPaintable: bool;
+jcf_JcRTSLayerInfoPaintable: bool;
 jdc_JcRTSLayerInfoPaintable: *JDesc;
 jdesc_JcRTSLayerInfoPaintable :: () -> *JDesc {
     if jdc_JcRTSLayerInfoPaintable return jdc_JcRTSLayerInfoPaintable;
@@ -47,12 +48,25 @@ jdisp_JcRTSLayerInfoPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRTSLayerInfoPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcRTSLayerInfoPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRTSLayerInfoPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSLayerInfoPaintable {
+        jr_init_failed(jdesc_JcRTSLayerInfoPaintable());
+        return JNULL;
+    }
     if !jci_JcRTSLayerInfoPaintable {
         jci_JcRTSLayerInfoPaintable = true;
-        jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRTSLayerInfoPaintable();
+        if jxp {
+            jcf_JcRTSLayerInfoPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

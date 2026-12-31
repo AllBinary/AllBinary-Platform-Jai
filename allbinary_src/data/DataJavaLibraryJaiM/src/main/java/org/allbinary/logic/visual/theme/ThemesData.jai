@@ -9,6 +9,7 @@ jsd_JcThemesData :: () {
     jsv_JcThemesData[0] = JNULL;
 }
 jci_JcThemesData: bool;
+jcf_JcThemesData: bool;
 jdc_JcThemesData: *JDesc;
 jdesc_JcThemesData :: () -> *JDesc {
     if jdc_JcThemesData return jdc_JcThemesData;
@@ -37,13 +38,26 @@ jdisp_JcThemesData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcThemesData_m_jclinit_0 :: () -> JV {
+jcb_JcThemesData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcThemesData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcThemesData[X_JcThemesData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcThemesData_m_jclinit_0 :: () -> JV {
+    if jcf_JcThemesData {
+        jr_init_failed(jdesc_JcThemesData());
+        return JNULL;
+    }
     if !jci_JcThemesData {
         jci_JcThemesData = true;
-        jt1 = s_JcThemesData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcThemesData[X_JcThemesData_f_instance] = jt1;
+        jcb_JcThemesData();
+        if jxp {
+            jcf_JcThemesData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

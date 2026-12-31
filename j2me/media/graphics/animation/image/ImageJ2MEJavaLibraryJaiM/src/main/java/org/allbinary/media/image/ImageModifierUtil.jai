@@ -14,6 +14,7 @@ jsd_JcImageModifierUtil :: () {
     jsv_JcImageModifierUtil[0] = JNULL;
 }
 jci_JcImageModifierUtil: bool;
+jcf_JcImageModifierUtil: bool;
 jdc_JcImageModifierUtil: *JDesc;
 jdesc_JcImageModifierUtil :: () -> *JDesc {
     if jdc_JcImageModifierUtil return jdc_JcImageModifierUtil;
@@ -53,13 +54,26 @@ jdisp_JcImageModifierUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageModifierUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImageModifierUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageModifierUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageModifierUtil[X_JcImageModifierUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImageModifierUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageModifierUtil {
+        jr_init_failed(jdesc_JcImageModifierUtil());
+        return JNULL;
+    }
     if !jci_JcImageModifierUtil {
         jci_JcImageModifierUtil = true;
-        jt1 = s_JcImageModifierUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageModifierUtil[X_JcImageModifierUtil_f_instance] = jt1;
+        jcb_JcImageModifierUtil();
+        if jxp {
+            jcf_JcImageModifierUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

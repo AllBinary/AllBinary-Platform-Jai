@@ -26,6 +26,7 @@ jsv_JcBuildingRTSFormInput: [1] JV;
 jsd_JcBuildingRTSFormInput :: () {
 }
 jci_JcBuildingRTSFormInput: bool;
+jcf_JcBuildingRTSFormInput: bool;
 jdc_JcBuildingRTSFormInput: *JDesc;
 jdesc_JcBuildingRTSFormInput :: () -> *JDesc {
     if jdc_JcBuildingRTSFormInput return jdc_JcBuildingRTSFormInput;
@@ -79,12 +80,25 @@ jdisp_JcBuildingRTSFormInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBuildingRTSFormInput_m_jclinit_0 :: () -> JV {
+jcb_JcBuildingRTSFormInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRTSFormInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBuildingRTSFormInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcBuildingRTSFormInput {
+        jr_init_failed(jdesc_JcBuildingRTSFormInput());
+        return JNULL;
+    }
     if !jci_JcBuildingRTSFormInput {
         jci_JcBuildingRTSFormInput = true;
-        jt1 = s_JcRTSFormInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBuildingRTSFormInput();
+        if jxp {
+            jcf_JcBuildingRTSFormInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

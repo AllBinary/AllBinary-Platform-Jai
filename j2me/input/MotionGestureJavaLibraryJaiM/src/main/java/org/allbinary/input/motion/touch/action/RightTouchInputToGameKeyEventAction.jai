@@ -8,6 +8,7 @@ jsd_JcRightTouchInputToGameKeyEventAction :: () {
     jsv_JcRightTouchInputToGameKeyEventAction[0] = JNULL;
 }
 jci_JcRightTouchInputToGameKeyEventAction: bool;
+jcf_JcRightTouchInputToGameKeyEventAction: bool;
 jdc_JcRightTouchInputToGameKeyEventAction: *JDesc;
 jdesc_JcRightTouchInputToGameKeyEventAction :: () -> *JDesc {
     if jdc_JcRightTouchInputToGameKeyEventAction return jdc_JcRightTouchInputToGameKeyEventAction;
@@ -35,17 +36,30 @@ jdisp_JcRightTouchInputToGameKeyEventAction :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
-s_JcRightTouchInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+jcb_JcRightTouchInputToGameKeyEventAction :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcRightTouchInputToGameKeyEventAction[X_JcRightTouchInputToGameKeyEventAction_f_instance] = jt2;
+    return JNULL;
+}
+s_JcRightTouchInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcRightTouchInputToGameKeyEventAction {
+        jr_init_failed(jdesc_JcRightTouchInputToGameKeyEventAction());
+        return JNULL;
+    }
     if !jci_JcRightTouchInputToGameKeyEventAction {
         jci_JcRightTouchInputToGameKeyEventAction = true;
-        jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcRightTouchInputToGameKeyEventAction[X_JcRightTouchInputToGameKeyEventAction_f_instance] = jt2;
+        jcb_JcRightTouchInputToGameKeyEventAction();
+        if jxp {
+            jcf_JcRightTouchInputToGameKeyEventAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

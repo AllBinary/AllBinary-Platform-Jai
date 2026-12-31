@@ -13,6 +13,7 @@
 //@sel Z_jm__findNewModules_0
 //@sel Z_jm__install_1
 //@sel Z_jm__run_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__inputAutomationBundleActivator
@@ -30,6 +31,7 @@ jsd_JcInputAutomationNewBundleRunnable :: () {
     jsv_JcInputAutomationNewBundleRunnable[3] = jI(0);
 }
 jci_JcInputAutomationNewBundleRunnable: bool;
+jcf_JcInputAutomationNewBundleRunnable: bool;
 jdc_JcInputAutomationNewBundleRunnable: *JDesc;
 jdesc_JcInputAutomationNewBundleRunnable :: () -> *JDesc {
     if jdc_JcInputAutomationNewBundleRunnable return jdc_JcInputAutomationNewBundleRunnable;
@@ -37,6 +39,7 @@ jdesc_JcInputAutomationNewBundleRunnable :: () -> *JDesc {
     jdc_JcInputAutomationNewBundleRunnable = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcRunnableInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__inputAutomationBundleActivator, JNULL);
@@ -82,13 +85,26 @@ jdisp_JcInputAutomationNewBundleRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationNewBundleRunnable :: () -> JV {
+    jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_FILE] = jr_s("file:");
+    jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_JAR__DIR__PROP] = jr_s("org.knopflerfish.gosg.jars");
+    jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_INPUT__AUTMATION__MODULE__BUNDLE__JAR__PATH] = jr_s("ia/auto");
+    jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_MODULES__START__LEVEL] = jI(8);
+    return JNULL;
+}
 s_JcInputAutomationNewBundleRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationNewBundleRunnable {
+        jr_init_failed(jdesc_JcInputAutomationNewBundleRunnable());
+        return JNULL;
+    }
     if !jci_JcInputAutomationNewBundleRunnable {
         jci_JcInputAutomationNewBundleRunnable = true;
-        jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_FILE] = jr_s("file:");
-        jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_JAR__DIR__PROP] = jr_s("org.knopflerfish.gosg.jars");
-        jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_INPUT__AUTMATION__MODULE__BUNDLE__JAR__PATH] = jr_s("ia/auto");
-        jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_MODULES__START__LEVEL] = jI(8);
+        jcb_JcInputAutomationNewBundleRunnable();
+        if jxp {
+            jcf_JcInputAutomationNewBundleRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -108,6 +124,10 @@ i_JcInputAutomationNewBundleRunnable_m_jinit__JcInputAutomationNewBundleRunnable
     v_l__inputAutomationBundleActivator: JV = a1;
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -131,12 +151,17 @@ i_JcInputAutomationNewBundleRunnable_m_jm__setThread_1 :: (jthis: JV, a1: JV) ->
 }
 i_JcInputAutomationNewBundleRunnable_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     return jt1;
 }
 i_JcInputAutomationNewBundleRunnable_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, v_l__running);
     if jxp return JNULL;
     return JNULL;

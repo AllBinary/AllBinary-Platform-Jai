@@ -21,6 +21,7 @@ jsv_JcHighScores: [1] JV;
 jsd_JcHighScores :: () {
 }
 jci_JcHighScores: bool;
+jcf_JcHighScores: bool;
 jdc_JcHighScores: *JDesc;
 jdesc_JcHighScores :: () -> *JDesc {
     if jdc_JcHighScores return jdc_JcHighScores;
@@ -71,9 +72,22 @@ jdisp_JcHighScores :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHighScores :: () -> JV {
+    return JNULL;
+}
 s_JcHighScores_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScores {
+        jr_init_failed(jdesc_JcHighScores());
+        return JNULL;
+    }
     if !jci_JcHighScores {
         jci_JcHighScores = true;
+        jcb_JcHighScores();
+        if jxp {
+            jcf_JcHighScores = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -17,6 +17,7 @@ jsv_JcTransformInfoDomNode: [1] JV;
 jsd_JcTransformInfoDomNode :: () {
 }
 jci_JcTransformInfoDomNode: bool;
+jcf_JcTransformInfoDomNode: bool;
 jdc_JcTransformInfoDomNode: *JDesc;
 jdesc_JcTransformInfoDomNode :: () -> *JDesc {
     if jdc_JcTransformInfoDomNode return jdc_JcTransformInfoDomNode;
@@ -60,9 +61,22 @@ jdisp_JcTransformInfoDomNode :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformInfoDomNode :: () -> JV {
+    return JNULL;
+}
 s_JcTransformInfoDomNode_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoDomNode {
+        jr_init_failed(jdesc_JcTransformInfoDomNode());
+        return JNULL;
+    }
     if !jci_JcTransformInfoDomNode {
         jci_JcTransformInfoDomNode = true;
+        jcb_JcTransformInfoDomNode();
+        if jxp {
+            jcf_JcTransformInfoDomNode = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

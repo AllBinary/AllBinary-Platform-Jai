@@ -17,6 +17,7 @@ jsd_JcGraphicsFeatureFactory :: () {
     jsv_JcGraphicsFeatureFactory[0] = JNULL;
 }
 jci_JcGraphicsFeatureFactory: bool;
+jcf_JcGraphicsFeatureFactory: bool;
 jdc_JcGraphicsFeatureFactory: *JDesc;
 jdesc_JcGraphicsFeatureFactory :: () -> *JDesc {
     if jdc_JcGraphicsFeatureFactory return jdc_JcGraphicsFeatureFactory;
@@ -53,13 +54,26 @@ jdisp_JcGraphicsFeatureFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGraphicsFeatureFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGraphicsFeatureFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGraphicsFeatureFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGraphicsFeatureFactory[X_JcGraphicsFeatureFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGraphicsFeatureFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGraphicsFeatureFactory {
+        jr_init_failed(jdesc_JcGraphicsFeatureFactory());
+        return JNULL;
+    }
     if !jci_JcGraphicsFeatureFactory {
         jci_JcGraphicsFeatureFactory = true;
-        jt1 = s_JcGraphicsFeatureFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGraphicsFeatureFactory[X_JcGraphicsFeatureFactory_f_instance] = jt1;
+        jcb_JcGraphicsFeatureFactory();
+        if jxp {
+            jcf_JcGraphicsFeatureFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

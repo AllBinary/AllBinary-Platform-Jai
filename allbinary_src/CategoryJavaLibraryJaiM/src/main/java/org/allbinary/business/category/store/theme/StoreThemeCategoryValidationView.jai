@@ -10,6 +10,7 @@ jsv_JcStoreThemeCategoryValidationView: [1] JV;
 jsd_JcStoreThemeCategoryValidationView :: () {
 }
 jci_JcStoreThemeCategoryValidationView: bool;
+jcf_JcStoreThemeCategoryValidationView: bool;
 jdc_JcStoreThemeCategoryValidationView: *JDesc;
 jdesc_JcStoreThemeCategoryValidationView :: () -> *JDesc {
     if jdc_JcStoreThemeCategoryValidationView return jdc_JcStoreThemeCategoryValidationView;
@@ -43,12 +44,25 @@ jdisp_JcStoreThemeCategoryValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreThemeCategoryValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcStoreThemeCategoryValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreThemeCategoryView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreThemeCategoryValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreThemeCategoryValidationView {
+        jr_init_failed(jdesc_JcStoreThemeCategoryValidationView());
+        return JNULL;
+    }
     if !jci_JcStoreThemeCategoryValidationView {
         jci_JcStoreThemeCategoryValidationView = true;
-        jt1 = s_JcStoreThemeCategoryView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreThemeCategoryValidationView();
+        if jxp {
+            jcf_JcStoreThemeCategoryValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

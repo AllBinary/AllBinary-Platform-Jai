@@ -9,6 +9,7 @@ jsd_JcDecalAnimationInterfaceFactory :: () {
     jsv_JcDecalAnimationInterfaceFactory[0] = JNULL;
 }
 jci_JcDecalAnimationInterfaceFactory: bool;
+jcf_JcDecalAnimationInterfaceFactory: bool;
 jdc_JcDecalAnimationInterfaceFactory: *JDesc;
 jdesc_JcDecalAnimationInterfaceFactory :: () -> *JDesc {
     if jdc_JcDecalAnimationInterfaceFactory return jdc_JcDecalAnimationInterfaceFactory;
@@ -38,13 +39,26 @@ jdisp_JcDecalAnimationInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDecalAnimationInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcDecalAnimationInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDecalAnimationInterfaceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDecalAnimationInterfaceFactory[X_JcDecalAnimationInterfaceFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDecalAnimationInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcDecalAnimationInterfaceFactory {
+        jr_init_failed(jdesc_JcDecalAnimationInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcDecalAnimationInterfaceFactory {
         jci_JcDecalAnimationInterfaceFactory = true;
-        jt1 = s_JcDecalAnimationInterfaceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDecalAnimationInterfaceFactory[X_JcDecalAnimationInterfaceFactory_f_instance] = jt1;
+        jcb_JcDecalAnimationInterfaceFactory();
+        if jxp {
+            jcf_JcDecalAnimationInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

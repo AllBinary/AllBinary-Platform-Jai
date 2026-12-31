@@ -18,6 +18,7 @@ jsd_JcMouseStrings :: () {
     jsv_JcMouseStrings[0] = JNULL;
 }
 jci_JcMouseStrings: bool;
+jcf_JcMouseStrings: bool;
 jdc_JcMouseStrings: *JDesc;
 jdesc_JcMouseStrings :: () -> *JDesc {
     if jdc_JcMouseStrings return jdc_JcMouseStrings;
@@ -55,13 +56,26 @@ jdisp_JcMouseStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMouseStrings_m_jclinit_0 :: () -> JV {
+jcb_JcMouseStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMouseStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMouseStrings[X_JcMouseStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMouseStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcMouseStrings {
+        jr_init_failed(jdesc_JcMouseStrings());
+        return JNULL;
+    }
     if !jci_JcMouseStrings {
         jci_JcMouseStrings = true;
-        jt1 = s_JcMouseStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMouseStrings[X_JcMouseStrings_f_instance] = jt1;
+        jcb_JcMouseStrings();
+        if jxp {
+            jcf_JcMouseStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

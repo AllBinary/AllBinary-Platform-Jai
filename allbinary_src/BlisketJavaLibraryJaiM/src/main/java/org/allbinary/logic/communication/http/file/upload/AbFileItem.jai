@@ -30,6 +30,7 @@ jsv_JcAbFileItem: [1] JV;
 jsd_JcAbFileItem :: () {
 }
 jci_JcAbFileItem: bool;
+jcf_JcAbFileItem: bool;
 jdc_JcAbFileItem: *JDesc;
 jdesc_JcAbFileItem :: () -> *JDesc {
     if jdc_JcAbFileItem return jdc_JcAbFileItem;
@@ -98,9 +99,22 @@ jdisp_JcAbFileItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbFileItem :: () -> JV {
+    return JNULL;
+}
 s_JcAbFileItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbFileItem {
+        jr_init_failed(jdesc_JcAbFileItem());
+        return JNULL;
+    }
     if !jci_JcAbFileItem {
         jci_JcAbFileItem = true;
+        jcb_JcAbFileItem();
+        if jxp {
+            jcf_JcAbFileItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

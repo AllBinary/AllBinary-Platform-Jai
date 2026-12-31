@@ -11,6 +11,7 @@ jsv_JcSpriteIndexedAnimationFactory: [1] JV;
 jsd_JcSpriteIndexedAnimationFactory :: () {
 }
 jci_JcSpriteIndexedAnimationFactory: bool;
+jcf_JcSpriteIndexedAnimationFactory: bool;
 jdc_JcSpriteIndexedAnimationFactory: *JDesc;
 jdesc_JcSpriteIndexedAnimationFactory :: () -> *JDesc {
     if jdc_JcSpriteIndexedAnimationFactory return jdc_JcSpriteIndexedAnimationFactory;
@@ -44,12 +45,25 @@ jdisp_JcSpriteIndexedAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpriteIndexedAnimationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSpriteIndexedAnimationFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpriteIndexedAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpriteIndexedAnimationFactory {
+        jr_init_failed(jdesc_JcSpriteIndexedAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcSpriteIndexedAnimationFactory {
         jci_JcSpriteIndexedAnimationFactory = true;
-        jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpriteIndexedAnimationFactory();
+        if jxp {
+            jcf_JcSpriteIndexedAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

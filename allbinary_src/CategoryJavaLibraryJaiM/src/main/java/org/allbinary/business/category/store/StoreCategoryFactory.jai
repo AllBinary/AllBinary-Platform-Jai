@@ -11,6 +11,7 @@ jsv_JcStoreCategoryFactory: [1] JV;
 jsd_JcStoreCategoryFactory :: () {
 }
 jci_JcStoreCategoryFactory: bool;
+jcf_JcStoreCategoryFactory: bool;
 jdc_JcStoreCategoryFactory: *JDesc;
 jdesc_JcStoreCategoryFactory :: () -> *JDesc {
     if jdc_JcStoreCategoryFactory return jdc_JcStoreCategoryFactory;
@@ -44,12 +45,25 @@ jdisp_JcStoreCategoryFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreCategoryFactory_m_jclinit_0 :: () -> JV {
+jcb_JcStoreCategoryFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCategoryAbstractFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreCategoryFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreCategoryFactory {
+        jr_init_failed(jdesc_JcStoreCategoryFactory());
+        return JNULL;
+    }
     if !jci_JcStoreCategoryFactory {
         jci_JcStoreCategoryFactory = true;
-        jt1 = s_JcCategoryAbstractFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreCategoryFactory();
+        if jxp {
+            jcf_JcStoreCategoryFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

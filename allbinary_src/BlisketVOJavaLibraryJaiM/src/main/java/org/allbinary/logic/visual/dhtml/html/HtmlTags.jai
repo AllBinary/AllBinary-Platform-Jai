@@ -10,6 +10,7 @@ jsv_JcHtmlTags: [1] JV;
 jsd_JcHtmlTags :: () {
 }
 jci_JcHtmlTags: bool;
+jcf_JcHtmlTags: bool;
 jdc_JcHtmlTags: *JDesc;
 jdesc_JcHtmlTags :: () -> *JDesc {
     if jdc_JcHtmlTags return jdc_JcHtmlTags;
@@ -44,9 +45,22 @@ jdisp_JcHtmlTags :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHtmlTags :: () -> JV {
+    return JNULL;
+}
 s_JcHtmlTags_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlTags {
+        jr_init_failed(jdesc_JcHtmlTags());
+        return JNULL;
+    }
     if !jci_JcHtmlTags {
         jci_JcHtmlTags = true;
+        jcb_JcHtmlTags();
+        if jxp {
+            jcf_JcHtmlTags = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

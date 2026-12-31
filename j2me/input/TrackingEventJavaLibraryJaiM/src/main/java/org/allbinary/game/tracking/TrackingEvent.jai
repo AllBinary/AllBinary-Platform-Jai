@@ -12,6 +12,7 @@ jsv_JcTrackingEvent: [1] JV;
 jsd_JcTrackingEvent :: () {
 }
 jci_JcTrackingEvent: bool;
+jcf_JcTrackingEvent: bool;
 jdc_JcTrackingEvent: *JDesc;
 jdesc_JcTrackingEvent :: () -> *JDesc {
     if jdc_JcTrackingEvent return jdc_JcTrackingEvent;
@@ -47,12 +48,25 @@ jdisp_JcTrackingEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTrackingEvent_m_jclinit_0 :: () -> JV {
+jcb_JcTrackingEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTrackingEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcTrackingEvent {
+        jr_init_failed(jdesc_JcTrackingEvent());
+        return JNULL;
+    }
     if !jci_JcTrackingEvent {
         jci_JcTrackingEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTrackingEvent();
+        if jxp {
+            jcf_JcTrackingEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

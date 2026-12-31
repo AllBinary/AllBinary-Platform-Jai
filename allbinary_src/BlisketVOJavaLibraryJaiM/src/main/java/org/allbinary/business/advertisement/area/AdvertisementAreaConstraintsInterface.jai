@@ -7,6 +7,7 @@ jsv_JcAdvertisementAreaConstraintsInterface: [1] JV;
 jsd_JcAdvertisementAreaConstraintsInterface :: () {
 }
 jci_JcAdvertisementAreaConstraintsInterface: bool;
+jcf_JcAdvertisementAreaConstraintsInterface: bool;
 jdc_JcAdvertisementAreaConstraintsInterface: *JDesc;
 jdesc_JcAdvertisementAreaConstraintsInterface :: () -> *JDesc {
     if jdc_JcAdvertisementAreaConstraintsInterface return jdc_JcAdvertisementAreaConstraintsInterface;
@@ -33,9 +34,22 @@ jdisp_JcAdvertisementAreaConstraintsInterface :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvertisementAreaConstraintsInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAdvertisementAreaConstraintsInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementAreaConstraintsInterface {
+        jr_init_failed(jdesc_JcAdvertisementAreaConstraintsInterface());
+        return JNULL;
+    }
     if !jci_JcAdvertisementAreaConstraintsInterface {
         jci_JcAdvertisementAreaConstraintsInterface = true;
+        jcb_JcAdvertisementAreaConstraintsInterface();
+        if jxp {
+            jcf_JcAdvertisementAreaConstraintsInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

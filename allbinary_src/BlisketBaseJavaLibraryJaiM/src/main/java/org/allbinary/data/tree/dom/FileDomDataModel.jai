@@ -8,6 +8,7 @@ jsv_JcFileDomDataModel: [1] JV;
 jsd_JcFileDomDataModel :: () {
 }
 jci_JcFileDomDataModel: bool;
+jcf_JcFileDomDataModel: bool;
 jdc_JcFileDomDataModel: *JDesc;
 jdesc_JcFileDomDataModel :: () -> *JDesc {
     if jdc_JcFileDomDataModel return jdc_JcFileDomDataModel;
@@ -36,9 +37,22 @@ jdisp_JcFileDomDataModel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFileDomDataModel :: () -> JV {
+    return JNULL;
+}
 s_JcFileDomDataModel_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileDomDataModel {
+        jr_init_failed(jdesc_JcFileDomDataModel());
+        return JNULL;
+    }
     if !jci_JcFileDomDataModel {
         jci_JcFileDomDataModel = true;
+        jcb_JcFileDomDataModel();
+        if jxp {
+            jcf_JcFileDomDataModel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

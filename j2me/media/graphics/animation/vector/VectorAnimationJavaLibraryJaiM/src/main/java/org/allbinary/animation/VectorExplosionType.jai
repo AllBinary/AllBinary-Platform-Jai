@@ -6,6 +6,7 @@ jsv_JcVectorExplosionType: [1] JV;
 jsd_JcVectorExplosionType :: () {
 }
 jci_JcVectorExplosionType: bool;
+jcf_JcVectorExplosionType: bool;
 jdc_JcVectorExplosionType: *JDesc;
 jdesc_JcVectorExplosionType :: () -> *JDesc {
     if jdc_JcVectorExplosionType return jdc_JcVectorExplosionType;
@@ -33,9 +34,22 @@ jdisp_JcVectorExplosionType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVectorExplosionType :: () -> JV {
+    return JNULL;
+}
 s_JcVectorExplosionType_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorExplosionType {
+        jr_init_failed(jdesc_JcVectorExplosionType());
+        return JNULL;
+    }
     if !jci_JcVectorExplosionType {
         jci_JcVectorExplosionType = true;
+        jcb_JcVectorExplosionType();
+        if jxp {
+            jcf_JcVectorExplosionType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

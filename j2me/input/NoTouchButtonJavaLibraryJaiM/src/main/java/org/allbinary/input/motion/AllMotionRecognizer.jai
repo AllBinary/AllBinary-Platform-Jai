@@ -15,6 +15,7 @@ jsd_JcAllMotionRecognizer :: () {
     jsv_JcAllMotionRecognizer[0] = jI(0);
 }
 jci_JcAllMotionRecognizer: bool;
+jcf_JcAllMotionRecognizer: bool;
 jdc_JcAllMotionRecognizer: *JDesc;
 jdesc_JcAllMotionRecognizer :: () -> *JDesc {
     if jdc_JcAllMotionRecognizer return jdc_JcAllMotionRecognizer;
@@ -55,10 +56,23 @@ jdisp_JcAllMotionRecognizer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllMotionRecognizer :: () -> JV {
+    jsv_JcAllMotionRecognizer[X_JcAllMotionRecognizer_f_index] = jI(0);
+    return JNULL;
+}
 s_JcAllMotionRecognizer_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllMotionRecognizer {
+        jr_init_failed(jdesc_JcAllMotionRecognizer());
+        return JNULL;
+    }
     if !jci_JcAllMotionRecognizer {
         jci_JcAllMotionRecognizer = true;
-        jsv_JcAllMotionRecognizer[X_JcAllMotionRecognizer_f_index] = jI(0);
+        jcb_JcAllMotionRecognizer();
+        if jxp {
+            jcf_JcAllMotionRecognizer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

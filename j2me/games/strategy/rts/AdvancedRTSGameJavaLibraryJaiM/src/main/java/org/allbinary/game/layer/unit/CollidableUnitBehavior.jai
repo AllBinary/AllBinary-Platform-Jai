@@ -12,6 +12,7 @@ jsv_JcCollidableUnitBehavior: [1] JV;
 jsd_JcCollidableUnitBehavior :: () {
 }
 jci_JcCollidableUnitBehavior: bool;
+jcf_JcCollidableUnitBehavior: bool;
 jdc_JcCollidableUnitBehavior: *JDesc;
 jdesc_JcCollidableUnitBehavior :: () -> *JDesc {
     if jdc_JcCollidableUnitBehavior return jdc_JcCollidableUnitBehavior;
@@ -46,12 +47,25 @@ jdisp_JcCollidableUnitBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableUnitBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableUnitBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollidableRTSBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableUnitBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableUnitBehavior {
+        jr_init_failed(jdesc_JcCollidableUnitBehavior());
+        return JNULL;
+    }
     if !jci_JcCollidableUnitBehavior {
         jci_JcCollidableUnitBehavior = true;
-        jt1 = s_JcCollidableRTSBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableUnitBehavior();
+        if jxp {
+            jcf_JcCollidableUnitBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -439,6 +453,7 @@ jsv_JcCollidableUnitBehavior__SimpleSteeringVisitor: [1] JV;
 jsd_JcCollidableUnitBehavior__SimpleSteeringVisitor :: () {
 }
 jci_JcCollidableUnitBehavior__SimpleSteeringVisitor: bool;
+jcf_JcCollidableUnitBehavior__SimpleSteeringVisitor: bool;
 jdc_JcCollidableUnitBehavior__SimpleSteeringVisitor: *JDesc;
 jdesc_JcCollidableUnitBehavior__SimpleSteeringVisitor :: () -> *JDesc {
     if jdc_JcCollidableUnitBehavior__SimpleSteeringVisitor return jdc_JcCollidableUnitBehavior__SimpleSteeringVisitor;
@@ -468,12 +483,25 @@ jdisp_JcCollidableUnitBehavior__SimpleSteeringVisitor :: (s: s32, jthis: JV, a: 
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableUnitBehavior__SimpleSteeringVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSteeringVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableUnitBehavior__SimpleSteeringVisitor {
+        jr_init_failed(jdesc_JcCollidableUnitBehavior__SimpleSteeringVisitor());
+        return JNULL;
+    }
     if !jci_JcCollidableUnitBehavior__SimpleSteeringVisitor {
         jci_JcCollidableUnitBehavior__SimpleSteeringVisitor = true;
-        jt1 = s_JcSteeringVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableUnitBehavior__SimpleSteeringVisitor();
+        if jxp {
+            jcf_JcCollidableUnitBehavior__SimpleSteeringVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

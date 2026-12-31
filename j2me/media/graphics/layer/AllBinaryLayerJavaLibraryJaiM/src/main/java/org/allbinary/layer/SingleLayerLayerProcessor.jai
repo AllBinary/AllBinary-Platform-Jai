@@ -7,6 +7,7 @@ jsv_JcSingleLayerLayerProcessor: [1] JV;
 jsd_JcSingleLayerLayerProcessor :: () {
 }
 jci_JcSingleLayerLayerProcessor: bool;
+jcf_JcSingleLayerLayerProcessor: bool;
 jdc_JcSingleLayerLayerProcessor: *JDesc;
 jdesc_JcSingleLayerLayerProcessor :: () -> *JDesc {
     if jdc_JcSingleLayerLayerProcessor return jdc_JcSingleLayerLayerProcessor;
@@ -36,12 +37,25 @@ jdisp_JcSingleLayerLayerProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSingleLayerLayerProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSingleLayerLayerProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSingleLayerLayerProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSingleLayerLayerProcessor {
+        jr_init_failed(jdesc_JcSingleLayerLayerProcessor());
+        return JNULL;
+    }
     if !jci_JcSingleLayerLayerProcessor {
         jci_JcSingleLayerLayerProcessor = true;
-        jt1 = s_JcLayerProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSingleLayerLayerProcessor();
+        if jxp {
+            jcf_JcSingleLayerLayerProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

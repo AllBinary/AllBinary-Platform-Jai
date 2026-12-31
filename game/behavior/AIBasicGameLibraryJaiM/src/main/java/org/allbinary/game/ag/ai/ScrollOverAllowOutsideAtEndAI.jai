@@ -7,6 +7,7 @@ jsv_JcScrollOverAllowOutsideAtEndAI: [1] JV;
 jsd_JcScrollOverAllowOutsideAtEndAI :: () {
 }
 jci_JcScrollOverAllowOutsideAtEndAI: bool;
+jcf_JcScrollOverAllowOutsideAtEndAI: bool;
 jdc_JcScrollOverAllowOutsideAtEndAI: *JDesc;
 jdesc_JcScrollOverAllowOutsideAtEndAI :: () -> *JDesc {
     if jdc_JcScrollOverAllowOutsideAtEndAI return jdc_JcScrollOverAllowOutsideAtEndAI;
@@ -33,12 +34,25 @@ jdisp_JcScrollOverAllowOutsideAtEndAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollOverAllowOutsideAtEndAI_m_jclinit_0 :: () -> JV {
+jcb_JcScrollOverAllowOutsideAtEndAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollOverAllowOutsideAtEndAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollOverAllowOutsideAtEndAI {
+        jr_init_failed(jdesc_JcScrollOverAllowOutsideAtEndAI());
+        return JNULL;
+    }
     if !jci_JcScrollOverAllowOutsideAtEndAI {
         jci_JcScrollOverAllowOutsideAtEndAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollOverAllowOutsideAtEndAI();
+        if jxp {
+            jcf_JcScrollOverAllowOutsideAtEndAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

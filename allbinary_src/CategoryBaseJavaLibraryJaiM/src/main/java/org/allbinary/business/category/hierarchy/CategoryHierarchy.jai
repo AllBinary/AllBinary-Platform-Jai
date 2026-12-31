@@ -19,6 +19,7 @@ jsv_JcCategoryHierarchy: [1] JV;
 jsd_JcCategoryHierarchy :: () {
 }
 jci_JcCategoryHierarchy: bool;
+jcf_JcCategoryHierarchy: bool;
 jdc_JcCategoryHierarchy: *JDesc;
 jdesc_JcCategoryHierarchy :: () -> *JDesc {
     if jdc_JcCategoryHierarchy return jdc_JcCategoryHierarchy;
@@ -67,9 +68,22 @@ jdisp_JcCategoryHierarchy :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryHierarchy :: () -> JV {
+    return JNULL;
+}
 s_JcCategoryHierarchy_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryHierarchy {
+        jr_init_failed(jdesc_JcCategoryHierarchy());
+        return JNULL;
+    }
     if !jci_JcCategoryHierarchy {
         jci_JcCategoryHierarchy = true;
+        jcb_JcCategoryHierarchy();
+        if jxp {
+            jcf_JcCategoryHierarchy = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

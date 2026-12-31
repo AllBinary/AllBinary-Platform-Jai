@@ -7,6 +7,7 @@ jsv_JcWindowsOS: [1] JV;
 jsd_JcWindowsOS :: () {
 }
 jci_JcWindowsOS: bool;
+jcf_JcWindowsOS: bool;
 jdc_JcWindowsOS: *JDesc;
 jdesc_JcWindowsOS :: () -> *JDesc {
     if jdc_JcWindowsOS return jdc_JcWindowsOS;
@@ -36,12 +37,25 @@ jdisp_JcWindowsOS :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWindowsOS_m_jclinit_0 :: () -> JV {
+jcb_JcWindowsOS :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGenericOperatingSystem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWindowsOS_m_jclinit_0 :: () -> JV {
+    if jcf_JcWindowsOS {
+        jr_init_failed(jdesc_JcWindowsOS());
+        return JNULL;
+    }
     if !jci_JcWindowsOS {
         jci_JcWindowsOS = true;
-        jt1 = s_JcGenericOperatingSystem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWindowsOS();
+        if jxp {
+            jcf_JcWindowsOS = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -24,6 +24,7 @@ jsd_JcArrayUtil :: () {
     jsv_JcArrayUtil[0] = JNULL;
 }
 jci_JcArrayUtil: bool;
+jcf_JcArrayUtil: bool;
 jdc_JcArrayUtil: *JDesc;
 jdesc_JcArrayUtil :: () -> *JDesc {
     if jdc_JcArrayUtil return jdc_JcArrayUtil;
@@ -82,13 +83,26 @@ jdisp_JcArrayUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcArrayUtil_m_jclinit_0 :: () -> JV {
+jcb_JcArrayUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcArrayUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcArrayUtil[X_JcArrayUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcArrayUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcArrayUtil {
+        jr_init_failed(jdesc_JcArrayUtil());
+        return JNULL;
+    }
     if !jci_JcArrayUtil {
         jci_JcArrayUtil = true;
-        jt1 = s_JcArrayUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcArrayUtil[X_JcArrayUtil_f_instance] = jt1;
+        jcb_JcArrayUtil();
+        if jxp {
+            jcf_JcArrayUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

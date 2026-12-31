@@ -11,6 +11,7 @@ jsd_JcGameNotificationEventHandler :: () {
     jsv_JcGameNotificationEventHandler[0] = JNULL;
 }
 jci_JcGameNotificationEventHandler: bool;
+jcf_JcGameNotificationEventHandler: bool;
 jdc_JcGameNotificationEventHandler: *JDesc;
 jdesc_JcGameNotificationEventHandler :: () -> *JDesc {
     if jdc_JcGameNotificationEventHandler return jdc_JcGameNotificationEventHandler;
@@ -43,15 +44,28 @@ jdisp_JcGameNotificationEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameNotificationEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcGameNotificationEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcGameNotificationEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameNotificationEventHandler[X_JcGameNotificationEventHandler_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameNotificationEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameNotificationEventHandler {
+        jr_init_failed(jdesc_JcGameNotificationEventHandler());
+        return JNULL;
+    }
     if !jci_JcGameNotificationEventHandler {
         jci_JcGameNotificationEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcGameNotificationEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameNotificationEventHandler[X_JcGameNotificationEventHandler_f_instance] = jt1;
+        jcb_JcGameNotificationEventHandler();
+        if jxp {
+            jcf_JcGameNotificationEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -79,6 +93,8 @@ i_JcGameNotificationEventHandler_m_jm__removeAllListeners_0 :: (jthis: JV) -> JV
     v_l__list: JV;
     jt1, jt2: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jss_JcNullEventListener();
     if jxp return JNULL;
     jt1 = jsv_JcNullEventListener[X_JcNullEventListener_f_NULL__EVENT__LISTENER];

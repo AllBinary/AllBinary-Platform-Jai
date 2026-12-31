@@ -20,6 +20,7 @@ jsv_JcBasicPaymentType: [1] JV;
 jsd_JcBasicPaymentType :: () {
 }
 jci_JcBasicPaymentType: bool;
+jcf_JcBasicPaymentType: bool;
 jdc_JcBasicPaymentType: *JDesc;
 jdesc_JcBasicPaymentType :: () -> *JDesc {
     if jdc_JcBasicPaymentType return jdc_JcBasicPaymentType;
@@ -68,9 +69,22 @@ jdisp_JcBasicPaymentType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicPaymentType :: () -> JV {
+    return JNULL;
+}
 s_JcBasicPaymentType_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicPaymentType {
+        jr_init_failed(jdesc_JcBasicPaymentType());
+        return JNULL;
+    }
     if !jci_JcBasicPaymentType {
         jci_JcBasicPaymentType = true;
+        jcb_JcBasicPaymentType();
+        if jxp {
+            jcf_JcBasicPaymentType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcInventoryHelperFactory: [1] JV;
 jsd_JcInventoryHelperFactory :: () {
 }
 jci_JcInventoryHelperFactory: bool;
+jcf_JcInventoryHelperFactory: bool;
 jdc_JcInventoryHelperFactory: *JDesc;
 jdesc_JcInventoryHelperFactory :: () -> *JDesc {
     if jdc_JcInventoryHelperFactory return jdc_JcInventoryHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcInventoryHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventoryHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcInventoryHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInventoryHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryHelperFactory {
+        jr_init_failed(jdesc_JcInventoryHelperFactory());
+        return JNULL;
+    }
     if !jci_JcInventoryHelperFactory {
         jci_JcInventoryHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInventoryHelperFactory();
+        if jxp {
+            jcf_JcInventoryHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

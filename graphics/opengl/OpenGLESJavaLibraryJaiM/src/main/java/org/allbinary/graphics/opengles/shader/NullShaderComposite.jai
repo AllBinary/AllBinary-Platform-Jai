@@ -8,6 +8,7 @@ jsd_JcNullShaderComposite :: () {
     jsv_JcNullShaderComposite[0] = JNULL;
 }
 jci_JcNullShaderComposite: bool;
+jcf_JcNullShaderComposite: bool;
 jdc_JcNullShaderComposite: *JDesc;
 jdesc_JcNullShaderComposite :: () -> *JDesc {
     if jdc_JcNullShaderComposite return jdc_JcNullShaderComposite;
@@ -32,40 +33,53 @@ jdisp_JcNullShaderComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullShaderComposite_m_jclinit_0 :: () -> JV {
+jcb_JcNullShaderComposite :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12: JV;
+    jt1 = s_JcShaderComposite_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcOpenGLCapabilities_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__VERSION__2__0);
+    if jxp return JNULL;
+    jt3 = s_JcShader_m_jnew_0();
+    if jxp return JNULL;
+    jt4 = s_JcShader_m_jnew_0();
+    if jxp return JNULL;
+    jt5 = jr_arr(JV.[jt3, jt4]);
+    jt6 = s_JcCompositeShaderUpdater_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt7 = s_JcShaderInitializer_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt8 = s_JcModelViewProjection_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt9 = s_JcNullOpenGLProcessorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt10 = s_JcNullOpenGLProcessorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt11 = s_JcNullOpenGLProcessorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    s_JcNullShaderComposite_m_jclinit_0();
+    if jxp return JNULL;
+    jt12 = jr_alloc(jdesc_JcAnon__org__allbinary__graphics__opengles__shader__NullShaderComposite__1(), false);
+    jr_setf(jt12, Q_jcap, jr_caps(JV.[]));
+    i_JcNullShaderComposite_m_jinit__JcNullShaderComposite_8(jt12, jt2, jt5, jt6, jt7, jt8, jt9, jt10, jt11);
+    if jxp return JNULL;
+    jsv_JcNullShaderComposite[X_JcNullShaderComposite_f_instance] = jt12;
+    return JNULL;
+}
+s_JcNullShaderComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullShaderComposite {
+        jr_init_failed(jdesc_JcNullShaderComposite());
+        return JNULL;
+    }
     if !jci_JcNullShaderComposite {
         jci_JcNullShaderComposite = true;
-        jt1 = s_JcShaderComposite_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcOpenGLCapabilities_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__VERSION__2__0);
-        if jxp return JNULL;
-        jt3 = s_JcShader_m_jnew_0();
-        if jxp return JNULL;
-        jt4 = s_JcShader_m_jnew_0();
-        if jxp return JNULL;
-        jt5 = jr_arr(JV.[jt3, jt4]);
-        jt6 = s_JcCompositeShaderUpdater_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt7 = s_JcShaderInitializer_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt8 = s_JcModelViewProjection_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt9 = s_JcNullOpenGLProcessorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt10 = s_JcNullOpenGLProcessorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt11 = s_JcNullOpenGLProcessorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        s_JcNullShaderComposite_m_jclinit_0();
-        if jxp return JNULL;
-        jt12 = jr_alloc(jdesc_JcAnon__org__allbinary__graphics__opengles__shader__NullShaderComposite__1(), false);
-        jr_setf(jt12, Q_jcap, jr_caps(JV.[]));
-        i_JcNullShaderComposite_m_jinit__JcNullShaderComposite_8(jt12, jt2, jt5, jt6, jt7, jt8, jt9, jt10, jt11);
-        if jxp return JNULL;
-        jsv_JcNullShaderComposite[X_JcNullShaderComposite_f_instance] = jt12;
+        jcb_JcNullShaderComposite();
+        if jxp {
+            jcf_JcNullShaderComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -18,6 +18,7 @@ jsd_JcUpGameKeyEventHandlerBase :: () {
     jsv_JcUpGameKeyEventHandlerBase[1] = JNULL;
 }
 jci_JcUpGameKeyEventHandlerBase: bool;
+jcf_JcUpGameKeyEventHandlerBase: bool;
 jdc_JcUpGameKeyEventHandlerBase: *JDesc;
 jdesc_JcUpGameKeyEventHandlerBase :: () -> *JDesc {
     if jdc_JcUpGameKeyEventHandlerBase return jdc_JcUpGameKeyEventHandlerBase;
@@ -60,14 +61,27 @@ jdisp_JcUpGameKeyEventHandlerBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpGameKeyEventHandlerBase_m_jclinit_0 :: () -> JV {
+jcb_JcUpGameKeyEventHandlerBase :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcUpGameKeyEventHandlerBase[X_JcUpGameKeyEventHandlerBase_f_TOTAL__LISTENERS] = jr_s(" Total PlayerGameInput Listeners: ");
+    jsv_JcUpGameKeyEventHandlerBase[X_JcUpGameKeyEventHandlerBase_f_LISTENER__LABEL] = jr_s(" PlayerGameInput Listener: ");
+    return JNULL;
+}
+s_JcUpGameKeyEventHandlerBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpGameKeyEventHandlerBase {
+        jr_init_failed(jdesc_JcUpGameKeyEventHandlerBase());
+        return JNULL;
+    }
     if !jci_JcUpGameKeyEventHandlerBase {
         jci_JcUpGameKeyEventHandlerBase = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcUpGameKeyEventHandlerBase[X_JcUpGameKeyEventHandlerBase_f_TOTAL__LISTENERS] = jr_s(" Total PlayerGameInput Listeners: ");
-        jsv_JcUpGameKeyEventHandlerBase[X_JcUpGameKeyEventHandlerBase_f_LISTENER__LABEL] = jr_s(" PlayerGameInput Listener: ");
+        jcb_JcUpGameKeyEventHandlerBase();
+        if jxp {
+            jcf_JcUpGameKeyEventHandlerBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -131,6 +145,8 @@ i_JcUpGameKeyEventHandlerBase_m_jm__removeListenerSingleThreaded_1 :: (jthis: JV
 i_JcUpGameKeyEventHandlerBase_m_jm__removeListener_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__eventListenerInterface: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__list);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__remove_1, JV.[v_l__eventListenerInterface]);

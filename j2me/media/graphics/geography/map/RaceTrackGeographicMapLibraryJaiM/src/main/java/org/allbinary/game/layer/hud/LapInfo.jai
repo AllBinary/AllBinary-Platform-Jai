@@ -15,6 +15,7 @@ jsd_JcLapInfo :: () {
     jsv_JcLapInfo[0] = JNULL;
 }
 jci_JcLapInfo: bool;
+jcf_JcLapInfo: bool;
 jdc_JcLapInfo: *JDesc;
 jdesc_JcLapInfo :: () -> *JDesc {
     if jdc_JcLapInfo return jdc_JcLapInfo;
@@ -51,15 +52,28 @@ jdisp_JcLapInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLapInfo_m_jclinit_0 :: () -> JV {
+jcb_JcLapInfo :: () -> JV {
     jt1, jt2: JV;
+    jt1 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt2 = s_JcLapInfo_m_jnew_1(jt1);
+    if jxp return JNULL;
+    jsv_JcLapInfo[X_JcLapInfo_f_NULL__LAP__INFO] = jt2;
+    return JNULL;
+}
+s_JcLapInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcLapInfo {
+        jr_init_failed(jdesc_JcLapInfo());
+        return JNULL;
+    }
     if !jci_JcLapInfo {
         jci_JcLapInfo = true;
-        jt1 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt2 = s_JcLapInfo_m_jnew_1(jt1);
-        if jxp return JNULL;
-        jsv_JcLapInfo[X_JcLapInfo_f_NULL__LAP__INFO] = jt2;
+        jcb_JcLapInfo();
+        if jxp {
+            jcf_JcLapInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

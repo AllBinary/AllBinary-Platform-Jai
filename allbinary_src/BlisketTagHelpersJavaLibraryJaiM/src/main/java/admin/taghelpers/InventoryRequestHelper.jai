@@ -13,6 +13,7 @@ jsv_JcInventoryRequestHelper: [1] JV;
 jsd_JcInventoryRequestHelper :: () {
 }
 jci_JcInventoryRequestHelper: bool;
+jcf_JcInventoryRequestHelper: bool;
 jdc_JcInventoryRequestHelper: *JDesc;
 jdesc_JcInventoryRequestHelper :: () -> *JDesc {
     if jdc_JcInventoryRequestHelper return jdc_JcInventoryRequestHelper;
@@ -48,12 +49,25 @@ jdisp_JcInventoryRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventoryRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcInventoryRequestHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifyTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInventoryRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryRequestHelper {
+        jr_init_failed(jdesc_JcInventoryRequestHelper());
+        return JNULL;
+    }
     if !jci_JcInventoryRequestHelper {
         jci_JcInventoryRequestHelper = true;
-        jt1 = s_JcModifyTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInventoryRequestHelper();
+        if jxp {
+            jcf_JcInventoryRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

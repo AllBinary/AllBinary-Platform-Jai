@@ -28,6 +28,7 @@ jsd_JcOpenGLUtil :: () {
     jsv_JcOpenGLUtil[0] = JNULL;
 }
 jci_JcOpenGLUtil: bool;
+jcf_JcOpenGLUtil: bool;
 jdc_JcOpenGLUtil: *JDesc;
 jdesc_JcOpenGLUtil :: () -> *JDesc {
     if jdc_JcOpenGLUtil return jdc_JcOpenGLUtil;
@@ -83,13 +84,26 @@ jdisp_JcOpenGLUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLUtil_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLUtil[X_JcOpenGLUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLUtil {
+        jr_init_failed(jdesc_JcOpenGLUtil());
+        return JNULL;
+    }
     if !jci_JcOpenGLUtil {
         jci_JcOpenGLUtil = true;
-        jt1 = s_JcOpenGLUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLUtil[X_JcOpenGLUtil_f_instance] = jt1;
+        jcb_JcOpenGLUtil();
+        if jxp {
+            jcf_JcOpenGLUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

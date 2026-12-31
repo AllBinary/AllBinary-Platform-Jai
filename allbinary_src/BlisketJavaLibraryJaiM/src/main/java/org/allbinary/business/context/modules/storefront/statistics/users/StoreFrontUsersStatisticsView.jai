@@ -8,6 +8,7 @@ jsv_JcStoreFrontUsersStatisticsView: [1] JV;
 jsd_JcStoreFrontUsersStatisticsView :: () {
 }
 jci_JcStoreFrontUsersStatisticsView: bool;
+jcf_JcStoreFrontUsersStatisticsView: bool;
 jdc_JcStoreFrontUsersStatisticsView: *JDesc;
 jdesc_JcStoreFrontUsersStatisticsView :: () -> *JDesc {
     if jdc_JcStoreFrontUsersStatisticsView return jdc_JcStoreFrontUsersStatisticsView;
@@ -36,9 +37,22 @@ jdisp_JcStoreFrontUsersStatisticsView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStoreFrontUsersStatisticsView :: () -> JV {
+    return JNULL;
+}
 s_JcStoreFrontUsersStatisticsView_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontUsersStatisticsView {
+        jr_init_failed(jdesc_JcStoreFrontUsersStatisticsView());
+        return JNULL;
+    }
     if !jci_JcStoreFrontUsersStatisticsView {
         jci_JcStoreFrontUsersStatisticsView = true;
+        jcb_JcStoreFrontUsersStatisticsView();
+        if jxp {
+            jcf_JcStoreFrontUsersStatisticsView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcOrderHistoryHelperFactory :: () {
     jsv_JcOrderHistoryHelperFactory[1] = JNULL;
 }
 jci_JcOrderHistoryHelperFactory: bool;
+jcf_JcOrderHistoryHelperFactory: bool;
 jdc_JcOrderHistoryHelperFactory: *JDesc;
 jdesc_JcOrderHistoryHelperFactory :: () -> *JDesc {
     if jdc_JcOrderHistoryHelperFactory return jdc_JcOrderHistoryHelperFactory;
@@ -37,11 +38,24 @@ jdisp_JcOrderHistoryHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrderHistoryHelperFactory :: () -> JV {
+    jsv_JcOrderHistoryHelperFactory[X_JcOrderHistoryHelperFactory_f_CLASSNAME] = jr_s("taghelpers.OrderHistoryHelper");
+    jsv_JcOrderHistoryHelperFactory[X_JcOrderHistoryHelperFactory_f_FACTORYNAME] = jr_s("taghelpers.OrderHistoryHelperFactory");
+    return JNULL;
+}
 s_JcOrderHistoryHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderHistoryHelperFactory {
+        jr_init_failed(jdesc_JcOrderHistoryHelperFactory());
+        return JNULL;
+    }
     if !jci_JcOrderHistoryHelperFactory {
         jci_JcOrderHistoryHelperFactory = true;
-        jsv_JcOrderHistoryHelperFactory[X_JcOrderHistoryHelperFactory_f_CLASSNAME] = jr_s("taghelpers.OrderHistoryHelper");
-        jsv_JcOrderHistoryHelperFactory[X_JcOrderHistoryHelperFactory_f_FACTORYNAME] = jr_s("taghelpers.OrderHistoryHelperFactory");
+        jcb_JcOrderHistoryHelperFactory();
+        if jxp {
+            jcf_JcOrderHistoryHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

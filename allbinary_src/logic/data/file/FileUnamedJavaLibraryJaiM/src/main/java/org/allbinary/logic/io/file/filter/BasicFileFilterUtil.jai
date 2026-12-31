@@ -6,6 +6,7 @@ jsv_JcBasicFileFilterUtil: [1] JV;
 jsd_JcBasicFileFilterUtil :: () {
 }
 jci_JcBasicFileFilterUtil: bool;
+jcf_JcBasicFileFilterUtil: bool;
 jdc_JcBasicFileFilterUtil: *JDesc;
 jdesc_JcBasicFileFilterUtil :: () -> *JDesc {
     if jdc_JcBasicFileFilterUtil return jdc_JcBasicFileFilterUtil;
@@ -33,9 +34,22 @@ jdisp_JcBasicFileFilterUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicFileFilterUtil :: () -> JV {
+    return JNULL;
+}
 s_JcBasicFileFilterUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicFileFilterUtil {
+        jr_init_failed(jdesc_JcBasicFileFilterUtil());
+        return JNULL;
+    }
     if !jci_JcBasicFileFilterUtil {
         jci_JcBasicFileFilterUtil = true;
+        jcb_JcBasicFileFilterUtil();
+        if jxp {
+            jcf_JcBasicFileFilterUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

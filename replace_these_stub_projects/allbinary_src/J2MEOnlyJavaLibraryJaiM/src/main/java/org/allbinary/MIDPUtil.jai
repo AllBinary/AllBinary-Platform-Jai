@@ -13,6 +13,7 @@ jsd_JcMIDPUtil :: () {
     jsv_JcMIDPUtil[0] = JNULL;
 }
 jci_JcMIDPUtil: bool;
+jcf_JcMIDPUtil: bool;
 jdc_JcMIDPUtil: *JDesc;
 jdesc_JcMIDPUtil :: () -> *JDesc {
     if jdc_JcMIDPUtil return jdc_JcMIDPUtil;
@@ -50,13 +51,26 @@ jdisp_JcMIDPUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMIDPUtil_m_jclinit_0 :: () -> JV {
+jcb_JcMIDPUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMIDPUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMIDPUtil[X_JcMIDPUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMIDPUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcMIDPUtil {
+        jr_init_failed(jdesc_JcMIDPUtil());
+        return JNULL;
+    }
     if !jci_JcMIDPUtil {
         jci_JcMIDPUtil = true;
-        jt1 = s_JcMIDPUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMIDPUtil[X_JcMIDPUtil_f_instance] = jt1;
+        jcb_JcMIDPUtil();
+        if jxp {
+            jcf_JcMIDPUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

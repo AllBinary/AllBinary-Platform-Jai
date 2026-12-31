@@ -8,6 +8,7 @@ jsv_JcWorkFlowRequestHelperFactory: [1] JV;
 jsd_JcWorkFlowRequestHelperFactory :: () {
 }
 jci_JcWorkFlowRequestHelperFactory: bool;
+jcf_JcWorkFlowRequestHelperFactory: bool;
 jdc_JcWorkFlowRequestHelperFactory: *JDesc;
 jdesc_JcWorkFlowRequestHelperFactory :: () -> *JDesc {
     if jdc_JcWorkFlowRequestHelperFactory return jdc_JcWorkFlowRequestHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcWorkFlowRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkFlowRequestHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcWorkFlowRequestHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWorkFlowRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowRequestHelperFactory {
+        jr_init_failed(jdesc_JcWorkFlowRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcWorkFlowRequestHelperFactory {
         jci_JcWorkFlowRequestHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWorkFlowRequestHelperFactory();
+        if jxp {
+            jcf_JcWorkFlowRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

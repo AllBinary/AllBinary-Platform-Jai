@@ -8,6 +8,7 @@ jsv_JcTextItemNumberVisitor: [1] JV;
 jsd_JcTextItemNumberVisitor :: () {
 }
 jci_JcTextItemNumberVisitor: bool;
+jcf_JcTextItemNumberVisitor: bool;
 jdc_JcTextItemNumberVisitor: *JDesc;
 jdesc_JcTextItemNumberVisitor :: () -> *JDesc {
     if jdc_JcTextItemNumberVisitor return jdc_JcTextItemNumberVisitor;
@@ -38,12 +39,25 @@ jdisp_JcTextItemNumberVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTextItemNumberVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcTextItemNumberVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTextItemNumberVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcTextItemNumberVisitor {
+        jr_init_failed(jdesc_JcTextItemNumberVisitor());
+        return JNULL;
+    }
     if !jci_JcTextItemNumberVisitor {
         jci_JcTextItemNumberVisitor = true;
-        jt1 = s_JcVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTextItemNumberVisitor();
+        if jxp {
+            jcf_JcTextItemNumberVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

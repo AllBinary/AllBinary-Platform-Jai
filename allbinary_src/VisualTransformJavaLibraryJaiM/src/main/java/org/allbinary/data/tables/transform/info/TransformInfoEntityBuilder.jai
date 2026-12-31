@@ -6,6 +6,7 @@ jsv_JcTransformInfoEntityBuilder: [1] JV;
 jsd_JcTransformInfoEntityBuilder :: () {
 }
 jci_JcTransformInfoEntityBuilder: bool;
+jcf_JcTransformInfoEntityBuilder: bool;
 jdc_JcTransformInfoEntityBuilder: *JDesc;
 jdesc_JcTransformInfoEntityBuilder :: () -> *JDesc {
     if jdc_JcTransformInfoEntityBuilder return jdc_JcTransformInfoEntityBuilder;
@@ -33,9 +34,22 @@ jdisp_JcTransformInfoEntityBuilder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformInfoEntityBuilder :: () -> JV {
+    return JNULL;
+}
 s_JcTransformInfoEntityBuilder_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoEntityBuilder {
+        jr_init_failed(jdesc_JcTransformInfoEntityBuilder());
+        return JNULL;
+    }
     if !jci_JcTransformInfoEntityBuilder {
         jci_JcTransformInfoEntityBuilder = true;
+        jcb_JcTransformInfoEntityBuilder();
+        if jxp {
+            jcf_JcTransformInfoEntityBuilder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

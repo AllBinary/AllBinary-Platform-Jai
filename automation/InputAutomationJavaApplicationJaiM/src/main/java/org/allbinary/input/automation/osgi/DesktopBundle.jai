@@ -10,6 +10,7 @@ jsd_JcDesktopBundle :: () {
     jsv_JcDesktopBundle[0] = JNULL;
 }
 jci_JcDesktopBundle: bool;
+jcf_JcDesktopBundle: bool;
 jdc_JcDesktopBundle: *JDesc;
 jdesc_JcDesktopBundle :: () -> *JDesc {
     if jdc_JcDesktopBundle return jdc_JcDesktopBundle;
@@ -40,10 +41,23 @@ jdisp_JcDesktopBundle :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDesktopBundle :: () -> JV {
+    jsv_JcDesktopBundle[X_JcDesktopBundle_f_DESKTOP__SYMBOLIC__NAME] = jr_s("org.knopflerfish.bundle.desktop");
+    return JNULL;
+}
 s_JcDesktopBundle_m_jclinit_0 :: () -> JV {
+    if jcf_JcDesktopBundle {
+        jr_init_failed(jdesc_JcDesktopBundle());
+        return JNULL;
+    }
     if !jci_JcDesktopBundle {
         jci_JcDesktopBundle = true;
-        jsv_JcDesktopBundle[X_JcDesktopBundle_f_DESKTOP__SYMBOLIC__NAME] = jr_s("org.knopflerfish.bundle.desktop");
+        jcb_JcDesktopBundle();
+        if jxp {
+            jcf_JcDesktopBundle = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

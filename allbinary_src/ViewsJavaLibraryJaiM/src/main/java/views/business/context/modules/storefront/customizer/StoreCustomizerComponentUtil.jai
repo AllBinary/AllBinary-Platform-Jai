@@ -11,6 +11,7 @@ jsd_JcStoreCustomizerComponentUtil :: () {
     jsv_JcStoreCustomizerComponentUtil[0] = JNULL;
 }
 jci_JcStoreCustomizerComponentUtil: bool;
+jcf_JcStoreCustomizerComponentUtil: bool;
 jdc_JcStoreCustomizerComponentUtil: *JDesc;
 jdesc_JcStoreCustomizerComponentUtil :: () -> *JDesc {
     if jdc_JcStoreCustomizerComponentUtil return jdc_JcStoreCustomizerComponentUtil;
@@ -43,13 +44,26 @@ jdisp_JcStoreCustomizerComponentUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreCustomizerComponentUtil_m_jclinit_0 :: () -> JV {
+jcb_JcStoreCustomizerComponentUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreCustomizerComponentUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStoreCustomizerComponentUtil[X_JcStoreCustomizerComponentUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStoreCustomizerComponentUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreCustomizerComponentUtil {
+        jr_init_failed(jdesc_JcStoreCustomizerComponentUtil());
+        return JNULL;
+    }
     if !jci_JcStoreCustomizerComponentUtil {
         jci_JcStoreCustomizerComponentUtil = true;
-        jt1 = s_JcStoreCustomizerComponentUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStoreCustomizerComponentUtil[X_JcStoreCustomizerComponentUtil_f_instance] = jt1;
+        jcb_JcStoreCustomizerComponentUtil();
+        if jxp {
+            jcf_JcStoreCustomizerComponentUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

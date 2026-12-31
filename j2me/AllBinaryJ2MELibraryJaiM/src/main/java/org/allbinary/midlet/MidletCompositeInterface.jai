@@ -8,6 +8,7 @@ jsv_JcMidletCompositeInterface: [1] JV;
 jsd_JcMidletCompositeInterface :: () {
 }
 jci_JcMidletCompositeInterface: bool;
+jcf_JcMidletCompositeInterface: bool;
 jdc_JcMidletCompositeInterface: *JDesc;
 jdesc_JcMidletCompositeInterface :: () -> *JDesc {
     if jdc_JcMidletCompositeInterface return jdc_JcMidletCompositeInterface;
@@ -36,9 +37,22 @@ jdisp_JcMidletCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMidletCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcMidletCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcMidletCompositeInterface {
+        jr_init_failed(jdesc_JcMidletCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcMidletCompositeInterface {
         jci_JcMidletCompositeInterface = true;
+        jcb_JcMidletCompositeInterface();
+        if jxp {
+            jcf_JcMidletCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

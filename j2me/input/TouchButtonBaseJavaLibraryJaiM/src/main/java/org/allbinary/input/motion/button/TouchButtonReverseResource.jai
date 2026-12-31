@@ -8,6 +8,7 @@ jsd_JcTouchButtonReverseResource :: () {
     jsv_JcTouchButtonReverseResource[0] = JNULL;
 }
 jci_JcTouchButtonReverseResource: bool;
+jcf_JcTouchButtonReverseResource: bool;
 jdc_JcTouchButtonReverseResource: *JDesc;
 jdesc_JcTouchButtonReverseResource :: () -> *JDesc {
     if jdc_JcTouchButtonReverseResource return jdc_JcTouchButtonReverseResource;
@@ -35,15 +36,28 @@ jdisp_JcTouchButtonReverseResource :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonReverseResource_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonReverseResource :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTouchButtonResource_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTouchButtonReverseResource_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTouchButtonReverseResource[X_JcTouchButtonReverseResource_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTouchButtonReverseResource_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonReverseResource {
+        jr_init_failed(jdesc_JcTouchButtonReverseResource());
+        return JNULL;
+    }
     if !jci_JcTouchButtonReverseResource {
         jci_JcTouchButtonReverseResource = true;
-        jt1 = s_JcTouchButtonResource_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTouchButtonReverseResource_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTouchButtonReverseResource[X_JcTouchButtonReverseResource_f_instance] = jt1;
+        jcb_JcTouchButtonReverseResource();
+        if jxp {
+            jcf_JcTouchButtonReverseResource = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

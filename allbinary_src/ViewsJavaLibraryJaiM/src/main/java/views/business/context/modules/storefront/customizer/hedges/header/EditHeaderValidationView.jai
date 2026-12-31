@@ -12,6 +12,7 @@ jsv_JcEditHeaderValidationView: [1] JV;
 jsd_JcEditHeaderValidationView :: () {
 }
 jci_JcEditHeaderValidationView: bool;
+jcf_JcEditHeaderValidationView: bool;
 jdc_JcEditHeaderValidationView: *JDesc;
 jdesc_JcEditHeaderValidationView :: () -> *JDesc {
     if jdc_JcEditHeaderValidationView return jdc_JcEditHeaderValidationView;
@@ -48,12 +49,25 @@ jdisp_JcEditHeaderValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEditHeaderValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcEditHeaderValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTopBarView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEditHeaderValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcEditHeaderValidationView {
+        jr_init_failed(jdesc_JcEditHeaderValidationView());
+        return JNULL;
+    }
     if !jci_JcEditHeaderValidationView {
         jci_JcEditHeaderValidationView = true;
-        jt1 = s_JcTopBarView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEditHeaderValidationView();
+        if jxp {
+            jcf_JcEditHeaderValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

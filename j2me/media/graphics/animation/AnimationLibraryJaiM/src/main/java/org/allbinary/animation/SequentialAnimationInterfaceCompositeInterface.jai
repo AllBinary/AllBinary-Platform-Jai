@@ -5,6 +5,7 @@ jsv_JcSequentialAnimationInterfaceCompositeInterface: [1] JV;
 jsd_JcSequentialAnimationInterfaceCompositeInterface :: () {
 }
 jci_JcSequentialAnimationInterfaceCompositeInterface: bool;
+jcf_JcSequentialAnimationInterfaceCompositeInterface: bool;
 jdc_JcSequentialAnimationInterfaceCompositeInterface: *JDesc;
 jdesc_JcSequentialAnimationInterfaceCompositeInterface :: () -> *JDesc {
     if jdc_JcSequentialAnimationInterfaceCompositeInterface return jdc_JcSequentialAnimationInterfaceCompositeInterface;
@@ -24,9 +25,22 @@ jhas_JcSequentialAnimationInterfaceCompositeInterface :: (s: s32) -> bool {
 jdisp_JcSequentialAnimationInterfaceCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcSequentialAnimationInterfaceCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcSequentialAnimationInterfaceCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcSequentialAnimationInterfaceCompositeInterface {
+        jr_init_failed(jdesc_JcSequentialAnimationInterfaceCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcSequentialAnimationInterfaceCompositeInterface {
         jci_JcSequentialAnimationInterfaceCompositeInterface = true;
+        jcb_JcSequentialAnimationInterfaceCompositeInterface();
+        if jxp {
+            jcf_JcSequentialAnimationInterfaceCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@
 //@sel Z_jm__addListener____2_1
 //@sel Z_jm__removeListener_1
 //@sel Z_jm__fireEmailEvent_0
+//@fld Q_f__lockObject
 //@fld Q_f__emailVector
 //@fld Q_f__emailInfo
 //@fld Q_f__userEmailEventNameData
@@ -15,12 +16,14 @@ jsv_JcUserEmailEventHandler: [1] JV;
 jsd_JcUserEmailEventHandler :: () {
 }
 jci_JcUserEmailEventHandler: bool;
+jcf_JcUserEmailEventHandler: bool;
 jdc_JcUserEmailEventHandler: *JDesc;
 jdesc_JcUserEmailEventHandler :: () -> *JDesc {
     if jdc_JcUserEmailEventHandler return jdc_JcUserEmailEventHandler;
     d := jr_desc_new("JcUserEmailEventHandler", "org.allbinary.logic.communication.smtp.event.handler", "class", jhas_JcUserEmailEventHandler, jdisp_JcUserEmailEventHandler, jnewi_JcUserEmailEventHandler);
     jdc_JcUserEmailEventHandler = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__emailVector, JNULL);
     jr_add_slot(d, Q_f__emailInfo, JNULL);
     jr_add_slot(d, Q_f__userEmailEventNameData, JNULL);
@@ -57,9 +60,22 @@ jdisp_JcUserEmailEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserEmailEventHandler :: () -> JV {
+    return JNULL;
+}
 s_JcUserEmailEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserEmailEventHandler {
+        jr_init_failed(jdesc_JcUserEmailEventHandler());
+        return JNULL;
+    }
     if !jci_JcUserEmailEventHandler {
         jci_JcUserEmailEventHandler = true;
+        jcb_JcUserEmailEventHandler();
+        if jxp {
+            jcf_JcUserEmailEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -78,6 +94,10 @@ i_JcUserEmailEventHandler_m_jinit__JcUserEmailEventHandler_0 :: (jthis: JV) -> J
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jt1 = s_JcBasicArrayListD_m_jnew_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__emailVector, jt1);
@@ -88,6 +108,8 @@ i_JcUserEmailEventHandler_m_jm__receiveEmailInfo_2 :: (jthis: JV, a1: JV, a2: JV
     v_l__userEmailEventNameData: JV = a1;
     v_l__emailInfo: JV = a2;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__userEmailEventNameData, v_l__userEmailEventNameData);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__emailInfo, v_l__emailInfo);
@@ -110,6 +132,8 @@ i_JcUserEmailEventHandler_m_jm__addListener____1_1 :: (jthis: JV, a1: JV) -> JV 
     v_l__userEmailEventListenerInterface: JV;
     jt1: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(v_l__vector, Z_jm__size_0, JV.[]);
     if jxp return JNULL;
     v_l__size = jt1;
@@ -132,6 +156,8 @@ i_JcUserEmailEventHandler_m_jm__addListener____1_1 :: (jthis: JV, a1: JV) -> JV 
 i_JcUserEmailEventHandler_m_jm__addListener____2_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__emailEventListenerInterface: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__emailVector);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__add_1, JV.[v_l__emailEventListenerInterface]);
@@ -141,6 +167,8 @@ i_JcUserEmailEventHandler_m_jm__addListener____2_1 :: (jthis: JV, a1: JV) -> JV 
 i_JcUserEmailEventHandler_m_jm__removeListener_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__emailEventListenerInterface: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__emailVector);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__remove_1, JV.[v_l__emailEventListenerInterface]);
@@ -154,6 +182,8 @@ i_JcUserEmailEventHandler_m_jm__fireEmailEvent_0 :: (jthis: JV) -> JV {
     v_l__emailEventListenerInterface: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__userEmailEventNameData);
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__emailInfo);

@@ -34,6 +34,7 @@ jsv_JcDownloadableItem: [1] JV;
 jsd_JcDownloadableItem :: () {
 }
 jci_JcDownloadableItem: bool;
+jcf_JcDownloadableItem: bool;
 jdc_JcDownloadableItem: *JDesc;
 jdesc_JcDownloadableItem :: () -> *JDesc {
     if jdc_JcDownloadableItem return jdc_JcDownloadableItem;
@@ -101,9 +102,22 @@ jdisp_JcDownloadableItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDownloadableItem :: () -> JV {
+    return JNULL;
+}
 s_JcDownloadableItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownloadableItem {
+        jr_init_failed(jdesc_JcDownloadableItem());
+        return JNULL;
+    }
     if !jci_JcDownloadableItem {
         jci_JcDownloadableItem = true;
+        jcb_JcDownloadableItem();
+        if jxp {
+            jcf_JcDownloadableItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

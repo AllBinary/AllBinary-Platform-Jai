@@ -9,6 +9,7 @@ jsv_JcCustomMapGeneratorBase: [1] JV;
 jsd_JcCustomMapGeneratorBase :: () {
 }
 jci_JcCustomMapGeneratorBase: bool;
+jcf_JcCustomMapGeneratorBase: bool;
 jdc_JcCustomMapGeneratorBase: *JDesc;
 jdesc_JcCustomMapGeneratorBase :: () -> *JDesc {
     if jdc_JcCustomMapGeneratorBase return jdc_JcCustomMapGeneratorBase;
@@ -42,9 +43,22 @@ jdisp_JcCustomMapGeneratorBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomMapGeneratorBase :: () -> JV {
+    return JNULL;
+}
 s_JcCustomMapGeneratorBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomMapGeneratorBase {
+        jr_init_failed(jdesc_JcCustomMapGeneratorBase());
+        return JNULL;
+    }
     if !jci_JcCustomMapGeneratorBase {
         jci_JcCustomMapGeneratorBase = true;
+        jcb_JcCustomMapGeneratorBase();
+        if jxp {
+            jcf_JcCustomMapGeneratorBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

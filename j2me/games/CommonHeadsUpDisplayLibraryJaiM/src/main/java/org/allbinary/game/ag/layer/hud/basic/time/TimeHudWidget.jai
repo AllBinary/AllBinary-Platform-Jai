@@ -17,6 +17,7 @@ jsv_JcTimeHudWidget: [1] JV;
 jsd_JcTimeHudWidget :: () {
 }
 jci_JcTimeHudWidget: bool;
+jcf_JcTimeHudWidget: bool;
 jdc_JcTimeHudWidget: *JDesc;
 jdesc_JcTimeHudWidget :: () -> *JDesc {
     if jdc_JcTimeHudWidget return jdc_JcTimeHudWidget;
@@ -57,12 +58,25 @@ jdisp_JcTimeHudWidget :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTimeHudWidget_m_jclinit_0 :: () -> JV {
+jcb_JcTimeHudWidget :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTimeHudWidget_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeHudWidget {
+        jr_init_failed(jdesc_JcTimeHudWidget());
+        return JNULL;
+    }
     if !jci_JcTimeHudWidget {
         jci_JcTimeHudWidget = true;
-        jt1 = s_JcBasicHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTimeHudWidget();
+        if jxp {
+            jcf_JcTimeHudWidget = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

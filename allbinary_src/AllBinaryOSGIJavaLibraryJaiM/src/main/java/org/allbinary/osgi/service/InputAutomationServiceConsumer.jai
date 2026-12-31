@@ -20,6 +20,7 @@ jsv_JcInputAutomationServiceConsumer: [1] JV;
 jsd_JcInputAutomationServiceConsumer :: () {
 }
 jci_JcInputAutomationServiceConsumer: bool;
+jcf_JcInputAutomationServiceConsumer: bool;
 jdc_JcInputAutomationServiceConsumer: *JDesc;
 jdesc_JcInputAutomationServiceConsumer :: () -> *JDesc {
     if jdc_JcInputAutomationServiceConsumer return jdc_JcInputAutomationServiceConsumer;
@@ -66,9 +67,22 @@ jdisp_JcInputAutomationServiceConsumer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationServiceConsumer :: () -> JV {
+    return JNULL;
+}
 s_JcInputAutomationServiceConsumer_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationServiceConsumer {
+        jr_init_failed(jdesc_JcInputAutomationServiceConsumer());
+        return JNULL;
+    }
     if !jci_JcInputAutomationServiceConsumer {
         jci_JcInputAutomationServiceConsumer = true;
+        jcb_JcInputAutomationServiceConsumer();
+        if jxp {
+            jcf_JcInputAutomationServiceConsumer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

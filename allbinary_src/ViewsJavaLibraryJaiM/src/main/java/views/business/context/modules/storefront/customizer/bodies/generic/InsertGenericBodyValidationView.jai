@@ -14,6 +14,7 @@ jsv_JcInsertGenericBodyValidationView: [1] JV;
 jsd_JcInsertGenericBodyValidationView :: () {
 }
 jci_JcInsertGenericBodyValidationView: bool;
+jcf_JcInsertGenericBodyValidationView: bool;
 jdc_JcInsertGenericBodyValidationView: *JDesc;
 jdesc_JcInsertGenericBodyValidationView :: () -> *JDesc {
     if jdc_JcInsertGenericBodyValidationView return jdc_JcInsertGenericBodyValidationView;
@@ -54,12 +55,25 @@ jdisp_JcInsertGenericBodyValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInsertGenericBodyValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcInsertGenericBodyValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGenericBodyCustomizerView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInsertGenericBodyValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcInsertGenericBodyValidationView {
+        jr_init_failed(jdesc_JcInsertGenericBodyValidationView());
+        return JNULL;
+    }
     if !jci_JcInsertGenericBodyValidationView {
         jci_JcInsertGenericBodyValidationView = true;
-        jt1 = s_JcGenericBodyCustomizerView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInsertGenericBodyValidationView();
+        if jxp {
+            jcf_JcInsertGenericBodyValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

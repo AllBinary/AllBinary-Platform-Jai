@@ -12,6 +12,7 @@ jsv_JcPoints: [1] JV;
 jsd_JcPoints :: () {
 }
 jci_JcPoints: bool;
+jcf_JcPoints: bool;
 jdc_JcPoints: *JDesc;
 jdesc_JcPoints :: () -> *JDesc {
     if jdc_JcPoints return jdc_JcPoints;
@@ -51,9 +52,22 @@ jdisp_JcPoints :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPoints :: () -> JV {
+    return JNULL;
+}
 s_JcPoints_m_jclinit_0 :: () -> JV {
+    if jcf_JcPoints {
+        jr_init_failed(jdesc_JcPoints());
+        return JNULL;
+    }
     if !jci_JcPoints {
         jci_JcPoints = true;
+        jcb_JcPoints();
+        if jxp {
+            jcf_JcPoints = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

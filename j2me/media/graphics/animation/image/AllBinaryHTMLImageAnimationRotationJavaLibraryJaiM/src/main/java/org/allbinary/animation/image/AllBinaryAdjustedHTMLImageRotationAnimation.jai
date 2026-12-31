@@ -14,6 +14,7 @@ jsv_JcAllBinaryAdjustedHTMLImageRotationAnimation: [1] JV;
 jsd_JcAllBinaryAdjustedHTMLImageRotationAnimation :: () {
 }
 jci_JcAllBinaryAdjustedHTMLImageRotationAnimation: bool;
+jcf_JcAllBinaryAdjustedHTMLImageRotationAnimation: bool;
 jdc_JcAllBinaryAdjustedHTMLImageRotationAnimation: *JDesc;
 jdesc_JcAllBinaryAdjustedHTMLImageRotationAnimation :: () -> *JDesc {
     if jdc_JcAllBinaryAdjustedHTMLImageRotationAnimation return jdc_JcAllBinaryAdjustedHTMLImageRotationAnimation;
@@ -52,12 +53,25 @@ jdisp_JcAllBinaryAdjustedHTMLImageRotationAnimation :: (s: s32, jthis: JV, a: []
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryAdjustedHTMLImageRotationAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryAdjustedHTMLImageRotationAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryHTMLImageRotationAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryAdjustedHTMLImageRotationAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryAdjustedHTMLImageRotationAnimation {
+        jr_init_failed(jdesc_JcAllBinaryAdjustedHTMLImageRotationAnimation());
+        return JNULL;
+    }
     if !jci_JcAllBinaryAdjustedHTMLImageRotationAnimation {
         jci_JcAllBinaryAdjustedHTMLImageRotationAnimation = true;
-        jt1 = s_JcAllBinaryHTMLImageRotationAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryAdjustedHTMLImageRotationAnimation();
+        if jxp {
+            jcf_JcAllBinaryAdjustedHTMLImageRotationAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

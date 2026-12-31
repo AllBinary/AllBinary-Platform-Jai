@@ -9,6 +9,7 @@ jsv_JcSimpleTransform: [1] JV;
 jsd_JcSimpleTransform :: () {
 }
 jci_JcSimpleTransform: bool;
+jcf_JcSimpleTransform: bool;
 jdc_JcSimpleTransform: *JDesc;
 jdesc_JcSimpleTransform :: () -> *JDesc {
     if jdc_JcSimpleTransform return jdc_JcSimpleTransform;
@@ -37,9 +38,22 @@ jdisp_JcSimpleTransform :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSimpleTransform :: () -> JV {
+    return JNULL;
+}
 s_JcSimpleTransform_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimpleTransform {
+        jr_init_failed(jdesc_JcSimpleTransform());
+        return JNULL;
+    }
     if !jci_JcSimpleTransform {
         jci_JcSimpleTransform = true;
+        jcb_JcSimpleTransform();
+        if jxp {
+            jcf_JcSimpleTransform = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

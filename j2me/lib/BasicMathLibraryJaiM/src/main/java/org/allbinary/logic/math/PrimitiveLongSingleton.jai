@@ -14,6 +14,7 @@ jsd_JcPrimitiveLongSingleton :: () {
     jsv_JcPrimitiveLongSingleton[0] = JNULL;
 }
 jci_JcPrimitiveLongSingleton: bool;
+jcf_JcPrimitiveLongSingleton: bool;
 jdc_JcPrimitiveLongSingleton: *JDesc;
 jdesc_JcPrimitiveLongSingleton :: () -> *JDesc {
     if jdc_JcPrimitiveLongSingleton return jdc_JcPrimitiveLongSingleton;
@@ -48,13 +49,26 @@ jdisp_JcPrimitiveLongSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPrimitiveLongSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcPrimitiveLongSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPrimitiveLongSingleton_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPrimitiveLongSingleton[X_JcPrimitiveLongSingleton_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPrimitiveLongSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcPrimitiveLongSingleton {
+        jr_init_failed(jdesc_JcPrimitiveLongSingleton());
+        return JNULL;
+    }
     if !jci_JcPrimitiveLongSingleton {
         jci_JcPrimitiveLongSingleton = true;
-        jt1 = s_JcPrimitiveLongSingleton_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPrimitiveLongSingleton[X_JcPrimitiveLongSingleton_f_instance] = jt1;
+        jcb_JcPrimitiveLongSingleton();
+        if jxp {
+            jcf_JcPrimitiveLongSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

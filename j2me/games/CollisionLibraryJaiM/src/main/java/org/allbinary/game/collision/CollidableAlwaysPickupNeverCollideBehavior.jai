@@ -7,6 +7,7 @@ jsv_JcCollidableAlwaysPickupNeverCollideBehavior: [1] JV;
 jsd_JcCollidableAlwaysPickupNeverCollideBehavior :: () {
 }
 jci_JcCollidableAlwaysPickupNeverCollideBehavior: bool;
+jcf_JcCollidableAlwaysPickupNeverCollideBehavior: bool;
 jdc_JcCollidableAlwaysPickupNeverCollideBehavior: *JDesc;
 jdesc_JcCollidableAlwaysPickupNeverCollideBehavior :: () -> *JDesc {
     if jdc_JcCollidableAlwaysPickupNeverCollideBehavior return jdc_JcCollidableAlwaysPickupNeverCollideBehavior;
@@ -36,12 +37,25 @@ jdisp_JcCollidableAlwaysPickupNeverCollideBehavior :: (s: s32, jthis: JV, a: [] 
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableAlwaysPickupNeverCollideBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableAlwaysPickupNeverCollideBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollidableNeverCollideBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableAlwaysPickupNeverCollideBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableAlwaysPickupNeverCollideBehavior {
+        jr_init_failed(jdesc_JcCollidableAlwaysPickupNeverCollideBehavior());
+        return JNULL;
+    }
     if !jci_JcCollidableAlwaysPickupNeverCollideBehavior {
         jci_JcCollidableAlwaysPickupNeverCollideBehavior = true;
-        jt1 = s_JcCollidableNeverCollideBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableAlwaysPickupNeverCollideBehavior();
+        if jxp {
+            jcf_JcCollidableAlwaysPickupNeverCollideBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

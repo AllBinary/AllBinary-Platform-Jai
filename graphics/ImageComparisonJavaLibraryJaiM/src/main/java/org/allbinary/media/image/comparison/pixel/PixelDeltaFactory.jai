@@ -9,6 +9,7 @@ jsd_JcPixelDeltaFactory :: () {
     jsv_JcPixelDeltaFactory[0] = JNULL;
 }
 jci_JcPixelDeltaFactory: bool;
+jcf_JcPixelDeltaFactory: bool;
 jdc_JcPixelDeltaFactory: *JDesc;
 jdesc_JcPixelDeltaFactory :: () -> *JDesc {
     if jdc_JcPixelDeltaFactory return jdc_JcPixelDeltaFactory;
@@ -37,13 +38,26 @@ jdisp_JcPixelDeltaFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPixelDeltaFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPixelDeltaFactory :: () -> JV {
     jt1: JV;
+    jsv_JcPixelDeltaFactory[X_JcPixelDeltaFactory_f_cacheInterface] = JNULL;
+    jt1 = s_JcPixelDeltaFactory_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPixelDeltaFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPixelDeltaFactory {
+        jr_init_failed(jdesc_JcPixelDeltaFactory());
+        return JNULL;
+    }
     if !jci_JcPixelDeltaFactory {
         jci_JcPixelDeltaFactory = true;
-        jsv_JcPixelDeltaFactory[X_JcPixelDeltaFactory_f_cacheInterface] = JNULL;
-        jt1 = s_JcPixelDeltaFactory_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcPixelDeltaFactory();
+        if jxp {
+            jcf_JcPixelDeltaFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

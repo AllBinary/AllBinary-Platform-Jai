@@ -6,6 +6,7 @@ jsv_JcCssPropertyValidationFactory: [1] JV;
 jsd_JcCssPropertyValidationFactory :: () {
 }
 jci_JcCssPropertyValidationFactory: bool;
+jcf_JcCssPropertyValidationFactory: bool;
 jdc_JcCssPropertyValidationFactory: *JDesc;
 jdesc_JcCssPropertyValidationFactory :: () -> *JDesc {
     if jdc_JcCssPropertyValidationFactory return jdc_JcCssPropertyValidationFactory;
@@ -33,9 +34,22 @@ jdisp_JcCssPropertyValidationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCssPropertyValidationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCssPropertyValidationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCssPropertyValidationFactory {
+        jr_init_failed(jdesc_JcCssPropertyValidationFactory());
+        return JNULL;
+    }
     if !jci_JcCssPropertyValidationFactory {
         jci_JcCssPropertyValidationFactory = true;
+        jcb_JcCssPropertyValidationFactory();
+        if jxp {
+            jcf_JcCssPropertyValidationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

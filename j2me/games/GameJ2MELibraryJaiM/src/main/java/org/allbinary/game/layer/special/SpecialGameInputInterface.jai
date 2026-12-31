@@ -17,6 +17,7 @@ jsv_JcSpecialGameInputInterface: [1] JV;
 jsd_JcSpecialGameInputInterface :: () {
 }
 jci_JcSpecialGameInputInterface: bool;
+jcf_JcSpecialGameInputInterface: bool;
 jdc_JcSpecialGameInputInterface: *JDesc;
 jdesc_JcSpecialGameInputInterface :: () -> *JDesc {
     if jdc_JcSpecialGameInputInterface return jdc_JcSpecialGameInputInterface;
@@ -64,9 +65,22 @@ jdisp_JcSpecialGameInputInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSpecialGameInputInterface :: () -> JV {
+    return JNULL;
+}
 s_JcSpecialGameInputInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialGameInputInterface {
+        jr_init_failed(jdesc_JcSpecialGameInputInterface());
+        return JNULL;
+    }
     if !jci_JcSpecialGameInputInterface {
         jci_JcSpecialGameInputInterface = true;
+        jcb_JcSpecialGameInputInterface();
+        if jxp {
+            jcf_JcSpecialGameInputInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

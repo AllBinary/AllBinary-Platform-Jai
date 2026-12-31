@@ -10,6 +10,7 @@ jsv_JcABCustomItemInterface: [1] JV;
 jsd_JcABCustomItemInterface :: () {
 }
 jci_JcABCustomItemInterface: bool;
+jcf_JcABCustomItemInterface: bool;
 jdc_JcABCustomItemInterface: *JDesc;
 jdesc_JcABCustomItemInterface :: () -> *JDesc {
     if jdc_JcABCustomItemInterface return jdc_JcABCustomItemInterface;
@@ -42,9 +43,22 @@ jdisp_JcABCustomItemInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcABCustomItemInterface :: () -> JV {
+    return JNULL;
+}
 s_JcABCustomItemInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcABCustomItemInterface {
+        jr_init_failed(jdesc_JcABCustomItemInterface());
+        return JNULL;
+    }
     if !jci_JcABCustomItemInterface {
         jci_JcABCustomItemInterface = true;
+        jcb_JcABCustomItemInterface();
+        if jxp {
+            jcf_JcABCustomItemInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

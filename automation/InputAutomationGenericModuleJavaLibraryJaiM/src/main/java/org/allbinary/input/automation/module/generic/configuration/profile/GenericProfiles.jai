@@ -24,6 +24,7 @@ jsd_JcGenericProfiles :: () {
     jsv_JcGenericProfiles[2] = JNULL;
 }
 jci_JcGenericProfiles: bool;
+jcf_JcGenericProfiles: bool;
 jdc_JcGenericProfiles: *JDesc;
 jdesc_JcGenericProfiles :: () -> *JDesc {
     if jdc_JcGenericProfiles return jdc_JcGenericProfiles;
@@ -70,27 +71,40 @@ jdisp_JcGenericProfiles :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGenericProfiles_m_jclinit_0 :: () -> JV {
+jcb_JcGenericProfiles :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH] = jr_s("./modules/configs/profiles/");
+    jt1 = jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH];
+    jt2 = jr_str(jt1);
+    if jxp return JNULL;
+    jt3 = jr_str(jr_s("actions/"));
+    if jxp return JNULL;
+    jt4 = jr_cat(jt2, jt3);
+    if jxp return JNULL;
+    jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__PROFILE__ACTIONS__PATH] = jt4;
+    jt1 = jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH];
+    jt2 = jr_str(jt1);
+    if jxp return JNULL;
+    jt3 = jr_str(jr_s("profiles.xml"));
+    if jxp return JNULL;
+    jt4 = jr_cat(jt2, jt3);
+    if jxp return JNULL;
+    jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__FILE] = jt4;
+    return JNULL;
+}
+s_JcGenericProfiles_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfiles {
+        jr_init_failed(jdesc_JcGenericProfiles());
+        return JNULL;
+    }
     if !jci_JcGenericProfiles {
         jci_JcGenericProfiles = true;
-        jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH] = jr_s("./modules/configs/profiles/");
-        jt1 = jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH];
-        jt2 = jr_str(jt1);
-        if jxp return JNULL;
-        jt3 = jr_str(jr_s("actions/"));
-        if jxp return JNULL;
-        jt4 = jr_cat(jt2, jt3);
-        if jxp return JNULL;
-        jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__PROFILE__ACTIONS__PATH] = jt4;
-        jt1 = jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH];
-        jt2 = jr_str(jt1);
-        if jxp return JNULL;
-        jt3 = jr_str(jr_s("profiles.xml"));
-        if jxp return JNULL;
-        jt4 = jr_cat(jt2, jt3);
-        if jxp return JNULL;
-        jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__FILE] = jt4;
+        jcb_JcGenericProfiles();
+        if jxp {
+            jcf_JcGenericProfiles = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

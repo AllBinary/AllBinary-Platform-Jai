@@ -11,6 +11,7 @@ jsd_JcXmlOptionItemsHelperFactory :: () {
     jsv_JcXmlOptionItemsHelperFactory[1] = JNULL;
 }
 jci_JcXmlOptionItemsHelperFactory: bool;
+jcf_JcXmlOptionItemsHelperFactory: bool;
 jdc_JcXmlOptionItemsHelperFactory: *JDesc;
 jdesc_JcXmlOptionItemsHelperFactory :: () -> *JDesc {
     if jdc_JcXmlOptionItemsHelperFactory return jdc_JcXmlOptionItemsHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcXmlOptionItemsHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcXmlOptionItemsHelperFactory :: () -> JV {
+    jsv_JcXmlOptionItemsHelperFactory[X_JcXmlOptionItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.XmlOptionItemsHelper");
+    jsv_JcXmlOptionItemsHelperFactory[X_JcXmlOptionItemsHelperFactory_f_FACTORYNAME] = jr_s("XmlOptionHelperFactory");
+    return JNULL;
+}
 s_JcXmlOptionItemsHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlOptionItemsHelperFactory {
+        jr_init_failed(jdesc_JcXmlOptionItemsHelperFactory());
+        return JNULL;
+    }
     if !jci_JcXmlOptionItemsHelperFactory {
         jci_JcXmlOptionItemsHelperFactory = true;
-        jsv_JcXmlOptionItemsHelperFactory[X_JcXmlOptionItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.XmlOptionItemsHelper");
-        jsv_JcXmlOptionItemsHelperFactory[X_JcXmlOptionItemsHelperFactory_f_FACTORYNAME] = jr_s("XmlOptionHelperFactory");
+        jcb_JcXmlOptionItemsHelperFactory();
+        if jxp {
+            jcf_JcXmlOptionItemsHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsv_JcShippingTag: [1] JV;
 jsd_JcShippingTag :: () {
 }
 jci_JcShippingTag: bool;
+jcf_JcShippingTag: bool;
 jdc_JcShippingTag: *JDesc;
 jdesc_JcShippingTag :: () -> *JDesc {
     if jdc_JcShippingTag return jdc_JcShippingTag;
@@ -53,12 +54,25 @@ jdisp_JcShippingTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShippingTag_m_jclinit_0 :: () -> JV {
+jcb_JcShippingTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomTagSupport_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcShippingTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingTag {
+        jr_init_failed(jdesc_JcShippingTag());
+        return JNULL;
+    }
     if !jci_JcShippingTag {
         jci_JcShippingTag = true;
-        jt1 = s_JcCustomTagSupport_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcShippingTag();
+        if jxp {
+            jcf_JcShippingTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

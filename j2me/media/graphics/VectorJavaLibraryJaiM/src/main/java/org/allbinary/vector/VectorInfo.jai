@@ -18,6 +18,7 @@ jsv_JcVectorInfo: [1] JV;
 jsd_JcVectorInfo :: () {
 }
 jci_JcVectorInfo: bool;
+jcf_JcVectorInfo: bool;
 jdc_JcVectorInfo: *JDesc;
 jdesc_JcVectorInfo :: () -> *JDesc {
     if jdc_JcVectorInfo return jdc_JcVectorInfo;
@@ -62,9 +63,22 @@ jdisp_JcVectorInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVectorInfo :: () -> JV {
+    return JNULL;
+}
 s_JcVectorInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorInfo {
+        jr_init_failed(jdesc_JcVectorInfo());
+        return JNULL;
+    }
     if !jci_JcVectorInfo {
         jci_JcVectorInfo = true;
+        jcb_JcVectorInfo();
+        if jxp {
+            jcf_JcVectorInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

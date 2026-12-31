@@ -18,6 +18,7 @@ jsd_JcCircularIndexUtil :: () {
     jsv_JcCircularIndexUtil[0] = JNULL;
 }
 jci_JcCircularIndexUtil: bool;
+jcf_JcCircularIndexUtil: bool;
 jdc_JcCircularIndexUtil: *JDesc;
 jdesc_JcCircularIndexUtil :: () -> *JDesc {
     if jdc_JcCircularIndexUtil return jdc_JcCircularIndexUtil;
@@ -59,13 +60,26 @@ jdisp_JcCircularIndexUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCircularIndexUtil_m_jclinit_0 :: () -> JV {
+jcb_JcCircularIndexUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCircularIndexUtil_m_jnew_2(jI(0), jI(0));
+    if jxp return JNULL;
+    jsv_JcCircularIndexUtil[X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL] = jt1;
+    return JNULL;
+}
+s_JcCircularIndexUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcCircularIndexUtil {
+        jr_init_failed(jdesc_JcCircularIndexUtil());
+        return JNULL;
+    }
     if !jci_JcCircularIndexUtil {
         jci_JcCircularIndexUtil = true;
-        jt1 = s_JcCircularIndexUtil_m_jnew_2(jI(0), jI(0));
-        if jxp return JNULL;
-        jsv_JcCircularIndexUtil[X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL] = jt1;
+        jcb_JcCircularIndexUtil();
+        if jxp {
+            jcf_JcCircularIndexUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

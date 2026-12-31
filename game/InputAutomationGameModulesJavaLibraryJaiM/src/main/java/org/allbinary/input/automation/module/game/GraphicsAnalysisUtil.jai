@@ -8,6 +8,7 @@ jsd_JcGraphicsAnalysisUtil :: () {
     jsv_JcGraphicsAnalysisUtil[0] = jI(0);
 }
 jci_JcGraphicsAnalysisUtil: bool;
+jcf_JcGraphicsAnalysisUtil: bool;
 jdc_JcGraphicsAnalysisUtil: *JDesc;
 jdesc_JcGraphicsAnalysisUtil :: () -> *JDesc {
     if jdc_JcGraphicsAnalysisUtil return jdc_JcGraphicsAnalysisUtil;
@@ -35,10 +36,23 @@ jdisp_JcGraphicsAnalysisUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGraphicsAnalysisUtil :: () -> JV {
+    jsv_JcGraphicsAnalysisUtil[X_JcGraphicsAnalysisUtil_f_MAX] = jI(122);
+    return JNULL;
+}
 s_JcGraphicsAnalysisUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcGraphicsAnalysisUtil {
+        jr_init_failed(jdesc_JcGraphicsAnalysisUtil());
+        return JNULL;
+    }
     if !jci_JcGraphicsAnalysisUtil {
         jci_JcGraphicsAnalysisUtil = true;
-        jsv_JcGraphicsAnalysisUtil[X_JcGraphicsAnalysisUtil_f_MAX] = jI(122);
+        jcb_JcGraphicsAnalysisUtil();
+        if jxp {
+            jcf_JcGraphicsAnalysisUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

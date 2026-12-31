@@ -6,6 +6,7 @@ jsv_JcAbFileLocalInputStream: [1] JV;
 jsd_JcAbFileLocalInputStream :: () {
 }
 jci_JcAbFileLocalInputStream: bool;
+jcf_JcAbFileLocalInputStream: bool;
 jdc_JcAbFileLocalInputStream: *JDesc;
 jdesc_JcAbFileLocalInputStream :: () -> *JDesc {
     if jdc_JcAbFileLocalInputStream return jdc_JcAbFileLocalInputStream;
@@ -30,12 +31,25 @@ jdisp_JcAbFileLocalInputStream :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbFileLocalInputStream_m_jclinit_0 :: () -> JV {
+jcb_JcAbFileLocalInputStream :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbFileInputStream_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbFileLocalInputStream_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbFileLocalInputStream {
+        jr_init_failed(jdesc_JcAbFileLocalInputStream());
+        return JNULL;
+    }
     if !jci_JcAbFileLocalInputStream {
         jci_JcAbFileLocalInputStream = true;
-        jt1 = s_JcAbFileInputStream_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbFileLocalInputStream();
+        if jxp {
+            jcf_JcAbFileLocalInputStream = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

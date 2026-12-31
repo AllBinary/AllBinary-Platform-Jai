@@ -8,6 +8,7 @@ jsv_JcAcceptableResponse: [1] JV;
 jsd_JcAcceptableResponse :: () {
 }
 jci_JcAcceptableResponse: bool;
+jcf_JcAcceptableResponse: bool;
 jdc_JcAcceptableResponse: *JDesc;
 jdesc_JcAcceptableResponse :: () -> *JDesc {
     if jdc_JcAcceptableResponse return jdc_JcAcceptableResponse;
@@ -34,9 +35,22 @@ jdisp_JcAcceptableResponse :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAcceptableResponse :: () -> JV {
+    return JNULL;
+}
 s_JcAcceptableResponse_m_jclinit_0 :: () -> JV {
+    if jcf_JcAcceptableResponse {
+        jr_init_failed(jdesc_JcAcceptableResponse());
+        return JNULL;
+    }
     if !jci_JcAcceptableResponse {
         jci_JcAcceptableResponse = true;
+        jcb_JcAcceptableResponse();
+        if jxp {
+            jcf_JcAcceptableResponse = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

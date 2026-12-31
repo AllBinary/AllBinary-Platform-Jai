@@ -6,6 +6,7 @@ jsv_JcGroupItemArrayFactoryInterface: [1] JV;
 jsd_JcGroupItemArrayFactoryInterface :: () {
 }
 jci_JcGroupItemArrayFactoryInterface: bool;
+jcf_JcGroupItemArrayFactoryInterface: bool;
 jdc_JcGroupItemArrayFactoryInterface: *JDesc;
 jdesc_JcGroupItemArrayFactoryInterface :: () -> *JDesc {
     if jdc_JcGroupItemArrayFactoryInterface return jdc_JcGroupItemArrayFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcGroupItemArrayFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGroupItemArrayFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGroupItemArrayFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGroupItemArrayFactoryInterface {
+        jr_init_failed(jdesc_JcGroupItemArrayFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcGroupItemArrayFactoryInterface {
         jci_JcGroupItemArrayFactoryInterface = true;
+        jcb_JcGroupItemArrayFactoryInterface();
+        if jxp {
+            jcf_JcGroupItemArrayFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

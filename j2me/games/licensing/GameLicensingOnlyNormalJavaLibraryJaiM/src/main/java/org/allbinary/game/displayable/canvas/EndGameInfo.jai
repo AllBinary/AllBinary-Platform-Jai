@@ -15,6 +15,7 @@ jsv_JcEndGameInfo: [1] JV;
 jsd_JcEndGameInfo :: () {
 }
 jci_JcEndGameInfo: bool;
+jcf_JcEndGameInfo: bool;
 jdc_JcEndGameInfo: *JDesc;
 jdesc_JcEndGameInfo :: () -> *JDesc {
     if jdc_JcEndGameInfo return jdc_JcEndGameInfo;
@@ -56,9 +57,22 @@ jdisp_JcEndGameInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEndGameInfo :: () -> JV {
+    return JNULL;
+}
 s_JcEndGameInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcEndGameInfo {
+        jr_init_failed(jdesc_JcEndGameInfo());
+        return JNULL;
+    }
     if !jci_JcEndGameInfo {
         jci_JcEndGameInfo = true;
+        jcb_JcEndGameInfo();
+        if jxp {
+            jcf_JcEndGameInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

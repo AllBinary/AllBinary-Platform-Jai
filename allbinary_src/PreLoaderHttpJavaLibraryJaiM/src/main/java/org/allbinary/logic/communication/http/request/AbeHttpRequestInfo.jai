@@ -20,6 +20,7 @@ jsv_JcAbeHttpRequestInfo: [1] JV;
 jsd_JcAbeHttpRequestInfo :: () {
 }
 jci_JcAbeHttpRequestInfo: bool;
+jcf_JcAbeHttpRequestInfo: bool;
 jdc_JcAbeHttpRequestInfo: *JDesc;
 jdesc_JcAbeHttpRequestInfo :: () -> *JDesc {
     if jdc_JcAbeHttpRequestInfo return jdc_JcAbeHttpRequestInfo;
@@ -63,9 +64,22 @@ jdisp_JcAbeHttpRequestInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbeHttpRequestInfo :: () -> JV {
+    return JNULL;
+}
 s_JcAbeHttpRequestInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbeHttpRequestInfo {
+        jr_init_failed(jdesc_JcAbeHttpRequestInfo());
+        return JNULL;
+    }
     if !jci_JcAbeHttpRequestInfo {
         jci_JcAbeHttpRequestInfo = true;
+        jcb_JcAbeHttpRequestInfo();
+        if jxp {
+            jcf_JcAbeHttpRequestInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

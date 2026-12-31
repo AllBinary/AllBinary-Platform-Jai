@@ -12,6 +12,7 @@ jsv_JcWorkFlowRequestHelper: [1] JV;
 jsd_JcWorkFlowRequestHelper :: () {
 }
 jci_JcWorkFlowRequestHelper: bool;
+jcf_JcWorkFlowRequestHelper: bool;
 jdc_JcWorkFlowRequestHelper: *JDesc;
 jdesc_JcWorkFlowRequestHelper :: () -> *JDesc {
     if jdc_JcWorkFlowRequestHelper return jdc_JcWorkFlowRequestHelper;
@@ -45,12 +46,25 @@ jdisp_JcWorkFlowRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkFlowRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcWorkFlowRequestHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifyTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWorkFlowRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowRequestHelper {
+        jr_init_failed(jdesc_JcWorkFlowRequestHelper());
+        return JNULL;
+    }
     if !jci_JcWorkFlowRequestHelper {
         jci_JcWorkFlowRequestHelper = true;
-        jt1 = s_JcModifyTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWorkFlowRequestHelper();
+        if jxp {
+            jcf_JcWorkFlowRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

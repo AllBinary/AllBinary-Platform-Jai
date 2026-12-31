@@ -12,6 +12,7 @@ jsv_JcTransformInfoHttpContext: [1] JV;
 jsd_JcTransformInfoHttpContext :: () {
 }
 jci_JcTransformInfoHttpContext: bool;
+jcf_JcTransformInfoHttpContext: bool;
 jdc_JcTransformInfoHttpContext: *JDesc;
 jdesc_JcTransformInfoHttpContext :: () -> *JDesc {
     if jdc_JcTransformInfoHttpContext return jdc_JcTransformInfoHttpContext;
@@ -47,12 +48,25 @@ jdisp_JcTransformInfoHttpContext :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoHttpContext_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoHttpContext :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoHttp_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransformInfoHttpContext_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoHttpContext {
+        jr_init_failed(jdesc_JcTransformInfoHttpContext());
+        return JNULL;
+    }
     if !jci_JcTransformInfoHttpContext {
         jci_JcTransformInfoHttpContext = true;
-        jt1 = s_JcTransformInfoHttp_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransformInfoHttpContext();
+        if jxp {
+            jcf_JcTransformInfoHttpContext = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

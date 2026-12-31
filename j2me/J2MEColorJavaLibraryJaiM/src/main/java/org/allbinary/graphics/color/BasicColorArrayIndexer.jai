@@ -11,6 +11,7 @@ jsv_JcBasicColorArrayIndexer: [1] JV;
 jsd_JcBasicColorArrayIndexer :: () {
 }
 jci_JcBasicColorArrayIndexer: bool;
+jcf_JcBasicColorArrayIndexer: bool;
 jdc_JcBasicColorArrayIndexer: *JDesc;
 jdesc_JcBasicColorArrayIndexer :: () -> *JDesc {
     if jdc_JcBasicColorArrayIndexer return jdc_JcBasicColorArrayIndexer;
@@ -43,9 +44,22 @@ jdisp_JcBasicColorArrayIndexer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicColorArrayIndexer :: () -> JV {
+    return JNULL;
+}
 s_JcBasicColorArrayIndexer_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicColorArrayIndexer {
+        jr_init_failed(jdesc_JcBasicColorArrayIndexer());
+        return JNULL;
+    }
     if !jci_JcBasicColorArrayIndexer {
         jci_JcBasicColorArrayIndexer = true;
+        jcb_JcBasicColorArrayIndexer();
+        if jxp {
+            jcf_JcBasicColorArrayIndexer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

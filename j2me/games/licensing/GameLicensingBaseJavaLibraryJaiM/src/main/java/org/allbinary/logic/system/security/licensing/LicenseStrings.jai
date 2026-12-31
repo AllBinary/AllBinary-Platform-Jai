@@ -9,6 +9,7 @@ jsd_JcLicenseStrings :: () {
     jsv_JcLicenseStrings[0] = JNULL;
 }
 jci_JcLicenseStrings: bool;
+jcf_JcLicenseStrings: bool;
 jdc_JcLicenseStrings: *JDesc;
 jdesc_JcLicenseStrings :: () -> *JDesc {
     if jdc_JcLicenseStrings return jdc_JcLicenseStrings;
@@ -37,13 +38,26 @@ jdisp_JcLicenseStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLicenseStrings_m_jclinit_0 :: () -> JV {
+jcb_JcLicenseStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLicenseStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLicenseStrings[X_JcLicenseStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLicenseStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseStrings {
+        jr_init_failed(jdesc_JcLicenseStrings());
+        return JNULL;
+    }
     if !jci_JcLicenseStrings {
         jci_JcLicenseStrings = true;
-        jt1 = s_JcLicenseStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLicenseStrings[X_JcLicenseStrings_f_instance] = jt1;
+        jcb_JcLicenseStrings();
+        if jxp {
+            jcf_JcLicenseStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

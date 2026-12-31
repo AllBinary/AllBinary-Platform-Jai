@@ -12,6 +12,7 @@ jsd_JcAnalogLocationInputFactory :: () {
     jsv_JcAnalogLocationInputFactory[0] = JNULL;
 }
 jci_JcAnalogLocationInputFactory: bool;
+jcf_JcAnalogLocationInputFactory: bool;
 jdc_JcAnalogLocationInputFactory: *JDesc;
 jdesc_JcAnalogLocationInputFactory :: () -> *JDesc {
     if jdc_JcAnalogLocationInputFactory return jdc_JcAnalogLocationInputFactory;
@@ -46,13 +47,26 @@ jdisp_JcAnalogLocationInputFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAnalogLocationInputFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAnalogLocationInputFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnalogLocationInputFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAnalogLocationInputFactory[X_JcAnalogLocationInputFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAnalogLocationInputFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnalogLocationInputFactory {
+        jr_init_failed(jdesc_JcAnalogLocationInputFactory());
+        return JNULL;
+    }
     if !jci_JcAnalogLocationInputFactory {
         jci_JcAnalogLocationInputFactory = true;
-        jt1 = s_JcAnalogLocationInputFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAnalogLocationInputFactory[X_JcAnalogLocationInputFactory_f_instance] = jt1;
+        jcb_JcAnalogLocationInputFactory();
+        if jxp {
+            jcf_JcAnalogLocationInputFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

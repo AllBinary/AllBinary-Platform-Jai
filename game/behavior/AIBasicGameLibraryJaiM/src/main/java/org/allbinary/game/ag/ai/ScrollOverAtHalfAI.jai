@@ -7,6 +7,7 @@ jsv_JcScrollOverAtHalfAI: [1] JV;
 jsd_JcScrollOverAtHalfAI :: () {
 }
 jci_JcScrollOverAtHalfAI: bool;
+jcf_JcScrollOverAtHalfAI: bool;
 jdc_JcScrollOverAtHalfAI: *JDesc;
 jdesc_JcScrollOverAtHalfAI :: () -> *JDesc {
     if jdc_JcScrollOverAtHalfAI return jdc_JcScrollOverAtHalfAI;
@@ -33,12 +34,25 @@ jdisp_JcScrollOverAtHalfAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollOverAtHalfAI_m_jclinit_0 :: () -> JV {
+jcb_JcScrollOverAtHalfAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollOverAtHalfAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollOverAtHalfAI {
+        jr_init_failed(jdesc_JcScrollOverAtHalfAI());
+        return JNULL;
+    }
     if !jci_JcScrollOverAtHalfAI {
         jci_JcScrollOverAtHalfAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollOverAtHalfAI();
+        if jxp {
+            jcf_JcScrollOverAtHalfAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

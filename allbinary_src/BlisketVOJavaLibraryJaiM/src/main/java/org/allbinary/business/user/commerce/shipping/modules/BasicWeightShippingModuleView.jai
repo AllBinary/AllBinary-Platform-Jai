@@ -14,6 +14,7 @@ jsv_JcBasicWeightShippingModuleView: [1] JV;
 jsd_JcBasicWeightShippingModuleView :: () {
 }
 jci_JcBasicWeightShippingModuleView: bool;
+jcf_JcBasicWeightShippingModuleView: bool;
 jdc_JcBasicWeightShippingModuleView: *JDesc;
 jdesc_JcBasicWeightShippingModuleView :: () -> *JDesc {
     if jdc_JcBasicWeightShippingModuleView return jdc_JcBasicWeightShippingModuleView;
@@ -57,12 +58,25 @@ jdisp_JcBasicWeightShippingModuleView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicWeightShippingModuleView_m_jclinit_0 :: () -> JV {
+jcb_JcBasicWeightShippingModuleView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicWeightShippingModule_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicWeightShippingModuleView_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicWeightShippingModuleView {
+        jr_init_failed(jdesc_JcBasicWeightShippingModuleView());
+        return JNULL;
+    }
     if !jci_JcBasicWeightShippingModuleView {
         jci_JcBasicWeightShippingModuleView = true;
-        jt1 = s_JcBasicWeightShippingModule_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicWeightShippingModuleView();
+        if jxp {
+            jcf_JcBasicWeightShippingModuleView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

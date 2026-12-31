@@ -8,6 +8,7 @@ jsd_JcAdvertisementAreasEntityFactory :: () {
     jsv_JcAdvertisementAreasEntityFactory[0] = JNULL;
 }
 jci_JcAdvertisementAreasEntityFactory: bool;
+jcf_JcAdvertisementAreasEntityFactory: bool;
 jdc_JcAdvertisementAreasEntityFactory: *JDesc;
 jdesc_JcAdvertisementAreasEntityFactory :: () -> *JDesc {
     if jdc_JcAdvertisementAreasEntityFactory return jdc_JcAdvertisementAreasEntityFactory;
@@ -35,10 +36,23 @@ jdisp_JcAdvertisementAreasEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvertisementAreasEntityFactory :: () -> JV {
+    jsv_JcAdvertisementAreasEntityFactory[X_JcAdvertisementAreasEntityFactory_f_CLASSNAME] = jr_s("org.allbinary.data.tables.AdvertisementEntity");
+    return JNULL;
+}
 s_JcAdvertisementAreasEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementAreasEntityFactory {
+        jr_init_failed(jdesc_JcAdvertisementAreasEntityFactory());
+        return JNULL;
+    }
     if !jci_JcAdvertisementAreasEntityFactory {
         jci_JcAdvertisementAreasEntityFactory = true;
-        jsv_JcAdvertisementAreasEntityFactory[X_JcAdvertisementAreasEntityFactory_f_CLASSNAME] = jr_s("org.allbinary.data.tables.AdvertisementEntity");
+        jcb_JcAdvertisementAreasEntityFactory();
+        if jxp {
+            jcf_JcAdvertisementAreasEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -29,6 +29,7 @@ jsv_JcBasicWeblisketSession: [1] JV;
 jsd_JcBasicWeblisketSession :: () {
 }
 jci_JcBasicWeblisketSession: bool;
+jcf_JcBasicWeblisketSession: bool;
 jdc_JcBasicWeblisketSession: *JDesc;
 jdesc_JcBasicWeblisketSession :: () -> *JDesc {
     if jdc_JcBasicWeblisketSession return jdc_JcBasicWeblisketSession;
@@ -97,9 +98,22 @@ jdisp_JcBasicWeblisketSession :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicWeblisketSession :: () -> JV {
+    return JNULL;
+}
 s_JcBasicWeblisketSession_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicWeblisketSession {
+        jr_init_failed(jdesc_JcBasicWeblisketSession());
+        return JNULL;
+    }
     if !jci_JcBasicWeblisketSession {
         jci_JcBasicWeblisketSession = true;
+        jcb_JcBasicWeblisketSession();
+        if jxp {
+            jcf_JcBasicWeblisketSession = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

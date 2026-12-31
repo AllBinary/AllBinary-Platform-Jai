@@ -10,6 +10,7 @@ jsv_JcMiniBasketView: [1] JV;
 jsd_JcMiniBasketView :: () {
 }
 jci_JcMiniBasketView: bool;
+jcf_JcMiniBasketView: bool;
 jdc_JcMiniBasketView: *JDesc;
 jdesc_JcMiniBasketView :: () -> *JDesc {
     if jdc_JcMiniBasketView return jdc_JcMiniBasketView;
@@ -42,12 +43,25 @@ jdisp_JcMiniBasketView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMiniBasketView_m_jclinit_0 :: () -> JV {
+jcb_JcMiniBasketView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMiniBasketView_m_jclinit_0 :: () -> JV {
+    if jcf_JcMiniBasketView {
+        jr_init_failed(jdesc_JcMiniBasketView());
+        return JNULL;
+    }
     if !jci_JcMiniBasketView {
         jci_JcMiniBasketView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMiniBasketView();
+        if jxp {
+            jcf_JcMiniBasketView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

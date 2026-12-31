@@ -8,6 +8,7 @@
 //@sel Z_jm__isRunning_0
 //@sel Z_jm__setRunning_1
 //@sel Z_jm__run_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__index
@@ -17,6 +18,7 @@ jsv_JcTestInputForMotionRectanglesResultsWorker: [1] JV;
 jsd_JcTestInputForMotionRectanglesResultsWorker :: () {
 }
 jci_JcTestInputForMotionRectanglesResultsWorker: bool;
+jcf_JcTestInputForMotionRectanglesResultsWorker: bool;
 jdc_JcTestInputForMotionRectanglesResultsWorker: *JDesc;
 jdesc_JcTestInputForMotionRectanglesResultsWorker :: () -> *JDesc {
     if jdc_JcTestInputForMotionRectanglesResultsWorker return jdc_JcTestInputForMotionRectanglesResultsWorker;
@@ -24,6 +26,7 @@ jdesc_JcTestInputForMotionRectanglesResultsWorker :: () -> *JDesc {
     jdc_JcTestInputForMotionRectanglesResultsWorker = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcMotionRectanglesResultsListener");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__index, jI(0));
@@ -62,9 +65,22 @@ jdisp_JcTestInputForMotionRectanglesResultsWorker :: (s: s32, jthis: JV, a: [] J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTestInputForMotionRectanglesResultsWorker :: () -> JV {
+    return JNULL;
+}
 s_JcTestInputForMotionRectanglesResultsWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcTestInputForMotionRectanglesResultsWorker {
+        jr_init_failed(jdesc_JcTestInputForMotionRectanglesResultsWorker());
+        return JNULL;
+    }
     if !jci_JcTestInputForMotionRectanglesResultsWorker {
         jci_JcTestInputForMotionRectanglesResultsWorker = true;
+        jcb_JcTestInputForMotionRectanglesResultsWorker();
+        if jxp {
+            jcf_JcTestInputForMotionRectanglesResultsWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -82,6 +98,10 @@ s_JcTestInputForMotionRectanglesResultsWorker_m_jnew_0 :: () -> JV {
 i_JcTestInputForMotionRectanglesResultsWorker_m_jinit__JcTestInputForMotionRectanglesResultsWorker_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -125,12 +145,17 @@ i_JcTestInputForMotionRectanglesResultsWorker_m_jm__onEvent_1 :: (jthis: JV, a1:
 }
 i_JcTestInputForMotionRectanglesResultsWorker_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     return jt1;
 }
 i_JcTestInputForMotionRectanglesResultsWorker_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, v_l__running);
     if jxp return JNULL;
     return JNULL;

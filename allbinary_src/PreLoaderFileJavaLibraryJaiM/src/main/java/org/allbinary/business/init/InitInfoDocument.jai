@@ -7,6 +7,7 @@ jsv_JcInitInfoDocument: [1] JV;
 jsd_JcInitInfoDocument :: () {
 }
 jci_JcInitInfoDocument: bool;
+jcf_JcInitInfoDocument: bool;
 jdc_JcInitInfoDocument: *JDesc;
 jdesc_JcInitInfoDocument :: () -> *JDesc {
     if jdc_JcInitInfoDocument return jdc_JcInitInfoDocument;
@@ -35,9 +36,22 @@ jdisp_JcInitInfoDocument :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInitInfoDocument :: () -> JV {
+    return JNULL;
+}
 s_JcInitInfoDocument_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitInfoDocument {
+        jr_init_failed(jdesc_JcInitInfoDocument());
+        return JNULL;
+    }
     if !jci_JcInitInfoDocument {
         jci_JcInitInfoDocument = true;
+        jcb_JcInitInfoDocument();
+        if jxp {
+            jcf_JcInitInfoDocument = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsv_JcScoreableAddOnlyForHud: [1] JV;
 jsd_JcScoreableAddOnlyForHud :: () {
 }
 jci_JcScoreableAddOnlyForHud: bool;
+jcf_JcScoreableAddOnlyForHud: bool;
 jdc_JcScoreableAddOnlyForHud: *JDesc;
 jdesc_JcScoreableAddOnlyForHud :: () -> *JDesc {
     if jdc_JcScoreableAddOnlyForHud return jdc_JcScoreableAddOnlyForHud;
@@ -41,12 +42,25 @@ jdisp_JcScoreableAddOnlyForHud :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScoreableAddOnlyForHud_m_jclinit_0 :: () -> JV {
+jcb_JcScoreableAddOnlyForHud :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScoreable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScoreableAddOnlyForHud_m_jclinit_0 :: () -> JV {
+    if jcf_JcScoreableAddOnlyForHud {
+        jr_init_failed(jdesc_JcScoreableAddOnlyForHud());
+        return JNULL;
+    }
     if !jci_JcScoreableAddOnlyForHud {
         jci_JcScoreableAddOnlyForHud = true;
-        jt1 = s_JcScoreable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScoreableAddOnlyForHud();
+        if jxp {
+            jcf_JcScoreableAddOnlyForHud = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

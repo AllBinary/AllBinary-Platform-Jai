@@ -18,6 +18,7 @@ jsd_JcGameTickDisplayInfoSingleton :: () {
     jsv_JcGameTickDisplayInfoSingleton[0] = JNULL;
 }
 jci_JcGameTickDisplayInfoSingleton: bool;
+jcf_JcGameTickDisplayInfoSingleton: bool;
 jdc_JcGameTickDisplayInfoSingleton: *JDesc;
 jdesc_JcGameTickDisplayInfoSingleton :: () -> *JDesc {
     if jdc_JcGameTickDisplayInfoSingleton return jdc_JcGameTickDisplayInfoSingleton;
@@ -60,13 +61,26 @@ jdisp_JcGameTickDisplayInfoSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameTickDisplayInfoSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcGameTickDisplayInfoSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameTickDisplayInfoSingleton_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameTickDisplayInfoSingleton[X_JcGameTickDisplayInfoSingleton_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameTickDisplayInfoSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameTickDisplayInfoSingleton {
+        jr_init_failed(jdesc_JcGameTickDisplayInfoSingleton());
+        return JNULL;
+    }
     if !jci_JcGameTickDisplayInfoSingleton {
         jci_JcGameTickDisplayInfoSingleton = true;
-        jt1 = s_JcGameTickDisplayInfoSingleton_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameTickDisplayInfoSingleton[X_JcGameTickDisplayInfoSingleton_f_instance] = jt1;
+        jcb_JcGameTickDisplayInfoSingleton();
+        if jxp {
+            jcf_JcGameTickDisplayInfoSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

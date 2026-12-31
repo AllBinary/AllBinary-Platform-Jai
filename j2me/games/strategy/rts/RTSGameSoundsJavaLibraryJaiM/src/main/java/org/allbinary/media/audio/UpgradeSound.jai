@@ -8,6 +8,7 @@ jsd_JcUpgradeSound :: () {
     jsv_JcUpgradeSound[0] = JNULL;
 }
 jci_JcUpgradeSound: bool;
+jcf_JcUpgradeSound: bool;
 jdc_JcUpgradeSound: *JDesc;
 jdesc_JcUpgradeSound :: () -> *JDesc {
     if jdc_JcUpgradeSound return jdc_JcUpgradeSound;
@@ -35,15 +36,28 @@ jdisp_JcUpgradeSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpgradeSound_m_jclinit_0 :: () -> JV {
+jcb_JcUpgradeSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcUpgradeSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUpgradeSound[X_JcUpgradeSound_f_soundInterface] = jt1;
+    return JNULL;
+}
+s_JcUpgradeSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpgradeSound {
+        jr_init_failed(jdesc_JcUpgradeSound());
+        return JNULL;
+    }
     if !jci_JcUpgradeSound {
         jci_JcUpgradeSound = true;
-        jt1 = s_JcCompositeSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcUpgradeSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcUpgradeSound[X_JcUpgradeSound_f_soundInterface] = jt1;
+        jcb_JcUpgradeSound();
+        if jxp {
+            jcf_JcUpgradeSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

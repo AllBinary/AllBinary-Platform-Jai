@@ -19,6 +19,7 @@ jsv_JcUserHelper: [1] JV;
 jsd_JcUserHelper :: () {
 }
 jci_JcUserHelper: bool;
+jcf_JcUserHelper: bool;
 jdc_JcUserHelper: *JDesc;
 jdesc_JcUserHelper :: () -> *JDesc {
     if jdc_JcUserHelper return jdc_JcUserHelper;
@@ -63,12 +64,25 @@ jdisp_JcUserHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUserHelper_m_jclinit_0 :: () -> JV {
+jcb_JcUserHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUserHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserHelper {
+        jr_init_failed(jdesc_JcUserHelper());
+        return JNULL;
+    }
     if !jci_JcUserHelper {
         jci_JcUserHelper = true;
-        jt1 = s_JcTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUserHelper();
+        if jxp {
+            jcf_JcUserHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

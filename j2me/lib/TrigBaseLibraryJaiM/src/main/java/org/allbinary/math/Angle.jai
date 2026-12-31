@@ -8,6 +8,7 @@ jsv_JcAngle: [1] JV;
 jsd_JcAngle :: () {
 }
 jci_JcAngle: bool;
+jcf_JcAngle: bool;
 jdc_JcAngle: *JDesc;
 jdesc_JcAngle :: () -> *JDesc {
     if jdc_JcAngle return jdc_JcAngle;
@@ -35,9 +36,22 @@ jdisp_JcAngle :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAngle :: () -> JV {
+    return JNULL;
+}
 s_JcAngle_m_jclinit_0 :: () -> JV {
+    if jcf_JcAngle {
+        jr_init_failed(jdesc_JcAngle());
+        return JNULL;
+    }
     if !jci_JcAngle {
         jci_JcAngle = true;
+        jcb_JcAngle();
+        if jxp {
+            jcf_JcAngle = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

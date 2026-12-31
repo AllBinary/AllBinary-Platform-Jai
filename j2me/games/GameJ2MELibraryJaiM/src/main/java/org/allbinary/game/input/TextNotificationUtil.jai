@@ -15,6 +15,7 @@ jsd_JcTextNotificationUtil :: () {
     jsv_JcTextNotificationUtil[0] = JNULL;
 }
 jci_JcTextNotificationUtil: bool;
+jcf_JcTextNotificationUtil: bool;
 jdc_JcTextNotificationUtil: *JDesc;
 jdesc_JcTextNotificationUtil :: () -> *JDesc {
     if jdc_JcTextNotificationUtil return jdc_JcTextNotificationUtil;
@@ -53,13 +54,26 @@ jdisp_JcTextNotificationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTextNotificationUtil_m_jclinit_0 :: () -> JV {
+jcb_JcTextNotificationUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTextNotificationUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTextNotificationUtil[X_JcTextNotificationUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTextNotificationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTextNotificationUtil {
+        jr_init_failed(jdesc_JcTextNotificationUtil());
+        return JNULL;
+    }
     if !jci_JcTextNotificationUtil {
         jci_JcTextNotificationUtil = true;
-        jt1 = s_JcTextNotificationUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTextNotificationUtil[X_JcTextNotificationUtil_f_instance] = jt1;
+        jcb_JcTextNotificationUtil();
+        if jxp {
+            jcf_JcTextNotificationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

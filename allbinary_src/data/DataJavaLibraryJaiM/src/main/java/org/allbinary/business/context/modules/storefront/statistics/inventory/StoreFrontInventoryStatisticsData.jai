@@ -11,6 +11,7 @@ jsd_JcStoreFrontInventoryStatisticsData :: () {
     jsv_JcStoreFrontInventoryStatisticsData[0] = JNULL;
 }
 jci_JcStoreFrontInventoryStatisticsData: bool;
+jcf_JcStoreFrontInventoryStatisticsData: bool;
 jdc_JcStoreFrontInventoryStatisticsData: *JDesc;
 jdesc_JcStoreFrontInventoryStatisticsData :: () -> *JDesc {
     if jdc_JcStoreFrontInventoryStatisticsData return jdc_JcStoreFrontInventoryStatisticsData;
@@ -41,13 +42,26 @@ jdisp_JcStoreFrontInventoryStatisticsData :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontInventoryStatisticsData_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontInventoryStatisticsData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreFrontInventoryStatisticsData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStoreFrontInventoryStatisticsData[X_JcStoreFrontInventoryStatisticsData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStoreFrontInventoryStatisticsData_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontInventoryStatisticsData {
+        jr_init_failed(jdesc_JcStoreFrontInventoryStatisticsData());
+        return JNULL;
+    }
     if !jci_JcStoreFrontInventoryStatisticsData {
         jci_JcStoreFrontInventoryStatisticsData = true;
-        jt1 = s_JcStoreFrontInventoryStatisticsData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStoreFrontInventoryStatisticsData[X_JcStoreFrontInventoryStatisticsData_f_instance] = jt1;
+        jcb_JcStoreFrontInventoryStatisticsData();
+        if jxp {
+            jcf_JcStoreFrontInventoryStatisticsData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

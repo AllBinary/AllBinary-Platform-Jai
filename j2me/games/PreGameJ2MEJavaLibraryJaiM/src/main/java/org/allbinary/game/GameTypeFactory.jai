@@ -13,6 +13,7 @@ jsd_JcGameTypeFactory :: () {
     jsv_JcGameTypeFactory[0] = JNULL;
 }
 jci_JcGameTypeFactory: bool;
+jcf_JcGameTypeFactory: bool;
 jdc_JcGameTypeFactory: *JDesc;
 jdesc_JcGameTypeFactory :: () -> *JDesc {
     if jdc_JcGameTypeFactory return jdc_JcGameTypeFactory;
@@ -45,13 +46,26 @@ jdisp_JcGameTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameTypeFactory[X_JcGameTypeFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameTypeFactory {
+        jr_init_failed(jdesc_JcGameTypeFactory());
+        return JNULL;
+    }
     if !jci_JcGameTypeFactory {
         jci_JcGameTypeFactory = true;
-        jt1 = s_JcGameTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameTypeFactory[X_JcGameTypeFactory_f_instance] = jt1;
+        jcb_JcGameTypeFactory();
+        if jxp {
+            jcf_JcGameTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

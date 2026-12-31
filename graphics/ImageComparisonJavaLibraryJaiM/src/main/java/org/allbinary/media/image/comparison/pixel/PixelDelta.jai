@@ -15,6 +15,7 @@ jsv_JcPixelDelta: [1] JV;
 jsd_JcPixelDelta :: () {
 }
 jci_JcPixelDelta: bool;
+jcf_JcPixelDelta: bool;
 jdc_JcPixelDelta: *JDesc;
 jdesc_JcPixelDelta :: () -> *JDesc {
     if jdc_JcPixelDelta return jdc_JcPixelDelta;
@@ -55,9 +56,22 @@ jdisp_JcPixelDelta :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPixelDelta :: () -> JV {
+    return JNULL;
+}
 s_JcPixelDelta_m_jclinit_0 :: () -> JV {
+    if jcf_JcPixelDelta {
+        jr_init_failed(jdesc_JcPixelDelta());
+        return JNULL;
+    }
     if !jci_JcPixelDelta {
         jci_JcPixelDelta = true;
+        jcb_JcPixelDelta();
+        if jxp {
+            jcf_JcPixelDelta = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsv_JcMotionRectanglesImageInputOutput: [1] JV;
 jsd_JcMotionRectanglesImageInputOutput :: () {
 }
 jci_JcMotionRectanglesImageInputOutput: bool;
+jcf_JcMotionRectanglesImageInputOutput: bool;
 jdc_JcMotionRectanglesImageInputOutput: *JDesc;
 jdesc_JcMotionRectanglesImageInputOutput :: () -> *JDesc {
     if jdc_JcMotionRectanglesImageInputOutput return jdc_JcMotionRectanglesImageInputOutput;
@@ -44,9 +45,22 @@ jdisp_JcMotionRectanglesImageInputOutput :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionRectanglesImageInputOutput :: () -> JV {
+    return JNULL;
+}
 s_JcMotionRectanglesImageInputOutput_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionRectanglesImageInputOutput {
+        jr_init_failed(jdesc_JcMotionRectanglesImageInputOutput());
+        return JNULL;
+    }
     if !jci_JcMotionRectanglesImageInputOutput {
         jci_JcMotionRectanglesImageInputOutput = true;
+        jcb_JcMotionRectanglesImageInputOutput();
+        if jxp {
+            jcf_JcMotionRectanglesImageInputOutput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcTransformInfoObjectConfigGeneratorFactory :: () {
     jsv_JcTransformInfoObjectConfigGeneratorFactory[0] = JNULL;
 }
 jci_JcTransformInfoObjectConfigGeneratorFactory: bool;
+jcf_JcTransformInfoObjectConfigGeneratorFactory: bool;
 jdc_JcTransformInfoObjectConfigGeneratorFactory: *JDesc;
 jdesc_JcTransformInfoObjectConfigGeneratorFactory :: () -> *JDesc {
     if jdc_JcTransformInfoObjectConfigGeneratorFactory return jdc_JcTransformInfoObjectConfigGeneratorFactory;
@@ -41,13 +42,26 @@ jdisp_JcTransformInfoObjectConfigGeneratorFactory :: (s: s32, jthis: JV, a: [] J
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoObjectConfigGeneratorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoObjectConfigGeneratorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoObjectConfigGeneratorFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTransformInfoObjectConfigGeneratorFactory[X_JcTransformInfoObjectConfigGeneratorFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTransformInfoObjectConfigGeneratorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoObjectConfigGeneratorFactory {
+        jr_init_failed(jdesc_JcTransformInfoObjectConfigGeneratorFactory());
+        return JNULL;
+    }
     if !jci_JcTransformInfoObjectConfigGeneratorFactory {
         jci_JcTransformInfoObjectConfigGeneratorFactory = true;
-        jt1 = s_JcTransformInfoObjectConfigGeneratorFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTransformInfoObjectConfigGeneratorFactory[X_JcTransformInfoObjectConfigGeneratorFactory_f_instance] = jt1;
+        jcb_JcTransformInfoObjectConfigGeneratorFactory();
+        if jxp {
+            jcf_JcTransformInfoObjectConfigGeneratorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

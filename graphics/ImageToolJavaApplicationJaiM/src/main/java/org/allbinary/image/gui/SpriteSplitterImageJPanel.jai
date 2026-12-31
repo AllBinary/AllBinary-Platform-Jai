@@ -43,6 +43,7 @@ jsv_JcSpriteSplitterImageJPanel: [1] JV;
 jsd_JcSpriteSplitterImageJPanel :: () {
 }
 jci_JcSpriteSplitterImageJPanel: bool;
+jcf_JcSpriteSplitterImageJPanel: bool;
 jdc_JcSpriteSplitterImageJPanel: *JDesc;
 jdesc_JcSpriteSplitterImageJPanel :: () -> *JDesc {
     if jdc_JcSpriteSplitterImageJPanel return jdc_JcSpriteSplitterImageJPanel;
@@ -117,12 +118,25 @@ jdisp_JcSpriteSplitterImageJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpriteSplitterImageJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcSpriteSplitterImageJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpriteSplitterImageJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpriteSplitterImageJPanel {
+        jr_init_failed(jdesc_JcSpriteSplitterImageJPanel());
+        return JNULL;
+    }
     if !jci_JcSpriteSplitterImageJPanel {
         jci_JcSpriteSplitterImageJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpriteSplitterImageJPanel();
+        if jxp {
+            jcf_JcSpriteSplitterImageJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

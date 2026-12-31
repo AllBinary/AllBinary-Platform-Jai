@@ -11,6 +11,7 @@ jsd_JcGameGlobalsFactory :: () {
     jsv_JcGameGlobalsFactory[0] = JNULL;
 }
 jci_JcGameGlobalsFactory: bool;
+jcf_JcGameGlobalsFactory: bool;
 jdc_JcGameGlobalsFactory: *JDesc;
 jdesc_JcGameGlobalsFactory :: () -> *JDesc {
     if jdc_JcGameGlobalsFactory return jdc_JcGameGlobalsFactory;
@@ -41,13 +42,26 @@ jdisp_JcGameGlobalsFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameGlobalsFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameGlobalsFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameGlobalsFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameGlobalsFactory[X_JcGameGlobalsFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameGlobalsFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameGlobalsFactory {
+        jr_init_failed(jdesc_JcGameGlobalsFactory());
+        return JNULL;
+    }
     if !jci_JcGameGlobalsFactory {
         jci_JcGameGlobalsFactory = true;
-        jt1 = s_JcGameGlobalsFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameGlobalsFactory[X_JcGameGlobalsFactory_f_instance] = jt1;
+        jcb_JcGameGlobalsFactory();
+        if jxp {
+            jcf_JcGameGlobalsFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

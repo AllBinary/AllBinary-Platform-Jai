@@ -11,6 +11,7 @@ jsv_JcStartIntermissionProcessor: [1] JV;
 jsd_JcStartIntermissionProcessor :: () {
 }
 jci_JcStartIntermissionProcessor: bool;
+jcf_JcStartIntermissionProcessor: bool;
 jdc_JcStartIntermissionProcessor: *JDesc;
 jdesc_JcStartIntermissionProcessor :: () -> *JDesc {
     if jdc_JcStartIntermissionProcessor return jdc_JcStartIntermissionProcessor;
@@ -41,12 +42,25 @@ jdisp_JcStartIntermissionProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStartIntermissionProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcStartIntermissionProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStartIntermissionProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcStartIntermissionProcessor {
+        jr_init_failed(jdesc_JcStartIntermissionProcessor());
+        return JNULL;
+    }
     if !jci_JcStartIntermissionProcessor {
         jci_JcStartIntermissionProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStartIntermissionProcessor();
+        if jxp {
+            jcf_JcStartIntermissionProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

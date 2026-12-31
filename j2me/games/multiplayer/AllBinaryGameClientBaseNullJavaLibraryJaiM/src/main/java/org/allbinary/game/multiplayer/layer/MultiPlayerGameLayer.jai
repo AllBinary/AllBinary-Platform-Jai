@@ -10,6 +10,7 @@ jsv_JcMultiPlayerGameLayer: [1] JV;
 jsd_JcMultiPlayerGameLayer :: () {
 }
 jci_JcMultiPlayerGameLayer: bool;
+jcf_JcMultiPlayerGameLayer: bool;
 jdc_JcMultiPlayerGameLayer: *JDesc;
 jdesc_JcMultiPlayerGameLayer :: () -> *JDesc {
     if jdc_JcMultiPlayerGameLayer return jdc_JcMultiPlayerGameLayer;
@@ -43,12 +44,25 @@ jdisp_JcMultiPlayerGameLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultiPlayerGameLayer_m_jclinit_0 :: () -> JV {
+jcb_JcMultiPlayerGameLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollidableDestroyableDamageableLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultiPlayerGameLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultiPlayerGameLayer {
+        jr_init_failed(jdesc_JcMultiPlayerGameLayer());
+        return JNULL;
+    }
     if !jci_JcMultiPlayerGameLayer {
         jci_JcMultiPlayerGameLayer = true;
-        jt1 = s_JcCollidableDestroyableDamageableLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultiPlayerGameLayer();
+        if jxp {
+            jcf_JcMultiPlayerGameLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

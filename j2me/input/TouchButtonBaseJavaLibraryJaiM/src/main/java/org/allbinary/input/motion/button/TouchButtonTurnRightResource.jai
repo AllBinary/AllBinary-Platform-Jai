@@ -8,6 +8,7 @@ jsd_JcTouchButtonTurnRightResource :: () {
     jsv_JcTouchButtonTurnRightResource[0] = JNULL;
 }
 jci_JcTouchButtonTurnRightResource: bool;
+jcf_JcTouchButtonTurnRightResource: bool;
 jdc_JcTouchButtonTurnRightResource: *JDesc;
 jdesc_JcTouchButtonTurnRightResource :: () -> *JDesc {
     if jdc_JcTouchButtonTurnRightResource return jdc_JcTouchButtonTurnRightResource;
@@ -35,15 +36,28 @@ jdisp_JcTouchButtonTurnRightResource :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonTurnRightResource_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonTurnRightResource :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTouchButtonResource_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTouchButtonTurnRightResource_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTouchButtonTurnRightResource[X_JcTouchButtonTurnRightResource_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTouchButtonTurnRightResource_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonTurnRightResource {
+        jr_init_failed(jdesc_JcTouchButtonTurnRightResource());
+        return JNULL;
+    }
     if !jci_JcTouchButtonTurnRightResource {
         jci_JcTouchButtonTurnRightResource = true;
-        jt1 = s_JcTouchButtonResource_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTouchButtonTurnRightResource_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTouchButtonTurnRightResource[X_JcTouchButtonTurnRightResource_f_instance] = jt1;
+        jcb_JcTouchButtonTurnRightResource();
+        if jxp {
+            jcf_JcTouchButtonTurnRightResource = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

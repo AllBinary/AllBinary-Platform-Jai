@@ -14,6 +14,7 @@ jsd_JcAudioContentTypeDataFactory :: () {
     jsv_JcAudioContentTypeDataFactory[0] = JNULL;
 }
 jci_JcAudioContentTypeDataFactory: bool;
+jcf_JcAudioContentTypeDataFactory: bool;
 jdc_JcAudioContentTypeDataFactory: *JDesc;
 jdesc_JcAudioContentTypeDataFactory :: () -> *JDesc {
     if jdc_JcAudioContentTypeDataFactory return jdc_JcAudioContentTypeDataFactory;
@@ -47,13 +48,26 @@ jdisp_JcAudioContentTypeDataFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAudioContentTypeDataFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAudioContentTypeDataFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAudioContentTypeDataFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAudioContentTypeDataFactory[X_JcAudioContentTypeDataFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAudioContentTypeDataFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAudioContentTypeDataFactory {
+        jr_init_failed(jdesc_JcAudioContentTypeDataFactory());
+        return JNULL;
+    }
     if !jci_JcAudioContentTypeDataFactory {
         jci_JcAudioContentTypeDataFactory = true;
-        jt1 = s_JcAudioContentTypeDataFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAudioContentTypeDataFactory[X_JcAudioContentTypeDataFactory_f_instance] = jt1;
+        jcb_JcAudioContentTypeDataFactory();
+        if jxp {
+            jcf_JcAudioContentTypeDataFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

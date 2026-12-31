@@ -18,6 +18,7 @@ jsd_JcDocumentToNode :: () {
     jsv_JcDocumentToNode[5] = JNULL;
 }
 jci_JcDocumentToNode: bool;
+jcf_JcDocumentToNode: bool;
 jdc_JcDocumentToNode: *JDesc;
 jdesc_JcDocumentToNode :: () -> *JDesc {
     if jdc_JcDocumentToNode return jdc_JcDocumentToNode;
@@ -45,15 +46,28 @@ jdisp_JcDocumentToNode :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDocumentToNode :: () -> JV {
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLROOT] = jr_s("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLROOTSTART] = jr_s("<?xml");
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLROOTEND] = jr_s("?>");
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLJSPROOTSTART] = jr_s("<jsp:root");
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLEND] = jr_s(">");
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLJSPROOTENDSTART] = jr_s("</jsp:root");
+    return JNULL;
+}
 s_JcDocumentToNode_m_jclinit_0 :: () -> JV {
+    if jcf_JcDocumentToNode {
+        jr_init_failed(jdesc_JcDocumentToNode());
+        return JNULL;
+    }
     if !jci_JcDocumentToNode {
         jci_JcDocumentToNode = true;
-        jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLROOT] = jr_s("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
-        jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLROOTSTART] = jr_s("<?xml");
-        jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLROOTEND] = jr_s("?>");
-        jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLJSPROOTSTART] = jr_s("<jsp:root");
-        jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLEND] = jr_s(">");
-        jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLJSPROOTENDSTART] = jr_s("</jsp:root");
+        jcb_JcDocumentToNode();
+        if jxp {
+            jcf_JcDocumentToNode = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

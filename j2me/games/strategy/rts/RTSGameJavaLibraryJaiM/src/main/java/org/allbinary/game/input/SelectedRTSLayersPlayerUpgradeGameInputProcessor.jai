@@ -7,6 +7,7 @@ jsv_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor: [1] JV;
 jsd_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor :: () {
 }
 jci_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor: bool;
+jcf_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor: bool;
 jdc_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor: *JDesc;
 jdesc_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor :: () -> *JDesc {
     if jdc_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor return jdc_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor;
@@ -33,12 +34,25 @@ jdisp_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor :: (s: s32, jthis: JV, 
     }
     return jr_no_method(jthis, s);
 }
-s_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSelectedRTSLayersPlayerGameInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor {
+        jr_init_failed(jdesc_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor());
+        return JNULL;
+    }
     if !jci_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor {
         jci_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor = true;
-        jt1 = s_JcSelectedRTSLayersPlayerGameInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor();
+        if jxp {
+            jcf_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

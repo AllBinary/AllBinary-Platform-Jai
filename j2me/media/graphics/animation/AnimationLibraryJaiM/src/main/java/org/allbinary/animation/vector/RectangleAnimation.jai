@@ -14,6 +14,7 @@ jsv_JcRectangleAnimation: [1] JV;
 jsd_JcRectangleAnimation :: () {
 }
 jci_JcRectangleAnimation: bool;
+jcf_JcRectangleAnimation: bool;
 jdc_JcRectangleAnimation: *JDesc;
 jdesc_JcRectangleAnimation :: () -> *JDesc {
     if jdc_JcRectangleAnimation return jdc_JcRectangleAnimation;
@@ -53,12 +54,25 @@ jdisp_JcRectangleAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRectangleAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcRectangleAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRectangleAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcRectangleAnimation {
+        jr_init_failed(jdesc_JcRectangleAnimation());
+        return JNULL;
+    }
     if !jci_JcRectangleAnimation {
         jci_JcRectangleAnimation = true;
-        jt1 = s_JcAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRectangleAnimation();
+        if jxp {
+            jcf_JcRectangleAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

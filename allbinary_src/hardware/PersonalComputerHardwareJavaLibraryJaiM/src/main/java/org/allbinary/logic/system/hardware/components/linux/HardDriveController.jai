@@ -9,6 +9,7 @@ jsv_JcHardDriveController: [1] JV;
 jsd_JcHardDriveController :: () {
 }
 jci_JcHardDriveController: bool;
+jcf_JcHardDriveController: bool;
 jdc_JcHardDriveController: *JDesc;
 jdesc_JcHardDriveController :: () -> *JDesc {
     if jdc_JcHardDriveController return jdc_JcHardDriveController;
@@ -40,9 +41,22 @@ jdisp_JcHardDriveController :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHardDriveController :: () -> JV {
+    return JNULL;
+}
 s_JcHardDriveController_m_jclinit_0 :: () -> JV {
+    if jcf_JcHardDriveController {
+        jr_init_failed(jdesc_JcHardDriveController());
+        return JNULL;
+    }
     if !jci_JcHardDriveController {
         jci_JcHardDriveController = true;
+        jcb_JcHardDriveController();
+        if jxp {
+            jcf_JcHardDriveController = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -2,12 +2,15 @@
 
 //@class JcColorChangeEventHandler class
 //@sel Z_jinit__JcColorChangeEventHandler_0
-jsv_JcColorChangeEventHandler: [1] JV;
-X_JcColorChangeEventHandler_f_eventHandler :: 0;
+jsv_JcColorChangeEventHandler: [2] JV;
+X_JcColorChangeEventHandler_f_CLASS__LOCK__OBJECT :: 0;
+X_JcColorChangeEventHandler_f_eventHandler :: 1;
 jsd_JcColorChangeEventHandler :: () {
     jsv_JcColorChangeEventHandler[0] = JNULL;
+    jsv_JcColorChangeEventHandler[1] = JNULL;
 }
 jci_JcColorChangeEventHandler: bool;
+jcf_JcColorChangeEventHandler: bool;
 jdc_JcColorChangeEventHandler: *JDesc;
 jdesc_JcColorChangeEventHandler :: () -> *JDesc {
     if jdc_JcColorChangeEventHandler return jdc_JcColorChangeEventHandler;
@@ -35,15 +38,31 @@ jdisp_JcColorChangeEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorChangeEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcColorChangeEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcColorChangeEventHandler[X_JcColorChangeEventHandler_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcColorChangeEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcColorChangeEventHandler[X_JcColorChangeEventHandler_f_eventHandler] = jt1;
+    return JNULL;
+}
+s_JcColorChangeEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorChangeEventHandler {
+        jr_init_failed(jdesc_JcColorChangeEventHandler());
+        return JNULL;
+    }
     if !jci_JcColorChangeEventHandler {
         jci_JcColorChangeEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcColorChangeEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcColorChangeEventHandler[X_JcColorChangeEventHandler_f_eventHandler] = jt1;
+        jcb_JcColorChangeEventHandler();
+        if jxp {
+            jcf_JcColorChangeEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -68,6 +87,7 @@ s_JcColorChangeEventHandler_m_jm__getInstance_0 :: () -> JV {
     jt1: JV;
     s_JcColorChangeEventHandler_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcColorChangeEventHandler[X_JcColorChangeEventHandler_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcColorChangeEventHandler[X_JcColorChangeEventHandler_f_eventHandler];
     return jt1;
 }

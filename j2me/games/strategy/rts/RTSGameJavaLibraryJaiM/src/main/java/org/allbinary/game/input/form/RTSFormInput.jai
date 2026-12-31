@@ -33,6 +33,7 @@ jsv_JcRTSFormInput: [1] JV;
 jsd_JcRTSFormInput :: () {
 }
 jci_JcRTSFormInput: bool;
+jcf_JcRTSFormInput: bool;
 jdc_JcRTSFormInput: *JDesc;
 jdesc_JcRTSFormInput :: () -> *JDesc {
     if jdc_JcRTSFormInput return jdc_JcRTSFormInput;
@@ -102,9 +103,22 @@ jdisp_JcRTSFormInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRTSFormInput :: () -> JV {
+    return JNULL;
+}
 s_JcRTSFormInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSFormInput {
+        jr_init_failed(jdesc_JcRTSFormInput());
+        return JNULL;
+    }
     if !jci_JcRTSFormInput {
         jci_JcRTSFormInput = true;
+        jcb_JcRTSFormInput();
+        if jxp {
+            jcf_JcRTSFormInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

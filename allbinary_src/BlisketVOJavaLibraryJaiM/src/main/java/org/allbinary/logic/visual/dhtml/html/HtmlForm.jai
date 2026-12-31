@@ -22,6 +22,7 @@ jsv_JcHtmlForm: [1] JV;
 jsd_JcHtmlForm :: () {
 }
 jci_JcHtmlForm: bool;
+jcf_JcHtmlForm: bool;
 jdc_JcHtmlForm: *JDesc;
 jdesc_JcHtmlForm :: () -> *JDesc {
     if jdc_JcHtmlForm return jdc_JcHtmlForm;
@@ -67,9 +68,22 @@ jdisp_JcHtmlForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHtmlForm :: () -> JV {
+    return JNULL;
+}
 s_JcHtmlForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlForm {
+        jr_init_failed(jdesc_JcHtmlForm());
+        return JNULL;
+    }
     if !jci_JcHtmlForm {
         jci_JcHtmlForm = true;
+        jcb_JcHtmlForm();
+        if jxp {
+            jcf_JcHtmlForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

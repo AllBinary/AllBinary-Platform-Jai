@@ -8,6 +8,7 @@ jsv_JcSpecialItemsRequestHelperFactory: [1] JV;
 jsd_JcSpecialItemsRequestHelperFactory :: () {
 }
 jci_JcSpecialItemsRequestHelperFactory: bool;
+jcf_JcSpecialItemsRequestHelperFactory: bool;
 jdc_JcSpecialItemsRequestHelperFactory: *JDesc;
 jdesc_JcSpecialItemsRequestHelperFactory :: () -> *JDesc {
     if jdc_JcSpecialItemsRequestHelperFactory return jdc_JcSpecialItemsRequestHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcSpecialItemsRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialItemsRequestHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialItemsRequestHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialItemsRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialItemsRequestHelperFactory {
+        jr_init_failed(jdesc_JcSpecialItemsRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcSpecialItemsRequestHelperFactory {
         jci_JcSpecialItemsRequestHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpecialItemsRequestHelperFactory();
+        if jxp {
+            jcf_JcSpecialItemsRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

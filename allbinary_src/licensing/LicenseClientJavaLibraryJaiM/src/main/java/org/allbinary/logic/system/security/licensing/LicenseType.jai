@@ -9,6 +9,7 @@ jsv_JcLicenseType: [1] JV;
 jsd_JcLicenseType :: () {
 }
 jci_JcLicenseType: bool;
+jcf_JcLicenseType: bool;
 jdc_JcLicenseType: *JDesc;
 jdesc_JcLicenseType :: () -> *JDesc {
     if jdc_JcLicenseType return jdc_JcLicenseType;
@@ -38,9 +39,22 @@ jdisp_JcLicenseType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLicenseType :: () -> JV {
+    return JNULL;
+}
 s_JcLicenseType_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseType {
+        jr_init_failed(jdesc_JcLicenseType());
+        return JNULL;
+    }
     if !jci_JcLicenseType {
         jci_JcLicenseType = true;
+        jcb_JcLicenseType();
+        if jxp {
+            jcf_JcLicenseType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcAdvertisementProcessorInterface: [1] JV;
 jsd_JcAdvertisementProcessorInterface :: () {
 }
 jci_JcAdvertisementProcessorInterface: bool;
+jcf_JcAdvertisementProcessorInterface: bool;
 jdc_JcAdvertisementProcessorInterface: *JDesc;
 jdesc_JcAdvertisementProcessorInterface :: () -> *JDesc {
     if jdc_JcAdvertisementProcessorInterface return jdc_JcAdvertisementProcessorInterface;
@@ -42,9 +43,22 @@ jdisp_JcAdvertisementProcessorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvertisementProcessorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAdvertisementProcessorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementProcessorInterface {
+        jr_init_failed(jdesc_JcAdvertisementProcessorInterface());
+        return JNULL;
+    }
     if !jci_JcAdvertisementProcessorInterface {
         jci_JcAdvertisementProcessorInterface = true;
+        jcb_JcAdvertisementProcessorInterface();
+        if jxp {
+            jcf_JcAdvertisementProcessorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcOpenGLESImageExclusionUtil :: () {
     jsv_JcOpenGLESImageExclusionUtil[0] = JNULL;
 }
 jci_JcOpenGLESImageExclusionUtil: bool;
+jcf_JcOpenGLESImageExclusionUtil: bool;
 jdc_JcOpenGLESImageExclusionUtil: *JDesc;
 jdesc_JcOpenGLESImageExclusionUtil :: () -> *JDesc {
     if jdc_JcOpenGLESImageExclusionUtil return jdc_JcOpenGLESImageExclusionUtil;
@@ -42,13 +43,26 @@ jdisp_JcOpenGLESImageExclusionUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLESImageExclusionUtil_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLESImageExclusionUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLESImageExclusionUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLESImageExclusionUtil[X_JcOpenGLESImageExclusionUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLESImageExclusionUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESImageExclusionUtil {
+        jr_init_failed(jdesc_JcOpenGLESImageExclusionUtil());
+        return JNULL;
+    }
     if !jci_JcOpenGLESImageExclusionUtil {
         jci_JcOpenGLESImageExclusionUtil = true;
-        jt1 = s_JcOpenGLESImageExclusionUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLESImageExclusionUtil[X_JcOpenGLESImageExclusionUtil_f_instance] = jt1;
+        jcb_JcOpenGLESImageExclusionUtil();
+        if jxp {
+            jcf_JcOpenGLESImageExclusionUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

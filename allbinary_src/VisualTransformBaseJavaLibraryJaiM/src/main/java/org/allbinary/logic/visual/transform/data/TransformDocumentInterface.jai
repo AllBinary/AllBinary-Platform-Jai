@@ -7,6 +7,7 @@ jsv_JcTransformDocumentInterface: [1] JV;
 jsd_JcTransformDocumentInterface :: () {
 }
 jci_JcTransformDocumentInterface: bool;
+jcf_JcTransformDocumentInterface: bool;
 jdc_JcTransformDocumentInterface: *JDesc;
 jdesc_JcTransformDocumentInterface :: () -> *JDesc {
     if jdc_JcTransformDocumentInterface return jdc_JcTransformDocumentInterface;
@@ -33,9 +34,22 @@ jdisp_JcTransformDocumentInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformDocumentInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTransformDocumentInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformDocumentInterface {
+        jr_init_failed(jdesc_JcTransformDocumentInterface());
+        return JNULL;
+    }
     if !jci_JcTransformDocumentInterface {
         jci_JcTransformDocumentInterface = true;
+        jcb_JcTransformDocumentInterface();
+        if jxp {
+            jcf_JcTransformDocumentInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

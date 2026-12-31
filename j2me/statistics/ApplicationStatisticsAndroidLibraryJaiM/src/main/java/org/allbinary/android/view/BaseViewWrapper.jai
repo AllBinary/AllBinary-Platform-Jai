@@ -10,6 +10,7 @@ jsd_JcBaseViewWrapper :: () {
     jsv_JcBaseViewWrapper[0] = JNULL;
 }
 jci_JcBaseViewWrapper: bool;
+jcf_JcBaseViewWrapper: bool;
 jdc_JcBaseViewWrapper: *JDesc;
 jdesc_JcBaseViewWrapper :: () -> *JDesc {
     if jdc_JcBaseViewWrapper return jdc_JcBaseViewWrapper;
@@ -41,13 +42,26 @@ jdisp_JcBaseViewWrapper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBaseViewWrapper_m_jclinit_0 :: () -> JV {
+jcb_JcBaseViewWrapper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseViewWrapper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBaseViewWrapper[X_JcBaseViewWrapper_f_NULL__VIEW__WRAPPER] = jt1;
+    return JNULL;
+}
+s_JcBaseViewWrapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseViewWrapper {
+        jr_init_failed(jdesc_JcBaseViewWrapper());
+        return JNULL;
+    }
     if !jci_JcBaseViewWrapper {
         jci_JcBaseViewWrapper = true;
-        jt1 = s_JcBaseViewWrapper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBaseViewWrapper[X_JcBaseViewWrapper_f_NULL__VIEW__WRAPPER] = jt1;
+        jcb_JcBaseViewWrapper();
+        if jxp {
+            jcf_JcBaseViewWrapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

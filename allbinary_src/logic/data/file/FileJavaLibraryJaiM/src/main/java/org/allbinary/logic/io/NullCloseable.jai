@@ -9,6 +9,7 @@ jsd_JcNullCloseable :: () {
     jsv_JcNullCloseable[0] = JNULL;
 }
 jci_JcNullCloseable: bool;
+jcf_JcNullCloseable: bool;
 jdc_JcNullCloseable: *JDesc;
 jdesc_JcNullCloseable :: () -> *JDesc {
     if jdc_JcNullCloseable return jdc_JcNullCloseable;
@@ -39,13 +40,26 @@ jdisp_JcNullCloseable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullCloseable_m_jclinit_0 :: () -> JV {
+jcb_JcNullCloseable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullCloseable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullCloseable[X_JcNullCloseable_f_NULL__CLOSEABLE] = jt1;
+    return JNULL;
+}
+s_JcNullCloseable_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullCloseable {
+        jr_init_failed(jdesc_JcNullCloseable());
+        return JNULL;
+    }
     if !jci_JcNullCloseable {
         jci_JcNullCloseable = true;
-        jt1 = s_JcNullCloseable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullCloseable[X_JcNullCloseable_f_NULL__CLOSEABLE] = jt1;
+        jcb_JcNullCloseable();
+        if jxp {
+            jcf_JcNullCloseable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

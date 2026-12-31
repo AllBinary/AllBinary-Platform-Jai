@@ -6,6 +6,7 @@ jsv_JcHtmlPostForm: [1] JV;
 jsd_JcHtmlPostForm :: () {
 }
 jci_JcHtmlPostForm: bool;
+jcf_JcHtmlPostForm: bool;
 jdc_JcHtmlPostForm: *JDesc;
 jdesc_JcHtmlPostForm :: () -> *JDesc {
     if jdc_JcHtmlPostForm return jdc_JcHtmlPostForm;
@@ -30,12 +31,25 @@ jdisp_JcHtmlPostForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlPostForm_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlPostForm :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlForm_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHtmlPostForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlPostForm {
+        jr_init_failed(jdesc_JcHtmlPostForm());
+        return JNULL;
+    }
     if !jci_JcHtmlPostForm {
         jci_JcHtmlPostForm = true;
-        jt1 = s_JcHtmlForm_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHtmlPostForm();
+        if jxp {
+            jcf_JcHtmlPostForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

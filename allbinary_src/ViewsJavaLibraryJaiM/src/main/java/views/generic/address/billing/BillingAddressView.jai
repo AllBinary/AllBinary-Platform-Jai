@@ -13,6 +13,7 @@ jsv_JcBillingAddressView: [1] JV;
 jsd_JcBillingAddressView :: () {
 }
 jci_JcBillingAddressView: bool;
+jcf_JcBillingAddressView: bool;
 jdc_JcBillingAddressView: *JDesc;
 jdesc_JcBillingAddressView :: () -> *JDesc {
     if jdc_JcBillingAddressView return jdc_JcBillingAddressView;
@@ -49,12 +50,25 @@ jdisp_JcBillingAddressView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBillingAddressView_m_jclinit_0 :: () -> JV {
+jcb_JcBillingAddressView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBillingAddressView_m_jclinit_0 :: () -> JV {
+    if jcf_JcBillingAddressView {
+        jr_init_failed(jdesc_JcBillingAddressView());
+        return JNULL;
+    }
     if !jci_JcBillingAddressView {
         jci_JcBillingAddressView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBillingAddressView();
+        if jxp {
+            jcf_JcBillingAddressView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

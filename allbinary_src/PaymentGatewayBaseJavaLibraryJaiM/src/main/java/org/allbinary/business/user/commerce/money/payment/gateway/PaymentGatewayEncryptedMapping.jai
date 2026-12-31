@@ -10,6 +10,7 @@ jsv_JcPaymentGatewayEncryptedMapping: [1] JV;
 jsd_JcPaymentGatewayEncryptedMapping :: () {
 }
 jci_JcPaymentGatewayEncryptedMapping: bool;
+jcf_JcPaymentGatewayEncryptedMapping: bool;
 jdc_JcPaymentGatewayEncryptedMapping: *JDesc;
 jdesc_JcPaymentGatewayEncryptedMapping :: () -> *JDesc {
     if jdc_JcPaymentGatewayEncryptedMapping return jdc_JcPaymentGatewayEncryptedMapping;
@@ -42,9 +43,22 @@ jdisp_JcPaymentGatewayEncryptedMapping :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentGatewayEncryptedMapping :: () -> JV {
+    return JNULL;
+}
 s_JcPaymentGatewayEncryptedMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayEncryptedMapping {
+        jr_init_failed(jdesc_JcPaymentGatewayEncryptedMapping());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayEncryptedMapping {
         jci_JcPaymentGatewayEncryptedMapping = true;
+        jcb_JcPaymentGatewayEncryptedMapping();
+        if jxp {
+            jcf_JcPaymentGatewayEncryptedMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

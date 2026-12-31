@@ -11,6 +11,7 @@ jsd_JcNullOutputStream :: () {
     jsv_JcNullOutputStream[0] = JNULL;
 }
 jci_JcNullOutputStream: bool;
+jcf_JcNullOutputStream: bool;
 jdc_JcNullOutputStream: *JDesc;
 jdesc_JcNullOutputStream :: () -> *JDesc {
     if jdc_JcNullOutputStream return jdc_JcNullOutputStream;
@@ -44,15 +45,28 @@ jdisp_JcNullOutputStream :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullOutputStream_m_jclinit_0 :: () -> JV {
+jcb_JcNullOutputStream :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOutputStream_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullOutputStream_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullOutputStream[X_JcNullOutputStream_f_NULL__OUTPUT__STREAM] = jt1;
+    return JNULL;
+}
+s_JcNullOutputStream_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullOutputStream {
+        jr_init_failed(jdesc_JcNullOutputStream());
+        return JNULL;
+    }
     if !jci_JcNullOutputStream {
         jci_JcNullOutputStream = true;
-        jt1 = s_JcOutputStream_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullOutputStream_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullOutputStream[X_JcNullOutputStream_f_NULL__OUTPUT__STREAM] = jt1;
+        jcb_JcNullOutputStream();
+        if jxp {
+            jcf_JcNullOutputStream = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

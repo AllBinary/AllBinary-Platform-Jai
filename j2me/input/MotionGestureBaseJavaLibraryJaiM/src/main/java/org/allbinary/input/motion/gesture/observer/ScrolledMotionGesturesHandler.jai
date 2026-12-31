@@ -9,6 +9,7 @@ jsd_JcScrolledMotionGesturesHandler :: () {
     jsv_JcScrolledMotionGesturesHandler[0] = JNULL;
 }
 jci_JcScrolledMotionGesturesHandler: bool;
+jcf_JcScrolledMotionGesturesHandler: bool;
 jdc_JcScrolledMotionGesturesHandler: *JDesc;
 jdesc_JcScrolledMotionGesturesHandler :: () -> *JDesc {
     if jdc_JcScrolledMotionGesturesHandler return jdc_JcScrolledMotionGesturesHandler;
@@ -38,15 +39,28 @@ jdisp_JcScrolledMotionGesturesHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrolledMotionGesturesHandler_m_jclinit_0 :: () -> JV {
+jcb_JcScrolledMotionGesturesHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcScrolledMotionGesturesHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcScrolledMotionGesturesHandler[X_JcScrolledMotionGesturesHandler_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcScrolledMotionGesturesHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrolledMotionGesturesHandler {
+        jr_init_failed(jdesc_JcScrolledMotionGesturesHandler());
+        return JNULL;
+    }
     if !jci_JcScrolledMotionGesturesHandler {
         jci_JcScrolledMotionGesturesHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcScrolledMotionGesturesHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcScrolledMotionGesturesHandler[X_JcScrolledMotionGesturesHandler_f_SINGLETON] = jt1;
+        jcb_JcScrolledMotionGesturesHandler();
+        if jxp {
+            jcf_JcScrolledMotionGesturesHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

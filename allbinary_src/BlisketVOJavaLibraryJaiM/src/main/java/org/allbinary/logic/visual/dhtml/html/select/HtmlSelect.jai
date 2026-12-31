@@ -29,6 +29,7 @@ jsv_JcHtmlSelect: [1] JV;
 jsd_JcHtmlSelect :: () {
 }
 jci_JcHtmlSelect: bool;
+jcf_JcHtmlSelect: bool;
 jdc_JcHtmlSelect: *JDesc;
 jdesc_JcHtmlSelect :: () -> *JDesc {
     if jdc_JcHtmlSelect return jdc_JcHtmlSelect;
@@ -83,12 +84,25 @@ jdisp_JcHtmlSelect :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlSelect_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlSelect :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHtmlSelect_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlSelect {
+        jr_init_failed(jdesc_JcHtmlSelect());
+        return JNULL;
+    }
     if !jci_JcHtmlSelect {
         jci_JcHtmlSelect = true;
-        jt1 = s_JcHtmlTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHtmlSelect();
+        if jxp {
+            jcf_JcHtmlSelect = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcInputAutomationRobotServiceConsumer: [1] JV;
 jsd_JcInputAutomationRobotServiceConsumer :: () {
 }
 jci_JcInputAutomationRobotServiceConsumer: bool;
+jcf_JcInputAutomationRobotServiceConsumer: bool;
 jdc_JcInputAutomationRobotServiceConsumer: *JDesc;
 jdesc_JcInputAutomationRobotServiceConsumer :: () -> *JDesc {
     if jdc_JcInputAutomationRobotServiceConsumer return jdc_JcInputAutomationRobotServiceConsumer;
@@ -30,12 +31,25 @@ jdisp_JcInputAutomationRobotServiceConsumer :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputAutomationRobotServiceConsumer_m_jclinit_0 :: () -> JV {
+jcb_JcInputAutomationRobotServiceConsumer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInputAutomationServiceConsumer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInputAutomationRobotServiceConsumer_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationRobotServiceConsumer {
+        jr_init_failed(jdesc_JcInputAutomationRobotServiceConsumer());
+        return JNULL;
+    }
     if !jci_JcInputAutomationRobotServiceConsumer {
         jci_JcInputAutomationRobotServiceConsumer = true;
-        jt1 = s_JcInputAutomationServiceConsumer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInputAutomationRobotServiceConsumer();
+        if jxp {
+            jcf_JcInputAutomationRobotServiceConsumer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

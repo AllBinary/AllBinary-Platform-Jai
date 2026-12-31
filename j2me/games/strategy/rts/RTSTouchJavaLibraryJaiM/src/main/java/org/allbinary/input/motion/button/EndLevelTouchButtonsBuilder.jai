@@ -8,6 +8,7 @@ jsv_JcEndLevelTouchButtonsBuilder: [1] JV;
 jsd_JcEndLevelTouchButtonsBuilder :: () {
 }
 jci_JcEndLevelTouchButtonsBuilder: bool;
+jcf_JcEndLevelTouchButtonsBuilder: bool;
 jdc_JcEndLevelTouchButtonsBuilder: *JDesc;
 jdesc_JcEndLevelTouchButtonsBuilder :: () -> *JDesc {
     if jdc_JcEndLevelTouchButtonsBuilder return jdc_JcEndLevelTouchButtonsBuilder;
@@ -38,12 +39,25 @@ jdisp_JcEndLevelTouchButtonsBuilder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEndLevelTouchButtonsBuilder_m_jclinit_0 :: () -> JV {
+jcb_JcEndLevelTouchButtonsBuilder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTouchButtonsListBuilder_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEndLevelTouchButtonsBuilder_m_jclinit_0 :: () -> JV {
+    if jcf_JcEndLevelTouchButtonsBuilder {
+        jr_init_failed(jdesc_JcEndLevelTouchButtonsBuilder());
+        return JNULL;
+    }
     if !jci_JcEndLevelTouchButtonsBuilder {
         jci_JcEndLevelTouchButtonsBuilder = true;
-        jt1 = s_JcTouchButtonsListBuilder_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEndLevelTouchButtonsBuilder();
+        if jxp {
+            jcf_JcEndLevelTouchButtonsBuilder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

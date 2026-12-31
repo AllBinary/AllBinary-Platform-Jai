@@ -11,6 +11,7 @@ jsv_JcAdminConfigurationHelper: [1] JV;
 jsd_JcAdminConfigurationHelper :: () {
 }
 jci_JcAdminConfigurationHelper: bool;
+jcf_JcAdminConfigurationHelper: bool;
 jdc_JcAdminConfigurationHelper: *JDesc;
 jdesc_JcAdminConfigurationHelper :: () -> *JDesc {
     if jdc_JcAdminConfigurationHelper return jdc_JcAdminConfigurationHelper;
@@ -44,12 +45,25 @@ jdisp_JcAdminConfigurationHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdminConfigurationHelper_m_jclinit_0 :: () -> JV {
+jcb_JcAdminConfigurationHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdminConfigurationHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdminConfigurationHelper {
+        jr_init_failed(jdesc_JcAdminConfigurationHelper());
+        return JNULL;
+    }
     if !jci_JcAdminConfigurationHelper {
         jci_JcAdminConfigurationHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdminConfigurationHelper();
+        if jxp {
+            jcf_JcAdminConfigurationHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcPaintableComposite: [1] JV;
 jsd_JcPaintableComposite :: () {
 }
 jci_JcPaintableComposite: bool;
+jcf_JcPaintableComposite: bool;
 jdc_JcPaintableComposite: *JDesc;
 jdesc_JcPaintableComposite :: () -> *JDesc {
     if jdc_JcPaintableComposite return jdc_JcPaintableComposite;
@@ -38,12 +39,25 @@ jdisp_JcPaintableComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaintableComposite_m_jclinit_0 :: () -> JV {
+jcb_JcPaintableComposite :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaintableComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaintableComposite {
+        jr_init_failed(jdesc_JcPaintableComposite());
+        return JNULL;
+    }
     if !jci_JcPaintableComposite {
         jci_JcPaintableComposite = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaintableComposite();
+        if jxp {
+            jcf_JcPaintableComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

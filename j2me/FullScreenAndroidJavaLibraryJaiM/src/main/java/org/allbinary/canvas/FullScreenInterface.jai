@@ -9,6 +9,7 @@ jsv_JcFullScreenInterface: [1] JV;
 jsd_JcFullScreenInterface :: () {
 }
 jci_JcFullScreenInterface: bool;
+jcf_JcFullScreenInterface: bool;
 jdc_JcFullScreenInterface: *JDesc;
 jdesc_JcFullScreenInterface :: () -> *JDesc {
     if jdc_JcFullScreenInterface return jdc_JcFullScreenInterface;
@@ -39,9 +40,22 @@ jdisp_JcFullScreenInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFullScreenInterface :: () -> JV {
+    return JNULL;
+}
 s_JcFullScreenInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcFullScreenInterface {
+        jr_init_failed(jdesc_JcFullScreenInterface());
+        return JNULL;
+    }
     if !jci_JcFullScreenInterface {
         jci_JcFullScreenInterface = true;
+        jcb_JcFullScreenInterface();
+        if jxp {
+            jcf_JcFullScreenInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcBasicWeightShippingModule: [1] JV;
 jsd_JcBasicWeightShippingModule :: () {
 }
 jci_JcBasicWeightShippingModule: bool;
+jcf_JcBasicWeightShippingModule: bool;
 jdc_JcBasicWeightShippingModule: *JDesc;
 jdesc_JcBasicWeightShippingModule :: () -> *JDesc {
     if jdc_JcBasicWeightShippingModule return jdc_JcBasicWeightShippingModule;
@@ -49,9 +50,22 @@ jdisp_JcBasicWeightShippingModule :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicWeightShippingModule :: () -> JV {
+    return JNULL;
+}
 s_JcBasicWeightShippingModule_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicWeightShippingModule {
+        jr_init_failed(jdesc_JcBasicWeightShippingModule());
+        return JNULL;
+    }
     if !jci_JcBasicWeightShippingModule {
         jci_JcBasicWeightShippingModule = true;
+        jcb_JcBasicWeightShippingModule();
+        if jxp {
+            jcf_JcBasicWeightShippingModule = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

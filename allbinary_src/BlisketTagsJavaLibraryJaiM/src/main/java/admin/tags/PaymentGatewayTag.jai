@@ -9,6 +9,7 @@ jsv_JcPaymentGatewayTag: [1] JV;
 jsd_JcPaymentGatewayTag :: () {
 }
 jci_JcPaymentGatewayTag: bool;
+jcf_JcPaymentGatewayTag: bool;
 jdc_JcPaymentGatewayTag: *JDesc;
 jdesc_JcPaymentGatewayTag :: () -> *JDesc {
     if jdc_JcPaymentGatewayTag return jdc_JcPaymentGatewayTag;
@@ -41,12 +42,25 @@ jdisp_JcPaymentGatewayTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentGatewayTag_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentGatewayTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentGatewayTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayTag {
+        jr_init_failed(jdesc_JcPaymentGatewayTag());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayTag {
         jci_JcPaymentGatewayTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentGatewayTag();
+        if jxp {
+            jcf_JcPaymentGatewayTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

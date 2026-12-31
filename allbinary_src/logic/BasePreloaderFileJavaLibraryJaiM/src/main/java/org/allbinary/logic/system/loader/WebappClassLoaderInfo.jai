@@ -2,12 +2,15 @@
 
 //@class JcWebappClassLoaderInfo class
 //@sel Z_jinit__JcWebappClassLoaderInfo_0
-jsv_JcWebappClassLoaderInfo: [1] JV;
-X_JcWebappClassLoaderInfo_f_classLoader :: 0;
+jsv_JcWebappClassLoaderInfo: [2] JV;
+X_JcWebappClassLoaderInfo_f_CLASS__LOCK__OBJECT :: 0;
+X_JcWebappClassLoaderInfo_f_classLoader :: 1;
 jsd_JcWebappClassLoaderInfo :: () {
     jsv_JcWebappClassLoaderInfo[0] = JNULL;
+    jsv_JcWebappClassLoaderInfo[1] = JNULL;
 }
 jci_JcWebappClassLoaderInfo: bool;
+jcf_JcWebappClassLoaderInfo: bool;
 jdc_JcWebappClassLoaderInfo: *JDesc;
 jdesc_JcWebappClassLoaderInfo :: () -> *JDesc {
     if jdc_JcWebappClassLoaderInfo return jdc_JcWebappClassLoaderInfo;
@@ -35,15 +38,31 @@ jdisp_JcWebappClassLoaderInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWebappClassLoaderInfo_m_jclinit_0 :: () -> JV {
+jcb_JcWebappClassLoaderInfo :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWebappClassLoaderInfo[X_JcWebappClassLoaderInfo_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcWebappClassLoaderInfo[X_JcWebappClassLoaderInfo_f_classLoader] = jt2;
+    return JNULL;
+}
+s_JcWebappClassLoaderInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcWebappClassLoaderInfo {
+        jr_init_failed(jdesc_JcWebappClassLoaderInfo());
+        return JNULL;
+    }
     if !jci_JcWebappClassLoaderInfo {
         jci_JcWebappClassLoaderInfo = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcWebappClassLoaderInfo[X_JcWebappClassLoaderInfo_f_classLoader] = jt2;
+        jcb_JcWebappClassLoaderInfo();
+        if jxp {
+            jcf_JcWebappClassLoaderInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -66,8 +85,10 @@ i_JcWebappClassLoaderInfo_m_jinit__JcWebappClassLoaderInfo_0 :: (jthis: JV) -> J
 }
 s_JcWebappClassLoaderInfo_m_jm__setLoader_1 :: (a1: JV) -> JV {
     v_l__classLoader: JV = a1;
+    jt1: JV;
     s_JcWebappClassLoaderInfo_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcWebappClassLoaderInfo[X_JcWebappClassLoaderInfo_f_CLASS__LOCK__OBJECT];
     jsv_JcWebappClassLoaderInfo[X_JcWebappClassLoaderInfo_f_classLoader] = v_l__classLoader;
     return JNULL;
 }
@@ -75,6 +96,7 @@ s_JcWebappClassLoaderInfo_m_jm__getLoader_0 :: () -> JV {
     jt1: JV;
     s_JcWebappClassLoaderInfo_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcWebappClassLoaderInfo[X_JcWebappClassLoaderInfo_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcWebappClassLoaderInfo[X_JcWebappClassLoaderInfo_f_classLoader];
     return jt1;
 }

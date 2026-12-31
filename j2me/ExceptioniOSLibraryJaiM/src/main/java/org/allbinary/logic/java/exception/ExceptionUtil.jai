@@ -11,6 +11,7 @@ jsd_JcExceptionUtil :: () {
     jsv_JcExceptionUtil[0] = JNULL;
 }
 jci_JcExceptionUtil: bool;
+jcf_JcExceptionUtil: bool;
 jdc_JcExceptionUtil: *JDesc;
 jdesc_JcExceptionUtil :: () -> *JDesc {
     if jdc_JcExceptionUtil return jdc_JcExceptionUtil;
@@ -42,13 +43,26 @@ jdisp_JcExceptionUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcExceptionUtil_m_jclinit_0 :: () -> JV {
+jcb_JcExceptionUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcExceptionUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcExceptionUtil[X_JcExceptionUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcExceptionUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcExceptionUtil {
+        jr_init_failed(jdesc_JcExceptionUtil());
+        return JNULL;
+    }
     if !jci_JcExceptionUtil {
         jci_JcExceptionUtil = true;
-        jt1 = s_JcExceptionUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcExceptionUtil[X_JcExceptionUtil_f_instance] = jt1;
+        jcb_JcExceptionUtil();
+        if jxp {
+            jcf_JcExceptionUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -87,18 +101,20 @@ i_JcExceptionUtil_m_jm__getStackTrace_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__bs: JV;
     v_l__output: JV;
     jt1: JV;
-    jt1 = s_JcByteArrayOutputStream_m_jnew_0();
-    if jxp return JNULL;
-    v_l__bs = jt1;
-    jt1 = jr_send(v_l__e, Z_jm__printStackTrace_0, JV.[]);
-    if jxp return JNULL;
-    jt1 = jr_send(v_l__bs, Z_jm__toString_0, JV.[]);
-    if jxp return JNULL;
-    v_l__output = jt1;
-    if !jr_jeq(v_l__output, JNULL) {
-        jt1 = jr_rt_newString_1(v_l__output);
+    if !jr_jeq(v_l__e, JNULL) {
+        jt1 = s_JcByteArrayOutputStream_m_jnew_0();
         if jxp return JNULL;
-        return jt1;
+        v_l__bs = jt1;
+        jt1 = jr_send(v_l__e, Z_jm__printStackTrace_0, JV.[]);
+        if jxp return JNULL;
+        jt1 = jr_send(v_l__bs, Z_jm__toString_0, JV.[]);
+        if jxp return JNULL;
+        v_l__output = jt1;
+        if !jr_jeq(v_l__output, JNULL) {
+            jt1 = jr_rt_newString_1(v_l__output);
+            if jxp return JNULL;
+            return jt1;
+        }
     }
     jt1 = jr_getf(jthis, Q_f__NONE);
     if jxp return JNULL;

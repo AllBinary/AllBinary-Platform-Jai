@@ -11,6 +11,7 @@ jsd_JcInventoryColumnUtil :: () {
     jsv_JcInventoryColumnUtil[0] = JNULL;
 }
 jci_JcInventoryColumnUtil: bool;
+jcf_JcInventoryColumnUtil: bool;
 jdc_JcInventoryColumnUtil: *JDesc;
 jdesc_JcInventoryColumnUtil :: () -> *JDesc {
     if jdc_JcInventoryColumnUtil return jdc_JcInventoryColumnUtil;
@@ -42,13 +43,26 @@ jdisp_JcInventoryColumnUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventoryColumnUtil_m_jclinit_0 :: () -> JV {
+jcb_JcInventoryColumnUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInventoryColumnUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInventoryColumnUtil[X_JcInventoryColumnUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcInventoryColumnUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryColumnUtil {
+        jr_init_failed(jdesc_JcInventoryColumnUtil());
+        return JNULL;
+    }
     if !jci_JcInventoryColumnUtil {
         jci_JcInventoryColumnUtil = true;
-        jt1 = s_JcInventoryColumnUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInventoryColumnUtil[X_JcInventoryColumnUtil_f_instance] = jt1;
+        jcb_JcInventoryColumnUtil();
+        if jxp {
+            jcf_JcInventoryColumnUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

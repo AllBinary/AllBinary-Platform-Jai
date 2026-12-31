@@ -1,6 +1,9 @@
 // Generated Code Do Not Modify
 
 //@class JcCommandCurrentSelectionForm class
+//@sel Z_jm__centeredLeft_1
+//@sel Z_jm__getXVerticalForm_4
+//@sel Z_jm__getSelectedIndexForPointVerticalDx_4
 //@sel Z_jinit__JcCommandCurrentSelectionForm_6
 //@sel Z_jm__updateMeasurement_1
 //@sel Z_jm__initAnimations_0
@@ -15,14 +18,19 @@
 //@sel Z_jm__insert_2
 //@sel Z_jm__set_2
 //@sel Z_jm__paint_1
+//@sel Z_jm__paintButton_6
 //@sel Z_jm__paintItem_5
 //@sel Z_jm__paintUnselectedItem_5
+//@fld Q_f__commandFormColors
 //@fld Q_f__selectedAnimationArray
 //@fld Q_f__unSelectedAnimationArray
 jsv_JcCommandCurrentSelectionForm: [1] JV;
+X_JcCommandCurrentSelectionForm_f_BUTTON__GAP :: 0;
 jsd_JcCommandCurrentSelectionForm :: () {
+    jsv_JcCommandCurrentSelectionForm[0] = jI(0);
 }
 jci_JcCommandCurrentSelectionForm: bool;
+jcf_JcCommandCurrentSelectionForm: bool;
 jdc_JcCommandCurrentSelectionForm: *JDesc;
 jdesc_JcCommandCurrentSelectionForm :: () -> *JDesc {
     if jdc_JcCommandCurrentSelectionForm return jdc_JcCommandCurrentSelectionForm;
@@ -30,6 +38,7 @@ jdesc_JcCommandCurrentSelectionForm :: () -> *JDesc {
     jdc_JcCommandCurrentSelectionForm = d;
     jr_set_super(d, jdesc_JcScrollCurrentSelectionForm());
     jr_add_interface_name(d, "JcUpdateMyFontInterface");
+    jr_add_slot(d, Q_f__commandFormColors, JNULL);
     jr_add_slot(d, Q_f__selectedAnimationArray, JNULL);
     jr_add_slot(d, Q_f__unSelectedAnimationArray, JNULL);
     jr_link(d);
@@ -40,6 +49,9 @@ jss_JcCommandCurrentSelectionForm :: () {
 }
 jhas_JcCommandCurrentSelectionForm :: (s: s32) -> bool {
     if s == {
+        case Z_jm__centeredLeft_1; return true;
+        case Z_jm__getXVerticalForm_4; return true;
+        case Z_jm__getSelectedIndexForPointVerticalDx_4; return true;
         case Z_jinit__JcCommandCurrentSelectionForm_6; return true;
         case Z_jm__updateMeasurement_1; return true;
         case Z_jm__initAnimations_0; return true;
@@ -54,6 +66,7 @@ jhas_JcCommandCurrentSelectionForm :: (s: s32) -> bool {
         case Z_jm__insert_2; return true;
         case Z_jm__set_2; return true;
         case Z_jm__paint_1; return true;
+        case Z_jm__paintButton_6; return true;
         case Z_jm__paintItem_5; return true;
         case Z_jm__paintUnselectedItem_5; return true;
     }
@@ -61,6 +74,9 @@ jhas_JcCommandCurrentSelectionForm :: (s: s32) -> bool {
 }
 jdisp_JcCommandCurrentSelectionForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     if s == {
+        case Z_jm__centeredLeft_1; return i_JcCommandCurrentSelectionForm_m_jm__centeredLeft_1(jthis, a[0]);
+        case Z_jm__getXVerticalForm_4; return i_JcCommandCurrentSelectionForm_m_jm__getXVerticalForm_4(jthis, a[0], a[1], a[2], a[3]);
+        case Z_jm__getSelectedIndexForPointVerticalDx_4; return i_JcCommandCurrentSelectionForm_m_jm__getSelectedIndexForPointVerticalDx_4(jthis, a[0], a[1], a[2], a[3]);
         case Z_jinit__JcCommandCurrentSelectionForm_6; return i_JcCommandCurrentSelectionForm_m_jinit__JcCommandCurrentSelectionForm_6(jthis, a[0], a[1], a[2], a[3], a[4], a[5]);
         case Z_jm__updateMeasurement_1; return i_JcCommandCurrentSelectionForm_m_jm__updateMeasurement_1(jthis, a[0]);
         case Z_jm__initAnimations_0; return i_JcCommandCurrentSelectionForm_m_jm__initAnimations_0(jthis);
@@ -75,19 +91,98 @@ jdisp_JcCommandCurrentSelectionForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
         case Z_jm__insert_2; return i_JcCommandCurrentSelectionForm_m_jm__insert_2(jthis, a[0], a[1]);
         case Z_jm__set_2; return i_JcCommandCurrentSelectionForm_m_jm__set_2(jthis, a[0], a[1]);
         case Z_jm__paint_1; return i_JcCommandCurrentSelectionForm_m_jm__paint_1(jthis, a[0]);
+        case Z_jm__paintButton_6; return i_JcCommandCurrentSelectionForm_m_jm__paintButton_6(jthis, a[0], a[1], a[2], a[3], a[4], a[5]);
         case Z_jm__paintItem_5; return i_JcCommandCurrentSelectionForm_m_jm__paintItem_5(jthis, a[0], a[1], a[2], a[3], a[4]);
         case Z_jm__paintUnselectedItem_5; return i_JcCommandCurrentSelectionForm_m_jm__paintUnselectedItem_5(jthis, a[0], a[1], a[2], a[3], a[4]);
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommandCurrentSelectionForm_m_jclinit_0 :: () -> JV {
+jcb_JcCommandCurrentSelectionForm :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScrollCurrentSelectionForm_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcCommandCurrentSelectionForm[X_JcCommandCurrentSelectionForm_f_BUTTON__GAP] = jI(3);
+    return JNULL;
+}
+s_JcCommandCurrentSelectionForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommandCurrentSelectionForm {
+        jr_init_failed(jdesc_JcCommandCurrentSelectionForm());
+        return JNULL;
+    }
     if !jci_JcCommandCurrentSelectionForm {
         jci_JcCommandCurrentSelectionForm = true;
-        jt1 = s_JcScrollCurrentSelectionForm_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCommandCurrentSelectionForm();
+        if jxp {
+            jcf_JcCommandCurrentSelectionForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
+}
+i_JcCommandCurrentSelectionForm_m_jm__centeredLeft_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__width: JV = a1;
+    jt1, jt2, jt3, jt4: JV;
+    jt1 = jr_getf(jthis, Q_f__rectangle);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getMaxX_0, JV.[]);
+    if jxp return JNULL;
+    jt3 = jr_op_sub_i(jt2, v_l__width);
+    if jxp return JNULL;
+    jt4 = jr_op_div_i(jt3, jI(2));
+    if jxp return JNULL;
+    return jt4;
+}
+i_JcCommandCurrentSelectionForm_m_jm__getXVerticalForm_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    v_l__index: JV = a1;
+    v_l__item: JV = a2;
+    v_l__dx: JV = a3;
+    v_l__dy: JV = a4;
+    v_l__buttonWidth: JV;
+    jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    if (!jr_jeq(v_l__item, JNULL) && !(jr_inst(v_l__item, "JcABCustomItem"))) {
+        jt1 = jr_supsend(jthis, jdesc_JcScrollCurrentSelectionForm(), Z_jm__getXVerticalForm_4, JV.[v_l__index, v_l__item, v_l__dx, v_l__dy]);
+        if jxp return JNULL;
+        return jt1;
+    }
+    jt1 = jr_send(v_l__item, Z_jm__getMinimumWidth_0, JV.[]);
+    if jxp return JNULL;
+    jt2 = jr_getf(jthis, Q_f__border);
+    if jxp return JNULL;
+    jt3 = jr_op_add_i(jt1, jt2);
+    if jxp return JNULL;
+    jt4 = jsv_JcCommandCurrentSelectionForm[X_JcCommandCurrentSelectionForm_f_BUTTON__GAP];
+    jt5 = jr_op_sub_i(jt3, jt4);
+    if jxp return JNULL;
+    v_l__buttonWidth = jt5;
+    jt1 = jr_send(jthis, Z_jm__centeredLeft_1, JV.[v_l__buttonWidth]);
+    if jxp return JNULL;
+    jt2 = jr_op_sub_i(jt1, v_l__dx);
+    if jxp return JNULL;
+    jt3 = jr_getf(jthis, Q_f__halfBorder);
+    if jxp return JNULL;
+    jt4 = jr_op_add_i(jt2, jt3);
+    if jxp return JNULL;
+    jt5 = jsv_JcCommandCurrentSelectionForm[X_JcCommandCurrentSelectionForm_f_BUTTON__GAP];
+    jt6 = jr_op_add_i(jt4, jt5);
+    if jxp return JNULL;
+    return jt6;
+}
+i_JcCommandCurrentSelectionForm_m_jm__getSelectedIndexForPointVerticalDx_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    v_l__index: JV = a1;
+    v_l__item: JV = a2;
+    v_l__dx: JV = a3;
+    v_l__dy: JV = a4;
+    jt1, jt2, jt3, jt4: JV;
+    jt1 = jr_send(v_l__item, Z_jm__getMinimumWidth_0, JV.[]);
+    if jxp return JNULL;
+    jt2 = jr_getf(jthis, Q_f__border);
+    if jxp return JNULL;
+    jt3 = jr_op_add_i(jt1, jt2);
+    if jxp return JNULL;
+    jt4 = jr_send(jthis, Z_jm__centeredLeft_1, JV.[jt3]);
+    if jxp return JNULL;
+    return jt4;
 }
 s_JcCommandCurrentSelectionForm_m_jnew_6 :: (a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV) -> JV {
     v_l__title: JV = a1;
@@ -119,6 +214,10 @@ i_JcCommandCurrentSelectionForm_m_jinit__JcCommandCurrentSelectionForm_6 :: (jth
     jt2 = jr_neg(jI(3), #char "i");
     if jxp return JNULL;
     jt3 = i_JcScrollCurrentSelectionForm_m_jinit__JcScrollCurrentSelectionForm_8(jthis, v_l__title, v_l__items, jt1, v_l__border, jt2, v_l__moveForSmallScreen, v_l__backgroundBasicColor, v_l__foregroundBasicColor);
+    if jxp return JNULL;
+    jt1 = s_JcCommandFormColors_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__commandFormColors, jt1);
     if jxp return JNULL;
     jt1 = jr_newarr(JV.[jI(16)], JNULL);
     if jxp return JNULL;
@@ -247,7 +346,8 @@ i_JcCommandCurrentSelectionForm_m_jm__addAt_2 :: (jthis: JV, a1: JV, a2: JV) -> 
     jt1 = jr_send(v_l__item, Z_jm__getMinimumHeight_0, JV.[]);
     if jxp return JNULL;
     v_l__height = jt1;
-    v_l__adjustedBorder = jI(3);
+    jt1 = jsv_JcCommandCurrentSelectionForm[X_JcCommandCurrentSelectionForm_f_BUTTON__GAP];
+    v_l__adjustedBorder = jt1;
     jt1 = jr_getf(jthis, Q_f__halfBorder);
     if jxp return JNULL;
     jt2 = jr_op_add_i(jt1, v_l__adjustedBorder);
@@ -375,7 +475,8 @@ i_JcCommandCurrentSelectionForm_m_jm__updateAt_2 :: (jthis: JV, a1: JV, a2: JV) 
     jt1 = jr_send(v_l__item, Z_jm__getMinimumHeight_0, JV.[]);
     if jxp return JNULL;
     v_l__height = jt1;
-    v_l__adjustedBorder = jI(3);
+    jt1 = jsv_JcCommandCurrentSelectionForm[X_JcCommandCurrentSelectionForm_f_BUTTON__GAP];
+    v_l__adjustedBorder = jt1;
     jt1 = jr_getf(jthis, Q_f__halfBorder);
     if jxp return JNULL;
     jt2 = jr_op_add_i(jt1, v_l__adjustedBorder);
@@ -554,6 +655,99 @@ i_JcCommandCurrentSelectionForm_m_jm__paint_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     return JNULL;
 }
+i_JcCommandCurrentSelectionForm_m_jm__paintButton_6 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV) -> JV {
+    v_l__graphics: JV = a1;
+    v_l__index: JV = a2;
+    v_l__item: JV = a3;
+    v_l__x: JV = a4;
+    v_l__y: JV = a5;
+    v_l__buttonBasicColor: JV = a6;
+    v_l__offset: JV;
+    v_l__width: JV;
+    v_l__height: JV;
+    jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13: JV;
+    jt1 = jr_getf(jthis, Q_f__halfBorder);
+    if jxp return JNULL;
+    jt2 = jsv_JcCommandCurrentSelectionForm[X_JcCommandCurrentSelectionForm_f_BUTTON__GAP];
+    jt3 = jr_op_add_i(jt1, jt2);
+    if jxp return JNULL;
+    v_l__offset = jt3;
+    jt1 = jr_send(v_l__item, Z_jm__getMinimumWidth_0, JV.[]);
+    if jxp return JNULL;
+    jt2 = jr_getf(jthis, Q_f__border);
+    if jxp return JNULL;
+    jt3 = jr_op_add_i(jt1, jt2);
+    if jxp return JNULL;
+    jt4 = jsv_JcCommandCurrentSelectionForm[X_JcCommandCurrentSelectionForm_f_BUTTON__GAP];
+    jt5 = jr_op_sub_i(jt3, jt4);
+    if jxp return JNULL;
+    v_l__width = jt5;
+    jt1 = jr_send(v_l__item, Z_jm__getMinimumHeight_0, JV.[]);
+    if jxp return JNULL;
+    jt2 = jr_getf(jthis, Q_f__border);
+    if jxp return JNULL;
+    jt3 = jr_op_add_i(jt1, jt2);
+    if jxp return JNULL;
+    jt4 = jsv_JcCommandCurrentSelectionForm[X_JcCommandCurrentSelectionForm_f_BUTTON__GAP];
+    jt5 = jr_op_sub_i(jt3, jt4);
+    if jxp return JNULL;
+    v_l__height = jt5;
+    jt1 = jr_send(v_l__buttonBasicColor, Z_jm__intValue_0, JV.[]);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__graphics, Z_jm__setColor_1, JV.[jt1]);
+    if jxp return JNULL;
+    jt1 = jr_op_sub_i(v_l__x, v_l__offset);
+    if jxp return JNULL;
+    jt2 = jr_op_sub_i(v_l__y, v_l__offset);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__graphics, Z_jm__fillRect_4, JV.[jt1, jt2, v_l__width, v_l__height]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__commandFormColors);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getTextBasicColor_0, JV.[]);
+    if jxp return JNULL;
+    jt3 = jr_send(jt2, Z_jm__intValue_0, JV.[]);
+    if jxp return JNULL;
+    jt4 = jr_send(v_l__graphics, Z_jm__setColor_1, JV.[jt3]);
+    if jxp return JNULL;
+    jt1 = jr_op_sub_i(v_l__x, v_l__offset);
+    if jxp return JNULL;
+    jt2 = jr_op_sub_i(v_l__y, v_l__offset);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__graphics, Z_jm__drawRect_4, JV.[jt1, jt2, v_l__width, v_l__height]);
+    if jxp return JNULL;
+    jt1 = jr_op_sub_i(v_l__x, v_l__offset);
+    if jxp return JNULL;
+    jt2 = jr_send(v_l__graphics, Z_jm__getFont_0, JV.[]);
+    if jxp return JNULL;
+    jt3 = jr_send(v_l__item, Z_jm__getLabel_0, JV.[]);
+    if jxp return JNULL;
+    jt4 = jr_send(jt2, Z_jm__stringWidth_1, JV.[jt3]);
+    if jxp return JNULL;
+    jt5 = jr_op_sub_i(v_l__width, jt4);
+    if jxp return JNULL;
+    jt6 = jr_op_shr_i(jt5, jI(1));
+    if jxp return JNULL;
+    jt7 = jr_op_add_i(jt1, jt6);
+    if jxp return JNULL;
+    jt8 = jr_op_sub_i(v_l__y, v_l__offset);
+    if jxp return JNULL;
+    jt9 = jr_send(v_l__item, Z_jm__getMinimumHeight_0, JV.[]);
+    if jxp return JNULL;
+    jt10 = jr_op_sub_i(v_l__height, jt9);
+    if jxp return JNULL;
+    jt11 = jr_op_shr_i(jt10, jI(1));
+    if jxp return JNULL;
+    jt12 = jr_op_add_i(jt8, jt11);
+    if jxp return JNULL;
+    jt13 = jr_send(v_l__item, Z_jm__paintUnselected_3, JV.[v_l__graphics, jt7, jt12]);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__scrollSelectionFormFormTypeItemIndexPaintable);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__paint_5, JV.[v_l__graphics, v_l__index, v_l__item, v_l__x, v_l__y]);
+    if jxp return JNULL;
+    return jt2;
+}
 i_JcCommandCurrentSelectionForm_m_jm__paintItem_5 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
     v_l__graphics: JV = a1;
     v_l__index: JV = a2;
@@ -561,6 +755,19 @@ i_JcCommandCurrentSelectionForm_m_jm__paintItem_5 :: (jthis: JV, a1: JV, a2: JV,
     v_l__x: JV = a4;
     v_l__y: JV = a5;
     jt1, jt2, jt3: JV;
+    jt1 = jr_getf(jthis, Q_f__commandFormColors);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__isSet_0, JV.[]);
+    if jxp return JNULL;
+    if jr_tb(jt2) {
+        jt1 = jr_getf(jthis, Q_f__commandFormColors);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__getSelectedButtonBasicColor_0, JV.[]);
+        if jxp return JNULL;
+        jt3 = jr_send(jthis, Z_jm__paintButton_6, JV.[v_l__graphics, v_l__index, v_l__item, v_l__x, v_l__y, jt2]);
+        if jxp return JNULL;
+        return jt3;
+    }
     jt1 = jr_getf(jthis, Q_f__selectedAnimationArray);
     if jxp return JNULL;
     jt2 = jr_aget(jt1, v_l__index);
@@ -578,6 +785,19 @@ i_JcCommandCurrentSelectionForm_m_jm__paintUnselectedItem_5 :: (jthis: JV, a1: J
     v_l__x: JV = a4;
     v_l__y: JV = a5;
     jt1, jt2, jt3: JV;
+    jt1 = jr_getf(jthis, Q_f__commandFormColors);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__isSet_0, JV.[]);
+    if jxp return JNULL;
+    if jr_tb(jt2) {
+        jt1 = jr_getf(jthis, Q_f__commandFormColors);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__getButtonBasicColor_0, JV.[]);
+        if jxp return JNULL;
+        jt3 = jr_send(jthis, Z_jm__paintButton_6, JV.[v_l__graphics, v_l__index, v_l__item, v_l__x, v_l__y, jt2]);
+        if jxp return JNULL;
+        return jt3;
+    }
     jt1 = jr_getf(jthis, Q_f__unSelectedAnimationArray);
     if jxp return JNULL;
     jt2 = jr_aget(jt1, v_l__index);

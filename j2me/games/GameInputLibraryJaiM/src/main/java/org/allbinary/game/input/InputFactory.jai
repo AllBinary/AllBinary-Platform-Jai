@@ -17,6 +17,7 @@ jsd_JcInputFactory :: () {
     jsv_JcInputFactory[0] = JNULL;
 }
 jci_JcInputFactory: bool;
+jcf_JcInputFactory: bool;
 jdc_JcInputFactory: *JDesc;
 jdesc_JcInputFactory :: () -> *JDesc {
     if jdc_JcInputFactory return jdc_JcInputFactory;
@@ -55,15 +56,28 @@ jdisp_JcInputFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputFactory_m_jclinit_0 :: () -> JV {
+jcb_JcInputFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcInputFactory[X_JcInputFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcInputFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputFactory {
+        jr_init_failed(jdesc_JcInputFactory());
+        return JNULL;
+    }
     if !jci_JcInputFactory {
         jci_JcInputFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcInputFactory[X_JcInputFactory_f_instance] = jt2;
+        jcb_JcInputFactory();
+        if jxp {
+            jcf_JcInputFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

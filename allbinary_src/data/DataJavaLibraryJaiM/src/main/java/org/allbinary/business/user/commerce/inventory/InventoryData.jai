@@ -8,6 +8,7 @@ jsd_JcInventoryData :: () {
     jsv_JcInventoryData[0] = JNULL;
 }
 jci_JcInventoryData: bool;
+jcf_JcInventoryData: bool;
 jdc_JcInventoryData: *JDesc;
 jdesc_JcInventoryData :: () -> *JDesc {
     if jdc_JcInventoryData return jdc_JcInventoryData;
@@ -35,10 +36,23 @@ jdisp_JcInventoryData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInventoryData :: () -> JV {
+    jsv_JcInventoryData[X_JcInventoryData_f_INVENTORY] = jr_s("INVENTORY");
+    return JNULL;
+}
 s_JcInventoryData_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryData {
+        jr_init_failed(jdesc_JcInventoryData());
+        return JNULL;
+    }
     if !jci_JcInventoryData {
         jci_JcInventoryData = true;
-        jsv_JcInventoryData[X_JcInventoryData_f_INVENTORY] = jr_s("INVENTORY");
+        jcb_JcInventoryData();
+        if jxp {
+            jcf_JcInventoryData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

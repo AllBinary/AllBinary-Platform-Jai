@@ -12,6 +12,7 @@ jsv_JcCustomUriResolver: [1] JV;
 jsd_JcCustomUriResolver :: () {
 }
 jci_JcCustomUriResolver: bool;
+jcf_JcCustomUriResolver: bool;
 jdc_JcCustomUriResolver: *JDesc;
 jdesc_JcCustomUriResolver :: () -> *JDesc {
     if jdc_JcCustomUriResolver return jdc_JcCustomUriResolver;
@@ -45,9 +46,22 @@ jdisp_JcCustomUriResolver :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomUriResolver :: () -> JV {
+    return JNULL;
+}
 s_JcCustomUriResolver_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomUriResolver {
+        jr_init_failed(jdesc_JcCustomUriResolver());
+        return JNULL;
+    }
     if !jci_JcCustomUriResolver {
         jci_JcCustomUriResolver = true;
+        jcb_JcCustomUriResolver();
+        if jxp {
+            jcf_JcCustomUriResolver = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

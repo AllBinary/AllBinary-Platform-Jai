@@ -16,6 +16,7 @@ jsd_JcBufferedGameCanvasPaintHelper :: () {
     jsv_JcBufferedGameCanvasPaintHelper[0] = jI(0);
 }
 jci_JcBufferedGameCanvasPaintHelper: bool;
+jcf_JcBufferedGameCanvasPaintHelper: bool;
 jdc_JcBufferedGameCanvasPaintHelper: *JDesc;
 jdesc_JcBufferedGameCanvasPaintHelper :: () -> *JDesc {
     if jdc_JcBufferedGameCanvasPaintHelper return jdc_JcBufferedGameCanvasPaintHelper;
@@ -50,13 +51,26 @@ jdisp_JcBufferedGameCanvasPaintHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBufferedGameCanvasPaintHelper_m_jclinit_0 :: () -> JV {
+jcb_JcBufferedGameCanvasPaintHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcBufferedGameCanvasPaintHelper[X_JcBufferedGameCanvasPaintHelper_f_MAX__IMAGES] = jI(4);
+    return JNULL;
+}
+s_JcBufferedGameCanvasPaintHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcBufferedGameCanvasPaintHelper {
+        jr_init_failed(jdesc_JcBufferedGameCanvasPaintHelper());
+        return JNULL;
+    }
     if !jci_JcBufferedGameCanvasPaintHelper {
         jci_JcBufferedGameCanvasPaintHelper = true;
-        jt1 = s_JcProcessPaintable_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcBufferedGameCanvasPaintHelper[X_JcBufferedGameCanvasPaintHelper_f_MAX__IMAGES] = jI(4);
+        jcb_JcBufferedGameCanvasPaintHelper();
+        if jxp {
+            jcf_JcBufferedGameCanvasPaintHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

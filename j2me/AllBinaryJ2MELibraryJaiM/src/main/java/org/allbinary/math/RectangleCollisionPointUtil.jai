@@ -6,6 +6,7 @@ jsv_JcRectangleCollisionPointUtil: [1] JV;
 jsd_JcRectangleCollisionPointUtil :: () {
 }
 jci_JcRectangleCollisionPointUtil: bool;
+jcf_JcRectangleCollisionPointUtil: bool;
 jdc_JcRectangleCollisionPointUtil: *JDesc;
 jdesc_JcRectangleCollisionPointUtil :: () -> *JDesc {
     if jdc_JcRectangleCollisionPointUtil return jdc_JcRectangleCollisionPointUtil;
@@ -33,9 +34,22 @@ jdisp_JcRectangleCollisionPointUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRectangleCollisionPointUtil :: () -> JV {
+    return JNULL;
+}
 s_JcRectangleCollisionPointUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcRectangleCollisionPointUtil {
+        jr_init_failed(jdesc_JcRectangleCollisionPointUtil());
+        return JNULL;
+    }
     if !jci_JcRectangleCollisionPointUtil {
         jci_JcRectangleCollisionPointUtil = true;
+        jcb_JcRectangleCollisionPointUtil();
+        if jxp {
+            jcf_JcRectangleCollisionPointUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

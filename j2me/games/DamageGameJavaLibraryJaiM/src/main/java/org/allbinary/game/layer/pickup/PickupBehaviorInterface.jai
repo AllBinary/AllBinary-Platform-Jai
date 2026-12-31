@@ -7,6 +7,7 @@ jsv_JcPickupBehaviorInterface: [1] JV;
 jsd_JcPickupBehaviorInterface :: () {
 }
 jci_JcPickupBehaviorInterface: bool;
+jcf_JcPickupBehaviorInterface: bool;
 jdc_JcPickupBehaviorInterface: *JDesc;
 jdesc_JcPickupBehaviorInterface :: () -> *JDesc {
     if jdc_JcPickupBehaviorInterface return jdc_JcPickupBehaviorInterface;
@@ -33,9 +34,22 @@ jdisp_JcPickupBehaviorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPickupBehaviorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPickupBehaviorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickupBehaviorInterface {
+        jr_init_failed(jdesc_JcPickupBehaviorInterface());
+        return JNULL;
+    }
     if !jci_JcPickupBehaviorInterface {
         jci_JcPickupBehaviorInterface = true;
+        jcb_JcPickupBehaviorInterface();
+        if jxp {
+            jcf_JcPickupBehaviorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

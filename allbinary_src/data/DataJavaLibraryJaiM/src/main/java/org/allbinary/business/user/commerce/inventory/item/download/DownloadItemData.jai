@@ -44,6 +44,7 @@ jsd_JcDownloadItemData :: () {
     jsv_JcDownloadItemData[18] = JNULL;
 }
 jci_JcDownloadItemData: bool;
+jcf_JcDownloadItemData: bool;
 jdc_JcDownloadItemData: *JDesc;
 jdesc_JcDownloadItemData :: () -> *JDesc {
     if jdc_JcDownloadItemData return jdc_JcDownloadItemData;
@@ -71,28 +72,41 @@ jdisp_JcDownloadItemData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDownloadItemData :: () -> JV {
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_NAME] = jr_s("DOWNLOADITEM_NAME");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID] = jr_s("DOWNLOADITEM_ID");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_SYSTEM] = jr_s("DOWNLOADITEM_SYSTEM");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_PLATFORM] = jr_s("DOWNLOADITEM_PLATFORM");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_SPECIAL__NAME] = jr_s("DOWNLOADITEM_SPECIAL_NAME");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_VERSION] = jr_s("DOWNLOADITEM_VERSION");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_CHANGES] = jr_s("DOWNLOADITEM_CHANGES");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_LICENSE__FILE] = jr_s("DOWNLOADITEM_LICENSE_FILE");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_FILE] = jr_s("DOWNLOADITEM_FILE");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_EXTRA__FILES] = jr_s("DOWNLOADITEM_EXTRA_FILES");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_SIZE] = jr_s("DOWNLOADITEM_SIZE");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME] = jr_s("DOWNLOADITEM_VALID_TIME");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__YEARS] = jr_s("DOWNLOADITEM_VALID_TIME_YEAR");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__MONTHS] = jr_s("DOWNLOADITEM_VALID_TIME_MONTH");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__DAYS] = jr_s("DOWNLOADITEM_VALID_TIME_DAY");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__HOURS] = jr_s("DOWNLOADITEM_VALID_TIME_HOUR");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__MINUTES] = jr_s("DOWNLOADITEM_VALID_TIME_MINUTES");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__SECONDS] = jr_s("DOWNLOADITEM_VALID_TIME_SECONDS");
+    jsv_JcDownloadItemData[X_JcDownloadItemData_f_RETRIES] = jr_s("DOWNLOADITEM_RETRIES");
+    return JNULL;
+}
 s_JcDownloadItemData_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownloadItemData {
+        jr_init_failed(jdesc_JcDownloadItemData());
+        return JNULL;
+    }
     if !jci_JcDownloadItemData {
         jci_JcDownloadItemData = true;
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_NAME] = jr_s("DOWNLOADITEM_NAME");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID] = jr_s("DOWNLOADITEM_ID");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_SYSTEM] = jr_s("DOWNLOADITEM_SYSTEM");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_PLATFORM] = jr_s("DOWNLOADITEM_PLATFORM");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_SPECIAL__NAME] = jr_s("DOWNLOADITEM_SPECIAL_NAME");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_VERSION] = jr_s("DOWNLOADITEM_VERSION");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_CHANGES] = jr_s("DOWNLOADITEM_CHANGES");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_LICENSE__FILE] = jr_s("DOWNLOADITEM_LICENSE_FILE");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_FILE] = jr_s("DOWNLOADITEM_FILE");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_EXTRA__FILES] = jr_s("DOWNLOADITEM_EXTRA_FILES");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_SIZE] = jr_s("DOWNLOADITEM_SIZE");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME] = jr_s("DOWNLOADITEM_VALID_TIME");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__YEARS] = jr_s("DOWNLOADITEM_VALID_TIME_YEAR");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__MONTHS] = jr_s("DOWNLOADITEM_VALID_TIME_MONTH");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__DAYS] = jr_s("DOWNLOADITEM_VALID_TIME_DAY");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__HOURS] = jr_s("DOWNLOADITEM_VALID_TIME_HOUR");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__MINUTES] = jr_s("DOWNLOADITEM_VALID_TIME_MINUTES");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__SECONDS] = jr_s("DOWNLOADITEM_VALID_TIME_SECONDS");
-        jsv_JcDownloadItemData[X_JcDownloadItemData_f_RETRIES] = jr_s("DOWNLOADITEM_RETRIES");
+        jcb_JcDownloadItemData();
+        if jxp {
+            jcf_JcDownloadItemData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

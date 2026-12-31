@@ -11,6 +11,7 @@ jsd_JcBouncyCastleProvider :: () {
     jsv_JcBouncyCastleProvider[1] = JNULL;
 }
 jci_JcBouncyCastleProvider: bool;
+jcf_JcBouncyCastleProvider: bool;
 jdc_JcBouncyCastleProvider: *JDesc;
 jdesc_JcBouncyCastleProvider :: () -> *JDesc {
     if jdc_JcBouncyCastleProvider return jdc_JcBouncyCastleProvider;
@@ -40,14 +41,27 @@ jdisp_JcBouncyCastleProvider :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBouncyCastleProvider_m_jclinit_0 :: () -> JV {
+jcb_JcBouncyCastleProvider :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProvider_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcBouncyCastleProvider[X_JcBouncyCastleProvider_f_info] = jr_s("BouncyCastle Security Provider v1.41");
+    jsv_JcBouncyCastleProvider[X_JcBouncyCastleProvider_f_PROVIDER__NAME] = jr_s("BC");
+    return JNULL;
+}
+s_JcBouncyCastleProvider_m_jclinit_0 :: () -> JV {
+    if jcf_JcBouncyCastleProvider {
+        jr_init_failed(jdesc_JcBouncyCastleProvider());
+        return JNULL;
+    }
     if !jci_JcBouncyCastleProvider {
         jci_JcBouncyCastleProvider = true;
-        jt1 = s_JcProvider_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcBouncyCastleProvider[X_JcBouncyCastleProvider_f_info] = jr_s("BouncyCastle Security Provider v1.41");
-        jsv_JcBouncyCastleProvider[X_JcBouncyCastleProvider_f_PROVIDER__NAME] = jr_s("BC");
+        jcb_JcBouncyCastleProvider();
+        if jxp {
+            jcf_JcBouncyCastleProvider = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

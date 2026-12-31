@@ -12,6 +12,7 @@ jsv_JcCategoryFactoryInterface: [1] JV;
 jsd_JcCategoryFactoryInterface :: () {
 }
 jci_JcCategoryFactoryInterface: bool;
+jcf_JcCategoryFactoryInterface: bool;
 jdc_JcCategoryFactoryInterface: *JDesc;
 jdesc_JcCategoryFactoryInterface :: () -> *JDesc {
     if jdc_JcCategoryFactoryInterface return jdc_JcCategoryFactoryInterface;
@@ -48,9 +49,22 @@ jdisp_JcCategoryFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCategoryFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryFactoryInterface {
+        jr_init_failed(jdesc_JcCategoryFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcCategoryFactoryInterface {
         jci_JcCategoryFactoryInterface = true;
+        jcb_JcCategoryFactoryInterface();
+        if jxp {
+            jcf_JcCategoryFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

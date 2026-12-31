@@ -6,6 +6,7 @@ jsv_JcTransformInfoHttpFactory: [1] JV;
 jsd_JcTransformInfoHttpFactory :: () {
 }
 jci_JcTransformInfoHttpFactory: bool;
+jcf_JcTransformInfoHttpFactory: bool;
 jdc_JcTransformInfoHttpFactory: *JDesc;
 jdesc_JcTransformInfoHttpFactory :: () -> *JDesc {
     if jdc_JcTransformInfoHttpFactory return jdc_JcTransformInfoHttpFactory;
@@ -33,9 +34,22 @@ jdisp_JcTransformInfoHttpFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformInfoHttpFactory :: () -> JV {
+    return JNULL;
+}
 s_JcTransformInfoHttpFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoHttpFactory {
+        jr_init_failed(jdesc_JcTransformInfoHttpFactory());
+        return JNULL;
+    }
     if !jci_JcTransformInfoHttpFactory {
         jci_JcTransformInfoHttpFactory = true;
+        jcb_JcTransformInfoHttpFactory();
+        if jxp {
+            jcf_JcTransformInfoHttpFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

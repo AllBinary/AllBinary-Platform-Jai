@@ -27,6 +27,7 @@ jsd_JcImageActionScriptOutput :: () {
     jsv_JcImageActionScriptOutput[0] = JNULL;
 }
 jci_JcImageActionScriptOutput: bool;
+jcf_JcImageActionScriptOutput: bool;
 jdc_JcImageActionScriptOutput: *JDesc;
 jdesc_JcImageActionScriptOutput :: () -> *JDesc {
     if jdc_JcImageActionScriptOutput return jdc_JcImageActionScriptOutput;
@@ -88,13 +89,26 @@ jdisp_JcImageActionScriptOutput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageActionScriptOutput_m_jclinit_0 :: () -> JV {
+jcb_JcImageActionScriptOutput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicProfileActionScriptOutput_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcImageActionScriptOutput[X_JcImageActionScriptOutput_f_NAME] = jr_s("Captures");
+    return JNULL;
+}
+s_JcImageActionScriptOutput_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageActionScriptOutput {
+        jr_init_failed(jdesc_JcImageActionScriptOutput());
+        return JNULL;
+    }
     if !jci_JcImageActionScriptOutput {
         jci_JcImageActionScriptOutput = true;
-        jt1 = s_JcBasicProfileActionScriptOutput_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcImageActionScriptOutput[X_JcImageActionScriptOutput_f_NAME] = jr_s("Captures");
+        jcb_JcImageActionScriptOutput();
+        if jxp {
+            jcf_JcImageActionScriptOutput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

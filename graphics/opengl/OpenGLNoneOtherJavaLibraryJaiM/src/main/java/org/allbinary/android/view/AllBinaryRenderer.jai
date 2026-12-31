@@ -10,6 +10,7 @@ jsd_JcAllBinaryRenderer :: () {
     jsv_JcAllBinaryRenderer[0] = JNULL;
 }
 jci_JcAllBinaryRenderer: bool;
+jcf_JcAllBinaryRenderer: bool;
 jdc_JcAllBinaryRenderer: *JDesc;
 jdesc_JcAllBinaryRenderer :: () -> *JDesc {
     if jdc_JcAllBinaryRenderer return jdc_JcAllBinaryRenderer;
@@ -41,13 +42,26 @@ jdisp_JcAllBinaryRenderer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryRenderer_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryRenderer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryRenderer_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAllBinaryRenderer[X_JcAllBinaryRenderer_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAllBinaryRenderer_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryRenderer {
+        jr_init_failed(jdesc_JcAllBinaryRenderer());
+        return JNULL;
+    }
     if !jci_JcAllBinaryRenderer {
         jci_JcAllBinaryRenderer = true;
-        jt1 = s_JcAllBinaryRenderer_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAllBinaryRenderer[X_JcAllBinaryRenderer_f_instance] = jt1;
+        jcb_JcAllBinaryRenderer();
+        if jxp {
+            jcf_JcAllBinaryRenderer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

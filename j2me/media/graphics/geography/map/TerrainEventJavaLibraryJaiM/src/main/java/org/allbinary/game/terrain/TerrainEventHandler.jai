@@ -14,6 +14,7 @@ jsd_JcTerrainEventHandler :: () {
     jsv_JcTerrainEventHandler[0] = JNULL;
 }
 jci_JcTerrainEventHandler: bool;
+jcf_JcTerrainEventHandler: bool;
 jdc_JcTerrainEventHandler: *JDesc;
 jdesc_JcTerrainEventHandler :: () -> *JDesc {
     if jdc_JcTerrainEventHandler return jdc_JcTerrainEventHandler;
@@ -52,17 +53,30 @@ jdisp_JcTerrainEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTerrainEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcTerrainEventHandler :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__TABLE);
+    if jxp return JNULL;
+    jsv_JcTerrainEventHandler[X_JcTerrainEventHandler_f_hashtable] = jt2;
+    return JNULL;
+}
+s_JcTerrainEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcTerrainEventHandler {
+        jr_init_failed(jdesc_JcTerrainEventHandler());
+        return JNULL;
+    }
     if !jci_JcTerrainEventHandler {
         jci_JcTerrainEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__TABLE);
-        if jxp return JNULL;
-        jsv_JcTerrainEventHandler[X_JcTerrainEventHandler_f_hashtable] = jt2;
+        jcb_JcTerrainEventHandler();
+        if jxp {
+            jcf_JcTerrainEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

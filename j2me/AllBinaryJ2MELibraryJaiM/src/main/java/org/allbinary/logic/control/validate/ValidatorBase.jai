@@ -12,6 +12,7 @@ jsd_JcValidatorBase :: () {
     jsv_JcValidatorBase[0] = JNULL;
 }
 jci_JcValidatorBase: bool;
+jcf_JcValidatorBase: bool;
 jdc_JcValidatorBase: *JDesc;
 jdesc_JcValidatorBase :: () -> *JDesc {
     if jdc_JcValidatorBase return jdc_JcValidatorBase;
@@ -48,13 +49,26 @@ jdisp_JcValidatorBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcValidatorBase_m_jclinit_0 :: () -> JV {
+jcb_JcValidatorBase :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidatorBase_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcValidatorBase[X_JcValidatorBase_f_instance] = jt1;
+    return JNULL;
+}
+s_JcValidatorBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcValidatorBase {
+        jr_init_failed(jdesc_JcValidatorBase());
+        return JNULL;
+    }
     if !jci_JcValidatorBase {
         jci_JcValidatorBase = true;
-        jt1 = s_JcValidatorBase_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcValidatorBase[X_JcValidatorBase_f_instance] = jt1;
+        jcb_JcValidatorBase();
+        if jxp {
+            jcf_JcValidatorBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

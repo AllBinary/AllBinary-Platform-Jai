@@ -10,6 +10,7 @@ jsd_JcBaseSecretComposite :: () {
     jsv_JcBaseSecretComposite[0] = JNULL;
 }
 jci_JcBaseSecretComposite: bool;
+jcf_JcBaseSecretComposite: bool;
 jdc_JcBaseSecretComposite: *JDesc;
 jdesc_JcBaseSecretComposite :: () -> *JDesc {
     if jdc_JcBaseSecretComposite return jdc_JcBaseSecretComposite;
@@ -41,13 +42,26 @@ jdisp_JcBaseSecretComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBaseSecretComposite_m_jclinit_0 :: () -> JV {
+jcb_JcBaseSecretComposite :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseSecretComposite_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBaseSecretComposite[X_JcBaseSecretComposite_f_NULL__SECRET__COMPOSITE] = jt1;
+    return JNULL;
+}
+s_JcBaseSecretComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseSecretComposite {
+        jr_init_failed(jdesc_JcBaseSecretComposite());
+        return JNULL;
+    }
     if !jci_JcBaseSecretComposite {
         jci_JcBaseSecretComposite = true;
-        jt1 = s_JcBaseSecretComposite_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBaseSecretComposite[X_JcBaseSecretComposite_f_NULL__SECRET__COMPOSITE] = jt1;
+        jcb_JcBaseSecretComposite();
+        if jxp {
+            jcf_JcBaseSecretComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

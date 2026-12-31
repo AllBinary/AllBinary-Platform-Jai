@@ -26,6 +26,7 @@ jsd_JcOpenGLCapabilities :: () {
     jsv_JcOpenGLCapabilities[0] = JNULL;
 }
 jci_JcOpenGLCapabilities: bool;
+jcf_JcOpenGLCapabilities: bool;
 jdc_JcOpenGLCapabilities: *JDesc;
 jdesc_JcOpenGLCapabilities :: () -> *JDesc {
     if jdc_JcOpenGLCapabilities return jdc_JcOpenGLCapabilities;
@@ -77,13 +78,26 @@ jdisp_JcOpenGLCapabilities :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLCapabilities_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLCapabilities :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLCapabilities_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLCapabilities[X_JcOpenGLCapabilities_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLCapabilities_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLCapabilities {
+        jr_init_failed(jdesc_JcOpenGLCapabilities());
+        return JNULL;
+    }
     if !jci_JcOpenGLCapabilities {
         jci_JcOpenGLCapabilities = true;
-        jt1 = s_JcOpenGLCapabilities_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLCapabilities[X_JcOpenGLCapabilities_f_instance] = jt1;
+        jcb_JcOpenGLCapabilities();
+        if jxp {
+            jcf_JcOpenGLCapabilities = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

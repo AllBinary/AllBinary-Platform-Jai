@@ -6,6 +6,7 @@ jsv_JcCustomTransformInfo: [1] JV;
 jsd_JcCustomTransformInfo :: () {
 }
 jci_JcCustomTransformInfo: bool;
+jcf_JcCustomTransformInfo: bool;
 jdc_JcCustomTransformInfo: *JDesc;
 jdesc_JcCustomTransformInfo :: () -> *JDesc {
     if jdc_JcCustomTransformInfo return jdc_JcCustomTransformInfo;
@@ -31,12 +32,25 @@ jdisp_JcCustomTransformInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomTransformInfo_m_jclinit_0 :: () -> JV {
+jcb_JcCustomTransformInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfo_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomTransformInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomTransformInfo {
+        jr_init_failed(jdesc_JcCustomTransformInfo());
+        return JNULL;
+    }
     if !jci_JcCustomTransformInfo {
         jci_JcCustomTransformInfo = true;
-        jt1 = s_JcTransformInfo_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomTransformInfo();
+        if jxp {
+            jcf_JcCustomTransformInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

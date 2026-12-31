@@ -8,6 +8,7 @@ jsd_JcCustomizerTransformInfoData :: () {
     jsv_JcCustomizerTransformInfoData[0] = JNULL;
 }
 jci_JcCustomizerTransformInfoData: bool;
+jcf_JcCustomizerTransformInfoData: bool;
 jdc_JcCustomizerTransformInfoData: *JDesc;
 jdesc_JcCustomizerTransformInfoData :: () -> *JDesc {
     if jdc_JcCustomizerTransformInfoData return jdc_JcCustomizerTransformInfoData;
@@ -35,10 +36,23 @@ jdisp_JcCustomizerTransformInfoData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomizerTransformInfoData :: () -> JV {
+    jsv_JcCustomizerTransformInfoData[X_JcCustomizerTransformInfoData_f_NAME] = jr_s("CUSTOMIZER_TRANSFORM_INFO_NAME");
+    return JNULL;
+}
 s_JcCustomizerTransformInfoData_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomizerTransformInfoData {
+        jr_init_failed(jdesc_JcCustomizerTransformInfoData());
+        return JNULL;
+    }
     if !jci_JcCustomizerTransformInfoData {
         jci_JcCustomizerTransformInfoData = true;
-        jsv_JcCustomizerTransformInfoData[X_JcCustomizerTransformInfoData_f_NAME] = jr_s("CUSTOMIZER_TRANSFORM_INFO_NAME");
+        jcb_JcCustomizerTransformInfoData();
+        if jxp {
+            jcf_JcCustomizerTransformInfoData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

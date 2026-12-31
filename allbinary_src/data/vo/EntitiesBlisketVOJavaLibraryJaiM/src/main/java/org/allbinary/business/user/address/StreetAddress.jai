@@ -44,6 +44,7 @@ jsv_JcStreetAddress: [1] JV;
 jsd_JcStreetAddress :: () {
 }
 jci_JcStreetAddress: bool;
+jcf_JcStreetAddress: bool;
 jdc_JcStreetAddress: *JDesc;
 jdesc_JcStreetAddress :: () -> *JDesc {
     if jdc_JcStreetAddress return jdc_JcStreetAddress;
@@ -138,9 +139,22 @@ jdisp_JcStreetAddress :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStreetAddress :: () -> JV {
+    return JNULL;
+}
 s_JcStreetAddress_m_jclinit_0 :: () -> JV {
+    if jcf_JcStreetAddress {
+        jr_init_failed(jdesc_JcStreetAddress());
+        return JNULL;
+    }
     if !jci_JcStreetAddress {
         jci_JcStreetAddress = true;
+        jcb_JcStreetAddress();
+        if jxp {
+            jcf_JcStreetAddress = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

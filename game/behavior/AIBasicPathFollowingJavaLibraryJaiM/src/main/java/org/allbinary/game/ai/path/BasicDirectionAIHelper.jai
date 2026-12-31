@@ -13,6 +13,7 @@ jsv_JcBasicDirectionAIHelper: [1] JV;
 jsd_JcBasicDirectionAIHelper :: () {
 }
 jci_JcBasicDirectionAIHelper: bool;
+jcf_JcBasicDirectionAIHelper: bool;
 jdc_JcBasicDirectionAIHelper: *JDesc;
 jdesc_JcBasicDirectionAIHelper :: () -> *JDesc {
     if jdc_JcBasicDirectionAIHelper return jdc_JcBasicDirectionAIHelper;
@@ -49,9 +50,22 @@ jdisp_JcBasicDirectionAIHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicDirectionAIHelper :: () -> JV {
+    return JNULL;
+}
 s_JcBasicDirectionAIHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicDirectionAIHelper {
+        jr_init_failed(jdesc_JcBasicDirectionAIHelper());
+        return JNULL;
+    }
     if !jci_JcBasicDirectionAIHelper {
         jci_JcBasicDirectionAIHelper = true;
+        jcb_JcBasicDirectionAIHelper();
+        if jxp {
+            jcf_JcBasicDirectionAIHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

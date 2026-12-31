@@ -7,6 +7,7 @@
 //@sel Z_jm__createTransformer_0
 //@sel Z_jm__format_1
 //@sel Z_jm__formatWithTransformer_2
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__INDENT__NUMBER
 //@fld Q_f__indent
@@ -17,12 +18,14 @@ jsd_JcXmlDocumentHelper :: () {
     jsv_JcXmlDocumentHelper[0] = JNULL;
 }
 jci_JcXmlDocumentHelper: bool;
+jcf_JcXmlDocumentHelper: bool;
 jdc_JcXmlDocumentHelper: *JDesc;
 jdesc_JcXmlDocumentHelper :: () -> *JDesc {
     if jdc_JcXmlDocumentHelper return jdc_JcXmlDocumentHelper;
     d := jr_desc_new("JcXmlDocumentHelper", "org.allbinary.data.tree.dom.document", "class", jhas_JcXmlDocumentHelper, jdisp_JcXmlDocumentHelper, jnewi_JcXmlDocumentHelper);
     jdc_JcXmlDocumentHelper = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__INDENT__NUMBER, JNULL);
     jr_add_slot(d, Q_f__indent, jI(0));
@@ -58,13 +61,26 @@ jdisp_JcXmlDocumentHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXmlDocumentHelper_m_jclinit_0 :: () -> JV {
+jcb_JcXmlDocumentHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcXmlDocumentHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcXmlDocumentHelper[X_JcXmlDocumentHelper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcXmlDocumentHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlDocumentHelper {
+        jr_init_failed(jdesc_JcXmlDocumentHelper());
+        return JNULL;
+    }
     if !jci_JcXmlDocumentHelper {
         jci_JcXmlDocumentHelper = true;
-        jt1 = s_JcXmlDocumentHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcXmlDocumentHelper[X_JcXmlDocumentHelper_f_instance] = jt1;
+        jcb_JcXmlDocumentHelper();
+        if jxp {
+            jcf_JcXmlDocumentHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -90,6 +106,10 @@ i_JcXmlDocumentHelper_m_jinit__JcXmlDocumentHelper_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
@@ -103,6 +123,9 @@ i_JcXmlDocumentHelper_m_jinit__JcXmlDocumentHelper_0 :: (jthis: JV) -> JV {
 i_JcXmlDocumentHelper_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__indent: JV = a1;
     v_l__ignoreDeclaration: JV = a2;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__indent, v_l__indent);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ignoreDeclaration, v_l__ignoreDeclaration);
@@ -183,6 +206,8 @@ i_JcXmlDocumentHelper_m_jm__createTransformer_0 :: (jthis: JV) -> JV {
     jt1: JV;
     v_l__currentIndent = jI(0);
     v_l__currentIgnoreDeclaration = jB(false);
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__indent);
     if jxp return JNULL;
     v_l__currentIndent = jt1;

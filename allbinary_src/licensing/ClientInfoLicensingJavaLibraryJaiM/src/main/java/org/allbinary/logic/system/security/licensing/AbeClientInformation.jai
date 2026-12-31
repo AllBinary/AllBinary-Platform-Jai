@@ -8,6 +8,7 @@ jsv_JcAbeClientInformation: [1] JV;
 jsd_JcAbeClientInformation :: () {
 }
 jci_JcAbeClientInformation: bool;
+jcf_JcAbeClientInformation: bool;
 jdc_JcAbeClientInformation: *JDesc;
 jdesc_JcAbeClientInformation :: () -> *JDesc {
     if jdc_JcAbeClientInformation return jdc_JcAbeClientInformation;
@@ -35,12 +36,25 @@ jdisp_JcAbeClientInformation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbeClientInformation_m_jclinit_0 :: () -> JV {
+jcb_JcAbeClientInformation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcClientInformation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbeClientInformation_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbeClientInformation {
+        jr_init_failed(jdesc_JcAbeClientInformation());
+        return JNULL;
+    }
     if !jci_JcAbeClientInformation {
         jci_JcAbeClientInformation = true;
-        jt1 = s_JcClientInformation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbeClientInformation();
+        if jxp {
+            jcf_JcAbeClientInformation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcSelectExistingView: [1] JV;
 jsd_JcSelectExistingView :: () {
 }
 jci_JcSelectExistingView: bool;
+jcf_JcSelectExistingView: bool;
 jdc_JcSelectExistingView: *JDesc;
 jdesc_JcSelectExistingView :: () -> *JDesc {
     if jdc_JcSelectExistingView return jdc_JcSelectExistingView;
@@ -35,12 +36,25 @@ jdisp_JcSelectExistingView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSelectExistingView_m_jclinit_0 :: () -> JV {
+jcb_JcSelectExistingView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaymentGatewayViewAbstract_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSelectExistingView_m_jclinit_0 :: () -> JV {
+    if jcf_JcSelectExistingView {
+        jr_init_failed(jdesc_JcSelectExistingView());
+        return JNULL;
+    }
     if !jci_JcSelectExistingView {
         jci_JcSelectExistingView = true;
-        jt1 = s_JcPaymentGatewayViewAbstract_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSelectExistingView();
+        if jxp {
+            jcf_JcSelectExistingView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

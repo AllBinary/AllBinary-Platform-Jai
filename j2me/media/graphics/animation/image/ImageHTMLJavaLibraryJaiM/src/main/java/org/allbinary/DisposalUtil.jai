@@ -9,6 +9,7 @@ jsd_JcDisposalUtil :: () {
     jsv_JcDisposalUtil[0] = JNULL;
 }
 jci_JcDisposalUtil: bool;
+jcf_JcDisposalUtil: bool;
 jdc_JcDisposalUtil: *JDesc;
 jdesc_JcDisposalUtil :: () -> *JDesc {
     if jdc_JcDisposalUtil return jdc_JcDisposalUtil;
@@ -38,13 +39,26 @@ jdisp_JcDisposalUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDisposalUtil_m_jclinit_0 :: () -> JV {
+jcb_JcDisposalUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDisposalUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDisposalUtil[X_JcDisposalUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDisposalUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcDisposalUtil {
+        jr_init_failed(jdesc_JcDisposalUtil());
+        return JNULL;
+    }
     if !jci_JcDisposalUtil {
         jci_JcDisposalUtil = true;
-        jt1 = s_JcDisposalUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDisposalUtil[X_JcDisposalUtil_f_instance] = jt1;
+        jcb_JcDisposalUtil();
+        if jxp {
+            jcf_JcDisposalUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

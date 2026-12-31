@@ -12,6 +12,7 @@ jsv_JcColorsView: [1] JV;
 jsd_JcColorsView :: () {
 }
 jci_JcColorsView: bool;
+jcf_JcColorsView: bool;
 jdc_JcColorsView: *JDesc;
 jdesc_JcColorsView :: () -> *JDesc {
     if jdc_JcColorsView return jdc_JcColorsView;
@@ -48,9 +49,22 @@ jdisp_JcColorsView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcColorsView :: () -> JV {
+    return JNULL;
+}
 s_JcColorsView_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorsView {
+        jr_init_failed(jdesc_JcColorsView());
+        return JNULL;
+    }
     if !jci_JcColorsView {
         jci_JcColorsView = true;
+        jcb_JcColorsView();
+        if jxp {
+            jcf_JcColorsView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

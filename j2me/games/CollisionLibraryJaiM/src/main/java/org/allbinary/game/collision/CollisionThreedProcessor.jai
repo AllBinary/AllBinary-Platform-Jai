@@ -7,6 +7,7 @@ jsv_JcCollisionThreedProcessor: [1] JV;
 jsd_JcCollisionThreedProcessor :: () {
 }
 jci_JcCollisionThreedProcessor: bool;
+jcf_JcCollisionThreedProcessor: bool;
 jdc_JcCollisionThreedProcessor: *JDesc;
 jdesc_JcCollisionThreedProcessor :: () -> *JDesc {
     if jdc_JcCollisionThreedProcessor return jdc_JcCollisionThreedProcessor;
@@ -36,12 +37,25 @@ jdisp_JcCollisionThreedProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollisionThreedProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcCollisionThreedProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollisionProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollisionThreedProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollisionThreedProcessor {
+        jr_init_failed(jdesc_JcCollisionThreedProcessor());
+        return JNULL;
+    }
     if !jci_JcCollisionThreedProcessor {
         jci_JcCollisionThreedProcessor = true;
-        jt1 = s_JcCollisionProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollisionThreedProcessor();
+        if jxp {
+            jcf_JcCollisionThreedProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

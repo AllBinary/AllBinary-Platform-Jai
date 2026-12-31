@@ -9,6 +9,7 @@ jsv_JcMonitor: [1] JV;
 jsd_JcMonitor :: () {
 }
 jci_JcMonitor: bool;
+jcf_JcMonitor: bool;
 jdc_JcMonitor: *JDesc;
 jdesc_JcMonitor :: () -> *JDesc {
     if jdc_JcMonitor return jdc_JcMonitor;
@@ -40,9 +41,22 @@ jdisp_JcMonitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMonitor :: () -> JV {
+    return JNULL;
+}
 s_JcMonitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcMonitor {
+        jr_init_failed(jdesc_JcMonitor());
+        return JNULL;
+    }
     if !jci_JcMonitor {
         jci_JcMonitor = true;
+        jcb_JcMonitor();
+        if jxp {
+            jcf_JcMonitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

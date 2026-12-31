@@ -6,6 +6,7 @@ jsv_JcImageProcessedVisitor: [1] JV;
 jsd_JcImageProcessedVisitor :: () {
 }
 jci_JcImageProcessedVisitor: bool;
+jcf_JcImageProcessedVisitor: bool;
 jdc_JcImageProcessedVisitor: *JDesc;
 jdesc_JcImageProcessedVisitor :: () -> *JDesc {
     if jdc_JcImageProcessedVisitor return jdc_JcImageProcessedVisitor;
@@ -31,9 +32,22 @@ jdisp_JcImageProcessedVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageProcessedVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcImageProcessedVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageProcessedVisitor {
+        jr_init_failed(jdesc_JcImageProcessedVisitor());
+        return JNULL;
+    }
     if !jci_JcImageProcessedVisitor {
         jci_JcImageProcessedVisitor = true;
+        jcb_JcImageProcessedVisitor();
+        if jxp {
+            jcf_JcImageProcessedVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

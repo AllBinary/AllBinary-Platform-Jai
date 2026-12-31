@@ -12,6 +12,7 @@ jsd_JcNoPlayer :: () {
     jsv_JcNoPlayer[0] = JNULL;
 }
 jci_JcNoPlayer: bool;
+jcf_JcNoPlayer: bool;
 jdc_JcNoPlayer: *JDesc;
 jdesc_JcNoPlayer :: () -> *JDesc {
     if jdc_JcNoPlayer return jdc_JcNoPlayer;
@@ -47,15 +48,28 @@ jdisp_JcNoPlayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoPlayer_m_jclinit_0 :: () -> JV {
+jcb_JcNoPlayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicPlayer_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNoPlayer_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER] = jt1;
+    return JNULL;
+}
+s_JcNoPlayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoPlayer {
+        jr_init_failed(jdesc_JcNoPlayer());
+        return JNULL;
+    }
     if !jci_JcNoPlayer {
         jci_JcNoPlayer = true;
-        jt1 = s_JcBasicPlayer_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNoPlayer_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER] = jt1;
+        jcb_JcNoPlayer();
+        if jxp {
+            jcf_JcNoPlayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

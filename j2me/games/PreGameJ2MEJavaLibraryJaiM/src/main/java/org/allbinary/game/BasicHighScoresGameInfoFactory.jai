@@ -10,6 +10,7 @@ jsd_JcBasicHighScoresGameInfoFactory :: () {
     jsv_JcBasicHighScoresGameInfoFactory[0] = JNULL;
 }
 jci_JcBasicHighScoresGameInfoFactory: bool;
+jcf_JcBasicHighScoresGameInfoFactory: bool;
 jdc_JcBasicHighScoresGameInfoFactory: *JDesc;
 jdesc_JcBasicHighScoresGameInfoFactory :: () -> *JDesc {
     if jdc_JcBasicHighScoresGameInfoFactory return jdc_JcBasicHighScoresGameInfoFactory;
@@ -39,13 +40,26 @@ jdisp_JcBasicHighScoresGameInfoFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicHighScoresGameInfoFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicHighScoresGameInfoFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicHighScoresGameInfoFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicHighScoresGameInfoFactory[X_JcBasicHighScoresGameInfoFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcBasicHighScoresGameInfoFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicHighScoresGameInfoFactory {
+        jr_init_failed(jdesc_JcBasicHighScoresGameInfoFactory());
+        return JNULL;
+    }
     if !jci_JcBasicHighScoresGameInfoFactory {
         jci_JcBasicHighScoresGameInfoFactory = true;
-        jt1 = s_JcBasicHighScoresGameInfoFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicHighScoresGameInfoFactory[X_JcBasicHighScoresGameInfoFactory_f_SINGLETON] = jt1;
+        jcb_JcBasicHighScoresGameInfoFactory();
+        if jxp {
+            jcf_JcBasicHighScoresGameInfoFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

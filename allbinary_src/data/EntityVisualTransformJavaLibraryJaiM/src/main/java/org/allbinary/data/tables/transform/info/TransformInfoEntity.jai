@@ -21,6 +21,7 @@ jsv_JcTransformInfoEntity: [1] JV;
 jsd_JcTransformInfoEntity :: () {
 }
 jci_JcTransformInfoEntity: bool;
+jcf_JcTransformInfoEntity: bool;
 jdc_JcTransformInfoEntity: *JDesc;
 jdesc_JcTransformInfoEntity :: () -> *JDesc {
     if jdc_JcTransformInfoEntity return jdc_JcTransformInfoEntity;
@@ -70,12 +71,25 @@ jdisp_JcTransformInfoEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoEntity_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransformInfoEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoEntity {
+        jr_init_failed(jdesc_JcTransformInfoEntity());
+        return JNULL;
+    }
     if !jci_JcTransformInfoEntity {
         jci_JcTransformInfoEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransformInfoEntity();
+        if jxp {
+            jcf_JcTransformInfoEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

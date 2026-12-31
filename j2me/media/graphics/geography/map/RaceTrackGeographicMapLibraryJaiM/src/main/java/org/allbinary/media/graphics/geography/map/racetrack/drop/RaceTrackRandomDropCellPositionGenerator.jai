@@ -17,6 +17,7 @@ jsd_JcRaceTrackRandomDropCellPositionGenerator :: () {
     jsv_JcRaceTrackRandomDropCellPositionGenerator[0] = JNULL;
 }
 jci_JcRaceTrackRandomDropCellPositionGenerator: bool;
+jcf_JcRaceTrackRandomDropCellPositionGenerator: bool;
 jdc_JcRaceTrackRandomDropCellPositionGenerator: *JDesc;
 jdesc_JcRaceTrackRandomDropCellPositionGenerator :: () -> *JDesc {
     if jdc_JcRaceTrackRandomDropCellPositionGenerator return jdc_JcRaceTrackRandomDropCellPositionGenerator;
@@ -55,15 +56,28 @@ jdisp_JcRaceTrackRandomDropCellPositionGenerator :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcRaceTrackRandomDropCellPositionGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcRaceTrackRandomDropCellPositionGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRaceTrackDropCellPositionGenerator_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcRaceTrackRandomDropCellPositionGenerator_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRaceTrackRandomDropCellPositionGenerator[X_JcRaceTrackRandomDropCellPositionGenerator_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcRaceTrackRandomDropCellPositionGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackRandomDropCellPositionGenerator {
+        jr_init_failed(jdesc_JcRaceTrackRandomDropCellPositionGenerator());
+        return JNULL;
+    }
     if !jci_JcRaceTrackRandomDropCellPositionGenerator {
         jci_JcRaceTrackRandomDropCellPositionGenerator = true;
-        jt1 = s_JcRaceTrackDropCellPositionGenerator_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcRaceTrackRandomDropCellPositionGenerator_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRaceTrackRandomDropCellPositionGenerator[X_JcRaceTrackRandomDropCellPositionGenerator_f_SINGLETON] = jt1;
+        jcb_JcRaceTrackRandomDropCellPositionGenerator();
+        if jxp {
+            jcf_JcRaceTrackRandomDropCellPositionGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

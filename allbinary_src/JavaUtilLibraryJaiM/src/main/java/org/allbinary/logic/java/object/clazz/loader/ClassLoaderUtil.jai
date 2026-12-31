@@ -6,6 +6,7 @@ jsv_JcClassLoaderUtil: [1] JV;
 jsd_JcClassLoaderUtil :: () {
 }
 jci_JcClassLoaderUtil: bool;
+jcf_JcClassLoaderUtil: bool;
 jdc_JcClassLoaderUtil: *JDesc;
 jdesc_JcClassLoaderUtil :: () -> *JDesc {
     if jdc_JcClassLoaderUtil return jdc_JcClassLoaderUtil;
@@ -33,9 +34,22 @@ jdisp_JcClassLoaderUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcClassLoaderUtil :: () -> JV {
+    return JNULL;
+}
 s_JcClassLoaderUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcClassLoaderUtil {
+        jr_init_failed(jdesc_JcClassLoaderUtil());
+        return JNULL;
+    }
     if !jci_JcClassLoaderUtil {
         jci_JcClassLoaderUtil = true;
+        jcb_JcClassLoaderUtil();
+        if jxp {
+            jcf_JcClassLoaderUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

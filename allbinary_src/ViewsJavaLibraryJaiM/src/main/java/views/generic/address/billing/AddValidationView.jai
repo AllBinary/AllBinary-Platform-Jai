@@ -11,6 +11,7 @@ jsv_JcAddValidationView: [1] JV;
 jsd_JcAddValidationView :: () {
 }
 jci_JcAddValidationView: bool;
+jcf_JcAddValidationView: bool;
 jdc_JcAddValidationView: *JDesc;
 jdesc_JcAddValidationView :: () -> *JDesc {
     if jdc_JcAddValidationView return jdc_JcAddValidationView;
@@ -46,12 +47,25 @@ jdisp_JcAddValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAddValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcAddValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBillingAddressView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAddValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcAddValidationView {
+        jr_init_failed(jdesc_JcAddValidationView());
+        return JNULL;
+    }
     if !jci_JcAddValidationView {
         jci_JcAddValidationView = true;
-        jt1 = s_JcBillingAddressView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAddValidationView();
+        if jxp {
+            jcf_JcAddValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

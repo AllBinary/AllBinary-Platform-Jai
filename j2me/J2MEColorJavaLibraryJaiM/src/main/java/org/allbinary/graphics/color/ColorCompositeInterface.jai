@@ -6,6 +6,7 @@ jsv_JcColorCompositeInterface: [1] JV;
 jsd_JcColorCompositeInterface :: () {
 }
 jci_JcColorCompositeInterface: bool;
+jcf_JcColorCompositeInterface: bool;
 jdc_JcColorCompositeInterface: *JDesc;
 jdesc_JcColorCompositeInterface :: () -> *JDesc {
     if jdc_JcColorCompositeInterface return jdc_JcColorCompositeInterface;
@@ -31,9 +32,22 @@ jdisp_JcColorCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcColorCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcColorCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorCompositeInterface {
+        jr_init_failed(jdesc_JcColorCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcColorCompositeInterface {
         jci_JcColorCompositeInterface = true;
+        jcb_JcColorCompositeInterface();
+        if jxp {
+            jcf_JcColorCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

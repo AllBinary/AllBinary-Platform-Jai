@@ -16,6 +16,7 @@ jsd_JcGameNotificationHud :: () {
     jsv_JcGameNotificationHud[0] = JNULL;
 }
 jci_JcGameNotificationHud: bool;
+jcf_JcGameNotificationHud: bool;
 jdc_JcGameNotificationHud: *JDesc;
 jdesc_JcGameNotificationHud :: () -> *JDesc {
     if jdc_JcGameNotificationHud return jdc_JcGameNotificationHud;
@@ -55,27 +56,40 @@ jdisp_JcGameNotificationHud :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameNotificationHud_m_jclinit_0 :: () -> JV {
+jcb_JcGameNotificationHud :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = s_JcBasicHud_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcBasicHudFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__TOPCENTER);
+    if jxp return JNULL;
+    jt3 = s_JcBasicHudFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_getf(jt3, Q_f__HORIZONTAL);
+    if jxp return JNULL;
+    jt5 = s_JcBasicColorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt6 = jr_getf(jt5, Q_f__RED);
+    if jxp return JNULL;
+    jt7 = s_JcGameNotificationHud_m_jnew_4(jt2, jt4, jI(0), jt6);
+    if jxp return JNULL;
+    jsv_JcGameNotificationHud[X_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION] = jt7;
+    return JNULL;
+}
+s_JcGameNotificationHud_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameNotificationHud {
+        jr_init_failed(jdesc_JcGameNotificationHud());
+        return JNULL;
+    }
     if !jci_JcGameNotificationHud {
         jci_JcGameNotificationHud = true;
-        jt1 = s_JcBasicHud_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBasicHudFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__TOPCENTER);
-        if jxp return JNULL;
-        jt3 = s_JcBasicHudFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt4 = jr_getf(jt3, Q_f__HORIZONTAL);
-        if jxp return JNULL;
-        jt5 = s_JcBasicColorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt6 = jr_getf(jt5, Q_f__RED);
-        if jxp return JNULL;
-        jt7 = s_JcGameNotificationHud_m_jnew_4(jt2, jt4, jI(0), jt6);
-        if jxp return JNULL;
-        jsv_JcGameNotificationHud[X_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION] = jt7;
+        jcb_JcGameNotificationHud();
+        if jxp {
+            jcf_JcGameNotificationHud = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

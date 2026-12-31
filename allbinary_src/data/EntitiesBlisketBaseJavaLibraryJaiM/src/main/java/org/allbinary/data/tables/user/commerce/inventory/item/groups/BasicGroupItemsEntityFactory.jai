@@ -10,6 +10,7 @@ jsd_JcBasicGroupItemsEntityFactory :: () {
     jsv_JcBasicGroupItemsEntityFactory[0] = JNULL;
 }
 jci_JcBasicGroupItemsEntityFactory: bool;
+jcf_JcBasicGroupItemsEntityFactory: bool;
 jdc_JcBasicGroupItemsEntityFactory: *JDesc;
 jdesc_JcBasicGroupItemsEntityFactory :: () -> *JDesc {
     if jdc_JcBasicGroupItemsEntityFactory return jdc_JcBasicGroupItemsEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcBasicGroupItemsEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicGroupItemsEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicGroupItemsEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicGroupItemsEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicGroupItemsEntityFactory[X_JcBasicGroupItemsEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicGroupItemsEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGroupItemsEntityFactory {
+        jr_init_failed(jdesc_JcBasicGroupItemsEntityFactory());
+        return JNULL;
+    }
     if !jci_JcBasicGroupItemsEntityFactory {
         jci_JcBasicGroupItemsEntityFactory = true;
-        jt1 = s_JcBasicGroupItemsEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicGroupItemsEntityFactory[X_JcBasicGroupItemsEntityFactory_f_instance] = jt1;
+        jcb_JcBasicGroupItemsEntityFactory();
+        if jxp {
+            jcf_JcBasicGroupItemsEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcLayerPositionFinderInterface: [1] JV;
 jsd_JcLayerPositionFinderInterface :: () {
 }
 jci_JcLayerPositionFinderInterface: bool;
+jcf_JcLayerPositionFinderInterface: bool;
 jdc_JcLayerPositionFinderInterface: *JDesc;
 jdesc_JcLayerPositionFinderInterface :: () -> *JDesc {
     if jdc_JcLayerPositionFinderInterface return jdc_JcLayerPositionFinderInterface;
@@ -30,9 +31,22 @@ jdisp_JcLayerPositionFinderInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerPositionFinderInterface :: () -> JV {
+    return JNULL;
+}
 s_JcLayerPositionFinderInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerPositionFinderInterface {
+        jr_init_failed(jdesc_JcLayerPositionFinderInterface());
+        return JNULL;
+    }
     if !jci_JcLayerPositionFinderInterface {
         jci_JcLayerPositionFinderInterface = true;
+        jcb_JcLayerPositionFinderInterface();
+        if jxp {
+            jcf_JcLayerPositionFinderInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

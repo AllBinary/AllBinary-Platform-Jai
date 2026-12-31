@@ -12,6 +12,7 @@ jsv_JcPooledThread: [1] JV;
 jsd_JcPooledThread :: () {
 }
 jci_JcPooledThread: bool;
+jcf_JcPooledThread: bool;
 jdc_JcPooledThread: *JDesc;
 jdesc_JcPooledThread :: () -> *JDesc {
     if jdc_JcPooledThread return jdc_JcPooledThread;
@@ -43,12 +44,25 @@ jdisp_JcPooledThread :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPooledThread_m_jclinit_0 :: () -> JV {
+jcb_JcPooledThread :: () -> JV {
     jt1: JV;
+    jt1 = s_JcThread_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPooledThread_m_jclinit_0 :: () -> JV {
+    if jcf_JcPooledThread {
+        jr_init_failed(jdesc_JcPooledThread());
+        return JNULL;
+    }
     if !jci_JcPooledThread {
         jci_JcPooledThread = true;
-        jt1 = s_JcThread_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPooledThread();
+        if jxp {
+            jcf_JcPooledThread = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -125,6 +139,13 @@ i_JcPooledThread_m_jm__run_0 :: (jthis: JV) -> JV {
             jt2 = jr_send(jt1, Z_jm__getTask_0, JV.[]);
             if jxp break jty2;
             v_l__task2 = jt2;
+            jt1 = jr_getf(jthis, Q_f__threadPool);
+            if jxp break jty2;
+            jt2 = jr_getf(jt1, Q_f__NULL__RUNNABLE);
+            if jxp break jty2;
+            if jr_jeq(v_l__task2, jt2) {
+                return JNULL;
+            }
             jt1 = jr_getf(jthis, Q_f__threadPool);
             if jxp break jty2;
             jr_setf(jt1, Q_f__runningTask, jB(true));

@@ -19,6 +19,7 @@ jsv_JcBaseImageAnimationFactory: [1] JV;
 jsd_JcBaseImageAnimationFactory :: () {
 }
 jci_JcBaseImageAnimationFactory: bool;
+jcf_JcBaseImageAnimationFactory: bool;
 jdc_JcBaseImageAnimationFactory: *JDesc;
 jdesc_JcBaseImageAnimationFactory :: () -> *JDesc {
     if jdc_JcBaseImageAnimationFactory return jdc_JcBaseImageAnimationFactory;
@@ -64,9 +65,22 @@ jdisp_JcBaseImageAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseImageAnimationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcBaseImageAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseImageAnimationFactory {
+        jr_init_failed(jdesc_JcBaseImageAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcBaseImageAnimationFactory {
         jci_JcBaseImageAnimationFactory = true;
+        jcb_JcBaseImageAnimationFactory();
+        if jxp {
+            jcf_JcBaseImageAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

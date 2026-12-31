@@ -8,6 +8,7 @@ jsv_JcRunnableCanvasRefreshHelper: [1] JV;
 jsd_JcRunnableCanvasRefreshHelper :: () {
 }
 jci_JcRunnableCanvasRefreshHelper: bool;
+jcf_JcRunnableCanvasRefreshHelper: bool;
 jdc_JcRunnableCanvasRefreshHelper: *JDesc;
 jdesc_JcRunnableCanvasRefreshHelper :: () -> *JDesc {
     if jdc_JcRunnableCanvasRefreshHelper return jdc_JcRunnableCanvasRefreshHelper;
@@ -35,12 +36,25 @@ jdisp_JcRunnableCanvasRefreshHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRunnableCanvasRefreshHelper_m_jclinit_0 :: () -> JV {
+jcb_JcRunnableCanvasRefreshHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRunnableCanvasRefreshHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcRunnableCanvasRefreshHelper {
+        jr_init_failed(jdesc_JcRunnableCanvasRefreshHelper());
+        return JNULL;
+    }
     if !jci_JcRunnableCanvasRefreshHelper {
         jci_JcRunnableCanvasRefreshHelper = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRunnableCanvasRefreshHelper();
+        if jxp {
+            jcf_JcRunnableCanvasRefreshHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

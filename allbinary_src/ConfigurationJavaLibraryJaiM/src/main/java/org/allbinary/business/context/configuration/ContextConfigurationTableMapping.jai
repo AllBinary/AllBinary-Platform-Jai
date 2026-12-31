@@ -10,6 +10,7 @@ jsv_JcContextConfigurationTableMapping: [1] JV;
 jsd_JcContextConfigurationTableMapping :: () {
 }
 jci_JcContextConfigurationTableMapping: bool;
+jcf_JcContextConfigurationTableMapping: bool;
 jdc_JcContextConfigurationTableMapping: *JDesc;
 jdesc_JcContextConfigurationTableMapping :: () -> *JDesc {
     if jdc_JcContextConfigurationTableMapping return jdc_JcContextConfigurationTableMapping;
@@ -42,9 +43,22 @@ jdisp_JcContextConfigurationTableMapping :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcContextConfigurationTableMapping :: () -> JV {
+    return JNULL;
+}
 s_JcContextConfigurationTableMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcContextConfigurationTableMapping {
+        jr_init_failed(jdesc_JcContextConfigurationTableMapping());
+        return JNULL;
+    }
     if !jci_JcContextConfigurationTableMapping {
         jci_JcContextConfigurationTableMapping = true;
+        jcb_JcContextConfigurationTableMapping();
+        if jxp {
+            jcf_JcContextConfigurationTableMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -5,18 +5,21 @@
 //@sel Z_jm__getNextInstance_0
 //@sel Z_jm__init_1
 //@sel Z_jm__getInstance_1
+//@fld Q_f__lockObject
 //@fld Q_f__circularIndexUtil
 //@fld Q_f__OBJECT__ARRAY
 jsv_JcBaseCircularPool: [1] JV;
 jsd_JcBaseCircularPool :: () {
 }
 jci_JcBaseCircularPool: bool;
+jcf_JcBaseCircularPool: bool;
 jdc_JcBaseCircularPool: *JDesc;
 jdesc_JcBaseCircularPool :: () -> *JDesc {
     if jdc_JcBaseCircularPool return jdc_JcBaseCircularPool;
     d := jr_desc_new("JcBaseCircularPool", "org.allbinary.logic.util.cache", "class", jhas_JcBaseCircularPool, jdisp_JcBaseCircularPool, jnewi_JcBaseCircularPool);
     jdc_JcBaseCircularPool = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__circularIndexUtil, JNULL);
     jr_add_slot(d, Q_f__OBJECT__ARRAY, JNULL);
     jr_link(d);
@@ -46,9 +49,22 @@ jdisp_JcBaseCircularPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseCircularPool :: () -> JV {
+    return JNULL;
+}
 s_JcBaseCircularPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseCircularPool {
+        jr_init_failed(jdesc_JcBaseCircularPool());
+        return JNULL;
+    }
     if !jci_JcBaseCircularPool {
         jci_JcBaseCircularPool = true;
+        jcb_JcBaseCircularPool();
+        if jxp {
+            jcf_JcBaseCircularPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -67,6 +83,10 @@ i_JcBaseCircularPool_m_jinit__JcBaseCircularPool_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jss_JcCircularIndexUtil();
     if jxp return JNULL;
     jt1 = jsv_JcCircularIndexUtil[X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL];
@@ -83,6 +103,8 @@ i_JcBaseCircularPool_m_jinit__JcBaseCircularPool_0 :: (jthis: JV) -> JV {
 i_JcBaseCircularPool_m_jm__getNextInstance_0 :: (jthis: JV) -> JV {
     v_l__anyType: JV;
     jt1, jt2, jt3, jt4: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__OBJECT__ARRAY);
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__circularIndexUtil);

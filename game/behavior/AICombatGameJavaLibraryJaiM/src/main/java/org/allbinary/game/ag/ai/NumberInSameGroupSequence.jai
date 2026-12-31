@@ -17,6 +17,7 @@ jsv_JcNumberInSameGroupSequence: [1] JV;
 jsd_JcNumberInSameGroupSequence :: () {
 }
 jci_JcNumberInSameGroupSequence: bool;
+jcf_JcNumberInSameGroupSequence: bool;
 jdc_JcNumberInSameGroupSequence: *JDesc;
 jdesc_JcNumberInSameGroupSequence :: () -> *JDesc {
     if jdc_JcNumberInSameGroupSequence return jdc_JcNumberInSameGroupSequence;
@@ -55,9 +56,22 @@ jdisp_JcNumberInSameGroupSequence :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNumberInSameGroupSequence :: () -> JV {
+    return JNULL;
+}
 s_JcNumberInSameGroupSequence_m_jclinit_0 :: () -> JV {
+    if jcf_JcNumberInSameGroupSequence {
+        jr_init_failed(jdesc_JcNumberInSameGroupSequence());
+        return JNULL;
+    }
     if !jci_JcNumberInSameGroupSequence {
         jci_JcNumberInSameGroupSequence = true;
+        jcb_JcNumberInSameGroupSequence();
+        if jxp {
+            jcf_JcNumberInSameGroupSequence = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

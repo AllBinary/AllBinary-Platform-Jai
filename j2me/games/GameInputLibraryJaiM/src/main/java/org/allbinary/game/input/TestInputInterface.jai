@@ -11,6 +11,7 @@ jsv_JcTestInputInterface: [1] JV;
 jsd_JcTestInputInterface :: () {
 }
 jci_JcTestInputInterface: bool;
+jcf_JcTestInputInterface: bool;
 jdc_JcTestInputInterface: *JDesc;
 jdesc_JcTestInputInterface :: () -> *JDesc {
     if jdc_JcTestInputInterface return jdc_JcTestInputInterface;
@@ -46,9 +47,22 @@ jdisp_JcTestInputInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTestInputInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTestInputInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTestInputInterface {
+        jr_init_failed(jdesc_JcTestInputInterface());
+        return JNULL;
+    }
     if !jci_JcTestInputInterface {
         jci_JcTestInputInterface = true;
+        jcb_JcTestInputInterface();
+        if jxp {
+            jcf_JcTestInputInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

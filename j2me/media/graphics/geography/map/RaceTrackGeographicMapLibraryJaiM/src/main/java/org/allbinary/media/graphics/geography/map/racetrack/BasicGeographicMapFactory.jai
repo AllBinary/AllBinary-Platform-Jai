@@ -7,6 +7,7 @@ jsv_JcBasicGeographicMapFactory: [1] JV;
 jsd_JcBasicGeographicMapFactory :: () {
 }
 jci_JcBasicGeographicMapFactory: bool;
+jcf_JcBasicGeographicMapFactory: bool;
 jdc_JcBasicGeographicMapFactory: *JDesc;
 jdesc_JcBasicGeographicMapFactory :: () -> *JDesc {
     if jdc_JcBasicGeographicMapFactory return jdc_JcBasicGeographicMapFactory;
@@ -36,9 +37,22 @@ jdisp_JcBasicGeographicMapFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicGeographicMapFactory :: () -> JV {
+    return JNULL;
+}
 s_JcBasicGeographicMapFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGeographicMapFactory {
+        jr_init_failed(jdesc_JcBasicGeographicMapFactory());
+        return JNULL;
+    }
     if !jci_JcBasicGeographicMapFactory {
         jci_JcBasicGeographicMapFactory = true;
+        jcb_JcBasicGeographicMapFactory();
+        if jxp {
+            jcf_JcBasicGeographicMapFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

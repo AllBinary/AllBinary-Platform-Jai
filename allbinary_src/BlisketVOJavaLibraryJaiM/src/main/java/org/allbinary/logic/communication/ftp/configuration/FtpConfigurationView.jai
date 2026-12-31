@@ -12,6 +12,7 @@ jsv_JcFtpConfigurationView: [1] JV;
 jsd_JcFtpConfigurationView :: () {
 }
 jci_JcFtpConfigurationView: bool;
+jcf_JcFtpConfigurationView: bool;
 jdc_JcFtpConfigurationView: *JDesc;
 jdesc_JcFtpConfigurationView :: () -> *JDesc {
     if jdc_JcFtpConfigurationView return jdc_JcFtpConfigurationView;
@@ -48,9 +49,22 @@ jdisp_JcFtpConfigurationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFtpConfigurationView :: () -> JV {
+    return JNULL;
+}
 s_JcFtpConfigurationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcFtpConfigurationView {
+        jr_init_failed(jdesc_JcFtpConfigurationView());
+        return JNULL;
+    }
     if !jci_JcFtpConfigurationView {
         jci_JcFtpConfigurationView = true;
+        jcb_JcFtpConfigurationView();
+        if jxp {
+            jcf_JcFtpConfigurationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

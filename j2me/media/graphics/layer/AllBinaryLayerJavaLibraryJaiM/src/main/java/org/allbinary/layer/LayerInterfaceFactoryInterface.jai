@@ -6,6 +6,7 @@ jsv_JcLayerInterfaceFactoryInterface: [1] JV;
 jsd_JcLayerInterfaceFactoryInterface :: () {
 }
 jci_JcLayerInterfaceFactoryInterface: bool;
+jcf_JcLayerInterfaceFactoryInterface: bool;
 jdc_JcLayerInterfaceFactoryInterface: *JDesc;
 jdesc_JcLayerInterfaceFactoryInterface :: () -> *JDesc {
     if jdc_JcLayerInterfaceFactoryInterface return jdc_JcLayerInterfaceFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcLayerInterfaceFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerInterfaceFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcLayerInterfaceFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerInterfaceFactoryInterface {
+        jr_init_failed(jdesc_JcLayerInterfaceFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcLayerInterfaceFactoryInterface {
         jci_JcLayerInterfaceFactoryInterface = true;
+        jcb_JcLayerInterfaceFactoryInterface();
+        if jxp {
+            jcf_JcLayerInterfaceFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

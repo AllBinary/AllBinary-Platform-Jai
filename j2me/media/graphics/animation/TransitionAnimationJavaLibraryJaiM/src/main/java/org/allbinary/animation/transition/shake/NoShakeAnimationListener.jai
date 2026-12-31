@@ -8,6 +8,7 @@ jsd_JcNoShakeAnimationListener :: () {
     jsv_JcNoShakeAnimationListener[0] = JNULL;
 }
 jci_JcNoShakeAnimationListener: bool;
+jcf_JcNoShakeAnimationListener: bool;
 jdc_JcNoShakeAnimationListener: *JDesc;
 jdesc_JcNoShakeAnimationListener :: () -> *JDesc {
     if jdc_JcNoShakeAnimationListener return jdc_JcNoShakeAnimationListener;
@@ -35,15 +36,28 @@ jdisp_JcNoShakeAnimationListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoShakeAnimationListener_m_jclinit_0 :: () -> JV {
+jcb_JcNoShakeAnimationListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShakeAnimationListener_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNoShakeAnimationListener_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoShakeAnimationListener[X_JcNoShakeAnimationListener_f_NO__SHAKE__ANIMATION__LISTENER] = jt1;
+    return JNULL;
+}
+s_JcNoShakeAnimationListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoShakeAnimationListener {
+        jr_init_failed(jdesc_JcNoShakeAnimationListener());
+        return JNULL;
+    }
     if !jci_JcNoShakeAnimationListener {
         jci_JcNoShakeAnimationListener = true;
-        jt1 = s_JcShakeAnimationListener_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNoShakeAnimationListener_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoShakeAnimationListener[X_JcNoShakeAnimationListener_f_NO__SHAKE__ANIMATION__LISTENER] = jt1;
+        jcb_JcNoShakeAnimationListener();
+        if jxp {
+            jcf_JcNoShakeAnimationListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

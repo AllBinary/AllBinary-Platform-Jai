@@ -11,6 +11,7 @@ jsd_JcPrimaryThreadPool :: () {
     jsv_JcPrimaryThreadPool[0] = JNULL;
 }
 jci_JcPrimaryThreadPool: bool;
+jcf_JcPrimaryThreadPool: bool;
 jdc_JcPrimaryThreadPool: *JDesc;
 jdesc_JcPrimaryThreadPool :: () -> *JDesc {
     if jdc_JcPrimaryThreadPool return jdc_JcPrimaryThreadPool;
@@ -41,18 +42,31 @@ jdisp_JcPrimaryThreadPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPrimaryThreadPool_m_jclinit_0 :: () -> JV {
+jcb_JcPrimaryThreadPool :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcThreadPool_m_jclinit_0();
+    if jxp return JNULL;
+    jss_JcThreadPool();
+    if jxp return JNULL;
+    jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
+    jt2 = s_JcThreadPool_m_jnew_3(jr_s("Primary"), jI(1), jt1);
+    if jxp return JNULL;
+    jsv_JcPrimaryThreadPool[X_JcPrimaryThreadPool_f_THREAD__POOL] = jt2;
+    return JNULL;
+}
+s_JcPrimaryThreadPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcPrimaryThreadPool {
+        jr_init_failed(jdesc_JcPrimaryThreadPool());
+        return JNULL;
+    }
     if !jci_JcPrimaryThreadPool {
         jci_JcPrimaryThreadPool = true;
-        jt1 = s_JcThreadPool_m_jclinit_0();
-        if jxp return JNULL;
-        jss_JcThreadPool();
-        if jxp return JNULL;
-        jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
-        jt2 = s_JcThreadPool_m_jnew_3(jr_s("Primary"), jI(1), jt1);
-        if jxp return JNULL;
-        jsv_JcPrimaryThreadPool[X_JcPrimaryThreadPool_f_THREAD__POOL] = jt2;
+        jcb_JcPrimaryThreadPool();
+        if jxp {
+            jcf_JcPrimaryThreadPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

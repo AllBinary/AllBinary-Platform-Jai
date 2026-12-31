@@ -7,6 +7,7 @@ jsv_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: [1] JV;
 jsd_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory :: () {
 }
 jci_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: bool;
+jcf_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: bool;
 jdc_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: *JDesc;
 jdesc_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory :: () -> *JDesc {
     if jdc_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory return jdc_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory;
@@ -33,9 +34,22 @@ jdisp_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory :: (s: 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory {
+        jr_init_failed(jdesc_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory {
         jci_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = true;
+        jcb_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory();
+        if jxp {
+            jcf_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

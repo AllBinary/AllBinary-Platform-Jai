@@ -21,6 +21,7 @@ jsd_JcBasicPopupMenuPaintable :: () {
     jsv_JcBasicPopupMenuPaintable[0] = JNULL;
 }
 jci_JcBasicPopupMenuPaintable: bool;
+jcf_JcBasicPopupMenuPaintable: bool;
 jdc_JcBasicPopupMenuPaintable: *JDesc;
 jdesc_JcBasicPopupMenuPaintable :: () -> *JDesc {
     if jdc_JcBasicPopupMenuPaintable return jdc_JcBasicPopupMenuPaintable;
@@ -62,13 +63,26 @@ jdisp_JcBasicPopupMenuPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicPopupMenuPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcBasicPopupMenuPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcBasicPopupMenuPaintable[X_JcBasicPopupMenuPaintable_f_NAME] = jr_s("MENU");
+    return JNULL;
+}
+s_JcBasicPopupMenuPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicPopupMenuPaintable {
+        jr_init_failed(jdesc_JcBasicPopupMenuPaintable());
+        return JNULL;
+    }
     if !jci_JcBasicPopupMenuPaintable {
         jci_JcBasicPopupMenuPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcBasicPopupMenuPaintable[X_JcBasicPopupMenuPaintable_f_NAME] = jr_s("MENU");
+        jcb_JcBasicPopupMenuPaintable();
+        if jxp {
+            jcf_JcBasicPopupMenuPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -156,7 +170,7 @@ i_JcBasicPopupMenuPaintable_m_jm__updateMeasurement_1 :: (jthis: JV, a1: JV) -> 
     v_l__features: JV;
     v_l__isOpenGL: JV;
     v_l__BORDER: JV;
-    jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8: JV;
     jb1, jb2: bool;
     jt1 = jr_send(v_l__graphics, Z_jm__getFont_0, JV.[]);
     if jxp return JNULL;
@@ -180,7 +194,15 @@ i_JcBasicPopupMenuPaintable_m_jm__updateMeasurement_1 :: (jthis: JV, a1: JV) -> 
     v_l__BORDER = jI(0);
     jt1 = s_JcJ2MEUtil_m_jm__isHTML_0();
     if jxp return JNULL;
-    if (jr_tb(jt1) || jr_tb(v_l__isOpenGL)) {
+    jb1 = (jr_tb(jt1) || jr_tb(v_l__isOpenGL));
+    if !jb1 {
+        jt2 = s_JcMyFontProcessor_m_jm__getInstance_0();
+        if jxp return JNULL;
+        jt3 = jr_send(jt2, Z_jm__isFontLoaded_0, JV.[]);
+        if jxp return JNULL;
+        jb1 = jr_tb(jt3);
+    }
+    if jb1 {
         jt1 = s_JcMyFontProcessor_m_jm__defaultCharWidth_1(v_l__font);
         if jxp return JNULL;
         jt2 = jr_op_div_i(jt1, jI(2));
@@ -283,6 +305,36 @@ i_JcBasicPopupMenuPaintable_m_jm__updateMeasurement_1 :: (jthis: JV, a1: JV) -> 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__offset, jt6);
     if jxp return JNULL;
+    jt1 = s_JcTextAnimation_m_jm__isFontTextureOffset_0();
+    if jxp return JNULL;
+    if !(jr_tb(jt1)) {
+        jt1 = jr_getf(jthis, Q_f__rectangle);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__getWidth_0, JV.[]);
+        if jxp return JNULL;
+        jt3 = jr_op_shr_i(jt2, jI(1));
+        if jxp return JNULL;
+        jr_setf(jthis, Q_f__BORDER, jt3);
+        if jxp return JNULL;
+        jt1 = jr_getf(jthis, Q_f__rectangle);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__getHeight_0, JV.[]);
+        if jxp return JNULL;
+        jt3 = jr_send(v_l__font, Z_jm__getHeight_0, JV.[]);
+        if jxp return JNULL;
+        jt4 = jr_getf(jthis, Q_f__label);
+        if jxp return JNULL;
+        jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
+        if jxp return JNULL;
+        jt6 = jr_op_mul_i(jt3, jt5);
+        if jxp return JNULL;
+        jt7 = jr_op_sub_i(jt2, jt6);
+        if jxp return JNULL;
+        jt8 = jr_op_shr_i(jt7, jI(1));
+        if jxp return JNULL;
+        jr_setf(jthis, Q_f__offset, jt8);
+        if jxp return JNULL;
+    }
     jt1 = s_JcMyFontProcessor_m_jm__getInstance_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__myFontProcessor, jt1);

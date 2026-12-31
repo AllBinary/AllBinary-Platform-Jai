@@ -11,6 +11,7 @@ jsd_JcFeaturedResourceRelativeRelationshipFactory :: () {
     jsv_JcFeaturedResourceRelativeRelationshipFactory[0] = JNULL;
 }
 jci_JcFeaturedResourceRelativeRelationshipFactory: bool;
+jcf_JcFeaturedResourceRelativeRelationshipFactory: bool;
 jdc_JcFeaturedResourceRelativeRelationshipFactory: *JDesc;
 jdesc_JcFeaturedResourceRelativeRelationshipFactory :: () -> *JDesc {
     if jdc_JcFeaturedResourceRelativeRelationshipFactory return jdc_JcFeaturedResourceRelativeRelationshipFactory;
@@ -43,15 +44,28 @@ jdisp_JcFeaturedResourceRelativeRelationshipFactory :: (s: s32, jthis: JV, a: []
     }
     return jr_no_method(jthis, s);
 }
-s_JcFeaturedResourceRelativeRelationshipFactory_m_jclinit_0 :: () -> JV {
+jcb_JcFeaturedResourceRelativeRelationshipFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFeaturedResourceFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcFeaturedResourceRelativeRelationshipFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFeaturedResourceRelativeRelationshipFactory[X_JcFeaturedResourceRelativeRelationshipFactory_f_INSTANCE] = jt1;
+    return JNULL;
+}
+s_JcFeaturedResourceRelativeRelationshipFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcFeaturedResourceRelativeRelationshipFactory {
+        jr_init_failed(jdesc_JcFeaturedResourceRelativeRelationshipFactory());
+        return JNULL;
+    }
     if !jci_JcFeaturedResourceRelativeRelationshipFactory {
         jci_JcFeaturedResourceRelativeRelationshipFactory = true;
-        jt1 = s_JcFeaturedResourceFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcFeaturedResourceRelativeRelationshipFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFeaturedResourceRelativeRelationshipFactory[X_JcFeaturedResourceRelativeRelationshipFactory_f_INSTANCE] = jt1;
+        jcb_JcFeaturedResourceRelativeRelationshipFactory();
+        if jxp {
+            jcf_JcFeaturedResourceRelativeRelationshipFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

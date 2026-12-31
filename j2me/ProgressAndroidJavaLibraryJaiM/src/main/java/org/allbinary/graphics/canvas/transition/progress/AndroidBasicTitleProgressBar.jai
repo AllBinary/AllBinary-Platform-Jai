@@ -41,6 +41,7 @@ jsd_JcAndroidBasicTitleProgressBar :: () {
     jsv_JcAndroidBasicTitleProgressBar[1] = jI(0);
 }
 jci_JcAndroidBasicTitleProgressBar: bool;
+jcf_JcAndroidBasicTitleProgressBar: bool;
 jdc_JcAndroidBasicTitleProgressBar: *JDesc;
 jdesc_JcAndroidBasicTitleProgressBar :: () -> *JDesc {
     if jdc_JcAndroidBasicTitleProgressBar return jdc_JcAndroidBasicTitleProgressBar;
@@ -119,13 +120,26 @@ jdisp_JcAndroidBasicTitleProgressBar :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidBasicTitleProgressBar_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidBasicTitleProgressBar :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProgressCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcAndroidBasicTitleProgressBar[X_JcAndroidBasicTitleProgressBar_f_RESOURCE] = jr_s("ProgressImage");
+    return JNULL;
+}
+s_JcAndroidBasicTitleProgressBar_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidBasicTitleProgressBar {
+        jr_init_failed(jdesc_JcAndroidBasicTitleProgressBar());
+        return JNULL;
+    }
     if !jci_JcAndroidBasicTitleProgressBar {
         jci_JcAndroidBasicTitleProgressBar = true;
-        jt1 = s_JcProgressCanvas_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcAndroidBasicTitleProgressBar[X_JcAndroidBasicTitleProgressBar_f_RESOURCE] = jr_s("ProgressImage");
+        jcb_JcAndroidBasicTitleProgressBar();
+        if jxp {
+            jcf_JcAndroidBasicTitleProgressBar = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcCryptService: [1] JV;
 jsd_JcCryptService :: () {
 }
 jci_JcCryptService: bool;
+jcf_JcCryptService: bool;
 jdc_JcCryptService: *JDesc;
 jdesc_JcCryptService :: () -> *JDesc {
     if jdc_JcCryptService return jdc_JcCryptService;
@@ -45,9 +46,22 @@ jdisp_JcCryptService :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCryptService :: () -> JV {
+    return JNULL;
+}
 s_JcCryptService_m_jclinit_0 :: () -> JV {
+    if jcf_JcCryptService {
+        jr_init_failed(jdesc_JcCryptService());
+        return JNULL;
+    }
     if !jci_JcCryptService {
         jci_JcCryptService = true;
+        jcb_JcCryptService();
+        if jxp {
+            jcf_JcCryptService = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

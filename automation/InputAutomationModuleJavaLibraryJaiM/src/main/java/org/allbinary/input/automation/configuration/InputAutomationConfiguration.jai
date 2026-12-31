@@ -15,6 +15,7 @@ jsd_JcInputAutomationConfiguration :: () {
     jsv_JcInputAutomationConfiguration[0] = JNULL;
 }
 jci_JcInputAutomationConfiguration: bool;
+jcf_JcInputAutomationConfiguration: bool;
 jdc_JcInputAutomationConfiguration: *JDesc;
 jdesc_JcInputAutomationConfiguration :: () -> *JDesc {
     if jdc_JcInputAutomationConfiguration return jdc_JcInputAutomationConfiguration;
@@ -53,10 +54,23 @@ jdisp_JcInputAutomationConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationConfiguration :: () -> JV {
+    jsv_JcInputAutomationConfiguration[X_JcInputAutomationConfiguration_f_FILENAME] = jr_s("InputAutomationConfig.xml");
+    return JNULL;
+}
 s_JcInputAutomationConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationConfiguration {
+        jr_init_failed(jdesc_JcInputAutomationConfiguration());
+        return JNULL;
+    }
     if !jci_JcInputAutomationConfiguration {
         jci_JcInputAutomationConfiguration = true;
-        jsv_JcInputAutomationConfiguration[X_JcInputAutomationConfiguration_f_FILENAME] = jr_s("InputAutomationConfig.xml");
+        jcb_JcInputAutomationConfiguration();
+        if jxp {
+            jcf_JcInputAutomationConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

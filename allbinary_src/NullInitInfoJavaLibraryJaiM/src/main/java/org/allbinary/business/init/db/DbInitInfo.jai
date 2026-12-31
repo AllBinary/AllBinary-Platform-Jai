@@ -6,16 +6,19 @@
 //@sel Z_jm__write_0
 //@sel Z_jm__load_0
 //@sel Z_jm__setHasRead_1
+//@fld Q_f__lockObject
 jsv_JcDbInitInfo: [1] JV;
 jsd_JcDbInitInfo :: () {
 }
 jci_JcDbInitInfo: bool;
+jcf_JcDbInitInfo: bool;
 jdc_JcDbInitInfo: *JDesc;
 jdesc_JcDbInitInfo :: () -> *JDesc {
     if jdc_JcDbInitInfo return jdc_JcDbInitInfo;
     d := jr_desc_new("JcDbInitInfo", "org.allbinary.business.init.db", "class", jhas_JcDbInitInfo, jdisp_JcDbInitInfo, jr_no_new_instance);
     jdc_JcDbInitInfo = d;
     jr_set_super(d, jdesc_JcDbConnectionInfo());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_link(d);
     return d;
 }
@@ -42,12 +45,25 @@ jdisp_JcDbInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDbInitInfo_m_jclinit_0 :: () -> JV {
+jcb_JcDbInitInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDbConnectionInfo_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDbInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcDbInitInfo {
+        jr_init_failed(jdesc_JcDbInitInfo());
+        return JNULL;
+    }
     if !jci_JcDbInitInfo {
         jci_JcDbInitInfo = true;
-        jt1 = s_JcDbConnectionInfo_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDbInitInfo();
+        if jxp {
+            jcf_JcDbInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -70,6 +86,10 @@ i_JcDbInitInfo_m_jinit__JcDbInitInfo_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1: JV;
     jt1 = i_JcDbConnectionInfo_m_jinit__JcDbConnectionInfo_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     return JNULL;
 }
 i_JcDbInitInfo_m_jm__getUrl_0 :: (jthis: JV) -> JV {
@@ -89,13 +109,22 @@ i_JcDbInitInfo_m_jm__getUrl_0 :: (jthis: JV) -> JV {
     return v_l__url;
 }
 i_JcDbInitInfo_m_jm__write_0 :: (jthis: JV) -> JV {
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 i_JcDbInitInfo_m_jm__load_0 :: (jthis: JV) -> JV {
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 i_JcDbInitInfo_m_jm__setHasRead_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__value: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 

@@ -8,6 +8,7 @@ jsd_JcNullThread :: () {
     jsv_JcNullThread[0] = JNULL;
 }
 jci_JcNullThread: bool;
+jcf_JcNullThread: bool;
 jdc_JcNullThread: *JDesc;
 jdesc_JcNullThread :: () -> *JDesc {
     if jdc_JcNullThread return jdc_JcNullThread;
@@ -35,19 +36,32 @@ jdisp_JcNullThread :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullThread_m_jclinit_0 :: () -> JV {
+jcb_JcNullThread :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcNullRunnable_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt3 = jr_getf(jt2, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jt4 = s_JcThread_m_jnew_2(jt1, jt3);
+    if jxp return JNULL;
+    jsv_JcNullThread[X_JcNullThread_f_NULL__THREAD] = jt4;
+    return JNULL;
+}
+s_JcNullThread_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullThread {
+        jr_init_failed(jdesc_JcNullThread());
+        return JNULL;
+    }
     if !jci_JcNullThread {
         jci_JcNullThread = true;
-        jt1 = s_JcNullRunnable_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt3 = jr_getf(jt2, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jt4 = s_JcThread_m_jnew_2(jt1, jt3);
-        if jxp return JNULL;
-        jsv_JcNullThread[X_JcNullThread_f_NULL__THREAD] = jt4;
+        jcb_JcNullThread();
+        if jxp {
+            jcf_JcNullThread = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

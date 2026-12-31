@@ -9,6 +9,7 @@ jsv_JcMinMaxIntConstraintInterface: [1] JV;
 jsd_JcMinMaxIntConstraintInterface :: () {
 }
 jci_JcMinMaxIntConstraintInterface: bool;
+jcf_JcMinMaxIntConstraintInterface: bool;
 jdc_JcMinMaxIntConstraintInterface: *JDesc;
 jdesc_JcMinMaxIntConstraintInterface :: () -> *JDesc {
     if jdc_JcMinMaxIntConstraintInterface return jdc_JcMinMaxIntConstraintInterface;
@@ -39,9 +40,22 @@ jdisp_JcMinMaxIntConstraintInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMinMaxIntConstraintInterface :: () -> JV {
+    return JNULL;
+}
 s_JcMinMaxIntConstraintInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcMinMaxIntConstraintInterface {
+        jr_init_failed(jdesc_JcMinMaxIntConstraintInterface());
+        return JNULL;
+    }
     if !jci_JcMinMaxIntConstraintInterface {
         jci_JcMinMaxIntConstraintInterface = true;
+        jcb_JcMinMaxIntConstraintInterface();
+        if jxp {
+            jcf_JcMinMaxIntConstraintInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

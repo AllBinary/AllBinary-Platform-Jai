@@ -7,6 +7,7 @@ jsv_JcScrollOverImmediateAI: [1] JV;
 jsd_JcScrollOverImmediateAI :: () {
 }
 jci_JcScrollOverImmediateAI: bool;
+jcf_JcScrollOverImmediateAI: bool;
 jdc_JcScrollOverImmediateAI: *JDesc;
 jdesc_JcScrollOverImmediateAI :: () -> *JDesc {
     if jdc_JcScrollOverImmediateAI return jdc_JcScrollOverImmediateAI;
@@ -33,12 +34,25 @@ jdisp_JcScrollOverImmediateAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollOverImmediateAI_m_jclinit_0 :: () -> JV {
+jcb_JcScrollOverImmediateAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollOverImmediateAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollOverImmediateAI {
+        jr_init_failed(jdesc_JcScrollOverImmediateAI());
+        return JNULL;
+    }
     if !jci_JcScrollOverImmediateAI {
         jci_JcScrollOverImmediateAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollOverImmediateAI();
+        if jxp {
+            jcf_JcScrollOverImmediateAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -19,6 +19,7 @@ jsd_JcAddFileValidationView :: () {
     jsv_JcAddFileValidationView[1] = JNULL;
 }
 jci_JcAddFileValidationView: bool;
+jcf_JcAddFileValidationView: bool;
 jdc_JcAddFileValidationView: *JDesc;
 jdesc_JcAddFileValidationView :: () -> *JDesc {
     if jdc_JcAddFileValidationView return jdc_JcAddFileValidationView;
@@ -60,24 +61,37 @@ jdisp_JcAddFileValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAddFileValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcAddFileValidationView :: () -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
+    jt1 = s_JcInventoryItemView_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcAddFileValidationView[X_JcAddFileValidationView_f_ADDPRODUCT] = jr_s("Add Product");
+    jt1 = s_JcCommonLabels_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NEXT);
+    if jxp return JNULL;
+    jt3 = jr_str(jt2);
+    if jxp return JNULL;
+    jt4 = jr_str(jr_s(" Step"));
+    if jxp return JNULL;
+    jt5 = jr_cat(jt3, jt4);
+    if jxp return JNULL;
+    jsv_JcAddFileValidationView[X_JcAddFileValidationView_f_NEXTSTEP] = jt5;
+    return JNULL;
+}
+s_JcAddFileValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcAddFileValidationView {
+        jr_init_failed(jdesc_JcAddFileValidationView());
+        return JNULL;
+    }
     if !jci_JcAddFileValidationView {
         jci_JcAddFileValidationView = true;
-        jt1 = s_JcInventoryItemView_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcAddFileValidationView[X_JcAddFileValidationView_f_ADDPRODUCT] = jr_s("Add Product");
-        jt1 = s_JcCommonLabels_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NEXT);
-        if jxp return JNULL;
-        jt3 = jr_str(jt2);
-        if jxp return JNULL;
-        jt4 = jr_str(jr_s(" Step"));
-        if jxp return JNULL;
-        jt5 = jr_cat(jt3, jt4);
-        if jxp return JNULL;
-        jsv_JcAddFileValidationView[X_JcAddFileValidationView_f_NEXTSTEP] = jt5;
+        jcb_JcAddFileValidationView();
+        if jxp {
+            jcf_JcAddFileValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

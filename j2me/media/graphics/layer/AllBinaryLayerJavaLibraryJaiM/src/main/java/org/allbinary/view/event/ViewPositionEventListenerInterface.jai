@@ -6,6 +6,7 @@ jsv_JcViewPositionEventListenerInterface: [1] JV;
 jsd_JcViewPositionEventListenerInterface :: () {
 }
 jci_JcViewPositionEventListenerInterface: bool;
+jcf_JcViewPositionEventListenerInterface: bool;
 jdc_JcViewPositionEventListenerInterface: *JDesc;
 jdesc_JcViewPositionEventListenerInterface :: () -> *JDesc {
     if jdc_JcViewPositionEventListenerInterface return jdc_JcViewPositionEventListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcViewPositionEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcViewPositionEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcViewPositionEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewPositionEventListenerInterface {
+        jr_init_failed(jdesc_JcViewPositionEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcViewPositionEventListenerInterface {
         jci_JcViewPositionEventListenerInterface = true;
+        jcb_JcViewPositionEventListenerInterface();
+        if jxp {
+            jcf_JcViewPositionEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

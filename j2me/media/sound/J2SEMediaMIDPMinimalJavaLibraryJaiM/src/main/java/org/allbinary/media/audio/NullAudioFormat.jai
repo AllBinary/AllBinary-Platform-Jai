@@ -8,6 +8,7 @@ jsd_JcNullAudioFormat :: () {
     jsv_JcNullAudioFormat[0] = JNULL;
 }
 jci_JcNullAudioFormat: bool;
+jcf_JcNullAudioFormat: bool;
 jdc_JcNullAudioFormat: *JDesc;
 jdesc_JcNullAudioFormat :: () -> *JDesc {
     if jdc_JcNullAudioFormat return jdc_JcNullAudioFormat;
@@ -35,18 +36,29 @@ jdisp_JcNullAudioFormat :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNullAudioFormat :: () -> JV {
+    jt1, jt2: JV;
+    jss_JcAudioFormat__Encoding();
+    if jxp return JNULL;
+    jt1 = jsv_JcAudioFormat__Encoding[X_JcAudioFormat__Encoding_f_PCM__UNSIGNED];
+    jt2 = s_JcAudioFormat_m_jnew_7(jt1, jD(0.0), jI(0), jI(0), jI(0), jD(0.0), jB(false));
+    if jxp return JNULL;
+    jsv_JcNullAudioFormat[X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT] = jt2;
+    return JNULL;
+}
 s_JcNullAudioFormat_m_jclinit_0 :: () -> JV {
-    jt1, jt2, jt3: JV;
+    if jcf_JcNullAudioFormat {
+        jr_init_failed(jdesc_JcNullAudioFormat());
+        return JNULL;
+    }
     if !jci_JcNullAudioFormat {
         jci_JcNullAudioFormat = true;
-        jss_JcAudioFormat();
-        if jxp return JNULL;
-        jt1 = jsv_JcAudioFormat[X_JcAudioFormat_f_Encoding];
-        jt2 = jr_getf(jt1, Q_f__PCM__UNSIGNED);
-        if jxp return JNULL;
-        jt3 = s_JcAudioFormat_m_jnew_7(jt2, jD(0.0), jI(0), jI(0), jI(0), jD(0.0), jB(false));
-        if jxp return JNULL;
-        jsv_JcNullAudioFormat[X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT] = jt3;
+        jcb_JcNullAudioFormat();
+        if jxp {
+            jcf_JcNullAudioFormat = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

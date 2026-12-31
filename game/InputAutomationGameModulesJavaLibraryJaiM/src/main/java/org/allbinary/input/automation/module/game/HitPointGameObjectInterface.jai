@@ -8,6 +8,7 @@ jsv_JcHitPointGameObjectInterface: [1] JV;
 jsd_JcHitPointGameObjectInterface :: () {
 }
 jci_JcHitPointGameObjectInterface: bool;
+jcf_JcHitPointGameObjectInterface: bool;
 jdc_JcHitPointGameObjectInterface: *JDesc;
 jdesc_JcHitPointGameObjectInterface :: () -> *JDesc {
     if jdc_JcHitPointGameObjectInterface return jdc_JcHitPointGameObjectInterface;
@@ -37,9 +38,22 @@ jdisp_JcHitPointGameObjectInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHitPointGameObjectInterface :: () -> JV {
+    return JNULL;
+}
 s_JcHitPointGameObjectInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcHitPointGameObjectInterface {
+        jr_init_failed(jdesc_JcHitPointGameObjectInterface());
+        return JNULL;
+    }
     if !jci_JcHitPointGameObjectInterface {
         jci_JcHitPointGameObjectInterface = true;
+        jcb_JcHitPointGameObjectInterface();
+        if jxp {
+            jcf_JcHitPointGameObjectInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

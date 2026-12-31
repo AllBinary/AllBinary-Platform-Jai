@@ -13,12 +13,15 @@
 //@fld Q_f__commonStrings
 //@fld Q_f__readerFileTypesHashMap
 //@fld Q_f__writerFileTypesHashMap
-jsv_JcUploadMediaSingleton: [1] JV;
-X_JcUploadMediaSingleton_f_uploadMedia :: 0;
+jsv_JcUploadMediaSingleton: [2] JV;
+X_JcUploadMediaSingleton_f_CLASS__LOCK__OBJECT :: 0;
+X_JcUploadMediaSingleton_f_uploadMedia :: 1;
 jsd_JcUploadMediaSingleton :: () {
     jsv_JcUploadMediaSingleton[0] = JNULL;
+    jsv_JcUploadMediaSingleton[1] = JNULL;
 }
 jci_JcUploadMediaSingleton: bool;
+jcf_JcUploadMediaSingleton: bool;
 jdc_JcUploadMediaSingleton: *JDesc;
 jdesc_JcUploadMediaSingleton :: () -> *JDesc {
     if jdc_JcUploadMediaSingleton return jdc_JcUploadMediaSingleton;
@@ -64,9 +67,26 @@ jdisp_JcUploadMediaSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUploadMediaSingleton :: () -> JV {
+    jt1: JV;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUploadMediaSingleton[X_JcUploadMediaSingleton_f_CLASS__LOCK__OBJECT] = jt1;
+    return JNULL;
+}
 s_JcUploadMediaSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcUploadMediaSingleton {
+        jr_init_failed(jdesc_JcUploadMediaSingleton());
+        return JNULL;
+    }
     if !jci_JcUploadMediaSingleton {
         jci_JcUploadMediaSingleton = true;
+        jcb_JcUploadMediaSingleton();
+        if jxp {
+            jcf_JcUploadMediaSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -247,6 +267,7 @@ s_JcUploadMediaSingleton_m_jm__getInstance_0 :: () -> JV {
     jt1: JV;
     s_JcUploadMediaSingleton_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcUploadMediaSingleton[X_JcUploadMediaSingleton_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcUploadMediaSingleton[X_JcUploadMediaSingleton_f_uploadMedia];
     if jr_jeq(jt1, JNULL) {
         jt1 = s_JcUploadMediaSingleton_m_jnew_0();

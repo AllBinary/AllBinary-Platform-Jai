@@ -8,6 +8,7 @@ jsd_JcWaypointEventHandlerFactory :: () {
     jsv_JcWaypointEventHandlerFactory[0] = JNULL;
 }
 jci_JcWaypointEventHandlerFactory: bool;
+jcf_JcWaypointEventHandlerFactory: bool;
 jdc_JcWaypointEventHandlerFactory: *JDesc;
 jdesc_JcWaypointEventHandlerFactory :: () -> *JDesc {
     if jdc_JcWaypointEventHandlerFactory return jdc_JcWaypointEventHandlerFactory;
@@ -35,32 +36,45 @@ jdisp_JcWaypointEventHandlerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypointEventHandlerFactory_m_jclinit_0 :: () -> JV {
+jcb_JcWaypointEventHandlerFactory :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11: JV;
+    jt1 = s_JcWaypointEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jt2 = s_JcWaypointEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jt3 = s_JcWaypointEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jt4 = s_JcWaypointEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jt5 = s_JcWaypointEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jt6 = s_JcWaypointEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jt7 = s_JcWaypointEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jt8 = s_JcWaypointEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jt9 = s_JcWaypointEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jt10 = s_JcWaypointEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jt11 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10]);
+    jsv_JcWaypointEventHandlerFactory[X_JcWaypointEventHandlerFactory_f_eventHandlerArray] = jt11;
+    return JNULL;
+}
+s_JcWaypointEventHandlerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointEventHandlerFactory {
+        jr_init_failed(jdesc_JcWaypointEventHandlerFactory());
+        return JNULL;
+    }
     if !jci_JcWaypointEventHandlerFactory {
         jci_JcWaypointEventHandlerFactory = true;
-        jt1 = s_JcWaypointEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jt2 = s_JcWaypointEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jt3 = s_JcWaypointEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jt4 = s_JcWaypointEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jt5 = s_JcWaypointEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jt6 = s_JcWaypointEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jt7 = s_JcWaypointEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jt8 = s_JcWaypointEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jt9 = s_JcWaypointEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jt10 = s_JcWaypointEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jt11 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10]);
-        jsv_JcWaypointEventHandlerFactory[X_JcWaypointEventHandlerFactory_f_eventHandlerArray] = jt11;
+        jcb_JcWaypointEventHandlerFactory();
+        if jxp {
+            jcf_JcWaypointEventHandlerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

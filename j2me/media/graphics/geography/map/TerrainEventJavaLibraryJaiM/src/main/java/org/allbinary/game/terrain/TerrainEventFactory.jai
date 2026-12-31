@@ -7,6 +7,7 @@ jsv_JcTerrainEventFactory: [1] JV;
 jsd_JcTerrainEventFactory :: () {
 }
 jci_JcTerrainEventFactory: bool;
+jcf_JcTerrainEventFactory: bool;
 jdc_JcTerrainEventFactory: *JDesc;
 jdesc_JcTerrainEventFactory :: () -> *JDesc {
     if jdc_JcTerrainEventFactory return jdc_JcTerrainEventFactory;
@@ -37,9 +38,22 @@ jdisp_JcTerrainEventFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTerrainEventFactory :: () -> JV {
+    return JNULL;
+}
 s_JcTerrainEventFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTerrainEventFactory {
+        jr_init_failed(jdesc_JcTerrainEventFactory());
+        return JNULL;
+    }
     if !jci_JcTerrainEventFactory {
         jci_JcTerrainEventFactory = true;
+        jcb_JcTerrainEventFactory();
+        if jxp {
+            jcf_JcTerrainEventFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

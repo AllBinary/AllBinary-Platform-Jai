@@ -12,6 +12,7 @@ jsd_JcArtificialIntelligence :: () {
     jsv_JcArtificialIntelligence[1] = JNULL;
 }
 jci_JcArtificialIntelligence: bool;
+jcf_JcArtificialIntelligence: bool;
 jdc_JcArtificialIntelligence: *JDesc;
 jdesc_JcArtificialIntelligence :: () -> *JDesc {
     if jdc_JcArtificialIntelligence return jdc_JcArtificialIntelligence;
@@ -44,14 +45,27 @@ jdisp_JcArtificialIntelligence :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcArtificialIntelligence_m_jclinit_0 :: () -> JV {
+jcb_JcArtificialIntelligence :: () -> JV {
     jt1: JV;
+    jsv_JcArtificialIntelligence[X_JcArtificialIntelligence_f_AI__ID] = jI(2);
+    jt1 = s_JcArtificialIntelligence_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcArtificialIntelligence[X_JcArtificialIntelligence_f_instance] = jt1;
+    return JNULL;
+}
+s_JcArtificialIntelligence_m_jclinit_0 :: () -> JV {
+    if jcf_JcArtificialIntelligence {
+        jr_init_failed(jdesc_JcArtificialIntelligence());
+        return JNULL;
+    }
     if !jci_JcArtificialIntelligence {
         jci_JcArtificialIntelligence = true;
-        jsv_JcArtificialIntelligence[X_JcArtificialIntelligence_f_AI__ID] = jI(2);
-        jt1 = s_JcArtificialIntelligence_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcArtificialIntelligence[X_JcArtificialIntelligence_f_instance] = jt1;
+        jcb_JcArtificialIntelligence();
+        if jxp {
+            jcf_JcArtificialIntelligence = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

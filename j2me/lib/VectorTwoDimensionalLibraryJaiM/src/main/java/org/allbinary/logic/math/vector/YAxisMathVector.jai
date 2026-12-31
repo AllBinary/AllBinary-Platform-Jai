@@ -8,6 +8,7 @@ jsv_JcYAxisMathVector: [1] JV;
 jsd_JcYAxisMathVector :: () {
 }
 jci_JcYAxisMathVector: bool;
+jcf_JcYAxisMathVector: bool;
 jdc_JcYAxisMathVector: *JDesc;
 jdesc_JcYAxisMathVector :: () -> *JDesc {
     if jdc_JcYAxisMathVector return jdc_JcYAxisMathVector;
@@ -36,12 +37,25 @@ jdisp_JcYAxisMathVector :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcYAxisMathVector_m_jclinit_0 :: () -> JV {
+jcb_JcYAxisMathVector :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMathVector_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcYAxisMathVector_m_jclinit_0 :: () -> JV {
+    if jcf_JcYAxisMathVector {
+        jr_init_failed(jdesc_JcYAxisMathVector());
+        return JNULL;
+    }
     if !jci_JcYAxisMathVector {
         jci_JcYAxisMathVector = true;
-        jt1 = s_JcMathVector_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcYAxisMathVector();
+        if jxp {
+            jcf_JcYAxisMathVector = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

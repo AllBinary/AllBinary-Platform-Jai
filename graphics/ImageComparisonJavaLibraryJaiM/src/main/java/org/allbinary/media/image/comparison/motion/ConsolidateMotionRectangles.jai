@@ -11,6 +11,7 @@ jsd_JcConsolidateMotionRectangles :: () {
     jsv_JcConsolidateMotionRectangles[0] = JNULL;
 }
 jci_JcConsolidateMotionRectangles: bool;
+jcf_JcConsolidateMotionRectangles: bool;
 jdc_JcConsolidateMotionRectangles: *JDesc;
 jdesc_JcConsolidateMotionRectangles :: () -> *JDesc {
     if jdc_JcConsolidateMotionRectangles return jdc_JcConsolidateMotionRectangles;
@@ -40,13 +41,26 @@ jdisp_JcConsolidateMotionRectangles :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcConsolidateMotionRectangles_m_jclinit_0 :: () -> JV {
+jcb_JcConsolidateMotionRectangles :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMotionRectangles_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcConsolidateMotionRectangles[X_JcConsolidateMotionRectangles_f_NAME] = jr_s("consolidatedMotionRectangles_");
+    return JNULL;
+}
+s_JcConsolidateMotionRectangles_m_jclinit_0 :: () -> JV {
+    if jcf_JcConsolidateMotionRectangles {
+        jr_init_failed(jdesc_JcConsolidateMotionRectangles());
+        return JNULL;
+    }
     if !jci_JcConsolidateMotionRectangles {
         jci_JcConsolidateMotionRectangles = true;
-        jt1 = s_JcMotionRectangles_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcConsolidateMotionRectangles[X_JcConsolidateMotionRectangles_f_NAME] = jr_s("consolidatedMotionRectangles_");
+        jcb_JcConsolidateMotionRectangles();
+        if jxp {
+            jcf_JcConsolidateMotionRectangles = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

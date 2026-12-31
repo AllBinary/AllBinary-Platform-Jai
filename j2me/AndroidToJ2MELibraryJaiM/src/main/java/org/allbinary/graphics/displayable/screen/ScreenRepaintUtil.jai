@@ -6,6 +6,7 @@ jsv_JcScreenRepaintUtil: [1] JV;
 jsd_JcScreenRepaintUtil :: () {
 }
 jci_JcScreenRepaintUtil: bool;
+jcf_JcScreenRepaintUtil: bool;
 jdc_JcScreenRepaintUtil: *JDesc;
 jdesc_JcScreenRepaintUtil :: () -> *JDesc {
     if jdc_JcScreenRepaintUtil return jdc_JcScreenRepaintUtil;
@@ -33,9 +34,22 @@ jdisp_JcScreenRepaintUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcScreenRepaintUtil :: () -> JV {
+    return JNULL;
+}
 s_JcScreenRepaintUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcScreenRepaintUtil {
+        jr_init_failed(jdesc_JcScreenRepaintUtil());
+        return JNULL;
+    }
     if !jci_JcScreenRepaintUtil {
         jci_JcScreenRepaintUtil = true;
+        jcb_JcScreenRepaintUtil();
+        if jxp {
+            jcf_JcScreenRepaintUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

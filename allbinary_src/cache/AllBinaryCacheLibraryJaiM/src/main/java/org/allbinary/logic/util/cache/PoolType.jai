@@ -9,6 +9,7 @@ jsv_JcPoolType: [1] JV;
 jsd_JcPoolType :: () {
 }
 jci_JcPoolType: bool;
+jcf_JcPoolType: bool;
 jdc_JcPoolType: *JDesc;
 jdesc_JcPoolType :: () -> *JDesc {
     if jdc_JcPoolType return jdc_JcPoolType;
@@ -38,9 +39,22 @@ jdisp_JcPoolType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPoolType :: () -> JV {
+    return JNULL;
+}
 s_JcPoolType_m_jclinit_0 :: () -> JV {
+    if jcf_JcPoolType {
+        jr_init_failed(jdesc_JcPoolType());
+        return JNULL;
+    }
     if !jci_JcPoolType {
         jci_JcPoolType = true;
+        jcb_JcPoolType();
+        if jxp {
+            jcf_JcPoolType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

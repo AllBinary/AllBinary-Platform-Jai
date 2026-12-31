@@ -21,6 +21,7 @@
 //@sel Z_jm__start_0
 //@sel Z_jm__stop_0
 //@sel Z_jm__setVolume_2
+//@fld Q_f__lockObject
 //@fld Q_f__commonStrings
 //@fld Q_f__listenersList
 //@fld Q_f__stateP
@@ -31,6 +32,7 @@ jsd_JcBasicPlayer :: () {
     jsv_JcBasicPlayer[0] = JNULL;
 }
 jci_JcBasicPlayer: bool;
+jcf_JcBasicPlayer: bool;
 jdc_JcBasicPlayer: *JDesc;
 jdesc_JcBasicPlayer :: () -> *JDesc {
     if jdc_JcBasicPlayer return jdc_JcBasicPlayer;
@@ -39,6 +41,7 @@ jdesc_JcBasicPlayer :: () -> *JDesc {
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcPlayer");
     jr_add_interface_name(d, "JcControllable2");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__listenersList, JNULL);
     jr_add_slot(d, Q_f__stateP, jI(0));
@@ -102,10 +105,23 @@ jdisp_JcBasicPlayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicPlayer :: () -> JV {
+    jsv_JcBasicPlayer[X_JcBasicPlayer_f_CONTROL__TYPE] = jr_s("ToneControl");
+    return JNULL;
+}
 s_JcBasicPlayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicPlayer {
+        jr_init_failed(jdesc_JcBasicPlayer());
+        return JNULL;
+    }
     if !jci_JcBasicPlayer {
         jci_JcBasicPlayer = true;
-        jsv_JcBasicPlayer[X_JcBasicPlayer_f_CONTROL__TYPE] = jr_s("ToneControl");
+        jcb_JcBasicPlayer();
+        if jxp {
+            jcf_JcBasicPlayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -123,6 +139,10 @@ s_JcBasicPlayer_m_jnew_0 :: () -> JV {
 i_JcBasicPlayer_m_jinit__JcBasicPlayer_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcCommonStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -168,6 +188,8 @@ i_JcBasicPlayer_m_jm__close_0 :: (jthis: JV) -> JV {
 i_JcBasicPlayer_m_jm__addPlayerListener_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__playerListener: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__listenersList);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__contains_1, JV.[v_l__playerListener]);
@@ -197,6 +219,9 @@ i_JcBasicPlayer_m_jm__getState_0 :: (jthis: JV) -> JV {
 }
 i_JcBasicPlayer_m_jm__setState_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__state: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__stateP, v_l__state);
     if jxp return JNULL;
     return JNULL;
@@ -218,6 +243,9 @@ i_JcBasicPlayer_m_jm__realize_0 :: (jthis: JV) -> JV {
 }
 i_JcBasicPlayer_m_jm__setLoopCount_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__count: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__loopCountP, v_l__count);
     if jxp return JNULL;
     return JNULL;
@@ -230,10 +258,15 @@ i_JcBasicPlayer_m_jm__getLoopCount_0 :: (jthis: JV) -> JV {
 }
 i_JcBasicPlayer_m_jm__setMediaTime_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__now: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return jI(0);
 }
 i_JcBasicPlayer_m_jm__start_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jss_JcPlayer();
     if jxp return JNULL;
     jt1 = jsv_JcPlayer[X_JcPlayer_f_STARTED];
@@ -243,6 +276,8 @@ i_JcBasicPlayer_m_jm__start_0 :: (jthis: JV) -> JV {
 }
 i_JcBasicPlayer_m_jm__stop_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jss_JcPlayer();
     if jxp return JNULL;
     jt1 = jsv_JcPlayer[X_JcPlayer_f_PREFETCHED];

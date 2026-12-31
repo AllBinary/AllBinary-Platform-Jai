@@ -23,6 +23,7 @@ jsv_JcLayerManager: [1] JV;
 jsd_JcLayerManager :: () {
 }
 jci_JcLayerManager: bool;
+jcf_JcLayerManager: bool;
 jdc_JcLayerManager: *JDesc;
 jdesc_JcLayerManager :: () -> *JDesc {
     if jdc_JcLayerManager return jdc_JcLayerManager;
@@ -74,9 +75,22 @@ jdisp_JcLayerManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerManager :: () -> JV {
+    return JNULL;
+}
 s_JcLayerManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerManager {
+        jr_init_failed(jdesc_JcLayerManager());
+        return JNULL;
+    }
     if !jci_JcLayerManager {
         jci_JcLayerManager = true;
+        jcb_JcLayerManager();
+        if jxp {
+            jcf_JcLayerManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

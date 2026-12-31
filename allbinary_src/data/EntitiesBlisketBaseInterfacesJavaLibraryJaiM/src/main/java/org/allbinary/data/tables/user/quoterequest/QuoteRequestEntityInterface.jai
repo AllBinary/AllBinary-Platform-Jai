@@ -10,6 +10,7 @@ jsv_JcQuoteRequestEntityInterface: [1] JV;
 jsd_JcQuoteRequestEntityInterface :: () {
 }
 jci_JcQuoteRequestEntityInterface: bool;
+jcf_JcQuoteRequestEntityInterface: bool;
 jdc_JcQuoteRequestEntityInterface: *JDesc;
 jdesc_JcQuoteRequestEntityInterface :: () -> *JDesc {
     if jdc_JcQuoteRequestEntityInterface return jdc_JcQuoteRequestEntityInterface;
@@ -43,9 +44,22 @@ jdisp_JcQuoteRequestEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcQuoteRequestEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcQuoteRequestEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcQuoteRequestEntityInterface {
+        jr_init_failed(jdesc_JcQuoteRequestEntityInterface());
+        return JNULL;
+    }
     if !jci_JcQuoteRequestEntityInterface {
         jci_JcQuoteRequestEntityInterface = true;
+        jcb_JcQuoteRequestEntityInterface();
+        if jxp {
+            jcf_JcQuoteRequestEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

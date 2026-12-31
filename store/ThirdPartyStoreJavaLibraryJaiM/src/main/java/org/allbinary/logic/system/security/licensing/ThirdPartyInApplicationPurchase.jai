@@ -19,6 +19,7 @@ jsv_JcThirdPartyInApplicationPurchase: [1] JV;
 jsd_JcThirdPartyInApplicationPurchase :: () {
 }
 jci_JcThirdPartyInApplicationPurchase: bool;
+jcf_JcThirdPartyInApplicationPurchase: bool;
 jdc_JcThirdPartyInApplicationPurchase: *JDesc;
 jdesc_JcThirdPartyInApplicationPurchase :: () -> *JDesc {
     if jdc_JcThirdPartyInApplicationPurchase return jdc_JcThirdPartyInApplicationPurchase;
@@ -73,9 +74,22 @@ jdisp_JcThirdPartyInApplicationPurchase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcThirdPartyInApplicationPurchase :: () -> JV {
+    return JNULL;
+}
 s_JcThirdPartyInApplicationPurchase_m_jclinit_0 :: () -> JV {
+    if jcf_JcThirdPartyInApplicationPurchase {
+        jr_init_failed(jdesc_JcThirdPartyInApplicationPurchase());
+        return JNULL;
+    }
     if !jci_JcThirdPartyInApplicationPurchase {
         jci_JcThirdPartyInApplicationPurchase = true;
+        jcb_JcThirdPartyInApplicationPurchase();
+        if jxp {
+            jcf_JcThirdPartyInApplicationPurchase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

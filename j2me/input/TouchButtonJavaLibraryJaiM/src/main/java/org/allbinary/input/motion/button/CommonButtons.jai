@@ -11,6 +11,7 @@ jsd_JcCommonButtons :: () {
     jsv_JcCommonButtons[0] = JNULL;
 }
 jci_JcCommonButtons: bool;
+jcf_JcCommonButtons: bool;
 jdc_JcCommonButtons: *JDesc;
 jdesc_JcCommonButtons :: () -> *JDesc {
     if jdc_JcCommonButtons return jdc_JcCommonButtons;
@@ -41,13 +42,26 @@ jdisp_JcCommonButtons :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommonButtons_m_jclinit_0 :: () -> JV {
+jcb_JcCommonButtons :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommonButtons_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCommonButtons[X_JcCommonButtons_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCommonButtons_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommonButtons {
+        jr_init_failed(jdesc_JcCommonButtons());
+        return JNULL;
+    }
     if !jci_JcCommonButtons {
         jci_JcCommonButtons = true;
-        jt1 = s_JcCommonButtons_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCommonButtons[X_JcCommonButtons_f_instance] = jt1;
+        jcb_JcCommonButtons();
+        if jxp {
+            jcf_JcCommonButtons = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

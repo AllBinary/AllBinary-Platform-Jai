@@ -7,6 +7,7 @@ jsv_JcBasicRandomAIFactory: [1] JV;
 jsd_JcBasicRandomAIFactory :: () {
 }
 jci_JcBasicRandomAIFactory: bool;
+jcf_JcBasicRandomAIFactory: bool;
 jdc_JcBasicRandomAIFactory: *JDesc;
 jdesc_JcBasicRandomAIFactory :: () -> *JDesc {
     if jdc_JcBasicRandomAIFactory return jdc_JcBasicRandomAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcBasicRandomAIFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicRandomAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcBasicRandomAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicRandomAIFactory {
+        jr_init_failed(jdesc_JcBasicRandomAIFactory());
+        return JNULL;
+    }
     if !jci_JcBasicRandomAIFactory {
         jci_JcBasicRandomAIFactory = true;
+        jcb_JcBasicRandomAIFactory();
+        if jxp {
+            jcf_JcBasicRandomAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

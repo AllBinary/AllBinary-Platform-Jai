@@ -10,6 +10,7 @@ jsd_JcCamelCaseUtil :: () {
     jsv_JcCamelCaseUtil[0] = JNULL;
 }
 jci_JcCamelCaseUtil: bool;
+jcf_JcCamelCaseUtil: bool;
 jdc_JcCamelCaseUtil: *JDesc;
 jdesc_JcCamelCaseUtil :: () -> *JDesc {
     if jdc_JcCamelCaseUtil return jdc_JcCamelCaseUtil;
@@ -40,13 +41,26 @@ jdisp_JcCamelCaseUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCamelCaseUtil_m_jclinit_0 :: () -> JV {
+jcb_JcCamelCaseUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCamelCaseUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCamelCaseUtil[X_JcCamelCaseUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCamelCaseUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcCamelCaseUtil {
+        jr_init_failed(jdesc_JcCamelCaseUtil());
+        return JNULL;
+    }
     if !jci_JcCamelCaseUtil {
         jci_JcCamelCaseUtil = true;
-        jt1 = s_JcCamelCaseUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCamelCaseUtil[X_JcCamelCaseUtil_f_instance] = jt1;
+        jcb_JcCamelCaseUtil();
+        if jxp {
+            jcf_JcCamelCaseUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

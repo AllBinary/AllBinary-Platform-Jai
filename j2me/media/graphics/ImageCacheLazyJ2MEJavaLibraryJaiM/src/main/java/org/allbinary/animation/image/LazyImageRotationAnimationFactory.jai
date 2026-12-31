@@ -11,6 +11,7 @@ jsv_JcLazyImageRotationAnimationFactory: [1] JV;
 jsd_JcLazyImageRotationAnimationFactory :: () {
 }
 jci_JcLazyImageRotationAnimationFactory: bool;
+jcf_JcLazyImageRotationAnimationFactory: bool;
 jdc_JcLazyImageRotationAnimationFactory: *JDesc;
 jdesc_JcLazyImageRotationAnimationFactory :: () -> *JDesc {
     if jdc_JcLazyImageRotationAnimationFactory return jdc_JcLazyImageRotationAnimationFactory;
@@ -43,9 +44,22 @@ jdisp_JcLazyImageRotationAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLazyImageRotationAnimationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcLazyImageRotationAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLazyImageRotationAnimationFactory {
+        jr_init_failed(jdesc_JcLazyImageRotationAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcLazyImageRotationAnimationFactory {
         jci_JcLazyImageRotationAnimationFactory = true;
+        jcb_JcLazyImageRotationAnimationFactory();
+        if jxp {
+            jcf_JcLazyImageRotationAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcIntermissionEnableListenerInterface: [1] JV;
 jsd_JcIntermissionEnableListenerInterface :: () {
 }
 jci_JcIntermissionEnableListenerInterface: bool;
+jcf_JcIntermissionEnableListenerInterface: bool;
 jdc_JcIntermissionEnableListenerInterface: *JDesc;
 jdesc_JcIntermissionEnableListenerInterface :: () -> *JDesc {
     if jdc_JcIntermissionEnableListenerInterface return jdc_JcIntermissionEnableListenerInterface;
@@ -30,9 +31,22 @@ jdisp_JcIntermissionEnableListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcIntermissionEnableListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcIntermissionEnableListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcIntermissionEnableListenerInterface {
+        jr_init_failed(jdesc_JcIntermissionEnableListenerInterface());
+        return JNULL;
+    }
     if !jci_JcIntermissionEnableListenerInterface {
         jci_JcIntermissionEnableListenerInterface = true;
+        jcb_JcIntermissionEnableListenerInterface();
+        if jxp {
+            jcf_JcIntermissionEnableListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

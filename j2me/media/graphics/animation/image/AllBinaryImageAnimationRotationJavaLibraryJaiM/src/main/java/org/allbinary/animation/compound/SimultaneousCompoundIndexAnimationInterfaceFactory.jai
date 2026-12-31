@@ -12,6 +12,7 @@ jsv_JcSimultaneousCompoundIndexAnimationInterfaceFactory: [1] JV;
 jsd_JcSimultaneousCompoundIndexAnimationInterfaceFactory :: () {
 }
 jci_JcSimultaneousCompoundIndexAnimationInterfaceFactory: bool;
+jcf_JcSimultaneousCompoundIndexAnimationInterfaceFactory: bool;
 jdc_JcSimultaneousCompoundIndexAnimationInterfaceFactory: *JDesc;
 jdesc_JcSimultaneousCompoundIndexAnimationInterfaceFactory :: () -> *JDesc {
     if jdc_JcSimultaneousCompoundIndexAnimationInterfaceFactory return jdc_JcSimultaneousCompoundIndexAnimationInterfaceFactory;
@@ -47,9 +48,22 @@ jdisp_JcSimultaneousCompoundIndexAnimationInterfaceFactory :: (s: s32, jthis: JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSimultaneousCompoundIndexAnimationInterfaceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcSimultaneousCompoundIndexAnimationInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimultaneousCompoundIndexAnimationInterfaceFactory {
+        jr_init_failed(jdesc_JcSimultaneousCompoundIndexAnimationInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcSimultaneousCompoundIndexAnimationInterfaceFactory {
         jci_JcSimultaneousCompoundIndexAnimationInterfaceFactory = true;
+        jcb_JcSimultaneousCompoundIndexAnimationInterfaceFactory();
+        if jxp {
+            jcf_JcSimultaneousCompoundIndexAnimationInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcRectangleCollisionUtil :: () {
     jsv_JcRectangleCollisionUtil[0] = JNULL;
 }
 jci_JcRectangleCollisionUtil: bool;
+jcf_JcRectangleCollisionUtil: bool;
 jdc_JcRectangleCollisionUtil: *JDesc;
 jdesc_JcRectangleCollisionUtil :: () -> *JDesc {
     if jdc_JcRectangleCollisionUtil return jdc_JcRectangleCollisionUtil;
@@ -41,13 +42,26 @@ jdisp_JcRectangleCollisionUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRectangleCollisionUtil_m_jclinit_0 :: () -> JV {
+jcb_JcRectangleCollisionUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRectangleCollisionUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRectangleCollisionUtil[X_JcRectangleCollisionUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcRectangleCollisionUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcRectangleCollisionUtil {
+        jr_init_failed(jdesc_JcRectangleCollisionUtil());
+        return JNULL;
+    }
     if !jci_JcRectangleCollisionUtil {
         jci_JcRectangleCollisionUtil = true;
-        jt1 = s_JcRectangleCollisionUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRectangleCollisionUtil[X_JcRectangleCollisionUtil_f_instance] = jt1;
+        jcb_JcRectangleCollisionUtil();
+        if jxp {
+            jcf_JcRectangleCollisionUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -22,6 +22,7 @@ jsv_JcSpecialItemsRequestHelper: [1] JV;
 jsd_JcSpecialItemsRequestHelper :: () {
 }
 jci_JcSpecialItemsRequestHelper: bool;
+jcf_JcSpecialItemsRequestHelper: bool;
 jdc_JcSpecialItemsRequestHelper: *JDesc;
 jdesc_JcSpecialItemsRequestHelper :: () -> *JDesc {
     if jdc_JcSpecialItemsRequestHelper return jdc_JcSpecialItemsRequestHelper;
@@ -67,12 +68,25 @@ jdisp_JcSpecialItemsRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialItemsRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialItemsRequestHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifyTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialItemsRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialItemsRequestHelper {
+        jr_init_failed(jdesc_JcSpecialItemsRequestHelper());
+        return JNULL;
+    }
     if !jci_JcSpecialItemsRequestHelper {
         jci_JcSpecialItemsRequestHelper = true;
-        jt1 = s_JcModifyTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpecialItemsRequestHelper();
+        if jxp {
+            jcf_JcSpecialItemsRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

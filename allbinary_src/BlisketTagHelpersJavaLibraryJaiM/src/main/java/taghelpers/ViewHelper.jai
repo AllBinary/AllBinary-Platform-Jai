@@ -18,6 +18,7 @@ jsv_JcViewHelper: [1] JV;
 jsd_JcViewHelper :: () {
 }
 jci_JcViewHelper: bool;
+jcf_JcViewHelper: bool;
 jdc_JcViewHelper: *JDesc;
 jdesc_JcViewHelper :: () -> *JDesc {
     if jdc_JcViewHelper return jdc_JcViewHelper;
@@ -62,9 +63,22 @@ jdisp_JcViewHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcViewHelper :: () -> JV {
+    return JNULL;
+}
 s_JcViewHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewHelper {
+        jr_init_failed(jdesc_JcViewHelper());
+        return JNULL;
+    }
     if !jci_JcViewHelper {
         jci_JcViewHelper = true;
+        jcb_JcViewHelper();
+        if jxp {
+            jcf_JcViewHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

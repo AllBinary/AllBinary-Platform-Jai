@@ -10,6 +10,7 @@ jsd_JcOrderProcessorUtil :: () {
     jsv_JcOrderProcessorUtil[0] = JNULL;
 }
 jci_JcOrderProcessorUtil: bool;
+jcf_JcOrderProcessorUtil: bool;
 jdc_JcOrderProcessorUtil: *JDesc;
 jdesc_JcOrderProcessorUtil :: () -> *JDesc {
     if jdc_JcOrderProcessorUtil return jdc_JcOrderProcessorUtil;
@@ -40,13 +41,26 @@ jdisp_JcOrderProcessorUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderProcessorUtil_m_jclinit_0 :: () -> JV {
+jcb_JcOrderProcessorUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOrderProcessorUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOrderProcessorUtil[X_JcOrderProcessorUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOrderProcessorUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderProcessorUtil {
+        jr_init_failed(jdesc_JcOrderProcessorUtil());
+        return JNULL;
+    }
     if !jci_JcOrderProcessorUtil {
         jci_JcOrderProcessorUtil = true;
-        jt1 = s_JcOrderProcessorUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOrderProcessorUtil[X_JcOrderProcessorUtil_f_instance] = jt1;
+        jcb_JcOrderProcessorUtil();
+        if jxp {
+            jcf_JcOrderProcessorUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

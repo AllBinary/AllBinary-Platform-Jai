@@ -14,6 +14,7 @@
 //@sel Z_jm__createConnection_0
 //@sel Z_jm__initialize_0
 //@sel Z_jm__getDatabaseConnectionInfoInterface_0
+//@fld Q_f__lockObject
 //@fld Q_f__stringUtil
 //@fld Q_f__commonSeps
 //@fld Q_f__sqlTypeStrings
@@ -41,12 +42,14 @@ jsv_JcInitSql: [1] JV;
 jsd_JcInitSql :: () {
 }
 jci_JcInitSql: bool;
+jcf_JcInitSql: bool;
 jdc_JcInitSql: *JDesc;
 jdesc_JcInitSql :: () -> *JDesc {
     if jdc_JcInitSql return jdc_JcInitSql;
     d := jr_desc_new("JcInitSql", "org.allbinary.business.init", "class", jhas_JcInitSql, jdisp_JcInitSql, jr_no_new_instance);
     jdc_JcInitSql = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__stringUtil, JNULL);
     jr_add_slot(d, Q_f__commonSeps, JNULL);
     jr_add_slot(d, Q_f__sqlTypeStrings, JNULL);
@@ -112,9 +115,22 @@ jdisp_JcInitSql :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInitSql :: () -> JV {
+    return JNULL;
+}
 s_JcInitSql_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitSql {
+        jr_init_failed(jdesc_JcInitSql());
+        return JNULL;
+    }
     if !jci_JcInitSql {
         jci_JcInitSql = true;
+        jcb_JcInitSql();
+        if jxp {
+            jcf_JcInitSql = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -134,6 +150,10 @@ i_JcInitSql_m_jinit__JcInitSql_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__databaseConnectionInfoInterface: JV = a1;
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcStringUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -574,6 +594,8 @@ i_JcInitSql_m_jm__updateWhere_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
     jb1: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__stringBuffer = jt1;
@@ -898,6 +920,8 @@ i_JcInitSql_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcInitSql_m_jm__getValue_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__value: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcStringValidationUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__isEmpty_1, JV.[v_l__value]);

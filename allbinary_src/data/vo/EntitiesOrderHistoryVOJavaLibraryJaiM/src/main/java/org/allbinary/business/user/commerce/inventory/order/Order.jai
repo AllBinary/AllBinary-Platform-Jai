@@ -44,6 +44,7 @@ jsv_JcOrder: [1] JV;
 jsd_JcOrder :: () {
 }
 jci_JcOrder: bool;
+jcf_JcOrder: bool;
 jdc_JcOrder: *JDesc;
 jdesc_JcOrder :: () -> *JDesc {
     if jdc_JcOrder return jdc_JcOrder;
@@ -136,9 +137,22 @@ jdisp_JcOrder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrder :: () -> JV {
+    return JNULL;
+}
 s_JcOrder_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrder {
+        jr_init_failed(jdesc_JcOrder());
+        return JNULL;
+    }
     if !jci_JcOrder {
         jci_JcOrder = true;
+        jcb_JcOrder();
+        if jxp {
+            jcf_JcOrder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

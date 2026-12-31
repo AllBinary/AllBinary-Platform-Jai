@@ -8,6 +8,7 @@ jsd_JcLongData :: () {
     jsv_JcLongData[0] = jI(0);
 }
 jci_JcLongData: bool;
+jcf_JcLongData: bool;
 jdc_JcLongData: *JDesc;
 jdesc_JcLongData :: () -> *JDesc {
     if jdc_JcLongData return jdc_JcLongData;
@@ -35,18 +36,31 @@ jdisp_JcLongData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLongData_m_jclinit_0 :: () -> JV {
+jcb_JcLongData :: () -> JV {
     jt1, jt2, jt3: JV;
+    jss_JcLong();
+    if jxp return JNULL;
+    jt1 = jsv_JcLong[X_JcLong_f_MAX__VALUE];
+    jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
+    if jxp return JNULL;
+    jt3 = jr_send(jt2, Z_jm__length_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcLongData[X_JcLongData_f_MAX__LONG__LENGTH] = jt3;
+    return JNULL;
+}
+s_JcLongData_m_jclinit_0 :: () -> JV {
+    if jcf_JcLongData {
+        jr_init_failed(jdesc_JcLongData());
+        return JNULL;
+    }
     if !jci_JcLongData {
         jci_JcLongData = true;
-        jss_JcLong();
-        if jxp return JNULL;
-        jt1 = jsv_JcLong[X_JcLong_f_MAX__VALUE];
-        jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
-        if jxp return JNULL;
-        jt3 = jr_send(jt2, Z_jm__length_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcLongData[X_JcLongData_f_MAX__LONG__LENGTH] = jt3;
+        jcb_JcLongData();
+        if jxp {
+            jcf_JcLongData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

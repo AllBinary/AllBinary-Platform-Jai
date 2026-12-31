@@ -11,6 +11,7 @@ jsv_JcCompoundContextTransformInfoObjectConfig: [1] JV;
 jsd_JcCompoundContextTransformInfoObjectConfig :: () {
 }
 jci_JcCompoundContextTransformInfoObjectConfig: bool;
+jcf_JcCompoundContextTransformInfoObjectConfig: bool;
 jdc_JcCompoundContextTransformInfoObjectConfig: *JDesc;
 jdesc_JcCompoundContextTransformInfoObjectConfig :: () -> *JDesc {
     if jdc_JcCompoundContextTransformInfoObjectConfig return jdc_JcCompoundContextTransformInfoObjectConfig;
@@ -44,12 +45,25 @@ jdisp_JcCompoundContextTransformInfoObjectConfig :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompoundContextTransformInfoObjectConfig_m_jclinit_0 :: () -> JV {
+jcb_JcCompoundContextTransformInfoObjectConfig :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGenericStoreTransformInfoObjectConfig_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCompoundContextTransformInfoObjectConfig_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompoundContextTransformInfoObjectConfig {
+        jr_init_failed(jdesc_JcCompoundContextTransformInfoObjectConfig());
+        return JNULL;
+    }
     if !jci_JcCompoundContextTransformInfoObjectConfig {
         jci_JcCompoundContextTransformInfoObjectConfig = true;
-        jt1 = s_JcGenericStoreTransformInfoObjectConfig_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCompoundContextTransformInfoObjectConfig();
+        if jxp {
+            jcf_JcCompoundContextTransformInfoObjectConfig = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

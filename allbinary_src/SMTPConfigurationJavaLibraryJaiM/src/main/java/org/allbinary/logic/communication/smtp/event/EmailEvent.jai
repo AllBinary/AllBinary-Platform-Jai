@@ -13,6 +13,7 @@ jsv_JcEmailEvent: [1] JV;
 jsd_JcEmailEvent :: () {
 }
 jci_JcEmailEvent: bool;
+jcf_JcEmailEvent: bool;
 jdc_JcEmailEvent: *JDesc;
 jdesc_JcEmailEvent :: () -> *JDesc {
     if jdc_JcEmailEvent return jdc_JcEmailEvent;
@@ -48,12 +49,25 @@ jdisp_JcEmailEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEmailEvent_m_jclinit_0 :: () -> JV {
+jcb_JcEmailEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEmailEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmailEvent {
+        jr_init_failed(jdesc_JcEmailEvent());
+        return JNULL;
+    }
     if !jci_JcEmailEvent {
         jci_JcEmailEvent = true;
-        jt1 = s_JcEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEmailEvent();
+        if jxp {
+            jcf_JcEmailEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

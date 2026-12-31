@@ -11,6 +11,7 @@ jsv_JcAutoValidationInventoryView: [1] JV;
 jsd_JcAutoValidationInventoryView :: () {
 }
 jci_JcAutoValidationInventoryView: bool;
+jcf_JcAutoValidationInventoryView: bool;
 jdc_JcAutoValidationInventoryView: *JDesc;
 jdesc_JcAutoValidationInventoryView :: () -> *JDesc {
     if jdc_JcAutoValidationInventoryView return jdc_JcAutoValidationInventoryView;
@@ -46,12 +47,25 @@ jdisp_JcAutoValidationInventoryView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAutoValidationInventoryView_m_jclinit_0 :: () -> JV {
+jcb_JcAutoValidationInventoryView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInventoryView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAutoValidationInventoryView_m_jclinit_0 :: () -> JV {
+    if jcf_JcAutoValidationInventoryView {
+        jr_init_failed(jdesc_JcAutoValidationInventoryView());
+        return JNULL;
+    }
     if !jci_JcAutoValidationInventoryView {
         jci_JcAutoValidationInventoryView = true;
-        jt1 = s_JcInventoryView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAutoValidationInventoryView();
+        if jxp {
+            jcf_JcAutoValidationInventoryView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

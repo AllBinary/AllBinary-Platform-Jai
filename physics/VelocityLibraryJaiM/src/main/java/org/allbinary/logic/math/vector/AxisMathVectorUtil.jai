@@ -12,6 +12,7 @@ jsd_JcAxisMathVectorUtil :: () {
     jsv_JcAxisMathVectorUtil[0] = JNULL;
 }
 jci_JcAxisMathVectorUtil: bool;
+jcf_JcAxisMathVectorUtil: bool;
 jdc_JcAxisMathVectorUtil: *JDesc;
 jdesc_JcAxisMathVectorUtil :: () -> *JDesc {
     if jdc_JcAxisMathVectorUtil return jdc_JcAxisMathVectorUtil;
@@ -46,13 +47,26 @@ jdisp_JcAxisMathVectorUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAxisMathVectorUtil_m_jclinit_0 :: () -> JV {
+jcb_JcAxisMathVectorUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAxisMathVectorUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAxisMathVectorUtil[X_JcAxisMathVectorUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAxisMathVectorUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAxisMathVectorUtil {
+        jr_init_failed(jdesc_JcAxisMathVectorUtil());
+        return JNULL;
+    }
     if !jci_JcAxisMathVectorUtil {
         jci_JcAxisMathVectorUtil = true;
-        jt1 = s_JcAxisMathVectorUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAxisMathVectorUtil[X_JcAxisMathVectorUtil_f_instance] = jt1;
+        jcb_JcAxisMathVectorUtil();
+        if jxp {
+            jcf_JcAxisMathVectorUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

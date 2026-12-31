@@ -38,6 +38,7 @@ jsv_JcRTSPlayerGameInput: [1] JV;
 jsd_JcRTSPlayerGameInput :: () {
 }
 jci_JcRTSPlayerGameInput: bool;
+jcf_JcRTSPlayerGameInput: bool;
 jdc_JcRTSPlayerGameInput: *JDesc;
 jdesc_JcRTSPlayerGameInput :: () -> *JDesc {
     if jdc_JcRTSPlayerGameInput return jdc_JcRTSPlayerGameInput;
@@ -114,12 +115,25 @@ jdisp_JcRTSPlayerGameInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRTSPlayerGameInput_m_jclinit_0 :: () -> JV {
+jcb_JcRTSPlayerGameInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerGameInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRTSPlayerGameInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSPlayerGameInput {
+        jr_init_failed(jdesc_JcRTSPlayerGameInput());
+        return JNULL;
+    }
     if !jci_JcRTSPlayerGameInput {
         jci_JcRTSPlayerGameInput = true;
-        jt1 = s_JcPlayerGameInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRTSPlayerGameInput();
+        if jxp {
+            jcf_JcRTSPlayerGameInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

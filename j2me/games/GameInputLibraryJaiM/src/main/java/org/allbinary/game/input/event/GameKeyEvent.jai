@@ -23,6 +23,7 @@ jsd_JcGameKeyEvent :: () {
     jsv_JcGameKeyEvent[0] = JNULL;
 }
 jci_JcGameKeyEvent: bool;
+jcf_JcGameKeyEvent: bool;
 jdc_JcGameKeyEvent: *JDesc;
 jdesc_JcGameKeyEvent :: () -> *JDesc {
     if jdc_JcGameKeyEvent return jdc_JcGameKeyEvent;
@@ -72,27 +73,40 @@ jdisp_JcGameKeyEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameKeyEvent_m_jclinit_0 :: () -> JV {
+jcb_JcGameKeyEvent :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jt3 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt4 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt5 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt6 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt7 = s_JcGameKeyEvent_m_jnew_6(jt2, jt3, jt4, jt5, jt6, jB(false));
+    if jxp return JNULL;
+    jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE] = jt7;
+    return JNULL;
+}
+s_JcGameKeyEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameKeyEvent {
+        jr_init_failed(jdesc_JcGameKeyEvent());
+        return JNULL;
+    }
     if !jci_JcGameKeyEvent {
         jci_JcGameKeyEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jt3 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt4 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt5 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt6 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt7 = s_JcGameKeyEvent_m_jnew_6(jt2, jt3, jt4, jt5, jt6, jB(false));
-        if jxp return JNULL;
-        jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE] = jt7;
+        jcb_JcGameKeyEvent();
+        if jxp {
+            jcf_JcGameKeyEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

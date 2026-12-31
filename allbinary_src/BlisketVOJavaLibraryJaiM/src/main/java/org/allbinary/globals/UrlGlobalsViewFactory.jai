@@ -6,6 +6,7 @@ jsv_JcUrlGlobalsViewFactory: [1] JV;
 jsd_JcUrlGlobalsViewFactory :: () {
 }
 jci_JcUrlGlobalsViewFactory: bool;
+jcf_JcUrlGlobalsViewFactory: bool;
 jdc_JcUrlGlobalsViewFactory: *JDesc;
 jdesc_JcUrlGlobalsViewFactory :: () -> *JDesc {
     if jdc_JcUrlGlobalsViewFactory return jdc_JcUrlGlobalsViewFactory;
@@ -33,9 +34,22 @@ jdisp_JcUrlGlobalsViewFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUrlGlobalsViewFactory :: () -> JV {
+    return JNULL;
+}
 s_JcUrlGlobalsViewFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcUrlGlobalsViewFactory {
+        jr_init_failed(jdesc_JcUrlGlobalsViewFactory());
+        return JNULL;
+    }
     if !jci_JcUrlGlobalsViewFactory {
         jci_JcUrlGlobalsViewFactory = true;
+        jcb_JcUrlGlobalsViewFactory();
+        if jxp {
+            jcf_JcUrlGlobalsViewFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

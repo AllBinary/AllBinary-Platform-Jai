@@ -13,6 +13,7 @@ jsd_JcShakeEventFactory :: () {
     jsv_JcShakeEventFactory[0] = JNULL;
 }
 jci_JcShakeEventFactory: bool;
+jcf_JcShakeEventFactory: bool;
 jdc_JcShakeEventFactory: *JDesc;
 jdesc_JcShakeEventFactory :: () -> *JDesc {
     if jdc_JcShakeEventFactory return jdc_JcShakeEventFactory;
@@ -46,13 +47,26 @@ jdisp_JcShakeEventFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShakeEventFactory_m_jclinit_0 :: () -> JV {
+jcb_JcShakeEventFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShakeEventFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcShakeEventFactory[X_JcShakeEventFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcShakeEventFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcShakeEventFactory {
+        jr_init_failed(jdesc_JcShakeEventFactory());
+        return JNULL;
+    }
     if !jci_JcShakeEventFactory {
         jci_JcShakeEventFactory = true;
-        jt1 = s_JcShakeEventFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcShakeEventFactory[X_JcShakeEventFactory_f_instance] = jt1;
+        jcb_JcShakeEventFactory();
+        if jxp {
+            jcf_JcShakeEventFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

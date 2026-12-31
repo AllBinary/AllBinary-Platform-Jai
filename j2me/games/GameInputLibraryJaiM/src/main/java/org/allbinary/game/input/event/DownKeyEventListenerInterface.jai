@@ -7,6 +7,7 @@ jsv_JcDownKeyEventListenerInterface: [1] JV;
 jsd_JcDownKeyEventListenerInterface :: () {
 }
 jci_JcDownKeyEventListenerInterface: bool;
+jcf_JcDownKeyEventListenerInterface: bool;
 jdc_JcDownKeyEventListenerInterface: *JDesc;
 jdesc_JcDownKeyEventListenerInterface :: () -> *JDesc {
     if jdc_JcDownKeyEventListenerInterface return jdc_JcDownKeyEventListenerInterface;
@@ -34,9 +35,22 @@ jdisp_JcDownKeyEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDownKeyEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDownKeyEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownKeyEventListenerInterface {
+        jr_init_failed(jdesc_JcDownKeyEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcDownKeyEventListenerInterface {
         jci_JcDownKeyEventListenerInterface = true;
+        jcb_JcDownKeyEventListenerInterface();
+        if jxp {
+            jcf_JcDownKeyEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcAnalogLocationInputProcessor: [1] JV;
 jsd_JcAnalogLocationInputProcessor :: () {
 }
 jci_JcAnalogLocationInputProcessor: bool;
+jcf_JcAnalogLocationInputProcessor: bool;
 jdc_JcAnalogLocationInputProcessor: *JDesc;
 jdesc_JcAnalogLocationInputProcessor :: () -> *JDesc {
     if jdc_JcAnalogLocationInputProcessor return jdc_JcAnalogLocationInputProcessor;
@@ -36,9 +37,22 @@ jdisp_JcAnalogLocationInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAnalogLocationInputProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcAnalogLocationInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnalogLocationInputProcessor {
+        jr_init_failed(jdesc_JcAnalogLocationInputProcessor());
+        return JNULL;
+    }
     if !jci_JcAnalogLocationInputProcessor {
         jci_JcAnalogLocationInputProcessor = true;
+        jcb_JcAnalogLocationInputProcessor();
+        if jxp {
+            jcf_JcAnalogLocationInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

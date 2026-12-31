@@ -10,6 +10,7 @@ jsv_JcUniqueTokens: [1] JV;
 jsd_JcUniqueTokens :: () {
 }
 jci_JcUniqueTokens: bool;
+jcf_JcUniqueTokens: bool;
 jdc_JcUniqueTokens: *JDesc;
 jdesc_JcUniqueTokens :: () -> *JDesc {
     if jdc_JcUniqueTokens return jdc_JcUniqueTokens;
@@ -44,9 +45,22 @@ jdisp_JcUniqueTokens :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUniqueTokens :: () -> JV {
+    return JNULL;
+}
 s_JcUniqueTokens_m_jclinit_0 :: () -> JV {
+    if jcf_JcUniqueTokens {
+        jr_init_failed(jdesc_JcUniqueTokens());
+        return JNULL;
+    }
     if !jci_JcUniqueTokens {
         jci_JcUniqueTokens = true;
+        jcb_JcUniqueTokens();
+        if jxp {
+            jcf_JcUniqueTokens = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

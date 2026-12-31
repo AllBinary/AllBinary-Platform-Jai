@@ -13,6 +13,7 @@ jsv_JcDeleteFileValidationView: [1] JV;
 jsd_JcDeleteFileValidationView :: () {
 }
 jci_JcDeleteFileValidationView: bool;
+jcf_JcDeleteFileValidationView: bool;
 jdc_JcDeleteFileValidationView: *JDesc;
 jdesc_JcDeleteFileValidationView :: () -> *JDesc {
     if jdc_JcDeleteFileValidationView return jdc_JcDeleteFileValidationView;
@@ -51,12 +52,25 @@ jdisp_JcDeleteFileValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDeleteFileValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcDeleteFileValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInventoryItemView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDeleteFileValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcDeleteFileValidationView {
+        jr_init_failed(jdesc_JcDeleteFileValidationView());
+        return JNULL;
+    }
     if !jci_JcDeleteFileValidationView {
         jci_JcDeleteFileValidationView = true;
-        jt1 = s_JcInventoryItemView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDeleteFileValidationView();
+        if jxp {
+            jcf_JcDeleteFileValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcMidletIcon :: () {
     jsv_JcMidletIcon[0] = JNULL;
 }
 jci_JcMidletIcon: bool;
+jcf_JcMidletIcon: bool;
 jdc_JcMidletIcon: *JDesc;
 jdesc_JcMidletIcon :: () -> *JDesc {
     if jdc_JcMidletIcon return jdc_JcMidletIcon;
@@ -35,10 +36,23 @@ jdisp_JcMidletIcon :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMidletIcon :: () -> JV {
+    jsv_JcMidletIcon[X_JcMidletIcon_f_RESOURCE] = jr_s("icon");
+    return JNULL;
+}
 s_JcMidletIcon_m_jclinit_0 :: () -> JV {
+    if jcf_JcMidletIcon {
+        jr_init_failed(jdesc_JcMidletIcon());
+        return JNULL;
+    }
     if !jci_JcMidletIcon {
         jci_JcMidletIcon = true;
-        jsv_JcMidletIcon[X_JcMidletIcon_f_RESOURCE] = jr_s("icon");
+        jcb_JcMidletIcon();
+        if jxp {
+            jcf_JcMidletIcon = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

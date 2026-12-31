@@ -117,6 +117,7 @@ jsd_JcStartCanvas :: () {
     jsv_JcStartCanvas[1] = JNULL;
 }
 jci_JcStartCanvas: bool;
+jcf_JcStartCanvas: bool;
 jdc_JcStartCanvas: *JDesc;
 jdesc_JcStartCanvas :: () -> *JDesc {
     if jdc_JcStartCanvas return jdc_JcStartCanvas;
@@ -324,14 +325,27 @@ jdisp_JcStartCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStartCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcStartCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRunnableCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcStartCanvas[X_JcStartCanvas_f_id] = jI(0);
+    jsv_JcStartCanvas[X_JcStartCanvas_f_BOT__GAME__STATS] = jr_s("Bot Game Statistics: ");
+    return JNULL;
+}
+s_JcStartCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcStartCanvas {
+        jr_init_failed(jdesc_JcStartCanvas());
+        return JNULL;
+    }
     if !jci_JcStartCanvas {
         jci_JcStartCanvas = true;
-        jt1 = s_JcRunnableCanvas_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcStartCanvas[X_JcStartCanvas_f_id] = jI(0);
-        jsv_JcStartCanvas[X_JcStartCanvas_f_BOT__GAME__STATS] = jr_s("Bot Game Statistics: ");
+        jcb_JcStartCanvas();
+        if jxp {
+            jcf_JcStartCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -1037,6 +1051,8 @@ i_JcStartCanvas_m_jm__removeGameKeyEvent_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
 }
 i_JcStartCanvas_m_jm__pause_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__close_0, JV.[]);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__setPaused_1, JV.[jB(true)]);
@@ -1045,6 +1061,8 @@ i_JcStartCanvas_m_jm__pause_0 :: (jthis: JV) -> JV {
 }
 i_JcStartCanvas_m_jm__unPause_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__open_0, JV.[]);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__setPaused_1, JV.[jB(false)]);
@@ -1167,6 +1185,8 @@ i_JcStartCanvas_m_jm__paintThreed_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcStartCanvas_m_jm__processGameOver_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__logUtil);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__putF_3, JV.[jr_s("Not Implemented since not a game"), jthis, jr_s("setGameOver")]);

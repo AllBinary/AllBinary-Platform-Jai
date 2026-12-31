@@ -6,6 +6,7 @@ jsv_JcOptimizedTickableLayerManager: [1] JV;
 jsd_JcOptimizedTickableLayerManager :: () {
 }
 jci_JcOptimizedTickableLayerManager: bool;
+jcf_JcOptimizedTickableLayerManager: bool;
 jdc_JcOptimizedTickableLayerManager: *JDesc;
 jdesc_JcOptimizedTickableLayerManager :: () -> *JDesc {
     if jdc_JcOptimizedTickableLayerManager return jdc_JcOptimizedTickableLayerManager;
@@ -33,12 +34,25 @@ jdisp_JcOptimizedTickableLayerManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOptimizedTickableLayerManager_m_jclinit_0 :: () -> JV {
+jcb_JcOptimizedTickableLayerManager :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerManager_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOptimizedTickableLayerManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcOptimizedTickableLayerManager {
+        jr_init_failed(jdesc_JcOptimizedTickableLayerManager());
+        return JNULL;
+    }
     if !jci_JcOptimizedTickableLayerManager {
         jci_JcOptimizedTickableLayerManager = true;
-        jt1 = s_JcLayerManager_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOptimizedTickableLayerManager();
+        if jxp {
+            jcf_JcOptimizedTickableLayerManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

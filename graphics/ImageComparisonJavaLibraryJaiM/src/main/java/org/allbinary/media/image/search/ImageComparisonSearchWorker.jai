@@ -17,6 +17,7 @@ jsv_JcImageComparisonSearchWorker: [1] JV;
 jsd_JcImageComparisonSearchWorker :: () {
 }
 jci_JcImageComparisonSearchWorker: bool;
+jcf_JcImageComparisonSearchWorker: bool;
 jdc_JcImageComparisonSearchWorker: *JDesc;
 jdesc_JcImageComparisonSearchWorker :: () -> *JDesc {
     if jdc_JcImageComparisonSearchWorker return jdc_JcImageComparisonSearchWorker;
@@ -58,12 +59,25 @@ jdisp_JcImageComparisonSearchWorker :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageComparisonSearchWorker_m_jclinit_0 :: () -> JV {
+jcb_JcImageComparisonSearchWorker :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageComparisonSearchWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageComparisonSearchWorker {
+        jr_init_failed(jdesc_JcImageComparisonSearchWorker());
+        return JNULL;
+    }
     if !jci_JcImageComparisonSearchWorker {
         jci_JcImageComparisonSearchWorker = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageComparisonSearchWorker();
+        if jxp {
+            jcf_JcImageComparisonSearchWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -122,12 +136,17 @@ i_JcImageComparisonSearchWorker_m_jm__onEvent_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcImageComparisonSearchWorker_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     return jt1;
 }
 i_JcImageComparisonSearchWorker_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, v_l__running);
     if jxp return JNULL;
     return JNULL;

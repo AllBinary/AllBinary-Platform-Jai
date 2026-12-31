@@ -27,6 +27,7 @@ jsv_JcRotationSpriteImageJPanel: [1] JV;
 jsd_JcRotationSpriteImageJPanel :: () {
 }
 jci_JcRotationSpriteImageJPanel: bool;
+jcf_JcRotationSpriteImageJPanel: bool;
 jdc_JcRotationSpriteImageJPanel: *JDesc;
 jdesc_JcRotationSpriteImageJPanel :: () -> *JDesc {
     if jdc_JcRotationSpriteImageJPanel return jdc_JcRotationSpriteImageJPanel;
@@ -79,12 +80,25 @@ jdisp_JcRotationSpriteImageJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRotationSpriteImageJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcRotationSpriteImageJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRotationSpriteImageJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcRotationSpriteImageJPanel {
+        jr_init_failed(jdesc_JcRotationSpriteImageJPanel());
+        return JNULL;
+    }
     if !jci_JcRotationSpriteImageJPanel {
         jci_JcRotationSpriteImageJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRotationSpriteImageJPanel();
+        if jxp {
+            jcf_JcRotationSpriteImageJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcCustomItemsHelperFactory :: () {
     jsv_JcCustomItemsHelperFactory[1] = JNULL;
 }
 jci_JcCustomItemsHelperFactory: bool;
+jcf_JcCustomItemsHelperFactory: bool;
 jdc_JcCustomItemsHelperFactory: *JDesc;
 jdesc_JcCustomItemsHelperFactory :: () -> *JDesc {
     if jdc_JcCustomItemsHelperFactory return jdc_JcCustomItemsHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcCustomItemsHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomItemsHelperFactory :: () -> JV {
+    jsv_JcCustomItemsHelperFactory[X_JcCustomItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.CustomItemsHelper");
+    jsv_JcCustomItemsHelperFactory[X_JcCustomItemsHelperFactory_f_FACTORYNAME] = jr_s("CustomItemselperFactory");
+    return JNULL;
+}
 s_JcCustomItemsHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomItemsHelperFactory {
+        jr_init_failed(jdesc_JcCustomItemsHelperFactory());
+        return JNULL;
+    }
     if !jci_JcCustomItemsHelperFactory {
         jci_JcCustomItemsHelperFactory = true;
-        jsv_JcCustomItemsHelperFactory[X_JcCustomItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.CustomItemsHelper");
-        jsv_JcCustomItemsHelperFactory[X_JcCustomItemsHelperFactory_f_FACTORYNAME] = jr_s("CustomItemselperFactory");
+        jcb_JcCustomItemsHelperFactory();
+        if jxp {
+            jcf_JcCustomItemsHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

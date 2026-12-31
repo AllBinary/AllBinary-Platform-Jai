@@ -9,6 +9,7 @@ jsv_JcLayerPlacementType: [1] JV;
 jsd_JcLayerPlacementType :: () {
 }
 jci_JcLayerPlacementType: bool;
+jcf_JcLayerPlacementType: bool;
 jdc_JcLayerPlacementType: *JDesc;
 jdesc_JcLayerPlacementType :: () -> *JDesc {
     if jdc_JcLayerPlacementType return jdc_JcLayerPlacementType;
@@ -38,9 +39,22 @@ jdisp_JcLayerPlacementType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerPlacementType :: () -> JV {
+    return JNULL;
+}
 s_JcLayerPlacementType_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerPlacementType {
+        jr_init_failed(jdesc_JcLayerPlacementType());
+        return JNULL;
+    }
     if !jci_JcLayerPlacementType {
         jci_JcLayerPlacementType = true;
+        jcb_JcLayerPlacementType();
+        if jxp {
+            jcf_JcLayerPlacementType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

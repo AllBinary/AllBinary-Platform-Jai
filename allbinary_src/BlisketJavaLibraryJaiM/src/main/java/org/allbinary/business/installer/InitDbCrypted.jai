@@ -16,6 +16,7 @@ jsv_JcInitDbCrypted: [1] JV;
 jsd_JcInitDbCrypted :: () {
 }
 jci_JcInitDbCrypted: bool;
+jcf_JcInitDbCrypted: bool;
 jdc_JcInitDbCrypted: *JDesc;
 jdesc_JcInitDbCrypted :: () -> *JDesc {
     if jdc_JcInitDbCrypted return jdc_JcInitDbCrypted;
@@ -53,12 +54,25 @@ jdisp_JcInitDbCrypted :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInitDbCrypted_m_jclinit_0 :: () -> JV {
+jcb_JcInitDbCrypted :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbDatabaseManagement_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInitDbCrypted_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitDbCrypted {
+        jr_init_failed(jdesc_JcInitDbCrypted());
+        return JNULL;
+    }
     if !jci_JcInitDbCrypted {
         jci_JcInitDbCrypted = true;
-        jt1 = s_JcAbDatabaseManagement_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInitDbCrypted();
+        if jxp {
+            jcf_JcInitDbCrypted = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -21,6 +21,7 @@ jsd_JcLife :: () {
     jsv_JcLife[0] = JNULL;
 }
 jci_JcLife: bool;
+jcf_JcLife: bool;
 jdc_JcLife: *JDesc;
 jdesc_JcLife :: () -> *JDesc {
     if jdc_JcLife return jdc_JcLife;
@@ -69,13 +70,26 @@ jdisp_JcLife :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLife_m_jclinit_0 :: () -> JV {
+jcb_JcLife :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLife_m_jm__createLife_0();
+    if jxp return JNULL;
+    jsv_JcLife[X_JcLife_f_NO__LIFE] = jt1;
+    return JNULL;
+}
+s_JcLife_m_jclinit_0 :: () -> JV {
+    if jcf_JcLife {
+        jr_init_failed(jdesc_JcLife());
+        return JNULL;
+    }
     if !jci_JcLife {
         jci_JcLife = true;
-        jt1 = s_JcLife_m_jm__createLife_0();
-        if jxp return JNULL;
-        jsv_JcLife[X_JcLife_f_NO__LIFE] = jt1;
+        jcb_JcLife();
+        if jxp {
+            jcf_JcLife = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

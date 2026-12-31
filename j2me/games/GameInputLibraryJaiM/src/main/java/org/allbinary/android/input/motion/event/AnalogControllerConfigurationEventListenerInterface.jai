@@ -6,6 +6,7 @@ jsv_JcAnalogControllerConfigurationEventListenerInterface: [1] JV;
 jsd_JcAnalogControllerConfigurationEventListenerInterface :: () {
 }
 jci_JcAnalogControllerConfigurationEventListenerInterface: bool;
+jcf_JcAnalogControllerConfigurationEventListenerInterface: bool;
 jdc_JcAnalogControllerConfigurationEventListenerInterface: *JDesc;
 jdesc_JcAnalogControllerConfigurationEventListenerInterface :: () -> *JDesc {
     if jdc_JcAnalogControllerConfigurationEventListenerInterface return jdc_JcAnalogControllerConfigurationEventListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcAnalogControllerConfigurationEventListenerInterface :: (s: s32, jthis: J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAnalogControllerConfigurationEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAnalogControllerConfigurationEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnalogControllerConfigurationEventListenerInterface {
+        jr_init_failed(jdesc_JcAnalogControllerConfigurationEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcAnalogControllerConfigurationEventListenerInterface {
         jci_JcAnalogControllerConfigurationEventListenerInterface = true;
+        jcb_JcAnalogControllerConfigurationEventListenerInterface();
+        if jxp {
+            jcf_JcAnalogControllerConfigurationEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

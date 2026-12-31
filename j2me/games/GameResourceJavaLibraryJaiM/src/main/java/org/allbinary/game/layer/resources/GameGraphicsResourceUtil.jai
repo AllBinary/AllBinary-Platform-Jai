@@ -15,6 +15,7 @@ jsd_JcGameGraphicsResourceUtil :: () {
     jsv_JcGameGraphicsResourceUtil[0] = JNULL;
 }
 jci_JcGameGraphicsResourceUtil: bool;
+jcf_JcGameGraphicsResourceUtil: bool;
 jdc_JcGameGraphicsResourceUtil: *JDesc;
 jdesc_JcGameGraphicsResourceUtil :: () -> *JDesc {
     if jdc_JcGameGraphicsResourceUtil return jdc_JcGameGraphicsResourceUtil;
@@ -52,15 +53,28 @@ jdisp_JcGameGraphicsResourceUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameGraphicsResourceUtil_m_jclinit_0 :: () -> JV {
+jcb_JcGameGraphicsResourceUtil :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcGameGraphicsResourceUtil[X_JcGameGraphicsResourceUtil_f_instance] = jt2;
+    return JNULL;
+}
+s_JcGameGraphicsResourceUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameGraphicsResourceUtil {
+        jr_init_failed(jdesc_JcGameGraphicsResourceUtil());
+        return JNULL;
+    }
     if !jci_JcGameGraphicsResourceUtil {
         jci_JcGameGraphicsResourceUtil = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcGameGraphicsResourceUtil[X_JcGameGraphicsResourceUtil_f_instance] = jt2;
+        jcb_JcGameGraphicsResourceUtil();
+        if jxp {
+            jcf_JcGameGraphicsResourceUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

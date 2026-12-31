@@ -16,6 +16,7 @@ jsv_JcAdvertisementAreasEntity: [1] JV;
 jsd_JcAdvertisementAreasEntity :: () {
 }
 jci_JcAdvertisementAreasEntity: bool;
+jcf_JcAdvertisementAreasEntity: bool;
 jdc_JcAdvertisementAreasEntity: *JDesc;
 jdesc_JcAdvertisementAreasEntity :: () -> *JDesc {
     if jdc_JcAdvertisementAreasEntity return jdc_JcAdvertisementAreasEntity;
@@ -62,12 +63,25 @@ jdisp_JcAdvertisementAreasEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdvertisementAreasEntity_m_jclinit_0 :: () -> JV {
+jcb_JcAdvertisementAreasEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdvertisementAreasEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementAreasEntity {
+        jr_init_failed(jdesc_JcAdvertisementAreasEntity());
+        return JNULL;
+    }
     if !jci_JcAdvertisementAreasEntity {
         jci_JcAdvertisementAreasEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdvertisementAreasEntity();
+        if jxp {
+            jcf_JcAdvertisementAreasEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

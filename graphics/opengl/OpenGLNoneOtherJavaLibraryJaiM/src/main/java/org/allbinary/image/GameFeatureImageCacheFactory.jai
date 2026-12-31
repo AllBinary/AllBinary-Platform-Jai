@@ -6,6 +6,7 @@ jsv_JcGameFeatureImageCacheFactory: [1] JV;
 jsd_JcGameFeatureImageCacheFactory :: () {
 }
 jci_JcGameFeatureImageCacheFactory: bool;
+jcf_JcGameFeatureImageCacheFactory: bool;
 jdc_JcGameFeatureImageCacheFactory: *JDesc;
 jdesc_JcGameFeatureImageCacheFactory :: () -> *JDesc {
     if jdc_JcGameFeatureImageCacheFactory return jdc_JcGameFeatureImageCacheFactory;
@@ -33,9 +34,22 @@ jdisp_JcGameFeatureImageCacheFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameFeatureImageCacheFactory :: () -> JV {
+    return JNULL;
+}
 s_JcGameFeatureImageCacheFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameFeatureImageCacheFactory {
+        jr_init_failed(jdesc_JcGameFeatureImageCacheFactory());
+        return JNULL;
+    }
     if !jci_JcGameFeatureImageCacheFactory {
         jci_JcGameFeatureImageCacheFactory = true;
+        jcb_JcGameFeatureImageCacheFactory();
+        if jxp {
+            jcf_JcGameFeatureImageCacheFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

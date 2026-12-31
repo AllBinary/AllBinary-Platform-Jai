@@ -8,6 +8,7 @@ jsd_JcGenericTrackingLayerCircularStaticPool :: () {
     jsv_JcGenericTrackingLayerCircularStaticPool[0] = JNULL;
 }
 jci_JcGenericTrackingLayerCircularStaticPool: bool;
+jcf_JcGenericTrackingLayerCircularStaticPool: bool;
 jdc_JcGenericTrackingLayerCircularStaticPool: *JDesc;
 jdesc_JcGenericTrackingLayerCircularStaticPool :: () -> *JDesc {
     if jdc_JcGenericTrackingLayerCircularStaticPool return jdc_JcGenericTrackingLayerCircularStaticPool;
@@ -35,15 +36,28 @@ jdisp_JcGenericTrackingLayerCircularStaticPool :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
-s_JcGenericTrackingLayerCircularStaticPool_m_jclinit_0 :: () -> JV {
+jcb_JcGenericTrackingLayerCircularStaticPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcGenericTrackingLayerCircularStaticPool_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGenericTrackingLayerCircularStaticPool[X_JcGenericTrackingLayerCircularStaticPool_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcGenericTrackingLayerCircularStaticPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericTrackingLayerCircularStaticPool {
+        jr_init_failed(jdesc_JcGenericTrackingLayerCircularStaticPool());
+        return JNULL;
+    }
     if !jci_JcGenericTrackingLayerCircularStaticPool {
         jci_JcGenericTrackingLayerCircularStaticPool = true;
-        jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcGenericTrackingLayerCircularStaticPool_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGenericTrackingLayerCircularStaticPool[X_JcGenericTrackingLayerCircularStaticPool_f_SINGLETON] = jt1;
+        jcb_JcGenericTrackingLayerCircularStaticPool();
+        if jxp {
+            jcf_JcGenericTrackingLayerCircularStaticPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -21,6 +21,7 @@ jsd_JcTsUtil :: () {
     jsv_JcTsUtil[0] = JNULL;
 }
 jci_JcTsUtil: bool;
+jcf_JcTsUtil: bool;
 jdc_JcTsUtil: *JDesc;
 jdesc_JcTsUtil :: () -> *JDesc {
     if jdc_JcTsUtil return jdc_JcTsUtil;
@@ -74,13 +75,26 @@ jdisp_JcTsUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTsUtil_m_jclinit_0 :: () -> JV {
+jcb_JcTsUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTsUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTsUtil[X_JcTsUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTsUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTsUtil {
+        jr_init_failed(jdesc_JcTsUtil());
+        return JNULL;
+    }
     if !jci_JcTsUtil {
         jci_JcTsUtil = true;
-        jt1 = s_JcTsUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTsUtil[X_JcTsUtil_f_instance] = jt1;
+        jcb_JcTsUtil();
+        if jxp {
+            jcf_JcTsUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

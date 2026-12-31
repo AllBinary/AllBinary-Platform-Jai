@@ -7,6 +7,7 @@ jsv_JcOpenGLESGraphicsFactory: [1] JV;
 jsd_JcOpenGLESGraphicsFactory :: () {
 }
 jci_JcOpenGLESGraphicsFactory: bool;
+jcf_JcOpenGLESGraphicsFactory: bool;
 jdc_JcOpenGLESGraphicsFactory: *JDesc;
 jdesc_JcOpenGLESGraphicsFactory :: () -> *JDesc {
     if jdc_JcOpenGLESGraphicsFactory return jdc_JcOpenGLESGraphicsFactory;
@@ -36,9 +37,22 @@ jdisp_JcOpenGLESGraphicsFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOpenGLESGraphicsFactory :: () -> JV {
+    return JNULL;
+}
 s_JcOpenGLESGraphicsFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESGraphicsFactory {
+        jr_init_failed(jdesc_JcOpenGLESGraphicsFactory());
+        return JNULL;
+    }
     if !jci_JcOpenGLESGraphicsFactory {
         jci_JcOpenGLESGraphicsFactory = true;
+        jcb_JcOpenGLESGraphicsFactory();
+        if jxp {
+            jcf_JcOpenGLESGraphicsFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

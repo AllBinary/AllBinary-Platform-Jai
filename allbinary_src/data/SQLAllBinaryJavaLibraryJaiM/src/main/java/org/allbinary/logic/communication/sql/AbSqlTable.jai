@@ -6,6 +6,7 @@
 //@sel Z_jm__getTableName_0
 //@sel Z_jm__createTable_1
 //@sel Z_jm__dropTable_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil__AbSqlTable
 //@fld Q_f__tableName
 //@fld Q_f__METHOD__CREATED__TABLE
@@ -16,12 +17,14 @@ jsv_JcAbSqlTable: [1] JV;
 jsd_JcAbSqlTable :: () {
 }
 jci_JcAbSqlTable: bool;
+jcf_JcAbSqlTable: bool;
 jdc_JcAbSqlTable: *JDesc;
 jdesc_JcAbSqlTable :: () -> *JDesc {
     if jdc_JcAbSqlTable return jdc_JcAbSqlTable;
     d := jr_desc_new("JcAbSqlTable", "org.allbinary.logic.communication.sql", "class", jhas_JcAbSqlTable, jdisp_JcAbSqlTable, jr_no_new_instance);
     jdc_JcAbSqlTable = d;
     jr_set_super(d, jdesc_JcAbSqlBasic());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil__AbSqlTable, JNULL);
     jr_add_slot(d, Q_f__tableName, JNULL);
     jr_add_slot(d, Q_f__METHOD__CREATED__TABLE, JNULL);
@@ -54,12 +57,25 @@ jdisp_JcAbSqlTable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbSqlTable_m_jclinit_0 :: () -> JV {
+jcb_JcAbSqlTable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBasic_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbSqlTable_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbSqlTable {
+        jr_init_failed(jdesc_JcAbSqlTable());
+        return JNULL;
+    }
     if !jci_JcAbSqlTable {
         jci_JcAbSqlTable = true;
-        jt1 = s_JcAbSqlBasic_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbSqlTable();
+        if jxp {
+            jcf_JcAbSqlTable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -79,6 +95,10 @@ i_JcAbSqlTable_m_jinit__JcAbSqlTable_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__databaseConnectionInfoInterface: JV = a1;
     jt1: JV;
     jt1 = i_JcAbSqlBasic_m_jinit__JcAbSqlBasic_1(jthis, v_l__databaseConnectionInfoInterface);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -111,6 +131,8 @@ i_JcAbSqlTable_m_jm__createTable_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_send(jthis, Z_jm__executeSQLStatement_1, JV.[v_l__data]);
         if jxp break jty1;
@@ -236,6 +258,8 @@ i_JcAbSqlTable_m_jm__dropTable_0 :: (jthis: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__sqlStrings);
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__DROP__TABLE);

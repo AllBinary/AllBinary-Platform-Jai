@@ -16,6 +16,7 @@ jsd_JcUpKeyEventHandler :: () {
     jsv_JcUpKeyEventHandler[1] = JNULL;
 }
 jci_JcUpKeyEventHandler: bool;
+jcf_JcUpKeyEventHandler: bool;
 jdc_JcUpKeyEventHandler: *JDesc;
 jdesc_JcUpKeyEventHandler :: () -> *JDesc {
     if jdc_JcUpKeyEventHandler return jdc_JcUpKeyEventHandler;
@@ -54,29 +55,42 @@ jdisp_JcUpKeyEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpKeyEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcUpKeyEventHandler :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = s_JcUpKeyEventHandlerBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcUpKeyEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUpKeyEventHandler[X_JcUpKeyEventHandler_f_instance] = jt1;
+    jt1 = s_JcUpKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt2 = s_JcUpKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt3 = s_JcUpKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt4 = s_JcUpKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt5 = s_JcUpKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt6 = s_JcUpKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt7 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6]);
+    jsv_JcUpKeyEventHandler[X_JcUpKeyEventHandler_f_instanceArray] = jt7;
+    return JNULL;
+}
+s_JcUpKeyEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpKeyEventHandler {
+        jr_init_failed(jdesc_JcUpKeyEventHandler());
+        return JNULL;
+    }
     if !jci_JcUpKeyEventHandler {
         jci_JcUpKeyEventHandler = true;
-        jt1 = s_JcUpKeyEventHandlerBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcUpKeyEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcUpKeyEventHandler[X_JcUpKeyEventHandler_f_instance] = jt1;
-        jt1 = s_JcUpKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt2 = s_JcUpKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt3 = s_JcUpKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt4 = s_JcUpKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt5 = s_JcUpKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt6 = s_JcUpKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt7 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6]);
-        jsv_JcUpKeyEventHandler[X_JcUpKeyEventHandler_f_instanceArray] = jt7;
+        jcb_JcUpKeyEventHandler();
+        if jxp {
+            jcf_JcUpKeyEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

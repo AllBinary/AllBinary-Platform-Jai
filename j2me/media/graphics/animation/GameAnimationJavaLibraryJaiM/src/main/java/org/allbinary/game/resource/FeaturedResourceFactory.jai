@@ -22,6 +22,7 @@ jsv_JcFeaturedResourceFactory: [1] JV;
 jsd_JcFeaturedResourceFactory :: () {
 }
 jci_JcFeaturedResourceFactory: bool;
+jcf_JcFeaturedResourceFactory: bool;
 jdc_JcFeaturedResourceFactory: *JDesc;
 jdesc_JcFeaturedResourceFactory :: () -> *JDesc {
     if jdc_JcFeaturedResourceFactory return jdc_JcFeaturedResourceFactory;
@@ -69,9 +70,22 @@ jdisp_JcFeaturedResourceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFeaturedResourceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcFeaturedResourceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcFeaturedResourceFactory {
+        jr_init_failed(jdesc_JcFeaturedResourceFactory());
+        return JNULL;
+    }
     if !jci_JcFeaturedResourceFactory {
         jci_JcFeaturedResourceFactory = true;
+        jcb_JcFeaturedResourceFactory();
+        if jxp {
+            jcf_JcFeaturedResourceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

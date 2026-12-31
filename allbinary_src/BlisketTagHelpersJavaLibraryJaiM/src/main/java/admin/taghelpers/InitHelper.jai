@@ -12,6 +12,7 @@ jsv_JcInitHelper: [1] JV;
 jsd_JcInitHelper :: () {
 }
 jci_JcInitHelper: bool;
+jcf_JcInitHelper: bool;
 jdc_JcInitHelper: *JDesc;
 jdesc_JcInitHelper :: () -> *JDesc {
     if jdc_JcInitHelper return jdc_JcInitHelper;
@@ -47,12 +48,25 @@ jdisp_JcInitHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInitHelper_m_jclinit_0 :: () -> JV {
+jcb_JcInitHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInitHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitHelper {
+        jr_init_failed(jdesc_JcInitHelper());
+        return JNULL;
+    }
     if !jci_JcInitHelper {
         jci_JcInitHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInitHelper();
+        if jxp {
+            jcf_JcInitHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

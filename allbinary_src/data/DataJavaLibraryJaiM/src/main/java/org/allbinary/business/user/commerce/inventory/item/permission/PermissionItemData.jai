@@ -18,6 +18,7 @@ jsd_JcPermissionItemData :: () {
     jsv_JcPermissionItemData[5] = JNULL;
 }
 jci_JcPermissionItemData: bool;
+jcf_JcPermissionItemData: bool;
 jdc_JcPermissionItemData: *JDesc;
 jdesc_JcPermissionItemData :: () -> *JDesc {
     if jdc_JcPermissionItemData return jdc_JcPermissionItemData;
@@ -45,15 +46,28 @@ jdisp_JcPermissionItemData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPermissionItemData :: () -> JV {
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_WHO] = jr_s("PERMISSIONSITEM_WHO");
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_WHAT] = jr_s("PERMISSIONSITEM_WHAT");
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_TYPE] = jr_s("PERMISSIONSITEM_TYPE");
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_START__TIME] = jr_s("PERMISSIONSITEM_START_TIME");
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_END__TIME] = jr_s("PERMISSIONSITEM_END_TIME");
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_REMOTE__ADDR] = jr_s("PERMISSIONSITEM_REMOTE_ADDR");
+    return JNULL;
+}
 s_JcPermissionItemData_m_jclinit_0 :: () -> JV {
+    if jcf_JcPermissionItemData {
+        jr_init_failed(jdesc_JcPermissionItemData());
+        return JNULL;
+    }
     if !jci_JcPermissionItemData {
         jci_JcPermissionItemData = true;
-        jsv_JcPermissionItemData[X_JcPermissionItemData_f_WHO] = jr_s("PERMISSIONSITEM_WHO");
-        jsv_JcPermissionItemData[X_JcPermissionItemData_f_WHAT] = jr_s("PERMISSIONSITEM_WHAT");
-        jsv_JcPermissionItemData[X_JcPermissionItemData_f_TYPE] = jr_s("PERMISSIONSITEM_TYPE");
-        jsv_JcPermissionItemData[X_JcPermissionItemData_f_START__TIME] = jr_s("PERMISSIONSITEM_START_TIME");
-        jsv_JcPermissionItemData[X_JcPermissionItemData_f_END__TIME] = jr_s("PERMISSIONSITEM_END_TIME");
-        jsv_JcPermissionItemData[X_JcPermissionItemData_f_REMOTE__ADDR] = jr_s("PERMISSIONSITEM_REMOTE_ADDR");
+        jcb_JcPermissionItemData();
+        if jxp {
+            jcf_JcPermissionItemData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

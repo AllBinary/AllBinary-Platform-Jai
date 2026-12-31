@@ -12,6 +12,7 @@ jsd_JcDirectionUtil :: () {
     jsv_JcDirectionUtil[0] = JNULL;
 }
 jci_JcDirectionUtil: bool;
+jcf_JcDirectionUtil: bool;
 jdc_JcDirectionUtil: *JDesc;
 jdesc_JcDirectionUtil :: () -> *JDesc {
     if jdc_JcDirectionUtil return jdc_JcDirectionUtil;
@@ -45,13 +46,26 @@ jdisp_JcDirectionUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDirectionUtil_m_jclinit_0 :: () -> JV {
+jcb_JcDirectionUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDirectionUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDirectionUtil[X_JcDirectionUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDirectionUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcDirectionUtil {
+        jr_init_failed(jdesc_JcDirectionUtil());
+        return JNULL;
+    }
     if !jci_JcDirectionUtil {
         jci_JcDirectionUtil = true;
-        jt1 = s_JcDirectionUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDirectionUtil[X_JcDirectionUtil_f_instance] = jt1;
+        jcb_JcDirectionUtil();
+        if jxp {
+            jcf_JcDirectionUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

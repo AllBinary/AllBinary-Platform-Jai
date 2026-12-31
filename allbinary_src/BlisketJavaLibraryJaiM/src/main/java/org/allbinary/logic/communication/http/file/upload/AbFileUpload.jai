@@ -7,6 +7,7 @@ jsv_JcAbFileUpload: [1] JV;
 jsd_JcAbFileUpload :: () {
 }
 jci_JcAbFileUpload: bool;
+jcf_JcAbFileUpload: bool;
 jdc_JcAbFileUpload: *JDesc;
 jdesc_JcAbFileUpload :: () -> *JDesc {
     if jdc_JcAbFileUpload return jdc_JcAbFileUpload;
@@ -33,12 +34,25 @@ jdisp_JcAbFileUpload :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbFileUpload_m_jclinit_0 :: () -> JV {
+jcb_JcAbFileUpload :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileUpload_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbFileUpload_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbFileUpload {
+        jr_init_failed(jdesc_JcAbFileUpload());
+        return JNULL;
+    }
     if !jci_JcAbFileUpload {
         jci_JcAbFileUpload = true;
-        jt1 = s_JcFileUpload_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbFileUpload();
+        if jxp {
+            jcf_JcAbFileUpload = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

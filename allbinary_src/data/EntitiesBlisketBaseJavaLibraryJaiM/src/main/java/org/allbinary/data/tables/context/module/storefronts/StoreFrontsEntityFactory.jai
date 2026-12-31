@@ -10,6 +10,7 @@ jsd_JcStoreFrontsEntityFactory :: () {
     jsv_JcStoreFrontsEntityFactory[0] = JNULL;
 }
 jci_JcStoreFrontsEntityFactory: bool;
+jcf_JcStoreFrontsEntityFactory: bool;
 jdc_JcStoreFrontsEntityFactory: *JDesc;
 jdesc_JcStoreFrontsEntityFactory :: () -> *JDesc {
     if jdc_JcStoreFrontsEntityFactory return jdc_JcStoreFrontsEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcStoreFrontsEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontsEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontsEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreFrontsEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStoreFrontsEntityFactory[X_JcStoreFrontsEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStoreFrontsEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontsEntityFactory {
+        jr_init_failed(jdesc_JcStoreFrontsEntityFactory());
+        return JNULL;
+    }
     if !jci_JcStoreFrontsEntityFactory {
         jci_JcStoreFrontsEntityFactory = true;
-        jt1 = s_JcStoreFrontsEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStoreFrontsEntityFactory[X_JcStoreFrontsEntityFactory_f_instance] = jt1;
+        jcb_JcStoreFrontsEntityFactory();
+        if jxp {
+            jcf_JcStoreFrontsEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

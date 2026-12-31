@@ -11,6 +11,7 @@ jsd_JcNewWorkFlowFactory :: () {
     jsv_JcNewWorkFlowFactory[0] = JNULL;
 }
 jci_JcNewWorkFlowFactory: bool;
+jcf_JcNewWorkFlowFactory: bool;
 jdc_JcNewWorkFlowFactory: *JDesc;
 jdesc_JcNewWorkFlowFactory :: () -> *JDesc {
     if jdc_JcNewWorkFlowFactory return jdc_JcNewWorkFlowFactory;
@@ -43,13 +44,26 @@ jdisp_JcNewWorkFlowFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNewWorkFlowFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNewWorkFlowFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNewWorkFlowFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNewWorkFlowFactory[X_JcNewWorkFlowFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNewWorkFlowFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNewWorkFlowFactory {
+        jr_init_failed(jdesc_JcNewWorkFlowFactory());
+        return JNULL;
+    }
     if !jci_JcNewWorkFlowFactory {
         jci_JcNewWorkFlowFactory = true;
-        jt1 = s_JcNewWorkFlowFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNewWorkFlowFactory[X_JcNewWorkFlowFactory_f_instance] = jt1;
+        jcb_JcNewWorkFlowFactory();
+        if jxp {
+            jcf_JcNewWorkFlowFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

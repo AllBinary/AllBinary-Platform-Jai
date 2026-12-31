@@ -12,6 +12,7 @@ jsv_JcPickedUpLayerInterfaceFactory: [1] JV;
 jsd_JcPickedUpLayerInterfaceFactory :: () {
 }
 jci_JcPickedUpLayerInterfaceFactory: bool;
+jcf_JcPickedUpLayerInterfaceFactory: bool;
 jdc_JcPickedUpLayerInterfaceFactory: *JDesc;
 jdesc_JcPickedUpLayerInterfaceFactory :: () -> *JDesc {
     if jdc_JcPickedUpLayerInterfaceFactory return jdc_JcPickedUpLayerInterfaceFactory;
@@ -45,12 +46,25 @@ jdisp_JcPickedUpLayerInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPickedUpLayerInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPickedUpLayerInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPickedUpLayerInterfaceFactoryBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPickedUpLayerInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickedUpLayerInterfaceFactory {
+        jr_init_failed(jdesc_JcPickedUpLayerInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcPickedUpLayerInterfaceFactory {
         jci_JcPickedUpLayerInterfaceFactory = true;
-        jt1 = s_JcPickedUpLayerInterfaceFactoryBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPickedUpLayerInterfaceFactory();
+        if jxp {
+            jcf_JcPickedUpLayerInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

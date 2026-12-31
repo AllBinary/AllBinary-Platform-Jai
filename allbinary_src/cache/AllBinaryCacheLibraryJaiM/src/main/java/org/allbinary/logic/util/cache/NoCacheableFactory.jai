@@ -7,6 +7,7 @@ jsv_JcNoCacheableFactory: [1] JV;
 jsd_JcNoCacheableFactory :: () {
 }
 jci_JcNoCacheableFactory: bool;
+jcf_JcNoCacheableFactory: bool;
 jdc_JcNoCacheableFactory: *JDesc;
 jdesc_JcNoCacheableFactory :: () -> *JDesc {
     if jdc_JcNoCacheableFactory return jdc_JcNoCacheableFactory;
@@ -37,9 +38,22 @@ jdisp_JcNoCacheableFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNoCacheableFactory :: () -> JV {
+    return JNULL;
+}
 s_JcNoCacheableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoCacheableFactory {
+        jr_init_failed(jdesc_JcNoCacheableFactory());
+        return JNULL;
+    }
     if !jci_JcNoCacheableFactory {
         jci_JcNoCacheableFactory = true;
+        jcb_JcNoCacheableFactory();
+        if jxp {
+            jcf_JcNoCacheableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

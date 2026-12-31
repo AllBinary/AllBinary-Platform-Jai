@@ -8,6 +8,7 @@ jsd_JcPreLogUtil :: () {
     jsv_JcPreLogUtil[0] = JNULL;
 }
 jci_JcPreLogUtil: bool;
+jcf_JcPreLogUtil: bool;
 jdc_JcPreLogUtil: *JDesc;
 jdesc_JcPreLogUtil :: () -> *JDesc {
     if jdc_JcPreLogUtil return jdc_JcPreLogUtil;
@@ -35,10 +36,23 @@ jdisp_JcPreLogUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPreLogUtil :: () -> JV {
+    jsv_JcPreLogUtil[X_JcPreLogUtil_f_LABEL] = jr_s("org.allbinary");
+    return JNULL;
+}
 s_JcPreLogUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreLogUtil {
+        jr_init_failed(jdesc_JcPreLogUtil());
+        return JNULL;
+    }
     if !jci_JcPreLogUtil {
         jci_JcPreLogUtil = true;
-        jsv_JcPreLogUtil[X_JcPreLogUtil_f_LABEL] = jr_s("org.allbinary");
+        jcb_JcPreLogUtil();
+        if jxp {
+            jcf_JcPreLogUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -82,7 +96,7 @@ s_JcPreLogUtil_m_jm__putOE_4 :: (a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
     v_l__className: JV;
     v_l__actualClassName: JV;
     v_l__message: JV;
-    jt1, jt2, jt3, jt4: JV;
+    jt1, jt2: JV;
     s_JcPreLogUtil_m_jclinit_0();
     if jxp return JNULL;
     jt1 = jsv_JcPreLogUtil[X_JcPreLogUtil_f_LABEL];
@@ -100,13 +114,8 @@ s_JcPreLogUtil_m_jm__putOE_4 :: (a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__get_4, JV.[v_l__className, v_l__functionName, v_l__specialMessage, v_l__exception]);
     if jxp return JNULL;
     v_l__message = jt2;
-    jss_Jcandroid();
-    if jxp return JNULL;
-    jt1 = jsv_Jcandroid[X_Jcandroid_f_util];
-    jt2 = jr_getf(jt1, Q_f__Log);
-    if jxp return JNULL;
-    jt3 = jsv_JcPreLogUtil[X_JcPreLogUtil_f_LABEL];
-    jt4 = jr_send(jt2, Z_jm__i_2, JV.[jt3, v_l__message]);
+    jt1 = jsv_JcPreLogUtil[X_JcPreLogUtil_f_LABEL];
+    jt2 = s_JcLog_m_jm__i_2(jt1, v_l__message);
     if jxp return JNULL;
     return JNULL;
 }
@@ -131,7 +140,7 @@ s_JcPreLogUtil_m_jm__putSE_4 :: (a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
     v_l__functionName: JV = a3;
     v_l__exception: JV = a4;
     v_l__message: JV;
-    jt1, jt2, jt3: JV;
+    jt1, jt2: JV;
     s_JcPreLogUtil_m_jclinit_0();
     if jxp return JNULL;
     jt1 = s_JcLogFormatUtil_m_jm__getInstance_0();
@@ -139,12 +148,7 @@ s_JcPreLogUtil_m_jm__putSE_4 :: (a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__get_4, JV.[v_l__className, v_l__functionName, v_l__specialMessage, v_l__exception]);
     if jxp return JNULL;
     v_l__message = jt2;
-    jss_Jcandroid();
-    if jxp return JNULL;
-    jt1 = jsv_Jcandroid[X_Jcandroid_f_util];
-    jt2 = jr_getf(jt1, Q_f__Log);
-    if jxp return JNULL;
-    jt3 = jr_send(jt2, Z_jm__i_2, JV.[v_l__className, v_l__message]);
+    jt1 = s_JcLog_m_jm__i_2(v_l__className, v_l__message);
     if jxp return JNULL;
     return JNULL;
 }

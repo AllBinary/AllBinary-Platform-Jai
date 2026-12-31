@@ -11,6 +11,7 @@ jsv_JcPlayerTopViewCharacterBehavior: [1] JV;
 jsd_JcPlayerTopViewCharacterBehavior :: () {
 }
 jci_JcPlayerTopViewCharacterBehavior: bool;
+jcf_JcPlayerTopViewCharacterBehavior: bool;
 jdc_JcPlayerTopViewCharacterBehavior: *JDesc;
 jdesc_JcPlayerTopViewCharacterBehavior :: () -> *JDesc {
     if jdc_JcPlayerTopViewCharacterBehavior return jdc_JcPlayerTopViewCharacterBehavior;
@@ -47,12 +48,25 @@ jdisp_JcPlayerTopViewCharacterBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlayerTopViewCharacterBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcPlayerTopViewCharacterBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTopViewCharacterBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPlayerTopViewCharacterBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlayerTopViewCharacterBehavior {
+        jr_init_failed(jdesc_JcPlayerTopViewCharacterBehavior());
+        return JNULL;
+    }
     if !jci_JcPlayerTopViewCharacterBehavior {
         jci_JcPlayerTopViewCharacterBehavior = true;
-        jt1 = s_JcTopViewCharacterBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPlayerTopViewCharacterBehavior();
+        if jxp {
+            jcf_JcPlayerTopViewCharacterBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

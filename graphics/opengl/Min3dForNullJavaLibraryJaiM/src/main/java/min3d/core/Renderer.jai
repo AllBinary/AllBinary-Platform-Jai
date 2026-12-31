@@ -8,6 +8,7 @@ jsv_JcRenderer: [1] JV;
 jsd_JcRenderer :: () {
 }
 jci_JcRenderer: bool;
+jcf_JcRenderer: bool;
 jdc_JcRenderer: *JDesc;
 jdesc_JcRenderer :: () -> *JDesc {
     if jdc_JcRenderer return jdc_JcRenderer;
@@ -36,9 +37,22 @@ jdisp_JcRenderer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRenderer :: () -> JV {
+    return JNULL;
+}
 s_JcRenderer_m_jclinit_0 :: () -> JV {
+    if jcf_JcRenderer {
+        jr_init_failed(jdesc_JcRenderer());
+        return JNULL;
+    }
     if !jci_JcRenderer {
         jci_JcRenderer = true;
+        jcb_JcRenderer();
+        if jxp {
+            jcf_JcRenderer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

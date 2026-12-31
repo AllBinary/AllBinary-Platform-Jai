@@ -8,6 +8,7 @@ jsv_JcImageArrayRotationAnimationCacheable: [1] JV;
 jsd_JcImageArrayRotationAnimationCacheable :: () {
 }
 jci_JcImageArrayRotationAnimationCacheable: bool;
+jcf_JcImageArrayRotationAnimationCacheable: bool;
 jdc_JcImageArrayRotationAnimationCacheable: *JDesc;
 jdesc_JcImageArrayRotationAnimationCacheable :: () -> *JDesc {
     if jdc_JcImageArrayRotationAnimationCacheable return jdc_JcImageArrayRotationAnimationCacheable;
@@ -37,12 +38,25 @@ jdisp_JcImageArrayRotationAnimationCacheable :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageArrayRotationAnimationCacheable_m_jclinit_0 :: () -> JV {
+jcb_JcImageArrayRotationAnimationCacheable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAdjustedImageArrayRotationAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageArrayRotationAnimationCacheable_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageArrayRotationAnimationCacheable {
+        jr_init_failed(jdesc_JcImageArrayRotationAnimationCacheable());
+        return JNULL;
+    }
     if !jci_JcImageArrayRotationAnimationCacheable {
         jci_JcImageArrayRotationAnimationCacheable = true;
-        jt1 = s_JcAdjustedImageArrayRotationAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageArrayRotationAnimationCacheable();
+        if jxp {
+            jcf_JcImageArrayRotationAnimationCacheable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

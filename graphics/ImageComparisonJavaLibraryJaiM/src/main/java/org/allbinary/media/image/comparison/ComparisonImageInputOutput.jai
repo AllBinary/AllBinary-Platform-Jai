@@ -11,6 +11,7 @@ jsd_JcComparisonImageInputOutput :: () {
     jsv_JcComparisonImageInputOutput[0] = JNULL;
 }
 jci_JcComparisonImageInputOutput: bool;
+jcf_JcComparisonImageInputOutput: bool;
 jdc_JcComparisonImageInputOutput: *JDesc;
 jdesc_JcComparisonImageInputOutput :: () -> *JDesc {
     if jdc_JcComparisonImageInputOutput return jdc_JcComparisonImageInputOutput;
@@ -44,10 +45,23 @@ jdisp_JcComparisonImageInputOutput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcComparisonImageInputOutput :: () -> JV {
+    jsv_JcComparisonImageInputOutput[X_JcComparisonImageInputOutput_f_ROOT__NAME] = jr_s("_Changed_");
+    return JNULL;
+}
 s_JcComparisonImageInputOutput_m_jclinit_0 :: () -> JV {
+    if jcf_JcComparisonImageInputOutput {
+        jr_init_failed(jdesc_JcComparisonImageInputOutput());
+        return JNULL;
+    }
     if !jci_JcComparisonImageInputOutput {
         jci_JcComparisonImageInputOutput = true;
-        jsv_JcComparisonImageInputOutput[X_JcComparisonImageInputOutput_f_ROOT__NAME] = jr_s("_Changed_");
+        jcb_JcComparisonImageInputOutput();
+        if jxp {
+            jcf_JcComparisonImageInputOutput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

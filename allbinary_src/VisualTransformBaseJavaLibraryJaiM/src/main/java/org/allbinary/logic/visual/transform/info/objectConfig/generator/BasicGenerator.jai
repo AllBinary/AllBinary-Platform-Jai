@@ -8,6 +8,7 @@ jsv_JcBasicGenerator: [1] JV;
 jsd_JcBasicGenerator :: () {
 }
 jci_JcBasicGenerator: bool;
+jcf_JcBasicGenerator: bool;
 jdc_JcBasicGenerator: *JDesc;
 jdesc_JcBasicGenerator :: () -> *JDesc {
     if jdc_JcBasicGenerator return jdc_JcBasicGenerator;
@@ -38,12 +39,25 @@ jdisp_JcBasicGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcBasicGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoObjectConfigGenerator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGenerator {
+        jr_init_failed(jdesc_JcBasicGenerator());
+        return JNULL;
+    }
     if !jci_JcBasicGenerator {
         jci_JcBasicGenerator = true;
-        jt1 = s_JcTransformInfoObjectConfigGenerator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicGenerator();
+        if jxp {
+            jcf_JcBasicGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

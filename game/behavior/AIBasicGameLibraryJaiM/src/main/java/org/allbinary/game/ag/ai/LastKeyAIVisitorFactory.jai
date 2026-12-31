@@ -8,6 +8,7 @@ jsd_JcLastKeyAIVisitorFactory :: () {
     jsv_JcLastKeyAIVisitorFactory[0] = JNULL;
 }
 jci_JcLastKeyAIVisitorFactory: bool;
+jcf_JcLastKeyAIVisitorFactory: bool;
 jdc_JcLastKeyAIVisitorFactory: *JDesc;
 jdesc_JcLastKeyAIVisitorFactory :: () -> *JDesc {
     if jdc_JcLastKeyAIVisitorFactory return jdc_JcLastKeyAIVisitorFactory;
@@ -35,13 +36,26 @@ jdisp_JcLastKeyAIVisitorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLastKeyAIVisitorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLastKeyAIVisitorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLastKeyAIVisitor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLastKeyAIVisitorFactory[X_JcLastKeyAIVisitorFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLastKeyAIVisitorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLastKeyAIVisitorFactory {
+        jr_init_failed(jdesc_JcLastKeyAIVisitorFactory());
+        return JNULL;
+    }
     if !jci_JcLastKeyAIVisitorFactory {
         jci_JcLastKeyAIVisitorFactory = true;
-        jt1 = s_JcLastKeyAIVisitor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLastKeyAIVisitorFactory[X_JcLastKeyAIVisitorFactory_f_instance] = jt1;
+        jcb_JcLastKeyAIVisitorFactory();
+        if jxp {
+            jcf_JcLastKeyAIVisitorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

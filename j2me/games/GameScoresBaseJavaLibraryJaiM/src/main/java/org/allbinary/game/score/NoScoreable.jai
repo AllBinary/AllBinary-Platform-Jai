@@ -10,6 +10,7 @@ jsd_JcNoScoreable :: () {
     jsv_JcNoScoreable[0] = JNULL;
 }
 jci_JcNoScoreable: bool;
+jcf_JcNoScoreable: bool;
 jdc_JcNoScoreable: *JDesc;
 jdesc_JcNoScoreable :: () -> *JDesc {
     if jdc_JcNoScoreable return jdc_JcNoScoreable;
@@ -41,15 +42,28 @@ jdisp_JcNoScoreable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoScoreable_m_jclinit_0 :: () -> JV {
+jcb_JcNoScoreable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScoreable_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNoScoreable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoScoreable[X_JcNoScoreable_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcNoScoreable_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoScoreable {
+        jr_init_failed(jdesc_JcNoScoreable());
+        return JNULL;
+    }
     if !jci_JcNoScoreable {
         jci_JcNoScoreable = true;
-        jt1 = s_JcScoreable_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNoScoreable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoScoreable[X_JcNoScoreable_f_SINGLETON] = jt1;
+        jcb_JcNoScoreable();
+        if jxp {
+            jcf_JcNoScoreable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

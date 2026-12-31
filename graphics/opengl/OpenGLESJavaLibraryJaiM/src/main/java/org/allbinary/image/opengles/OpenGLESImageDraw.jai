@@ -10,6 +10,7 @@ jsd_JcOpenGLESImageDraw :: () {
     jsv_JcOpenGLESImageDraw[0] = JNULL;
 }
 jci_JcOpenGLESImageDraw: bool;
+jcf_JcOpenGLESImageDraw: bool;
 jdc_JcOpenGLESImageDraw: *JDesc;
 jdesc_JcOpenGLESImageDraw :: () -> *JDesc {
     if jdc_JcOpenGLESImageDraw return jdc_JcOpenGLESImageDraw;
@@ -41,13 +42,26 @@ jdisp_JcOpenGLESImageDraw :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLESImageDraw_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLESImageDraw :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLESImageDraw_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLESImageDraw[X_JcOpenGLESImageDraw_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLESImageDraw_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESImageDraw {
+        jr_init_failed(jdesc_JcOpenGLESImageDraw());
+        return JNULL;
+    }
     if !jci_JcOpenGLESImageDraw {
         jci_JcOpenGLESImageDraw = true;
-        jt1 = s_JcOpenGLESImageDraw_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLESImageDraw[X_JcOpenGLESImageDraw_f_instance] = jt1;
+        jcb_JcOpenGLESImageDraw();
+        if jxp {
+            jcf_JcOpenGLESImageDraw = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcRequestMapInterface: [1] JV;
 jsd_JcRequestMapInterface :: () {
 }
 jci_JcRequestMapInterface: bool;
+jcf_JcRequestMapInterface: bool;
 jdc_JcRequestMapInterface: *JDesc;
 jdesc_JcRequestMapInterface :: () -> *JDesc {
     if jdc_JcRequestMapInterface return jdc_JcRequestMapInterface;
@@ -30,9 +31,22 @@ jdisp_JcRequestMapInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRequestMapInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRequestMapInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRequestMapInterface {
+        jr_init_failed(jdesc_JcRequestMapInterface());
+        return JNULL;
+    }
     if !jci_JcRequestMapInterface {
         jci_JcRequestMapInterface = true;
+        jcb_JcRequestMapInterface();
+        if jxp {
+            jcf_JcRequestMapInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

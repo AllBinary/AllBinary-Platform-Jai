@@ -29,6 +29,7 @@ jsd_JcGameConfigurationCentral :: () {
     jsv_JcGameConfigurationCentral[0] = JNULL;
 }
 jci_JcGameConfigurationCentral: bool;
+jcf_JcGameConfigurationCentral: bool;
 jdc_JcGameConfigurationCentral: *JDesc;
 jdesc_JcGameConfigurationCentral :: () -> *JDesc {
     if jdc_JcGameConfigurationCentral return jdc_JcGameConfigurationCentral;
@@ -81,15 +82,28 @@ jdisp_JcGameConfigurationCentral :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameConfigurationCentral_m_jclinit_0 :: () -> JV {
+jcb_JcGameConfigurationCentral :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcGameConfigurationCentral[X_JcGameConfigurationCentral_f_SINGLETON] = jt2;
+    return JNULL;
+}
+s_JcGameConfigurationCentral_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameConfigurationCentral {
+        jr_init_failed(jdesc_JcGameConfigurationCentral());
+        return JNULL;
+    }
     if !jci_JcGameConfigurationCentral {
         jci_JcGameConfigurationCentral = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcGameConfigurationCentral[X_JcGameConfigurationCentral_f_SINGLETON] = jt2;
+        jcb_JcGameConfigurationCentral();
+        if jxp {
+            jcf_JcGameConfigurationCentral = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

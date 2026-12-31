@@ -6,6 +6,7 @@ jsv_JcActivityFractureInputUtilFactory: [1] JV;
 jsd_JcActivityFractureInputUtilFactory :: () {
 }
 jci_JcActivityFractureInputUtilFactory: bool;
+jcf_JcActivityFractureInputUtilFactory: bool;
 jdc_JcActivityFractureInputUtilFactory: *JDesc;
 jdesc_JcActivityFractureInputUtilFactory :: () -> *JDesc {
     if jdc_JcActivityFractureInputUtilFactory return jdc_JcActivityFractureInputUtilFactory;
@@ -33,9 +34,22 @@ jdisp_JcActivityFractureInputUtilFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcActivityFractureInputUtilFactory :: () -> JV {
+    return JNULL;
+}
 s_JcActivityFractureInputUtilFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcActivityFractureInputUtilFactory {
+        jr_init_failed(jdesc_JcActivityFractureInputUtilFactory());
+        return JNULL;
+    }
     if !jci_JcActivityFractureInputUtilFactory {
         jci_JcActivityFractureInputUtilFactory = true;
+        jcb_JcActivityFractureInputUtilFactory();
+        if jxp {
+            jcf_JcActivityFractureInputUtilFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

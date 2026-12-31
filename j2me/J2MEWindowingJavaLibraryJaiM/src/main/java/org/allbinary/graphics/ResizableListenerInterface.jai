@@ -6,6 +6,7 @@ jsv_JcResizableListenerInterface: [1] JV;
 jsd_JcResizableListenerInterface :: () {
 }
 jci_JcResizableListenerInterface: bool;
+jcf_JcResizableListenerInterface: bool;
 jdc_JcResizableListenerInterface: *JDesc;
 jdesc_JcResizableListenerInterface :: () -> *JDesc {
     if jdc_JcResizableListenerInterface return jdc_JcResizableListenerInterface;
@@ -30,9 +31,22 @@ jdisp_JcResizableListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcResizableListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcResizableListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcResizableListenerInterface {
+        jr_init_failed(jdesc_JcResizableListenerInterface());
+        return JNULL;
+    }
     if !jci_JcResizableListenerInterface {
         jci_JcResizableListenerInterface = true;
+        jcb_JcResizableListenerInterface();
+        if jxp {
+            jcf_JcResizableListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

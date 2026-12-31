@@ -8,6 +8,7 @@ jsv_JcPaymentGatewayHelperFactory: [1] JV;
 jsd_JcPaymentGatewayHelperFactory :: () {
 }
 jci_JcPaymentGatewayHelperFactory: bool;
+jcf_JcPaymentGatewayHelperFactory: bool;
 jdc_JcPaymentGatewayHelperFactory: *JDesc;
 jdesc_JcPaymentGatewayHelperFactory :: () -> *JDesc {
     if jdc_JcPaymentGatewayHelperFactory return jdc_JcPaymentGatewayHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcPaymentGatewayHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentGatewayHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentGatewayHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentGatewayHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayHelperFactory {
+        jr_init_failed(jdesc_JcPaymentGatewayHelperFactory());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayHelperFactory {
         jci_JcPaymentGatewayHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentGatewayHelperFactory();
+        if jxp {
+            jcf_JcPaymentGatewayHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

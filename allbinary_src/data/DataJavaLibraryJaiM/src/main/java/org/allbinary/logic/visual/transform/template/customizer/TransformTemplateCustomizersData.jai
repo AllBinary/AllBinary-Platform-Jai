@@ -8,6 +8,7 @@ jsd_JcTransformTemplateCustomizersData :: () {
     jsv_JcTransformTemplateCustomizersData[0] = JNULL;
 }
 jci_JcTransformTemplateCustomizersData: bool;
+jcf_JcTransformTemplateCustomizersData: bool;
 jdc_JcTransformTemplateCustomizersData: *JDesc;
 jdesc_JcTransformTemplateCustomizersData :: () -> *JDesc {
     if jdc_JcTransformTemplateCustomizersData return jdc_JcTransformTemplateCustomizersData;
@@ -35,10 +36,23 @@ jdisp_JcTransformTemplateCustomizersData :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformTemplateCustomizersData :: () -> JV {
+    jsv_JcTransformTemplateCustomizersData[X_JcTransformTemplateCustomizersData_f_NAME] = jr_s("TEMPLATE_CUSTOMIZERS_NAME");
+    return JNULL;
+}
 s_JcTransformTemplateCustomizersData_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformTemplateCustomizersData {
+        jr_init_failed(jdesc_JcTransformTemplateCustomizersData());
+        return JNULL;
+    }
     if !jci_JcTransformTemplateCustomizersData {
         jci_JcTransformTemplateCustomizersData = true;
-        jsv_JcTransformTemplateCustomizersData[X_JcTransformTemplateCustomizersData_f_NAME] = jr_s("TEMPLATE_CUSTOMIZERS_NAME");
+        jcb_JcTransformTemplateCustomizersData();
+        if jxp {
+            jcf_JcTransformTemplateCustomizersData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

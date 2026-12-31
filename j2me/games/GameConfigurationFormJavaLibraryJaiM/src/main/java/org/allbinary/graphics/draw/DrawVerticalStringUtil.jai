@@ -17,6 +17,7 @@ jsd_JcDrawVerticalStringUtil :: () {
     jsv_JcDrawVerticalStringUtil[0] = JNULL;
 }
 jci_JcDrawVerticalStringUtil: bool;
+jcf_JcDrawVerticalStringUtil: bool;
 jdc_JcDrawVerticalStringUtil: *JDesc;
 jdesc_JcDrawVerticalStringUtil :: () -> *JDesc {
     if jdc_JcDrawVerticalStringUtil return jdc_JcDrawVerticalStringUtil;
@@ -57,13 +58,26 @@ jdisp_JcDrawVerticalStringUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDrawVerticalStringUtil_m_jclinit_0 :: () -> JV {
+jcb_JcDrawVerticalStringUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDrawVerticalStringUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDrawVerticalStringUtil[X_JcDrawVerticalStringUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDrawVerticalStringUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcDrawVerticalStringUtil {
+        jr_init_failed(jdesc_JcDrawVerticalStringUtil());
+        return JNULL;
+    }
     if !jci_JcDrawVerticalStringUtil {
         jci_JcDrawVerticalStringUtil = true;
-        jt1 = s_JcDrawVerticalStringUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDrawVerticalStringUtil[X_JcDrawVerticalStringUtil_f_instance] = jt1;
+        jcb_JcDrawVerticalStringUtil();
+        if jxp {
+            jcf_JcDrawVerticalStringUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -113,6 +127,7 @@ i_JcDrawVerticalStringUtil_m_jm__updateMeasurement_2 :: (jthis: JV, a1: JV, a2: 
     v_l__string: JV = a2;
     v_l__openGLFeatureUtil: JV;
     v_l__font: JV;
+    v_l__isExact: JV;
     v_l__size: JV;
     v_l__aChar: JV;
     v_l__offsetXArray: JV;
@@ -131,39 +146,45 @@ i_JcDrawVerticalStringUtil_m_jm__updateMeasurement_2 :: (jthis: JV, a1: JV, a2: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__offsetY, jI(0));
     if jxp return JNULL;
-    jt1 = s_JcJ2MEUtil_m_jm__isHTML_0();
+    jt1 = s_JcTextAnimation_m_jm__isFontTextureOffset_0();
     if jxp return JNULL;
-    if jr_tb(jt1) {
-        jt1 = jr_getf(jthis, Q_f__charHeight);
-        if jxp return JNULL;
-        jt2 = jr_op_add_i(jt1, jI(1));
-        if jxp return JNULL;
-        jr_setf(jthis, Q_f__charHeight, jt2);
-        if jxp return JNULL;
+    v_l__isExact = jB(!(jr_tb(jt1)));
+    if jr_tb(v_l__isExact) {
     } else {
-        jt1 = jr_send(v_l__openGLFeatureUtil, Z_jm__isAnyThreed_0, JV.[]);
+        jt1 = s_JcJ2MEUtil_m_jm__isHTML_0();
         if jxp return JNULL;
         if jr_tb(jt1) {
             jt1 = jr_getf(jthis, Q_f__charHeight);
             if jxp return JNULL;
-            jt2 = jr_op_add_i(jt1, jI(2));
+            jt2 = jr_op_add_i(jt1, jI(1));
             if jxp return JNULL;
             jr_setf(jthis, Q_f__charHeight, jt2);
             if jxp return JNULL;
-            jt1 = s_JcAndroidUtil_m_jm__isAndroid_0();
+        } else {
+            jt1 = jr_send(v_l__openGLFeatureUtil, Z_jm__isAnyThreed_0, JV.[]);
             if jxp return JNULL;
             if jr_tb(jt1) {
-            } else {
                 jt1 = jr_getf(jthis, Q_f__charHeight);
                 if jxp return JNULL;
-                jt2 = jr_op_mul_i(jt1, jI(2));
+                jt2 = jr_op_add_i(jt1, jI(2));
                 if jxp return JNULL;
-                jt3 = jr_op_div_i(jt2, jI(3));
+                jr_setf(jthis, Q_f__charHeight, jt2);
                 if jxp return JNULL;
-                jt4 = jr_op_add_i(jI(2), jt3);
+                jt1 = s_JcAndroidUtil_m_jm__isAndroid_0();
                 if jxp return JNULL;
-                jr_setf(jthis, Q_f__offsetY, jt4);
-                if jxp return JNULL;
+                if jr_tb(jt1) {
+                } else {
+                    jt1 = jr_getf(jthis, Q_f__charHeight);
+                    if jxp return JNULL;
+                    jt2 = jr_op_mul_i(jt1, jI(2));
+                    if jxp return JNULL;
+                    jt3 = jr_op_div_i(jt2, jI(3));
+                    if jxp return JNULL;
+                    jt4 = jr_op_add_i(jI(2), jt3);
+                    if jxp return JNULL;
+                    jr_setf(jthis, Q_f__offsetY, jt4);
+                    if jxp return JNULL;
+                }
             }
         }
     }
@@ -185,15 +206,26 @@ i_JcDrawVerticalStringUtil_m_jm__updateMeasurement_2 :: (jthis: JV, a1: JV, a2: 
         jt1 = jr_send(v_l__string, Z_jm__charAt_1, JV.[v_l__index]);
         if jxp return JNULL;
         v_l__aChar = jt1;
-        jt1 = jr_send(v_l__openGLFeatureUtil, Z_jm__isAnyThreed_0, JV.[]);
-        if jxp return JNULL;
-        if jr_tb(jt1) {
+        if jr_tb(v_l__isExact) {
             jt1 = jr_sendh("jm_charWidth", "C", v_l__font, Z_jm__charWidth_1, JV.[v_l__aChar]);
             if jxp return JNULL;
-            jt2 = jr_op_div_i(jt1, jI(2));
+            jt2 = jr_op_shr_i(jt1, jI(1));
             if jxp return JNULL;
-            jr_aset(v_l__offsetXArray, v_l__index, jt2);
+            jt3 = jr_neg(jt2, #char "i");
             if jxp return JNULL;
+            jr_aset(v_l__offsetXArray, v_l__index, jt3);
+            if jxp return JNULL;
+        } else {
+            jt1 = jr_send(v_l__openGLFeatureUtil, Z_jm__isAnyThreed_0, JV.[]);
+            if jxp return JNULL;
+            if jr_tb(jt1) {
+                jt1 = jr_sendh("jm_charWidth", "C", v_l__font, Z_jm__charWidth_1, JV.[v_l__aChar]);
+                if jxp return JNULL;
+                jt2 = jr_op_div_i(jt1, jI(2));
+                if jxp return JNULL;
+                jr_aset(v_l__offsetXArray, v_l__index, jt2);
+                if jxp return JNULL;
+            }
         }
         v_l__index = jr_inc(v_l__index, #char "i", jI(-1));
         if jxp return JNULL;

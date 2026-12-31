@@ -11,6 +11,7 @@ jsd_JcMobileClientInformation :: () {
     jsv_JcMobileClientInformation[1] = JNULL;
 }
 jci_JcMobileClientInformation: bool;
+jcf_JcMobileClientInformation: bool;
 jdc_JcMobileClientInformation: *JDesc;
 jdesc_JcMobileClientInformation :: () -> *JDesc {
     if jdc_JcMobileClientInformation return jdc_JcMobileClientInformation;
@@ -37,21 +38,34 @@ jdisp_JcMobileClientInformation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMobileClientInformation_m_jclinit_0 :: () -> JV {
+jcb_JcMobileClientInformation :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcAbeClientInformation_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcMobileClientInformation[X_JcMobileClientInformation_f_DESC] = jr_s("Mobile");
+    jt1 = jr_str(jr_s("Android"));
+    if jxp return JNULL;
+    jt2 = jsv_JcMobileClientInformation[X_JcMobileClientInformation_f_DESC];
+    jt3 = jr_str(jt2);
+    if jxp return JNULL;
+    jt4 = jr_cat(jt1, jt3);
+    if jxp return JNULL;
+    jsv_JcMobileClientInformation[X_JcMobileClientInformation_f_ANDROID__DESC] = jt4;
+    return JNULL;
+}
+s_JcMobileClientInformation_m_jclinit_0 :: () -> JV {
+    if jcf_JcMobileClientInformation {
+        jr_init_failed(jdesc_JcMobileClientInformation());
+        return JNULL;
+    }
     if !jci_JcMobileClientInformation {
         jci_JcMobileClientInformation = true;
-        jt1 = s_JcAbeClientInformation_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcMobileClientInformation[X_JcMobileClientInformation_f_DESC] = jr_s("Mobile");
-        jt1 = jr_str(jr_s("Android"));
-        if jxp return JNULL;
-        jt2 = jsv_JcMobileClientInformation[X_JcMobileClientInformation_f_DESC];
-        jt3 = jr_str(jt2);
-        if jxp return JNULL;
-        jt4 = jr_cat(jt1, jt3);
-        if jxp return JNULL;
-        jsv_JcMobileClientInformation[X_JcMobileClientInformation_f_ANDROID__DESC] = jt4;
+        jcb_JcMobileClientInformation();
+        if jxp {
+            jcf_JcMobileClientInformation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

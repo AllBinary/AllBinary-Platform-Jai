@@ -10,6 +10,7 @@ jsd_JcDataOutputStreamFactory :: () {
     jsv_JcDataOutputStreamFactory[0] = JNULL;
 }
 jci_JcDataOutputStreamFactory: bool;
+jcf_JcDataOutputStreamFactory: bool;
 jdc_JcDataOutputStreamFactory: *JDesc;
 jdesc_JcDataOutputStreamFactory :: () -> *JDesc {
     if jdc_JcDataOutputStreamFactory return jdc_JcDataOutputStreamFactory;
@@ -41,13 +42,26 @@ jdisp_JcDataOutputStreamFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDataOutputStreamFactory_m_jclinit_0 :: () -> JV {
+jcb_JcDataOutputStreamFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDataOutputStreamFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDataOutputStreamFactory[X_JcDataOutputStreamFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDataOutputStreamFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcDataOutputStreamFactory {
+        jr_init_failed(jdesc_JcDataOutputStreamFactory());
+        return JNULL;
+    }
     if !jci_JcDataOutputStreamFactory {
         jci_JcDataOutputStreamFactory = true;
-        jt1 = s_JcDataOutputStreamFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDataOutputStreamFactory[X_JcDataOutputStreamFactory_f_instance] = jt1;
+        jcb_JcDataOutputStreamFactory();
+        if jxp {
+            jcf_JcDataOutputStreamFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

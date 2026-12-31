@@ -11,6 +11,7 @@ jsd_JcColorFromEventUtil :: () {
     jsv_JcColorFromEventUtil[0] = JNULL;
 }
 jci_JcColorFromEventUtil: bool;
+jcf_JcColorFromEventUtil: bool;
 jdc_JcColorFromEventUtil: *JDesc;
 jdesc_JcColorFromEventUtil :: () -> *JDesc {
     if jdc_JcColorFromEventUtil return jdc_JcColorFromEventUtil;
@@ -42,13 +43,26 @@ jdisp_JcColorFromEventUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorFromEventUtil_m_jclinit_0 :: () -> JV {
+jcb_JcColorFromEventUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcColorFromEventUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcColorFromEventUtil[X_JcColorFromEventUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcColorFromEventUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorFromEventUtil {
+        jr_init_failed(jdesc_JcColorFromEventUtil());
+        return JNULL;
+    }
     if !jci_JcColorFromEventUtil {
         jci_JcColorFromEventUtil = true;
-        jt1 = s_JcColorFromEventUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcColorFromEventUtil[X_JcColorFromEventUtil_f_instance] = jt1;
+        jcb_JcColorFromEventUtil();
+        if jxp {
+            jcf_JcColorFromEventUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

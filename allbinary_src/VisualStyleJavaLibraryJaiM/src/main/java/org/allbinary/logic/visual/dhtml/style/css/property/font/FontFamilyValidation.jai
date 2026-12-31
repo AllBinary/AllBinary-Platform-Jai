@@ -12,6 +12,7 @@ jsv_JcFontFamilyValidation: [1] JV;
 jsd_JcFontFamilyValidation :: () {
 }
 jci_JcFontFamilyValidation: bool;
+jcf_JcFontFamilyValidation: bool;
 jdc_JcFontFamilyValidation: *JDesc;
 jdesc_JcFontFamilyValidation :: () -> *JDesc {
     if jdc_JcFontFamilyValidation return jdc_JcFontFamilyValidation;
@@ -51,12 +52,25 @@ jdisp_JcFontFamilyValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFontFamilyValidation_m_jclinit_0 :: () -> JV {
+jcb_JcFontFamilyValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFontFamilyView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcFontFamilyValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcFontFamilyValidation {
+        jr_init_failed(jdesc_JcFontFamilyValidation());
+        return JNULL;
+    }
     if !jci_JcFontFamilyValidation {
         jci_JcFontFamilyValidation = true;
-        jt1 = s_JcFontFamilyView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcFontFamilyValidation();
+        if jxp {
+            jcf_JcFontFamilyValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcAdminConfigurationHelperFactory :: () {
     jsv_JcAdminConfigurationHelperFactory[1] = JNULL;
 }
 jci_JcAdminConfigurationHelperFactory: bool;
+jcf_JcAdminConfigurationHelperFactory: bool;
 jdc_JcAdminConfigurationHelperFactory: *JDesc;
 jdesc_JcAdminConfigurationHelperFactory :: () -> *JDesc {
     if jdc_JcAdminConfigurationHelperFactory return jdc_JcAdminConfigurationHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcAdminConfigurationHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdminConfigurationHelperFactory :: () -> JV {
+    jsv_JcAdminConfigurationHelperFactory[X_JcAdminConfigurationHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.AdminConfigurationHelper");
+    jsv_JcAdminConfigurationHelperFactory[X_JcAdminConfigurationHelperFactory_f_FACTORYNAME] = jr_s("AdminConfigurationHelperFactory");
+    return JNULL;
+}
 s_JcAdminConfigurationHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdminConfigurationHelperFactory {
+        jr_init_failed(jdesc_JcAdminConfigurationHelperFactory());
+        return JNULL;
+    }
     if !jci_JcAdminConfigurationHelperFactory {
         jci_JcAdminConfigurationHelperFactory = true;
-        jsv_JcAdminConfigurationHelperFactory[X_JcAdminConfigurationHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.AdminConfigurationHelper");
-        jsv_JcAdminConfigurationHelperFactory[X_JcAdminConfigurationHelperFactory_f_FACTORYNAME] = jr_s("AdminConfigurationHelperFactory");
+        jcb_JcAdminConfigurationHelperFactory();
+        if jxp {
+            jcf_JcAdminConfigurationHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcLogData: [1] JV;
 jsd_JcLogData :: () {
 }
 jci_JcLogData: bool;
+jcf_JcLogData: bool;
 jdc_JcLogData: *JDesc;
 jdesc_JcLogData :: () -> *JDesc {
     if jdc_JcLogData return jdc_JcLogData;
@@ -45,9 +46,22 @@ jdisp_JcLogData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLogData :: () -> JV {
+    return JNULL;
+}
 s_JcLogData_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogData {
+        jr_init_failed(jdesc_JcLogData());
+        return JNULL;
+    }
     if !jci_JcLogData {
         jci_JcLogData = true;
+        jcb_JcLogData();
+        if jxp {
+            jcf_JcLogData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

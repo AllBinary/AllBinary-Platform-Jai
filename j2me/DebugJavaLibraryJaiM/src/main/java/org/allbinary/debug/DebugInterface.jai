@@ -10,6 +10,7 @@ jsv_JcDebugInterface: [1] JV;
 jsd_JcDebugInterface :: () {
 }
 jci_JcDebugInterface: bool;
+jcf_JcDebugInterface: bool;
 jdc_JcDebugInterface: *JDesc;
 jdesc_JcDebugInterface :: () -> *JDesc {
     if jdc_JcDebugInterface return jdc_JcDebugInterface;
@@ -42,9 +43,22 @@ jdisp_JcDebugInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDebugInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDebugInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDebugInterface {
+        jr_init_failed(jdesc_JcDebugInterface());
+        return JNULL;
+    }
     if !jci_JcDebugInterface {
         jci_JcDebugInterface = true;
+        jcb_JcDebugInterface();
+        if jxp {
+            jcf_JcDebugInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

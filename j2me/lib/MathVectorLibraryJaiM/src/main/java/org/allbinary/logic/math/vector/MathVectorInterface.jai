@@ -8,6 +8,7 @@ jsv_JcMathVectorInterface: [1] JV;
 jsd_JcMathVectorInterface :: () {
 }
 jci_JcMathVectorInterface: bool;
+jcf_JcMathVectorInterface: bool;
 jdc_JcMathVectorInterface: *JDesc;
 jdesc_JcMathVectorInterface :: () -> *JDesc {
     if jdc_JcMathVectorInterface return jdc_JcMathVectorInterface;
@@ -36,9 +37,22 @@ jdisp_JcMathVectorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMathVectorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcMathVectorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcMathVectorInterface {
+        jr_init_failed(jdesc_JcMathVectorInterface());
+        return JNULL;
+    }
     if !jci_JcMathVectorInterface {
         jci_JcMathVectorInterface = true;
+        jcb_JcMathVectorInterface();
+        if jxp {
+            jcf_JcMathVectorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

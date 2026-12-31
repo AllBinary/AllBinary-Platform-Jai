@@ -9,6 +9,7 @@ jsv_JcInputAutomationRobotChangeEvent: [1] JV;
 jsd_JcInputAutomationRobotChangeEvent :: () {
 }
 jci_JcInputAutomationRobotChangeEvent: bool;
+jcf_JcInputAutomationRobotChangeEvent: bool;
 jdc_JcInputAutomationRobotChangeEvent: *JDesc;
 jdesc_JcInputAutomationRobotChangeEvent :: () -> *JDesc {
     if jdc_JcInputAutomationRobotChangeEvent return jdc_JcInputAutomationRobotChangeEvent;
@@ -38,9 +39,22 @@ jdisp_JcInputAutomationRobotChangeEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationRobotChangeEvent :: () -> JV {
+    return JNULL;
+}
 s_JcInputAutomationRobotChangeEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationRobotChangeEvent {
+        jr_init_failed(jdesc_JcInputAutomationRobotChangeEvent());
+        return JNULL;
+    }
     if !jci_JcInputAutomationRobotChangeEvent {
         jci_JcInputAutomationRobotChangeEvent = true;
+        jcb_JcInputAutomationRobotChangeEvent();
+        if jxp {
+            jcf_JcInputAutomationRobotChangeEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

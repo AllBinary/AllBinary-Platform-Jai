@@ -6,6 +6,7 @@ jsv_JcControllable2: [1] JV;
 jsd_JcControllable2 :: () {
 }
 jci_JcControllable2: bool;
+jcf_JcControllable2: bool;
 jdc_JcControllable2: *JDesc;
 jdesc_JcControllable2 :: () -> *JDesc {
     if jdc_JcControllable2 return jdc_JcControllable2;
@@ -30,9 +31,22 @@ jdisp_JcControllable2 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcControllable2 :: () -> JV {
+    return JNULL;
+}
 s_JcControllable2_m_jclinit_0 :: () -> JV {
+    if jcf_JcControllable2 {
+        jr_init_failed(jdesc_JcControllable2());
+        return JNULL;
+    }
     if !jci_JcControllable2 {
         jci_JcControllable2 = true;
+        jcb_JcControllable2();
+        if jxp {
+            jcf_JcControllable2 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

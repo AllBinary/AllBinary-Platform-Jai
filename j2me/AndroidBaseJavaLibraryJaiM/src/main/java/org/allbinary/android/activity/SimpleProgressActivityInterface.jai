@@ -9,6 +9,7 @@ jsv_JcSimpleProgressActivityInterface: [1] JV;
 jsd_JcSimpleProgressActivityInterface :: () {
 }
 jci_JcSimpleProgressActivityInterface: bool;
+jcf_JcSimpleProgressActivityInterface: bool;
 jdc_JcSimpleProgressActivityInterface: *JDesc;
 jdesc_JcSimpleProgressActivityInterface :: () -> *JDesc {
     if jdc_JcSimpleProgressActivityInterface return jdc_JcSimpleProgressActivityInterface;
@@ -39,9 +40,22 @@ jdisp_JcSimpleProgressActivityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSimpleProgressActivityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcSimpleProgressActivityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimpleProgressActivityInterface {
+        jr_init_failed(jdesc_JcSimpleProgressActivityInterface());
+        return JNULL;
+    }
     if !jci_JcSimpleProgressActivityInterface {
         jci_JcSimpleProgressActivityInterface = true;
+        jcb_JcSimpleProgressActivityInterface();
+        if jxp {
+            jcf_JcSimpleProgressActivityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

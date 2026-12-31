@@ -6,6 +6,7 @@ jsv_JcPickupProcessorInterface: [1] JV;
 jsd_JcPickupProcessorInterface :: () {
 }
 jci_JcPickupProcessorInterface: bool;
+jcf_JcPickupProcessorInterface: bool;
 jdc_JcPickupProcessorInterface: *JDesc;
 jdesc_JcPickupProcessorInterface :: () -> *JDesc {
     if jdc_JcPickupProcessorInterface return jdc_JcPickupProcessorInterface;
@@ -30,9 +31,22 @@ jdisp_JcPickupProcessorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPickupProcessorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPickupProcessorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickupProcessorInterface {
+        jr_init_failed(jdesc_JcPickupProcessorInterface());
+        return JNULL;
+    }
     if !jci_JcPickupProcessorInterface {
         jci_JcPickupProcessorInterface = true;
+        jcb_JcPickupProcessorInterface();
+        if jxp {
+            jcf_JcPickupProcessorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

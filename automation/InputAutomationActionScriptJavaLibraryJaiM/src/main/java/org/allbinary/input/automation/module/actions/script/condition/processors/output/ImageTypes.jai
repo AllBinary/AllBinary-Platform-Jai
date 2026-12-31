@@ -11,6 +11,7 @@ jsv_JcImageTypes: [1] JV;
 jsd_JcImageTypes :: () {
 }
 jci_JcImageTypes: bool;
+jcf_JcImageTypes: bool;
 jdc_JcImageTypes: *JDesc;
 jdesc_JcImageTypes :: () -> *JDesc {
     if jdc_JcImageTypes return jdc_JcImageTypes;
@@ -47,9 +48,22 @@ jdisp_JcImageTypes :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageTypes :: () -> JV {
+    return JNULL;
+}
 s_JcImageTypes_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageTypes {
+        jr_init_failed(jdesc_JcImageTypes());
+        return JNULL;
+    }
     if !jci_JcImageTypes {
         jci_JcImageTypes = true;
+        jcb_JcImageTypes();
+        if jxp {
+            jcf_JcImageTypes = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

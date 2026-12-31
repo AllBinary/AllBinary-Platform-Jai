@@ -8,6 +8,7 @@ jsv_JcNoMagneticFieldSensor: [1] JV;
 jsd_JcNoMagneticFieldSensor :: () {
 }
 jci_JcNoMagneticFieldSensor: bool;
+jcf_JcNoMagneticFieldSensor: bool;
 jdc_JcNoMagneticFieldSensor: *JDesc;
 jdesc_JcNoMagneticFieldSensor :: () -> *JDesc {
     if jdc_JcNoMagneticFieldSensor return jdc_JcNoMagneticFieldSensor;
@@ -40,12 +41,25 @@ jdisp_JcNoMagneticFieldSensor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoMagneticFieldSensor_m_jclinit_0 :: () -> JV {
+jcb_JcNoMagneticFieldSensor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryMagneticFieldSensor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNoMagneticFieldSensor_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoMagneticFieldSensor {
+        jr_init_failed(jdesc_JcNoMagneticFieldSensor());
+        return JNULL;
+    }
     if !jci_JcNoMagneticFieldSensor {
         jci_JcNoMagneticFieldSensor = true;
-        jt1 = s_JcAllBinaryMagneticFieldSensor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNoMagneticFieldSensor();
+        if jxp {
+            jcf_JcNoMagneticFieldSensor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

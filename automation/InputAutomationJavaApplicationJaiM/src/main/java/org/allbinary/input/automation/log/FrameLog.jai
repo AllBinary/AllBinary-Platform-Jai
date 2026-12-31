@@ -20,6 +20,7 @@ jsd_JcFrameLog :: () {
     jsv_JcFrameLog[2] = JNULL;
 }
 jci_JcFrameLog: bool;
+jcf_JcFrameLog: bool;
 jdc_JcFrameLog: *JDesc;
 jdesc_JcFrameLog :: () -> *JDesc {
     if jdc_JcFrameLog return jdc_JcFrameLog;
@@ -57,25 +58,38 @@ jdisp_JcFrameLog :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFrameLog_m_jclinit_0 :: () -> JV {
+jcb_JcFrameLog :: () -> JV {
     jt1, jt2: JV;
+    jt1 = jr_rt_newString_1(jr_s("Frame: "));
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getBytes_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcFrameLog[X_JcFrameLog_f_frameBytes] = jt2;
+    jt1 = jr_rt_newString_1(jr_s("Info: \n"));
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getBytes_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcFrameLog[X_JcFrameLog_f_info] = jt2;
+    jt1 = jr_rt_newString_1(jr_s("Actions: \n"));
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getBytes_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcFrameLog[X_JcFrameLog_f_actions] = jt2;
+    return JNULL;
+}
+s_JcFrameLog_m_jclinit_0 :: () -> JV {
+    if jcf_JcFrameLog {
+        jr_init_failed(jdesc_JcFrameLog());
+        return JNULL;
+    }
     if !jci_JcFrameLog {
         jci_JcFrameLog = true;
-        jt1 = jr_rt_newString_1(jr_s("Frame: "));
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getBytes_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcFrameLog[X_JcFrameLog_f_frameBytes] = jt2;
-        jt1 = jr_rt_newString_1(jr_s("Info: \n"));
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getBytes_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcFrameLog[X_JcFrameLog_f_info] = jt2;
-        jt1 = jr_rt_newString_1(jr_s("Actions: \n"));
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getBytes_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcFrameLog[X_JcFrameLog_f_actions] = jt2;
+        jcb_JcFrameLog();
+        if jxp {
+            jcf_JcFrameLog = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcHeadingData :: () {
     jsv_JcHeadingData[0] = JNULL;
 }
 jci_JcHeadingData: bool;
+jcf_JcHeadingData: bool;
 jdc_JcHeadingData: *JDesc;
 jdesc_JcHeadingData :: () -> *JDesc {
     if jdc_JcHeadingData return jdc_JcHeadingData;
@@ -35,10 +36,23 @@ jdisp_JcHeadingData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHeadingData :: () -> JV {
+    jsv_JcHeadingData[X_JcHeadingData_f_NAME] = jr_s("HEADER_NAME");
+    return JNULL;
+}
 s_JcHeadingData_m_jclinit_0 :: () -> JV {
+    if jcf_JcHeadingData {
+        jr_init_failed(jdesc_JcHeadingData());
+        return JNULL;
+    }
     if !jci_JcHeadingData {
         jci_JcHeadingData = true;
-        jsv_JcHeadingData[X_JcHeadingData_f_NAME] = jr_s("HEADER_NAME");
+        jcb_JcHeadingData();
+        if jxp {
+            jcf_JcHeadingData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

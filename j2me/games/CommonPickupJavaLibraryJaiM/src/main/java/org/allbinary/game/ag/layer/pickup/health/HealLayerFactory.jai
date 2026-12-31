@@ -7,6 +7,7 @@ jsv_JcHealLayerFactory: [1] JV;
 jsd_JcHealLayerFactory :: () {
 }
 jci_JcHealLayerFactory: bool;
+jcf_JcHealLayerFactory: bool;
 jdc_JcHealLayerFactory: *JDesc;
 jdesc_JcHealLayerFactory :: () -> *JDesc {
     if jdc_JcHealLayerFactory return jdc_JcHealLayerFactory;
@@ -37,9 +38,22 @@ jdisp_JcHealLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHealLayerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcHealLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealLayerFactory {
+        jr_init_failed(jdesc_JcHealLayerFactory());
+        return JNULL;
+    }
     if !jci_JcHealLayerFactory {
         jci_JcHealLayerFactory = true;
+        jcb_JcHealLayerFactory();
+        if jxp {
+            jcf_JcHealLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

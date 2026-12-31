@@ -9,6 +9,7 @@ jsv_JcViewEditorWebStoreAdminUser: [1] JV;
 jsd_JcViewEditorWebStoreAdminUser :: () {
 }
 jci_JcViewEditorWebStoreAdminUser: bool;
+jcf_JcViewEditorWebStoreAdminUser: bool;
 jdc_JcViewEditorWebStoreAdminUser: *JDesc;
 jdesc_JcViewEditorWebStoreAdminUser :: () -> *JDesc {
     if jdc_JcViewEditorWebStoreAdminUser return jdc_JcViewEditorWebStoreAdminUser;
@@ -42,12 +43,25 @@ jdisp_JcViewEditorWebStoreAdminUser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcViewEditorWebStoreAdminUser_m_jclinit_0 :: () -> JV {
+jcb_JcViewEditorWebStoreAdminUser :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUser_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcViewEditorWebStoreAdminUser_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewEditorWebStoreAdminUser {
+        jr_init_failed(jdesc_JcViewEditorWebStoreAdminUser());
+        return JNULL;
+    }
     if !jci_JcViewEditorWebStoreAdminUser {
         jci_JcViewEditorWebStoreAdminUser = true;
-        jt1 = s_JcUser_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcViewEditorWebStoreAdminUser();
+        if jxp {
+            jcf_JcViewEditorWebStoreAdminUser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

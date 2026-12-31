@@ -14,6 +14,7 @@ jsv_JcAbstractInputRobot: [1] JV;
 jsd_JcAbstractInputRobot :: () {
 }
 jci_JcAbstractInputRobot: bool;
+jcf_JcAbstractInputRobot: bool;
 jdc_JcAbstractInputRobot: *JDesc;
 jdesc_JcAbstractInputRobot :: () -> *JDesc {
     if jdc_JcAbstractInputRobot return jdc_JcAbstractInputRobot;
@@ -52,9 +53,22 @@ jdisp_JcAbstractInputRobot :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbstractInputRobot :: () -> JV {
+    return JNULL;
+}
 s_JcAbstractInputRobot_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbstractInputRobot {
+        jr_init_failed(jdesc_JcAbstractInputRobot());
+        return JNULL;
+    }
     if !jci_JcAbstractInputRobot {
         jci_JcAbstractInputRobot = true;
+        jcb_JcAbstractInputRobot();
+        if jxp {
+            jcf_JcAbstractInputRobot = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcCustomLoaderTag: [1] JV;
 jsd_JcCustomLoaderTag :: () {
 }
 jci_JcCustomLoaderTag: bool;
+jcf_JcCustomLoaderTag: bool;
 jdc_JcCustomLoaderTag: *JDesc;
 jdesc_JcCustomLoaderTag :: () -> *JDesc {
     if jdc_JcCustomLoaderTag return jdc_JcCustomLoaderTag;
@@ -51,12 +52,25 @@ jdisp_JcCustomLoaderTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomLoaderTag_m_jclinit_0 :: () -> JV {
+jcb_JcCustomLoaderTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomTagSupport_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomLoaderTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomLoaderTag {
+        jr_init_failed(jdesc_JcCustomLoaderTag());
+        return JNULL;
+    }
     if !jci_JcCustomLoaderTag {
         jci_JcCustomLoaderTag = true;
-        jt1 = s_JcCustomTagSupport_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomLoaderTag();
+        if jxp {
+            jcf_JcCustomLoaderTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

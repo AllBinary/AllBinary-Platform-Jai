@@ -6,6 +6,7 @@ jsv_JcCloseJDialogListenerInterface: [1] JV;
 jsd_JcCloseJDialogListenerInterface :: () {
 }
 jci_JcCloseJDialogListenerInterface: bool;
+jcf_JcCloseJDialogListenerInterface: bool;
 jdc_JcCloseJDialogListenerInterface: *JDesc;
 jdesc_JcCloseJDialogListenerInterface :: () -> *JDesc {
     if jdc_JcCloseJDialogListenerInterface return jdc_JcCloseJDialogListenerInterface;
@@ -30,9 +31,22 @@ jdisp_JcCloseJDialogListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCloseJDialogListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCloseJDialogListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCloseJDialogListenerInterface {
+        jr_init_failed(jdesc_JcCloseJDialogListenerInterface());
+        return JNULL;
+    }
     if !jci_JcCloseJDialogListenerInterface {
         jci_JcCloseJDialogListenerInterface = true;
+        jcb_JcCloseJDialogListenerInterface();
+        if jxp {
+            jcf_JcCloseJDialogListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

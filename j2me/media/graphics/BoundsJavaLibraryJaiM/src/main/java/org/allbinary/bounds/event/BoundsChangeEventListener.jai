@@ -6,6 +6,7 @@ jsv_JcBoundsChangeEventListener: [1] JV;
 jsd_JcBoundsChangeEventListener :: () {
 }
 jci_JcBoundsChangeEventListener: bool;
+jcf_JcBoundsChangeEventListener: bool;
 jdc_JcBoundsChangeEventListener: *JDesc;
 jdesc_JcBoundsChangeEventListener :: () -> *JDesc {
     if jdc_JcBoundsChangeEventListener return jdc_JcBoundsChangeEventListener;
@@ -31,9 +32,22 @@ jdisp_JcBoundsChangeEventListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBoundsChangeEventListener :: () -> JV {
+    return JNULL;
+}
 s_JcBoundsChangeEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcBoundsChangeEventListener {
+        jr_init_failed(jdesc_JcBoundsChangeEventListener());
+        return JNULL;
+    }
     if !jci_JcBoundsChangeEventListener {
         jci_JcBoundsChangeEventListener = true;
+        jcb_JcBoundsChangeEventListener();
+        if jxp {
+            jcf_JcBoundsChangeEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

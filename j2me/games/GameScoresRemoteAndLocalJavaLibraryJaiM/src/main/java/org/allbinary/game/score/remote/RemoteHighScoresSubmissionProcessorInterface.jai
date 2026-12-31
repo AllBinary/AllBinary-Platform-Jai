@@ -6,6 +6,7 @@ jsv_JcRemoteHighScoresSubmissionProcessorInterface: [1] JV;
 jsd_JcRemoteHighScoresSubmissionProcessorInterface :: () {
 }
 jci_JcRemoteHighScoresSubmissionProcessorInterface: bool;
+jcf_JcRemoteHighScoresSubmissionProcessorInterface: bool;
 jdc_JcRemoteHighScoresSubmissionProcessorInterface: *JDesc;
 jdesc_JcRemoteHighScoresSubmissionProcessorInterface :: () -> *JDesc {
     if jdc_JcRemoteHighScoresSubmissionProcessorInterface return jdc_JcRemoteHighScoresSubmissionProcessorInterface;
@@ -30,9 +31,22 @@ jdisp_JcRemoteHighScoresSubmissionProcessorInterface :: (s: s32, jthis: JV, a: [
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRemoteHighScoresSubmissionProcessorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRemoteHighScoresSubmissionProcessorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRemoteHighScoresSubmissionProcessorInterface {
+        jr_init_failed(jdesc_JcRemoteHighScoresSubmissionProcessorInterface());
+        return JNULL;
+    }
     if !jci_JcRemoteHighScoresSubmissionProcessorInterface {
         jci_JcRemoteHighScoresSubmissionProcessorInterface = true;
+        jcb_JcRemoteHighScoresSubmissionProcessorInterface();
+        if jxp {
+            jcf_JcRemoteHighScoresSubmissionProcessorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

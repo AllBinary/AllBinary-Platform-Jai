@@ -17,6 +17,7 @@ jsv_JcCategoryEntity: [1] JV;
 jsd_JcCategoryEntity :: () {
 }
 jci_JcCategoryEntity: bool;
+jcf_JcCategoryEntity: bool;
 jdc_JcCategoryEntity: *JDesc;
 jdesc_JcCategoryEntity :: () -> *JDesc {
     if jdc_JcCategoryEntity return jdc_JcCategoryEntity;
@@ -65,12 +66,25 @@ jdisp_JcCategoryEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCategoryEntity_m_jclinit_0 :: () -> JV {
+jcb_JcCategoryEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCategoryEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryEntity {
+        jr_init_failed(jdesc_JcCategoryEntity());
+        return JNULL;
+    }
     if !jci_JcCategoryEntity {
         jci_JcCategoryEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCategoryEntity();
+        if jxp {
+            jcf_JcCategoryEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcThrustAIVisitorFactory :: () {
     jsv_JcThrustAIVisitorFactory[0] = JNULL;
 }
 jci_JcThrustAIVisitorFactory: bool;
+jcf_JcThrustAIVisitorFactory: bool;
 jdc_JcThrustAIVisitorFactory: *JDesc;
 jdesc_JcThrustAIVisitorFactory :: () -> *JDesc {
     if jdc_JcThrustAIVisitorFactory return jdc_JcThrustAIVisitorFactory;
@@ -35,13 +36,26 @@ jdisp_JcThrustAIVisitorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcThrustAIVisitorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcThrustAIVisitorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcThrustAIVisitor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcThrustAIVisitorFactory[X_JcThrustAIVisitorFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcThrustAIVisitorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcThrustAIVisitorFactory {
+        jr_init_failed(jdesc_JcThrustAIVisitorFactory());
+        return JNULL;
+    }
     if !jci_JcThrustAIVisitorFactory {
         jci_JcThrustAIVisitorFactory = true;
-        jt1 = s_JcThrustAIVisitor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcThrustAIVisitorFactory[X_JcThrustAIVisitorFactory_f_instance] = jt1;
+        jcb_JcThrustAIVisitorFactory();
+        if jxp {
+            jcf_JcThrustAIVisitorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

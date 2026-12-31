@@ -8,6 +8,7 @@ jsv_JcNoAccelerometerSensor: [1] JV;
 jsd_JcNoAccelerometerSensor :: () {
 }
 jci_JcNoAccelerometerSensor: bool;
+jcf_JcNoAccelerometerSensor: bool;
 jdc_JcNoAccelerometerSensor: *JDesc;
 jdesc_JcNoAccelerometerSensor :: () -> *JDesc {
     if jdc_JcNoAccelerometerSensor return jdc_JcNoAccelerometerSensor;
@@ -39,12 +40,25 @@ jdisp_JcNoAccelerometerSensor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoAccelerometerSensor_m_jclinit_0 :: () -> JV {
+jcb_JcNoAccelerometerSensor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryOrientationSensor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNoAccelerometerSensor_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoAccelerometerSensor {
+        jr_init_failed(jdesc_JcNoAccelerometerSensor());
+        return JNULL;
+    }
     if !jci_JcNoAccelerometerSensor {
         jci_JcNoAccelerometerSensor = true;
-        jt1 = s_JcAllBinaryOrientationSensor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNoAccelerometerSensor();
+        if jxp {
+            jcf_JcNoAccelerometerSensor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

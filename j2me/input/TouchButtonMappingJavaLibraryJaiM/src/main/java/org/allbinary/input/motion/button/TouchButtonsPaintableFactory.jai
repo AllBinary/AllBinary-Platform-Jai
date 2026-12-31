@@ -6,6 +6,7 @@ jsv_JcTouchButtonsPaintableFactory: [1] JV;
 jsd_JcTouchButtonsPaintableFactory :: () {
 }
 jci_JcTouchButtonsPaintableFactory: bool;
+jcf_JcTouchButtonsPaintableFactory: bool;
 jdc_JcTouchButtonsPaintableFactory: *JDesc;
 jdesc_JcTouchButtonsPaintableFactory :: () -> *JDesc {
     if jdc_JcTouchButtonsPaintableFactory return jdc_JcTouchButtonsPaintableFactory;
@@ -33,9 +34,22 @@ jdisp_JcTouchButtonsPaintableFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTouchButtonsPaintableFactory :: () -> JV {
+    return JNULL;
+}
 s_JcTouchButtonsPaintableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonsPaintableFactory {
+        jr_init_failed(jdesc_JcTouchButtonsPaintableFactory());
+        return JNULL;
+    }
     if !jci_JcTouchButtonsPaintableFactory {
         jci_JcTouchButtonsPaintableFactory = true;
+        jcb_JcTouchButtonsPaintableFactory();
+        if jxp {
+            jcf_JcTouchButtonsPaintableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

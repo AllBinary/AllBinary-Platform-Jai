@@ -11,6 +11,7 @@ jsd_JcNoGameNotificationHudSingleton :: () {
     jsv_JcNoGameNotificationHudSingleton[0] = JNULL;
 }
 jci_JcNoGameNotificationHudSingleton: bool;
+jcf_JcNoGameNotificationHudSingleton: bool;
 jdc_JcNoGameNotificationHudSingleton: *JDesc;
 jdesc_JcNoGameNotificationHudSingleton :: () -> *JDesc {
     if jdc_JcNoGameNotificationHudSingleton return jdc_JcNoGameNotificationHudSingleton;
@@ -42,13 +43,26 @@ jdisp_JcNoGameNotificationHudSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoGameNotificationHudSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcNoGameNotificationHudSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNoGameNotificationHudSingleton_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoGameNotificationHudSingleton[X_JcNoGameNotificationHudSingleton_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNoGameNotificationHudSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoGameNotificationHudSingleton {
+        jr_init_failed(jdesc_JcNoGameNotificationHudSingleton());
+        return JNULL;
+    }
     if !jci_JcNoGameNotificationHudSingleton {
         jci_JcNoGameNotificationHudSingleton = true;
-        jt1 = s_JcNoGameNotificationHudSingleton_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoGameNotificationHudSingleton[X_JcNoGameNotificationHudSingleton_f_instance] = jt1;
+        jcb_JcNoGameNotificationHudSingleton();
+        if jxp {
+            jcf_JcNoGameNotificationHudSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcPopupCommandFormInputProcessor: [1] JV;
 jsd_JcPopupCommandFormInputProcessor :: () {
 }
 jci_JcPopupCommandFormInputProcessor: bool;
+jcf_JcPopupCommandFormInputProcessor: bool;
 jdc_JcPopupCommandFormInputProcessor: *JDesc;
 jdesc_JcPopupCommandFormInputProcessor :: () -> *JDesc {
     if jdc_JcPopupCommandFormInputProcessor return jdc_JcPopupCommandFormInputProcessor;
@@ -36,12 +37,25 @@ jdisp_JcPopupCommandFormInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPopupCommandFormInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcPopupCommandFormInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommandFormInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPopupCommandFormInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcPopupCommandFormInputProcessor {
+        jr_init_failed(jdesc_JcPopupCommandFormInputProcessor());
+        return JNULL;
+    }
     if !jci_JcPopupCommandFormInputProcessor {
         jci_JcPopupCommandFormInputProcessor = true;
-        jt1 = s_JcCommandFormInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPopupCommandFormInputProcessor();
+        if jxp {
+            jcf_JcPopupCommandFormInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

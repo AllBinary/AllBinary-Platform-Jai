@@ -10,6 +10,7 @@ jsd_JcGameStatisticsFactory :: () {
     jsv_JcGameStatisticsFactory[0] = JNULL;
 }
 jci_JcGameStatisticsFactory: bool;
+jcf_JcGameStatisticsFactory: bool;
 jdc_JcGameStatisticsFactory: *JDesc;
 jdesc_JcGameStatisticsFactory :: () -> *JDesc {
     if jdc_JcGameStatisticsFactory return jdc_JcGameStatisticsFactory;
@@ -41,15 +42,28 @@ jdisp_JcGameStatisticsFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameStatisticsFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameStatisticsFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseGameStatistics_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcGameStatisticsFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameStatisticsFactory[X_JcGameStatisticsFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameStatisticsFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameStatisticsFactory {
+        jr_init_failed(jdesc_JcGameStatisticsFactory());
+        return JNULL;
+    }
     if !jci_JcGameStatisticsFactory {
         jci_JcGameStatisticsFactory = true;
-        jt1 = s_JcBaseGameStatistics_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcGameStatisticsFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameStatisticsFactory[X_JcGameStatisticsFactory_f_instance] = jt1;
+        jcb_JcGameStatisticsFactory();
+        if jxp {
+            jcf_JcGameStatisticsFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

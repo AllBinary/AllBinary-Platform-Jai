@@ -11,6 +11,7 @@ jsv_JcColorCacheable: [1] JV;
 jsd_JcColorCacheable :: () {
 }
 jci_JcColorCacheable: bool;
+jcf_JcColorCacheable: bool;
 jdc_JcColorCacheable: *JDesc;
 jdesc_JcColorCacheable :: () -> *JDesc {
     if jdc_JcColorCacheable return jdc_JcColorCacheable;
@@ -44,9 +45,22 @@ jdisp_JcColorCacheable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcColorCacheable :: () -> JV {
+    return JNULL;
+}
 s_JcColorCacheable_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorCacheable {
+        jr_init_failed(jdesc_JcColorCacheable());
+        return JNULL;
+    }
     if !jci_JcColorCacheable {
         jci_JcColorCacheable = true;
+        jcb_JcColorCacheable();
+        if jxp {
+            jcf_JcColorCacheable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

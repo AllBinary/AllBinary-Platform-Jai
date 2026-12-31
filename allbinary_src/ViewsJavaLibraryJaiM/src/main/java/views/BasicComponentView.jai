@@ -20,6 +20,7 @@ jsv_JcBasicComponentView: [1] JV;
 jsd_JcBasicComponentView :: () {
 }
 jci_JcBasicComponentView: bool;
+jcf_JcBasicComponentView: bool;
 jdc_JcBasicComponentView: *JDesc;
 jdesc_JcBasicComponentView :: () -> *JDesc {
     if jdc_JcBasicComponentView return jdc_JcBasicComponentView;
@@ -67,9 +68,22 @@ jdisp_JcBasicComponentView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicComponentView :: () -> JV {
+    return JNULL;
+}
 s_JcBasicComponentView_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicComponentView {
+        jr_init_failed(jdesc_JcBasicComponentView());
+        return JNULL;
+    }
     if !jci_JcBasicComponentView {
         jci_JcBasicComponentView = true;
+        jcb_JcBasicComponentView();
+        if jxp {
+            jcf_JcBasicComponentView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

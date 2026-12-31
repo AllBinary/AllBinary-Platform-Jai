@@ -6,6 +6,7 @@ jsv_JcOpenGLFeature: [1] JV;
 jsd_JcOpenGLFeature :: () {
 }
 jci_JcOpenGLFeature: bool;
+jcf_JcOpenGLFeature: bool;
 jdc_JcOpenGLFeature: *JDesc;
 jdesc_JcOpenGLFeature :: () -> *JDesc {
     if jdc_JcOpenGLFeature return jdc_JcOpenGLFeature;
@@ -30,12 +31,25 @@ jdisp_JcOpenGLFeature :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLFeature_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLFeature :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFeature_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOpenGLFeature_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLFeature {
+        jr_init_failed(jdesc_JcOpenGLFeature());
+        return JNULL;
+    }
     if !jci_JcOpenGLFeature {
         jci_JcOpenGLFeature = true;
-        jt1 = s_JcFeature_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOpenGLFeature();
+        if jxp {
+            jcf_JcOpenGLFeature = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcGenericProfileCaptureWorkerFactory: [1] JV;
 jsd_JcGenericProfileCaptureWorkerFactory :: () {
 }
 jci_JcGenericProfileCaptureWorkerFactory: bool;
+jcf_JcGenericProfileCaptureWorkerFactory: bool;
 jdc_JcGenericProfileCaptureWorkerFactory: *JDesc;
 jdesc_JcGenericProfileCaptureWorkerFactory :: () -> *JDesc {
     if jdc_JcGenericProfileCaptureWorkerFactory return jdc_JcGenericProfileCaptureWorkerFactory;
@@ -33,9 +34,22 @@ jdisp_JcGenericProfileCaptureWorkerFactory :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericProfileCaptureWorkerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcGenericProfileCaptureWorkerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfileCaptureWorkerFactory {
+        jr_init_failed(jdesc_JcGenericProfileCaptureWorkerFactory());
+        return JNULL;
+    }
     if !jci_JcGenericProfileCaptureWorkerFactory {
         jci_JcGenericProfileCaptureWorkerFactory = true;
+        jcb_JcGenericProfileCaptureWorkerFactory();
+        if jxp {
+            jcf_JcGenericProfileCaptureWorkerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

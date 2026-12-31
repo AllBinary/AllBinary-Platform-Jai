@@ -11,6 +11,7 @@ jsd_JcDestroyableBaseBehavior :: () {
     jsv_JcDestroyableBaseBehavior[0] = JNULL;
 }
 jci_JcDestroyableBaseBehavior: bool;
+jcf_JcDestroyableBaseBehavior: bool;
 jdc_JcDestroyableBaseBehavior: *JDesc;
 jdesc_JcDestroyableBaseBehavior :: () -> *JDesc {
     if jdc_JcDestroyableBaseBehavior return jdc_JcDestroyableBaseBehavior;
@@ -45,13 +46,26 @@ jdisp_JcDestroyableBaseBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDestroyableBaseBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcDestroyableBaseBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDestroyableBaseBehavior_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDestroyableBaseBehavior[X_JcDestroyableBaseBehavior_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDestroyableBaseBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcDestroyableBaseBehavior {
+        jr_init_failed(jdesc_JcDestroyableBaseBehavior());
+        return JNULL;
+    }
     if !jci_JcDestroyableBaseBehavior {
         jci_JcDestroyableBaseBehavior = true;
-        jt1 = s_JcDestroyableBaseBehavior_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDestroyableBaseBehavior[X_JcDestroyableBaseBehavior_f_instance] = jt1;
+        jcb_JcDestroyableBaseBehavior();
+        if jxp {
+            jcf_JcDestroyableBaseBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

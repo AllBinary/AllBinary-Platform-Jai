@@ -13,6 +13,7 @@ jsd_JcUnitRTSFormInput :: () {
     jsv_JcUnitRTSFormInput[0] = JNULL;
 }
 jci_JcUnitRTSFormInput: bool;
+jcf_JcUnitRTSFormInput: bool;
 jdc_JcUnitRTSFormInput: *JDesc;
 jdesc_JcUnitRTSFormInput :: () -> *JDesc {
     if jdc_JcUnitRTSFormInput return jdc_JcUnitRTSFormInput;
@@ -45,17 +46,30 @@ jdisp_JcUnitRTSFormInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUnitRTSFormInput_m_jclinit_0 :: () -> JV {
+jcb_JcUnitRTSFormInput :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcRTSFormInput_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(23)]);
+    if jxp return JNULL;
+    jsv_JcUnitRTSFormInput[X_JcUnitRTSFormInput_f_DECAL__ID] = jt2;
+    return JNULL;
+}
+s_JcUnitRTSFormInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnitRTSFormInput {
+        jr_init_failed(jdesc_JcUnitRTSFormInput());
+        return JNULL;
+    }
     if !jci_JcUnitRTSFormInput {
         jci_JcUnitRTSFormInput = true;
-        jt1 = s_JcRTSFormInput_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(23)]);
-        if jxp return JNULL;
-        jsv_JcUnitRTSFormInput[X_JcUnitRTSFormInput_f_DECAL__ID] = jt2;
+        jcb_JcUnitRTSFormInput();
+        if jxp {
+            jcf_JcUnitRTSFormInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

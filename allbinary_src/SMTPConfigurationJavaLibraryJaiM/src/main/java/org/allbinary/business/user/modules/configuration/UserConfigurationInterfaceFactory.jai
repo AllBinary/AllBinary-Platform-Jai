@@ -8,6 +8,7 @@ jsd_JcUserConfigurationInterfaceFactory :: () {
     jsv_JcUserConfigurationInterfaceFactory[0] = JNULL;
 }
 jci_JcUserConfigurationInterfaceFactory: bool;
+jcf_JcUserConfigurationInterfaceFactory: bool;
 jdc_JcUserConfigurationInterfaceFactory: *JDesc;
 jdesc_JcUserConfigurationInterfaceFactory :: () -> *JDesc {
     if jdc_JcUserConfigurationInterfaceFactory return jdc_JcUserConfigurationInterfaceFactory;
@@ -35,10 +36,23 @@ jdisp_JcUserConfigurationInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserConfigurationInterfaceFactory :: () -> JV {
+    jsv_JcUserConfigurationInterfaceFactory[X_JcUserConfigurationInterfaceFactory_f_configurationName] = jr_s("DefaultUserConfiguration");
+    return JNULL;
+}
 s_JcUserConfigurationInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserConfigurationInterfaceFactory {
+        jr_init_failed(jdesc_JcUserConfigurationInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcUserConfigurationInterfaceFactory {
         jci_JcUserConfigurationInterfaceFactory = true;
-        jsv_JcUserConfigurationInterfaceFactory[X_JcUserConfigurationInterfaceFactory_f_configurationName] = jr_s("DefaultUserConfiguration");
+        jcb_JcUserConfigurationInterfaceFactory();
+        if jxp {
+            jcf_JcUserConfigurationInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

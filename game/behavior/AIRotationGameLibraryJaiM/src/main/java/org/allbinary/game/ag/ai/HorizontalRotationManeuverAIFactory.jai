@@ -7,6 +7,7 @@ jsv_JcHorizontalRotationManeuverAIFactory: [1] JV;
 jsd_JcHorizontalRotationManeuverAIFactory :: () {
 }
 jci_JcHorizontalRotationManeuverAIFactory: bool;
+jcf_JcHorizontalRotationManeuverAIFactory: bool;
 jdc_JcHorizontalRotationManeuverAIFactory: *JDesc;
 jdesc_JcHorizontalRotationManeuverAIFactory :: () -> *JDesc {
     if jdc_JcHorizontalRotationManeuverAIFactory return jdc_JcHorizontalRotationManeuverAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcHorizontalRotationManeuverAIFactory :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHorizontalRotationManeuverAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcHorizontalRotationManeuverAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcHorizontalRotationManeuverAIFactory {
+        jr_init_failed(jdesc_JcHorizontalRotationManeuverAIFactory());
+        return JNULL;
+    }
     if !jci_JcHorizontalRotationManeuverAIFactory {
         jci_JcHorizontalRotationManeuverAIFactory = true;
+        jcb_JcHorizontalRotationManeuverAIFactory();
+        if jxp {
+            jcf_JcHorizontalRotationManeuverAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

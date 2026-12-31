@@ -128,6 +128,7 @@ jsd_JcStoreFront :: () {
     jsv_JcStoreFront[0] = JNULL;
 }
 jci_JcStoreFront: bool;
+jcf_JcStoreFront: bool;
 jdc_JcStoreFront: *JDesc;
 jdesc_JcStoreFront :: () -> *JDesc {
     if jdc_JcStoreFront return jdc_JcStoreFront;
@@ -358,21 +359,34 @@ jdisp_JcStoreFront :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFront_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFront :: () -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
+    jt1 = jr_str(jr_s(" Resources"));
+    if jxp return JNULL;
+    jt2 = s_JcAbPathData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt3 = jr_getf(jt2, Q_f__SEPARATOR);
+    if jxp return JNULL;
+    jt4 = jr_str(jt3);
+    if jxp return JNULL;
+    jt5 = jr_cat(jt1, jt4);
+    if jxp return JNULL;
+    jsv_JcStoreFront[X_JcStoreFront_f_RESOURCES] = jt5;
+    return JNULL;
+}
+s_JcStoreFront_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFront {
+        jr_init_failed(jdesc_JcStoreFront());
+        return JNULL;
+    }
     if !jci_JcStoreFront {
         jci_JcStoreFront = true;
-        jt1 = jr_str(jr_s(" Resources"));
-        if jxp return JNULL;
-        jt2 = s_JcAbPathData_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt3 = jr_getf(jt2, Q_f__SEPARATOR);
-        if jxp return JNULL;
-        jt4 = jr_str(jt3);
-        if jxp return JNULL;
-        jt5 = jr_cat(jt1, jt4);
-        if jxp return JNULL;
-        jsv_JcStoreFront[X_JcStoreFront_f_RESOURCES] = jt5;
+        jcb_JcStoreFront();
+        if jxp {
+            jcf_JcStoreFront = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

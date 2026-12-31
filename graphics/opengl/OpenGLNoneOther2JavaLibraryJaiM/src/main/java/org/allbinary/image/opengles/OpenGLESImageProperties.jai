@@ -16,6 +16,7 @@ jsv_JcOpenGLESImageProperties: [1] JV;
 jsd_JcOpenGLESImageProperties :: () {
 }
 jci_JcOpenGLESImageProperties: bool;
+jcf_JcOpenGLESImageProperties: bool;
 jdc_JcOpenGLESImageProperties: *JDesc;
 jdesc_JcOpenGLESImageProperties :: () -> *JDesc {
     if jdc_JcOpenGLESImageProperties return jdc_JcOpenGLESImageProperties;
@@ -53,9 +54,22 @@ jdisp_JcOpenGLESImageProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOpenGLESImageProperties :: () -> JV {
+    return JNULL;
+}
 s_JcOpenGLESImageProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESImageProperties {
+        jr_init_failed(jdesc_JcOpenGLESImageProperties());
+        return JNULL;
+    }
     if !jci_JcOpenGLESImageProperties {
         jci_JcOpenGLESImageProperties = true;
+        jcb_JcOpenGLESImageProperties();
+        if jxp {
+            jcf_JcOpenGLESImageProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

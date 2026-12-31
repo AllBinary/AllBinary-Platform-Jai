@@ -10,6 +10,7 @@ jsd_JcAndroidUtil :: () {
     jsv_JcAndroidUtil[1] = jI(0);
 }
 jci_JcAndroidUtil: bool;
+jcf_JcAndroidUtil: bool;
 jdc_JcAndroidUtil: *JDesc;
 jdesc_JcAndroidUtil :: () -> *JDesc {
     if jdc_JcAndroidUtil return jdc_JcAndroidUtil;
@@ -37,21 +38,34 @@ jdisp_JcAndroidUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidUtil_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidUtil :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcActivity_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAndroidUtil[X_JcAndroidUtil_f_NULL__ACTIVITY] = jt1;
+    jss_JcBuild();
+    if jxp return JNULL;
+    jt1 = jsv_JcBuild[X_JcBuild_f_VERSION];
+    jt2 = jr_getf(jt1, Q_f__SDK);
+    if jxp return JNULL;
+    jt3 = s_JcInteger_m_jm__parseInt_1(jt2);
+    if jxp return JNULL;
+    jsv_JcAndroidUtil[X_JcAndroidUtil_f_version] = jt3;
+    return JNULL;
+}
+s_JcAndroidUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidUtil {
+        jr_init_failed(jdesc_JcAndroidUtil());
+        return JNULL;
+    }
     if !jci_JcAndroidUtil {
         jci_JcAndroidUtil = true;
-        jt1 = s_JcActivity_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAndroidUtil[X_JcAndroidUtil_f_NULL__ACTIVITY] = jt1;
-        jss_JcBuild();
-        if jxp return JNULL;
-        jt1 = jsv_JcBuild[X_JcBuild_f_VERSION];
-        jt2 = jr_getf(jt1, Q_f__SDK);
-        if jxp return JNULL;
-        jt3 = s_JcInteger_m_jm__parseInt_1(jt2);
-        if jxp return JNULL;
-        jsv_JcAndroidUtil[X_JcAndroidUtil_f_version] = jt3;
+        jcb_JcAndroidUtil();
+        if jxp {
+            jcf_JcAndroidUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

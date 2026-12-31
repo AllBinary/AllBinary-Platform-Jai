@@ -18,6 +18,7 @@ jsd_JcAbSqlData :: () {
     jsv_JcAbSqlData[5] = jI(0);
 }
 jci_JcAbSqlData: bool;
+jcf_JcAbSqlData: bool;
 jdc_JcAbSqlData: *JDesc;
 jdesc_JcAbSqlData :: () -> *JDesc {
     if jdc_JcAbSqlData return jdc_JcAbSqlData;
@@ -45,15 +46,28 @@ jdisp_JcAbSqlData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbSqlData :: () -> JV {
+    jsv_JcAbSqlData[X_JcAbSqlData_f_ANYSINGLECHARACTERMATCH] = jr_s("_");
+    jsv_JcAbSqlData[X_JcAbSqlData_f_ANYMULTICHARACTERMATCH] = jr_s("%");
+    jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM] = jI(19);
+    jsv_JcAbSqlData[X_JcAbSqlData_f_MINSTRING] = jI(1);
+    jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING] = jI(255);
+    jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB] = jI(32000);
+    return JNULL;
+}
 s_JcAbSqlData_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbSqlData {
+        jr_init_failed(jdesc_JcAbSqlData());
+        return JNULL;
+    }
     if !jci_JcAbSqlData {
         jci_JcAbSqlData = true;
-        jsv_JcAbSqlData[X_JcAbSqlData_f_ANYSINGLECHARACTERMATCH] = jr_s("_");
-        jsv_JcAbSqlData[X_JcAbSqlData_f_ANYMULTICHARACTERMATCH] = jr_s("%");
-        jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM] = jI(19);
-        jsv_JcAbSqlData[X_JcAbSqlData_f_MINSTRING] = jI(1);
-        jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING] = jI(255);
-        jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB] = jI(32000);
+        jcb_JcAbSqlData();
+        if jxp {
+            jcf_JcAbSqlData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

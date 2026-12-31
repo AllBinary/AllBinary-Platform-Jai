@@ -12,6 +12,7 @@ jsd_JcPointsResources :: () {
     jsv_JcPointsResources[0] = JNULL;
 }
 jci_JcPointsResources: bool;
+jcf_JcPointsResources: bool;
 jdc_JcPointsResources: *JDesc;
 jdesc_JcPointsResources :: () -> *JDesc {
     if jdc_JcPointsResources return jdc_JcPointsResources;
@@ -43,13 +44,26 @@ jdisp_JcPointsResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPointsResources_m_jclinit_0 :: () -> JV {
+jcb_JcPointsResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPointsResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPointsResources[X_JcPointsResources_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcPointsResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcPointsResources {
+        jr_init_failed(jdesc_JcPointsResources());
+        return JNULL;
+    }
     if !jci_JcPointsResources {
         jci_JcPointsResources = true;
-        jt1 = s_JcPointsResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPointsResources[X_JcPointsResources_f_SINGLETON] = jt1;
+        jcb_JcPointsResources();
+        if jxp {
+            jcf_JcPointsResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

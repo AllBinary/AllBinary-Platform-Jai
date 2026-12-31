@@ -11,6 +11,7 @@ jsv_JcXmlRpcClient: [1] JV;
 jsd_JcXmlRpcClient :: () {
 }
 jci_JcXmlRpcClient: bool;
+jcf_JcXmlRpcClient: bool;
 jdc_JcXmlRpcClient: *JDesc;
 jdesc_JcXmlRpcClient :: () -> *JDesc {
     if jdc_JcXmlRpcClient return jdc_JcXmlRpcClient;
@@ -45,9 +46,22 @@ jdisp_JcXmlRpcClient :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcXmlRpcClient :: () -> JV {
+    return JNULL;
+}
 s_JcXmlRpcClient_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlRpcClient {
+        jr_init_failed(jdesc_JcXmlRpcClient());
+        return JNULL;
+    }
     if !jci_JcXmlRpcClient {
         jci_JcXmlRpcClient = true;
+        jcb_JcXmlRpcClient();
+        if jxp {
+            jcf_JcXmlRpcClient = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcMagicCharacterGameObjectInterface: [1] JV;
 jsd_JcMagicCharacterGameObjectInterface :: () {
 }
 jci_JcMagicCharacterGameObjectInterface: bool;
+jcf_JcMagicCharacterGameObjectInterface: bool;
 jdc_JcMagicCharacterGameObjectInterface: *JDesc;
 jdesc_JcMagicCharacterGameObjectInterface :: () -> *JDesc {
     if jdc_JcMagicCharacterGameObjectInterface return jdc_JcMagicCharacterGameObjectInterface;
@@ -33,9 +34,22 @@ jdisp_JcMagicCharacterGameObjectInterface :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMagicCharacterGameObjectInterface :: () -> JV {
+    return JNULL;
+}
 s_JcMagicCharacterGameObjectInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcMagicCharacterGameObjectInterface {
+        jr_init_failed(jdesc_JcMagicCharacterGameObjectInterface());
+        return JNULL;
+    }
     if !jci_JcMagicCharacterGameObjectInterface {
         jci_JcMagicCharacterGameObjectInterface = true;
+        jcb_JcMagicCharacterGameObjectInterface();
+        if jxp {
+            jcf_JcMagicCharacterGameObjectInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

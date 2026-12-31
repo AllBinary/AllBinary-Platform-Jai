@@ -31,6 +31,7 @@ jsv_JcResizeImageJPanel: [1] JV;
 jsd_JcResizeImageJPanel :: () {
 }
 jci_JcResizeImageJPanel: bool;
+jcf_JcResizeImageJPanel: bool;
 jdc_JcResizeImageJPanel: *JDesc;
 jdesc_JcResizeImageJPanel :: () -> *JDesc {
     if jdc_JcResizeImageJPanel return jdc_JcResizeImageJPanel;
@@ -92,12 +93,25 @@ jdisp_JcResizeImageJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcResizeImageJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcResizeImageJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcResizeImageJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcResizeImageJPanel {
+        jr_init_failed(jdesc_JcResizeImageJPanel());
+        return JNULL;
+    }
     if !jci_JcResizeImageJPanel {
         jci_JcResizeImageJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcResizeImageJPanel();
+        if jxp {
+            jcf_JcResizeImageJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

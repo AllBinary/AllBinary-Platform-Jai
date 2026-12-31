@@ -20,6 +20,7 @@ jsv_JcSimpleTextPaintable: [1] JV;
 jsd_JcSimpleTextPaintable :: () {
 }
 jci_JcSimpleTextPaintable: bool;
+jcf_JcSimpleTextPaintable: bool;
 jdc_JcSimpleTextPaintable: *JDesc;
 jdesc_JcSimpleTextPaintable :: () -> *JDesc {
     if jdc_JcSimpleTextPaintable return jdc_JcSimpleTextPaintable;
@@ -65,12 +66,25 @@ jdisp_JcSimpleTextPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSimpleTextPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcSimpleTextPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSimpleTextPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimpleTextPaintable {
+        jr_init_failed(jdesc_JcSimpleTextPaintable());
+        return JNULL;
+    }
     if !jci_JcSimpleTextPaintable {
         jci_JcSimpleTextPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSimpleTextPaintable();
+        if jxp {
+            jcf_JcSimpleTextPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

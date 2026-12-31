@@ -48,6 +48,7 @@ jsv_JcBuildingLayer: [1] JV;
 jsd_JcBuildingLayer :: () {
 }
 jci_JcBuildingLayer: bool;
+jcf_JcBuildingLayer: bool;
 jdc_JcBuildingLayer: *JDesc;
 jdesc_JcBuildingLayer :: () -> *JDesc {
     if jdc_JcBuildingLayer return jdc_JcBuildingLayer;
@@ -147,12 +148,25 @@ jdisp_JcBuildingLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBuildingLayer_m_jclinit_0 :: () -> JV {
+jcb_JcBuildingLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAdvancedRTSGameLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBuildingLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcBuildingLayer {
+        jr_init_failed(jdesc_JcBuildingLayer());
+        return JNULL;
+    }
     if !jci_JcBuildingLayer {
         jci_JcBuildingLayer = true;
-        jt1 = s_JcAdvancedRTSGameLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBuildingLayer();
+        if jxp {
+            jcf_JcBuildingLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

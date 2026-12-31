@@ -15,6 +15,7 @@ jsd_JcLogUtil :: () {
     jsv_JcLogUtil[0] = JNULL;
 }
 jci_JcLogUtil: bool;
+jcf_JcLogUtil: bool;
 jdc_JcLogUtil: *JDesc;
 jdesc_JcLogUtil :: () -> *JDesc {
     if jdc_JcLogUtil return jdc_JcLogUtil;
@@ -53,13 +54,26 @@ jdisp_JcLogUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLogUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLogUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLogUtil[X_JcLogUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLogUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogUtil {
+        jr_init_failed(jdesc_JcLogUtil());
+        return JNULL;
+    }
     if !jci_JcLogUtil {
         jci_JcLogUtil = true;
-        jt1 = s_JcLogUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLogUtil[X_JcLogUtil_f_instance] = jt1;
+        jcb_JcLogUtil();
+        if jxp {
+            jcf_JcLogUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

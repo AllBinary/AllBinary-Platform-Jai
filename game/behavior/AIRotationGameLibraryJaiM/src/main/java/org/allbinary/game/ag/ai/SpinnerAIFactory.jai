@@ -7,6 +7,7 @@ jsv_JcSpinnerAIFactory: [1] JV;
 jsd_JcSpinnerAIFactory :: () {
 }
 jci_JcSpinnerAIFactory: bool;
+jcf_JcSpinnerAIFactory: bool;
 jdc_JcSpinnerAIFactory: *JDesc;
 jdesc_JcSpinnerAIFactory :: () -> *JDesc {
     if jdc_JcSpinnerAIFactory return jdc_JcSpinnerAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcSpinnerAIFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSpinnerAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcSpinnerAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpinnerAIFactory {
+        jr_init_failed(jdesc_JcSpinnerAIFactory());
+        return JNULL;
+    }
     if !jci_JcSpinnerAIFactory {
         jci_JcSpinnerAIFactory = true;
+        jcb_JcSpinnerAIFactory();
+        if jxp {
+            jcf_JcSpinnerAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

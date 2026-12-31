@@ -12,6 +12,7 @@ jsd_JcGenericProfileActionScriptInputData :: () {
     jsv_JcGenericProfileActionScriptInputData[2] = JNULL;
 }
 jci_JcGenericProfileActionScriptInputData: bool;
+jcf_JcGenericProfileActionScriptInputData: bool;
 jdc_JcGenericProfileActionScriptInputData: *JDesc;
 jdesc_JcGenericProfileActionScriptInputData :: () -> *JDesc {
     if jdc_JcGenericProfileActionScriptInputData return jdc_JcGenericProfileActionScriptInputData;
@@ -39,12 +40,25 @@ jdisp_JcGenericProfileActionScriptInputData :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericProfileActionScriptInputData :: () -> JV {
+    jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_NAME] = jr_s("GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_NAME");
+    jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_TYPE] = jr_s("GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_TYPE");
+    jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_DELAY] = jr_s("GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_DELAY");
+    return JNULL;
+}
 s_JcGenericProfileActionScriptInputData_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfileActionScriptInputData {
+        jr_init_failed(jdesc_JcGenericProfileActionScriptInputData());
+        return JNULL;
+    }
     if !jci_JcGenericProfileActionScriptInputData {
         jci_JcGenericProfileActionScriptInputData = true;
-        jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_NAME] = jr_s("GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_NAME");
-        jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_TYPE] = jr_s("GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_TYPE");
-        jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_DELAY] = jr_s("GENERIC_CONFIGURATION_PROFILE_ACTION_INPUT_DELAY");
+        jcb_JcGenericProfileActionScriptInputData();
+        if jxp {
+            jcf_JcGenericProfileActionScriptInputData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

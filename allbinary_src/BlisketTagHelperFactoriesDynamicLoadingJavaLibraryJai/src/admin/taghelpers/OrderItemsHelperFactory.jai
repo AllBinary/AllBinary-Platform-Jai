@@ -11,6 +11,7 @@ jsd_JcOrderItemsHelperFactory :: () {
     jsv_JcOrderItemsHelperFactory[1] = JNULL;
 }
 jci_JcOrderItemsHelperFactory: bool;
+jcf_JcOrderItemsHelperFactory: bool;
 jdc_JcOrderItemsHelperFactory: *JDesc;
 jdesc_JcOrderItemsHelperFactory :: () -> *JDesc {
     if jdc_JcOrderItemsHelperFactory return jdc_JcOrderItemsHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcOrderItemsHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrderItemsHelperFactory :: () -> JV {
+    jsv_JcOrderItemsHelperFactory[X_JcOrderItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.OrderItemsHelper");
+    jsv_JcOrderItemsHelperFactory[X_JcOrderItemsHelperFactory_f_FACTORYNAME] = jr_s("OrderItemsHelperFactory");
+    return JNULL;
+}
 s_JcOrderItemsHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderItemsHelperFactory {
+        jr_init_failed(jdesc_JcOrderItemsHelperFactory());
+        return JNULL;
+    }
     if !jci_JcOrderItemsHelperFactory {
         jci_JcOrderItemsHelperFactory = true;
-        jsv_JcOrderItemsHelperFactory[X_JcOrderItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.OrderItemsHelper");
-        jsv_JcOrderItemsHelperFactory[X_JcOrderItemsHelperFactory_f_FACTORYNAME] = jr_s("OrderItemsHelperFactory");
+        jcb_JcOrderItemsHelperFactory();
+        if jxp {
+            jcf_JcOrderItemsHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

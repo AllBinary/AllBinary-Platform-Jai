@@ -7,6 +7,7 @@ jsv_JcAllBinaryTiledLayerFactoryInterface: [1] JV;
 jsd_JcAllBinaryTiledLayerFactoryInterface :: () {
 }
 jci_JcAllBinaryTiledLayerFactoryInterface: bool;
+jcf_JcAllBinaryTiledLayerFactoryInterface: bool;
 jdc_JcAllBinaryTiledLayerFactoryInterface: *JDesc;
 jdesc_JcAllBinaryTiledLayerFactoryInterface :: () -> *JDesc {
     if jdc_JcAllBinaryTiledLayerFactoryInterface return jdc_JcAllBinaryTiledLayerFactoryInterface;
@@ -33,9 +34,22 @@ jdisp_JcAllBinaryTiledLayerFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryTiledLayerFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAllBinaryTiledLayerFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryTiledLayerFactoryInterface {
+        jr_init_failed(jdesc_JcAllBinaryTiledLayerFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcAllBinaryTiledLayerFactoryInterface {
         jci_JcAllBinaryTiledLayerFactoryInterface = true;
+        jcb_JcAllBinaryTiledLayerFactoryInterface();
+        if jxp {
+            jcf_JcAllBinaryTiledLayerFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

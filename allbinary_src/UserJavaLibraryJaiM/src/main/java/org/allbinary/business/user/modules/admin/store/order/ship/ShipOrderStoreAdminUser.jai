@@ -9,6 +9,7 @@ jsv_JcShipOrderStoreAdminUser: [1] JV;
 jsd_JcShipOrderStoreAdminUser :: () {
 }
 jci_JcShipOrderStoreAdminUser: bool;
+jcf_JcShipOrderStoreAdminUser: bool;
 jdc_JcShipOrderStoreAdminUser: *JDesc;
 jdesc_JcShipOrderStoreAdminUser :: () -> *JDesc {
     if jdc_JcShipOrderStoreAdminUser return jdc_JcShipOrderStoreAdminUser;
@@ -42,12 +43,25 @@ jdisp_JcShipOrderStoreAdminUser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShipOrderStoreAdminUser_m_jclinit_0 :: () -> JV {
+jcb_JcShipOrderStoreAdminUser :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUser_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcShipOrderStoreAdminUser_m_jclinit_0 :: () -> JV {
+    if jcf_JcShipOrderStoreAdminUser {
+        jr_init_failed(jdesc_JcShipOrderStoreAdminUser());
+        return JNULL;
+    }
     if !jci_JcShipOrderStoreAdminUser {
         jci_JcShipOrderStoreAdminUser = true;
-        jt1 = s_JcUser_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcShipOrderStoreAdminUser();
+        if jxp {
+            jcf_JcShipOrderStoreAdminUser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

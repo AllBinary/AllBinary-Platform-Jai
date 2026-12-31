@@ -14,6 +14,7 @@ jsv_JcWaypointLayer: [1] JV;
 jsd_JcWaypointLayer :: () {
 }
 jci_JcWaypointLayer: bool;
+jcf_JcWaypointLayer: bool;
 jdc_JcWaypointLayer: *JDesc;
 jdesc_JcWaypointLayer :: () -> *JDesc {
     if jdc_JcWaypointLayer return jdc_JcWaypointLayer;
@@ -54,12 +55,25 @@ jdisp_JcWaypointLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypointLayer_m_jclinit_0 :: () -> JV {
+jcb_JcWaypointLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAdvancedRTSGameLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWaypointLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointLayer {
+        jr_init_failed(jdesc_JcWaypointLayer());
+        return JNULL;
+    }
     if !jci_JcWaypointLayer {
         jci_JcWaypointLayer = true;
-        jt1 = s_JcAdvancedRTSGameLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWaypointLayer();
+        if jxp {
+            jcf_JcWaypointLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

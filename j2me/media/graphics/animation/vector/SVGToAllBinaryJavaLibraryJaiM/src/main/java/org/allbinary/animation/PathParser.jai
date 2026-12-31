@@ -6,6 +6,7 @@ jsv_JcPathParser: [1] JV;
 jsd_JcPathParser :: () {
 }
 jci_JcPathParser: bool;
+jcf_JcPathParser: bool;
 jdc_JcPathParser: *JDesc;
 jdesc_JcPathParser :: () -> *JDesc {
     if jdc_JcPathParser return jdc_JcPathParser;
@@ -33,9 +34,22 @@ jdisp_JcPathParser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPathParser :: () -> JV {
+    return JNULL;
+}
 s_JcPathParser_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathParser {
+        jr_init_failed(jdesc_JcPathParser());
+        return JNULL;
+    }
     if !jci_JcPathParser {
         jci_JcPathParser = true;
+        jcb_JcPathParser();
+        if jxp {
+            jcf_JcPathParser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

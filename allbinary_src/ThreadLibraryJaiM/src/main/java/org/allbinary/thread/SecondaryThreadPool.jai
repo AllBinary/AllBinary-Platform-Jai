@@ -11,6 +11,7 @@ jsd_JcSecondaryThreadPool :: () {
     jsv_JcSecondaryThreadPool[0] = JNULL;
 }
 jci_JcSecondaryThreadPool: bool;
+jcf_JcSecondaryThreadPool: bool;
 jdc_JcSecondaryThreadPool: *JDesc;
 jdesc_JcSecondaryThreadPool :: () -> *JDesc {
     if jdc_JcSecondaryThreadPool return jdc_JcSecondaryThreadPool;
@@ -41,18 +42,31 @@ jdisp_JcSecondaryThreadPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSecondaryThreadPool_m_jclinit_0 :: () -> JV {
+jcb_JcSecondaryThreadPool :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcThreadPool_m_jclinit_0();
+    if jxp return JNULL;
+    jss_JcThreadPool();
+    if jxp return JNULL;
+    jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
+    jt2 = s_JcSecondaryThreadPool_m_jnew_3(jr_s("Secondary"), jI(1), jt1);
+    if jxp return JNULL;
+    jsv_JcSecondaryThreadPool[X_JcSecondaryThreadPool_f_instance] = jt2;
+    return JNULL;
+}
+s_JcSecondaryThreadPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcSecondaryThreadPool {
+        jr_init_failed(jdesc_JcSecondaryThreadPool());
+        return JNULL;
+    }
     if !jci_JcSecondaryThreadPool {
         jci_JcSecondaryThreadPool = true;
-        jt1 = s_JcThreadPool_m_jclinit_0();
-        if jxp return JNULL;
-        jss_JcThreadPool();
-        if jxp return JNULL;
-        jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
-        jt2 = s_JcSecondaryThreadPool_m_jnew_3(jr_s("Secondary"), jI(1), jt1);
-        if jxp return JNULL;
-        jsv_JcSecondaryThreadPool[X_JcSecondaryThreadPool_f_instance] = jt2;
+        jcb_JcSecondaryThreadPool();
+        if jxp {
+            jcf_JcSecondaryThreadPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

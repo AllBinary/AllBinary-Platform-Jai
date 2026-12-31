@@ -18,6 +18,7 @@ jsd_JcRTSLayerHudPaintable :: () {
     jsv_JcRTSLayerHudPaintable[0] = JNULL;
 }
 jci_JcRTSLayerHudPaintable: bool;
+jcf_JcRTSLayerHudPaintable: bool;
 jdc_JcRTSLayerHudPaintable: *JDesc;
 jdesc_JcRTSLayerHudPaintable :: () -> *JDesc {
     if jdc_JcRTSLayerHudPaintable return jdc_JcRTSLayerHudPaintable;
@@ -61,15 +62,28 @@ jdisp_JcRTSLayerHudPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRTSLayerHudPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcRTSLayerHudPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSelectionHudPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcRTSLayerHudPaintable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRTSLayerHudPaintable[X_JcRTSLayerHudPaintable_f_instance] = jt1;
+    return JNULL;
+}
+s_JcRTSLayerHudPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSLayerHudPaintable {
+        jr_init_failed(jdesc_JcRTSLayerHudPaintable());
+        return JNULL;
+    }
     if !jci_JcRTSLayerHudPaintable {
         jci_JcRTSLayerHudPaintable = true;
-        jt1 = s_JcSelectionHudPaintable_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcRTSLayerHudPaintable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRTSLayerHudPaintable[X_JcRTSLayerHudPaintable_f_instance] = jt1;
+        jcb_JcRTSLayerHudPaintable();
+        if jxp {
+            jcf_JcRTSLayerHudPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

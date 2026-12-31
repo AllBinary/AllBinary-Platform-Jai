@@ -34,6 +34,7 @@ jsd_JcCommonSeps :: () {
     jsv_JcCommonSeps[0] = JNULL;
 }
 jci_JcCommonSeps: bool;
+jcf_JcCommonSeps: bool;
 jdc_JcCommonSeps: *JDesc;
 jdesc_JcCommonSeps :: () -> *JDesc {
     if jdc_JcCommonSeps return jdc_JcCommonSeps;
@@ -87,13 +88,26 @@ jdisp_JcCommonSeps :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommonSeps_m_jclinit_0 :: () -> JV {
+jcb_JcCommonSeps :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommonSeps_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCommonSeps[X_JcCommonSeps_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCommonSeps_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommonSeps {
+        jr_init_failed(jdesc_JcCommonSeps());
+        return JNULL;
+    }
     if !jci_JcCommonSeps {
         jci_JcCommonSeps = true;
-        jt1 = s_JcCommonSeps_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCommonSeps[X_JcCommonSeps_f_instance] = jt1;
+        jcb_JcCommonSeps();
+        if jxp {
+            jcf_JcCommonSeps = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

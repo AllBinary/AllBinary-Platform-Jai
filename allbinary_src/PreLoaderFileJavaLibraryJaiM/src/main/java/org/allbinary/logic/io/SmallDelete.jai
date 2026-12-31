@@ -12,6 +12,7 @@ jsv_JcSmallDelete: [1] JV;
 jsd_JcSmallDelete :: () {
 }
 jci_JcSmallDelete: bool;
+jcf_JcSmallDelete: bool;
 jdc_JcSmallDelete: *JDesc;
 jdesc_JcSmallDelete :: () -> *JDesc {
     if jdc_JcSmallDelete return jdc_JcSmallDelete;
@@ -44,9 +45,22 @@ jdisp_JcSmallDelete :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSmallDelete :: () -> JV {
+    return JNULL;
+}
 s_JcSmallDelete_m_jclinit_0 :: () -> JV {
+    if jcf_JcSmallDelete {
+        jr_init_failed(jdesc_JcSmallDelete());
+        return JNULL;
+    }
     if !jci_JcSmallDelete {
         jci_JcSmallDelete = true;
+        jcb_JcSmallDelete();
+        if jxp {
+            jcf_JcSmallDelete = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcStoreFrontAdvertisementsStatisticsView: [1] JV;
 jsd_JcStoreFrontAdvertisementsStatisticsView :: () {
 }
 jci_JcStoreFrontAdvertisementsStatisticsView: bool;
+jcf_JcStoreFrontAdvertisementsStatisticsView: bool;
 jdc_JcStoreFrontAdvertisementsStatisticsView: *JDesc;
 jdesc_JcStoreFrontAdvertisementsStatisticsView :: () -> *JDesc {
     if jdc_JcStoreFrontAdvertisementsStatisticsView return jdc_JcStoreFrontAdvertisementsStatisticsView;
@@ -36,9 +37,22 @@ jdisp_JcStoreFrontAdvertisementsStatisticsView :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStoreFrontAdvertisementsStatisticsView :: () -> JV {
+    return JNULL;
+}
 s_JcStoreFrontAdvertisementsStatisticsView_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontAdvertisementsStatisticsView {
+        jr_init_failed(jdesc_JcStoreFrontAdvertisementsStatisticsView());
+        return JNULL;
+    }
     if !jci_JcStoreFrontAdvertisementsStatisticsView {
         jci_JcStoreFrontAdvertisementsStatisticsView = true;
+        jcb_JcStoreFrontAdvertisementsStatisticsView();
+        if jxp {
+            jcf_JcStoreFrontAdvertisementsStatisticsView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -23,6 +23,7 @@ jsd_JcMotionGestureEvent :: () {
     jsv_JcMotionGestureEvent[1] = JNULL;
 }
 jci_JcMotionGestureEvent: bool;
+jcf_JcMotionGestureEvent: bool;
 jdc_JcMotionGestureEvent: *JDesc;
 jdesc_JcMotionGestureEvent :: () -> *JDesc {
     if jdc_JcMotionGestureEvent return jdc_JcMotionGestureEvent;
@@ -68,14 +69,27 @@ jdisp_JcMotionGestureEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMotionGestureEvent_m_jclinit_0 :: () -> JV {
+jcb_JcMotionGestureEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcMotionGestureEvent[X_JcMotionGestureEvent_f_PREVIOUS] = jr_s(" Previous: ");
+    jsv_JcMotionGestureEvent[X_JcMotionGestureEvent_f_HASHCODE] = jr_s(" hashcode: ");
+    return JNULL;
+}
+s_JcMotionGestureEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionGestureEvent {
+        jr_init_failed(jdesc_JcMotionGestureEvent());
+        return JNULL;
+    }
     if !jci_JcMotionGestureEvent {
         jci_JcMotionGestureEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcMotionGestureEvent[X_JcMotionGestureEvent_f_PREVIOUS] = jr_s(" Previous: ");
-        jsv_JcMotionGestureEvent[X_JcMotionGestureEvent_f_HASHCODE] = jr_s(" hashcode: ");
+        jcb_JcMotionGestureEvent();
+        if jxp {
+            jcf_JcMotionGestureEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

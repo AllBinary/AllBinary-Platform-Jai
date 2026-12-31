@@ -12,6 +12,7 @@ jsv_JcImageServlet: [1] JV;
 jsd_JcImageServlet :: () {
 }
 jci_JcImageServlet: bool;
+jcf_JcImageServlet: bool;
 jdc_JcImageServlet: *JDesc;
 jdesc_JcImageServlet :: () -> *JDesc {
     if jdc_JcImageServlet return jdc_JcImageServlet;
@@ -49,12 +50,25 @@ jdisp_JcImageServlet :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageServlet_m_jclinit_0 :: () -> JV {
+jcb_JcImageServlet :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpServlet_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageServlet_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageServlet {
+        jr_init_failed(jdesc_JcImageServlet());
+        return JNULL;
+    }
     if !jci_JcImageServlet {
         jci_JcImageServlet = true;
-        jt1 = s_JcHttpServlet_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageServlet();
+        if jxp {
+            jcf_JcImageServlet = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

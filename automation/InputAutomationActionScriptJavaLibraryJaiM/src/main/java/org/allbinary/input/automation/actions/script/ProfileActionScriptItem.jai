@@ -40,6 +40,7 @@ jsd_JcProfileActionScriptItem :: () {
     jsv_JcProfileActionScriptItem[11] = JNULL;
 }
 jci_JcProfileActionScriptItem: bool;
+jcf_JcProfileActionScriptItem: bool;
 jdc_JcProfileActionScriptItem: *JDesc;
 jdesc_JcProfileActionScriptItem :: () -> *JDesc {
     if jdc_JcProfileActionScriptItem return jdc_JcProfileActionScriptItem;
@@ -83,24 +84,37 @@ jdisp_JcProfileActionScriptItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcProfileActionScriptItem_m_jclinit_0 :: () -> JV {
+jcb_JcProfileActionScriptItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDefaultMutableTreeNode_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_EDIT] = jr_s("Edit");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_DELETE] = jr_s("Delete");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__CONDITION] = jr_s("New Condition");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__INPUT] = jr_s("New Input");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__OUTPUT] = jr_s("New Output");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__COLOR__AT] = jr_s("Color At");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL] = jr_s("Time Interval");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__ALWAYS] = jr_s("Always On/Off");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__KEY__INPUT] = jr_s("Key");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT] = jr_s("Mouse");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT] = jr_s("Joystick");
+    jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT] = jr_s("Image");
+    return JNULL;
+}
+s_JcProfileActionScriptItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcProfileActionScriptItem {
+        jr_init_failed(jdesc_JcProfileActionScriptItem());
+        return JNULL;
+    }
     if !jci_JcProfileActionScriptItem {
         jci_JcProfileActionScriptItem = true;
-        jt1 = s_JcDefaultMutableTreeNode_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_EDIT] = jr_s("Edit");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_DELETE] = jr_s("Delete");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__CONDITION] = jr_s("New Condition");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__INPUT] = jr_s("New Input");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__OUTPUT] = jr_s("New Output");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__COLOR__AT] = jr_s("Color At");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL] = jr_s("Time Interval");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__ALWAYS] = jr_s("Always On/Off");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__KEY__INPUT] = jr_s("Key");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT] = jr_s("Mouse");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT] = jr_s("Joystick");
-        jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT] = jr_s("Image");
+        jcb_JcProfileActionScriptItem();
+        if jxp {
+            jcf_JcProfileActionScriptItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

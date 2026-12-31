@@ -9,6 +9,7 @@ jsv_JcOpenGLProcessor: [1] JV;
 jsd_JcOpenGLProcessor :: () {
 }
 jci_JcOpenGLProcessor: bool;
+jcf_JcOpenGLProcessor: bool;
 jdc_JcOpenGLProcessor: *JDesc;
 jdesc_JcOpenGLProcessor :: () -> *JDesc {
     if jdc_JcOpenGLProcessor return jdc_JcOpenGLProcessor;
@@ -40,9 +41,22 @@ jdisp_JcOpenGLProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOpenGLProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcOpenGLProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLProcessor {
+        jr_init_failed(jdesc_JcOpenGLProcessor());
+        return JNULL;
+    }
     if !jci_JcOpenGLProcessor {
         jci_JcOpenGLProcessor = true;
+        jcb_JcOpenGLProcessor();
+        if jxp {
+            jcf_JcOpenGLProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

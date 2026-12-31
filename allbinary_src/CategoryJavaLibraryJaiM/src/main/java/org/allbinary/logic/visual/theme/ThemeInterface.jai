@@ -9,6 +9,7 @@ jsv_JcThemeInterface: [1] JV;
 jsd_JcThemeInterface :: () {
 }
 jci_JcThemeInterface: bool;
+jcf_JcThemeInterface: bool;
 jdc_JcThemeInterface: *JDesc;
 jdesc_JcThemeInterface :: () -> *JDesc {
     if jdc_JcThemeInterface return jdc_JcThemeInterface;
@@ -40,9 +41,22 @@ jdisp_JcThemeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcThemeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcThemeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcThemeInterface {
+        jr_init_failed(jdesc_JcThemeInterface());
+        return JNULL;
+    }
     if !jci_JcThemeInterface {
         jci_JcThemeInterface = true;
+        jcb_JcThemeInterface();
+        if jxp {
+            jcf_JcThemeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

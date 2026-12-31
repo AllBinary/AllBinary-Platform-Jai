@@ -7,6 +7,7 @@ jsv_JcDiveAndDirectionalTrackingAICompositeVisitorFactory: [1] JV;
 jsd_JcDiveAndDirectionalTrackingAICompositeVisitorFactory :: () {
 }
 jci_JcDiveAndDirectionalTrackingAICompositeVisitorFactory: bool;
+jcf_JcDiveAndDirectionalTrackingAICompositeVisitorFactory: bool;
 jdc_JcDiveAndDirectionalTrackingAICompositeVisitorFactory: *JDesc;
 jdesc_JcDiveAndDirectionalTrackingAICompositeVisitorFactory :: () -> *JDesc {
     if jdc_JcDiveAndDirectionalTrackingAICompositeVisitorFactory return jdc_JcDiveAndDirectionalTrackingAICompositeVisitorFactory;
@@ -36,9 +37,22 @@ jdisp_JcDiveAndDirectionalTrackingAICompositeVisitorFactory :: (s: s32, jthis: J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDiveAndDirectionalTrackingAICompositeVisitorFactory :: () -> JV {
+    return JNULL;
+}
 s_JcDiveAndDirectionalTrackingAICompositeVisitorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcDiveAndDirectionalTrackingAICompositeVisitorFactory {
+        jr_init_failed(jdesc_JcDiveAndDirectionalTrackingAICompositeVisitorFactory());
+        return JNULL;
+    }
     if !jci_JcDiveAndDirectionalTrackingAICompositeVisitorFactory {
         jci_JcDiveAndDirectionalTrackingAICompositeVisitorFactory = true;
+        jcb_JcDiveAndDirectionalTrackingAICompositeVisitorFactory();
+        if jxp {
+            jcf_JcDiveAndDirectionalTrackingAICompositeVisitorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

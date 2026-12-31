@@ -10,6 +10,7 @@
 //@sel Z_jm__update_0
 //@sel Z_jm__getRemovalGameKeyEventList_0
 //@sel Z_jm__getGameKeyEventList_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__gameKeyEventList
@@ -19,12 +20,14 @@ jsv_JcGameInput: [1] JV;
 jsd_JcGameInput :: () {
 }
 jci_JcGameInput: bool;
+jcf_JcGameInput: bool;
 jdc_JcGameInput: *JDesc;
 jdesc_JcGameInput :: () -> *JDesc {
     if jdc_JcGameInput return jdc_JcGameInput;
     d := jr_desc_new("JcGameInput", "org.allbinary.game.input", "class", jhas_JcGameInput, jdisp_JcGameInput, jr_no_new_instance);
     jdc_JcGameInput = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__gameKeyEventList, JNULL);
@@ -64,9 +67,22 @@ jdisp_JcGameInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameInput :: () -> JV {
+    return JNULL;
+}
 s_JcGameInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInput {
+        jr_init_failed(jdesc_JcGameInput());
+        return JNULL;
+    }
     if !jci_JcGameInput {
         jci_JcGameInput = true;
+        jcb_JcGameInput();
+        if jxp {
+            jcf_JcGameInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -88,6 +104,10 @@ i_JcGameInput_m_jinit__JcGameInput_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__removalGameKeyEventList: JV = a2;
     jt1, jt2, jt3, jt4: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -117,6 +137,8 @@ i_JcGameInput_m_jm__add_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__isRemoveDuplicateKeyPresses);
     if jxp return JNULL;
     jb1 = jr_tb(jt1);
@@ -150,6 +172,8 @@ i_JcGameInput_m_jm__add_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcGameInput_m_jm__addForRemoval_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__removalGameKeyEventList);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__add_1, JV.[v_l__gameKeyEvent]);
@@ -159,6 +183,8 @@ i_JcGameInput_m_jm__addForRemoval_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcGameInput_m_jm__isForRemoval_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__removalGameKeyEventList);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__contains_1, JV.[v_l__gameKeyEvent]);
@@ -167,6 +193,8 @@ i_JcGameInput_m_jm__isForRemoval_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcGameInput_m_jm__clear_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__gameKeyEventList);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__clear_0, JV.[]);
@@ -179,6 +207,8 @@ i_JcGameInput_m_jm__removeNonAIInputGameKeyEvents_0 :: (jthis: JV) -> JV {
     v_l__index: JV;
     jt1, jt2: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__gameKeyEventList);
     if jxp return JNULL;
     v_l__list = jt1;
@@ -216,6 +246,8 @@ i_JcGameInput_m_jm__update_0 :: (jthis: JV) -> JV {
     v_l__index2: JV;
     jt1, jt2: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__removalGameKeyEventList);
     if jxp return JNULL;
     v_l__removeList = jt1;

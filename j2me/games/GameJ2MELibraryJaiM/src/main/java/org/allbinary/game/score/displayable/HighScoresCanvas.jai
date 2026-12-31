@@ -29,6 +29,7 @@ jsd_JcHighScoresCanvas :: () {
     jsv_JcHighScoresCanvas[0] = JNULL;
 }
 jci_JcHighScoresCanvas: bool;
+jcf_JcHighScoresCanvas: bool;
 jdc_JcHighScoresCanvas: *JDesc;
 jdesc_JcHighScoresCanvas :: () -> *JDesc {
     if jdc_JcHighScoresCanvas return jdc_JcHighScoresCanvas;
@@ -85,13 +86,26 @@ jdisp_JcHighScoresCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHighScoresCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcHighScoresCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameCommandCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcHighScoresCanvas[X_JcHighScoresCanvas_f_NAME] = jr_s("HighScoresCanvas");
+    return JNULL;
+}
+s_JcHighScoresCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoresCanvas {
+        jr_init_failed(jdesc_JcHighScoresCanvas());
+        return JNULL;
+    }
     if !jci_JcHighScoresCanvas {
         jci_JcHighScoresCanvas = true;
-        jt1 = s_JcGameCommandCanvas_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcHighScoresCanvas[X_JcHighScoresCanvas_f_NAME] = jr_s("HighScoresCanvas");
+        jcb_JcHighScoresCanvas();
+        if jxp {
+            jcf_JcHighScoresCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

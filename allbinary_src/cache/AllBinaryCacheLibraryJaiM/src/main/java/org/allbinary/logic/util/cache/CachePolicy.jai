@@ -14,6 +14,7 @@ jsv_JcCachePolicy: [1] JV;
 jsd_JcCachePolicy :: () {
 }
 jci_JcCachePolicy: bool;
+jcf_JcCachePolicy: bool;
 jdc_JcCachePolicy: *JDesc;
 jdesc_JcCachePolicy :: () -> *JDesc {
     if jdc_JcCachePolicy return jdc_JcCachePolicy;
@@ -51,9 +52,22 @@ jdisp_JcCachePolicy :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCachePolicy :: () -> JV {
+    return JNULL;
+}
 s_JcCachePolicy_m_jclinit_0 :: () -> JV {
+    if jcf_JcCachePolicy {
+        jr_init_failed(jdesc_JcCachePolicy());
+        return JNULL;
+    }
     if !jci_JcCachePolicy {
         jci_JcCachePolicy = true;
+        jcb_JcCachePolicy();
+        if jxp {
+            jcf_JcCachePolicy = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

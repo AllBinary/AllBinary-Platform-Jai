@@ -10,6 +10,7 @@ jsd_JcProcessor :: () {
     jsv_JcProcessor[0] = JNULL;
 }
 jci_JcProcessor: bool;
+jcf_JcProcessor: bool;
 jdc_JcProcessor: *JDesc;
 jdesc_JcProcessor :: () -> *JDesc {
     if jdc_JcProcessor return jdc_JcProcessor;
@@ -41,13 +42,26 @@ jdisp_JcProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcProcessor[X_JcProcessor_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcProcessor {
+        jr_init_failed(jdesc_JcProcessor());
+        return JNULL;
+    }
     if !jci_JcProcessor {
         jci_JcProcessor = true;
-        jt1 = s_JcProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcProcessor[X_JcProcessor_f_SINGLETON] = jt1;
+        jcb_JcProcessor();
+        if jxp {
+            jcf_JcProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

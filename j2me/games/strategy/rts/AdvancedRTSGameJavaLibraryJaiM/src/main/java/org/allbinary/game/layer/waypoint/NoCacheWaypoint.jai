@@ -17,6 +17,7 @@ jsv_JcNoCacheWaypoint: [1] JV;
 jsd_JcNoCacheWaypoint :: () {
 }
 jci_JcNoCacheWaypoint: bool;
+jcf_JcNoCacheWaypoint: bool;
 jdc_JcNoCacheWaypoint: *JDesc;
 jdesc_JcNoCacheWaypoint :: () -> *JDesc {
     if jdc_JcNoCacheWaypoint return jdc_JcNoCacheWaypoint;
@@ -63,12 +64,25 @@ jdisp_JcNoCacheWaypoint :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoCacheWaypoint_m_jclinit_0 :: () -> JV {
+jcb_JcNoCacheWaypoint :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWaypointBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNoCacheWaypoint_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoCacheWaypoint {
+        jr_init_failed(jdesc_JcNoCacheWaypoint());
+        return JNULL;
+    }
     if !jci_JcNoCacheWaypoint {
         jci_JcNoCacheWaypoint = true;
-        jt1 = s_JcWaypointBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNoCacheWaypoint();
+        if jxp {
+            jcf_JcNoCacheWaypoint = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

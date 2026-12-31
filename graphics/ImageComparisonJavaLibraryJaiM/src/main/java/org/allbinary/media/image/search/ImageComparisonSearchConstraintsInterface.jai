@@ -6,6 +6,7 @@ jsv_JcImageComparisonSearchConstraintsInterface: [1] JV;
 jsd_JcImageComparisonSearchConstraintsInterface :: () {
 }
 jci_JcImageComparisonSearchConstraintsInterface: bool;
+jcf_JcImageComparisonSearchConstraintsInterface: bool;
 jdc_JcImageComparisonSearchConstraintsInterface: *JDesc;
 jdesc_JcImageComparisonSearchConstraintsInterface :: () -> *JDesc {
     if jdc_JcImageComparisonSearchConstraintsInterface return jdc_JcImageComparisonSearchConstraintsInterface;
@@ -30,9 +31,22 @@ jdisp_JcImageComparisonSearchConstraintsInterface :: (s: s32, jthis: JV, a: [] J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageComparisonSearchConstraintsInterface :: () -> JV {
+    return JNULL;
+}
 s_JcImageComparisonSearchConstraintsInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageComparisonSearchConstraintsInterface {
+        jr_init_failed(jdesc_JcImageComparisonSearchConstraintsInterface());
+        return JNULL;
+    }
     if !jci_JcImageComparisonSearchConstraintsInterface {
         jci_JcImageComparisonSearchConstraintsInterface = true;
+        jcb_JcImageComparisonSearchConstraintsInterface();
+        if jxp {
+            jcf_JcImageComparisonSearchConstraintsInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

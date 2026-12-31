@@ -9,6 +9,7 @@ jsd_JcVertexAttributePointerVBOOpenGLProcessor :: () {
     jsv_JcVertexAttributePointerVBOOpenGLProcessor[0] = JNULL;
 }
 jci_JcVertexAttributePointerVBOOpenGLProcessor: bool;
+jcf_JcVertexAttributePointerVBOOpenGLProcessor: bool;
 jdc_JcVertexAttributePointerVBOOpenGLProcessor: *JDesc;
 jdesc_JcVertexAttributePointerVBOOpenGLProcessor :: () -> *JDesc {
     if jdc_JcVertexAttributePointerVBOOpenGLProcessor return jdc_JcVertexAttributePointerVBOOpenGLProcessor;
@@ -38,15 +39,28 @@ jdisp_JcVertexAttributePointerVBOOpenGLProcessor :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcVertexAttributePointerVBOOpenGLProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcVertexAttributePointerVBOOpenGLProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcObjectThreedOpenGLProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcVertexAttributePointerVBOOpenGLProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcVertexAttributePointerVBOOpenGLProcessor[X_JcVertexAttributePointerVBOOpenGLProcessor_f_instance] = jt1;
+    return JNULL;
+}
+s_JcVertexAttributePointerVBOOpenGLProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcVertexAttributePointerVBOOpenGLProcessor {
+        jr_init_failed(jdesc_JcVertexAttributePointerVBOOpenGLProcessor());
+        return JNULL;
+    }
     if !jci_JcVertexAttributePointerVBOOpenGLProcessor {
         jci_JcVertexAttributePointerVBOOpenGLProcessor = true;
-        jt1 = s_JcObjectThreedOpenGLProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcVertexAttributePointerVBOOpenGLProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcVertexAttributePointerVBOOpenGLProcessor[X_JcVertexAttributePointerVBOOpenGLProcessor_f_instance] = jt1;
+        jcb_JcVertexAttributePointerVBOOpenGLProcessor();
+        if jxp {
+            jcf_JcVertexAttributePointerVBOOpenGLProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

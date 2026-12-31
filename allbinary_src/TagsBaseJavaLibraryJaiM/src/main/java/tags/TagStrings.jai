@@ -9,6 +9,7 @@ jsd_JcTagStrings :: () {
     jsv_JcTagStrings[0] = JNULL;
 }
 jci_JcTagStrings: bool;
+jcf_JcTagStrings: bool;
 jdc_JcTagStrings: *JDesc;
 jdesc_JcTagStrings :: () -> *JDesc {
     if jdc_JcTagStrings return jdc_JcTagStrings;
@@ -37,13 +38,26 @@ jdisp_JcTagStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTagStrings_m_jclinit_0 :: () -> JV {
+jcb_JcTagStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTagStrings[X_JcTagStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTagStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcTagStrings {
+        jr_init_failed(jdesc_JcTagStrings());
+        return JNULL;
+    }
     if !jci_JcTagStrings {
         jci_JcTagStrings = true;
-        jt1 = s_JcTagStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTagStrings[X_JcTagStrings_f_instance] = jt1;
+        jcb_JcTagStrings();
+        if jxp {
+            jcf_JcTagStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

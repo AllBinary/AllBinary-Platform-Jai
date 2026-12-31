@@ -10,6 +10,7 @@ jsv_JcRunAtEndAnimationListener: [1] JV;
 jsd_JcRunAtEndAnimationListener :: () {
 }
 jci_JcRunAtEndAnimationListener: bool;
+jcf_JcRunAtEndAnimationListener: bool;
 jdc_JcRunAtEndAnimationListener: *JDesc;
 jdesc_JcRunAtEndAnimationListener :: () -> *JDesc {
     if jdc_JcRunAtEndAnimationListener return jdc_JcRunAtEndAnimationListener;
@@ -42,9 +43,22 @@ jdisp_JcRunAtEndAnimationListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRunAtEndAnimationListener :: () -> JV {
+    return JNULL;
+}
 s_JcRunAtEndAnimationListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcRunAtEndAnimationListener {
+        jr_init_failed(jdesc_JcRunAtEndAnimationListener());
+        return JNULL;
+    }
     if !jci_JcRunAtEndAnimationListener {
         jci_JcRunAtEndAnimationListener = true;
+        jcb_JcRunAtEndAnimationListener();
+        if jxp {
+            jcf_JcRunAtEndAnimationListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

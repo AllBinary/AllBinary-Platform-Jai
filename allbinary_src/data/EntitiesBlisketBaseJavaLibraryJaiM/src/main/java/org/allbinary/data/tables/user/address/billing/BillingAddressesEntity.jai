@@ -7,6 +7,7 @@ jsv_JcBillingAddressesEntity: [1] JV;
 jsd_JcBillingAddressesEntity :: () {
 }
 jci_JcBillingAddressesEntity: bool;
+jcf_JcBillingAddressesEntity: bool;
 jdc_JcBillingAddressesEntity: *JDesc;
 jdesc_JcBillingAddressesEntity :: () -> *JDesc {
     if jdc_JcBillingAddressesEntity return jdc_JcBillingAddressesEntity;
@@ -32,12 +33,25 @@ jdisp_JcBillingAddressesEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBillingAddressesEntity_m_jclinit_0 :: () -> JV {
+jcb_JcBillingAddressesEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStreetAddressesEntity_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBillingAddressesEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcBillingAddressesEntity {
+        jr_init_failed(jdesc_JcBillingAddressesEntity());
+        return JNULL;
+    }
     if !jci_JcBillingAddressesEntity {
         jci_JcBillingAddressesEntity = true;
-        jt1 = s_JcStreetAddressesEntity_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBillingAddressesEntity();
+        if jxp {
+            jcf_JcBillingAddressesEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

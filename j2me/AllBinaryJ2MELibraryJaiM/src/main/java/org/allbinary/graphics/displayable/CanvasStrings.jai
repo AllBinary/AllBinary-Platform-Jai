@@ -26,6 +26,7 @@ jsd_JcCanvasStrings :: () {
     jsv_JcCanvasStrings[0] = JNULL;
 }
 jci_JcCanvasStrings: bool;
+jcf_JcCanvasStrings: bool;
 jdc_JcCanvasStrings: *JDesc;
 jdesc_JcCanvasStrings :: () -> *JDesc {
     if jdc_JcCanvasStrings return jdc_JcCanvasStrings;
@@ -71,13 +72,26 @@ jdisp_JcCanvasStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCanvasStrings_m_jclinit_0 :: () -> JV {
+jcb_JcCanvasStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCanvasStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCanvasStrings[X_JcCanvasStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCanvasStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcCanvasStrings {
+        jr_init_failed(jdesc_JcCanvasStrings());
+        return JNULL;
+    }
     if !jci_JcCanvasStrings {
         jci_JcCanvasStrings = true;
-        jt1 = s_JcCanvasStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCanvasStrings[X_JcCanvasStrings_f_instance] = jt1;
+        jcb_JcCanvasStrings();
+        if jxp {
+            jcf_JcCanvasStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

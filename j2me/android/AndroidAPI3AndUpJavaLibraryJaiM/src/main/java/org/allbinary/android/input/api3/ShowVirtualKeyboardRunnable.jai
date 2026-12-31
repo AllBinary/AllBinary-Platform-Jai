@@ -9,6 +9,7 @@ jsv_JcShowVirtualKeyboardRunnable: [1] JV;
 jsd_JcShowVirtualKeyboardRunnable :: () {
 }
 jci_JcShowVirtualKeyboardRunnable: bool;
+jcf_JcShowVirtualKeyboardRunnable: bool;
 jdc_JcShowVirtualKeyboardRunnable: *JDesc;
 jdesc_JcShowVirtualKeyboardRunnable :: () -> *JDesc {
     if jdc_JcShowVirtualKeyboardRunnable return jdc_JcShowVirtualKeyboardRunnable;
@@ -38,9 +39,22 @@ jdisp_JcShowVirtualKeyboardRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShowVirtualKeyboardRunnable :: () -> JV {
+    return JNULL;
+}
 s_JcShowVirtualKeyboardRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcShowVirtualKeyboardRunnable {
+        jr_init_failed(jdesc_JcShowVirtualKeyboardRunnable());
+        return JNULL;
+    }
     if !jci_JcShowVirtualKeyboardRunnable {
         jci_JcShowVirtualKeyboardRunnable = true;
+        jcb_JcShowVirtualKeyboardRunnable();
+        if jxp {
+            jcf_JcShowVirtualKeyboardRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

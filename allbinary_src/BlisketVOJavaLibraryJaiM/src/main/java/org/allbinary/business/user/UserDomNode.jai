@@ -10,6 +10,7 @@ jsv_JcUserDomNode: [1] JV;
 jsd_JcUserDomNode :: () {
 }
 jci_JcUserDomNode: bool;
+jcf_JcUserDomNode: bool;
 jdc_JcUserDomNode: *JDesc;
 jdesc_JcUserDomNode :: () -> *JDesc {
     if jdc_JcUserDomNode return jdc_JcUserDomNode;
@@ -42,9 +43,22 @@ jdisp_JcUserDomNode :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserDomNode :: () -> JV {
+    return JNULL;
+}
 s_JcUserDomNode_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserDomNode {
+        jr_init_failed(jdesc_JcUserDomNode());
+        return JNULL;
+    }
     if !jci_JcUserDomNode {
         jci_JcUserDomNode = true;
+        jcb_JcUserDomNode();
+        if jxp {
+            jcf_JcUserDomNode = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsv_JcBottomToTopImageAnimation: [1] JV;
 jsd_JcBottomToTopImageAnimation :: () {
 }
 jci_JcBottomToTopImageAnimation: bool;
+jcf_JcBottomToTopImageAnimation: bool;
 jdc_JcBottomToTopImageAnimation: *JDesc;
 jdesc_JcBottomToTopImageAnimation :: () -> *JDesc {
     if jdc_JcBottomToTopImageAnimation return jdc_JcBottomToTopImageAnimation;
@@ -51,12 +52,25 @@ jdisp_JcBottomToTopImageAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBottomToTopImageAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcBottomToTopImageAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageSegmentAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBottomToTopImageAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcBottomToTopImageAnimation {
+        jr_init_failed(jdesc_JcBottomToTopImageAnimation());
+        return JNULL;
+    }
     if !jci_JcBottomToTopImageAnimation {
         jci_JcBottomToTopImageAnimation = true;
-        jt1 = s_JcImageSegmentAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBottomToTopImageAnimation();
+        if jxp {
+            jcf_JcBottomToTopImageAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -19,6 +19,7 @@ jsv_JcTouchButtonsPaintableComposite: [1] JV;
 jsd_JcTouchButtonsPaintableComposite :: () {
 }
 jci_JcTouchButtonsPaintableComposite: bool;
+jcf_JcTouchButtonsPaintableComposite: bool;
 jdc_JcTouchButtonsPaintableComposite: *JDesc;
 jdesc_JcTouchButtonsPaintableComposite :: () -> *JDesc {
     if jdc_JcTouchButtonsPaintableComposite return jdc_JcTouchButtonsPaintableComposite;
@@ -60,12 +61,25 @@ jdisp_JcTouchButtonsPaintableComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonsPaintableComposite_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonsPaintableComposite :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTouchButtonsPaintableComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonsPaintableComposite {
+        jr_init_failed(jdesc_JcTouchButtonsPaintableComposite());
+        return JNULL;
+    }
     if !jci_JcTouchButtonsPaintableComposite {
         jci_JcTouchButtonsPaintableComposite = true;
-        jt1 = s_JcProcessPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTouchButtonsPaintableComposite();
+        if jxp {
+            jcf_JcTouchButtonsPaintableComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

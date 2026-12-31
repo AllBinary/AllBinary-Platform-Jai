@@ -21,6 +21,7 @@ jsd_JcABCustomItem :: () {
     jsv_JcABCustomItem[0] = JNULL;
 }
 jci_JcABCustomItem: bool;
+jcf_JcABCustomItem: bool;
 jdc_JcABCustomItem: *JDesc;
 jdesc_JcABCustomItem :: () -> *JDesc {
     if jdc_JcABCustomItem return jdc_JcABCustomItem;
@@ -71,15 +72,28 @@ jdisp_JcABCustomItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABCustomItem_m_jclinit_0 :: () -> JV {
+jcb_JcABCustomItem :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcABCustomItem[X_JcABCustomItem_f_NULL__CUSTOM__ITEM] = jt2;
+    return JNULL;
+}
+s_JcABCustomItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcABCustomItem {
+        jr_init_failed(jdesc_JcABCustomItem());
+        return JNULL;
+    }
     if !jci_JcABCustomItem {
         jci_JcABCustomItem = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcABCustomItem[X_JcABCustomItem_f_NULL__CUSTOM__ITEM] = jt2;
+        jcb_JcABCustomItem();
+        if jxp {
+            jcf_JcABCustomItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

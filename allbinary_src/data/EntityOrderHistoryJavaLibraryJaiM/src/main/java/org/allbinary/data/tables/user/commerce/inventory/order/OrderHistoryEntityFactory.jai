@@ -6,6 +6,7 @@ jsv_JcOrderHistoryEntityFactory: [1] JV;
 jsd_JcOrderHistoryEntityFactory :: () {
 }
 jci_JcOrderHistoryEntityFactory: bool;
+jcf_JcOrderHistoryEntityFactory: bool;
 jdc_JcOrderHistoryEntityFactory: *JDesc;
 jdesc_JcOrderHistoryEntityFactory :: () -> *JDesc {
     if jdc_JcOrderHistoryEntityFactory return jdc_JcOrderHistoryEntityFactory;
@@ -33,9 +34,22 @@ jdisp_JcOrderHistoryEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrderHistoryEntityFactory :: () -> JV {
+    return JNULL;
+}
 s_JcOrderHistoryEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderHistoryEntityFactory {
+        jr_init_failed(jdesc_JcOrderHistoryEntityFactory());
+        return JNULL;
+    }
     if !jci_JcOrderHistoryEntityFactory {
         jci_JcOrderHistoryEntityFactory = true;
+        jcb_JcOrderHistoryEntityFactory();
+        if jxp {
+            jcf_JcOrderHistoryEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

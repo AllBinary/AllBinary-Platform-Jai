@@ -21,6 +21,7 @@ jsd_JcInputImageType :: () {
     jsv_JcInputImageType[4] = JNULL;
 }
 jci_JcInputImageType: bool;
+jcf_JcInputImageType: bool;
 jdc_JcInputImageType: *JDesc;
 jdesc_JcInputImageType :: () -> *JDesc {
     if jdc_JcInputImageType return jdc_JcInputImageType;
@@ -53,27 +54,40 @@ jdisp_JcInputImageType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputImageType_m_jclinit_0 :: () -> JV {
+jcb_JcInputImageType :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcInputImageType[X_JcInputImageType_f_hashMap] = jt2;
+    jt1 = s_JcBasicArrayListD_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInputImageType[X_JcInputImageType_f_TYPE__VECTOR] = jt1;
+    jt1 = s_JcInputImageType_m_jnew_2(jr_s("Capture"), jI(0));
+    if jxp return JNULL;
+    jsv_JcInputImageType[X_JcInputImageType_f_CAPTURE] = jt1;
+    jt1 = s_JcInputImageType_m_jnew_2(jr_s("Comparison"), jI(1));
+    if jxp return JNULL;
+    jsv_JcInputImageType[X_JcInputImageType_f_COMPARISON] = jt1;
+    jt1 = s_JcInputImageType_m_jnew_2(jr_s("Motion"), jI(2));
+    if jxp return JNULL;
+    jsv_JcInputImageType[X_JcInputImageType_f_MOTION] = jt1;
+    return JNULL;
+}
+s_JcInputImageType_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputImageType {
+        jr_init_failed(jdesc_JcInputImageType());
+        return JNULL;
+    }
     if !jci_JcInputImageType {
         jci_JcInputImageType = true;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcInputImageType[X_JcInputImageType_f_hashMap] = jt2;
-        jt1 = s_JcBasicArrayListD_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInputImageType[X_JcInputImageType_f_TYPE__VECTOR] = jt1;
-        jt1 = s_JcInputImageType_m_jnew_2(jr_s("Capture"), jI(0));
-        if jxp return JNULL;
-        jsv_JcInputImageType[X_JcInputImageType_f_CAPTURE] = jt1;
-        jt1 = s_JcInputImageType_m_jnew_2(jr_s("Comparison"), jI(1));
-        if jxp return JNULL;
-        jsv_JcInputImageType[X_JcInputImageType_f_COMPARISON] = jt1;
-        jt1 = s_JcInputImageType_m_jnew_2(jr_s("Motion"), jI(2));
-        if jxp return JNULL;
-        jsv_JcInputImageType[X_JcInputImageType_f_MOTION] = jt1;
+        jcb_JcInputImageType();
+        if jxp {
+            jcf_JcInputImageType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

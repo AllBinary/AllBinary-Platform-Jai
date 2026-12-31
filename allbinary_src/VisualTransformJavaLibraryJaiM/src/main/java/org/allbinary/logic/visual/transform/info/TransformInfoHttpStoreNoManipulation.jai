@@ -8,6 +8,7 @@ jsv_JcTransformInfoHttpStoreNoManipulation: [1] JV;
 jsd_JcTransformInfoHttpStoreNoManipulation :: () {
 }
 jci_JcTransformInfoHttpStoreNoManipulation: bool;
+jcf_JcTransformInfoHttpStoreNoManipulation: bool;
 jdc_JcTransformInfoHttpStoreNoManipulation: *JDesc;
 jdesc_JcTransformInfoHttpStoreNoManipulation :: () -> *JDesc {
     if jdc_JcTransformInfoHttpStoreNoManipulation return jdc_JcTransformInfoHttpStoreNoManipulation;
@@ -36,12 +37,25 @@ jdisp_JcTransformInfoHttpStoreNoManipulation :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoHttpStoreNoManipulation_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoHttpStoreNoManipulation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoHttpStore_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransformInfoHttpStoreNoManipulation_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoHttpStoreNoManipulation {
+        jr_init_failed(jdesc_JcTransformInfoHttpStoreNoManipulation());
+        return JNULL;
+    }
     if !jci_JcTransformInfoHttpStoreNoManipulation {
         jci_JcTransformInfoHttpStoreNoManipulation = true;
-        jt1 = s_JcTransformInfoHttpStore_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransformInfoHttpStoreNoManipulation();
+        if jxp {
+            jcf_JcTransformInfoHttpStoreNoManipulation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

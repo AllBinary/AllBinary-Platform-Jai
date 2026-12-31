@@ -22,6 +22,7 @@ jsd_JcMouseActionScriptInput :: () {
     jsv_JcMouseActionScriptInput[0] = JNULL;
 }
 jci_JcMouseActionScriptInput: bool;
+jcf_JcMouseActionScriptInput: bool;
 jdc_JcMouseActionScriptInput: *JDesc;
 jdesc_JcMouseActionScriptInput :: () -> *JDesc {
     if jdc_JcMouseActionScriptInput return jdc_JcMouseActionScriptInput;
@@ -74,13 +75,26 @@ jdisp_JcMouseActionScriptInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMouseActionScriptInput_m_jclinit_0 :: () -> JV {
+jcb_JcMouseActionScriptInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicProfileActionScriptInput_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcMouseActionScriptInput[X_JcMouseActionScriptInput_f_NAME] = jr_s("Mouse");
+    return JNULL;
+}
+s_JcMouseActionScriptInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcMouseActionScriptInput {
+        jr_init_failed(jdesc_JcMouseActionScriptInput());
+        return JNULL;
+    }
     if !jci_JcMouseActionScriptInput {
         jci_JcMouseActionScriptInput = true;
-        jt1 = s_JcBasicProfileActionScriptInput_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcMouseActionScriptInput[X_JcMouseActionScriptInput_f_NAME] = jr_s("Mouse");
+        jcb_JcMouseActionScriptInput();
+        if jxp {
+            jcf_JcMouseActionScriptInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

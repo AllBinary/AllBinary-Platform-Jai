@@ -16,6 +16,7 @@ jsv_JcOpenGLESGL11VBOImage: [1] JV;
 jsd_JcOpenGLESGL11VBOImage :: () {
 }
 jci_JcOpenGLESGL11VBOImage: bool;
+jcf_JcOpenGLESGL11VBOImage: bool;
 jdc_JcOpenGLESGL11VBOImage: *JDesc;
 jdesc_JcOpenGLESGL11VBOImage :: () -> *JDesc {
     if jdc_JcOpenGLESGL11VBOImage return jdc_JcOpenGLESGL11VBOImage;
@@ -54,12 +55,25 @@ jdisp_JcOpenGLESGL11VBOImage :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLESGL11VBOImage_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLESGL11VBOImage :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLESImage_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOpenGLESGL11VBOImage_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESGL11VBOImage {
+        jr_init_failed(jdesc_JcOpenGLESGL11VBOImage());
+        return JNULL;
+    }
     if !jci_JcOpenGLESGL11VBOImage {
         jci_JcOpenGLESGL11VBOImage = true;
-        jt1 = s_JcOpenGLESImage_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOpenGLESGL11VBOImage();
+        if jxp {
+            jcf_JcOpenGLESGL11VBOImage = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

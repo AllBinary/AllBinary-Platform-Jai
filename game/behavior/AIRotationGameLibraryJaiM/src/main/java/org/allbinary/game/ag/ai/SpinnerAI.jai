@@ -9,6 +9,7 @@ jsv_JcSpinnerAI: [1] JV;
 jsd_JcSpinnerAI :: () {
 }
 jci_JcSpinnerAI: bool;
+jcf_JcSpinnerAI: bool;
 jdc_JcSpinnerAI: *JDesc;
 jdesc_JcSpinnerAI :: () -> *JDesc {
     if jdc_JcSpinnerAI return jdc_JcSpinnerAI;
@@ -37,12 +38,25 @@ jdisp_JcSpinnerAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpinnerAI_m_jclinit_0 :: () -> JV {
+jcb_JcSpinnerAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpinnerAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpinnerAI {
+        jr_init_failed(jdesc_JcSpinnerAI());
+        return JNULL;
+    }
     if !jci_JcSpinnerAI {
         jci_JcSpinnerAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpinnerAI();
+        if jxp {
+            jcf_JcSpinnerAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

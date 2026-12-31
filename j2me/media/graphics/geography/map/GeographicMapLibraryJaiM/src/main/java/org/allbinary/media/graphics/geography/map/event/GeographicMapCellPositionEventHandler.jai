@@ -15,6 +15,7 @@ jsd_JcGeographicMapCellPositionEventHandler :: () {
     jsv_JcGeographicMapCellPositionEventHandler[0] = JNULL;
 }
 jci_JcGeographicMapCellPositionEventHandler: bool;
+jcf_JcGeographicMapCellPositionEventHandler: bool;
 jdc_JcGeographicMapCellPositionEventHandler: *JDesc;
 jdesc_JcGeographicMapCellPositionEventHandler :: () -> *JDesc {
     if jdc_JcGeographicMapCellPositionEventHandler return jdc_JcGeographicMapCellPositionEventHandler;
@@ -55,15 +56,28 @@ jdisp_JcGeographicMapCellPositionEventHandler :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
-s_JcGeographicMapCellPositionEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcGeographicMapCellPositionEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcGeographicMapCellPositionEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGeographicMapCellPositionEventHandler[X_JcGeographicMapCellPositionEventHandler_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGeographicMapCellPositionEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapCellPositionEventHandler {
+        jr_init_failed(jdesc_JcGeographicMapCellPositionEventHandler());
+        return JNULL;
+    }
     if !jci_JcGeographicMapCellPositionEventHandler {
         jci_JcGeographicMapCellPositionEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcGeographicMapCellPositionEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGeographicMapCellPositionEventHandler[X_JcGeographicMapCellPositionEventHandler_f_instance] = jt1;
+        jcb_JcGeographicMapCellPositionEventHandler();
+        if jxp {
+            jcf_JcGeographicMapCellPositionEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -205,6 +219,8 @@ i_JcGeographicMapCellPositionEventHandler_m_jm__fireRemoveEvent_1 :: (jthis: JV,
     jb1: bool;
     jex2: JV;
     jex4: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__eventListenerInterfaceList);
     if jxp return JNULL;
     v_l__list = jt1;

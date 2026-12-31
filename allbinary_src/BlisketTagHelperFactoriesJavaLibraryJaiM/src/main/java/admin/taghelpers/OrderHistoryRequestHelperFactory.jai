@@ -8,6 +8,7 @@ jsv_JcOrderHistoryRequestHelperFactory: [1] JV;
 jsd_JcOrderHistoryRequestHelperFactory :: () {
 }
 jci_JcOrderHistoryRequestHelperFactory: bool;
+jcf_JcOrderHistoryRequestHelperFactory: bool;
 jdc_JcOrderHistoryRequestHelperFactory: *JDesc;
 jdesc_JcOrderHistoryRequestHelperFactory :: () -> *JDesc {
     if jdc_JcOrderHistoryRequestHelperFactory return jdc_JcOrderHistoryRequestHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcOrderHistoryRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderHistoryRequestHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcOrderHistoryRequestHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderHistoryRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderHistoryRequestHelperFactory {
+        jr_init_failed(jdesc_JcOrderHistoryRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcOrderHistoryRequestHelperFactory {
         jci_JcOrderHistoryRequestHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOrderHistoryRequestHelperFactory();
+        if jxp {
+            jcf_JcOrderHistoryRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

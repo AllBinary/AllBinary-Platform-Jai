@@ -27,6 +27,7 @@ jsd_JcCategoryProperties :: () {
     jsv_JcCategoryProperties[0] = jI(0);
 }
 jci_JcCategoryProperties: bool;
+jcf_JcCategoryProperties: bool;
 jdc_JcCategoryProperties: *JDesc;
 jdesc_JcCategoryProperties :: () -> *JDesc {
     if jdc_JcCategoryProperties return jdc_JcCategoryProperties;
@@ -88,10 +89,23 @@ jdisp_JcCategoryProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryProperties :: () -> JV {
+    jsv_JcCategoryProperties[X_JcCategoryProperties_f_MAXDEPTH] = jI(100);
+    return JNULL;
+}
 s_JcCategoryProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryProperties {
+        jr_init_failed(jdesc_JcCategoryProperties());
+        return JNULL;
+    }
     if !jci_JcCategoryProperties {
         jci_JcCategoryProperties = true;
-        jsv_JcCategoryProperties[X_JcCategoryProperties_f_MAXDEPTH] = jI(100);
+        jcb_JcCategoryProperties();
+        if jxp {
+            jcf_JcCategoryProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

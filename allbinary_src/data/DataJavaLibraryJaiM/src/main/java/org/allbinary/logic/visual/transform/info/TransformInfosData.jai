@@ -13,6 +13,7 @@ jsd_JcTransformInfosData :: () {
     jsv_JcTransformInfosData[0] = JNULL;
 }
 jci_JcTransformInfosData: bool;
+jcf_JcTransformInfosData: bool;
 jdc_JcTransformInfosData: *JDesc;
 jdesc_JcTransformInfosData :: () -> *JDesc {
     if jdc_JcTransformInfosData return jdc_JcTransformInfosData;
@@ -45,13 +46,26 @@ jdisp_JcTransformInfosData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfosData_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfosData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfosData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTransformInfosData[X_JcTransformInfosData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTransformInfosData_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfosData {
+        jr_init_failed(jdesc_JcTransformInfosData());
+        return JNULL;
+    }
     if !jci_JcTransformInfosData {
         jci_JcTransformInfosData = true;
-        jt1 = s_JcTransformInfosData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTransformInfosData[X_JcTransformInfosData_f_instance] = jt1;
+        jcb_JcTransformInfosData();
+        if jxp {
+            jcf_JcTransformInfosData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

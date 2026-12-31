@@ -18,6 +18,7 @@ jsd_JcBlisketBackupFactory :: () {
     jsv_JcBlisketBackupFactory[0] = JNULL;
 }
 jci_JcBlisketBackupFactory: bool;
+jcf_JcBlisketBackupFactory: bool;
 jdc_JcBlisketBackupFactory: *JDesc;
 jdesc_JcBlisketBackupFactory :: () -> *JDesc {
     if jdc_JcBlisketBackupFactory return jdc_JcBlisketBackupFactory;
@@ -61,13 +62,26 @@ jdisp_JcBlisketBackupFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBlisketBackupFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBlisketBackupFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBlisketBackupFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBlisketBackupFactory[X_JcBlisketBackupFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBlisketBackupFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBlisketBackupFactory {
+        jr_init_failed(jdesc_JcBlisketBackupFactory());
+        return JNULL;
+    }
     if !jci_JcBlisketBackupFactory {
         jci_JcBlisketBackupFactory = true;
-        jt1 = s_JcBlisketBackupFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBlisketBackupFactory[X_JcBlisketBackupFactory_f_instance] = jt1;
+        jcb_JcBlisketBackupFactory();
+        if jxp {
+            jcf_JcBlisketBackupFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

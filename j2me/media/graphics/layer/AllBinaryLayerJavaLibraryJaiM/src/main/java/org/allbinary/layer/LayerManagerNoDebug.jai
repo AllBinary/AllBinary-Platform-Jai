@@ -8,6 +8,7 @@ jsd_JcLayerManagerNoDebug :: () {
     jsv_JcLayerManagerNoDebug[0] = JNULL;
 }
 jci_JcLayerManagerNoDebug: bool;
+jcf_JcLayerManagerNoDebug: bool;
 jdc_JcLayerManagerNoDebug: *JDesc;
 jdesc_JcLayerManagerNoDebug :: () -> *JDesc {
     if jdc_JcLayerManagerNoDebug return jdc_JcLayerManagerNoDebug;
@@ -35,15 +36,28 @@ jdisp_JcLayerManagerNoDebug :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerManagerNoDebug_m_jclinit_0 :: () -> JV {
+jcb_JcLayerManagerNoDebug :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerManagerLoggingBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcLayerManagerNoDebug_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLayerManagerNoDebug[X_JcLayerManagerNoDebug_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLayerManagerNoDebug_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerManagerNoDebug {
+        jr_init_failed(jdesc_JcLayerManagerNoDebug());
+        return JNULL;
+    }
     if !jci_JcLayerManagerNoDebug {
         jci_JcLayerManagerNoDebug = true;
-        jt1 = s_JcLayerManagerLoggingBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcLayerManagerNoDebug_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLayerManagerNoDebug[X_JcLayerManagerNoDebug_f_instance] = jt1;
+        jcb_JcLayerManagerNoDebug();
+        if jxp {
+            jcf_JcLayerManagerNoDebug = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

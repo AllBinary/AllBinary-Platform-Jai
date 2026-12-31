@@ -5,6 +5,7 @@ jsv_JcCaptureWorkerInterface: [1] JV;
 jsd_JcCaptureWorkerInterface :: () {
 }
 jci_JcCaptureWorkerInterface: bool;
+jcf_JcCaptureWorkerInterface: bool;
 jdc_JcCaptureWorkerInterface: *JDesc;
 jdesc_JcCaptureWorkerInterface :: () -> *JDesc {
     if jdc_JcCaptureWorkerInterface return jdc_JcCaptureWorkerInterface;
@@ -25,9 +26,22 @@ jhas_JcCaptureWorkerInterface :: (s: s32) -> bool {
 jdisp_JcCaptureWorkerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcCaptureWorkerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCaptureWorkerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCaptureWorkerInterface {
+        jr_init_failed(jdesc_JcCaptureWorkerInterface());
+        return JNULL;
+    }
     if !jci_JcCaptureWorkerInterface {
         jci_JcCaptureWorkerInterface = true;
+        jcb_JcCaptureWorkerInterface();
+        if jxp {
+            jcf_JcCaptureWorkerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

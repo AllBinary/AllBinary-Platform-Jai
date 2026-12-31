@@ -8,6 +8,7 @@ jsv_JcPopupMenuInterface: [1] JV;
 jsd_JcPopupMenuInterface :: () {
 }
 jci_JcPopupMenuInterface: bool;
+jcf_JcPopupMenuInterface: bool;
 jdc_JcPopupMenuInterface: *JDesc;
 jdesc_JcPopupMenuInterface :: () -> *JDesc {
     if jdc_JcPopupMenuInterface return jdc_JcPopupMenuInterface;
@@ -36,9 +37,22 @@ jdisp_JcPopupMenuInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPopupMenuInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPopupMenuInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPopupMenuInterface {
+        jr_init_failed(jdesc_JcPopupMenuInterface());
+        return JNULL;
+    }
     if !jci_JcPopupMenuInterface {
         jci_JcPopupMenuInterface = true;
+        jcb_JcPopupMenuInterface();
+        if jxp {
+            jcf_JcPopupMenuInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -15,6 +15,7 @@ jsv_JcColorDelta: [1] JV;
 jsd_JcColorDelta :: () {
 }
 jci_JcColorDelta: bool;
+jcf_JcColorDelta: bool;
 jdc_JcColorDelta: *JDesc;
 jdesc_JcColorDelta :: () -> *JDesc {
     if jdc_JcColorDelta return jdc_JcColorDelta;
@@ -55,9 +56,22 @@ jdisp_JcColorDelta :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcColorDelta :: () -> JV {
+    return JNULL;
+}
 s_JcColorDelta_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorDelta {
+        jr_init_failed(jdesc_JcColorDelta());
+        return JNULL;
+    }
     if !jci_JcColorDelta {
         jci_JcColorDelta = true;
+        jcb_JcColorDelta();
+        if jxp {
+            jcf_JcColorDelta = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

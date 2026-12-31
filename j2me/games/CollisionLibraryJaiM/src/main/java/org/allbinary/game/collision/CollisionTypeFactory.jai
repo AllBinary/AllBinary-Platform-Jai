@@ -12,6 +12,7 @@ jsd_JcCollisionTypeFactory :: () {
     jsv_JcCollisionTypeFactory[0] = JNULL;
 }
 jci_JcCollisionTypeFactory: bool;
+jcf_JcCollisionTypeFactory: bool;
 jdc_JcCollisionTypeFactory: *JDesc;
 jdesc_JcCollisionTypeFactory :: () -> *JDesc {
     if jdc_JcCollisionTypeFactory return jdc_JcCollisionTypeFactory;
@@ -43,13 +44,26 @@ jdisp_JcCollisionTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollisionTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCollisionTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollisionTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCollisionTypeFactory[X_JcCollisionTypeFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcCollisionTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollisionTypeFactory {
+        jr_init_failed(jdesc_JcCollisionTypeFactory());
+        return JNULL;
+    }
     if !jci_JcCollisionTypeFactory {
         jci_JcCollisionTypeFactory = true;
-        jt1 = s_JcCollisionTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCollisionTypeFactory[X_JcCollisionTypeFactory_f_SINGLETON] = jt1;
+        jcb_JcCollisionTypeFactory();
+        if jxp {
+            jcf_JcCollisionTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

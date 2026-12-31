@@ -15,6 +15,7 @@ jsd_JcCanvasDrawLineString :: () {
     jsv_JcCanvasDrawLineString[0] = JNULL;
 }
 jci_JcCanvasDrawLineString: bool;
+jcf_JcCanvasDrawLineString: bool;
 jdc_JcCanvasDrawLineString: *JDesc;
 jdesc_JcCanvasDrawLineString :: () -> *JDesc {
     if jdc_JcCanvasDrawLineString return jdc_JcCanvasDrawLineString;
@@ -49,13 +50,26 @@ jdisp_JcCanvasDrawLineString :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCanvasDrawLineString_m_jclinit_0 :: () -> JV {
+jcb_JcCanvasDrawLineString :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCanvasDrawLineString_m_jnew_2(jI(0), jI(0));
+    if jxp return JNULL;
+    jsv_JcCanvasDrawLineString[X_JcCanvasDrawLineString_f_NULL__CANVAS__DRAW__LINE__STRING] = jt1;
+    return JNULL;
+}
+s_JcCanvasDrawLineString_m_jclinit_0 :: () -> JV {
+    if jcf_JcCanvasDrawLineString {
+        jr_init_failed(jdesc_JcCanvasDrawLineString());
+        return JNULL;
+    }
     if !jci_JcCanvasDrawLineString {
         jci_JcCanvasDrawLineString = true;
-        jt1 = s_JcCanvasDrawLineString_m_jnew_2(jI(0), jI(0));
-        if jxp return JNULL;
-        jsv_JcCanvasDrawLineString[X_JcCanvasDrawLineString_f_NULL__CANVAS__DRAW__LINE__STRING] = jt1;
+        jcb_JcCanvasDrawLineString();
+        if jxp {
+            jcf_JcCanvasDrawLineString = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

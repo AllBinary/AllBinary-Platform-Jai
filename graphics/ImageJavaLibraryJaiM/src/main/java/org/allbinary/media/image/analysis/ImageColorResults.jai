@@ -12,6 +12,7 @@ jsv_JcImageColorResults: [1] JV;
 jsd_JcImageColorResults :: () {
 }
 jci_JcImageColorResults: bool;
+jcf_JcImageColorResults: bool;
 jdc_JcImageColorResults: *JDesc;
 jdesc_JcImageColorResults :: () -> *JDesc {
     if jdc_JcImageColorResults return jdc_JcImageColorResults;
@@ -49,9 +50,22 @@ jdisp_JcImageColorResults :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageColorResults :: () -> JV {
+    return JNULL;
+}
 s_JcImageColorResults_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageColorResults {
+        jr_init_failed(jdesc_JcImageColorResults());
+        return JNULL;
+    }
     if !jci_JcImageColorResults {
         jci_JcImageColorResults = true;
+        jcb_JcImageColorResults();
+        if jxp {
+            jcf_JcImageColorResults = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcTiledLayerFactory: [1] JV;
 jsd_JcTiledLayerFactory :: () {
 }
 jci_JcTiledLayerFactory: bool;
+jcf_JcTiledLayerFactory: bool;
 jdc_JcTiledLayerFactory: *JDesc;
 jdesc_JcTiledLayerFactory :: () -> *JDesc {
     if jdc_JcTiledLayerFactory return jdc_JcTiledLayerFactory;
@@ -39,9 +40,22 @@ jdisp_JcTiledLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTiledLayerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcTiledLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTiledLayerFactory {
+        jr_init_failed(jdesc_JcTiledLayerFactory());
+        return JNULL;
+    }
     if !jci_JcTiledLayerFactory {
         jci_JcTiledLayerFactory = true;
+        jcb_JcTiledLayerFactory();
+        if jxp {
+            jcf_JcTiledLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcSequentialAnimationInterface: [1] JV;
 jsd_JcSequentialAnimationInterface :: () {
 }
 jci_JcSequentialAnimationInterface: bool;
+jcf_JcSequentialAnimationInterface: bool;
 jdc_JcSequentialAnimationInterface: *JDesc;
 jdesc_JcSequentialAnimationInterface :: () -> *JDesc {
     if jdc_JcSequentialAnimationInterface return jdc_JcSequentialAnimationInterface;
@@ -35,9 +36,22 @@ jdisp_JcSequentialAnimationInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSequentialAnimationInterface :: () -> JV {
+    return JNULL;
+}
 s_JcSequentialAnimationInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcSequentialAnimationInterface {
+        jr_init_failed(jdesc_JcSequentialAnimationInterface());
+        return JNULL;
+    }
     if !jci_JcSequentialAnimationInterface {
         jci_JcSequentialAnimationInterface = true;
+        jcb_JcSequentialAnimationInterface();
+        if jxp {
+            jcf_JcSequentialAnimationInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

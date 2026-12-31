@@ -14,6 +14,7 @@ jsd_JcCombatGameCanvas :: () {
     jsv_JcCombatGameCanvas[0] = JNULL;
 }
 jci_JcCombatGameCanvas: bool;
+jcf_JcCombatGameCanvas: bool;
 jdc_JcCombatGameCanvas: *JDesc;
 jdesc_JcCombatGameCanvas :: () -> *JDesc {
     if jdc_JcCombatGameCanvas return jdc_JcCombatGameCanvas;
@@ -50,15 +51,28 @@ jdisp_JcCombatGameCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCombatGameCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcCombatGameCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryGameCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_newarr(JV.[jI(0)], JNULL);
+    if jxp return JNULL;
+    jsv_JcCombatGameCanvas[X_JcCombatGameCanvas_f_basicLayerProcessor] = jt1;
+    return JNULL;
+}
+s_JcCombatGameCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcCombatGameCanvas {
+        jr_init_failed(jdesc_JcCombatGameCanvas());
+        return JNULL;
+    }
     if !jci_JcCombatGameCanvas {
         jci_JcCombatGameCanvas = true;
-        jt1 = s_JcAllBinaryGameCanvas_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = jr_newarr(JV.[jI(0)], JNULL);
-        if jxp return JNULL;
-        jsv_JcCombatGameCanvas[X_JcCombatGameCanvas_f_basicLayerProcessor] = jt1;
+        jcb_JcCombatGameCanvas();
+        if jxp {
+            jcf_JcCombatGameCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

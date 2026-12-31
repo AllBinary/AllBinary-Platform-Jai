@@ -14,6 +14,7 @@ jsv_JcWorkFlowHelper: [1] JV;
 jsd_JcWorkFlowHelper :: () {
 }
 jci_JcWorkFlowHelper: bool;
+jcf_JcWorkFlowHelper: bool;
 jdc_JcWorkFlowHelper: *JDesc;
 jdesc_JcWorkFlowHelper :: () -> *JDesc {
     if jdc_JcWorkFlowHelper return jdc_JcWorkFlowHelper;
@@ -50,12 +51,25 @@ jdisp_JcWorkFlowHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkFlowHelper_m_jclinit_0 :: () -> JV {
+jcb_JcWorkFlowHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWorkFlowHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowHelper {
+        jr_init_failed(jdesc_JcWorkFlowHelper());
+        return JNULL;
+    }
     if !jci_JcWorkFlowHelper {
         jci_JcWorkFlowHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWorkFlowHelper();
+        if jxp {
+            jcf_JcWorkFlowHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

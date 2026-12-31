@@ -8,6 +8,7 @@ jsv_JcNoGyroSensor: [1] JV;
 jsd_JcNoGyroSensor :: () {
 }
 jci_JcNoGyroSensor: bool;
+jcf_JcNoGyroSensor: bool;
 jdc_JcNoGyroSensor: *JDesc;
 jdesc_JcNoGyroSensor :: () -> *JDesc {
     if jdc_JcNoGyroSensor return jdc_JcNoGyroSensor;
@@ -40,12 +41,25 @@ jdisp_JcNoGyroSensor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoGyroSensor_m_jclinit_0 :: () -> JV {
+jcb_JcNoGyroSensor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryOrientationSensor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNoGyroSensor_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoGyroSensor {
+        jr_init_failed(jdesc_JcNoGyroSensor());
+        return JNULL;
+    }
     if !jci_JcNoGyroSensor {
         jci_JcNoGyroSensor = true;
-        jt1 = s_JcAllBinaryOrientationSensor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNoGyroSensor();
+        if jxp {
+            jcf_JcNoGyroSensor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

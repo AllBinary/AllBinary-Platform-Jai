@@ -9,6 +9,7 @@ jsd_JcChangedGameFeatureListener :: () {
     jsv_JcChangedGameFeatureListener[0] = JNULL;
 }
 jci_JcChangedGameFeatureListener: bool;
+jcf_JcChangedGameFeatureListener: bool;
 jdc_JcChangedGameFeatureListener: *JDesc;
 jdesc_JcChangedGameFeatureListener :: () -> *JDesc {
     if jdc_JcChangedGameFeatureListener return jdc_JcChangedGameFeatureListener;
@@ -38,15 +39,28 @@ jdisp_JcChangedGameFeatureListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcChangedGameFeatureListener_m_jclinit_0 :: () -> JV {
+jcb_JcChangedGameFeatureListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseChangedGameFeatureListener_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcChangedGameFeatureListener_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcChangedGameFeatureListener[X_JcChangedGameFeatureListener_f_gameFeatureListener] = jt1;
+    return JNULL;
+}
+s_JcChangedGameFeatureListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcChangedGameFeatureListener {
+        jr_init_failed(jdesc_JcChangedGameFeatureListener());
+        return JNULL;
+    }
     if !jci_JcChangedGameFeatureListener {
         jci_JcChangedGameFeatureListener = true;
-        jt1 = s_JcBaseChangedGameFeatureListener_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcChangedGameFeatureListener_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcChangedGameFeatureListener[X_JcChangedGameFeatureListener_f_gameFeatureListener] = jt1;
+        jcb_JcChangedGameFeatureListener();
+        if jxp {
+            jcf_JcChangedGameFeatureListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

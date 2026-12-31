@@ -10,6 +10,7 @@ jsv_JcBasicEventHandlerInterface: [1] JV;
 jsd_JcBasicEventHandlerInterface :: () {
 }
 jci_JcBasicEventHandlerInterface: bool;
+jcf_JcBasicEventHandlerInterface: bool;
 jdc_JcBasicEventHandlerInterface: *JDesc;
 jdesc_JcBasicEventHandlerInterface :: () -> *JDesc {
     if jdc_JcBasicEventHandlerInterface return jdc_JcBasicEventHandlerInterface;
@@ -42,9 +43,22 @@ jdisp_JcBasicEventHandlerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicEventHandlerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBasicEventHandlerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicEventHandlerInterface {
+        jr_init_failed(jdesc_JcBasicEventHandlerInterface());
+        return JNULL;
+    }
     if !jci_JcBasicEventHandlerInterface {
         jci_JcBasicEventHandlerInterface = true;
+        jcb_JcBasicEventHandlerInterface();
+        if jxp {
+            jcf_JcBasicEventHandlerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

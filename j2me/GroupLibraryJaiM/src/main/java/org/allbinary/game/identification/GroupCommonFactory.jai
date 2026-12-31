@@ -13,6 +13,7 @@ jsd_JcGroupCommonFactory :: () {
     jsv_JcGroupCommonFactory[0] = JNULL;
 }
 jci_JcGroupCommonFactory: bool;
+jcf_JcGroupCommonFactory: bool;
 jdc_JcGroupCommonFactory: *JDesc;
 jdesc_JcGroupCommonFactory :: () -> *JDesc {
     if jdc_JcGroupCommonFactory return jdc_JcGroupCommonFactory;
@@ -45,15 +46,28 @@ jdisp_JcGroupCommonFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGroupCommonFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGroupCommonFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcGroupCommonFactory[X_JcGroupCommonFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcGroupCommonFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGroupCommonFactory {
+        jr_init_failed(jdesc_JcGroupCommonFactory());
+        return JNULL;
+    }
     if !jci_JcGroupCommonFactory {
         jci_JcGroupCommonFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcGroupCommonFactory[X_JcGroupCommonFactory_f_instance] = jt2;
+        jcb_JcGroupCommonFactory();
+        if jxp {
+            jcf_JcGroupCommonFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcHardwareFactory :: () {
     jsv_JcHardwareFactory[0] = JNULL;
 }
 jci_JcHardwareFactory: bool;
+jcf_JcHardwareFactory: bool;
 jdc_JcHardwareFactory: *JDesc;
 jdesc_JcHardwareFactory :: () -> *JDesc {
     if jdc_JcHardwareFactory return jdc_JcHardwareFactory;
@@ -40,13 +41,26 @@ jdisp_JcHardwareFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHardwareFactory_m_jclinit_0 :: () -> JV {
+jcb_JcHardwareFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHardwareFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHardwareFactory[X_JcHardwareFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHardwareFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcHardwareFactory {
+        jr_init_failed(jdesc_JcHardwareFactory());
+        return JNULL;
+    }
     if !jci_JcHardwareFactory {
         jci_JcHardwareFactory = true;
-        jt1 = s_JcHardwareFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHardwareFactory[X_JcHardwareFactory_f_instance] = jt1;
+        jcb_JcHardwareFactory();
+        if jxp {
+            jcf_JcHardwareFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

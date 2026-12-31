@@ -22,6 +22,7 @@ jsd_JcEmailData :: () {
     jsv_JcEmailData[7] = JNULL;
 }
 jci_JcEmailData: bool;
+jcf_JcEmailData: bool;
 jdc_JcEmailData: *JDesc;
 jdesc_JcEmailData :: () -> *JDesc {
     if jdc_JcEmailData return jdc_JcEmailData;
@@ -49,17 +50,30 @@ jdisp_JcEmailData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEmailData :: () -> JV {
+    jsv_JcEmailData[X_JcEmailData_f_SERVER] = jr_s("EMAIL_SERVER");
+    jsv_JcEmailData[X_JcEmailData_f_NAME] = jr_s("EMAIL_NAME");
+    jsv_JcEmailData[X_JcEmailData_f_FROM] = jr_s("EMAIL_FROM");
+    jsv_JcEmailData[X_JcEmailData_f_TO] = jr_s("EMAIL_TO");
+    jsv_JcEmailData[X_JcEmailData_f_CC] = jr_s("EMAIL_CC");
+    jsv_JcEmailData[X_JcEmailData_f_BCC] = jr_s("EMAIL_BCC");
+    jsv_JcEmailData[X_JcEmailData_f_SUBJECT] = jr_s("EMAIL_SUBJECT");
+    jsv_JcEmailData[X_JcEmailData_f_CONTENT] = jr_s("EMAIL_CONTENT");
+    return JNULL;
+}
 s_JcEmailData_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmailData {
+        jr_init_failed(jdesc_JcEmailData());
+        return JNULL;
+    }
     if !jci_JcEmailData {
         jci_JcEmailData = true;
-        jsv_JcEmailData[X_JcEmailData_f_SERVER] = jr_s("EMAIL_SERVER");
-        jsv_JcEmailData[X_JcEmailData_f_NAME] = jr_s("EMAIL_NAME");
-        jsv_JcEmailData[X_JcEmailData_f_FROM] = jr_s("EMAIL_FROM");
-        jsv_JcEmailData[X_JcEmailData_f_TO] = jr_s("EMAIL_TO");
-        jsv_JcEmailData[X_JcEmailData_f_CC] = jr_s("EMAIL_CC");
-        jsv_JcEmailData[X_JcEmailData_f_BCC] = jr_s("EMAIL_BCC");
-        jsv_JcEmailData[X_JcEmailData_f_SUBJECT] = jr_s("EMAIL_SUBJECT");
-        jsv_JcEmailData[X_JcEmailData_f_CONTENT] = jr_s("EMAIL_CONTENT");
+        jcb_JcEmailData();
+        if jxp {
+            jcf_JcEmailData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

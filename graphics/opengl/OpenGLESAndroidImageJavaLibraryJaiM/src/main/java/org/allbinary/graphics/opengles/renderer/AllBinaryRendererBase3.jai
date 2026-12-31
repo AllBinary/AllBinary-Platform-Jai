@@ -9,6 +9,7 @@ jsv_JcAllBinaryRendererBase3: [1] JV;
 jsd_JcAllBinaryRendererBase3 :: () {
 }
 jci_JcAllBinaryRendererBase3: bool;
+jcf_JcAllBinaryRendererBase3: bool;
 jdc_JcAllBinaryRendererBase3: *JDesc;
 jdesc_JcAllBinaryRendererBase3 :: () -> *JDesc {
     if jdc_JcAllBinaryRendererBase3 return jdc_JcAllBinaryRendererBase3;
@@ -41,9 +42,22 @@ jdisp_JcAllBinaryRendererBase3 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryRendererBase3 :: () -> JV {
+    return JNULL;
+}
 s_JcAllBinaryRendererBase3_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryRendererBase3 {
+        jr_init_failed(jdesc_JcAllBinaryRendererBase3());
+        return JNULL;
+    }
     if !jci_JcAllBinaryRendererBase3 {
         jci_JcAllBinaryRendererBase3 = true;
+        jcb_JcAllBinaryRendererBase3();
+        if jxp {
+            jcf_JcAllBinaryRendererBase3 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

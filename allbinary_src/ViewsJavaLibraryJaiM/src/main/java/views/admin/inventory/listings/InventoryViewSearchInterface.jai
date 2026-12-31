@@ -9,6 +9,7 @@ jsv_JcInventoryViewSearchInterface: [1] JV;
 jsd_JcInventoryViewSearchInterface :: () {
 }
 jci_JcInventoryViewSearchInterface: bool;
+jcf_JcInventoryViewSearchInterface: bool;
 jdc_JcInventoryViewSearchInterface: *JDesc;
 jdesc_JcInventoryViewSearchInterface :: () -> *JDesc {
     if jdc_JcInventoryViewSearchInterface return jdc_JcInventoryViewSearchInterface;
@@ -39,9 +40,22 @@ jdisp_JcInventoryViewSearchInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInventoryViewSearchInterface :: () -> JV {
+    return JNULL;
+}
 s_JcInventoryViewSearchInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryViewSearchInterface {
+        jr_init_failed(jdesc_JcInventoryViewSearchInterface());
+        return JNULL;
+    }
     if !jci_JcInventoryViewSearchInterface {
         jci_JcInventoryViewSearchInterface = true;
+        jcb_JcInventoryViewSearchInterface();
+        if jxp {
+            jcf_JcInventoryViewSearchInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

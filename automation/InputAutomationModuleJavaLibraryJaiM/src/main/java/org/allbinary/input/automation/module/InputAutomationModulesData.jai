@@ -8,6 +8,7 @@ jsd_JcInputAutomationModulesData :: () {
     jsv_JcInputAutomationModulesData[0] = JNULL;
 }
 jci_JcInputAutomationModulesData: bool;
+jcf_JcInputAutomationModulesData: bool;
 jdc_JcInputAutomationModulesData: *JDesc;
 jdesc_JcInputAutomationModulesData :: () -> *JDesc {
     if jdc_JcInputAutomationModulesData return jdc_JcInputAutomationModulesData;
@@ -35,10 +36,23 @@ jdisp_JcInputAutomationModulesData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationModulesData :: () -> JV {
+    jsv_JcInputAutomationModulesData[X_JcInputAutomationModulesData_f_NAME] = jr_s("INPUT_AUTOMATION_MODULES");
+    return JNULL;
+}
 s_JcInputAutomationModulesData_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationModulesData {
+        jr_init_failed(jdesc_JcInputAutomationModulesData());
+        return JNULL;
+    }
     if !jci_JcInputAutomationModulesData {
         jci_JcInputAutomationModulesData = true;
-        jsv_JcInputAutomationModulesData[X_JcInputAutomationModulesData_f_NAME] = jr_s("INPUT_AUTOMATION_MODULES");
+        jcb_JcInputAutomationModulesData();
+        if jxp {
+            jcf_JcInputAutomationModulesData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

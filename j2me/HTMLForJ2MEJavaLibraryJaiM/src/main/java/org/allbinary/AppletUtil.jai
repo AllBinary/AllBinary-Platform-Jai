@@ -6,6 +6,7 @@ jsv_JcAppletUtil: [1] JV;
 jsd_JcAppletUtil :: () {
 }
 jci_JcAppletUtil: bool;
+jcf_JcAppletUtil: bool;
 jdc_JcAppletUtil: *JDesc;
 jdesc_JcAppletUtil :: () -> *JDesc {
     if jdc_JcAppletUtil return jdc_JcAppletUtil;
@@ -33,9 +34,22 @@ jdisp_JcAppletUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAppletUtil :: () -> JV {
+    return JNULL;
+}
 s_JcAppletUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAppletUtil {
+        jr_init_failed(jdesc_JcAppletUtil());
+        return JNULL;
+    }
     if !jci_JcAppletUtil {
         jci_JcAppletUtil = true;
+        jcb_JcAppletUtil();
+        if jxp {
+            jcf_JcAppletUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

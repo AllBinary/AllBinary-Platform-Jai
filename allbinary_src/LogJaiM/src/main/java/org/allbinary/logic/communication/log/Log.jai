@@ -16,6 +16,7 @@ jsv_JcLog: [1] JV;
 jsd_JcLog :: () {
 }
 jci_JcLog: bool;
+jcf_JcLog: bool;
 jdc_JcLog: *JDesc;
 jdesc_JcLog :: () -> *JDesc {
     if jdc_JcLog return jdc_JcLog;
@@ -55,9 +56,22 @@ jdisp_JcLog :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLog :: () -> JV {
+    return JNULL;
+}
 s_JcLog_m_jclinit_0 :: () -> JV {
+    if jcf_JcLog {
+        jr_init_failed(jdesc_JcLog());
+        return JNULL;
+    }
     if !jci_JcLog {
         jci_JcLog = true;
+        jcb_JcLog();
+        if jxp {
+            jcf_JcLog = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

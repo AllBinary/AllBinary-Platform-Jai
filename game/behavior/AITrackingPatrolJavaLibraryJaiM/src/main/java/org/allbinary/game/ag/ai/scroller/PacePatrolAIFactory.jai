@@ -7,6 +7,7 @@ jsv_JcPacePatrolAIFactory: [1] JV;
 jsd_JcPacePatrolAIFactory :: () {
 }
 jci_JcPacePatrolAIFactory: bool;
+jcf_JcPacePatrolAIFactory: bool;
 jdc_JcPacePatrolAIFactory: *JDesc;
 jdesc_JcPacePatrolAIFactory :: () -> *JDesc {
     if jdc_JcPacePatrolAIFactory return jdc_JcPacePatrolAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcPacePatrolAIFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPacePatrolAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcPacePatrolAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPacePatrolAIFactory {
+        jr_init_failed(jdesc_JcPacePatrolAIFactory());
+        return JNULL;
+    }
     if !jci_JcPacePatrolAIFactory {
         jci_JcPacePatrolAIFactory = true;
+        jcb_JcPacePatrolAIFactory();
+        if jxp {
+            jcf_JcPacePatrolAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

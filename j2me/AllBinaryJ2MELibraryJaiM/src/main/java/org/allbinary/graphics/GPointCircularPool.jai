@@ -6,6 +6,7 @@ jsv_JcGPointCircularPool: [1] JV;
 jsd_JcGPointCircularPool :: () {
 }
 jci_JcGPointCircularPool: bool;
+jcf_JcGPointCircularPool: bool;
 jdc_JcGPointCircularPool: *JDesc;
 jdesc_JcGPointCircularPool :: () -> *JDesc {
     if jdc_JcGPointCircularPool return jdc_JcGPointCircularPool;
@@ -30,12 +31,25 @@ jdisp_JcGPointCircularPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGPointCircularPool_m_jclinit_0 :: () -> JV {
+jcb_JcGPointCircularPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseCircularPool_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGPointCircularPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcGPointCircularPool {
+        jr_init_failed(jdesc_JcGPointCircularPool());
+        return JNULL;
+    }
     if !jci_JcGPointCircularPool {
         jci_JcGPointCircularPool = true;
-        jt1 = s_JcBaseCircularPool_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGPointCircularPool();
+        if jxp {
+            jcf_JcGPointCircularPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

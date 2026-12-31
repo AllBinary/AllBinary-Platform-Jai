@@ -16,6 +16,7 @@ jsd_JcBasicTopViewGeographicMapStrings :: () {
     jsv_JcBasicTopViewGeographicMapStrings[0] = JNULL;
 }
 jci_JcBasicTopViewGeographicMapStrings: bool;
+jcf_JcBasicTopViewGeographicMapStrings: bool;
 jdc_JcBasicTopViewGeographicMapStrings: *JDesc;
 jdesc_JcBasicTopViewGeographicMapStrings :: () -> *JDesc {
     if jdc_JcBasicTopViewGeographicMapStrings return jdc_JcBasicTopViewGeographicMapStrings;
@@ -51,13 +52,26 @@ jdisp_JcBasicTopViewGeographicMapStrings :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicTopViewGeographicMapStrings_m_jclinit_0 :: () -> JV {
+jcb_JcBasicTopViewGeographicMapStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTopViewGeographicMapStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicTopViewGeographicMapStrings[X_JcBasicTopViewGeographicMapStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicTopViewGeographicMapStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTopViewGeographicMapStrings {
+        jr_init_failed(jdesc_JcBasicTopViewGeographicMapStrings());
+        return JNULL;
+    }
     if !jci_JcBasicTopViewGeographicMapStrings {
         jci_JcBasicTopViewGeographicMapStrings = true;
-        jt1 = s_JcBasicTopViewGeographicMapStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicTopViewGeographicMapStrings[X_JcBasicTopViewGeographicMapStrings_f_instance] = jt1;
+        jcb_JcBasicTopViewGeographicMapStrings();
+        if jxp {
+            jcf_JcBasicTopViewGeographicMapStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

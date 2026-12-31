@@ -8,6 +8,7 @@ jsd_JcDropWeaponSound :: () {
     jsv_JcDropWeaponSound[0] = JNULL;
 }
 jci_JcDropWeaponSound: bool;
+jcf_JcDropWeaponSound: bool;
 jdc_JcDropWeaponSound: *JDesc;
 jdesc_JcDropWeaponSound :: () -> *JDesc {
     if jdc_JcDropWeaponSound return jdc_JcDropWeaponSound;
@@ -35,15 +36,28 @@ jdisp_JcDropWeaponSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDropWeaponSound_m_jclinit_0 :: () -> JV {
+jcb_JcDropWeaponSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcDropWeaponSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDropWeaponSound[X_JcDropWeaponSound_f_soundInterface] = jt1;
+    return JNULL;
+}
+s_JcDropWeaponSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcDropWeaponSound {
+        jr_init_failed(jdesc_JcDropWeaponSound());
+        return JNULL;
+    }
     if !jci_JcDropWeaponSound {
         jci_JcDropWeaponSound = true;
-        jt1 = s_JcCompositeSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcDropWeaponSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDropWeaponSound[X_JcDropWeaponSound_f_soundInterface] = jt1;
+        jcb_JcDropWeaponSound();
+        if jxp {
+            jcf_JcDropWeaponSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

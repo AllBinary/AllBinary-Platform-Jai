@@ -9,6 +9,7 @@ jsd_JcHttpFilePermissionsUtil :: () {
     jsv_JcHttpFilePermissionsUtil[0] = JNULL;
 }
 jci_JcHttpFilePermissionsUtil: bool;
+jcf_JcHttpFilePermissionsUtil: bool;
 jdc_JcHttpFilePermissionsUtil: *JDesc;
 jdesc_JcHttpFilePermissionsUtil :: () -> *JDesc {
     if jdc_JcHttpFilePermissionsUtil return jdc_JcHttpFilePermissionsUtil;
@@ -38,13 +39,26 @@ jdisp_JcHttpFilePermissionsUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHttpFilePermissionsUtil_m_jclinit_0 :: () -> JV {
+jcb_JcHttpFilePermissionsUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpFilePermissionsUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHttpFilePermissionsUtil[X_JcHttpFilePermissionsUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHttpFilePermissionsUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcHttpFilePermissionsUtil {
+        jr_init_failed(jdesc_JcHttpFilePermissionsUtil());
+        return JNULL;
+    }
     if !jci_JcHttpFilePermissionsUtil {
         jci_JcHttpFilePermissionsUtil = true;
-        jt1 = s_JcHttpFilePermissionsUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHttpFilePermissionsUtil[X_JcHttpFilePermissionsUtil_f_instance] = jt1;
+        jcb_JcHttpFilePermissionsUtil();
+        if jxp {
+            jcf_JcHttpFilePermissionsUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

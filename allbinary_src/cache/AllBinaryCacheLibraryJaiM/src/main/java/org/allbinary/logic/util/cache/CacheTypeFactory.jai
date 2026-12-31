@@ -12,6 +12,7 @@ jsd_JcCacheTypeFactory :: () {
     jsv_JcCacheTypeFactory[0] = JNULL;
 }
 jci_JcCacheTypeFactory: bool;
+jcf_JcCacheTypeFactory: bool;
 jdc_JcCacheTypeFactory: *JDesc;
 jdesc_JcCacheTypeFactory :: () -> *JDesc {
     if jdc_JcCacheTypeFactory return jdc_JcCacheTypeFactory;
@@ -43,13 +44,26 @@ jdisp_JcCacheTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCacheTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCacheTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCacheTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCacheTypeFactory[X_JcCacheTypeFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCacheTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCacheTypeFactory {
+        jr_init_failed(jdesc_JcCacheTypeFactory());
+        return JNULL;
+    }
     if !jci_JcCacheTypeFactory {
         jci_JcCacheTypeFactory = true;
-        jt1 = s_JcCacheTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCacheTypeFactory[X_JcCacheTypeFactory_f_instance] = jt1;
+        jcb_JcCacheTypeFactory();
+        if jxp {
+            jcf_JcCacheTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

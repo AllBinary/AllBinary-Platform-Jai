@@ -9,6 +9,7 @@ jsd_JcLockedResources :: () {
     jsv_JcLockedResources[0] = JNULL;
 }
 jci_JcLockedResources: bool;
+jcf_JcLockedResources: bool;
 jdc_JcLockedResources: *JDesc;
 jdesc_JcLockedResources :: () -> *JDesc {
     if jdc_JcLockedResources return jdc_JcLockedResources;
@@ -37,13 +38,26 @@ jdisp_JcLockedResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLockedResources_m_jclinit_0 :: () -> JV {
+jcb_JcLockedResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLockedResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLockedResources[X_JcLockedResources_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLockedResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcLockedResources {
+        jr_init_failed(jdesc_JcLockedResources());
+        return JNULL;
+    }
     if !jci_JcLockedResources {
         jci_JcLockedResources = true;
-        jt1 = s_JcLockedResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLockedResources[X_JcLockedResources_f_instance] = jt1;
+        jcb_JcLockedResources();
+        if jxp {
+            jcf_JcLockedResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

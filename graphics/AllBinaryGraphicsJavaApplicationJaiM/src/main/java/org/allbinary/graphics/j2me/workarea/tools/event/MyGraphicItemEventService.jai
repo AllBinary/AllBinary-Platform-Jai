@@ -2,13 +2,14 @@
 
 //@class JcMyGraphicItemEventService class
 //@sel Z_jinit__JcMyGraphicItemEventService_0
-jsv_JcMyGraphicItemEventService: [6] JV;
-X_JcMyGraphicItemEventService_f_listenerList :: 0;
-X_JcMyGraphicItemEventService_f_DELETE :: 1;
-X_JcMyGraphicItemEventService_f_DESELECT :: 2;
-X_JcMyGraphicItemEventService_f_SELECT :: 3;
-X_JcMyGraphicItemEventService_f_DUPLICATE :: 4;
-X_JcMyGraphicItemEventService_f_ROTATE :: 5;
+jsv_JcMyGraphicItemEventService: [7] JV;
+X_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT :: 0;
+X_JcMyGraphicItemEventService_f_listenerList :: 1;
+X_JcMyGraphicItemEventService_f_DELETE :: 2;
+X_JcMyGraphicItemEventService_f_DESELECT :: 3;
+X_JcMyGraphicItemEventService_f_SELECT :: 4;
+X_JcMyGraphicItemEventService_f_DUPLICATE :: 5;
+X_JcMyGraphicItemEventService_f_ROTATE :: 6;
 jsd_JcMyGraphicItemEventService :: () {
     jsv_JcMyGraphicItemEventService[0] = JNULL;
     jsv_JcMyGraphicItemEventService[1] = JNULL;
@@ -16,8 +17,10 @@ jsd_JcMyGraphicItemEventService :: () {
     jsv_JcMyGraphicItemEventService[3] = JNULL;
     jsv_JcMyGraphicItemEventService[4] = JNULL;
     jsv_JcMyGraphicItemEventService[5] = JNULL;
+    jsv_JcMyGraphicItemEventService[6] = JNULL;
 }
 jci_JcMyGraphicItemEventService: bool;
+jcf_JcMyGraphicItemEventService: bool;
 jdc_JcMyGraphicItemEventService: *JDesc;
 jdesc_JcMyGraphicItemEventService :: () -> *JDesc {
     if jdc_JcMyGraphicItemEventService return jdc_JcMyGraphicItemEventService;
@@ -45,18 +48,34 @@ jdisp_JcMyGraphicItemEventService :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMyGraphicItemEventService_m_jclinit_0 :: () -> JV {
+jcb_JcMyGraphicItemEventService :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcEventListenerList_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_listenerList] = jt1;
+    jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_DELETE] = jr_s("delete");
+    jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_DESELECT] = jr_s("deselect");
+    jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_SELECT] = jr_s("select");
+    jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_DUPLICATE] = jr_s("duplicate");
+    jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_ROTATE] = jr_s("rotate");
+    return JNULL;
+}
+s_JcMyGraphicItemEventService_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyGraphicItemEventService {
+        jr_init_failed(jdesc_JcMyGraphicItemEventService());
+        return JNULL;
+    }
     if !jci_JcMyGraphicItemEventService {
         jci_JcMyGraphicItemEventService = true;
-        jt1 = s_JcEventListenerList_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_listenerList] = jt1;
-        jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_DELETE] = jr_s("delete");
-        jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_DESELECT] = jr_s("deselect");
-        jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_SELECT] = jr_s("select");
-        jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_DUPLICATE] = jr_s("duplicate");
-        jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_ROTATE] = jr_s("rotate");
+        jcb_JcMyGraphicItemEventService();
+        if jxp {
+            jcf_JcMyGraphicItemEventService = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -82,6 +101,7 @@ s_JcMyGraphicItemEventService_m_jm__addListener_1 :: (a1: JV) -> JV {
     jt1, jt2, jt3: JV;
     s_JcMyGraphicItemEventService_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_listenerList];
     jt2 = jr_send(v_l__listener, Z_jm__getClass_0, JV.[]);
     if jxp return JNULL;
@@ -94,6 +114,7 @@ s_JcMyGraphicItemEventService_m_jm__removeListener_1 :: (a1: JV) -> JV {
     jt1, jt2, jt3: JV;
     s_JcMyGraphicItemEventService_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_listenerList];
     jt2 = jr_send(v_l__listener, Z_jm__getClass_0, JV.[]);
     if jxp return JNULL;
@@ -109,6 +130,7 @@ s_JcMyGraphicItemEventService_m_jm__fire_1 :: (a1: JV) -> JV {
     jb1: bool;
     s_JcMyGraphicItemEventService_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_listenerList];
     jt2 = jr_send(jt1, Z_jm__getListenerList_0, JV.[]);
     if jxp return JNULL;

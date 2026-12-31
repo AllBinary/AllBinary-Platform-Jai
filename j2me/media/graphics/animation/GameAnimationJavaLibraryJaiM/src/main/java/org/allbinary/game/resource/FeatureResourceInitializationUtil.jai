@@ -10,6 +10,7 @@ jsd_JcFeatureResourceInitializationUtil :: () {
     jsv_JcFeatureResourceInitializationUtil[0] = JNULL;
 }
 jci_JcFeatureResourceInitializationUtil: bool;
+jcf_JcFeatureResourceInitializationUtil: bool;
 jdc_JcFeatureResourceInitializationUtil: *JDesc;
 jdesc_JcFeatureResourceInitializationUtil :: () -> *JDesc {
     if jdc_JcFeatureResourceInitializationUtil return jdc_JcFeatureResourceInitializationUtil;
@@ -40,13 +41,26 @@ jdisp_JcFeatureResourceInitializationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcFeatureResourceInitializationUtil_m_jclinit_0 :: () -> JV {
+jcb_JcFeatureResourceInitializationUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFeatureResourceInitializationUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFeatureResourceInitializationUtil[X_JcFeatureResourceInitializationUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFeatureResourceInitializationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcFeatureResourceInitializationUtil {
+        jr_init_failed(jdesc_JcFeatureResourceInitializationUtil());
+        return JNULL;
+    }
     if !jci_JcFeatureResourceInitializationUtil {
         jci_JcFeatureResourceInitializationUtil = true;
-        jt1 = s_JcFeatureResourceInitializationUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFeatureResourceInitializationUtil[X_JcFeatureResourceInitializationUtil_f_instance] = jt1;
+        jcb_JcFeatureResourceInitializationUtil();
+        if jxp {
+            jcf_JcFeatureResourceInitializationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcGenericViewTag: [1] JV;
 jsd_JcGenericViewTag :: () {
 }
 jci_JcGenericViewTag: bool;
+jcf_JcGenericViewTag: bool;
 jdc_JcGenericViewTag: *JDesc;
 jdesc_JcGenericViewTag :: () -> *JDesc {
     if jdc_JcGenericViewTag return jdc_JcGenericViewTag;
@@ -45,12 +46,25 @@ jdisp_JcGenericViewTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGenericViewTag_m_jclinit_0 :: () -> JV {
+jcb_JcGenericViewTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGenericViewTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericViewTag {
+        jr_init_failed(jdesc_JcGenericViewTag());
+        return JNULL;
+    }
     if !jci_JcGenericViewTag {
         jci_JcGenericViewTag = true;
-        jt1 = s_JcTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGenericViewTag();
+        if jxp {
+            jcf_JcGenericViewTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

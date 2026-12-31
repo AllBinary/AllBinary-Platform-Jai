@@ -10,6 +10,7 @@ jsd_JcNoMovementFactory :: () {
     jsv_JcNoMovementFactory[0] = JNULL;
 }
 jci_JcNoMovementFactory: bool;
+jcf_JcNoMovementFactory: bool;
 jdc_JcNoMovementFactory: *JDesc;
 jdesc_JcNoMovementFactory :: () -> *JDesc {
     if jdc_JcNoMovementFactory return jdc_JcNoMovementFactory;
@@ -40,13 +41,26 @@ jdisp_JcNoMovementFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoMovementFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNoMovementFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNoMovementFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoMovementFactory[X_JcNoMovementFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNoMovementFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoMovementFactory {
+        jr_init_failed(jdesc_JcNoMovementFactory());
+        return JNULL;
+    }
     if !jci_JcNoMovementFactory {
         jci_JcNoMovementFactory = true;
-        jt1 = s_JcNoMovementFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoMovementFactory[X_JcNoMovementFactory_f_instance] = jt1;
+        jcb_JcNoMovementFactory();
+        if jxp {
+            jcf_JcNoMovementFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

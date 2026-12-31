@@ -16,6 +16,7 @@ jsv_JcOpenGLESGraphics: [1] JV;
 jsd_JcOpenGLESGraphics :: () {
 }
 jci_JcOpenGLESGraphics: bool;
+jcf_JcOpenGLESGraphics: bool;
 jdc_JcOpenGLESGraphics: *JDesc;
 jdesc_JcOpenGLESGraphics :: () -> *JDesc {
     if jdc_JcOpenGLESGraphics return jdc_JcOpenGLESGraphics;
@@ -63,12 +64,25 @@ jdisp_JcOpenGLESGraphics :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLESGraphics_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLESGraphics :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGraphics_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOpenGLESGraphics_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESGraphics {
+        jr_init_failed(jdesc_JcOpenGLESGraphics());
+        return JNULL;
+    }
     if !jci_JcOpenGLESGraphics {
         jci_JcOpenGLESGraphics = true;
-        jt1 = s_JcGraphics_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOpenGLESGraphics();
+        if jxp {
+            jcf_JcOpenGLESGraphics = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

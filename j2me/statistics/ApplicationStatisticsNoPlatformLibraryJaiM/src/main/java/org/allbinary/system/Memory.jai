@@ -6,6 +6,7 @@ jsv_JcMemory: [1] JV;
 jsd_JcMemory :: () {
 }
 jci_JcMemory: bool;
+jcf_JcMemory: bool;
 jdc_JcMemory: *JDesc;
 jdesc_JcMemory :: () -> *JDesc {
     if jdc_JcMemory return jdc_JcMemory;
@@ -33,9 +34,22 @@ jdisp_JcMemory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMemory :: () -> JV {
+    return JNULL;
+}
 s_JcMemory_m_jclinit_0 :: () -> JV {
+    if jcf_JcMemory {
+        jr_init_failed(jdesc_JcMemory());
+        return JNULL;
+    }
     if !jci_JcMemory {
         jci_JcMemory = true;
+        jcb_JcMemory();
+        if jxp {
+            jcf_JcMemory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -25,6 +25,7 @@ jsv_JcTimeDelayHelper: [1] JV;
 jsd_JcTimeDelayHelper :: () {
 }
 jci_JcTimeDelayHelper: bool;
+jcf_JcTimeDelayHelper: bool;
 jdc_JcTimeDelayHelper: *JDesc;
 jdesc_JcTimeDelayHelper :: () -> *JDesc {
     if jdc_JcTimeDelayHelper return jdc_JcTimeDelayHelper;
@@ -84,9 +85,22 @@ jdisp_JcTimeDelayHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTimeDelayHelper :: () -> JV {
+    return JNULL;
+}
 s_JcTimeDelayHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeDelayHelper {
+        jr_init_failed(jdesc_JcTimeDelayHelper());
+        return JNULL;
+    }
     if !jci_JcTimeDelayHelper {
         jci_JcTimeDelayHelper = true;
+        jcb_JcTimeDelayHelper();
+        if jxp {
+            jcf_JcTimeDelayHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

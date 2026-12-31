@@ -9,6 +9,7 @@ jsd_JcPickupLayerCircularStaticPool :: () {
     jsv_JcPickupLayerCircularStaticPool[0] = JNULL;
 }
 jci_JcPickupLayerCircularStaticPool: bool;
+jcf_JcPickupLayerCircularStaticPool: bool;
 jdc_JcPickupLayerCircularStaticPool: *JDesc;
 jdesc_JcPickupLayerCircularStaticPool :: () -> *JDesc {
     if jdc_JcPickupLayerCircularStaticPool return jdc_JcPickupLayerCircularStaticPool;
@@ -38,15 +39,28 @@ jdisp_JcPickupLayerCircularStaticPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPickupLayerCircularStaticPool_m_jclinit_0 :: () -> JV {
+jcb_JcPickupLayerCircularStaticPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcPickupLayerCircularStaticPool_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPickupLayerCircularStaticPool[X_JcPickupLayerCircularStaticPool_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcPickupLayerCircularStaticPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickupLayerCircularStaticPool {
+        jr_init_failed(jdesc_JcPickupLayerCircularStaticPool());
+        return JNULL;
+    }
     if !jci_JcPickupLayerCircularStaticPool {
         jci_JcPickupLayerCircularStaticPool = true;
-        jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcPickupLayerCircularStaticPool_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPickupLayerCircularStaticPool[X_JcPickupLayerCircularStaticPool_f_SINGLETON] = jt1;
+        jcb_JcPickupLayerCircularStaticPool();
+        if jxp {
+            jcf_JcPickupLayerCircularStaticPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -65,6 +65,7 @@ jsv_JcPayment: [1] JV;
 jsd_JcPayment :: () {
 }
 jci_JcPayment: bool;
+jcf_JcPayment: bool;
 jdc_JcPayment: *JDesc;
 jdesc_JcPayment :: () -> *JDesc {
     if jdc_JcPayment return jdc_JcPayment;
@@ -195,9 +196,22 @@ jdisp_JcPayment :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPayment :: () -> JV {
+    return JNULL;
+}
 s_JcPayment_m_jclinit_0 :: () -> JV {
+    if jcf_JcPayment {
+        jr_init_failed(jdesc_JcPayment());
+        return JNULL;
+    }
     if !jci_JcPayment {
         jci_JcPayment = true;
+        jcb_JcPayment();
+        if jxp {
+            jcf_JcPayment = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

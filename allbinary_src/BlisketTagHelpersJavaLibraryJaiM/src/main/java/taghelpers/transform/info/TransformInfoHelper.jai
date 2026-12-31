@@ -12,6 +12,7 @@ jsv_JcTransformInfoHelper: [1] JV;
 jsd_JcTransformInfoHelper :: () {
 }
 jci_JcTransformInfoHelper: bool;
+jcf_JcTransformInfoHelper: bool;
 jdc_JcTransformInfoHelper: *JDesc;
 jdesc_JcTransformInfoHelper :: () -> *JDesc {
     if jdc_JcTransformInfoHelper return jdc_JcTransformInfoHelper;
@@ -46,12 +47,25 @@ jdisp_JcTransformInfoHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoHelper_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransformInfoHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoHelper {
+        jr_init_failed(jdesc_JcTransformInfoHelper());
+        return JNULL;
+    }
     if !jci_JcTransformInfoHelper {
         jci_JcTransformInfoHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransformInfoHelper();
+        if jxp {
+            jcf_JcTransformInfoHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

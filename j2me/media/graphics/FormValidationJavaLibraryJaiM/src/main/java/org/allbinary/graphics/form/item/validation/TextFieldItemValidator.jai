@@ -12,6 +12,7 @@ jsv_JcTextFieldItemValidator: [1] JV;
 jsd_JcTextFieldItemValidator :: () {
 }
 jci_JcTextFieldItemValidator: bool;
+jcf_JcTextFieldItemValidator: bool;
 jdc_JcTextFieldItemValidator: *JDesc;
 jdesc_JcTextFieldItemValidator :: () -> *JDesc {
     if jdc_JcTextFieldItemValidator return jdc_JcTextFieldItemValidator;
@@ -44,12 +45,25 @@ jdisp_JcTextFieldItemValidator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTextFieldItemValidator_m_jclinit_0 :: () -> JV {
+jcb_JcTextFieldItemValidator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidatorBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTextFieldItemValidator_m_jclinit_0 :: () -> JV {
+    if jcf_JcTextFieldItemValidator {
+        jr_init_failed(jdesc_JcTextFieldItemValidator());
+        return JNULL;
+    }
     if !jci_JcTextFieldItemValidator {
         jci_JcTextFieldItemValidator = true;
-        jt1 = s_JcValidatorBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTextFieldItemValidator();
+        if jxp {
+            jcf_JcTextFieldItemValidator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

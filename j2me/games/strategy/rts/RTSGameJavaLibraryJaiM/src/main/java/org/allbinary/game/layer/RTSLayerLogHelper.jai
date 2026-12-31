@@ -24,6 +24,7 @@ jsd_JcRTSLayerLogHelper :: () {
     jsv_JcRTSLayerLogHelper[0] = JNULL;
 }
 jci_JcRTSLayerLogHelper: bool;
+jcf_JcRTSLayerLogHelper: bool;
 jdc_JcRTSLayerLogHelper: *JDesc;
 jdesc_JcRTSLayerLogHelper :: () -> *JDesc {
     if jdc_JcRTSLayerLogHelper return jdc_JcRTSLayerLogHelper;
@@ -83,13 +84,26 @@ jdisp_JcRTSLayerLogHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRTSLayerLogHelper_m_jclinit_0 :: () -> JV {
+jcb_JcRTSLayerLogHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRTSLayerLogHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRTSLayerLogHelper[X_JcRTSLayerLogHelper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcRTSLayerLogHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSLayerLogHelper {
+        jr_init_failed(jdesc_JcRTSLayerLogHelper());
+        return JNULL;
+    }
     if !jci_JcRTSLayerLogHelper {
         jci_JcRTSLayerLogHelper = true;
-        jt1 = s_JcRTSLayerLogHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRTSLayerLogHelper[X_JcRTSLayerLogHelper_f_instance] = jt1;
+        jcb_JcRTSLayerLogHelper();
+        if jxp {
+            jcf_JcRTSLayerLogHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

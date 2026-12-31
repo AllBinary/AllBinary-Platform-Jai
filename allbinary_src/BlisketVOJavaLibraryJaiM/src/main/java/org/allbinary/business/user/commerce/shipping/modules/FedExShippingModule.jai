@@ -11,6 +11,7 @@ jsv_JcFedExShippingModule: [1] JV;
 jsd_JcFedExShippingModule :: () {
 }
 jci_JcFedExShippingModule: bool;
+jcf_JcFedExShippingModule: bool;
 jdc_JcFedExShippingModule: *JDesc;
 jdesc_JcFedExShippingModule :: () -> *JDesc {
     if jdc_JcFedExShippingModule return jdc_JcFedExShippingModule;
@@ -47,9 +48,22 @@ jdisp_JcFedExShippingModule :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFedExShippingModule :: () -> JV {
+    return JNULL;
+}
 s_JcFedExShippingModule_m_jclinit_0 :: () -> JV {
+    if jcf_JcFedExShippingModule {
+        jr_init_failed(jdesc_JcFedExShippingModule());
+        return JNULL;
+    }
     if !jci_JcFedExShippingModule {
         jci_JcFedExShippingModule = true;
+        jcb_JcFedExShippingModule();
+        if jxp {
+            jcf_JcFedExShippingModule = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsv_JcStoreThemeCategoryPathValidationView: [1] JV;
 jsd_JcStoreThemeCategoryPathValidationView :: () {
 }
 jci_JcStoreThemeCategoryPathValidationView: bool;
+jcf_JcStoreThemeCategoryPathValidationView: bool;
 jdc_JcStoreThemeCategoryPathValidationView: *JDesc;
 jdesc_JcStoreThemeCategoryPathValidationView :: () -> *JDesc {
     if jdc_JcStoreThemeCategoryPathValidationView return jdc_JcStoreThemeCategoryPathValidationView;
@@ -43,12 +44,25 @@ jdisp_JcStoreThemeCategoryPathValidationView :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreThemeCategoryPathValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcStoreThemeCategoryPathValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreThemeCategoryPathView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreThemeCategoryPathValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreThemeCategoryPathValidationView {
+        jr_init_failed(jdesc_JcStoreThemeCategoryPathValidationView());
+        return JNULL;
+    }
     if !jci_JcStoreThemeCategoryPathValidationView {
         jci_JcStoreThemeCategoryPathValidationView = true;
-        jt1 = s_JcStoreThemeCategoryPathView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreThemeCategoryPathValidationView();
+        if jxp {
+            jcf_JcStoreThemeCategoryPathValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

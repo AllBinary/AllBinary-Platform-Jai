@@ -7,6 +7,7 @@ jsv_JcUniformCameraPositionOpenGLProcessor: [1] JV;
 jsd_JcUniformCameraPositionOpenGLProcessor :: () {
 }
 jci_JcUniformCameraPositionOpenGLProcessor: bool;
+jcf_JcUniformCameraPositionOpenGLProcessor: bool;
 jdc_JcUniformCameraPositionOpenGLProcessor: *JDesc;
 jdesc_JcUniformCameraPositionOpenGLProcessor :: () -> *JDesc {
     if jdc_JcUniformCameraPositionOpenGLProcessor return jdc_JcUniformCameraPositionOpenGLProcessor;
@@ -33,12 +34,25 @@ jdisp_JcUniformCameraPositionOpenGLProcessor :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcUniformCameraPositionOpenGLProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcUniformCameraPositionOpenGLProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLObject3dProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUniformCameraPositionOpenGLProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcUniformCameraPositionOpenGLProcessor {
+        jr_init_failed(jdesc_JcUniformCameraPositionOpenGLProcessor());
+        return JNULL;
+    }
     if !jci_JcUniformCameraPositionOpenGLProcessor {
         jci_JcUniformCameraPositionOpenGLProcessor = true;
-        jt1 = s_JcOpenGLObject3dProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUniformCameraPositionOpenGLProcessor();
+        if jxp {
+            jcf_JcUniformCameraPositionOpenGLProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

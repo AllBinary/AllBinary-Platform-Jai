@@ -11,6 +11,7 @@ jsd_JcBasicOptionItemsHelperFactory :: () {
     jsv_JcBasicOptionItemsHelperFactory[1] = JNULL;
 }
 jci_JcBasicOptionItemsHelperFactory: bool;
+jcf_JcBasicOptionItemsHelperFactory: bool;
 jdc_JcBasicOptionItemsHelperFactory: *JDesc;
 jdesc_JcBasicOptionItemsHelperFactory :: () -> *JDesc {
     if jdc_JcBasicOptionItemsHelperFactory return jdc_JcBasicOptionItemsHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcBasicOptionItemsHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicOptionItemsHelperFactory :: () -> JV {
+    jsv_JcBasicOptionItemsHelperFactory[X_JcBasicOptionItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasicOptionItemsHelper");
+    jsv_JcBasicOptionItemsHelperFactory[X_JcBasicOptionItemsHelperFactory_f_FACTORYNAME] = jr_s("BasicOptionItemsHelperFactory");
+    return JNULL;
+}
 s_JcBasicOptionItemsHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicOptionItemsHelperFactory {
+        jr_init_failed(jdesc_JcBasicOptionItemsHelperFactory());
+        return JNULL;
+    }
     if !jci_JcBasicOptionItemsHelperFactory {
         jci_JcBasicOptionItemsHelperFactory = true;
-        jsv_JcBasicOptionItemsHelperFactory[X_JcBasicOptionItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasicOptionItemsHelper");
-        jsv_JcBasicOptionItemsHelperFactory[X_JcBasicOptionItemsHelperFactory_f_FACTORYNAME] = jr_s("BasicOptionItemsHelperFactory");
+        jcb_JcBasicOptionItemsHelperFactory();
+        if jxp {
+            jcf_JcBasicOptionItemsHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

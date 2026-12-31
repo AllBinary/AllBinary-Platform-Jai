@@ -8,6 +8,7 @@ jsd_JcDynamicObjectData :: () {
     jsv_JcDynamicObjectData[0] = JNULL;
 }
 jci_JcDynamicObjectData: bool;
+jcf_JcDynamicObjectData: bool;
 jdc_JcDynamicObjectData: *JDesc;
 jdesc_JcDynamicObjectData :: () -> *JDesc {
     if jdc_JcDynamicObjectData return jdc_JcDynamicObjectData;
@@ -35,10 +36,23 @@ jdisp_JcDynamicObjectData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDynamicObjectData :: () -> JV {
+    jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME] = jr_s("DYNAMICCOMPONENT_NAME");
+    return JNULL;
+}
 s_JcDynamicObjectData_m_jclinit_0 :: () -> JV {
+    if jcf_JcDynamicObjectData {
+        jr_init_failed(jdesc_JcDynamicObjectData());
+        return JNULL;
+    }
     if !jci_JcDynamicObjectData {
         jci_JcDynamicObjectData = true;
-        jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME] = jr_s("DYNAMICCOMPONENT_NAME");
+        jcb_JcDynamicObjectData();
+        if jxp {
+            jcf_JcDynamicObjectData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

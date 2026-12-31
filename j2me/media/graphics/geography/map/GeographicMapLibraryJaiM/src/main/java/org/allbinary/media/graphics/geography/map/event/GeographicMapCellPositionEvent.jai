@@ -11,6 +11,7 @@ jsv_JcGeographicMapCellPositionEvent: [1] JV;
 jsd_JcGeographicMapCellPositionEvent :: () {
 }
 jci_JcGeographicMapCellPositionEvent: bool;
+jcf_JcGeographicMapCellPositionEvent: bool;
 jdc_JcGeographicMapCellPositionEvent: *JDesc;
 jdesc_JcGeographicMapCellPositionEvent :: () -> *JDesc {
     if jdc_JcGeographicMapCellPositionEvent return jdc_JcGeographicMapCellPositionEvent;
@@ -44,12 +45,25 @@ jdisp_JcGeographicMapCellPositionEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGeographicMapCellPositionEvent_m_jclinit_0 :: () -> JV {
+jcb_JcGeographicMapCellPositionEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGeographicMapCellPositionEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapCellPositionEvent {
+        jr_init_failed(jdesc_JcGeographicMapCellPositionEvent());
+        return JNULL;
+    }
     if !jci_JcGeographicMapCellPositionEvent {
         jci_JcGeographicMapCellPositionEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGeographicMapCellPositionEvent();
+        if jxp {
+            jcf_JcGeographicMapCellPositionEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

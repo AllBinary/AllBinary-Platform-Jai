@@ -10,6 +10,7 @@ jsd_JcLayerCollisionUtil :: () {
     jsv_JcLayerCollisionUtil[0] = JNULL;
 }
 jci_JcLayerCollisionUtil: bool;
+jcf_JcLayerCollisionUtil: bool;
 jdc_JcLayerCollisionUtil: *JDesc;
 jdesc_JcLayerCollisionUtil :: () -> *JDesc {
     if jdc_JcLayerCollisionUtil return jdc_JcLayerCollisionUtil;
@@ -40,13 +41,26 @@ jdisp_JcLayerCollisionUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerCollisionUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLayerCollisionUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerCollisionUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLayerCollisionUtil[X_JcLayerCollisionUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLayerCollisionUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerCollisionUtil {
+        jr_init_failed(jdesc_JcLayerCollisionUtil());
+        return JNULL;
+    }
     if !jci_JcLayerCollisionUtil {
         jci_JcLayerCollisionUtil = true;
-        jt1 = s_JcLayerCollisionUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLayerCollisionUtil[X_JcLayerCollisionUtil_f_instance] = jt1;
+        jcb_JcLayerCollisionUtil();
+        if jxp {
+            jcf_JcLayerCollisionUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcUpdateOrderHelperFactory :: () {
     jsv_JcUpdateOrderHelperFactory[1] = JNULL;
 }
 jci_JcUpdateOrderHelperFactory: bool;
+jcf_JcUpdateOrderHelperFactory: bool;
 jdc_JcUpdateOrderHelperFactory: *JDesc;
 jdesc_JcUpdateOrderHelperFactory :: () -> *JDesc {
     if jdc_JcUpdateOrderHelperFactory return jdc_JcUpdateOrderHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcUpdateOrderHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUpdateOrderHelperFactory :: () -> JV {
+    jsv_JcUpdateOrderHelperFactory[X_JcUpdateOrderHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.UpdateOrderHelper");
+    jsv_JcUpdateOrderHelperFactory[X_JcUpdateOrderHelperFactory_f_FACTORYNAME] = jr_s("UpdateOrderHelperFactory");
+    return JNULL;
+}
 s_JcUpdateOrderHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateOrderHelperFactory {
+        jr_init_failed(jdesc_JcUpdateOrderHelperFactory());
+        return JNULL;
+    }
     if !jci_JcUpdateOrderHelperFactory {
         jci_JcUpdateOrderHelperFactory = true;
-        jsv_JcUpdateOrderHelperFactory[X_JcUpdateOrderHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.UpdateOrderHelper");
-        jsv_JcUpdateOrderHelperFactory[X_JcUpdateOrderHelperFactory_f_FACTORYNAME] = jr_s("UpdateOrderHelperFactory");
+        jcb_JcUpdateOrderHelperFactory();
+        if jxp {
+            jcf_JcUpdateOrderHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsd_JcScaleProperties :: () {
     jsv_JcScaleProperties[0] = JNULL;
 }
 jci_JcScaleProperties: bool;
+jcf_JcScaleProperties: bool;
 jdc_JcScaleProperties: *JDesc;
 jdesc_JcScaleProperties :: () -> *JDesc {
     if jdc_JcScaleProperties return jdc_JcScaleProperties;
@@ -48,13 +49,26 @@ jdisp_JcScaleProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScaleProperties_m_jclinit_0 :: () -> JV {
+jcb_JcScaleProperties :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScaleProperties_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcScaleProperties[X_JcScaleProperties_f_instance] = jt1;
+    return JNULL;
+}
+s_JcScaleProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcScaleProperties {
+        jr_init_failed(jdesc_JcScaleProperties());
+        return JNULL;
+    }
     if !jci_JcScaleProperties {
         jci_JcScaleProperties = true;
-        jt1 = s_JcScaleProperties_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcScaleProperties[X_JcScaleProperties_f_instance] = jt1;
+        jcb_JcScaleProperties();
+        if jxp {
+            jcf_JcScaleProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

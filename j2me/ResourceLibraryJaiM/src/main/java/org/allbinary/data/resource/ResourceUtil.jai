@@ -16,6 +16,7 @@ jsd_JcResourceUtil :: () {
     jsv_JcResourceUtil[1] = JNULL;
 }
 jci_JcResourceUtil: bool;
+jcf_JcResourceUtil: bool;
 jdc_JcResourceUtil: *JDesc;
 jdesc_JcResourceUtil :: () -> *JDesc {
     if jdc_JcResourceUtil return jdc_JcResourceUtil;
@@ -54,18 +55,31 @@ jdisp_JcResourceUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcResourceUtil_m_jclinit_0 :: () -> JV {
+jcb_JcResourceUtil :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcResourceUtil[X_JcResourceUtil_f_classLoader] = jt2;
+    jt1 = s_JcResourceUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcResourceUtil[X_JcResourceUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcResourceUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcResourceUtil {
+        jr_init_failed(jdesc_JcResourceUtil());
+        return JNULL;
+    }
     if !jci_JcResourceUtil {
         jci_JcResourceUtil = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcResourceUtil[X_JcResourceUtil_f_classLoader] = jt2;
-        jt1 = s_JcResourceUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcResourceUtil[X_JcResourceUtil_f_instance] = jt1;
+        jcb_JcResourceUtil();
+        if jxp {
+            jcf_JcResourceUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

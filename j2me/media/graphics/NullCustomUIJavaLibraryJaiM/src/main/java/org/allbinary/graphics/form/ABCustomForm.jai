@@ -21,6 +21,7 @@ jsv_JcABCustomForm: [1] JV;
 jsd_JcABCustomForm :: () {
 }
 jci_JcABCustomForm: bool;
+jcf_JcABCustomForm: bool;
 jdc_JcABCustomForm: *JDesc;
 jdesc_JcABCustomForm :: () -> *JDesc {
     if jdc_JcABCustomForm return jdc_JcABCustomForm;
@@ -73,12 +74,25 @@ jdisp_JcABCustomForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABCustomForm_m_jclinit_0 :: () -> JV {
+jcb_JcABCustomForm :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryCustomScreen_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcABCustomForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcABCustomForm {
+        jr_init_failed(jdesc_JcABCustomForm());
+        return JNULL;
+    }
     if !jci_JcABCustomForm {
         jci_JcABCustomForm = true;
-        jt1 = s_JcAllBinaryCustomScreen_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcABCustomForm();
+        if jxp {
+            jcf_JcABCustomForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

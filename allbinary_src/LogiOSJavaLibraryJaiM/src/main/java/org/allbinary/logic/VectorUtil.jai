@@ -10,6 +10,7 @@ jsd_JcVectorUtil :: () {
     jsv_JcVectorUtil[0] = JNULL;
 }
 jci_JcVectorUtil: bool;
+jcf_JcVectorUtil: bool;
 jdc_JcVectorUtil: *JDesc;
 jdesc_JcVectorUtil :: () -> *JDesc {
     if jdc_JcVectorUtil return jdc_JcVectorUtil;
@@ -41,13 +42,26 @@ jdisp_JcVectorUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVectorUtil_m_jclinit_0 :: () -> JV {
+jcb_JcVectorUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVectorUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcVectorUtil[X_JcVectorUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcVectorUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorUtil {
+        jr_init_failed(jdesc_JcVectorUtil());
+        return JNULL;
+    }
     if !jci_JcVectorUtil {
         jci_JcVectorUtil = true;
-        jt1 = s_JcVectorUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcVectorUtil[X_JcVectorUtil_f_instance] = jt1;
+        jcb_JcVectorUtil();
+        if jxp {
+            jcf_JcVectorUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

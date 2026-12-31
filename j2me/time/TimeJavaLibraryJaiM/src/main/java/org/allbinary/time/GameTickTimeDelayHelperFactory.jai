@@ -8,6 +8,7 @@ jsd_JcGameTickTimeDelayHelperFactory :: () {
     jsv_JcGameTickTimeDelayHelperFactory[0] = JNULL;
 }
 jci_JcGameTickTimeDelayHelperFactory: bool;
+jcf_JcGameTickTimeDelayHelperFactory: bool;
 jdc_JcGameTickTimeDelayHelperFactory: *JDesc;
 jdesc_JcGameTickTimeDelayHelperFactory :: () -> *JDesc {
     if jdc_JcGameTickTimeDelayHelperFactory return jdc_JcGameTickTimeDelayHelperFactory;
@@ -35,15 +36,28 @@ jdisp_JcGameTickTimeDelayHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameTickTimeDelayHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameTickTimeDelayHelperFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt2 = s_JcGameTickTimeDelayHelper_m_jnew_1(jt1);
+    if jxp return JNULL;
+    jsv_JcGameTickTimeDelayHelperFactory[X_JcGameTickTimeDelayHelperFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcGameTickTimeDelayHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameTickTimeDelayHelperFactory {
+        jr_init_failed(jdesc_JcGameTickTimeDelayHelperFactory());
+        return JNULL;
+    }
     if !jci_JcGameTickTimeDelayHelperFactory {
         jci_JcGameTickTimeDelayHelperFactory = true;
-        jt1 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt2 = s_JcGameTickTimeDelayHelper_m_jnew_1(jt1);
-        if jxp return JNULL;
-        jsv_JcGameTickTimeDelayHelperFactory[X_JcGameTickTimeDelayHelperFactory_f_instance] = jt2;
+        jcb_JcGameTickTimeDelayHelperFactory();
+        if jxp {
+            jcf_JcGameTickTimeDelayHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcLifeResources :: () {
     jsv_JcLifeResources[0] = JNULL;
 }
 jci_JcLifeResources: bool;
+jcf_JcLifeResources: bool;
 jdc_JcLifeResources: *JDesc;
 jdesc_JcLifeResources :: () -> *JDesc {
     if jdc_JcLifeResources return jdc_JcLifeResources;
@@ -37,13 +38,26 @@ jdisp_JcLifeResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLifeResources_m_jclinit_0 :: () -> JV {
+jcb_JcLifeResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLifeResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLifeResources[X_JcLifeResources_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcLifeResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcLifeResources {
+        jr_init_failed(jdesc_JcLifeResources());
+        return JNULL;
+    }
     if !jci_JcLifeResources {
         jci_JcLifeResources = true;
-        jt1 = s_JcLifeResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLifeResources[X_JcLifeResources_f_SINGLETON] = jt1;
+        jcb_JcLifeResources();
+        if jxp {
+            jcf_JcLifeResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

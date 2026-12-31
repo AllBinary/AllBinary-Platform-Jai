@@ -6,6 +6,7 @@ jsv_JcImageComparisonResultsListener: [1] JV;
 jsd_JcImageComparisonResultsListener :: () {
 }
 jci_JcImageComparisonResultsListener: bool;
+jcf_JcImageComparisonResultsListener: bool;
 jdc_JcImageComparisonResultsListener: *JDesc;
 jdesc_JcImageComparisonResultsListener :: () -> *JDesc {
     if jdc_JcImageComparisonResultsListener return jdc_JcImageComparisonResultsListener;
@@ -31,9 +32,22 @@ jdisp_JcImageComparisonResultsListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageComparisonResultsListener :: () -> JV {
+    return JNULL;
+}
 s_JcImageComparisonResultsListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageComparisonResultsListener {
+        jr_init_failed(jdesc_JcImageComparisonResultsListener());
+        return JNULL;
+    }
     if !jci_JcImageComparisonResultsListener {
         jci_JcImageComparisonResultsListener = true;
+        jcb_JcImageComparisonResultsListener();
+        if jxp {
+            jcf_JcImageComparisonResultsListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@
 //@sel Z_jm__read_0
 //@sel Z_jm__readAgain_1
 //@sel Z_jm__getFilePath_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__stringUtil
 //@fld Q_f__INITFILENAME
@@ -19,12 +20,14 @@ jsd_JcLicenseInitInfoUtil :: () {
     jsv_JcLicenseInitInfoUtil[0] = JNULL;
 }
 jci_JcLicenseInitInfoUtil: bool;
+jcf_JcLicenseInitInfoUtil: bool;
 jdc_JcLicenseInitInfoUtil: *JDesc;
 jdesc_JcLicenseInitInfoUtil :: () -> *JDesc {
     if jdc_JcLicenseInitInfoUtil return jdc_JcLicenseInitInfoUtil;
     d := jr_desc_new("JcLicenseInitInfoUtil", "org.allbinary.business.init", "class", jhas_JcLicenseInitInfoUtil, jdisp_JcLicenseInitInfoUtil, jnewi_JcLicenseInitInfoUtil);
     jdc_JcLicenseInitInfoUtil = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__stringUtil, JNULL);
     jr_add_slot(d, Q_f__INITFILENAME, JNULL);
@@ -62,13 +65,26 @@ jdisp_JcLicenseInitInfoUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLicenseInitInfoUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLicenseInitInfoUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLicenseInitInfoUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLicenseInitInfoUtil[X_JcLicenseInitInfoUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLicenseInitInfoUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseInitInfoUtil {
+        jr_init_failed(jdesc_JcLicenseInitInfoUtil());
+        return JNULL;
+    }
     if !jci_JcLicenseInitInfoUtil {
         jci_JcLicenseInitInfoUtil = true;
-        jt1 = s_JcLicenseInitInfoUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLicenseInitInfoUtil[X_JcLicenseInitInfoUtil_f_instance] = jt1;
+        jcb_JcLicenseInitInfoUtil();
+        if jxp {
+            jcf_JcLicenseInitInfoUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -86,6 +102,10 @@ s_JcLicenseInitInfoUtil_m_jnew_0 :: () -> JV {
 i_JcLicenseInitInfoUtil_m_jinit__JcLicenseInitInfoUtil_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -118,6 +138,9 @@ s_JcLicenseInitInfoUtil_m_jm__getInstance_0 :: () -> JV {
 }
 i_JcLicenseInitInfoUtil_m_jm__setFilePath_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__filePath: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__filePath, v_l__filePath);
     if jxp return JNULL;
     return JNULL;
@@ -134,6 +157,8 @@ i_JcLicenseInitInfoUtil_m_jm__write_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jb1: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__filePath);
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__stringUtil);
@@ -247,6 +272,8 @@ i_JcLicenseInitInfoUtil_m_jm__write_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcLicenseInitInfoUtil_m_jm__read_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__readAgain_1, JV.[jI(0)]);
     if jxp return JNULL;
     return jt1;
@@ -270,6 +297,8 @@ i_JcLicenseInitInfoUtil_m_jm__readAgain_1 :: (jthis: JV, a1: JV) -> JV {
     jb1: bool;
     jex1: JV;
     jex3: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     v_l__METHOD__NAME = jr_s("readAgain");
     jt1 = jr_getf(jthis, Q_f__filePath);
     if jxp return JNULL;

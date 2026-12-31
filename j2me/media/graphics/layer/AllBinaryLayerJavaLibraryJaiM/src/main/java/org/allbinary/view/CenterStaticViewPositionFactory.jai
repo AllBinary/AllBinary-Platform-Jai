@@ -7,6 +7,7 @@ jsv_JcCenterStaticViewPositionFactory: [1] JV;
 jsd_JcCenterStaticViewPositionFactory :: () {
 }
 jci_JcCenterStaticViewPositionFactory: bool;
+jcf_JcCenterStaticViewPositionFactory: bool;
 jdc_JcCenterStaticViewPositionFactory: *JDesc;
 jdesc_JcCenterStaticViewPositionFactory :: () -> *JDesc {
     if jdc_JcCenterStaticViewPositionFactory return jdc_JcCenterStaticViewPositionFactory;
@@ -36,9 +37,22 @@ jdisp_JcCenterStaticViewPositionFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCenterStaticViewPositionFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCenterStaticViewPositionFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCenterStaticViewPositionFactory {
+        jr_init_failed(jdesc_JcCenterStaticViewPositionFactory());
+        return JNULL;
+    }
     if !jci_JcCenterStaticViewPositionFactory {
         jci_JcCenterStaticViewPositionFactory = true;
+        jcb_JcCenterStaticViewPositionFactory();
+        if jxp {
+            jcf_JcCenterStaticViewPositionFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

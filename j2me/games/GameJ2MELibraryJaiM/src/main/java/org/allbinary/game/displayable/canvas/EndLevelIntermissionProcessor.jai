@@ -8,6 +8,7 @@ jsv_JcEndLevelIntermissionProcessor: [1] JV;
 jsd_JcEndLevelIntermissionProcessor :: () {
 }
 jci_JcEndLevelIntermissionProcessor: bool;
+jcf_JcEndLevelIntermissionProcessor: bool;
 jdc_JcEndLevelIntermissionProcessor: *JDesc;
 jdesc_JcEndLevelIntermissionProcessor :: () -> *JDesc {
     if jdc_JcEndLevelIntermissionProcessor return jdc_JcEndLevelIntermissionProcessor;
@@ -35,12 +36,25 @@ jdisp_JcEndLevelIntermissionProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEndLevelIntermissionProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcEndLevelIntermissionProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEndLevelIntermissionProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcEndLevelIntermissionProcessor {
+        jr_init_failed(jdesc_JcEndLevelIntermissionProcessor());
+        return JNULL;
+    }
     if !jci_JcEndLevelIntermissionProcessor {
         jci_JcEndLevelIntermissionProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEndLevelIntermissionProcessor();
+        if jxp {
+            jcf_JcEndLevelIntermissionProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

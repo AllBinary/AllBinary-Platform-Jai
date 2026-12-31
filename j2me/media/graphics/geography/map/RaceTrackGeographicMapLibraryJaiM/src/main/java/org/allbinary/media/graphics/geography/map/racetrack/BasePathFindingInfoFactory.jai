@@ -11,6 +11,7 @@ jsv_JcBasePathFindingInfoFactory: [1] JV;
 jsd_JcBasePathFindingInfoFactory :: () {
 }
 jci_JcBasePathFindingInfoFactory: bool;
+jcf_JcBasePathFindingInfoFactory: bool;
 jdc_JcBasePathFindingInfoFactory: *JDesc;
 jdesc_JcBasePathFindingInfoFactory :: () -> *JDesc {
     if jdc_JcBasePathFindingInfoFactory return jdc_JcBasePathFindingInfoFactory;
@@ -47,9 +48,22 @@ jdisp_JcBasePathFindingInfoFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasePathFindingInfoFactory :: () -> JV {
+    return JNULL;
+}
 s_JcBasePathFindingInfoFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasePathFindingInfoFactory {
+        jr_init_failed(jdesc_JcBasePathFindingInfoFactory());
+        return JNULL;
+    }
     if !jci_JcBasePathFindingInfoFactory {
         jci_JcBasePathFindingInfoFactory = true;
+        jcb_JcBasePathFindingInfoFactory();
+        if jxp {
+            jcf_JcBasePathFindingInfoFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -140,6 +154,7 @@ jsv_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitV
 jsd_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor :: () {
 }
 jci_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor: bool;
+jcf_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor: bool;
 jdc_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor: *JDesc;
 jdesc_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor :: () -> *JDesc {
     if jdc_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor return jdc_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor;
@@ -173,9 +188,22 @@ jdisp_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryIni
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor {
+        jr_init_failed(jdesc_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor());
+        return JNULL;
+    }
     if !jci_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor {
         jci_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor = true;
+        jcb_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor();
+        if jxp {
+            jcf_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcAllBinaryMediaManagerShutdown :: () {
     jsv_JcAllBinaryMediaManagerShutdown[0] = JNULL;
 }
 jci_JcAllBinaryMediaManagerShutdown: bool;
+jcf_JcAllBinaryMediaManagerShutdown: bool;
 jdc_JcAllBinaryMediaManagerShutdown: *JDesc;
 jdesc_JcAllBinaryMediaManagerShutdown :: () -> *JDesc {
     if jdc_JcAllBinaryMediaManagerShutdown return jdc_JcAllBinaryMediaManagerShutdown;
@@ -35,13 +36,26 @@ jdisp_JcAllBinaryMediaManagerShutdown :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryMediaManagerShutdown_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryMediaManagerShutdown :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryMediaManagerShutdown_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAllBinaryMediaManagerShutdown[X_JcAllBinaryMediaManagerShutdown_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAllBinaryMediaManagerShutdown_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryMediaManagerShutdown {
+        jr_init_failed(jdesc_JcAllBinaryMediaManagerShutdown());
+        return JNULL;
+    }
     if !jci_JcAllBinaryMediaManagerShutdown {
         jci_JcAllBinaryMediaManagerShutdown = true;
-        jt1 = s_JcAllBinaryMediaManagerShutdown_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAllBinaryMediaManagerShutdown[X_JcAllBinaryMediaManagerShutdown_f_instance] = jt1;
+        jcb_JcAllBinaryMediaManagerShutdown();
+        if jxp {
+            jcf_JcAllBinaryMediaManagerShutdown = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

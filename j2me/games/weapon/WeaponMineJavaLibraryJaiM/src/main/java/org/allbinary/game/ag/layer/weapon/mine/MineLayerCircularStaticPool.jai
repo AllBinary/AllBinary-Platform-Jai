@@ -8,6 +8,7 @@ jsd_JcMineLayerCircularStaticPool :: () {
     jsv_JcMineLayerCircularStaticPool[0] = JNULL;
 }
 jci_JcMineLayerCircularStaticPool: bool;
+jcf_JcMineLayerCircularStaticPool: bool;
 jdc_JcMineLayerCircularStaticPool: *JDesc;
 jdesc_JcMineLayerCircularStaticPool :: () -> *JDesc {
     if jdc_JcMineLayerCircularStaticPool return jdc_JcMineLayerCircularStaticPool;
@@ -35,13 +36,26 @@ jdisp_JcMineLayerCircularStaticPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMineLayerCircularStaticPool_m_jclinit_0 :: () -> JV {
+jcb_JcMineLayerCircularStaticPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWeaponLayerCircularPool_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMineLayerCircularStaticPool[X_JcMineLayerCircularStaticPool_f_WEAPON__LAYER__CIRCULAR__STATIC__POOL] = jt1;
+    return JNULL;
+}
+s_JcMineLayerCircularStaticPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcMineLayerCircularStaticPool {
+        jr_init_failed(jdesc_JcMineLayerCircularStaticPool());
+        return JNULL;
+    }
     if !jci_JcMineLayerCircularStaticPool {
         jci_JcMineLayerCircularStaticPool = true;
-        jt1 = s_JcWeaponLayerCircularPool_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMineLayerCircularStaticPool[X_JcMineLayerCircularStaticPool_f_WEAPON__LAYER__CIRCULAR__STATIC__POOL] = jt1;
+        jcb_JcMineLayerCircularStaticPool();
+        if jxp {
+            jcf_JcMineLayerCircularStaticPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

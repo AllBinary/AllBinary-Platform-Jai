@@ -60,6 +60,7 @@ jsd_JcGL11Ext :: () {
     jsv_JcGL11Ext[15] = jI(0);
 }
 jci_JcGL11Ext: bool;
+jcf_JcGL11Ext: bool;
 jdc_JcGL11Ext: *JDesc;
 jdesc_JcGL11Ext :: () -> *JDesc {
     if jdc_JcGL11Ext return jdc_JcGL11Ext;
@@ -129,25 +130,38 @@ jdisp_JcGL11Ext :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGL11Ext :: () -> JV {
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__BUFFER__BINDING__OES] = jI(35742);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__OES] = jI(34884);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__POINTER__OES] = jI(34889);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__SIZE__OES] = jI(34886);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__STRIDE__OES] = jI(34888);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__TYPE__OES] = jI(34887);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__PALETTE__OES] = jI(34880);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MAX__PALETTE__MATRICES__OES] = jI(34882);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MAX__VERTEX__UNITS__OES] = jI(34468);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__TEXTURE__CROP__RECT__OES] = jI(35741);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__BUFFER__BINDING__OES] = jI(34974);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__OES] = jI(34477);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__POINTER__OES] = jI(34476);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__SIZE__OES] = jI(34475);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__STRIDE__OES] = jI(34474);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__TYPE__OES] = jI(34473);
+    return JNULL;
+}
 s_JcGL11Ext_m_jclinit_0 :: () -> JV {
+    if jcf_JcGL11Ext {
+        jr_init_failed(jdesc_JcGL11Ext());
+        return JNULL;
+    }
     if !jci_JcGL11Ext {
         jci_JcGL11Ext = true;
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__BUFFER__BINDING__OES] = jI(35742);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__OES] = jI(34884);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__POINTER__OES] = jI(34889);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__SIZE__OES] = jI(34886);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__STRIDE__OES] = jI(34888);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__TYPE__OES] = jI(34887);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__PALETTE__OES] = jI(34880);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MAX__PALETTE__MATRICES__OES] = jI(34882);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MAX__VERTEX__UNITS__OES] = jI(34468);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__TEXTURE__CROP__RECT__OES] = jI(35741);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__BUFFER__BINDING__OES] = jI(34974);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__OES] = jI(34477);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__POINTER__OES] = jI(34476);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__SIZE__OES] = jI(34475);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__STRIDE__OES] = jI(34474);
-        jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__TYPE__OES] = jI(34473);
+        jcb_JcGL11Ext();
+        if jxp {
+            jcf_JcGL11Ext = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcABSystemWrapper :: () {
     jsv_JcABSystemWrapper[0] = JNULL;
 }
 jci_JcABSystemWrapper: bool;
+jcf_JcABSystemWrapper: bool;
 jdc_JcABSystemWrapper: *JDesc;
 jdesc_JcABSystemWrapper :: () -> *JDesc {
     if jdc_JcABSystemWrapper return jdc_JcABSystemWrapper;
@@ -41,13 +42,26 @@ jdisp_JcABSystemWrapper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABSystemWrapper_m_jclinit_0 :: () -> JV {
+jcb_JcABSystemWrapper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABSystemWrapper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcABSystemWrapper[X_JcABSystemWrapper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcABSystemWrapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcABSystemWrapper {
+        jr_init_failed(jdesc_JcABSystemWrapper());
+        return JNULL;
+    }
     if !jci_JcABSystemWrapper {
         jci_JcABSystemWrapper = true;
-        jt1 = s_JcABSystemWrapper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcABSystemWrapper[X_JcABSystemWrapper_f_instance] = jt1;
+        jcb_JcABSystemWrapper();
+        if jxp {
+            jcf_JcABSystemWrapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

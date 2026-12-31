@@ -6,6 +6,7 @@ jsv_JcPrimitiveFloatUtil: [1] JV;
 jsd_JcPrimitiveFloatUtil :: () {
 }
 jci_JcPrimitiveFloatUtil: bool;
+jcf_JcPrimitiveFloatUtil: bool;
 jdc_JcPrimitiveFloatUtil: *JDesc;
 jdesc_JcPrimitiveFloatUtil :: () -> *JDesc {
     if jdc_JcPrimitiveFloatUtil return jdc_JcPrimitiveFloatUtil;
@@ -33,9 +34,22 @@ jdisp_JcPrimitiveFloatUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPrimitiveFloatUtil :: () -> JV {
+    return JNULL;
+}
 s_JcPrimitiveFloatUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPrimitiveFloatUtil {
+        jr_init_failed(jdesc_JcPrimitiveFloatUtil());
+        return JNULL;
+    }
     if !jci_JcPrimitiveFloatUtil {
         jci_JcPrimitiveFloatUtil = true;
+        jcb_JcPrimitiveFloatUtil();
+        if jxp {
+            jcf_JcPrimitiveFloatUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

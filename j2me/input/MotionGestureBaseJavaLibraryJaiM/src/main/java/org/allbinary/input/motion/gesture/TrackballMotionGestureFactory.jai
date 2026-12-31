@@ -12,6 +12,7 @@ jsd_JcTrackballMotionGestureFactory :: () {
     jsv_JcTrackballMotionGestureFactory[0] = JNULL;
 }
 jci_JcTrackballMotionGestureFactory: bool;
+jcf_JcTrackballMotionGestureFactory: bool;
 jdc_JcTrackballMotionGestureFactory: *JDesc;
 jdesc_JcTrackballMotionGestureFactory :: () -> *JDesc {
     if jdc_JcTrackballMotionGestureFactory return jdc_JcTrackballMotionGestureFactory;
@@ -43,15 +44,28 @@ jdisp_JcTrackballMotionGestureFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTrackballMotionGestureFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTrackballMotionGestureFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcTrackballMotionGestureFactory[X_JcTrackballMotionGestureFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcTrackballMotionGestureFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTrackballMotionGestureFactory {
+        jr_init_failed(jdesc_JcTrackballMotionGestureFactory());
+        return JNULL;
+    }
     if !jci_JcTrackballMotionGestureFactory {
         jci_JcTrackballMotionGestureFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcTrackballMotionGestureFactory[X_JcTrackballMotionGestureFactory_f_instance] = jt2;
+        jcb_JcTrackballMotionGestureFactory();
+        if jxp {
+            jcf_JcTrackballMotionGestureFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

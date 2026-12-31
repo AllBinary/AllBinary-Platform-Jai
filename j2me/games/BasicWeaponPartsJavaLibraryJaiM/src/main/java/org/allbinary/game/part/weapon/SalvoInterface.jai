@@ -7,6 +7,7 @@ jsv_JcSalvoInterface: [1] JV;
 jsd_JcSalvoInterface :: () {
 }
 jci_JcSalvoInterface: bool;
+jcf_JcSalvoInterface: bool;
 jdc_JcSalvoInterface: *JDesc;
 jdesc_JcSalvoInterface :: () -> *JDesc {
     if jdc_JcSalvoInterface return jdc_JcSalvoInterface;
@@ -33,9 +34,22 @@ jdisp_JcSalvoInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSalvoInterface :: () -> JV {
+    return JNULL;
+}
 s_JcSalvoInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcSalvoInterface {
+        jr_init_failed(jdesc_JcSalvoInterface());
+        return JNULL;
+    }
     if !jci_JcSalvoInterface {
         jci_JcSalvoInterface = true;
+        jcb_JcSalvoInterface();
+        if jxp {
+            jcf_JcSalvoInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

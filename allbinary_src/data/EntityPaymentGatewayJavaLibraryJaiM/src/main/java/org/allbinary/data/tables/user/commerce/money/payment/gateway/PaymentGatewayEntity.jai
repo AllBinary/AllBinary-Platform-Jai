@@ -16,6 +16,7 @@ jsv_JcPaymentGatewayEntity: [1] JV;
 jsd_JcPaymentGatewayEntity :: () {
 }
 jci_JcPaymentGatewayEntity: bool;
+jcf_JcPaymentGatewayEntity: bool;
 jdc_JcPaymentGatewayEntity: *JDesc;
 jdesc_JcPaymentGatewayEntity :: () -> *JDesc {
     if jdc_JcPaymentGatewayEntity return jdc_JcPaymentGatewayEntity;
@@ -62,12 +63,25 @@ jdisp_JcPaymentGatewayEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentGatewayEntity_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentGatewayEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentGatewayEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayEntity {
+        jr_init_failed(jdesc_JcPaymentGatewayEntity());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayEntity {
         jci_JcPaymentGatewayEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentGatewayEntity();
+        if jxp {
+            jcf_JcPaymentGatewayEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

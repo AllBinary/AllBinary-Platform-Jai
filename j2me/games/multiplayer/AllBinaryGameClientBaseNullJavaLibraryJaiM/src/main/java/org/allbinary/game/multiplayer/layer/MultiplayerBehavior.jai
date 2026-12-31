@@ -11,6 +11,7 @@ jsd_JcMultiplayerBehavior :: () {
     jsv_JcMultiplayerBehavior[0] = JNULL;
 }
 jci_JcMultiplayerBehavior: bool;
+jcf_JcMultiplayerBehavior: bool;
 jdc_JcMultiplayerBehavior: *JDesc;
 jdesc_JcMultiplayerBehavior :: () -> *JDesc {
     if jdc_JcMultiplayerBehavior return jdc_JcMultiplayerBehavior;
@@ -41,17 +42,30 @@ jdisp_JcMultiplayerBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultiplayerBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcMultiplayerBehavior :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jt3 = s_JcMultiplayerBehavior_m_jnew_1(jt2);
+    if jxp return JNULL;
+    jsv_JcMultiplayerBehavior[X_JcMultiplayerBehavior_f_NULL__MULTIPLAYER__BEHAVIOR] = jt3;
+    return JNULL;
+}
+s_JcMultiplayerBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultiplayerBehavior {
+        jr_init_failed(jdesc_JcMultiplayerBehavior());
+        return JNULL;
+    }
     if !jci_JcMultiplayerBehavior {
         jci_JcMultiplayerBehavior = true;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jt3 = s_JcMultiplayerBehavior_m_jnew_1(jt2);
-        if jxp return JNULL;
-        jsv_JcMultiplayerBehavior[X_JcMultiplayerBehavior_f_NULL__MULTIPLAYER__BEHAVIOR] = jt3;
+        jcb_JcMultiplayerBehavior();
+        if jxp {
+            jcf_JcMultiplayerBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

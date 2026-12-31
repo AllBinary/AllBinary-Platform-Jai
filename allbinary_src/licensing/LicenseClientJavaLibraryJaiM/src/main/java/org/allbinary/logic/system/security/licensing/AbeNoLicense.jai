@@ -16,6 +16,7 @@ jsd_JcAbeNoLicense :: () {
     jsv_JcAbeNoLicense[0] = JNULL;
 }
 jci_JcAbeNoLicense: bool;
+jcf_JcAbeNoLicense: bool;
 jdc_JcAbeNoLicense: *JDesc;
 jdesc_JcAbeNoLicense :: () -> *JDesc {
     if jdc_JcAbeNoLicense return jdc_JcAbeNoLicense;
@@ -59,13 +60,26 @@ jdisp_JcAbeNoLicense :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbeNoLicense_m_jclinit_0 :: () -> JV {
+jcb_JcAbeNoLicense :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbeNoLicense_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbeNoLicense[X_JcAbeNoLicense_f_abeNoLicense] = jt1;
+    return JNULL;
+}
+s_JcAbeNoLicense_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbeNoLicense {
+        jr_init_failed(jdesc_JcAbeNoLicense());
+        return JNULL;
+    }
     if !jci_JcAbeNoLicense {
         jci_JcAbeNoLicense = true;
-        jt1 = s_JcAbeNoLicense_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbeNoLicense[X_JcAbeNoLicense_f_abeNoLicense] = jt1;
+        jcb_JcAbeNoLicense();
+        if jxp {
+            jcf_JcAbeNoLicense = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

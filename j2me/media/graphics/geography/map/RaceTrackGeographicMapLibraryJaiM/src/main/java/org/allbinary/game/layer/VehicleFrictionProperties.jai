@@ -14,6 +14,7 @@ jsv_JcVehicleFrictionProperties: [1] JV;
 jsd_JcVehicleFrictionProperties :: () {
 }
 jci_JcVehicleFrictionProperties: bool;
+jcf_JcVehicleFrictionProperties: bool;
 jdc_JcVehicleFrictionProperties: *JDesc;
 jdesc_JcVehicleFrictionProperties :: () -> *JDesc {
     if jdc_JcVehicleFrictionProperties return jdc_JcVehicleFrictionProperties;
@@ -50,12 +51,25 @@ jdisp_JcVehicleFrictionProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVehicleFrictionProperties_m_jclinit_0 :: () -> JV {
+jcb_JcVehicleFrictionProperties :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFrictionProperties_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcVehicleFrictionProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcVehicleFrictionProperties {
+        jr_init_failed(jdesc_JcVehicleFrictionProperties());
+        return JNULL;
+    }
     if !jci_JcVehicleFrictionProperties {
         jci_JcVehicleFrictionProperties = true;
-        jt1 = s_JcFrictionProperties_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcVehicleFrictionProperties();
+        if jxp {
+            jcf_JcVehicleFrictionProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

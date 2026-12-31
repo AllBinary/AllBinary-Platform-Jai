@@ -22,6 +22,7 @@ jsv_JcMotionRectangleConstraints: [1] JV;
 jsd_JcMotionRectangleConstraints :: () {
 }
 jci_JcMotionRectangleConstraints: bool;
+jcf_JcMotionRectangleConstraints: bool;
 jdc_JcMotionRectangleConstraints: *JDesc;
 jdesc_JcMotionRectangleConstraints :: () -> *JDesc {
     if jdc_JcMotionRectangleConstraints return jdc_JcMotionRectangleConstraints;
@@ -78,9 +79,22 @@ jdisp_JcMotionRectangleConstraints :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionRectangleConstraints :: () -> JV {
+    return JNULL;
+}
 s_JcMotionRectangleConstraints_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionRectangleConstraints {
+        jr_init_failed(jdesc_JcMotionRectangleConstraints());
+        return JNULL;
+    }
     if !jci_JcMotionRectangleConstraints {
         jci_JcMotionRectangleConstraints = true;
+        jcb_JcMotionRectangleConstraints();
+        if jxp {
+            jcf_JcMotionRectangleConstraints = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

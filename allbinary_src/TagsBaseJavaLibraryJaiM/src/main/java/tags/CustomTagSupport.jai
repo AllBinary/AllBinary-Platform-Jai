@@ -8,6 +8,7 @@ jsv_JcCustomTagSupport: [1] JV;
 jsd_JcCustomTagSupport :: () {
 }
 jci_JcCustomTagSupport: bool;
+jcf_JcCustomTagSupport: bool;
 jdc_JcCustomTagSupport: *JDesc;
 jdesc_JcCustomTagSupport :: () -> *JDesc {
     if jdc_JcCustomTagSupport return jdc_JcCustomTagSupport;
@@ -37,12 +38,25 @@ jdisp_JcCustomTagSupport :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomTagSupport_m_jclinit_0 :: () -> JV {
+jcb_JcCustomTagSupport :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagSupport_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomTagSupport_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomTagSupport {
+        jr_init_failed(jdesc_JcCustomTagSupport());
+        return JNULL;
+    }
     if !jci_JcCustomTagSupport {
         jci_JcCustomTagSupport = true;
-        jt1 = s_JcTagSupport_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomTagSupport();
+        if jxp {
+            jcf_JcCustomTagSupport = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

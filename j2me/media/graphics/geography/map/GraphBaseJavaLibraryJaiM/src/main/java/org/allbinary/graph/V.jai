@@ -7,6 +7,7 @@ jsv_JcV: [1] JV;
 jsd_JcV :: () {
 }
 jci_JcV: bool;
+jcf_JcV: bool;
 jdc_JcV: *JDesc;
 jdesc_JcV :: () -> *JDesc {
     if jdc_JcV return jdc_JcV;
@@ -36,9 +37,22 @@ jdisp_JcV :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcV :: () -> JV {
+    return JNULL;
+}
 s_JcV_m_jclinit_0 :: () -> JV {
+    if jcf_JcV {
+        jr_init_failed(jdesc_JcV());
+        return JNULL;
+    }
     if !jci_JcV {
         jci_JcV = true;
+        jcb_JcV();
+        if jxp {
+            jcf_JcV = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

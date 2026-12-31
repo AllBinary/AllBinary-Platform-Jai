@@ -9,6 +9,7 @@ jsv_JcGameFeatureItemCommandListener: [1] JV;
 jsd_JcGameFeatureItemCommandListener :: () {
 }
 jci_JcGameFeatureItemCommandListener: bool;
+jcf_JcGameFeatureItemCommandListener: bool;
 jdc_JcGameFeatureItemCommandListener: *JDesc;
 jdesc_JcGameFeatureItemCommandListener :: () -> *JDesc {
     if jdc_JcGameFeatureItemCommandListener return jdc_JcGameFeatureItemCommandListener;
@@ -38,9 +39,22 @@ jdisp_JcGameFeatureItemCommandListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameFeatureItemCommandListener :: () -> JV {
+    return JNULL;
+}
 s_JcGameFeatureItemCommandListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameFeatureItemCommandListener {
+        jr_init_failed(jdesc_JcGameFeatureItemCommandListener());
+        return JNULL;
+    }
     if !jci_JcGameFeatureItemCommandListener {
         jci_JcGameFeatureItemCommandListener = true;
+        jcb_JcGameFeatureItemCommandListener();
+        if jxp {
+            jcf_JcGameFeatureItemCommandListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

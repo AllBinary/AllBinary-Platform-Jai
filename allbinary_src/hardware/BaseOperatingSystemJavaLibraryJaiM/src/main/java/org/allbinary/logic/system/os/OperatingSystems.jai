@@ -22,6 +22,7 @@ jsd_JcOperatingSystems :: () {
     jsv_JcOperatingSystems[0] = JNULL;
 }
 jci_JcOperatingSystems: bool;
+jcf_JcOperatingSystems: bool;
 jdc_JcOperatingSystems: *JDesc;
 jdesc_JcOperatingSystems :: () -> *JDesc {
     if jdc_JcOperatingSystems return jdc_JcOperatingSystems;
@@ -65,13 +66,26 @@ jdisp_JcOperatingSystems :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOperatingSystems_m_jclinit_0 :: () -> JV {
+jcb_JcOperatingSystems :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOperatingSystems_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOperatingSystems[X_JcOperatingSystems_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOperatingSystems_m_jclinit_0 :: () -> JV {
+    if jcf_JcOperatingSystems {
+        jr_init_failed(jdesc_JcOperatingSystems());
+        return JNULL;
+    }
     if !jci_JcOperatingSystems {
         jci_JcOperatingSystems = true;
-        jt1 = s_JcOperatingSystems_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOperatingSystems[X_JcOperatingSystems_f_instance] = jt1;
+        jcb_JcOperatingSystems();
+        if jxp {
+            jcf_JcOperatingSystems = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

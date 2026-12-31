@@ -16,6 +16,7 @@
 //@sel Z_jm__startTask_1
 //@sel Z_jm__completedTask_1
 //@sel Z_jm__createName_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__NULL__RUNNABLE
@@ -36,12 +37,14 @@ jsd_JcThreadPool :: () {
     jsv_JcThreadPool[1] = jI(0);
 }
 jci_JcThreadPool: bool;
+jcf_JcThreadPool: bool;
 jdc_JcThreadPool: *JDesc;
 jdesc_JcThreadPool :: () -> *JDesc {
     if jdc_JcThreadPool return jdc_JcThreadPool;
     d := jr_desc_new("JcThreadPool", "org.allbinary.thread", "class", jhas_JcThreadPool, jdisp_JcThreadPool, jr_no_new_instance);
     jdc_JcThreadPool = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__NULL__RUNNABLE, JNULL);
@@ -100,15 +103,28 @@ jdisp_JcThreadPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcThreadPool_m_jclinit_0 :: () -> JV {
+jcb_JcThreadPool :: () -> JV {
     jt1: JV;
+    jsv_JcThreadPool[X_JcThreadPool_f_ROOT__NAME] = jr_s("-PooledThread-");
+    jss_JcThread();
+    if jxp return JNULL;
+    jt1 = jsv_JcThread[X_JcThread_f_NORM__PRIORITY];
+    jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY] = jt1;
+    return JNULL;
+}
+s_JcThreadPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcThreadPool {
+        jr_init_failed(jdesc_JcThreadPool());
+        return JNULL;
+    }
     if !jci_JcThreadPool {
         jci_JcThreadPool = true;
-        jsv_JcThreadPool[X_JcThreadPool_f_ROOT__NAME] = jr_s("-PooledThread-");
-        jss_JcThread();
-        if jxp return JNULL;
-        jt1 = jsv_JcThread[X_JcThread_f_NORM__PRIORITY];
-        jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY] = jt1;
+        jcb_JcThreadPool();
+        if jxp {
+            jcf_JcThreadPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -132,6 +148,10 @@ i_JcThreadPool_m_jinit__JcThreadPool_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
     v_l__priority: JV = a3;
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -223,6 +243,8 @@ i_JcThreadPool_m_jm__runTaskWithPriority_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__index: JV;
     jt1, jt2: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__isAlive);
     if jxp return JNULL;
     if !(jr_tb(jt1)) {
@@ -285,7 +307,9 @@ i_JcThreadPool_m_jm__runTaskWithPriority_1 :: (jthis: JV, a1: JV) -> JV {
             jt2 = jr_send(jt1, Z_jm__addAt_2, JV.[v_l__index, v_l__task]);
             if jxp return JNULL;
         }
-        jt1 = jr_send(jthis, Z_jm__notify_0, JV.[]);
+        jt1 = jr_getf(jthis, Q_f__lockObject);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__notify_0, JV.[]);
         if jxp return JNULL;
     }
     return JNULL;
@@ -293,6 +317,8 @@ i_JcThreadPool_m_jm__runTaskWithPriority_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcThreadPool_m_jm__runTask_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__task: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__isAlive);
     if jxp return JNULL;
     if !(jr_tb(jt1)) {
@@ -304,7 +330,9 @@ i_JcThreadPool_m_jm__runTask_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt2 = jr_send(jt1, Z_jm__add_1, JV.[v_l__task]);
         if jxp return JNULL;
-        jt1 = jr_send(jthis, Z_jm__notify_0, JV.[]);
+        jt1 = jr_getf(jthis, Q_f__lockObject);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__notify_0, JV.[]);
         if jxp return JNULL;
     }
     return JNULL;
@@ -312,6 +340,8 @@ i_JcThreadPool_m_jm__runTask_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcThreadPool_m_jm__getTask_0 :: (jthis: JV) -> JV {
     v_l__runnable: JV;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jl1 := true {
         jt1 = jr_getf(jthis, Q_f__taskQueue);
         if jxp return JNULL;
@@ -325,7 +355,9 @@ i_JcThreadPool_m_jm__getTask_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             return jt1;
         }
-        jt1 = jr_send(jthis, Z_jm__wait_0, JV.[]);
+        jt1 = jr_getf(jthis, Q_f__lockObject);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__wait_0, JV.[]);
         if jxp return JNULL;
     }
     jt1 = jr_getf(jthis, Q_f__taskQueue);
@@ -337,6 +369,8 @@ i_JcThreadPool_m_jm__getTask_0 :: (jthis: JV) -> JV {
 }
 i_JcThreadPool_m_jm__clear_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__isAlive);
     if jxp return JNULL;
     if jr_tb(jt1) {
@@ -349,6 +383,8 @@ i_JcThreadPool_m_jm__clear_0 :: (jthis: JV) -> JV {
 }
 i_JcThreadPool_m_jm__close_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__isAlive);
     if jxp return JNULL;
     if jr_tb(jt1) {
@@ -358,18 +394,26 @@ i_JcThreadPool_m_jm__close_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jt2 = jr_send(jt1, Z_jm__clear_0, JV.[]);
         if jxp return JNULL;
+        jt1 = jr_getf(jthis, Q_f__lockObject);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__notifyAll_0, JV.[]);
+        if jxp return JNULL;
     }
     return JNULL;
 }
 i_JcThreadPool_m_jm__join_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__isAlive, jB(false));
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__taskQueue);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__clear_0, JV.[]);
     if jxp return JNULL;
-    jt1 = jr_send(jthis, Z_jm__notifyAll_0, JV.[]);
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__notifyAll_0, JV.[]);
     if jxp return JNULL;
     return JNULL;
 }

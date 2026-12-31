@@ -3,9 +3,12 @@
 //@class JcCategoryUtil class
 //@sel Z_jinit__JcCategoryUtil_0
 jsv_JcCategoryUtil: [1] JV;
+X_JcCategoryUtil_f_CLASS__LOCK__OBJECT :: 0;
 jsd_JcCategoryUtil :: () {
+    jsv_JcCategoryUtil[0] = JNULL;
 }
 jci_JcCategoryUtil: bool;
+jcf_JcCategoryUtil: bool;
 jdc_JcCategoryUtil: *JDesc;
 jdesc_JcCategoryUtil :: () -> *JDesc {
     if jdc_JcCategoryUtil return jdc_JcCategoryUtil;
@@ -33,9 +36,26 @@ jdisp_JcCategoryUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryUtil :: () -> JV {
+    jt1: JV;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCategoryUtil[X_JcCategoryUtil_f_CLASS__LOCK__OBJECT] = jt1;
+    return JNULL;
+}
 s_JcCategoryUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryUtil {
+        jr_init_failed(jdesc_JcCategoryUtil());
+        return JNULL;
+    }
     if !jci_JcCategoryUtil {
         jci_JcCategoryUtil = true;
+        jcb_JcCategoryUtil();
+        if jxp {
+            jcf_JcCategoryUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -62,6 +82,7 @@ s_JcCategoryUtil_m_jm__getPathLevel_1 :: (a1: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     s_JcCategoryUtil_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcCategoryUtil[X_JcCategoryUtil_f_CLASS__LOCK__OBJECT];
     jt1 = jr_send(v_l__categoryPath, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     jt2 = s_JcAbPathData_m_jm__getInstance_0();
@@ -81,6 +102,7 @@ s_JcCategoryUtil_m_jm__getNameFromNode_1 :: (a1: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     s_JcCategoryUtil_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcCategoryUtil[X_JcCategoryUtil_f_CLASS__LOCK__OBJECT];
     jt1 = jr_send(v_l__node, Z_jm__getAttributes_0, JV.[]);
     if jxp return JNULL;
     v_l__attributes = jt1;

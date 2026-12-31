@@ -8,6 +8,7 @@ jsd_JcCaptionResources :: () {
     jsv_JcCaptionResources[0] = JNULL;
 }
 jci_JcCaptionResources: bool;
+jcf_JcCaptionResources: bool;
 jdc_JcCaptionResources: *JDesc;
 jdesc_JcCaptionResources :: () -> *JDesc {
     if jdc_JcCaptionResources return jdc_JcCaptionResources;
@@ -35,10 +36,23 @@ jdisp_JcCaptionResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCaptionResources :: () -> JV {
+    jsv_JcCaptionResources[X_JcCaptionResources_f_RESOURCE] = jr_s("/character_message_bubbled_box.png");
+    return JNULL;
+}
 s_JcCaptionResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcCaptionResources {
+        jr_init_failed(jdesc_JcCaptionResources());
+        return JNULL;
+    }
     if !jci_JcCaptionResources {
         jci_JcCaptionResources = true;
-        jsv_JcCaptionResources[X_JcCaptionResources_f_RESOURCE] = jr_s("/character_message_bubbled_box.png");
+        jcb_JcCaptionResources();
+        if jxp {
+            jcf_JcCaptionResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

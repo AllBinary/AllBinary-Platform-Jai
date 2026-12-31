@@ -12,6 +12,7 @@ jsv_JcContextConfiguration: [1] JV;
 jsd_JcContextConfiguration :: () {
 }
 jci_JcContextConfiguration: bool;
+jcf_JcContextConfiguration: bool;
 jdc_JcContextConfiguration: *JDesc;
 jdesc_JcContextConfiguration :: () -> *JDesc {
     if jdc_JcContextConfiguration return jdc_JcContextConfiguration;
@@ -49,9 +50,22 @@ jdisp_JcContextConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcContextConfiguration :: () -> JV {
+    return JNULL;
+}
 s_JcContextConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcContextConfiguration {
+        jr_init_failed(jdesc_JcContextConfiguration());
+        return JNULL;
+    }
     if !jci_JcContextConfiguration {
         jci_JcContextConfiguration = true;
+        jcb_JcContextConfiguration();
+        if jxp {
+            jcf_JcContextConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcSWTRunnableProcessor :: () {
     jsv_JcSWTRunnableProcessor[0] = JNULL;
 }
 jci_JcSWTRunnableProcessor: bool;
+jcf_JcSWTRunnableProcessor: bool;
 jdc_JcSWTRunnableProcessor: *JDesc;
 jdesc_JcSWTRunnableProcessor :: () -> *JDesc {
     if jdc_JcSWTRunnableProcessor return jdc_JcSWTRunnableProcessor;
@@ -38,15 +39,28 @@ jdisp_JcSWTRunnableProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSWTRunnableProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSWTRunnableProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSWTProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSWTRunnableProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSWTRunnableProcessor[X_JcSWTRunnableProcessor_f_instanceR] = jt1;
+    return JNULL;
+}
+s_JcSWTRunnableProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSWTRunnableProcessor {
+        jr_init_failed(jdesc_JcSWTRunnableProcessor());
+        return JNULL;
+    }
     if !jci_JcSWTRunnableProcessor {
         jci_JcSWTRunnableProcessor = true;
-        jt1 = s_JcSWTProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcSWTRunnableProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSWTRunnableProcessor[X_JcSWTRunnableProcessor_f_instanceR] = jt1;
+        jcb_JcSWTRunnableProcessor();
+        if jxp {
+            jcf_JcSWTRunnableProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

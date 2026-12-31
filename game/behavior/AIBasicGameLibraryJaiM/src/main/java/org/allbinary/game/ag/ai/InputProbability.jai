@@ -17,6 +17,7 @@ jsd_JcInputProbability :: () {
     jsv_JcInputProbability[0] = JNULL;
 }
 jci_JcInputProbability: bool;
+jcf_JcInputProbability: bool;
 jdc_JcInputProbability: *JDesc;
 jdesc_JcInputProbability :: () -> *JDesc {
     if jdc_JcInputProbability return jdc_JcInputProbability;
@@ -55,15 +56,28 @@ jdisp_JcInputProbability :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputProbability_m_jclinit_0 :: () -> JV {
+jcb_JcInputProbability :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(0)]);
+    if jxp return JNULL;
+    jsv_JcInputProbability[X_JcInputProbability_f_INPUT__PROBABILITY] = jt2;
+    return JNULL;
+}
+s_JcInputProbability_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputProbability {
+        jr_init_failed(jdesc_JcInputProbability());
+        return JNULL;
+    }
     if !jci_JcInputProbability {
         jci_JcInputProbability = true;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(0)]);
-        if jxp return JNULL;
-        jsv_JcInputProbability[X_JcInputProbability_f_INPUT__PROBABILITY] = jt2;
+        jcb_JcInputProbability();
+        if jxp {
+            jcf_JcInputProbability = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

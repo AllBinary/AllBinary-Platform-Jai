@@ -6,6 +6,7 @@ jsv_JcPathGeneratorInterface: [1] JV;
 jsd_JcPathGeneratorInterface :: () {
 }
 jci_JcPathGeneratorInterface: bool;
+jcf_JcPathGeneratorInterface: bool;
 jdc_JcPathGeneratorInterface: *JDesc;
 jdesc_JcPathGeneratorInterface :: () -> *JDesc {
     if jdc_JcPathGeneratorInterface return jdc_JcPathGeneratorInterface;
@@ -30,9 +31,22 @@ jdisp_JcPathGeneratorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPathGeneratorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPathGeneratorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathGeneratorInterface {
+        jr_init_failed(jdesc_JcPathGeneratorInterface());
+        return JNULL;
+    }
     if !jci_JcPathGeneratorInterface {
         jci_JcPathGeneratorInterface = true;
+        jcb_JcPathGeneratorInterface();
+        if jxp {
+            jcf_JcPathGeneratorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

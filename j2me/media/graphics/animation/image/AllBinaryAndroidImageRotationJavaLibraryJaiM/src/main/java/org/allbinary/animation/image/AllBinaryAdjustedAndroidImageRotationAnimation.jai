@@ -14,6 +14,7 @@ jsv_JcAllBinaryAdjustedAndroidImageRotationAnimation: [1] JV;
 jsd_JcAllBinaryAdjustedAndroidImageRotationAnimation :: () {
 }
 jci_JcAllBinaryAdjustedAndroidImageRotationAnimation: bool;
+jcf_JcAllBinaryAdjustedAndroidImageRotationAnimation: bool;
 jdc_JcAllBinaryAdjustedAndroidImageRotationAnimation: *JDesc;
 jdesc_JcAllBinaryAdjustedAndroidImageRotationAnimation :: () -> *JDesc {
     if jdc_JcAllBinaryAdjustedAndroidImageRotationAnimation return jdc_JcAllBinaryAdjustedAndroidImageRotationAnimation;
@@ -52,12 +53,25 @@ jdisp_JcAllBinaryAdjustedAndroidImageRotationAnimation :: (s: s32, jthis: JV, a:
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryAdjustedAndroidImageRotationAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryAdjustedAndroidImageRotationAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryFlickerAndroidImageRotationAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryAdjustedAndroidImageRotationAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryAdjustedAndroidImageRotationAnimation {
+        jr_init_failed(jdesc_JcAllBinaryAdjustedAndroidImageRotationAnimation());
+        return JNULL;
+    }
     if !jci_JcAllBinaryAdjustedAndroidImageRotationAnimation {
         jci_JcAllBinaryAdjustedAndroidImageRotationAnimation = true;
-        jt1 = s_JcAllBinaryFlickerAndroidImageRotationAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryAdjustedAndroidImageRotationAnimation();
+        if jxp {
+            jcf_JcAllBinaryAdjustedAndroidImageRotationAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -132,6 +146,11 @@ i_JcAllBinaryAdjustedAndroidImageRotationAnimation_m_jm__paintXY_3 :: (jthis: JV
     v_l__x: JV = a2;
     v_l__y: JV = a3;
     jt1, jt2, jt3, jt4, jt5: JV;
+    if (!jr_jeq(v_l__graphics, JNULL) && !(jr_inst(v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(jthis, jdesc_JcAllBinaryFlickerAndroidImageRotationAnimation(), Z_jm__paintXY_3, JV.[v_l__graphics, v_l__x, v_l__y]);
+        if jxp return JNULL;
+        return jt1;
+    }
     jt1 = jr_getf(jthis, Q_f__dx);
     if jxp return JNULL;
     jt2 = jr_op_add_i(v_l__x, jt1);

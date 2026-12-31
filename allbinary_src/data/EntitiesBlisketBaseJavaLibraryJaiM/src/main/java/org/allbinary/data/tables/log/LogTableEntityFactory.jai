@@ -10,6 +10,7 @@ jsd_JcLogTableEntityFactory :: () {
     jsv_JcLogTableEntityFactory[0] = JNULL;
 }
 jci_JcLogTableEntityFactory: bool;
+jcf_JcLogTableEntityFactory: bool;
 jdc_JcLogTableEntityFactory: *JDesc;
 jdesc_JcLogTableEntityFactory :: () -> *JDesc {
     if jdc_JcLogTableEntityFactory return jdc_JcLogTableEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcLogTableEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogTableEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLogTableEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLogTableEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLogTableEntityFactory[X_JcLogTableEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLogTableEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogTableEntityFactory {
+        jr_init_failed(jdesc_JcLogTableEntityFactory());
+        return JNULL;
+    }
     if !jci_JcLogTableEntityFactory {
         jci_JcLogTableEntityFactory = true;
-        jt1 = s_JcLogTableEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLogTableEntityFactory[X_JcLogTableEntityFactory_f_instance] = jt1;
+        jcb_JcLogTableEntityFactory();
+        if jxp {
+            jcf_JcLogTableEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

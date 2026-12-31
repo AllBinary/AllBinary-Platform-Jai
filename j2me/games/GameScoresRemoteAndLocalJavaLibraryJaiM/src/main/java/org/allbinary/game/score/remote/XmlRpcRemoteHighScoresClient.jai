@@ -9,6 +9,7 @@ jsv_JcXmlRpcRemoteHighScoresClient: [1] JV;
 jsd_JcXmlRpcRemoteHighScoresClient :: () {
 }
 jci_JcXmlRpcRemoteHighScoresClient: bool;
+jcf_JcXmlRpcRemoteHighScoresClient: bool;
 jdc_JcXmlRpcRemoteHighScoresClient: *JDesc;
 jdesc_JcXmlRpcRemoteHighScoresClient :: () -> *JDesc {
     if jdc_JcXmlRpcRemoteHighScoresClient return jdc_JcXmlRpcRemoteHighScoresClient;
@@ -37,12 +38,25 @@ jdisp_JcXmlRpcRemoteHighScoresClient :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXmlRpcRemoteHighScoresClient_m_jclinit_0 :: () -> JV {
+jcb_JcXmlRpcRemoteHighScoresClient :: () -> JV {
     jt1: JV;
+    jt1 = s_JcXmlRpcAbeClient_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcXmlRpcRemoteHighScoresClient_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlRpcRemoteHighScoresClient {
+        jr_init_failed(jdesc_JcXmlRpcRemoteHighScoresClient());
+        return JNULL;
+    }
     if !jci_JcXmlRpcRemoteHighScoresClient {
         jci_JcXmlRpcRemoteHighScoresClient = true;
-        jt1 = s_JcXmlRpcAbeClient_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcXmlRpcRemoteHighScoresClient();
+        if jxp {
+            jcf_JcXmlRpcRemoteHighScoresClient = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

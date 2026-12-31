@@ -6,6 +6,7 @@ jsv_JcStatisticalMatchConstraints: [1] JV;
 jsd_JcStatisticalMatchConstraints :: () {
 }
 jci_JcStatisticalMatchConstraints: bool;
+jcf_JcStatisticalMatchConstraints: bool;
 jdc_JcStatisticalMatchConstraints: *JDesc;
 jdesc_JcStatisticalMatchConstraints :: () -> *JDesc {
     if jdc_JcStatisticalMatchConstraints return jdc_JcStatisticalMatchConstraints;
@@ -33,9 +34,22 @@ jdisp_JcStatisticalMatchConstraints :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStatisticalMatchConstraints :: () -> JV {
+    return JNULL;
+}
 s_JcStatisticalMatchConstraints_m_jclinit_0 :: () -> JV {
+    if jcf_JcStatisticalMatchConstraints {
+        jr_init_failed(jdesc_JcStatisticalMatchConstraints());
+        return JNULL;
+    }
     if !jci_JcStatisticalMatchConstraints {
         jci_JcStatisticalMatchConstraints = true;
+        jcb_JcStatisticalMatchConstraints();
+        if jxp {
+            jcf_JcStatisticalMatchConstraints = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcHtmlValueInput: [1] JV;
 jsd_JcHtmlValueInput :: () {
 }
 jci_JcHtmlValueInput: bool;
+jcf_JcHtmlValueInput: bool;
 jdc_JcHtmlValueInput: *JDesc;
 jdesc_JcHtmlValueInput :: () -> *JDesc {
     if jdc_JcHtmlValueInput return jdc_JcHtmlValueInput;
@@ -34,12 +35,25 @@ jdisp_JcHtmlValueInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlValueInput_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlValueInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHtmlValueInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlValueInput {
+        jr_init_failed(jdesc_JcHtmlValueInput());
+        return JNULL;
+    }
     if !jci_JcHtmlValueInput {
         jci_JcHtmlValueInput = true;
-        jt1 = s_JcHtmlInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHtmlValueInput();
+        if jxp {
+            jcf_JcHtmlValueInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

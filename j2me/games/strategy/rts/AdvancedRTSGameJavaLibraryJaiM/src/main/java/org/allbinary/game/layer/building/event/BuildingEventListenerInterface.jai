@@ -6,6 +6,7 @@ jsv_JcBuildingEventListenerInterface: [1] JV;
 jsd_JcBuildingEventListenerInterface :: () {
 }
 jci_JcBuildingEventListenerInterface: bool;
+jcf_JcBuildingEventListenerInterface: bool;
 jdc_JcBuildingEventListenerInterface: *JDesc;
 jdesc_JcBuildingEventListenerInterface :: () -> *JDesc {
     if jdc_JcBuildingEventListenerInterface return jdc_JcBuildingEventListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcBuildingEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBuildingEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBuildingEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBuildingEventListenerInterface {
+        jr_init_failed(jdesc_JcBuildingEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcBuildingEventListenerInterface {
         jci_JcBuildingEventListenerInterface = true;
+        jcb_JcBuildingEventListenerInterface();
+        if jxp {
+            jcf_JcBuildingEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

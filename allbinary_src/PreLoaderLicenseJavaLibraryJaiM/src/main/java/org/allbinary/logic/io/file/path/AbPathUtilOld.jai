@@ -18,6 +18,7 @@
 //@sel Z_jm__adjust_1
 //@sel Z_jm__getNameFromPath_1
 //@sel Z_jm__removeNameFromPath_1
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__abPathData
 //@fld Q_f__filePathData
@@ -29,12 +30,14 @@ jsd_JcAbPathUtilOld :: () {
     jsv_JcAbPathUtilOld[1] = jI(0);
 }
 jci_JcAbPathUtilOld: bool;
+jcf_JcAbPathUtilOld: bool;
 jdc_JcAbPathUtilOld: *JDesc;
 jdesc_JcAbPathUtilOld :: () -> *JDesc {
     if jdc_JcAbPathUtilOld return jdc_JcAbPathUtilOld;
     d := jr_desc_new("JcAbPathUtilOld", "org.allbinary.logic.io.file.path", "class", jhas_JcAbPathUtilOld, jdisp_JcAbPathUtilOld, jnewi_JcAbPathUtilOld);
     jdc_JcAbPathUtilOld = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__abPathData, JNULL);
     jr_add_slot(d, Q_f__filePathData, JNULL);
@@ -91,14 +94,27 @@ jdisp_JcAbPathUtilOld :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbPathUtilOld_m_jclinit_0 :: () -> JV {
+jcb_JcAbPathUtilOld :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbPathUtilOld_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbPathUtilOld[X_JcAbPathUtilOld_f_instance] = jt1;
+    jsv_JcAbPathUtilOld[X_JcAbPathUtilOld_f_MIN] = jI(4);
+    return JNULL;
+}
+s_JcAbPathUtilOld_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbPathUtilOld {
+        jr_init_failed(jdesc_JcAbPathUtilOld());
+        return JNULL;
+    }
     if !jci_JcAbPathUtilOld {
         jci_JcAbPathUtilOld = true;
-        jt1 = s_JcAbPathUtilOld_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbPathUtilOld[X_JcAbPathUtilOld_f_instance] = jt1;
-        jsv_JcAbPathUtilOld[X_JcAbPathUtilOld_f_MIN] = jI(4);
+        jcb_JcAbPathUtilOld();
+        if jxp {
+            jcf_JcAbPathUtilOld = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -123,6 +139,10 @@ s_JcAbPathUtilOld_m_jnew_0 :: () -> JV {
 i_JcAbPathUtilOld_m_jinit__JcAbPathUtilOld_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -421,6 +441,8 @@ i_JcAbPathUtilOld_m_jm__getNameFromPath_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__categoryName: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__abPathData);
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__SEPARATOR);
@@ -471,6 +493,8 @@ i_JcAbPathUtilOld_m_jm__removeNameFromPath_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__categoryName: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__abPathData);
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__SEPARATOR);

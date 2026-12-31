@@ -15,6 +15,7 @@ jsv_JcOrderView: [1] JV;
 jsd_JcOrderView :: () {
 }
 jci_JcOrderView: bool;
+jcf_JcOrderView: bool;
 jdc_JcOrderView: *JDesc;
 jdesc_JcOrderView :: () -> *JDesc {
     if jdc_JcOrderView return jdc_JcOrderView;
@@ -53,12 +54,25 @@ jdisp_JcOrderView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderView_m_jclinit_0 :: () -> JV {
+jcb_JcOrderView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderView_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderView {
+        jr_init_failed(jdesc_JcOrderView());
+        return JNULL;
+    }
     if !jci_JcOrderView {
         jci_JcOrderView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOrderView();
+        if jxp {
+            jcf_JcOrderView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

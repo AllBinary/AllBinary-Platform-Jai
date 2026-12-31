@@ -23,6 +23,7 @@ jsd_JcApplicationConfiguration :: () {
     jsv_JcApplicationConfiguration[0] = JNULL;
 }
 jci_JcApplicationConfiguration: bool;
+jcf_JcApplicationConfiguration: bool;
 jdc_JcApplicationConfiguration: *JDesc;
 jdesc_JcApplicationConfiguration :: () -> *JDesc {
     if jdc_JcApplicationConfiguration return jdc_JcApplicationConfiguration;
@@ -75,15 +76,28 @@ jdisp_JcApplicationConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcApplicationConfiguration_m_jclinit_0 :: () -> JV {
+jcb_JcApplicationConfiguration :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcApplicationConfiguration[X_JcApplicationConfiguration_f_instance] = jt2;
+    return JNULL;
+}
+s_JcApplicationConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcApplicationConfiguration {
+        jr_init_failed(jdesc_JcApplicationConfiguration());
+        return JNULL;
+    }
     if !jci_JcApplicationConfiguration {
         jci_JcApplicationConfiguration = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcApplicationConfiguration[X_JcApplicationConfiguration_f_instance] = jt2;
+        jcb_JcApplicationConfiguration();
+        if jxp {
+            jcf_JcApplicationConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

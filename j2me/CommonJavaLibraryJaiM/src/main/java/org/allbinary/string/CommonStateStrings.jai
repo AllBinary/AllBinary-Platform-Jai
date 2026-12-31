@@ -20,6 +20,7 @@ jsd_JcCommonStateStrings :: () {
     jsv_JcCommonStateStrings[0] = JNULL;
 }
 jci_JcCommonStateStrings: bool;
+jcf_JcCommonStateStrings: bool;
 jdc_JcCommonStateStrings: *JDesc;
 jdesc_JcCommonStateStrings :: () -> *JDesc {
     if jdc_JcCommonStateStrings return jdc_JcCommonStateStrings;
@@ -59,13 +60,26 @@ jdisp_JcCommonStateStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommonStateStrings_m_jclinit_0 :: () -> JV {
+jcb_JcCommonStateStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommonStateStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCommonStateStrings[X_JcCommonStateStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCommonStateStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommonStateStrings {
+        jr_init_failed(jdesc_JcCommonStateStrings());
+        return JNULL;
+    }
     if !jci_JcCommonStateStrings {
         jci_JcCommonStateStrings = true;
-        jt1 = s_JcCommonStateStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCommonStateStrings[X_JcCommonStateStrings_f_instance] = jt1;
+        jcb_JcCommonStateStrings();
+        if jxp {
+            jcf_JcCommonStateStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

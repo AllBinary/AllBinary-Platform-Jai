@@ -30,6 +30,7 @@ jsd_JcLayer :: () {
     jsv_JcLayer[0] = JNULL;
 }
 jci_JcLayer: bool;
+jcf_JcLayer: bool;
 jdc_JcLayer: *JDesc;
 jdesc_JcLayer :: () -> *JDesc {
     if jdc_JcLayer return jdc_JcLayer;
@@ -91,15 +92,28 @@ jdisp_JcLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayer_m_jclinit_0 :: () -> JV {
+jcb_JcLayer :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(0)]);
+    if jxp return JNULL;
+    jsv_JcLayer[X_JcLayer_f_ID] = jt2;
+    return JNULL;
+}
+s_JcLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayer {
+        jr_init_failed(jdesc_JcLayer());
+        return JNULL;
+    }
     if !jci_JcLayer {
         jci_JcLayer = true;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(0)]);
-        if jxp return JNULL;
-        jsv_JcLayer[X_JcLayer_f_ID] = jt2;
+        jcb_JcLayer();
+        if jxp {
+            jcf_JcLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

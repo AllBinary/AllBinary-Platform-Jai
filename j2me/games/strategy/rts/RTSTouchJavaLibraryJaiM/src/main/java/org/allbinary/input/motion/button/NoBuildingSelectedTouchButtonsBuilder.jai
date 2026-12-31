@@ -8,6 +8,7 @@ jsv_JcNoBuildingSelectedTouchButtonsBuilder: [1] JV;
 jsd_JcNoBuildingSelectedTouchButtonsBuilder :: () {
 }
 jci_JcNoBuildingSelectedTouchButtonsBuilder: bool;
+jcf_JcNoBuildingSelectedTouchButtonsBuilder: bool;
 jdc_JcNoBuildingSelectedTouchButtonsBuilder: *JDesc;
 jdesc_JcNoBuildingSelectedTouchButtonsBuilder :: () -> *JDesc {
     if jdc_JcNoBuildingSelectedTouchButtonsBuilder return jdc_JcNoBuildingSelectedTouchButtonsBuilder;
@@ -38,12 +39,25 @@ jdisp_JcNoBuildingSelectedTouchButtonsBuilder :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoBuildingSelectedTouchButtonsBuilder_m_jclinit_0 :: () -> JV {
+jcb_JcNoBuildingSelectedTouchButtonsBuilder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseTouchInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNoBuildingSelectedTouchButtonsBuilder_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoBuildingSelectedTouchButtonsBuilder {
+        jr_init_failed(jdesc_JcNoBuildingSelectedTouchButtonsBuilder());
+        return JNULL;
+    }
     if !jci_JcNoBuildingSelectedTouchButtonsBuilder {
         jci_JcNoBuildingSelectedTouchButtonsBuilder = true;
-        jt1 = s_JcBaseTouchInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNoBuildingSelectedTouchButtonsBuilder();
+        if jxp {
+            jcf_JcNoBuildingSelectedTouchButtonsBuilder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcABPriorityQueue: [1] JV;
 jsd_JcABPriorityQueue :: () {
 }
 jci_JcABPriorityQueue: bool;
+jcf_JcABPriorityQueue: bool;
 jdc_JcABPriorityQueue: *JDesc;
 jdesc_JcABPriorityQueue :: () -> *JDesc {
     if jdc_JcABPriorityQueue return jdc_JcABPriorityQueue;
@@ -33,12 +34,25 @@ jdisp_JcABPriorityQueue :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABPriorityQueue_m_jclinit_0 :: () -> JV {
+jcb_JcABPriorityQueue :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPriorityQueue_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcABPriorityQueue_m_jclinit_0 :: () -> JV {
+    if jcf_JcABPriorityQueue {
+        jr_init_failed(jdesc_JcABPriorityQueue());
+        return JNULL;
+    }
     if !jci_JcABPriorityQueue {
         jci_JcABPriorityQueue = true;
-        jt1 = s_JcPriorityQueue_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcABPriorityQueue();
+        if jxp {
+            jcf_JcABPriorityQueue = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

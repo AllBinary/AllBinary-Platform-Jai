@@ -8,6 +8,7 @@ jsd_JcSecondaryPlayerQueueFactory :: () {
     jsv_JcSecondaryPlayerQueueFactory[0] = JNULL;
 }
 jci_JcSecondaryPlayerQueueFactory: bool;
+jcf_JcSecondaryPlayerQueueFactory: bool;
 jdc_JcSecondaryPlayerQueueFactory: *JDesc;
 jdesc_JcSecondaryPlayerQueueFactory :: () -> *JDesc {
     if jdc_JcSecondaryPlayerQueueFactory return jdc_JcSecondaryPlayerQueueFactory;
@@ -35,13 +36,26 @@ jdisp_JcSecondaryPlayerQueueFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSecondaryPlayerQueueFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSecondaryPlayerQueueFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerQueue_m_jnew_1(jI(4));
+    if jxp return JNULL;
+    jsv_JcSecondaryPlayerQueueFactory[X_JcSecondaryPlayerQueueFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcSecondaryPlayerQueueFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSecondaryPlayerQueueFactory {
+        jr_init_failed(jdesc_JcSecondaryPlayerQueueFactory());
+        return JNULL;
+    }
     if !jci_JcSecondaryPlayerQueueFactory {
         jci_JcSecondaryPlayerQueueFactory = true;
-        jt1 = s_JcPlayerQueue_m_jnew_1(jI(4));
-        if jxp return JNULL;
-        jsv_JcSecondaryPlayerQueueFactory[X_JcSecondaryPlayerQueueFactory_f_SINGLETON] = jt1;
+        jcb_JcSecondaryPlayerQueueFactory();
+        if jxp {
+            jcf_JcSecondaryPlayerQueueFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

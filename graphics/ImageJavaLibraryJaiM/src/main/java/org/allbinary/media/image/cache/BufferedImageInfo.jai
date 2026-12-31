@@ -16,6 +16,7 @@ jsv_JcBufferedImageInfo: [1] JV;
 jsd_JcBufferedImageInfo :: () {
 }
 jci_JcBufferedImageInfo: bool;
+jcf_JcBufferedImageInfo: bool;
 jdc_JcBufferedImageInfo: *JDesc;
 jdesc_JcBufferedImageInfo :: () -> *JDesc {
     if jdc_JcBufferedImageInfo return jdc_JcBufferedImageInfo;
@@ -57,9 +58,22 @@ jdisp_JcBufferedImageInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBufferedImageInfo :: () -> JV {
+    return JNULL;
+}
 s_JcBufferedImageInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcBufferedImageInfo {
+        jr_init_failed(jdesc_JcBufferedImageInfo());
+        return JNULL;
+    }
     if !jci_JcBufferedImageInfo {
         jci_JcBufferedImageInfo = true;
+        jcb_JcBufferedImageInfo();
+        if jxp {
+            jcf_JcBufferedImageInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

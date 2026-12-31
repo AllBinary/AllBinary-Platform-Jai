@@ -13,6 +13,7 @@
 //@sel Z_jm__process_2
 //@sel Z_jm__getEventListenerInterfaceListP_0
 //@sel Z_jm__toString_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__eventStrings
@@ -21,6 +22,7 @@ jsv_JcBasicEventHandler: [1] JV;
 jsd_JcBasicEventHandler :: () {
 }
 jci_JcBasicEventHandler: bool;
+jcf_JcBasicEventHandler: bool;
 jdc_JcBasicEventHandler: *JDesc;
 jdesc_JcBasicEventHandler :: () -> *JDesc {
     if jdc_JcBasicEventHandler return jdc_JcBasicEventHandler;
@@ -28,6 +30,7 @@ jdesc_JcBasicEventHandler :: () -> *JDesc {
     jdc_JcBasicEventHandler = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcBasicEventHandlerInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__eventStrings, JNULL);
@@ -75,9 +78,22 @@ jdisp_JcBasicEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicEventHandler :: () -> JV {
+    return JNULL;
+}
 s_JcBasicEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicEventHandler {
+        jr_init_failed(jdesc_JcBasicEventHandler());
+        return JNULL;
+    }
     if !jci_JcBasicEventHandler {
         jci_JcBasicEventHandler = true;
+        jcb_JcBasicEventHandler();
+        if jxp {
+            jcf_JcBasicEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -95,6 +111,10 @@ s_JcBasicEventHandler_m_jnew_0 :: () -> JV {
 i_JcBasicEventHandler_m_jinit__JcBasicEventHandler_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;

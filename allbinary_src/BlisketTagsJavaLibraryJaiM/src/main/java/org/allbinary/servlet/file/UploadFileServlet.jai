@@ -15,6 +15,7 @@ jsv_JcUploadFileServlet: [1] JV;
 jsd_JcUploadFileServlet :: () {
 }
 jci_JcUploadFileServlet: bool;
+jcf_JcUploadFileServlet: bool;
 jdc_JcUploadFileServlet: *JDesc;
 jdesc_JcUploadFileServlet :: () -> *JDesc {
     if jdc_JcUploadFileServlet return jdc_JcUploadFileServlet;
@@ -56,12 +57,25 @@ jdisp_JcUploadFileServlet :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUploadFileServlet_m_jclinit_0 :: () -> JV {
+jcb_JcUploadFileServlet :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpServlet_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUploadFileServlet_m_jclinit_0 :: () -> JV {
+    if jcf_JcUploadFileServlet {
+        jr_init_failed(jdesc_JcUploadFileServlet());
+        return JNULL;
+    }
     if !jci_JcUploadFileServlet {
         jci_JcUploadFileServlet = true;
-        jt1 = s_JcHttpServlet_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUploadFileServlet();
+        if jxp {
+            jcf_JcUploadFileServlet = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

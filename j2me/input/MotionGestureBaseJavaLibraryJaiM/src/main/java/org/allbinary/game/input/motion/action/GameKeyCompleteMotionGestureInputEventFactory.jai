@@ -12,6 +12,7 @@ jsd_JcGameKeyCompleteMotionGestureInputEventFactory :: () {
     jsv_JcGameKeyCompleteMotionGestureInputEventFactory[0] = JNULL;
 }
 jci_JcGameKeyCompleteMotionGestureInputEventFactory: bool;
+jcf_JcGameKeyCompleteMotionGestureInputEventFactory: bool;
 jdc_JcGameKeyCompleteMotionGestureInputEventFactory: *JDesc;
 jdesc_JcGameKeyCompleteMotionGestureInputEventFactory :: () -> *JDesc {
     if jdc_JcGameKeyCompleteMotionGestureInputEventFactory return jdc_JcGameKeyCompleteMotionGestureInputEventFactory;
@@ -45,13 +46,26 @@ jdisp_JcGameKeyCompleteMotionGestureInputEventFactory :: (s: s32, jthis: JV, a: 
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameKeyCompleteMotionGestureInputEventFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameKeyCompleteMotionGestureInputEventFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameKeyCompleteMotionGestureInputEventFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameKeyCompleteMotionGestureInputEventFactory[X_JcGameKeyCompleteMotionGestureInputEventFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcGameKeyCompleteMotionGestureInputEventFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameKeyCompleteMotionGestureInputEventFactory {
+        jr_init_failed(jdesc_JcGameKeyCompleteMotionGestureInputEventFactory());
+        return JNULL;
+    }
     if !jci_JcGameKeyCompleteMotionGestureInputEventFactory {
         jci_JcGameKeyCompleteMotionGestureInputEventFactory = true;
-        jt1 = s_JcGameKeyCompleteMotionGestureInputEventFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameKeyCompleteMotionGestureInputEventFactory[X_JcGameKeyCompleteMotionGestureInputEventFactory_f_SINGLETON] = jt1;
+        jcb_JcGameKeyCompleteMotionGestureInputEventFactory();
+        if jxp {
+            jcf_JcGameKeyCompleteMotionGestureInputEventFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcCssPropertyValueData :: () {
     jsv_JcCssPropertyValueData[0] = JNULL;
 }
 jci_JcCssPropertyValueData: bool;
+jcf_JcCssPropertyValueData: bool;
 jdc_JcCssPropertyValueData: *JDesc;
 jdesc_JcCssPropertyValueData :: () -> *JDesc {
     if jdc_JcCssPropertyValueData return jdc_JcCssPropertyValueData;
@@ -37,13 +38,26 @@ jdisp_JcCssPropertyValueData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCssPropertyValueData_m_jclinit_0 :: () -> JV {
+jcb_JcCssPropertyValueData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCssPropertyValueData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCssPropertyValueData[X_JcCssPropertyValueData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCssPropertyValueData_m_jclinit_0 :: () -> JV {
+    if jcf_JcCssPropertyValueData {
+        jr_init_failed(jdesc_JcCssPropertyValueData());
+        return JNULL;
+    }
     if !jci_JcCssPropertyValueData {
         jci_JcCssPropertyValueData = true;
-        jt1 = s_JcCssPropertyValueData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCssPropertyValueData[X_JcCssPropertyValueData_f_instance] = jt1;
+        jcb_JcCssPropertyValueData();
+        if jxp {
+            jcf_JcCssPropertyValueData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

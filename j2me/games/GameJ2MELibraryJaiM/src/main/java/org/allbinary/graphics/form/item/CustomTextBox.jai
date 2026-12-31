@@ -18,6 +18,7 @@ jsv_JcCustomTextBox: [1] JV;
 jsd_JcCustomTextBox :: () {
 }
 jci_JcCustomTextBox: bool;
+jcf_JcCustomTextBox: bool;
 jdc_JcCustomTextBox: *JDesc;
 jdesc_JcCustomTextBox :: () -> *JDesc {
     if jdc_JcCustomTextBox return jdc_JcCustomTextBox;
@@ -65,12 +66,25 @@ jdisp_JcCustomTextBox :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomTextBox_m_jclinit_0 :: () -> JV {
+jcb_JcCustomTextBox :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameCommandCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomTextBox_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomTextBox {
+        jr_init_failed(jdesc_JcCustomTextBox());
+        return JNULL;
+    }
     if !jci_JcCustomTextBox {
         jci_JcCustomTextBox = true;
-        jt1 = s_JcGameCommandCanvas_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomTextBox();
+        if jxp {
+            jcf_JcCustomTextBox = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

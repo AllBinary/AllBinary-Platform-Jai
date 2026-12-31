@@ -7,6 +7,7 @@ jsv_JcUpDownVectorAIFactory: [1] JV;
 jsd_JcUpDownVectorAIFactory :: () {
 }
 jci_JcUpDownVectorAIFactory: bool;
+jcf_JcUpDownVectorAIFactory: bool;
 jdc_JcUpDownVectorAIFactory: *JDesc;
 jdesc_JcUpDownVectorAIFactory :: () -> *JDesc {
     if jdc_JcUpDownVectorAIFactory return jdc_JcUpDownVectorAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcUpDownVectorAIFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUpDownVectorAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcUpDownVectorAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpDownVectorAIFactory {
+        jr_init_failed(jdesc_JcUpDownVectorAIFactory());
+        return JNULL;
+    }
     if !jci_JcUpDownVectorAIFactory {
         jci_JcUpDownVectorAIFactory = true;
+        jcb_JcUpDownVectorAIFactory();
+        if jxp {
+            jcf_JcUpDownVectorAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcMusicThreadPool :: () {
     jsv_JcMusicThreadPool[0] = JNULL;
 }
 jci_JcMusicThreadPool: bool;
+jcf_JcMusicThreadPool: bool;
 jdc_JcMusicThreadPool: *JDesc;
 jdesc_JcMusicThreadPool :: () -> *JDesc {
     if jdc_JcMusicThreadPool return jdc_JcMusicThreadPool;
@@ -41,18 +42,31 @@ jdisp_JcMusicThreadPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMusicThreadPool_m_jclinit_0 :: () -> JV {
+jcb_JcMusicThreadPool :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcThreadPool_m_jclinit_0();
+    if jxp return JNULL;
+    jss_JcThreadPool();
+    if jxp return JNULL;
+    jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
+    jt2 = s_JcThreadPool_m_jnew_3(jr_s("Music"), jI(2), jt1);
+    if jxp return JNULL;
+    jsv_JcMusicThreadPool[X_JcMusicThreadPool_f_THREAD__POOL] = jt2;
+    return JNULL;
+}
+s_JcMusicThreadPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcMusicThreadPool {
+        jr_init_failed(jdesc_JcMusicThreadPool());
+        return JNULL;
+    }
     if !jci_JcMusicThreadPool {
         jci_JcMusicThreadPool = true;
-        jt1 = s_JcThreadPool_m_jclinit_0();
-        if jxp return JNULL;
-        jss_JcThreadPool();
-        if jxp return JNULL;
-        jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
-        jt2 = s_JcThreadPool_m_jnew_3(jr_s("Music"), jI(2), jt1);
-        if jxp return JNULL;
-        jsv_JcMusicThreadPool[X_JcMusicThreadPool_f_THREAD__POOL] = jt2;
+        jcb_JcMusicThreadPool();
+        if jxp {
+            jcf_JcMusicThreadPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

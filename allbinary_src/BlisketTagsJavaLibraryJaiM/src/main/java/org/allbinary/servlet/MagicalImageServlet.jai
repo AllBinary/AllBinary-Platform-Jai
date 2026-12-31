@@ -12,6 +12,7 @@ jsv_JcMagicalImageServlet: [1] JV;
 jsd_JcMagicalImageServlet :: () {
 }
 jci_JcMagicalImageServlet: bool;
+jcf_JcMagicalImageServlet: bool;
 jdc_JcMagicalImageServlet: *JDesc;
 jdesc_JcMagicalImageServlet :: () -> *JDesc {
     if jdc_JcMagicalImageServlet return jdc_JcMagicalImageServlet;
@@ -49,12 +50,25 @@ jdisp_JcMagicalImageServlet :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMagicalImageServlet_m_jclinit_0 :: () -> JV {
+jcb_JcMagicalImageServlet :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpServlet_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMagicalImageServlet_m_jclinit_0 :: () -> JV {
+    if jcf_JcMagicalImageServlet {
+        jr_init_failed(jdesc_JcMagicalImageServlet());
+        return JNULL;
+    }
     if !jci_JcMagicalImageServlet {
         jci_JcMagicalImageServlet = true;
-        jt1 = s_JcHttpServlet_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMagicalImageServlet();
+        if jxp {
+            jcf_JcMagicalImageServlet = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

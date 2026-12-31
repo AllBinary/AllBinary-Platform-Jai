@@ -14,6 +14,7 @@ jsv_JcKeyPressesAI: [1] JV;
 jsd_JcKeyPressesAI :: () {
 }
 jci_JcKeyPressesAI: bool;
+jcf_JcKeyPressesAI: bool;
 jdc_JcKeyPressesAI: *JDesc;
 jdesc_JcKeyPressesAI :: () -> *JDesc {
     if jdc_JcKeyPressesAI return jdc_JcKeyPressesAI;
@@ -52,12 +53,25 @@ jdisp_JcKeyPressesAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcKeyPressesAI_m_jclinit_0 :: () -> JV {
+jcb_JcKeyPressesAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcKeyPressesAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyPressesAI {
+        jr_init_failed(jdesc_JcKeyPressesAI());
+        return JNULL;
+    }
     if !jci_JcKeyPressesAI {
         jci_JcKeyPressesAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcKeyPressesAI();
+        if jxp {
+            jcf_JcKeyPressesAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

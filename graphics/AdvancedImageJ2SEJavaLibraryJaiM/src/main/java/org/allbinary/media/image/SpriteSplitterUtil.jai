@@ -18,6 +18,7 @@ jsd_JcSpriteSplitterUtil :: () {
     jsv_JcSpriteSplitterUtil[0] = JNULL;
 }
 jci_JcSpriteSplitterUtil: bool;
+jcf_JcSpriteSplitterUtil: bool;
 jdc_JcSpriteSplitterUtil: *JDesc;
 jdesc_JcSpriteSplitterUtil :: () -> *JDesc {
     if jdc_JcSpriteSplitterUtil return jdc_JcSpriteSplitterUtil;
@@ -56,13 +57,26 @@ jdisp_JcSpriteSplitterUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpriteSplitterUtil_m_jclinit_0 :: () -> JV {
+jcb_JcSpriteSplitterUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSpriteSplitterUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSpriteSplitterUtil[X_JcSpriteSplitterUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSpriteSplitterUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpriteSplitterUtil {
+        jr_init_failed(jdesc_JcSpriteSplitterUtil());
+        return JNULL;
+    }
     if !jci_JcSpriteSplitterUtil {
         jci_JcSpriteSplitterUtil = true;
-        jt1 = s_JcSpriteSplitterUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSpriteSplitterUtil[X_JcSpriteSplitterUtil_f_instance] = jt1;
+        jcb_JcSpriteSplitterUtil();
+        if jxp {
+            jcf_JcSpriteSplitterUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

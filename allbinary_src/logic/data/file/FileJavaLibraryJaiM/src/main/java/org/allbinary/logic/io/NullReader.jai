@@ -13,6 +13,7 @@ jsd_JcNullReader :: () {
     jsv_JcNullReader[0] = JNULL;
 }
 jci_JcNullReader: bool;
+jcf_JcNullReader: bool;
 jdc_JcNullReader: *JDesc;
 jdesc_JcNullReader :: () -> *JDesc {
     if jdc_JcNullReader return jdc_JcNullReader;
@@ -50,15 +51,28 @@ jdisp_JcNullReader :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullReader_m_jclinit_0 :: () -> JV {
+jcb_JcNullReader :: () -> JV {
     jt1: JV;
+    jt1 = s_JcReader_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullReader_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullReader[X_JcNullReader_f_NULL__READER] = jt1;
+    return JNULL;
+}
+s_JcNullReader_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullReader {
+        jr_init_failed(jdesc_JcNullReader());
+        return JNULL;
+    }
     if !jci_JcNullReader {
         jci_JcNullReader = true;
-        jt1 = s_JcReader_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullReader_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullReader[X_JcNullReader_f_NULL__READER] = jt1;
+        jcb_JcNullReader();
+        if jxp {
+            jcf_JcNullReader = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcSpecialFireGameInputProcessor: [1] JV;
 jsd_JcSpecialFireGameInputProcessor :: () {
 }
 jci_JcSpecialFireGameInputProcessor: bool;
+jcf_JcSpecialFireGameInputProcessor: bool;
 jdc_JcSpecialFireGameInputProcessor: *JDesc;
 jdesc_JcSpecialFireGameInputProcessor :: () -> *JDesc {
     if jdc_JcSpecialFireGameInputProcessor return jdc_JcSpecialFireGameInputProcessor;
@@ -33,12 +34,25 @@ jdisp_JcSpecialFireGameInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialFireGameInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialFireGameInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialFireGameInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialFireGameInputProcessor {
+        jr_init_failed(jdesc_JcSpecialFireGameInputProcessor());
+        return JNULL;
+    }
     if !jci_JcSpecialFireGameInputProcessor {
         jci_JcSpecialFireGameInputProcessor = true;
-        jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpecialFireGameInputProcessor();
+        if jxp {
+            jcf_JcSpecialFireGameInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcShaderManagerFactory :: () {
     jsv_JcShaderManagerFactory[0] = JNULL;
 }
 jci_JcShaderManagerFactory: bool;
+jcf_JcShaderManagerFactory: bool;
 jdc_JcShaderManagerFactory: *JDesc;
 jdesc_JcShaderManagerFactory :: () -> *JDesc {
     if jdc_JcShaderManagerFactory return jdc_JcShaderManagerFactory;
@@ -38,13 +39,26 @@ jdisp_JcShaderManagerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShaderManagerFactory_m_jclinit_0 :: () -> JV {
+jcb_JcShaderManagerFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShaderManagerFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcShaderManagerFactory[X_JcShaderManagerFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcShaderManagerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcShaderManagerFactory {
+        jr_init_failed(jdesc_JcShaderManagerFactory());
+        return JNULL;
+    }
     if !jci_JcShaderManagerFactory {
         jci_JcShaderManagerFactory = true;
-        jt1 = s_JcShaderManagerFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcShaderManagerFactory[X_JcShaderManagerFactory_f_instance] = jt1;
+        jcb_JcShaderManagerFactory();
+        if jxp {
+            jcf_JcShaderManagerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

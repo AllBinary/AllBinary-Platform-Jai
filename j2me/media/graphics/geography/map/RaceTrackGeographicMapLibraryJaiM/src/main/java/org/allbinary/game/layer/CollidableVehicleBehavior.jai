@@ -13,6 +13,7 @@ jsv_JcCollidableVehicleBehavior: [1] JV;
 jsd_JcCollidableVehicleBehavior :: () {
 }
 jci_JcCollidableVehicleBehavior: bool;
+jcf_JcCollidableVehicleBehavior: bool;
 jdc_JcCollidableVehicleBehavior: *JDesc;
 jdesc_JcCollidableVehicleBehavior :: () -> *JDesc {
     if jdc_JcCollidableVehicleBehavior return jdc_JcCollidableVehicleBehavior;
@@ -48,12 +49,25 @@ jdisp_JcCollidableVehicleBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableVehicleBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableVehicleBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableVehicleBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableVehicleBehavior {
+        jr_init_failed(jdesc_JcCollidableVehicleBehavior());
+        return JNULL;
+    }
     if !jci_JcCollidableVehicleBehavior {
         jci_JcCollidableVehicleBehavior = true;
-        jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableVehicleBehavior();
+        if jxp {
+            jcf_JcCollidableVehicleBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

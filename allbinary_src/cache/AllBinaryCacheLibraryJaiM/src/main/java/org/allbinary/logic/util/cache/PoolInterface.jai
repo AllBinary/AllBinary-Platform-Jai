@@ -6,6 +6,7 @@ jsv_JcPoolInterface: [1] JV;
 jsd_JcPoolInterface :: () {
 }
 jci_JcPoolInterface: bool;
+jcf_JcPoolInterface: bool;
 jdc_JcPoolInterface: *JDesc;
 jdesc_JcPoolInterface :: () -> *JDesc {
     if jdc_JcPoolInterface return jdc_JcPoolInterface;
@@ -31,9 +32,22 @@ jdisp_JcPoolInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPoolInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPoolInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPoolInterface {
+        jr_init_failed(jdesc_JcPoolInterface());
+        return JNULL;
+    }
     if !jci_JcPoolInterface {
         jci_JcPoolInterface = true;
+        jcb_JcPoolInterface();
+        if jxp {
+            jcf_JcPoolInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

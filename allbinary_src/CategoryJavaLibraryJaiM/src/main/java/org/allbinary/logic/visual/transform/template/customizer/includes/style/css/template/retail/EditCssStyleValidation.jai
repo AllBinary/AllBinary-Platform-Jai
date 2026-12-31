@@ -14,6 +14,7 @@ jsv_JcEditCssStyleValidation: [1] JV;
 jsd_JcEditCssStyleValidation :: () {
 }
 jci_JcEditCssStyleValidation: bool;
+jcf_JcEditCssStyleValidation: bool;
 jdc_JcEditCssStyleValidation: *JDesc;
 jdesc_JcEditCssStyleValidation :: () -> *JDesc {
     if jdc_JcEditCssStyleValidation return jdc_JcEditCssStyleValidation;
@@ -59,12 +60,25 @@ jdisp_JcEditCssStyleValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEditCssStyleValidation_m_jclinit_0 :: () -> JV {
+jcb_JcEditCssStyleValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCssStyleValidation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEditCssStyleValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcEditCssStyleValidation {
+        jr_init_failed(jdesc_JcEditCssStyleValidation());
+        return JNULL;
+    }
     if !jci_JcEditCssStyleValidation {
         jci_JcEditCssStyleValidation = true;
-        jt1 = s_JcCssStyleValidation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEditCssStyleValidation();
+        if jxp {
+            jcf_JcEditCssStyleValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

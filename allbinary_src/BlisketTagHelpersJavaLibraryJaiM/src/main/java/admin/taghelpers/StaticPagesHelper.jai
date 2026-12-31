@@ -12,6 +12,7 @@ jsv_JcStaticPagesHelper: [1] JV;
 jsd_JcStaticPagesHelper :: () {
 }
 jci_JcStaticPagesHelper: bool;
+jcf_JcStaticPagesHelper: bool;
 jdc_JcStaticPagesHelper: *JDesc;
 jdesc_JcStaticPagesHelper :: () -> *JDesc {
     if jdc_JcStaticPagesHelper return jdc_JcStaticPagesHelper;
@@ -46,12 +47,25 @@ jdisp_JcStaticPagesHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStaticPagesHelper_m_jclinit_0 :: () -> JV {
+jcb_JcStaticPagesHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStaticPagesHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcStaticPagesHelper {
+        jr_init_failed(jdesc_JcStaticPagesHelper());
+        return JNULL;
+    }
     if !jci_JcStaticPagesHelper {
         jci_JcStaticPagesHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStaticPagesHelper();
+        if jxp {
+            jcf_JcStaticPagesHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

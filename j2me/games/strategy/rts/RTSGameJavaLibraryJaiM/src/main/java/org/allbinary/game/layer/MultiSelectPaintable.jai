@@ -17,6 +17,7 @@ jsv_JcMultiSelectPaintable: [1] JV;
 jsd_JcMultiSelectPaintable :: () {
 }
 jci_JcMultiSelectPaintable: bool;
+jcf_JcMultiSelectPaintable: bool;
 jdc_JcMultiSelectPaintable: *JDesc;
 jdesc_JcMultiSelectPaintable :: () -> *JDesc {
     if jdc_JcMultiSelectPaintable return jdc_JcMultiSelectPaintable;
@@ -59,12 +60,25 @@ jdisp_JcMultiSelectPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultiSelectPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcMultiSelectPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSelectionHudPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultiSelectPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultiSelectPaintable {
+        jr_init_failed(jdesc_JcMultiSelectPaintable());
+        return JNULL;
+    }
     if !jci_JcMultiSelectPaintable {
         jci_JcMultiSelectPaintable = true;
-        jt1 = s_JcSelectionHudPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultiSelectPaintable();
+        if jxp {
+            jcf_JcMultiSelectPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

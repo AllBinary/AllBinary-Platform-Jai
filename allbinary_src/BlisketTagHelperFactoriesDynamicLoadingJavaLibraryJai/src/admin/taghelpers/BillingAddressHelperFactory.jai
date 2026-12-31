@@ -11,6 +11,7 @@ jsd_JcBillingAddressHelperFactory :: () {
     jsv_JcBillingAddressHelperFactory[1] = JNULL;
 }
 jci_JcBillingAddressHelperFactory: bool;
+jcf_JcBillingAddressHelperFactory: bool;
 jdc_JcBillingAddressHelperFactory: *JDesc;
 jdesc_JcBillingAddressHelperFactory :: () -> *JDesc {
     if jdc_JcBillingAddressHelperFactory return jdc_JcBillingAddressHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcBillingAddressHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBillingAddressHelperFactory :: () -> JV {
+    jsv_JcBillingAddressHelperFactory[X_JcBillingAddressHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BillingAddressHelper");
+    jsv_JcBillingAddressHelperFactory[X_JcBillingAddressHelperFactory_f_FACTORYNAME] = jr_s("BillingAddressHelperFactory");
+    return JNULL;
+}
 s_JcBillingAddressHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBillingAddressHelperFactory {
+        jr_init_failed(jdesc_JcBillingAddressHelperFactory());
+        return JNULL;
+    }
     if !jci_JcBillingAddressHelperFactory {
         jci_JcBillingAddressHelperFactory = true;
-        jsv_JcBillingAddressHelperFactory[X_JcBillingAddressHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BillingAddressHelper");
-        jsv_JcBillingAddressHelperFactory[X_JcBillingAddressHelperFactory_f_FACTORYNAME] = jr_s("BillingAddressHelperFactory");
+        jcb_JcBillingAddressHelperFactory();
+        if jxp {
+            jcf_JcBillingAddressHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

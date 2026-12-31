@@ -15,6 +15,7 @@ jsd_JcBooleanFactory :: () {
     jsv_JcBooleanFactory[0] = JNULL;
 }
 jci_JcBooleanFactory: bool;
+jcf_JcBooleanFactory: bool;
 jdc_JcBooleanFactory: *JDesc;
 jdesc_JcBooleanFactory :: () -> *JDesc {
     if jdc_JcBooleanFactory return jdc_JcBooleanFactory;
@@ -50,13 +51,26 @@ jdisp_JcBooleanFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBooleanFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBooleanFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBooleanFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBooleanFactory[X_JcBooleanFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBooleanFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBooleanFactory {
+        jr_init_failed(jdesc_JcBooleanFactory());
+        return JNULL;
+    }
     if !jci_JcBooleanFactory {
         jci_JcBooleanFactory = true;
-        jt1 = s_JcBooleanFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBooleanFactory[X_JcBooleanFactory_f_instance] = jt1;
+        jcb_JcBooleanFactory();
+        if jxp {
+            jcf_JcBooleanFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

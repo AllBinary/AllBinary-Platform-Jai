@@ -16,6 +16,7 @@ jsd_JcWorkAreaDom :: () {
     jsv_JcWorkAreaDom[2] = JNULL;
 }
 jci_JcWorkAreaDom: bool;
+jcf_JcWorkAreaDom: bool;
 jdc_JcWorkAreaDom: *JDesc;
 jdesc_JcWorkAreaDom :: () -> *JDesc {
     if jdc_JcWorkAreaDom return jdc_JcWorkAreaDom;
@@ -46,12 +47,25 @@ jdisp_JcWorkAreaDom :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWorkAreaDom :: () -> JV {
+    jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_WORKAREA] = jr_s("workArea");
+    jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_NAME] = jr_s("name");
+    jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_FRAMES] = jr_s("frames");
+    return JNULL;
+}
 s_JcWorkAreaDom_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkAreaDom {
+        jr_init_failed(jdesc_JcWorkAreaDom());
+        return JNULL;
+    }
     if !jci_JcWorkAreaDom {
         jci_JcWorkAreaDom = true;
-        jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_WORKAREA] = jr_s("workArea");
-        jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_NAME] = jr_s("name");
-        jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_FRAMES] = jr_s("frames");
+        jcb_JcWorkAreaDom();
+        if jxp {
+            jcf_JcWorkAreaDom = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

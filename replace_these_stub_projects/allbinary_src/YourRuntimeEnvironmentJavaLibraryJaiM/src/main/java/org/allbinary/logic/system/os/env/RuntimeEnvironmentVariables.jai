@@ -19,6 +19,7 @@ jsv_JcRuntimeEnvironmentVariables: [1] JV;
 jsd_JcRuntimeEnvironmentVariables :: () {
 }
 jci_JcRuntimeEnvironmentVariables: bool;
+jcf_JcRuntimeEnvironmentVariables: bool;
 jdc_JcRuntimeEnvironmentVariables: *JDesc;
 jdesc_JcRuntimeEnvironmentVariables :: () -> *JDesc {
     if jdc_JcRuntimeEnvironmentVariables return jdc_JcRuntimeEnvironmentVariables;
@@ -70,9 +71,22 @@ jdisp_JcRuntimeEnvironmentVariables :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRuntimeEnvironmentVariables :: () -> JV {
+    return JNULL;
+}
 s_JcRuntimeEnvironmentVariables_m_jclinit_0 :: () -> JV {
+    if jcf_JcRuntimeEnvironmentVariables {
+        jr_init_failed(jdesc_JcRuntimeEnvironmentVariables());
+        return JNULL;
+    }
     if !jci_JcRuntimeEnvironmentVariables {
         jci_JcRuntimeEnvironmentVariables = true;
+        jcb_JcRuntimeEnvironmentVariables();
+        if jxp {
+            jcf_JcRuntimeEnvironmentVariables = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

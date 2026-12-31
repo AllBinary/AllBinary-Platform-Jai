@@ -13,6 +13,7 @@ jsv_JcHealthBarThreedAnimation: [1] JV;
 jsd_JcHealthBarThreedAnimation :: () {
 }
 jci_JcHealthBarThreedAnimation: bool;
+jcf_JcHealthBarThreedAnimation: bool;
 jdc_JcHealthBarThreedAnimation: *JDesc;
 jdesc_JcHealthBarThreedAnimation :: () -> *JDesc {
     if jdc_JcHealthBarThreedAnimation return jdc_JcHealthBarThreedAnimation;
@@ -48,12 +49,25 @@ jdisp_JcHealthBarThreedAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHealthBarThreedAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcHealthBarThreedAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHealthBarAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHealthBarThreedAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealthBarThreedAnimation {
+        jr_init_failed(jdesc_JcHealthBarThreedAnimation());
+        return JNULL;
+    }
     if !jci_JcHealthBarThreedAnimation {
         jci_JcHealthBarThreedAnimation = true;
-        jt1 = s_JcHealthBarAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHealthBarThreedAnimation();
+        if jxp {
+            jcf_JcHealthBarThreedAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -261,7 +275,7 @@ i_JcHealthBarThreedAnimation_m_jm__paintThreedXYZ_4 :: (jthis: JV, a1: JV, a2: J
     v_l__gl: JV;
     v_l__viewPosition: JV;
     v_l__positionNumber3d: JV;
-    jt1, jt2, jt3, jt4, jt5: JV;
+    jt1, jt2, jt3, jt4: JV;
     v_l__openGLESGraphics = v_l__graphics;
     jt1 = jr_send(v_l__openGLESGraphics, Z_jm__getGl10_0, JV.[]);
     if jxp return JNULL;
@@ -300,9 +314,7 @@ i_JcHealthBarThreedAnimation_m_jm__paintThreedXYZ_4 :: (jthis: JV, a1: JV, a2: J
     if jxp return JNULL;
     jt4 = jr_op_add_i(jt1, jt3);
     if jxp return JNULL;
-    jt5 = jr_conv(jt4, #char "d");
-    if jxp return JNULL;
-    jr_setf(v_l__positionNumber3d, Q_f__y, jt5);
+    jr_setf(v_l__positionNumber3d, Q_f__y, jt4);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__object3dProcessor);
     if jxp return JNULL;

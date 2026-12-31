@@ -14,6 +14,7 @@ jsd_JcRequestData :: () {
     jsv_JcRequestData[3] = JNULL;
 }
 jci_JcRequestData: bool;
+jcf_JcRequestData: bool;
 jdc_JcRequestData: *JDesc;
 jdesc_JcRequestData :: () -> *JDesc {
     if jdc_JcRequestData return jdc_JcRequestData;
@@ -41,13 +42,26 @@ jdisp_JcRequestData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRequestData :: () -> JV {
+    jsv_JcRequestData[X_JcRequestData_f_REQUEST] = jr_s("REQUESTDATA_REQUEST");
+    jsv_JcRequestData[X_JcRequestData_f_PARAMETER] = jr_s("REQUESTDATA_PARAMETER");
+    jsv_JcRequestData[X_JcRequestData_f_VIEWS] = jr_s("REQUESTDATA_VIEWS");
+    jsv_JcRequestData[X_JcRequestData_f_VISITORS] = jr_s("REQUESTDATA_VISITORS");
+    return JNULL;
+}
 s_JcRequestData_m_jclinit_0 :: () -> JV {
+    if jcf_JcRequestData {
+        jr_init_failed(jdesc_JcRequestData());
+        return JNULL;
+    }
     if !jci_JcRequestData {
         jci_JcRequestData = true;
-        jsv_JcRequestData[X_JcRequestData_f_REQUEST] = jr_s("REQUESTDATA_REQUEST");
-        jsv_JcRequestData[X_JcRequestData_f_PARAMETER] = jr_s("REQUESTDATA_PARAMETER");
-        jsv_JcRequestData[X_JcRequestData_f_VIEWS] = jr_s("REQUESTDATA_VIEWS");
-        jsv_JcRequestData[X_JcRequestData_f_VISITORS] = jr_s("REQUESTDATA_VISITORS");
+        jcb_JcRequestData();
+        if jxp {
+            jcf_JcRequestData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

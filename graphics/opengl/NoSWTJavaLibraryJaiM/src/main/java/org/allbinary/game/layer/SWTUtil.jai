@@ -10,6 +10,7 @@ jsd_JcSWTUtil :: () {
     jsv_JcSWTUtil[1] = JNULL;
 }
 jci_JcSWTUtil: bool;
+jcf_JcSWTUtil: bool;
 jdc_JcSWTUtil: *JDesc;
 jdesc_JcSWTUtil :: () -> *JDesc {
     if jdc_JcSWTUtil return jdc_JcSWTUtil;
@@ -37,11 +38,24 @@ jdisp_JcSWTUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSWTUtil :: () -> JV {
+    jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT] = jB(false);
+    jsv_JcSWTUtil[X_JcSWTUtil_f_SWT] = jr_s("SWT");
+    return JNULL;
+}
 s_JcSWTUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcSWTUtil {
+        jr_init_failed(jdesc_JcSWTUtil());
+        return JNULL;
+    }
     if !jci_JcSWTUtil {
         jci_JcSWTUtil = true;
-        jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT] = jB(false);
-        jsv_JcSWTUtil[X_JcSWTUtil_f_SWT] = jr_s("SWT");
+        jcb_JcSWTUtil();
+        if jxp {
+            jcf_JcSWTUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcABHashtable: [1] JV;
 jsd_JcABHashtable :: () {
 }
 jci_JcABHashtable: bool;
+jcf_JcABHashtable: bool;
 jdc_JcABHashtable: *JDesc;
 jdesc_JcABHashtable :: () -> *JDesc {
     if jdc_JcABHashtable return jdc_JcABHashtable;
@@ -36,12 +37,25 @@ jdisp_JcABHashtable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABHashtable_m_jclinit_0 :: () -> JV {
+jcb_JcABHashtable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHashtable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcABHashtable_m_jclinit_0 :: () -> JV {
+    if jcf_JcABHashtable {
+        jr_init_failed(jdesc_JcABHashtable());
+        return JNULL;
+    }
     if !jci_JcABHashtable {
         jci_JcABHashtable = true;
-        jt1 = s_JcHashtable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcABHashtable();
+        if jxp {
+            jcf_JcABHashtable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

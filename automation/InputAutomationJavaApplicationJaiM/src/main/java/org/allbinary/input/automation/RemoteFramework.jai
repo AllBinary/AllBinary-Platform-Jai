@@ -8,6 +8,7 @@ jsv_JcRemoteFramework: [1] JV;
 jsd_JcRemoteFramework :: () {
 }
 jci_JcRemoteFramework: bool;
+jcf_JcRemoteFramework: bool;
 jdc_JcRemoteFramework: *JDesc;
 jdesc_JcRemoteFramework :: () -> *JDesc {
     if jdc_JcRemoteFramework return jdc_JcRemoteFramework;
@@ -36,9 +37,22 @@ jdisp_JcRemoteFramework :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRemoteFramework :: () -> JV {
+    return JNULL;
+}
 s_JcRemoteFramework_m_jclinit_0 :: () -> JV {
+    if jcf_JcRemoteFramework {
+        jr_init_failed(jdesc_JcRemoteFramework());
+        return JNULL;
+    }
     if !jci_JcRemoteFramework {
         jci_JcRemoteFramework = true;
+        jcb_JcRemoteFramework();
+        if jxp {
+            jcf_JcRemoteFramework = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsd_JcMyCommandsFactory :: () {
     jsv_JcMyCommandsFactory[0] = JNULL;
 }
 jci_JcMyCommandsFactory: bool;
+jcf_JcMyCommandsFactory: bool;
 jdc_JcMyCommandsFactory: *JDesc;
 jdesc_JcMyCommandsFactory :: () -> *JDesc {
     if jdc_JcMyCommandsFactory return jdc_JcMyCommandsFactory;
@@ -45,13 +46,26 @@ jdisp_JcMyCommandsFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMyCommandsFactory_m_jclinit_0 :: () -> JV {
+jcb_JcMyCommandsFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMyCommandsFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMyCommandsFactory[X_JcMyCommandsFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMyCommandsFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyCommandsFactory {
+        jr_init_failed(jdesc_JcMyCommandsFactory());
+        return JNULL;
+    }
     if !jci_JcMyCommandsFactory {
         jci_JcMyCommandsFactory = true;
-        jt1 = s_JcMyCommandsFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMyCommandsFactory[X_JcMyCommandsFactory_f_instance] = jt1;
+        jcb_JcMyCommandsFactory();
+        if jxp {
+            jcf_JcMyCommandsFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

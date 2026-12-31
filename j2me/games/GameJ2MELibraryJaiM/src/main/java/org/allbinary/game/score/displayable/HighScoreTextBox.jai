@@ -18,6 +18,7 @@ jsv_JcHighScoreTextBox: [1] JV;
 jsd_JcHighScoreTextBox :: () {
 }
 jci_JcHighScoreTextBox: bool;
+jcf_JcHighScoreTextBox: bool;
 jdc_JcHighScoreTextBox: *JDesc;
 jdesc_JcHighScoreTextBox :: () -> *JDesc {
     if jdc_JcHighScoreTextBox return jdc_JcHighScoreTextBox;
@@ -61,12 +62,25 @@ jdisp_JcHighScoreTextBox :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHighScoreTextBox_m_jclinit_0 :: () -> JV {
+jcb_JcHighScoreTextBox :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomTextBox_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHighScoreTextBox_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoreTextBox {
+        jr_init_failed(jdesc_JcHighScoreTextBox());
+        return JNULL;
+    }
     if !jci_JcHighScoreTextBox {
         jci_JcHighScoreTextBox = true;
-        jt1 = s_JcCustomTextBox_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHighScoreTextBox();
+        if jxp {
+            jcf_JcHighScoreTextBox = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcGeographicMapCellPositionFactory :: () {
     jsv_JcGeographicMapCellPositionFactory[0] = JNULL;
 }
 jci_JcGeographicMapCellPositionFactory: bool;
+jcf_JcGeographicMapCellPositionFactory: bool;
 jdc_JcGeographicMapCellPositionFactory: *JDesc;
 jdesc_JcGeographicMapCellPositionFactory :: () -> *JDesc {
     if jdc_JcGeographicMapCellPositionFactory return jdc_JcGeographicMapCellPositionFactory;
@@ -40,17 +41,30 @@ jdisp_JcGeographicMapCellPositionFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcGeographicMapCellPositionFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGeographicMapCellPositionFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcGeographicMapCellPositionBaseFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcGeographicMapCellPositionFactory[X_JcGeographicMapCellPositionFactory_f_hashtable] = jt2;
+    return JNULL;
+}
+s_JcGeographicMapCellPositionFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapCellPositionFactory {
+        jr_init_failed(jdesc_JcGeographicMapCellPositionFactory());
+        return JNULL;
+    }
     if !jci_JcGeographicMapCellPositionFactory {
         jci_JcGeographicMapCellPositionFactory = true;
-        jt1 = s_JcGeographicMapCellPositionBaseFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcGeographicMapCellPositionFactory[X_JcGeographicMapCellPositionFactory_f_hashtable] = jt2;
+        jcb_JcGeographicMapCellPositionFactory();
+        if jxp {
+            jcf_JcGeographicMapCellPositionFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

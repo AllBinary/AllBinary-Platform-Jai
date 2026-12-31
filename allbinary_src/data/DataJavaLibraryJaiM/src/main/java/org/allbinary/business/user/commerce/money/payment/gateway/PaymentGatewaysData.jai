@@ -8,6 +8,7 @@ jsd_JcPaymentGatewaysData :: () {
     jsv_JcPaymentGatewaysData[0] = JNULL;
 }
 jci_JcPaymentGatewaysData: bool;
+jcf_JcPaymentGatewaysData: bool;
 jdc_JcPaymentGatewaysData: *JDesc;
 jdesc_JcPaymentGatewaysData :: () -> *JDesc {
     if jdc_JcPaymentGatewaysData return jdc_JcPaymentGatewaysData;
@@ -35,10 +36,23 @@ jdisp_JcPaymentGatewaysData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentGatewaysData :: () -> JV {
+    jsv_JcPaymentGatewaysData[X_JcPaymentGatewaysData_f_NAME] = jr_s("PAYMENTGATEWAYS_NAME");
+    return JNULL;
+}
 s_JcPaymentGatewaysData_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewaysData {
+        jr_init_failed(jdesc_JcPaymentGatewaysData());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewaysData {
         jci_JcPaymentGatewaysData = true;
-        jsv_JcPaymentGatewaysData[X_JcPaymentGatewaysData_f_NAME] = jr_s("PAYMENTGATEWAYS_NAME");
+        jcb_JcPaymentGatewaysData();
+        if jxp {
+            jcf_JcPaymentGatewaysData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

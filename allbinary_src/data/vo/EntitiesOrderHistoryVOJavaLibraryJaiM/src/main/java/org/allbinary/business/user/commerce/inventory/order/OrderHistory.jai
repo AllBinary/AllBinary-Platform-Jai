@@ -51,6 +51,7 @@ jsv_JcOrderHistory: [1] JV;
 jsd_JcOrderHistory :: () {
 }
 jci_JcOrderHistory: bool;
+jcf_JcOrderHistory: bool;
 jdc_JcOrderHistory: *JDesc;
 jdesc_JcOrderHistory :: () -> *JDesc {
     if jdc_JcOrderHistory return jdc_JcOrderHistory;
@@ -153,12 +154,25 @@ jdisp_JcOrderHistory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderHistory_m_jclinit_0 :: () -> JV {
+jcb_JcOrderHistory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOrder_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderHistory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderHistory {
+        jr_init_failed(jdesc_JcOrderHistory());
+        return JNULL;
+    }
     if !jci_JcOrderHistory {
         jci_JcOrderHistory = true;
-        jt1 = s_JcOrder_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOrderHistory();
+        if jxp {
+            jcf_JcOrderHistory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

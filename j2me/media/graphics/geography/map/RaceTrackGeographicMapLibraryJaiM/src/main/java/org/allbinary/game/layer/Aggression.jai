@@ -15,6 +15,7 @@ jsv_JcAggression: [1] JV;
 jsd_JcAggression :: () {
 }
 jci_JcAggression: bool;
+jcf_JcAggression: bool;
 jdc_JcAggression: *JDesc;
 jdesc_JcAggression :: () -> *JDesc {
     if jdc_JcAggression return jdc_JcAggression;
@@ -54,9 +55,22 @@ jdisp_JcAggression :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAggression :: () -> JV {
+    return JNULL;
+}
 s_JcAggression_m_jclinit_0 :: () -> JV {
+    if jcf_JcAggression {
+        jr_init_failed(jdesc_JcAggression());
+        return JNULL;
+    }
     if !jci_JcAggression {
         jci_JcAggression = true;
+        jcb_JcAggression();
+        if jxp {
+            jcf_JcAggression = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

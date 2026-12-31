@@ -32,6 +32,7 @@ jsv_JcOrderHistoryInterface: [1] JV;
 jsd_JcOrderHistoryInterface :: () {
 }
 jci_JcOrderHistoryInterface: bool;
+jcf_JcOrderHistoryInterface: bool;
 jdc_JcOrderHistoryInterface: *JDesc;
 jdesc_JcOrderHistoryInterface :: () -> *JDesc {
     if jdc_JcOrderHistoryInterface return jdc_JcOrderHistoryInterface;
@@ -108,9 +109,22 @@ jdisp_JcOrderHistoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrderHistoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcOrderHistoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderHistoryInterface {
+        jr_init_failed(jdesc_JcOrderHistoryInterface());
+        return JNULL;
+    }
     if !jci_JcOrderHistoryInterface {
         jci_JcOrderHistoryInterface = true;
+        jcb_JcOrderHistoryInterface();
+        if jxp {
+            jcf_JcOrderHistoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcLapWidget: [1] JV;
 jsd_JcLapWidget :: () {
 }
 jci_JcLapWidget: bool;
+jcf_JcLapWidget: bool;
 jdc_JcLapWidget: *JDesc;
 jdesc_JcLapWidget :: () -> *JDesc {
     if jdc_JcLapWidget return jdc_JcLapWidget;
@@ -42,12 +43,25 @@ jdisp_JcLapWidget :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLapWidget_m_jclinit_0 :: () -> JV {
+jcb_JcLapWidget :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLapWidget_m_jclinit_0 :: () -> JV {
+    if jcf_JcLapWidget {
+        jr_init_failed(jdesc_JcLapWidget());
+        return JNULL;
+    }
     if !jci_JcLapWidget {
         jci_JcLapWidget = true;
-        jt1 = s_JcBasicHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLapWidget();
+        if jxp {
+            jcf_JcLapWidget = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

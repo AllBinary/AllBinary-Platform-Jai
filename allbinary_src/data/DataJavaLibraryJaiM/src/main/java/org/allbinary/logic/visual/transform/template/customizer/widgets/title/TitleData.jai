@@ -12,6 +12,7 @@ jsd_JcTitleData :: () {
     jsv_JcTitleData[0] = JNULL;
 }
 jci_JcTitleData: bool;
+jcf_JcTitleData: bool;
 jdc_JcTitleData: *JDesc;
 jdesc_JcTitleData :: () -> *JDesc {
     if jdc_JcTitleData return jdc_JcTitleData;
@@ -43,13 +44,26 @@ jdisp_JcTitleData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTitleData_m_jclinit_0 :: () -> JV {
+jcb_JcTitleData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTitleData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTitleData[X_JcTitleData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTitleData_m_jclinit_0 :: () -> JV {
+    if jcf_JcTitleData {
+        jr_init_failed(jdesc_JcTitleData());
+        return JNULL;
+    }
     if !jci_JcTitleData {
         jci_JcTitleData = true;
-        jt1 = s_JcTitleData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTitleData[X_JcTitleData_f_instance] = jt1;
+        jcb_JcTitleData();
+        if jxp {
+            jcf_JcTitleData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

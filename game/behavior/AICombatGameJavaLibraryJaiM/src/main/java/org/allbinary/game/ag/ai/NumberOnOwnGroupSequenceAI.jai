@@ -8,6 +8,7 @@ jsv_JcNumberOnOwnGroupSequenceAI: [1] JV;
 jsd_JcNumberOnOwnGroupSequenceAI :: () {
 }
 jci_JcNumberOnOwnGroupSequenceAI: bool;
+jcf_JcNumberOnOwnGroupSequenceAI: bool;
 jdc_JcNumberOnOwnGroupSequenceAI: *JDesc;
 jdesc_JcNumberOnOwnGroupSequenceAI :: () -> *JDesc {
     if jdc_JcNumberOnOwnGroupSequenceAI return jdc_JcNumberOnOwnGroupSequenceAI;
@@ -35,12 +36,25 @@ jdisp_JcNumberOnOwnGroupSequenceAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNumberOnOwnGroupSequenceAI_m_jclinit_0 :: () -> JV {
+jcb_JcNumberOnOwnGroupSequenceAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSequenceAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNumberOnOwnGroupSequenceAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcNumberOnOwnGroupSequenceAI {
+        jr_init_failed(jdesc_JcNumberOnOwnGroupSequenceAI());
+        return JNULL;
+    }
     if !jci_JcNumberOnOwnGroupSequenceAI {
         jci_JcNumberOnOwnGroupSequenceAI = true;
-        jt1 = s_JcSequenceAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNumberOnOwnGroupSequenceAI();
+        if jxp {
+            jcf_JcNumberOnOwnGroupSequenceAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

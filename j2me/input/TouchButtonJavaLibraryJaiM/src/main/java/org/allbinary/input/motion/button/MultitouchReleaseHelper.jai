@@ -7,6 +7,7 @@ jsv_JcMultitouchReleaseHelper: [1] JV;
 jsd_JcMultitouchReleaseHelper :: () {
 }
 jci_JcMultitouchReleaseHelper: bool;
+jcf_JcMultitouchReleaseHelper: bool;
 jdc_JcMultitouchReleaseHelper: *JDesc;
 jdesc_JcMultitouchReleaseHelper :: () -> *JDesc {
     if jdc_JcMultitouchReleaseHelper return jdc_JcMultitouchReleaseHelper;
@@ -33,12 +34,25 @@ jdisp_JcMultitouchReleaseHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultitouchReleaseHelper_m_jclinit_0 :: () -> JV {
+jcb_JcMultitouchReleaseHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcReleaseHelper_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultitouchReleaseHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultitouchReleaseHelper {
+        jr_init_failed(jdesc_JcMultitouchReleaseHelper());
+        return JNULL;
+    }
     if !jci_JcMultitouchReleaseHelper {
         jci_JcMultitouchReleaseHelper = true;
-        jt1 = s_JcReleaseHelper_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultitouchReleaseHelper();
+        if jxp {
+            jcf_JcMultitouchReleaseHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

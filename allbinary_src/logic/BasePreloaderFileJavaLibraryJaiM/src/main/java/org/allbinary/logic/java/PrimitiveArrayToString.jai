@@ -6,6 +6,7 @@ jsv_JcPrimitiveArrayToString: [1] JV;
 jsd_JcPrimitiveArrayToString :: () {
 }
 jci_JcPrimitiveArrayToString: bool;
+jcf_JcPrimitiveArrayToString: bool;
 jdc_JcPrimitiveArrayToString: *JDesc;
 jdesc_JcPrimitiveArrayToString :: () -> *JDesc {
     if jdc_JcPrimitiveArrayToString return jdc_JcPrimitiveArrayToString;
@@ -33,9 +34,22 @@ jdisp_JcPrimitiveArrayToString :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPrimitiveArrayToString :: () -> JV {
+    return JNULL;
+}
 s_JcPrimitiveArrayToString_m_jclinit_0 :: () -> JV {
+    if jcf_JcPrimitiveArrayToString {
+        jr_init_failed(jdesc_JcPrimitiveArrayToString());
+        return JNULL;
+    }
     if !jci_JcPrimitiveArrayToString {
         jci_JcPrimitiveArrayToString = true;
+        jcb_JcPrimitiveArrayToString();
+        if jxp {
+            jcf_JcPrimitiveArrayToString = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

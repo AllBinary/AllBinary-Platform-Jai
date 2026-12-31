@@ -9,6 +9,7 @@ jsv_JcTouchScreenType: [1] JV;
 jsd_JcTouchScreenType :: () {
 }
 jci_JcTouchScreenType: bool;
+jcf_JcTouchScreenType: bool;
 jdc_JcTouchScreenType: *JDesc;
 jdesc_JcTouchScreenType :: () -> *JDesc {
     if jdc_JcTouchScreenType return jdc_JcTouchScreenType;
@@ -38,9 +39,22 @@ jdisp_JcTouchScreenType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTouchScreenType :: () -> JV {
+    return JNULL;
+}
 s_JcTouchScreenType_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchScreenType {
+        jr_init_failed(jdesc_JcTouchScreenType());
+        return JNULL;
+    }
     if !jci_JcTouchScreenType {
         jci_JcTouchScreenType = true;
+        jcb_JcTouchScreenType();
+        if jxp {
+            jcf_JcTouchScreenType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

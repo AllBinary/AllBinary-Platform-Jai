@@ -13,6 +13,7 @@ jsd_JcScreenRelationalUtil :: () {
     jsv_JcScreenRelationalUtil[0] = JNULL;
 }
 jci_JcScreenRelationalUtil: bool;
+jcf_JcScreenRelationalUtil: bool;
 jdc_JcScreenRelationalUtil: *JDesc;
 jdesc_JcScreenRelationalUtil :: () -> *JDesc {
     if jdc_JcScreenRelationalUtil return jdc_JcScreenRelationalUtil;
@@ -50,13 +51,26 @@ jdisp_JcScreenRelationalUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScreenRelationalUtil_m_jclinit_0 :: () -> JV {
+jcb_JcScreenRelationalUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScreenRelationalUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcScreenRelationalUtil[X_JcScreenRelationalUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcScreenRelationalUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcScreenRelationalUtil {
+        jr_init_failed(jdesc_JcScreenRelationalUtil());
+        return JNULL;
+    }
     if !jci_JcScreenRelationalUtil {
         jci_JcScreenRelationalUtil = true;
-        jt1 = s_JcScreenRelationalUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcScreenRelationalUtil[X_JcScreenRelationalUtil_f_instance] = jt1;
+        jcb_JcScreenRelationalUtil();
+        if jxp {
+            jcf_JcScreenRelationalUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

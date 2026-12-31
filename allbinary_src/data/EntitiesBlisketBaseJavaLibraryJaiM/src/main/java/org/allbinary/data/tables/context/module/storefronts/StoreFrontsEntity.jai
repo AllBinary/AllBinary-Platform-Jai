@@ -16,6 +16,7 @@ jsv_JcStoreFrontsEntity: [1] JV;
 jsd_JcStoreFrontsEntity :: () {
 }
 jci_JcStoreFrontsEntity: bool;
+jcf_JcStoreFrontsEntity: bool;
 jdc_JcStoreFrontsEntity: *JDesc;
 jdesc_JcStoreFrontsEntity :: () -> *JDesc {
     if jdc_JcStoreFrontsEntity return jdc_JcStoreFrontsEntity;
@@ -62,12 +63,25 @@ jdisp_JcStoreFrontsEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontsEntity_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontsEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreFrontsEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontsEntity {
+        jr_init_failed(jdesc_JcStoreFrontsEntity());
+        return JNULL;
+    }
     if !jci_JcStoreFrontsEntity {
         jci_JcStoreFrontsEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreFrontsEntity();
+        if jxp {
+            jcf_JcStoreFrontsEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

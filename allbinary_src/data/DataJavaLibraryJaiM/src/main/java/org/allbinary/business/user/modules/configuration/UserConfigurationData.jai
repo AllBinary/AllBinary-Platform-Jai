@@ -12,6 +12,7 @@ jsd_JcUserConfigurationData :: () {
     jsv_JcUserConfigurationData[2] = JNULL;
 }
 jci_JcUserConfigurationData: bool;
+jcf_JcUserConfigurationData: bool;
 jdc_JcUserConfigurationData: *JDesc;
 jdesc_JcUserConfigurationData :: () -> *JDesc {
     if jdc_JcUserConfigurationData return jdc_JcUserConfigurationData;
@@ -39,21 +40,34 @@ jdisp_JcUserConfigurationData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUserConfigurationData_m_jclinit_0 :: () -> JV {
+jcb_JcUserConfigurationData :: () -> JV {
     jt1, jt2: JV;
+    jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_NAME] = jr_s("USER_CONFIGURATION_NAME");
+    jt1 = s_JcCommonDataFileStrings_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__UNCRYPTED__EXTENSION);
+    if jxp return JNULL;
+    jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_UNCRYPTED__EXTENSION] = jt2;
+    jt1 = s_JcCommonDataFileStrings_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__ENCRYPTED__EXTENSION);
+    if jxp return JNULL;
+    jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_ENCRYPTED__EXTENSION] = jt2;
+    return JNULL;
+}
+s_JcUserConfigurationData_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserConfigurationData {
+        jr_init_failed(jdesc_JcUserConfigurationData());
+        return JNULL;
+    }
     if !jci_JcUserConfigurationData {
         jci_JcUserConfigurationData = true;
-        jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_NAME] = jr_s("USER_CONFIGURATION_NAME");
-        jt1 = s_JcCommonDataFileStrings_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__UNCRYPTED__EXTENSION);
-        if jxp return JNULL;
-        jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_UNCRYPTED__EXTENSION] = jt2;
-        jt1 = s_JcCommonDataFileStrings_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__ENCRYPTED__EXTENSION);
-        if jxp return JNULL;
-        jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_ENCRYPTED__EXTENSION] = jt2;
+        jcb_JcUserConfigurationData();
+        if jxp {
+            jcf_JcUserConfigurationData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

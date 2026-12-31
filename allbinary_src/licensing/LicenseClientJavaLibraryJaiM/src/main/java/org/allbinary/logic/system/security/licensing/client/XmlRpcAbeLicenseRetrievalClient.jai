@@ -8,6 +8,7 @@ jsv_JcXmlRpcAbeLicenseRetrievalClient: [1] JV;
 jsd_JcXmlRpcAbeLicenseRetrievalClient :: () {
 }
 jci_JcXmlRpcAbeLicenseRetrievalClient: bool;
+jcf_JcXmlRpcAbeLicenseRetrievalClient: bool;
 jdc_JcXmlRpcAbeLicenseRetrievalClient: *JDesc;
 jdesc_JcXmlRpcAbeLicenseRetrievalClient :: () -> *JDesc {
     if jdc_JcXmlRpcAbeLicenseRetrievalClient return jdc_JcXmlRpcAbeLicenseRetrievalClient;
@@ -35,12 +36,25 @@ jdisp_JcXmlRpcAbeLicenseRetrievalClient :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXmlRpcAbeLicenseRetrievalClient_m_jclinit_0 :: () -> JV {
+jcb_JcXmlRpcAbeLicenseRetrievalClient :: () -> JV {
     jt1: JV;
+    jt1 = s_JcXmlRpcAbeClient_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcXmlRpcAbeLicenseRetrievalClient_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlRpcAbeLicenseRetrievalClient {
+        jr_init_failed(jdesc_JcXmlRpcAbeLicenseRetrievalClient());
+        return JNULL;
+    }
     if !jci_JcXmlRpcAbeLicenseRetrievalClient {
         jci_JcXmlRpcAbeLicenseRetrievalClient = true;
-        jt1 = s_JcXmlRpcAbeClient_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcXmlRpcAbeLicenseRetrievalClient();
+        if jxp {
+            jcf_JcXmlRpcAbeLicenseRetrievalClient = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcDefaultListModelHelper: [1] JV;
 jsd_JcDefaultListModelHelper :: () {
 }
 jci_JcDefaultListModelHelper: bool;
+jcf_JcDefaultListModelHelper: bool;
 jdc_JcDefaultListModelHelper: *JDesc;
 jdesc_JcDefaultListModelHelper :: () -> *JDesc {
     if jdc_JcDefaultListModelHelper return jdc_JcDefaultListModelHelper;
@@ -49,9 +50,22 @@ jdisp_JcDefaultListModelHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDefaultListModelHelper :: () -> JV {
+    return JNULL;
+}
 s_JcDefaultListModelHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcDefaultListModelHelper {
+        jr_init_failed(jdesc_JcDefaultListModelHelper());
+        return JNULL;
+    }
     if !jci_JcDefaultListModelHelper {
         jci_JcDefaultListModelHelper = true;
+        jcb_JcDefaultListModelHelper();
+        if jxp {
+            jcf_JcDefaultListModelHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

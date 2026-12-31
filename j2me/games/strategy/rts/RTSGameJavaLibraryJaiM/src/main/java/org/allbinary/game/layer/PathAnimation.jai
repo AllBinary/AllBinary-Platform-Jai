@@ -16,6 +16,7 @@ jsv_JcPathAnimation: [1] JV;
 jsd_JcPathAnimation :: () {
 }
 jci_JcPathAnimation: bool;
+jcf_JcPathAnimation: bool;
 jdc_JcPathAnimation: *JDesc;
 jdesc_JcPathAnimation :: () -> *JDesc {
     if jdc_JcPathAnimation return jdc_JcPathAnimation;
@@ -53,12 +54,25 @@ jdisp_JcPathAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPathAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcPathAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPathAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathAnimation {
+        jr_init_failed(jdesc_JcPathAnimation());
+        return JNULL;
+    }
     if !jci_JcPathAnimation {
         jci_JcPathAnimation = true;
-        jt1 = s_JcAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPathAnimation();
+        if jxp {
+            jcf_JcPathAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

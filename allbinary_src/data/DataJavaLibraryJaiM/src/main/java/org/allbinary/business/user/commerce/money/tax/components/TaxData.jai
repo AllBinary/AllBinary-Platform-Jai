@@ -10,6 +10,7 @@ jsd_JcTaxData :: () {
     jsv_JcTaxData[1] = JNULL;
 }
 jci_JcTaxData: bool;
+jcf_JcTaxData: bool;
 jdc_JcTaxData: *JDesc;
 jdesc_JcTaxData :: () -> *JDesc {
     if jdc_JcTaxData return jdc_JcTaxData;
@@ -37,11 +38,24 @@ jdisp_JcTaxData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTaxData :: () -> JV {
+    jsv_JcTaxData[X_JcTaxData_f_NAME] = jr_s("TAX_NAME");
+    jsv_JcTaxData[X_JcTaxData_f_RATE] = jr_s("TAX_RATE");
+    return JNULL;
+}
 s_JcTaxData_m_jclinit_0 :: () -> JV {
+    if jcf_JcTaxData {
+        jr_init_failed(jdesc_JcTaxData());
+        return JNULL;
+    }
     if !jci_JcTaxData {
         jci_JcTaxData = true;
-        jsv_JcTaxData[X_JcTaxData_f_NAME] = jr_s("TAX_NAME");
-        jsv_JcTaxData[X_JcTaxData_f_RATE] = jr_s("TAX_RATE");
+        jcb_JcTaxData();
+        if jxp {
+            jcf_JcTaxData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcNullWaitGameRunnable :: () {
     jsv_JcNullWaitGameRunnable[0] = JNULL;
 }
 jci_JcNullWaitGameRunnable: bool;
+jcf_JcNullWaitGameRunnable: bool;
 jdc_JcNullWaitGameRunnable: *JDesc;
 jdesc_JcNullWaitGameRunnable :: () -> *JDesc {
     if jdc_JcNullWaitGameRunnable return jdc_JcNullWaitGameRunnable;
@@ -35,15 +36,28 @@ jdisp_JcNullWaitGameRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullWaitGameRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcNullWaitGameRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullWaitGameRunnable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullWaitGameRunnable[X_JcNullWaitGameRunnable_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNullWaitGameRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullWaitGameRunnable {
+        jr_init_failed(jdesc_JcNullWaitGameRunnable());
+        return JNULL;
+    }
     if !jci_JcNullWaitGameRunnable {
         jci_JcNullWaitGameRunnable = true;
-        jt1 = s_JcGameRunnable_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullWaitGameRunnable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullWaitGameRunnable[X_JcNullWaitGameRunnable_f_instance] = jt1;
+        jcb_JcNullWaitGameRunnable();
+        if jxp {
+            jcf_JcNullWaitGameRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

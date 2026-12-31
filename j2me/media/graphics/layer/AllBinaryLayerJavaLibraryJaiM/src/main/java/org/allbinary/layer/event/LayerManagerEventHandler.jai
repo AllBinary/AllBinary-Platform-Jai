@@ -17,6 +17,7 @@ jsd_JcLayerManagerEventHandler :: () {
     jsv_JcLayerManagerEventHandler[0] = JNULL;
 }
 jci_JcLayerManagerEventHandler: bool;
+jcf_JcLayerManagerEventHandler: bool;
 jdc_JcLayerManagerEventHandler: *JDesc;
 jdesc_JcLayerManagerEventHandler :: () -> *JDesc {
     if jdc_JcLayerManagerEventHandler return jdc_JcLayerManagerEventHandler;
@@ -59,15 +60,28 @@ jdisp_JcLayerManagerEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerManagerEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcLayerManagerEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcLayerManagerEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLayerManagerEventHandler[X_JcLayerManagerEventHandler_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLayerManagerEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerManagerEventHandler {
+        jr_init_failed(jdesc_JcLayerManagerEventHandler());
+        return JNULL;
+    }
     if !jci_JcLayerManagerEventHandler {
         jci_JcLayerManagerEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcLayerManagerEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLayerManagerEventHandler[X_JcLayerManagerEventHandler_f_instance] = jt1;
+        jcb_JcLayerManagerEventHandler();
+        if jxp {
+            jcf_JcLayerManagerEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -215,6 +229,8 @@ i_JcLayerManagerEventHandler_m_jm__fireDeleteEvent_1 :: (jthis: JV, a1: JV) -> J
     jb1: bool;
     jex2: JV;
     jex4: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__list);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__size_0, JV.[]);

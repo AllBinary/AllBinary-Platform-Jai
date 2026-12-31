@@ -43,6 +43,7 @@ jsv_JcDiveAndDirectionalTrackingAI: [1] JV;
 jsd_JcDiveAndDirectionalTrackingAI :: () {
 }
 jci_JcDiveAndDirectionalTrackingAI: bool;
+jcf_JcDiveAndDirectionalTrackingAI: bool;
 jdc_JcDiveAndDirectionalTrackingAI: *JDesc;
 jdesc_JcDiveAndDirectionalTrackingAI :: () -> *JDesc {
     if jdc_JcDiveAndDirectionalTrackingAI return jdc_JcDiveAndDirectionalTrackingAI;
@@ -127,12 +128,25 @@ jdisp_JcDiveAndDirectionalTrackingAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDiveAndDirectionalTrackingAI_m_jclinit_0 :: () -> JV {
+jcb_JcDiveAndDirectionalTrackingAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDiveAndDirectionalTrackingAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcDiveAndDirectionalTrackingAI {
+        jr_init_failed(jdesc_JcDiveAndDirectionalTrackingAI());
+        return JNULL;
+    }
     if !jci_JcDiveAndDirectionalTrackingAI {
         jci_JcDiveAndDirectionalTrackingAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDiveAndDirectionalTrackingAI();
+        if jxp {
+            jcf_JcDiveAndDirectionalTrackingAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -865,6 +879,10 @@ i_JcDiveAndDirectionalTrackingAI_m_jm__onDestroyed_1 :: (jthis: JV, a1: JV) -> J
         jt1 = s_JcDestroyedEventHandler_m_jm__getInstance_0();
         if jxp return JNULL;
         jt2 = jr_send(jt1, Z_jm__removeListener_1, JV.[jthis]);
+        if jxp return JNULL;
+        jt1 = jr_getf(jthis, Q_f__list);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__clear_0, JV.[]);
         if jxp return JNULL;
     }
     return JNULL;

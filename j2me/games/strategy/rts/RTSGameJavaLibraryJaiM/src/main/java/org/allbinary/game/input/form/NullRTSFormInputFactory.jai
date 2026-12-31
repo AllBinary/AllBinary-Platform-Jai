@@ -8,6 +8,7 @@ jsd_JcNullRTSFormInputFactory :: () {
     jsv_JcNullRTSFormInputFactory[0] = JNULL;
 }
 jci_JcNullRTSFormInputFactory: bool;
+jcf_JcNullRTSFormInputFactory: bool;
 jdc_JcNullRTSFormInputFactory: *JDesc;
 jdesc_JcNullRTSFormInputFactory :: () -> *JDesc {
     if jdc_JcNullRTSFormInputFactory return jdc_JcNullRTSFormInputFactory;
@@ -35,17 +36,30 @@ jdisp_JcNullRTSFormInputFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullRTSFormInputFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNullRTSFormInputFactory :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcBasicGroupFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NONE__ARRAY);
+    if jxp return JNULL;
+    jt3 = s_JcRTSFormInput_m_jnew_1(jt2);
+    if jxp return JNULL;
+    jsv_JcNullRTSFormInputFactory[X_JcNullRTSFormInputFactory_f_SINGLETON] = jt3;
+    return JNULL;
+}
+s_JcNullRTSFormInputFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullRTSFormInputFactory {
+        jr_init_failed(jdesc_JcNullRTSFormInputFactory());
+        return JNULL;
+    }
     if !jci_JcNullRTSFormInputFactory {
         jci_JcNullRTSFormInputFactory = true;
-        jt1 = s_JcBasicGroupFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NONE__ARRAY);
-        if jxp return JNULL;
-        jt3 = s_JcRTSFormInput_m_jnew_1(jt2);
-        if jxp return JNULL;
-        jsv_JcNullRTSFormInputFactory[X_JcNullRTSFormInputFactory_f_SINGLETON] = jt3;
+        jcb_JcNullRTSFormInputFactory();
+        if jxp {
+            jcf_JcNullRTSFormInputFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcEditThemeValidationView: [1] JV;
 jsd_JcEditThemeValidationView :: () {
 }
 jci_JcEditThemeValidationView: bool;
+jcf_JcEditThemeValidationView: bool;
 jdc_JcEditThemeValidationView: *JDesc;
 jdesc_JcEditThemeValidationView :: () -> *JDesc {
     if jdc_JcEditThemeValidationView return jdc_JcEditThemeValidationView;
@@ -48,12 +49,25 @@ jdisp_JcEditThemeValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEditThemeValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcEditThemeValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcThemeCustomizerView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEditThemeValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcEditThemeValidationView {
+        jr_init_failed(jdesc_JcEditThemeValidationView());
+        return JNULL;
+    }
     if !jci_JcEditThemeValidationView {
         jci_JcEditThemeValidationView = true;
-        jt1 = s_JcThemeCustomizerView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEditThemeValidationView();
+        if jxp {
+            jcf_JcEditThemeValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcGameCanvasNonBotPaintable: [1] JV;
 jsd_JcGameCanvasNonBotPaintable :: () {
 }
 jci_JcGameCanvasNonBotPaintable: bool;
+jcf_JcGameCanvasNonBotPaintable: bool;
 jdc_JcGameCanvasNonBotPaintable: *JDesc;
 jdesc_JcGameCanvasNonBotPaintable :: () -> *JDesc {
     if jdc_JcGameCanvasNonBotPaintable return jdc_JcGameCanvasNonBotPaintable;
@@ -35,12 +36,25 @@ jdisp_JcGameCanvasNonBotPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameCanvasNonBotPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcGameCanvasNonBotPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameCanvasNonBotPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameCanvasNonBotPaintable {
+        jr_init_failed(jdesc_JcGameCanvasNonBotPaintable());
+        return JNULL;
+    }
     if !jci_JcGameCanvasNonBotPaintable {
         jci_JcGameCanvasNonBotPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameCanvasNonBotPaintable();
+        if jxp {
+            jcf_JcGameCanvasNonBotPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

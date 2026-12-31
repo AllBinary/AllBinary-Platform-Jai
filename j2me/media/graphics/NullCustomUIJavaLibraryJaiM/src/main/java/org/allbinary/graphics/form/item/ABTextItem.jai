@@ -13,6 +13,7 @@ jsv_JcABTextItem: [1] JV;
 jsd_JcABTextItem :: () {
 }
 jci_JcABTextItem: bool;
+jcf_JcABTextItem: bool;
 jdc_JcABTextItem: *JDesc;
 jdesc_JcABTextItem :: () -> *JDesc {
     if jdc_JcABTextItem return jdc_JcABTextItem;
@@ -52,12 +53,25 @@ jdisp_JcABTextItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABTextItem_m_jclinit_0 :: () -> JV {
+jcb_JcABTextItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryCustomCustomItem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcABTextItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcABTextItem {
+        jr_init_failed(jdesc_JcABTextItem());
+        return JNULL;
+    }
     if !jci_JcABTextItem {
         jci_JcABTextItem = true;
-        jt1 = s_JcAllBinaryCustomCustomItem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcABTextItem();
+        if jxp {
+            jcf_JcABTextItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

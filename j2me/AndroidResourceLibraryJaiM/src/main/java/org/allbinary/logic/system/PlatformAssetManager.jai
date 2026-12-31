@@ -9,6 +9,7 @@ jsd_JcPlatformAssetManager :: () {
     jsv_JcPlatformAssetManager[0] = JNULL;
 }
 jci_JcPlatformAssetManager: bool;
+jcf_JcPlatformAssetManager: bool;
 jdc_JcPlatformAssetManager: *JDesc;
 jdesc_JcPlatformAssetManager :: () -> *JDesc {
     if jdc_JcPlatformAssetManager return jdc_JcPlatformAssetManager;
@@ -38,13 +39,26 @@ jdisp_JcPlatformAssetManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlatformAssetManager_m_jclinit_0 :: () -> JV {
+jcb_JcPlatformAssetManager :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlatformAssetManager_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPlatformAssetManager[X_JcPlatformAssetManager_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPlatformAssetManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlatformAssetManager {
+        jr_init_failed(jdesc_JcPlatformAssetManager());
+        return JNULL;
+    }
     if !jci_JcPlatformAssetManager {
         jci_JcPlatformAssetManager = true;
-        jt1 = s_JcPlatformAssetManager_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPlatformAssetManager[X_JcPlatformAssetManager_f_instance] = jt1;
+        jcb_JcPlatformAssetManager();
+        if jxp {
+            jcf_JcPlatformAssetManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

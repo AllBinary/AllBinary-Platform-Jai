@@ -11,6 +11,7 @@ jsd_JcRaceGameStateFactory :: () {
     jsv_JcRaceGameStateFactory[0] = JNULL;
 }
 jci_JcRaceGameStateFactory: bool;
+jcf_JcRaceGameStateFactory: bool;
 jdc_JcRaceGameStateFactory: *JDesc;
 jdesc_JcRaceGameStateFactory :: () -> *JDesc {
     if jdc_JcRaceGameStateFactory return jdc_JcRaceGameStateFactory;
@@ -41,15 +42,28 @@ jdisp_JcRaceGameStateFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRaceGameStateFactory_m_jclinit_0 :: () -> JV {
+jcb_JcRaceGameStateFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcRaceGameStateFactory[X_JcRaceGameStateFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcRaceGameStateFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceGameStateFactory {
+        jr_init_failed(jdesc_JcRaceGameStateFactory());
+        return JNULL;
+    }
     if !jci_JcRaceGameStateFactory {
         jci_JcRaceGameStateFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcRaceGameStateFactory[X_JcRaceGameStateFactory_f_instance] = jt2;
+        jcb_JcRaceGameStateFactory();
+        if jxp {
+            jcf_JcRaceGameStateFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcPoints30kPickedUpLayerInterfaceFactory :: () {
     jsv_JcPoints30kPickedUpLayerInterfaceFactory[0] = JNULL;
 }
 jci_JcPoints30kPickedUpLayerInterfaceFactory: bool;
+jcf_JcPoints30kPickedUpLayerInterfaceFactory: bool;
 jdc_JcPoints30kPickedUpLayerInterfaceFactory: *JDesc;
 jdesc_JcPoints30kPickedUpLayerInterfaceFactory :: () -> *JDesc {
     if jdc_JcPoints30kPickedUpLayerInterfaceFactory return jdc_JcPoints30kPickedUpLayerInterfaceFactory;
@@ -44,16 +45,29 @@ jdisp_JcPoints30kPickedUpLayerInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
-s_JcPoints30kPickedUpLayerInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPoints30kPickedUpLayerInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPickedUpLayerInterfaceFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jss_JcCountedPickedUpLayerInterfaceFactory();
+    if jxp return JNULL;
+    jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
+    jsv_JcPoints30kPickedUpLayerInterfaceFactory[X_JcPoints30kPickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface] = jt1;
+    return JNULL;
+}
+s_JcPoints30kPickedUpLayerInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPoints30kPickedUpLayerInterfaceFactory {
+        jr_init_failed(jdesc_JcPoints30kPickedUpLayerInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcPoints30kPickedUpLayerInterfaceFactory {
         jci_JcPoints30kPickedUpLayerInterfaceFactory = true;
-        jt1 = s_JcPickedUpLayerInterfaceFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jss_JcCountedPickedUpLayerInterfaceFactory();
-        if jxp return JNULL;
-        jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
-        jsv_JcPoints30kPickedUpLayerInterfaceFactory[X_JcPoints30kPickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface] = jt1;
+        jcb_JcPoints30kPickedUpLayerInterfaceFactory();
+        if jxp {
+            jcf_JcPoints30kPickedUpLayerInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

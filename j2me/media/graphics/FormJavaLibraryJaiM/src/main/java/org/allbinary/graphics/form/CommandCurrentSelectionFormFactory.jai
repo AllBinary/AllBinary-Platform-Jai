@@ -6,6 +6,7 @@ jsv_JcCommandCurrentSelectionFormFactory: [1] JV;
 jsd_JcCommandCurrentSelectionFormFactory :: () {
 }
 jci_JcCommandCurrentSelectionFormFactory: bool;
+jcf_JcCommandCurrentSelectionFormFactory: bool;
 jdc_JcCommandCurrentSelectionFormFactory: *JDesc;
 jdesc_JcCommandCurrentSelectionFormFactory :: () -> *JDesc {
     if jdc_JcCommandCurrentSelectionFormFactory return jdc_JcCommandCurrentSelectionFormFactory;
@@ -33,9 +34,22 @@ jdisp_JcCommandCurrentSelectionFormFactory :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCommandCurrentSelectionFormFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCommandCurrentSelectionFormFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommandCurrentSelectionFormFactory {
+        jr_init_failed(jdesc_JcCommandCurrentSelectionFormFactory());
+        return JNULL;
+    }
     if !jci_JcCommandCurrentSelectionFormFactory {
         jci_JcCommandCurrentSelectionFormFactory = true;
+        jcb_JcCommandCurrentSelectionFormFactory();
+        if jxp {
+            jcf_JcCommandCurrentSelectionFormFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

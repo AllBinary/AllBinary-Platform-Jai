@@ -11,6 +11,7 @@ jsd_JcThirdPartyMessageFactory :: () {
     jsv_JcThirdPartyMessageFactory[0] = JNULL;
 }
 jci_JcThirdPartyMessageFactory: bool;
+jcf_JcThirdPartyMessageFactory: bool;
 jdc_JcThirdPartyMessageFactory: *JDesc;
 jdesc_JcThirdPartyMessageFactory :: () -> *JDesc {
     if jdc_JcThirdPartyMessageFactory return jdc_JcThirdPartyMessageFactory;
@@ -41,13 +42,26 @@ jdisp_JcThirdPartyMessageFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcThirdPartyMessageFactory_m_jclinit_0 :: () -> JV {
+jcb_JcThirdPartyMessageFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcThirdPartyMessageFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcThirdPartyMessageFactory[X_JcThirdPartyMessageFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcThirdPartyMessageFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcThirdPartyMessageFactory {
+        jr_init_failed(jdesc_JcThirdPartyMessageFactory());
+        return JNULL;
+    }
     if !jci_JcThirdPartyMessageFactory {
         jci_JcThirdPartyMessageFactory = true;
-        jt1 = s_JcThirdPartyMessageFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcThirdPartyMessageFactory[X_JcThirdPartyMessageFactory_f_instance] = jt1;
+        jcb_JcThirdPartyMessageFactory();
+        if jxp {
+            jcf_JcThirdPartyMessageFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

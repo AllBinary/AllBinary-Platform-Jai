@@ -18,6 +18,7 @@ jsv_JcBasicUserRole: [1] JV;
 jsd_JcBasicUserRole :: () {
 }
 jci_JcBasicUserRole: bool;
+jcf_JcBasicUserRole: bool;
 jdc_JcBasicUserRole: *JDesc;
 jdesc_JcBasicUserRole :: () -> *JDesc {
     if jdc_JcBasicUserRole return jdc_JcBasicUserRole;
@@ -62,9 +63,22 @@ jdisp_JcBasicUserRole :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicUserRole :: () -> JV {
+    return JNULL;
+}
 s_JcBasicUserRole_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicUserRole {
+        jr_init_failed(jdesc_JcBasicUserRole());
+        return JNULL;
+    }
     if !jci_JcBasicUserRole {
         jci_JcBasicUserRole = true;
+        jcb_JcBasicUserRole();
+        if jxp {
+            jcf_JcBasicUserRole = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

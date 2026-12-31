@@ -6,6 +6,7 @@ jsv_JcContextConfigurationPathUtil: [1] JV;
 jsd_JcContextConfigurationPathUtil :: () {
 }
 jci_JcContextConfigurationPathUtil: bool;
+jcf_JcContextConfigurationPathUtil: bool;
 jdc_JcContextConfigurationPathUtil: *JDesc;
 jdesc_JcContextConfigurationPathUtil :: () -> *JDesc {
     if jdc_JcContextConfigurationPathUtil return jdc_JcContextConfigurationPathUtil;
@@ -33,9 +34,22 @@ jdisp_JcContextConfigurationPathUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcContextConfigurationPathUtil :: () -> JV {
+    return JNULL;
+}
 s_JcContextConfigurationPathUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcContextConfigurationPathUtil {
+        jr_init_failed(jdesc_JcContextConfigurationPathUtil());
+        return JNULL;
+    }
     if !jci_JcContextConfigurationPathUtil {
         jci_JcContextConfigurationPathUtil = true;
+        jcb_JcContextConfigurationPathUtil();
+        if jxp {
+            jcf_JcContextConfigurationPathUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

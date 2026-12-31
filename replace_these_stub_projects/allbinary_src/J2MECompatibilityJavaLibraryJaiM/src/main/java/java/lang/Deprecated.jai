@@ -6,6 +6,7 @@ jsv_JcDeprecated: [1] JV;
 jsd_JcDeprecated :: () {
 }
 jci_JcDeprecated: bool;
+jcf_JcDeprecated: bool;
 jdc_JcDeprecated: *JDesc;
 jdesc_JcDeprecated :: () -> *JDesc {
     if jdc_JcDeprecated return jdc_JcDeprecated;
@@ -33,9 +34,22 @@ jdisp_JcDeprecated :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDeprecated :: () -> JV {
+    return JNULL;
+}
 s_JcDeprecated_m_jclinit_0 :: () -> JV {
+    if jcf_JcDeprecated {
+        jr_init_failed(jdesc_JcDeprecated());
+        return JNULL;
+    }
     if !jci_JcDeprecated {
         jci_JcDeprecated = true;
+        jcb_JcDeprecated();
+        if jxp {
+            jcf_JcDeprecated = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

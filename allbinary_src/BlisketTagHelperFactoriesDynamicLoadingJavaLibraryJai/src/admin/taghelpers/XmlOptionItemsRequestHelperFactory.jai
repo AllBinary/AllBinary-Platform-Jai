@@ -11,6 +11,7 @@ jsd_JcXmlOptionItemsRequestHelperFactory :: () {
     jsv_JcXmlOptionItemsRequestHelperFactory[1] = JNULL;
 }
 jci_JcXmlOptionItemsRequestHelperFactory: bool;
+jcf_JcXmlOptionItemsRequestHelperFactory: bool;
 jdc_JcXmlOptionItemsRequestHelperFactory: *JDesc;
 jdesc_JcXmlOptionItemsRequestHelperFactory :: () -> *JDesc {
     if jdc_JcXmlOptionItemsRequestHelperFactory return jdc_JcXmlOptionItemsRequestHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcXmlOptionItemsRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcXmlOptionItemsRequestHelperFactory :: () -> JV {
+    jsv_JcXmlOptionItemsRequestHelperFactory[X_JcXmlOptionItemsRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.XmlOptionItemsRequestHelper");
+    jsv_JcXmlOptionItemsRequestHelperFactory[X_JcXmlOptionItemsRequestHelperFactory_f_FACTORYNAME] = jr_s("XmlOptionHelperFactory");
+    return JNULL;
+}
 s_JcXmlOptionItemsRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlOptionItemsRequestHelperFactory {
+        jr_init_failed(jdesc_JcXmlOptionItemsRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcXmlOptionItemsRequestHelperFactory {
         jci_JcXmlOptionItemsRequestHelperFactory = true;
-        jsv_JcXmlOptionItemsRequestHelperFactory[X_JcXmlOptionItemsRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.XmlOptionItemsRequestHelper");
-        jsv_JcXmlOptionItemsRequestHelperFactory[X_JcXmlOptionItemsRequestHelperFactory_f_FACTORYNAME] = jr_s("XmlOptionHelperFactory");
+        jcb_JcXmlOptionItemsRequestHelperFactory();
+        if jxp {
+            jcf_JcXmlOptionItemsRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

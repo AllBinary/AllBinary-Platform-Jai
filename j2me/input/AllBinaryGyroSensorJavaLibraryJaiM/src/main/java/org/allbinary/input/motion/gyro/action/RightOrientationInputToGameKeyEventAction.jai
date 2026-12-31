@@ -8,6 +8,7 @@ jsd_JcRightOrientationInputToGameKeyEventAction :: () {
     jsv_JcRightOrientationInputToGameKeyEventAction[0] = JNULL;
 }
 jci_JcRightOrientationInputToGameKeyEventAction: bool;
+jcf_JcRightOrientationInputToGameKeyEventAction: bool;
 jdc_JcRightOrientationInputToGameKeyEventAction: *JDesc;
 jdesc_JcRightOrientationInputToGameKeyEventAction :: () -> *JDesc {
     if jdc_JcRightOrientationInputToGameKeyEventAction return jdc_JcRightOrientationInputToGameKeyEventAction;
@@ -35,17 +36,30 @@ jdisp_JcRightOrientationInputToGameKeyEventAction :: (s: s32, jthis: JV, a: [] J
     }
     return jr_no_method(jthis, s);
 }
-s_JcRightOrientationInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+jcb_JcRightOrientationInputToGameKeyEventAction :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcRightOrientationInputToGameKeyEventAction[X_JcRightOrientationInputToGameKeyEventAction_f_instance] = jt2;
+    return JNULL;
+}
+s_JcRightOrientationInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcRightOrientationInputToGameKeyEventAction {
+        jr_init_failed(jdesc_JcRightOrientationInputToGameKeyEventAction());
+        return JNULL;
+    }
     if !jci_JcRightOrientationInputToGameKeyEventAction {
         jci_JcRightOrientationInputToGameKeyEventAction = true;
-        jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcRightOrientationInputToGameKeyEventAction[X_JcRightOrientationInputToGameKeyEventAction_f_instance] = jt2;
+        jcb_JcRightOrientationInputToGameKeyEventAction();
+        if jxp {
+            jcf_JcRightOrientationInputToGameKeyEventAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

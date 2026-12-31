@@ -12,6 +12,7 @@ jsd_JcCheatGameInputProcessor :: () {
     jsv_JcCheatGameInputProcessor[0] = JNULL;
 }
 jci_JcCheatGameInputProcessor: bool;
+jcf_JcCheatGameInputProcessor: bool;
 jdc_JcCheatGameInputProcessor: *JDesc;
 jdesc_JcCheatGameInputProcessor :: () -> *JDesc {
     if jdc_JcCheatGameInputProcessor return jdc_JcCheatGameInputProcessor;
@@ -41,16 +42,29 @@ jdisp_JcCheatGameInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCheatGameInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcCheatGameInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerGameInput_m_jclinit_0();
+    if jxp return JNULL;
+    jss_JcSpecialGameInputFactory();
+    if jxp return JNULL;
+    jt1 = jsv_JcSpecialGameInputFactory[X_JcSpecialGameInputFactory_f_NO__SPECIAL__GAME__INPUT];
+    jsv_JcCheatGameInputProcessor[X_JcCheatGameInputProcessor_f_inputProcessor] = jt1;
+    return JNULL;
+}
+s_JcCheatGameInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcCheatGameInputProcessor {
+        jr_init_failed(jdesc_JcCheatGameInputProcessor());
+        return JNULL;
+    }
     if !jci_JcCheatGameInputProcessor {
         jci_JcCheatGameInputProcessor = true;
-        jt1 = s_JcPlayerGameInput_m_jclinit_0();
-        if jxp return JNULL;
-        jss_JcSpecialGameInputFactory();
-        if jxp return JNULL;
-        jt1 = jsv_JcSpecialGameInputFactory[X_JcSpecialGameInputFactory_f_NO__SPECIAL__GAME__INPUT];
-        jsv_JcCheatGameInputProcessor[X_JcCheatGameInputProcessor_f_inputProcessor] = jt1;
+        jcb_JcCheatGameInputProcessor();
+        if jxp {
+            jcf_JcCheatGameInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -98,6 +112,8 @@ i_JcCheatGameInputProcessor_m_jm__update_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jb1: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__gameCanvas);
         if jxp break jty1;

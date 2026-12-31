@@ -12,6 +12,7 @@ jsv_JcScoreComparator: [1] JV;
 jsd_JcScoreComparator :: () {
 }
 jci_JcScoreComparator: bool;
+jcf_JcScoreComparator: bool;
 jdc_JcScoreComparator: *JDesc;
 jdesc_JcScoreComparator :: () -> *JDesc {
     if jdc_JcScoreComparator return jdc_JcScoreComparator;
@@ -47,9 +48,22 @@ jdisp_JcScoreComparator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcScoreComparator :: () -> JV {
+    return JNULL;
+}
 s_JcScoreComparator_m_jclinit_0 :: () -> JV {
+    if jcf_JcScoreComparator {
+        jr_init_failed(jdesc_JcScoreComparator());
+        return JNULL;
+    }
     if !jci_JcScoreComparator {
         jci_JcScoreComparator = true;
+        jcb_JcScoreComparator();
+        if jxp {
+            jcf_JcScoreComparator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

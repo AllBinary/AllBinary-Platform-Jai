@@ -12,6 +12,7 @@ jsv_JcBasicTransformer: [1] JV;
 jsd_JcBasicTransformer :: () {
 }
 jci_JcBasicTransformer: bool;
+jcf_JcBasicTransformer: bool;
 jdc_JcBasicTransformer: *JDesc;
 jdesc_JcBasicTransformer :: () -> *JDesc {
     if jdc_JcBasicTransformer return jdc_JcBasicTransformer;
@@ -45,12 +46,25 @@ jdisp_JcBasicTransformer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicTransformer_m_jclinit_0 :: () -> JV {
+jcb_JcBasicTransformer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbTransformer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicTransformer_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTransformer {
+        jr_init_failed(jdesc_JcBasicTransformer());
+        return JNULL;
+    }
     if !jci_JcBasicTransformer {
         jci_JcBasicTransformer = true;
-        jt1 = s_JcAbTransformer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicTransformer();
+        if jxp {
+            jcf_JcBasicTransformer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -22,6 +22,7 @@ jsv_JcNumberStringHud: [1] JV;
 jsd_JcNumberStringHud :: () {
 }
 jci_JcNumberStringHud: bool;
+jcf_JcNumberStringHud: bool;
 jdc_JcNumberStringHud: *JDesc;
 jdesc_JcNumberStringHud :: () -> *JDesc {
     if jdc_JcNumberStringHud return jdc_JcNumberStringHud;
@@ -71,12 +72,25 @@ jdisp_JcNumberStringHud :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNumberStringHud_m_jclinit_0 :: () -> JV {
+jcb_JcNumberStringHud :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNumberStringHud_m_jclinit_0 :: () -> JV {
+    if jcf_JcNumberStringHud {
+        jr_init_failed(jdesc_JcNumberStringHud());
+        return JNULL;
+    }
     if !jci_JcNumberStringHud {
         jci_JcNumberStringHud = true;
-        jt1 = s_JcBasicHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNumberStringHud();
+        if jxp {
+            jcf_JcNumberStringHud = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

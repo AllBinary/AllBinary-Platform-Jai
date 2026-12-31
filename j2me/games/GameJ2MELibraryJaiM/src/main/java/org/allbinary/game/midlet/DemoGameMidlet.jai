@@ -16,6 +16,7 @@ jsv_JcDemoGameMidlet: [1] JV;
 jsd_JcDemoGameMidlet :: () {
 }
 jci_JcDemoGameMidlet: bool;
+jcf_JcDemoGameMidlet: bool;
 jdc_JcDemoGameMidlet: *JDesc;
 jdesc_JcDemoGameMidlet :: () -> *JDesc {
     if jdc_JcDemoGameMidlet return jdc_JcDemoGameMidlet;
@@ -60,12 +61,25 @@ jdisp_JcDemoGameMidlet :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDemoGameMidlet_m_jclinit_0 :: () -> JV {
+jcb_JcDemoGameMidlet :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameMidlet_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDemoGameMidlet_m_jclinit_0 :: () -> JV {
+    if jcf_JcDemoGameMidlet {
+        jr_init_failed(jdesc_JcDemoGameMidlet());
+        return JNULL;
+    }
     if !jci_JcDemoGameMidlet {
         jci_JcDemoGameMidlet = true;
-        jt1 = s_JcGameMidlet_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDemoGameMidlet();
+        if jxp {
+            jcf_JcDemoGameMidlet = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -162,6 +176,8 @@ i_JcDemoGameMidlet_m_jm__postDemoSetup_0 :: (jthis: JV) -> JV {
 i_JcDemoGameMidlet_m_jm__setDemo_0 :: (jthis: JV) -> JV {
     v_l__progressCanvas: JV;
     jt1, jt2, jt3, jt4: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__logUtil);
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__commonStrings);
@@ -188,6 +204,8 @@ i_JcDemoGameMidlet_m_jm__createGame_0 :: (jthis: JV) -> JV {
     v_l__progressCanvas: JV;
     v_l__hashtable: JV;
     jt1, jt2, jt3, jt4: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     v_l__CREATE__GAME = jr_s("createGame");
     jt1 = jr_getf(jthis, Q_f__logUtil);
     if jxp return JNULL;

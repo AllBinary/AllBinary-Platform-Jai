@@ -9,6 +9,7 @@ jsd_JcAllMotionRectanglesResultsCacheSingleton :: () {
     jsv_JcAllMotionRectanglesResultsCacheSingleton[0] = JNULL;
 }
 jci_JcAllMotionRectanglesResultsCacheSingleton: bool;
+jcf_JcAllMotionRectanglesResultsCacheSingleton: bool;
 jdc_JcAllMotionRectanglesResultsCacheSingleton: *JDesc;
 jdesc_JcAllMotionRectanglesResultsCacheSingleton :: () -> *JDesc {
     if jdc_JcAllMotionRectanglesResultsCacheSingleton return jdc_JcAllMotionRectanglesResultsCacheSingleton;
@@ -37,13 +38,26 @@ jdisp_JcAllMotionRectanglesResultsCacheSingleton :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllMotionRectanglesResultsCacheSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcAllMotionRectanglesResultsCacheSingleton :: () -> JV {
     jt1: JV;
+    jsv_JcAllMotionRectanglesResultsCacheSingleton[X_JcAllMotionRectanglesResultsCacheSingleton_f_cacheInterface] = JNULL;
+    jt1 = s_JcAllMotionRectanglesResultsCacheSingleton_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllMotionRectanglesResultsCacheSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllMotionRectanglesResultsCacheSingleton {
+        jr_init_failed(jdesc_JcAllMotionRectanglesResultsCacheSingleton());
+        return JNULL;
+    }
     if !jci_JcAllMotionRectanglesResultsCacheSingleton {
         jci_JcAllMotionRectanglesResultsCacheSingleton = true;
-        jsv_JcAllMotionRectanglesResultsCacheSingleton[X_JcAllMotionRectanglesResultsCacheSingleton_f_cacheInterface] = JNULL;
-        jt1 = s_JcAllMotionRectanglesResultsCacheSingleton_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcAllMotionRectanglesResultsCacheSingleton();
+        if jxp {
+            jcf_JcAllMotionRectanglesResultsCacheSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

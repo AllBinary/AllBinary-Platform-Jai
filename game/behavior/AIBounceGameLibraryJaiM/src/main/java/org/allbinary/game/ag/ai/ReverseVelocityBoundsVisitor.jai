@@ -15,6 +15,7 @@ jsv_JcReverseVelocityBoundsVisitor: [1] JV;
 jsd_JcReverseVelocityBoundsVisitor :: () {
 }
 jci_JcReverseVelocityBoundsVisitor: bool;
+jcf_JcReverseVelocityBoundsVisitor: bool;
 jdc_JcReverseVelocityBoundsVisitor: *JDesc;
 jdesc_JcReverseVelocityBoundsVisitor :: () -> *JDesc {
     if jdc_JcReverseVelocityBoundsVisitor return jdc_JcReverseVelocityBoundsVisitor;
@@ -55,9 +56,22 @@ jdisp_JcReverseVelocityBoundsVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcReverseVelocityBoundsVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcReverseVelocityBoundsVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcReverseVelocityBoundsVisitor {
+        jr_init_failed(jdesc_JcReverseVelocityBoundsVisitor());
+        return JNULL;
+    }
     if !jci_JcReverseVelocityBoundsVisitor {
         jci_JcReverseVelocityBoundsVisitor = true;
+        jcb_JcReverseVelocityBoundsVisitor();
+        if jxp {
+            jcf_JcReverseVelocityBoundsVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcSingleKeyPressGameKeyFromMotionGestureEventListener: [1] JV;
 jsd_JcSingleKeyPressGameKeyFromMotionGestureEventListener :: () {
 }
 jci_JcSingleKeyPressGameKeyFromMotionGestureEventListener: bool;
+jcf_JcSingleKeyPressGameKeyFromMotionGestureEventListener: bool;
 jdc_JcSingleKeyPressGameKeyFromMotionGestureEventListener: *JDesc;
 jdesc_JcSingleKeyPressGameKeyFromMotionGestureEventListener :: () -> *JDesc {
     if jdc_JcSingleKeyPressGameKeyFromMotionGestureEventListener return jdc_JcSingleKeyPressGameKeyFromMotionGestureEventListener;
@@ -41,12 +42,25 @@ jdisp_JcSingleKeyPressGameKeyFromMotionGestureEventListener :: (s: s32, jthis: J
     }
     return jr_no_method(jthis, s);
 }
-s_JcSingleKeyPressGameKeyFromMotionGestureEventListener_m_jclinit_0 :: () -> JV {
+jcb_JcSingleKeyPressGameKeyFromMotionGestureEventListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompleteMotionGestureInputEventListener_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSingleKeyPressGameKeyFromMotionGestureEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcSingleKeyPressGameKeyFromMotionGestureEventListener {
+        jr_init_failed(jdesc_JcSingleKeyPressGameKeyFromMotionGestureEventListener());
+        return JNULL;
+    }
     if !jci_JcSingleKeyPressGameKeyFromMotionGestureEventListener {
         jci_JcSingleKeyPressGameKeyFromMotionGestureEventListener = true;
-        jt1 = s_JcCompleteMotionGestureInputEventListener_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSingleKeyPressGameKeyFromMotionGestureEventListener();
+        if jxp {
+            jcf_JcSingleKeyPressGameKeyFromMotionGestureEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

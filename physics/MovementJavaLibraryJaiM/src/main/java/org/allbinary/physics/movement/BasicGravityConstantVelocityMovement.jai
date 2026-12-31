@@ -8,6 +8,7 @@ jsv_JcBasicGravityConstantVelocityMovement: [1] JV;
 jsd_JcBasicGravityConstantVelocityMovement :: () {
 }
 jci_JcBasicGravityConstantVelocityMovement: bool;
+jcf_JcBasicGravityConstantVelocityMovement: bool;
 jdc_JcBasicGravityConstantVelocityMovement: *JDesc;
 jdesc_JcBasicGravityConstantVelocityMovement :: () -> *JDesc {
     if jdc_JcBasicGravityConstantVelocityMovement return jdc_JcBasicGravityConstantVelocityMovement;
@@ -35,12 +36,25 @@ jdisp_JcBasicGravityConstantVelocityMovement :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicGravityConstantVelocityMovement_m_jclinit_0 :: () -> JV {
+jcb_JcBasicGravityConstantVelocityMovement :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicConstantVelocityMovement_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicGravityConstantVelocityMovement_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGravityConstantVelocityMovement {
+        jr_init_failed(jdesc_JcBasicGravityConstantVelocityMovement());
+        return JNULL;
+    }
     if !jci_JcBasicGravityConstantVelocityMovement {
         jci_JcBasicGravityConstantVelocityMovement = true;
-        jt1 = s_JcBasicConstantVelocityMovement_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicGravityConstantVelocityMovement();
+        if jxp {
+            jcf_JcBasicGravityConstantVelocityMovement = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

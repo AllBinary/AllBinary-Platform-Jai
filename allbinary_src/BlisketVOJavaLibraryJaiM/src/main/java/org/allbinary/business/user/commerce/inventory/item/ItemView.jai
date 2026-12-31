@@ -9,6 +9,7 @@ jsv_JcItemView: [1] JV;
 jsd_JcItemView :: () {
 }
 jci_JcItemView: bool;
+jcf_JcItemView: bool;
 jdc_JcItemView: *JDesc;
 jdesc_JcItemView :: () -> *JDesc {
     if jdc_JcItemView return jdc_JcItemView;
@@ -37,9 +38,22 @@ jdisp_JcItemView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcItemView :: () -> JV {
+    return JNULL;
+}
 s_JcItemView_m_jclinit_0 :: () -> JV {
+    if jcf_JcItemView {
+        jr_init_failed(jdesc_JcItemView());
+        return JNULL;
+    }
     if !jci_JcItemView {
         jci_JcItemView = true;
+        jcb_JcItemView();
+        if jxp {
+            jcf_JcItemView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

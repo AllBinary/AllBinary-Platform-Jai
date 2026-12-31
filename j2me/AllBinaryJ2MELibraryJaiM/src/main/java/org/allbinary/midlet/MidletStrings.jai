@@ -9,6 +9,7 @@ jsd_JcMidletStrings :: () {
     jsv_JcMidletStrings[0] = JNULL;
 }
 jci_JcMidletStrings: bool;
+jcf_JcMidletStrings: bool;
 jdc_JcMidletStrings: *JDesc;
 jdesc_JcMidletStrings :: () -> *JDesc {
     if jdc_JcMidletStrings return jdc_JcMidletStrings;
@@ -37,13 +38,26 @@ jdisp_JcMidletStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMidletStrings_m_jclinit_0 :: () -> JV {
+jcb_JcMidletStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMidletStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMidletStrings[X_JcMidletStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMidletStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcMidletStrings {
+        jr_init_failed(jdesc_JcMidletStrings());
+        return JNULL;
+    }
     if !jci_JcMidletStrings {
         jci_JcMidletStrings = true;
-        jt1 = s_JcMidletStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMidletStrings[X_JcMidletStrings_f_instance] = jt1;
+        jcb_JcMidletStrings();
+        if jxp {
+            jcf_JcMidletStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

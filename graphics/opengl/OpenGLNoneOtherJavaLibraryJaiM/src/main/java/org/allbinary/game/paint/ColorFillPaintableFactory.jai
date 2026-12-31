@@ -9,6 +9,7 @@ jsd_JcColorFillPaintableFactory :: () {
     jsv_JcColorFillPaintableFactory[0] = JNULL;
 }
 jci_JcColorFillPaintableFactory: bool;
+jcf_JcColorFillPaintableFactory: bool;
 jdc_JcColorFillPaintableFactory: *JDesc;
 jdesc_JcColorFillPaintableFactory :: () -> *JDesc {
     if jdc_JcColorFillPaintableFactory return jdc_JcColorFillPaintableFactory;
@@ -38,13 +39,26 @@ jdisp_JcColorFillPaintableFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorFillPaintableFactory_m_jclinit_0 :: () -> JV {
+jcb_JcColorFillPaintableFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcColorFillPaintableFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcColorFillPaintableFactory[X_JcColorFillPaintableFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcColorFillPaintableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorFillPaintableFactory {
+        jr_init_failed(jdesc_JcColorFillPaintableFactory());
+        return JNULL;
+    }
     if !jci_JcColorFillPaintableFactory {
         jci_JcColorFillPaintableFactory = true;
-        jt1 = s_JcColorFillPaintableFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcColorFillPaintableFactory[X_JcColorFillPaintableFactory_f_instance] = jt1;
+        jcb_JcColorFillPaintableFactory();
+        if jxp {
+            jcf_JcColorFillPaintableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

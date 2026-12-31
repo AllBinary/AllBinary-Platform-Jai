@@ -10,6 +10,7 @@ jsd_JcNullImage :: () {
     jsv_JcNullImage[1] = JNULL;
 }
 jci_JcNullImage: bool;
+jcf_JcNullImage: bool;
 jdc_JcNullImage: *JDesc;
 jdesc_JcNullImage :: () -> *JDesc {
     if jdc_JcNullImage return jdc_JcNullImage;
@@ -37,16 +38,29 @@ jdisp_JcNullImage :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullImage_m_jclinit_0 :: () -> JV {
+jcb_JcNullImage :: () -> JV {
     jt1: JV;
+    jt1 = jr_newarr(JV.[jI(0)], JNULL);
+    if jxp return JNULL;
+    jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE__ARRAY] = jt1;
+    jt1 = s_JcImage_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE] = jt1;
+    return JNULL;
+}
+s_JcNullImage_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullImage {
+        jr_init_failed(jdesc_JcNullImage());
+        return JNULL;
+    }
     if !jci_JcNullImage {
         jci_JcNullImage = true;
-        jt1 = jr_newarr(JV.[jI(0)], JNULL);
-        if jxp return JNULL;
-        jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE__ARRAY] = jt1;
-        jt1 = s_JcImage_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE] = jt1;
+        jcb_JcNullImage();
+        if jxp {
+            jcf_JcNullImage = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcExceptionFactory: [1] JV;
 jsd_JcExceptionFactory :: () {
 }
 jci_JcExceptionFactory: bool;
+jcf_JcExceptionFactory: bool;
 jdc_JcExceptionFactory: *JDesc;
 jdesc_JcExceptionFactory :: () -> *JDesc {
     if jdc_JcExceptionFactory return jdc_JcExceptionFactory;
@@ -33,9 +34,22 @@ jdisp_JcExceptionFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcExceptionFactory :: () -> JV {
+    return JNULL;
+}
 s_JcExceptionFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcExceptionFactory {
+        jr_init_failed(jdesc_JcExceptionFactory());
+        return JNULL;
+    }
     if !jci_JcExceptionFactory {
         jci_JcExceptionFactory = true;
+        jcb_JcExceptionFactory();
+        if jxp {
+            jcf_JcExceptionFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

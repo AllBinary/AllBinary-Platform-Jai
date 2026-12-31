@@ -11,6 +11,7 @@ jsd_JcTransformInfoRequestHelperFactory :: () {
     jsv_JcTransformInfoRequestHelperFactory[1] = JNULL;
 }
 jci_JcTransformInfoRequestHelperFactory: bool;
+jcf_JcTransformInfoRequestHelperFactory: bool;
 jdc_JcTransformInfoRequestHelperFactory: *JDesc;
 jdesc_JcTransformInfoRequestHelperFactory :: () -> *JDesc {
     if jdc_JcTransformInfoRequestHelperFactory return jdc_JcTransformInfoRequestHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcTransformInfoRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformInfoRequestHelperFactory :: () -> JV {
+    jsv_JcTransformInfoRequestHelperFactory[X_JcTransformInfoRequestHelperFactory_f_CLASSNAME] = jr_s("taghelpers.transform.info.TransformInfoRequestHelper");
+    jsv_JcTransformInfoRequestHelperFactory[X_JcTransformInfoRequestHelperFactory_f_FACTORYNAME] = jr_s("TransformInfoRequestHelperFactory");
+    return JNULL;
+}
 s_JcTransformInfoRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoRequestHelperFactory {
+        jr_init_failed(jdesc_JcTransformInfoRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcTransformInfoRequestHelperFactory {
         jci_JcTransformInfoRequestHelperFactory = true;
-        jsv_JcTransformInfoRequestHelperFactory[X_JcTransformInfoRequestHelperFactory_f_CLASSNAME] = jr_s("taghelpers.transform.info.TransformInfoRequestHelper");
-        jsv_JcTransformInfoRequestHelperFactory[X_JcTransformInfoRequestHelperFactory_f_FACTORYNAME] = jr_s("TransformInfoRequestHelperFactory");
+        jcb_JcTransformInfoRequestHelperFactory();
+        if jxp {
+            jcf_JcTransformInfoRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

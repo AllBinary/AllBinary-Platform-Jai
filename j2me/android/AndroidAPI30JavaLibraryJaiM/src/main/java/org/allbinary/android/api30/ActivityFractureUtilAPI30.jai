@@ -9,6 +9,7 @@ jsd_JcActivityFractureUtilAPI30 :: () {
     jsv_JcActivityFractureUtilAPI30[0] = JNULL;
 }
 jci_JcActivityFractureUtilAPI30: bool;
+jcf_JcActivityFractureUtilAPI30: bool;
 jdc_JcActivityFractureUtilAPI30: *JDesc;
 jdesc_JcActivityFractureUtilAPI30 :: () -> *JDesc {
     if jdc_JcActivityFractureUtilAPI30 return jdc_JcActivityFractureUtilAPI30;
@@ -38,15 +39,28 @@ jdisp_JcActivityFractureUtilAPI30 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcActivityFractureUtilAPI30_m_jclinit_0 :: () -> JV {
+jcb_JcActivityFractureUtilAPI30 :: () -> JV {
     jt1: JV;
+    jt1 = s_JcActivityFractureUtilAPI5_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcActivityFractureUtilAPI30_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcActivityFractureUtilAPI30[X_JcActivityFractureUtilAPI30_f_instance30] = jt1;
+    return JNULL;
+}
+s_JcActivityFractureUtilAPI30_m_jclinit_0 :: () -> JV {
+    if jcf_JcActivityFractureUtilAPI30 {
+        jr_init_failed(jdesc_JcActivityFractureUtilAPI30());
+        return JNULL;
+    }
     if !jci_JcActivityFractureUtilAPI30 {
         jci_JcActivityFractureUtilAPI30 = true;
-        jt1 = s_JcActivityFractureUtilAPI5_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcActivityFractureUtilAPI30_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcActivityFractureUtilAPI30[X_JcActivityFractureUtilAPI30_f_instance30] = jt1;
+        jcb_JcActivityFractureUtilAPI30();
+        if jxp {
+            jcf_JcActivityFractureUtilAPI30 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

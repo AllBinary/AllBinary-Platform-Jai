@@ -8,6 +8,7 @@ jsv_JcBasicProjectileWeaponPart: [1] JV;
 jsd_JcBasicProjectileWeaponPart :: () {
 }
 jci_JcBasicProjectileWeaponPart: bool;
+jcf_JcBasicProjectileWeaponPart: bool;
 jdc_JcBasicProjectileWeaponPart: *JDesc;
 jdesc_JcBasicProjectileWeaponPart :: () -> *JDesc {
     if jdc_JcBasicProjectileWeaponPart return jdc_JcBasicProjectileWeaponPart;
@@ -35,12 +36,25 @@ jdisp_JcBasicProjectileWeaponPart :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicProjectileWeaponPart_m_jclinit_0 :: () -> JV {
+jcb_JcBasicProjectileWeaponPart :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicWeaponPart_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicProjectileWeaponPart_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicProjectileWeaponPart {
+        jr_init_failed(jdesc_JcBasicProjectileWeaponPart());
+        return JNULL;
+    }
     if !jci_JcBasicProjectileWeaponPart {
         jci_JcBasicProjectileWeaponPart = true;
-        jt1 = s_JcBasicWeaponPart_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicProjectileWeaponPart();
+        if jxp {
+            jcf_JcBasicProjectileWeaponPart = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

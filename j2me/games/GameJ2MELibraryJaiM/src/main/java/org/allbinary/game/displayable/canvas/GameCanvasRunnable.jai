@@ -12,6 +12,7 @@ jsv_JcGameCanvasRunnable: [1] JV;
 jsd_JcGameCanvasRunnable :: () {
 }
 jci_JcGameCanvasRunnable: bool;
+jcf_JcGameCanvasRunnable: bool;
 jdc_JcGameCanvasRunnable: *JDesc;
 jdesc_JcGameCanvasRunnable :: () -> *JDesc {
     if jdc_JcGameCanvasRunnable return jdc_JcGameCanvasRunnable;
@@ -44,12 +45,25 @@ jdisp_JcGameCanvasRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameCanvasRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcGameCanvasRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameCanvasRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameCanvasRunnable {
+        jr_init_failed(jdesc_JcGameCanvasRunnable());
+        return JNULL;
+    }
     if !jci_JcGameCanvasRunnable {
         jci_JcGameCanvasRunnable = true;
-        jt1 = s_JcGameRunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameCanvasRunnable();
+        if jxp {
+            jcf_JcGameCanvasRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

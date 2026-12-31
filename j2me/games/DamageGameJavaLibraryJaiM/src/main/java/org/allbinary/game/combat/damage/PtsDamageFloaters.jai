@@ -18,6 +18,7 @@ jsd_JcPtsDamageFloaters :: () {
     jsv_JcPtsDamageFloaters[0] = JNULL;
 }
 jci_JcPtsDamageFloaters: bool;
+jcf_JcPtsDamageFloaters: bool;
 jdc_JcPtsDamageFloaters: *JDesc;
 jdesc_JcPtsDamageFloaters :: () -> *JDesc {
     if jdc_JcPtsDamageFloaters return jdc_JcPtsDamageFloaters;
@@ -54,32 +55,45 @@ jdisp_JcPtsDamageFloaters :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPtsDamageFloaters_m_jclinit_0 :: () -> JV {
+jcb_JcPtsDamageFloaters :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10: JV;
+    jt1 = s_JcDamageFloaters_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcBasicColorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__WHITE);
+    if jxp return JNULL;
+    jt3 = s_JcBasicColorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_getf(jt3, Q_f__RED);
+    if jxp return JNULL;
+    jt5 = s_JcBasicColorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt6 = jr_getf(jt5, Q_f__YELLOW);
+    if jxp return JNULL;
+    jt7 = s_JcBasicColorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt8 = jr_getf(jt7, Q_f__BLUE);
+    if jxp return JNULL;
+    jt9 = jr_arr(JV.[jt2, jt4, jt6, jt8]);
+    jt10 = s_JcBasicColorArrayIndexer_m_jnew_1(jt9);
+    if jxp return JNULL;
+    jsv_JcPtsDamageFloaters[X_JcPtsDamageFloaters_f_basicColorArrayIndexer] = jt10;
+    return JNULL;
+}
+s_JcPtsDamageFloaters_m_jclinit_0 :: () -> JV {
+    if jcf_JcPtsDamageFloaters {
+        jr_init_failed(jdesc_JcPtsDamageFloaters());
+        return JNULL;
+    }
     if !jci_JcPtsDamageFloaters {
         jci_JcPtsDamageFloaters = true;
-        jt1 = s_JcDamageFloaters_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBasicColorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__WHITE);
-        if jxp return JNULL;
-        jt3 = s_JcBasicColorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt4 = jr_getf(jt3, Q_f__RED);
-        if jxp return JNULL;
-        jt5 = s_JcBasicColorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt6 = jr_getf(jt5, Q_f__YELLOW);
-        if jxp return JNULL;
-        jt7 = s_JcBasicColorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt8 = jr_getf(jt7, Q_f__BLUE);
-        if jxp return JNULL;
-        jt9 = jr_arr(JV.[jt2, jt4, jt6, jt8]);
-        jt10 = s_JcBasicColorArrayIndexer_m_jnew_1(jt9);
-        if jxp return JNULL;
-        jsv_JcPtsDamageFloaters[X_JcPtsDamageFloaters_f_basicColorArrayIndexer] = jt10;
+        jcb_JcPtsDamageFloaters();
+        if jxp {
+            jcf_JcPtsDamageFloaters = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

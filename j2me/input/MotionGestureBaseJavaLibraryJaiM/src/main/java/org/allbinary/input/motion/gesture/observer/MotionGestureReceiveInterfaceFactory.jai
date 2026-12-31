@@ -6,6 +6,7 @@ jsv_JcMotionGestureReceiveInterfaceFactory: [1] JV;
 jsd_JcMotionGestureReceiveInterfaceFactory :: () {
 }
 jci_JcMotionGestureReceiveInterfaceFactory: bool;
+jcf_JcMotionGestureReceiveInterfaceFactory: bool;
 jdc_JcMotionGestureReceiveInterfaceFactory: *JDesc;
 jdesc_JcMotionGestureReceiveInterfaceFactory :: () -> *JDesc {
     if jdc_JcMotionGestureReceiveInterfaceFactory return jdc_JcMotionGestureReceiveInterfaceFactory;
@@ -33,9 +34,22 @@ jdisp_JcMotionGestureReceiveInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionGestureReceiveInterfaceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcMotionGestureReceiveInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionGestureReceiveInterfaceFactory {
+        jr_init_failed(jdesc_JcMotionGestureReceiveInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcMotionGestureReceiveInterfaceFactory {
         jci_JcMotionGestureReceiveInterfaceFactory = true;
+        jcb_JcMotionGestureReceiveInterfaceFactory();
+        if jxp {
+            jcf_JcMotionGestureReceiveInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

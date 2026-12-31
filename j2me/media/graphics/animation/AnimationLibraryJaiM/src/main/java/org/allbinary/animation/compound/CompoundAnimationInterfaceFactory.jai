@@ -13,6 +13,7 @@ jsv_JcCompoundAnimationInterfaceFactory: [1] JV;
 jsd_JcCompoundAnimationInterfaceFactory :: () {
 }
 jci_JcCompoundAnimationInterfaceFactory: bool;
+jcf_JcCompoundAnimationInterfaceFactory: bool;
 jdc_JcCompoundAnimationInterfaceFactory: *JDesc;
 jdesc_JcCompoundAnimationInterfaceFactory :: () -> *JDesc {
     if jdc_JcCompoundAnimationInterfaceFactory return jdc_JcCompoundAnimationInterfaceFactory;
@@ -50,9 +51,22 @@ jdisp_JcCompoundAnimationInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCompoundAnimationInterfaceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCompoundAnimationInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompoundAnimationInterfaceFactory {
+        jr_init_failed(jdesc_JcCompoundAnimationInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcCompoundAnimationInterfaceFactory {
         jci_JcCompoundAnimationInterfaceFactory = true;
+        jcb_JcCompoundAnimationInterfaceFactory();
+        if jxp {
+            jcf_JcCompoundAnimationInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

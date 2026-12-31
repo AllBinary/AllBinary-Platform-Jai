@@ -11,6 +11,7 @@ jsv_JcUsersView: [1] JV;
 jsd_JcUsersView :: () {
 }
 jci_JcUsersView: bool;
+jcf_JcUsersView: bool;
 jdc_JcUsersView: *JDesc;
 jdesc_JcUsersView :: () -> *JDesc {
     if jdc_JcUsersView return jdc_JcUsersView;
@@ -44,12 +45,25 @@ jdisp_JcUsersView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUsersView_m_jclinit_0 :: () -> JV {
+jcb_JcUsersView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUsersView_m_jclinit_0 :: () -> JV {
+    if jcf_JcUsersView {
+        jr_init_failed(jdesc_JcUsersView());
+        return JNULL;
+    }
     if !jci_JcUsersView {
         jci_JcUsersView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUsersView();
+        if jxp {
+            jcf_JcUsersView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

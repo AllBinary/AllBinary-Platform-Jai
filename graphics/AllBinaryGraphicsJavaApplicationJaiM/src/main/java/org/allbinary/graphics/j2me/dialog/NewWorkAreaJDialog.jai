@@ -14,6 +14,7 @@ jsv_JcNewWorkAreaJDialog: [1] JV;
 jsd_JcNewWorkAreaJDialog :: () {
 }
 jci_JcNewWorkAreaJDialog: bool;
+jcf_JcNewWorkAreaJDialog: bool;
 jdc_JcNewWorkAreaJDialog: *JDesc;
 jdesc_JcNewWorkAreaJDialog :: () -> *JDesc {
     if jdc_JcNewWorkAreaJDialog return jdc_JcNewWorkAreaJDialog;
@@ -49,12 +50,25 @@ jdisp_JcNewWorkAreaJDialog :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNewWorkAreaJDialog_m_jclinit_0 :: () -> JV {
+jcb_JcNewWorkAreaJDialog :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJDialog_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNewWorkAreaJDialog_m_jclinit_0 :: () -> JV {
+    if jcf_JcNewWorkAreaJDialog {
+        jr_init_failed(jdesc_JcNewWorkAreaJDialog());
+        return JNULL;
+    }
     if !jci_JcNewWorkAreaJDialog {
         jci_JcNewWorkAreaJDialog = true;
-        jt1 = s_JcJDialog_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNewWorkAreaJDialog();
+        if jxp {
+            jcf_JcNewWorkAreaJDialog = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

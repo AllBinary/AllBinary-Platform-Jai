@@ -10,6 +10,7 @@ jsv_JcPropsTileMapPlacementVisitor: [1] JV;
 jsd_JcPropsTileMapPlacementVisitor :: () {
 }
 jci_JcPropsTileMapPlacementVisitor: bool;
+jcf_JcPropsTileMapPlacementVisitor: bool;
 jdc_JcPropsTileMapPlacementVisitor: *JDesc;
 jdesc_JcPropsTileMapPlacementVisitor :: () -> *JDesc {
     if jdc_JcPropsTileMapPlacementVisitor return jdc_JcPropsTileMapPlacementVisitor;
@@ -43,12 +44,25 @@ jdisp_JcPropsTileMapPlacementVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPropsTileMapPlacementVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcPropsTileMapPlacementVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTileMapPlacementVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPropsTileMapPlacementVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcPropsTileMapPlacementVisitor {
+        jr_init_failed(jdesc_JcPropsTileMapPlacementVisitor());
+        return JNULL;
+    }
     if !jci_JcPropsTileMapPlacementVisitor {
         jci_JcPropsTileMapPlacementVisitor = true;
-        jt1 = s_JcTileMapPlacementVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPropsTileMapPlacementVisitor();
+        if jxp {
+            jcf_JcPropsTileMapPlacementVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

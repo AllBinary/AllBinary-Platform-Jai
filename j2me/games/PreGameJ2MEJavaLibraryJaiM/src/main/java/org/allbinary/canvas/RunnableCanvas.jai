@@ -48,6 +48,7 @@ jsv_JcRunnableCanvas: [1] JV;
 jsd_JcRunnableCanvas :: () {
 }
 jci_JcRunnableCanvas: bool;
+jcf_JcRunnableCanvas: bool;
 jdc_JcRunnableCanvas: *JDesc;
 jdesc_JcRunnableCanvas :: () -> *JDesc {
     if jdc_JcRunnableCanvas return jdc_JcRunnableCanvas;
@@ -136,12 +137,25 @@ jdisp_JcRunnableCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRunnableCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcRunnableCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMyCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRunnableCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcRunnableCanvas {
+        jr_init_failed(jdesc_JcRunnableCanvas());
+        return JNULL;
+    }
     if !jci_JcRunnableCanvas {
         jci_JcRunnableCanvas = true;
-        jt1 = s_JcMyCanvas_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRunnableCanvas();
+        if jxp {
+            jcf_JcRunnableCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -316,9 +330,13 @@ i_JcRunnableCanvas_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = jsv_JcNullThread[X_JcNullThread_f_NULL__THREAD];
         jr_setf(jthis, Q_f__thread, jt1);
         if jxp return JNULL;
+        jt1 = jr_getf(jthis, Q_f__lockObject);
+        if jxp return JNULL;
         jt1 = jr_getf(jthis, Q_f__threadObjectUtil);
         if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__notifyObject_1, JV.[jthis]);
+        jt2 = jr_getf(jthis, Q_f__lockObject);
+        if jxp return JNULL;
+        jt3 = jr_send(jt1, Z_jm__notifyObject_1, JV.[jt2]);
         if jxp return JNULL;
     }
     jt1 = jr_getf(jthis, Q_f__logUtil);
@@ -344,6 +362,8 @@ i_JcRunnableCanvas_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcRunnableCanvas_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     v_l__stringBuffer: JV;
     jt1, jt2, jt3, jt4: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__thread);
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__currentThread);
@@ -492,12 +512,16 @@ i_JcRunnableCanvas_m_jm__showNotify_0 :: (jthis: JV) -> JV {
     return JNULL;
 }
 i_JcRunnableCanvas_m_jm__stopWaiting_0 :: (jthis: JV) -> JV {
-    jt1, jt2: JV;
+    jt1, jt2, jt3: JV;
     jr_setf(jthis, Q_f__notified, jB(true));
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__threadObjectUtil);
     if jxp return JNULL;
-    jt2 = jr_send(jt1, Z_jm__notifyObject_1, JV.[jthis]);
+    jt2 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
+    jt3 = jr_send(jt1, Z_jm__notifyObject_1, JV.[jt2]);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__repaint_0, JV.[]);
     if jxp return JNULL;
@@ -505,8 +529,10 @@ i_JcRunnableCanvas_m_jm__stopWaiting_0 :: (jthis: JV) -> JV {
 }
 i_JcRunnableCanvas_m_jm__waitOnNotify_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__wait: JV = a1;
-    jt1, jt2: JV;
+    jt1, jt2, jt3: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__notified);
     if jxp return JNULL;
     if !(jr_tb(jt1)) {
@@ -515,12 +541,16 @@ i_JcRunnableCanvas_m_jm__waitOnNotify_1 :: (jthis: JV, a1: JV) -> JV {
         if jb1 {
             jt1 = jr_getf(jthis, Q_f__threadObjectUtil);
             if jxp return JNULL;
-            jt2 = jr_send(jt1, Z_jm__waitObjectFor_2, JV.[jthis, v_l__wait]);
+            jt2 = jr_getf(jthis, Q_f__lockObject);
+            if jxp return JNULL;
+            jt3 = jr_send(jt1, Z_jm__waitObjectFor_2, JV.[jt2, v_l__wait]);
             if jxp return JNULL;
         } else {
             jt1 = jr_getf(jthis, Q_f__threadObjectUtil);
             if jxp return JNULL;
-            jt2 = jr_send(jt1, Z_jm__waitObject_1, JV.[jthis]);
+            jt2 = jr_getf(jthis, Q_f__lockObject);
+            if jxp return JNULL;
+            jt3 = jr_send(jt1, Z_jm__waitObject_1, JV.[jt2]);
             if jxp return JNULL;
         }
     }

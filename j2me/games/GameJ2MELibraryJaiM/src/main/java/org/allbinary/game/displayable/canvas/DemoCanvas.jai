@@ -95,6 +95,7 @@
 //@fld Q_f__paintedSpecialAnimationInterface
 //@fld Q_f__fullScreenUtil
 //@fld Q_f__gameCanvas
+//@fld Q_f__demoEnded
 //@fld Q_f__highScoresHelper
 //@fld Q_f__realHighScoresPaintable
 //@fld Q_f__highScoresPaintable
@@ -132,6 +133,7 @@ jsd_JcDemoCanvas :: () {
     jsv_JcDemoCanvas[2] = jI(0);
 }
 jci_JcDemoCanvas: bool;
+jcf_JcDemoCanvas: bool;
 jdc_JcDemoCanvas: *JDesc;
 jdesc_JcDemoCanvas :: () -> *JDesc {
     if jdc_JcDemoCanvas return jdc_JcDemoCanvas;
@@ -155,6 +157,7 @@ jdesc_JcDemoCanvas :: () -> *JDesc {
     jr_add_slot(d, Q_f__paintedSpecialAnimationInterface, JNULL);
     jr_add_slot(d, Q_f__fullScreenUtil, JNULL);
     jr_add_slot(d, Q_f__gameCanvas, JNULL);
+    jr_add_slot(d, Q_f__demoEnded, jB(false));
     jr_add_slot(d, Q_f__highScoresHelper, JNULL);
     jr_add_slot(d, Q_f__realHighScoresPaintable, JNULL);
     jr_add_slot(d, Q_f__highScoresPaintable, JNULL);
@@ -360,15 +363,28 @@ jdisp_JcDemoCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDemoCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcDemoCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRunnableCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcDemoCanvas[X_JcDemoCanvas_f_id] = jI(0);
+    jsv_JcDemoCanvas[X_JcDemoCanvas_f_BOT__GAME__STATS] = jr_s("Bot Game Statistics: ");
+    jsv_JcDemoCanvas[X_JcDemoCanvas_f_TYPE] = jI(3);
+    return JNULL;
+}
+s_JcDemoCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcDemoCanvas {
+        jr_init_failed(jdesc_JcDemoCanvas());
+        return JNULL;
+    }
     if !jci_JcDemoCanvas {
         jci_JcDemoCanvas = true;
-        jt1 = s_JcRunnableCanvas_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcDemoCanvas[X_JcDemoCanvas_f_id] = jI(0);
-        jsv_JcDemoCanvas[X_JcDemoCanvas_f_BOT__GAME__STATS] = jr_s("Bot Game Statistics: ");
-        jsv_JcDemoCanvas[X_JcDemoCanvas_f_TYPE] = jI(3);
+        jcb_JcDemoCanvas();
+        if jxp {
+            jcf_JcDemoCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -1229,6 +1245,8 @@ i_JcDemoCanvas_m_jm__removeGameKeyEvent_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
 }
 i_JcDemoCanvas_m_jm__pause_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__close_0, JV.[]);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__setPaused_1, JV.[jB(true)]);
@@ -1245,6 +1263,8 @@ i_JcDemoCanvas_m_jm__pause_0 :: (jthis: JV) -> JV {
 }
 i_JcDemoCanvas_m_jm__unPause_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__open_0, JV.[]);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__gameCanvas);
@@ -1381,6 +1401,8 @@ i_JcDemoCanvas_m_jm__paintThreed_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcDemoCanvas_m_jm__processGameOver_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__logUtil);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__putF_3, JV.[jr_s("Not Implemented since not a game"), jthis, jr_s("setGameOver")]);
@@ -2178,6 +2200,10 @@ i_JcDemoCanvas_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     jb1, jb2: bool;
     jex1: JV;
+    if jr_tb(v_l__running) {
+        jr_setf(jthis, Q_f__demoEnded, jB(false));
+        if jxp return JNULL;
+    }
     jt1 = jr_supsend(jthis, jdesc_JcRunnableCanvas(), Z_jm__setRunning_1, JV.[v_l__running]);
     if jxp return JNULL;
     while jty1 := true {
@@ -2243,6 +2269,13 @@ i_JcDemoCanvas_m_jm__end_0 :: (jthis: JV) -> JV {
     v_l__progressCanvas: JV;
     v_l__features: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12: JV;
+    jt1 = jr_getf(jthis, Q_f__demoEnded);
+    if jxp return JNULL;
+    if jr_tb(jt1) {
+        return JNULL;
+    }
+    jr_setf(jthis, Q_f__demoEnded, jB(true));
+    if jxp return JNULL;
     jt1 = s_JcProgressCanvasFactory_m_jm__getInstance_0();
     if jxp return JNULL;
     v_l__progressCanvas = jt1;

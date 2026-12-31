@@ -9,6 +9,7 @@ jsv_JcWaypointPathRunnable: [1] JV;
 jsd_JcWaypointPathRunnable :: () {
 }
 jci_JcWaypointPathRunnable: bool;
+jcf_JcWaypointPathRunnable: bool;
 jdc_JcWaypointPathRunnable: *JDesc;
 jdesc_JcWaypointPathRunnable :: () -> *JDesc {
     if jdc_JcWaypointPathRunnable return jdc_JcWaypointPathRunnable;
@@ -41,12 +42,25 @@ jdisp_JcWaypointPathRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypointPathRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcWaypointPathRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWaypointPathRunnableBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWaypointPathRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointPathRunnable {
+        jr_init_failed(jdesc_JcWaypointPathRunnable());
+        return JNULL;
+    }
     if !jci_JcWaypointPathRunnable {
         jci_JcWaypointPathRunnable = true;
-        jt1 = s_JcWaypointPathRunnableBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWaypointPathRunnable();
+        if jxp {
+            jcf_JcWaypointPathRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

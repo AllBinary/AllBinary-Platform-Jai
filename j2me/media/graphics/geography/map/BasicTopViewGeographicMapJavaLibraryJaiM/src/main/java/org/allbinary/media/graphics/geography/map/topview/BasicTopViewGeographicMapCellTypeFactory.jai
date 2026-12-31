@@ -19,6 +19,7 @@ jsv_JcBasicTopViewGeographicMapCellTypeFactory: [1] JV;
 jsd_JcBasicTopViewGeographicMapCellTypeFactory :: () {
 }
 jci_JcBasicTopViewGeographicMapCellTypeFactory: bool;
+jcf_JcBasicTopViewGeographicMapCellTypeFactory: bool;
 jdc_JcBasicTopViewGeographicMapCellTypeFactory: *JDesc;
 jdesc_JcBasicTopViewGeographicMapCellTypeFactory :: () -> *JDesc {
     if jdc_JcBasicTopViewGeographicMapCellTypeFactory return jdc_JcBasicTopViewGeographicMapCellTypeFactory;
@@ -61,12 +62,25 @@ jdisp_JcBasicTopViewGeographicMapCellTypeFactory :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicTopViewGeographicMapCellTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicTopViewGeographicMapCellTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGeographicMapCellTypeFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicTopViewGeographicMapCellTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTopViewGeographicMapCellTypeFactory {
+        jr_init_failed(jdesc_JcBasicTopViewGeographicMapCellTypeFactory());
+        return JNULL;
+    }
     if !jci_JcBasicTopViewGeographicMapCellTypeFactory {
         jci_JcBasicTopViewGeographicMapCellTypeFactory = true;
-        jt1 = s_JcGeographicMapCellTypeFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicTopViewGeographicMapCellTypeFactory();
+        if jxp {
+            jcf_JcBasicTopViewGeographicMapCellTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

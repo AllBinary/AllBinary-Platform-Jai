@@ -16,6 +16,7 @@ jsd_JcResourceLoadingLevelFactory :: () {
     jsv_JcResourceLoadingLevelFactory[0] = JNULL;
 }
 jci_JcResourceLoadingLevelFactory: bool;
+jcf_JcResourceLoadingLevelFactory: bool;
 jdc_JcResourceLoadingLevelFactory: *JDesc;
 jdesc_JcResourceLoadingLevelFactory :: () -> *JDesc {
     if jdc_JcResourceLoadingLevelFactory return jdc_JcResourceLoadingLevelFactory;
@@ -52,13 +53,26 @@ jdisp_JcResourceLoadingLevelFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcResourceLoadingLevelFactory_m_jclinit_0 :: () -> JV {
+jcb_JcResourceLoadingLevelFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcResourceLoadingLevelFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcResourceLoadingLevelFactory[X_JcResourceLoadingLevelFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcResourceLoadingLevelFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcResourceLoadingLevelFactory {
+        jr_init_failed(jdesc_JcResourceLoadingLevelFactory());
+        return JNULL;
+    }
     if !jci_JcResourceLoadingLevelFactory {
         jci_JcResourceLoadingLevelFactory = true;
-        jt1 = s_JcResourceLoadingLevelFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcResourceLoadingLevelFactory[X_JcResourceLoadingLevelFactory_f_instance] = jt1;
+        jcb_JcResourceLoadingLevelFactory();
+        if jxp {
+            jcf_JcResourceLoadingLevelFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

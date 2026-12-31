@@ -35,6 +35,7 @@
 //@sel Z_jm__setResized_1
 //@sel Z_jm__isResized_0
 //@sel Z_jm__isDemoLoading_0
+//@fld Q_f__lockObject
 //@fld Q_f__enumerationUtil
 //@fld Q_f__basicColorFactory
 //@fld Q_f__features
@@ -67,6 +68,7 @@ jsv_JcGameMidlet: [1] JV;
 jsd_JcGameMidlet :: () {
 }
 jci_JcGameMidlet: bool;
+jcf_JcGameMidlet: bool;
 jdc_JcGameMidlet: *JDesc;
 jdesc_JcGameMidlet :: () -> *JDesc {
     if jdc_JcGameMidlet return jdc_JcGameMidlet;
@@ -74,6 +76,7 @@ jdesc_JcGameMidlet :: () -> *JDesc {
     jdc_JcGameMidlet = d;
     jr_set_super(d, jdesc_JcProgressMidlet());
     jr_add_interface_name(d, "JcCommandListener");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__enumerationUtil, JNULL);
     jr_add_slot(d, Q_f__basicColorFactory, JNULL);
     jr_add_slot(d, Q_f__features, JNULL);
@@ -186,12 +189,25 @@ jdisp_JcGameMidlet :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameMidlet_m_jclinit_0 :: () -> JV {
+jcb_JcGameMidlet :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProgressMidlet_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameMidlet_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameMidlet {
+        jr_init_failed(jdesc_JcGameMidlet());
+        return JNULL;
+    }
     if !jci_JcGameMidlet {
         jci_JcGameMidlet = true;
-        jt1 = s_JcProgressMidlet_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameMidlet();
+        if jxp {
+            jcf_JcGameMidlet = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -212,6 +228,10 @@ i_JcGameMidlet_m_jinit__JcGameMidlet_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__progressCanvas: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = i_JcProgressMidlet_m_jinit__JcProgressMidlet_1(jthis, v_l__clientInformationFactory);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcEnumerationUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -708,6 +728,8 @@ i_JcGameMidlet_m_jm__commandAction_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11: JV;
     jb1, jb2: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__NO__DISPLAYABLE);
         if jxp break jty1;

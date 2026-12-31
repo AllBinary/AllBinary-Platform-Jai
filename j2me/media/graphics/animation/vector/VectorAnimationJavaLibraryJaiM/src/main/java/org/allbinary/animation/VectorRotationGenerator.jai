@@ -14,6 +14,7 @@ jsd_JcVectorRotationGenerator :: () {
     jsv_JcVectorRotationGenerator[0] = JNULL;
 }
 jci_JcVectorRotationGenerator: bool;
+jcf_JcVectorRotationGenerator: bool;
 jdc_JcVectorRotationGenerator: *JDesc;
 jdesc_JcVectorRotationGenerator :: () -> *JDesc {
     if jdc_JcVectorRotationGenerator return jdc_JcVectorRotationGenerator;
@@ -50,13 +51,26 @@ jdisp_JcVectorRotationGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVectorRotationGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcVectorRotationGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVectorRotationGenerator_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcVectorRotationGenerator[X_JcVectorRotationGenerator_f_instance] = jt1;
+    return JNULL;
+}
+s_JcVectorRotationGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorRotationGenerator {
+        jr_init_failed(jdesc_JcVectorRotationGenerator());
+        return JNULL;
+    }
     if !jci_JcVectorRotationGenerator {
         jci_JcVectorRotationGenerator = true;
-        jt1 = s_JcVectorRotationGenerator_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcVectorRotationGenerator[X_JcVectorRotationGenerator_f_instance] = jt1;
+        jcb_JcVectorRotationGenerator();
+        if jxp {
+            jcf_JcVectorRotationGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

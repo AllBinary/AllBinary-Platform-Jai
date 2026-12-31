@@ -8,6 +8,7 @@ jsd_JcPaymentTransactionData :: () {
     jsv_JcPaymentTransactionData[0] = JNULL;
 }
 jci_JcPaymentTransactionData: bool;
+jcf_JcPaymentTransactionData: bool;
 jdc_JcPaymentTransactionData: *JDesc;
 jdesc_JcPaymentTransactionData :: () -> *JDesc {
     if jdc_JcPaymentTransactionData return jdc_JcPaymentTransactionData;
@@ -35,10 +36,23 @@ jdisp_JcPaymentTransactionData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentTransactionData :: () -> JV {
+    jsv_JcPaymentTransactionData[X_JcPaymentTransactionData_f_NAME] = jr_s("PAYMENTTRANSACTION_NAME");
+    return JNULL;
+}
 s_JcPaymentTransactionData_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentTransactionData {
+        jr_init_failed(jdesc_JcPaymentTransactionData());
+        return JNULL;
+    }
     if !jci_JcPaymentTransactionData {
         jci_JcPaymentTransactionData = true;
-        jsv_JcPaymentTransactionData[X_JcPaymentTransactionData_f_NAME] = jr_s("PAYMENTTRANSACTION_NAME");
+        jcb_JcPaymentTransactionData();
+        if jxp {
+            jcf_JcPaymentTransactionData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

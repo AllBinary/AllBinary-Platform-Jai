@@ -17,6 +17,7 @@ jsv_JcRTSInterface: [1] JV;
 jsd_JcRTSInterface :: () {
 }
 jci_JcRTSInterface: bool;
+jcf_JcRTSInterface: bool;
 jdc_JcRTSInterface: *JDesc;
 jdesc_JcRTSInterface :: () -> *JDesc {
     if jdc_JcRTSInterface return jdc_JcRTSInterface;
@@ -63,9 +64,22 @@ jdisp_JcRTSInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRTSInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRTSInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSInterface {
+        jr_init_failed(jdesc_JcRTSInterface());
+        return JNULL;
+    }
     if !jci_JcRTSInterface {
         jci_JcRTSInterface = true;
+        jcb_JcRTSInterface();
+        if jxp {
+            jcf_JcRTSInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

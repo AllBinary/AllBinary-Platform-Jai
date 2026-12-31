@@ -12,6 +12,7 @@ jsd_JcInitializeCloud :: () {
     jsv_JcInitializeCloud[1] = JNULL;
 }
 jci_JcInitializeCloud: bool;
+jcf_JcInitializeCloud: bool;
 jdc_JcInitializeCloud: *JDesc;
 jdesc_JcInitializeCloud :: () -> *JDesc {
     if jdc_JcInitializeCloud return jdc_JcInitializeCloud;
@@ -42,11 +43,24 @@ jdisp_JcInitializeCloud :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInitializeCloud :: () -> JV {
+    jsv_JcInitializeCloud[X_JcInitializeCloud_f_CLOUD] = jr_s("cloud/");
+    jsv_JcInitializeCloud[X_JcInitializeCloud_f_CLOUD__UPDATE] = jr_s("cloudupdate/");
+    return JNULL;
+}
 s_JcInitializeCloud_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitializeCloud {
+        jr_init_failed(jdesc_JcInitializeCloud());
+        return JNULL;
+    }
     if !jci_JcInitializeCloud {
         jci_JcInitializeCloud = true;
-        jsv_JcInitializeCloud[X_JcInitializeCloud_f_CLOUD] = jr_s("cloud/");
-        jsv_JcInitializeCloud[X_JcInitializeCloud_f_CLOUD__UPDATE] = jr_s("cloudupdate/");
+        jcb_JcInitializeCloud();
+        if jxp {
+            jcf_JcInitializeCloud = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

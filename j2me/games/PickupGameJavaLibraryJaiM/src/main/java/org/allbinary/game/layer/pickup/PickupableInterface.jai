@@ -5,6 +5,7 @@ jsv_JcPickupableInterface: [1] JV;
 jsd_JcPickupableInterface :: () {
 }
 jci_JcPickupableInterface: bool;
+jcf_JcPickupableInterface: bool;
 jdc_JcPickupableInterface: *JDesc;
 jdesc_JcPickupableInterface :: () -> *JDesc {
     if jdc_JcPickupableInterface return jdc_JcPickupableInterface;
@@ -23,9 +24,22 @@ jhas_JcPickupableInterface :: (s: s32) -> bool {
 jdisp_JcPickupableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcPickupableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPickupableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickupableInterface {
+        jr_init_failed(jdesc_JcPickupableInterface());
+        return JNULL;
+    }
     if !jci_JcPickupableInterface {
         jci_JcPickupableInterface = true;
+        jcb_JcPickupableInterface();
+        if jxp {
+            jcf_JcPickupableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

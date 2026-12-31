@@ -9,6 +9,7 @@ jsd_JcScrollMapEventHandler :: () {
     jsv_JcScrollMapEventHandler[0] = JNULL;
 }
 jci_JcScrollMapEventHandler: bool;
+jcf_JcScrollMapEventHandler: bool;
 jdc_JcScrollMapEventHandler: *JDesc;
 jdesc_JcScrollMapEventHandler :: () -> *JDesc {
     if jdc_JcScrollMapEventHandler return jdc_JcScrollMapEventHandler;
@@ -38,15 +39,28 @@ jdisp_JcScrollMapEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollMapEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcScrollMapEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcScrollMapEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcScrollMapEventHandler[X_JcScrollMapEventHandler_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcScrollMapEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollMapEventHandler {
+        jr_init_failed(jdesc_JcScrollMapEventHandler());
+        return JNULL;
+    }
     if !jci_JcScrollMapEventHandler {
         jci_JcScrollMapEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcScrollMapEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcScrollMapEventHandler[X_JcScrollMapEventHandler_f_SINGLETON] = jt1;
+        jcb_JcScrollMapEventHandler();
+        if jxp {
+            jcf_JcScrollMapEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

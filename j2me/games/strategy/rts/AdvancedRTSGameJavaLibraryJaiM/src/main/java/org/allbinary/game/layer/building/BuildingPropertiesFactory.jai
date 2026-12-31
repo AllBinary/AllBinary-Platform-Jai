@@ -14,6 +14,7 @@ jsd_JcBuildingPropertiesFactory :: () {
     jsv_JcBuildingPropertiesFactory[0] = JNULL;
 }
 jci_JcBuildingPropertiesFactory: bool;
+jcf_JcBuildingPropertiesFactory: bool;
 jdc_JcBuildingPropertiesFactory: *JDesc;
 jdesc_JcBuildingPropertiesFactory :: () -> *JDesc {
     if jdc_JcBuildingPropertiesFactory return jdc_JcBuildingPropertiesFactory;
@@ -52,13 +53,26 @@ jdisp_JcBuildingPropertiesFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBuildingPropertiesFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBuildingPropertiesFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBuildingPropertiesFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBuildingPropertiesFactory[X_JcBuildingPropertiesFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBuildingPropertiesFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBuildingPropertiesFactory {
+        jr_init_failed(jdesc_JcBuildingPropertiesFactory());
+        return JNULL;
+    }
     if !jci_JcBuildingPropertiesFactory {
         jci_JcBuildingPropertiesFactory = true;
-        jt1 = s_JcBuildingPropertiesFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBuildingPropertiesFactory[X_JcBuildingPropertiesFactory_f_instance] = jt1;
+        jcb_JcBuildingPropertiesFactory();
+        if jxp {
+            jcf_JcBuildingPropertiesFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcHighScoresCanvasInputProcessorFactoryInterface: [1] JV;
 jsd_JcHighScoresCanvasInputProcessorFactoryInterface :: () {
 }
 jci_JcHighScoresCanvasInputProcessorFactoryInterface: bool;
+jcf_JcHighScoresCanvasInputProcessorFactoryInterface: bool;
 jdc_JcHighScoresCanvasInputProcessorFactoryInterface: *JDesc;
 jdesc_JcHighScoresCanvasInputProcessorFactoryInterface :: () -> *JDesc {
     if jdc_JcHighScoresCanvasInputProcessorFactoryInterface return jdc_JcHighScoresCanvasInputProcessorFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcHighScoresCanvasInputProcessorFactoryInterface :: (s: s32, jthis: JV, a:
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHighScoresCanvasInputProcessorFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcHighScoresCanvasInputProcessorFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoresCanvasInputProcessorFactoryInterface {
+        jr_init_failed(jdesc_JcHighScoresCanvasInputProcessorFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcHighScoresCanvasInputProcessorFactoryInterface {
         jci_JcHighScoresCanvasInputProcessorFactoryInterface = true;
+        jcb_JcHighScoresCanvasInputProcessorFactoryInterface();
+        if jxp {
+            jcf_JcHighScoresCanvasInputProcessorFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

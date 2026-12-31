@@ -12,6 +12,7 @@ jsv_JcOnDemandLoader: [1] JV;
 jsd_JcOnDemandLoader :: () {
 }
 jci_JcOnDemandLoader: bool;
+jcf_JcOnDemandLoader: bool;
 jdc_JcOnDemandLoader: *JDesc;
 jdesc_JcOnDemandLoader :: () -> *JDesc {
     if jdc_JcOnDemandLoader return jdc_JcOnDemandLoader;
@@ -45,9 +46,22 @@ jdisp_JcOnDemandLoader :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOnDemandLoader :: () -> JV {
+    return JNULL;
+}
 s_JcOnDemandLoader_m_jclinit_0 :: () -> JV {
+    if jcf_JcOnDemandLoader {
+        jr_init_failed(jdesc_JcOnDemandLoader());
+        return JNULL;
+    }
     if !jci_JcOnDemandLoader {
         jci_JcOnDemandLoader = true;
+        jcb_JcOnDemandLoader();
+        if jxp {
+            jcf_JcOnDemandLoader = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

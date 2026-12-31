@@ -125,6 +125,7 @@ jsd_JcRTSLayer :: () {
     jsv_JcRTSLayer[2] = jI(0);
 }
 jci_JcRTSLayer: bool;
+jcf_JcRTSLayer: bool;
 jdc_JcRTSLayer: *JDesc;
 jdesc_JcRTSLayer :: () -> *JDesc {
     if jdc_JcRTSLayer return jdc_JcRTSLayer;
@@ -344,15 +345,28 @@ jdisp_JcRTSLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRTSLayer_m_jclinit_0 :: () -> JV {
+jcb_JcRTSLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcRTSLayer[X_JcRTSLayer_f_id] = jI(0);
+    jsv_JcRTSLayer[X_JcRTSLayer_f_MAIN__INDEX] = jI(0);
+    jsv_JcRTSLayer[X_JcRTSLayer_f_SECONDARY__INDEX] = jI(1);
+    return JNULL;
+}
+s_JcRTSLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSLayer {
+        jr_init_failed(jdesc_JcRTSLayer());
+        return JNULL;
+    }
     if !jci_JcRTSLayer {
         jci_JcRTSLayer = true;
-        jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcRTSLayer[X_JcRTSLayer_f_id] = jI(0);
-        jsv_JcRTSLayer[X_JcRTSLayer_f_MAIN__INDEX] = jI(0);
-        jsv_JcRTSLayer[X_JcRTSLayer_f_SECONDARY__INDEX] = jI(1);
+        jcb_JcRTSLayer();
+        if jxp {
+            jcf_JcRTSLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

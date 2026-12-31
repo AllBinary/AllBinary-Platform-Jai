@@ -7,6 +7,7 @@ jsv_JcSpecialDownGameInputInterfaceProcessor: [1] JV;
 jsd_JcSpecialDownGameInputInterfaceProcessor :: () {
 }
 jci_JcSpecialDownGameInputInterfaceProcessor: bool;
+jcf_JcSpecialDownGameInputInterfaceProcessor: bool;
 jdc_JcSpecialDownGameInputInterfaceProcessor: *JDesc;
 jdesc_JcSpecialDownGameInputInterfaceProcessor :: () -> *JDesc {
     if jdc_JcSpecialDownGameInputInterfaceProcessor return jdc_JcSpecialDownGameInputInterfaceProcessor;
@@ -33,12 +34,25 @@ jdisp_JcSpecialDownGameInputInterfaceProcessor :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialDownGameInputInterfaceProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialDownGameInputInterfaceProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSpecialGameInputInterfaceProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialDownGameInputInterfaceProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialDownGameInputInterfaceProcessor {
+        jr_init_failed(jdesc_JcSpecialDownGameInputInterfaceProcessor());
+        return JNULL;
+    }
     if !jci_JcSpecialDownGameInputInterfaceProcessor {
         jci_JcSpecialDownGameInputInterfaceProcessor = true;
-        jt1 = s_JcSpecialGameInputInterfaceProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpecialDownGameInputInterfaceProcessor();
+        if jxp {
+            jcf_JcSpecialDownGameInputInterfaceProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

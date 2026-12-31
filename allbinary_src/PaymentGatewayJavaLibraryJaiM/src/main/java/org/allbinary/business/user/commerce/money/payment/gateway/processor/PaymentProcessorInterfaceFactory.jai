@@ -3,6 +3,7 @@
 //@class JcPaymentProcessorInterfaceFactory class
 //@sel Z_jinit__JcPaymentProcessorInterfaceFactory_0
 //@sel Z_jm__getInstance_1
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 jsv_JcPaymentProcessorInterfaceFactory: [1] JV;
 X_JcPaymentProcessorInterfaceFactory_f_instance :: 0;
@@ -10,12 +11,14 @@ jsd_JcPaymentProcessorInterfaceFactory :: () {
     jsv_JcPaymentProcessorInterfaceFactory[0] = JNULL;
 }
 jci_JcPaymentProcessorInterfaceFactory: bool;
+jcf_JcPaymentProcessorInterfaceFactory: bool;
 jdc_JcPaymentProcessorInterfaceFactory: *JDesc;
 jdesc_JcPaymentProcessorInterfaceFactory :: () -> *JDesc {
     if jdc_JcPaymentProcessorInterfaceFactory return jdc_JcPaymentProcessorInterfaceFactory;
     d := jr_desc_new("JcPaymentProcessorInterfaceFactory", "org.allbinary.business.user.commerce.money.payment.gateway.processor", "class", jhas_JcPaymentProcessorInterfaceFactory, jdisp_JcPaymentProcessorInterfaceFactory, jnewi_JcPaymentProcessorInterfaceFactory);
     jdc_JcPaymentProcessorInterfaceFactory = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_link(d);
     return d;
@@ -40,13 +43,26 @@ jdisp_JcPaymentProcessorInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentProcessorInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentProcessorInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaymentProcessorInterfaceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPaymentProcessorInterfaceFactory[X_JcPaymentProcessorInterfaceFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPaymentProcessorInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentProcessorInterfaceFactory {
+        jr_init_failed(jdesc_JcPaymentProcessorInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcPaymentProcessorInterfaceFactory {
         jci_JcPaymentProcessorInterfaceFactory = true;
-        jt1 = s_JcPaymentProcessorInterfaceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPaymentProcessorInterfaceFactory[X_JcPaymentProcessorInterfaceFactory_f_instance] = jt1;
+        jcb_JcPaymentProcessorInterfaceFactory();
+        if jxp {
+            jcf_JcPaymentProcessorInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -72,6 +88,10 @@ i_JcPaymentProcessorInterfaceFactory_m_jinit__JcPaymentProcessorInterfaceFactory
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
@@ -88,6 +108,8 @@ i_JcPaymentProcessorInterfaceFactory_m_jm__getInstance_1 :: (jthis: JV, a1: JV) 
     v_l__commonStrings: JV;
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = s_JcPaymentTransactionInterfaceRequestFactory_m_jm__getInstance_0();
         if jxp break jty1;

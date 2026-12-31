@@ -16,6 +16,7 @@ jsv_JcUserConfiguration: [1] JV;
 jsd_JcUserConfiguration :: () {
 }
 jci_JcUserConfiguration: bool;
+jcf_JcUserConfiguration: bool;
 jdc_JcUserConfiguration: *JDesc;
 jdesc_JcUserConfiguration :: () -> *JDesc {
     if jdc_JcUserConfiguration return jdc_JcUserConfiguration;
@@ -61,9 +62,22 @@ jdisp_JcUserConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserConfiguration :: () -> JV {
+    return JNULL;
+}
 s_JcUserConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserConfiguration {
+        jr_init_failed(jdesc_JcUserConfiguration());
+        return JNULL;
+    }
     if !jci_JcUserConfiguration {
         jci_JcUserConfiguration = true;
+        jcb_JcUserConfiguration();
+        if jxp {
+            jcf_JcUserConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

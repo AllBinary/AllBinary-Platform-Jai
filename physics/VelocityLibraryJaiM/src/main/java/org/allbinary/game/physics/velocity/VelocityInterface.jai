@@ -13,6 +13,7 @@ jsv_JcVelocityInterface: [1] JV;
 jsd_JcVelocityInterface :: () {
 }
 jci_JcVelocityInterface: bool;
+jcf_JcVelocityInterface: bool;
 jdc_JcVelocityInterface: *JDesc;
 jdesc_JcVelocityInterface :: () -> *JDesc {
     if jdc_JcVelocityInterface return jdc_JcVelocityInterface;
@@ -52,9 +53,22 @@ jdisp_JcVelocityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVelocityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcVelocityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcVelocityInterface {
+        jr_init_failed(jdesc_JcVelocityInterface());
+        return JNULL;
+    }
     if !jci_JcVelocityInterface {
         jci_JcVelocityInterface = true;
+        jcb_JcVelocityInterface();
+        if jxp {
+            jcf_JcVelocityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

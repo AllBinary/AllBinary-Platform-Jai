@@ -12,6 +12,7 @@ jsd_JcAbXslHelper :: () {
     jsv_JcAbXslHelper[0] = JNULL;
 }
 jci_JcAbXslHelper: bool;
+jcf_JcAbXslHelper: bool;
 jdc_JcAbXslHelper: *JDesc;
 jdesc_JcAbXslHelper :: () -> *JDesc {
     if jdc_JcAbXslHelper return jdc_JcAbXslHelper;
@@ -47,13 +48,26 @@ jdisp_JcAbXslHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbXslHelper_m_jclinit_0 :: () -> JV {
+jcb_JcAbXslHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbXslHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbXslHelper[X_JcAbXslHelper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAbXslHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbXslHelper {
+        jr_init_failed(jdesc_JcAbXslHelper());
+        return JNULL;
+    }
     if !jci_JcAbXslHelper {
         jci_JcAbXslHelper = true;
-        jt1 = s_JcAbXslHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbXslHelper[X_JcAbXslHelper_f_instance] = jt1;
+        jcb_JcAbXslHelper();
+        if jxp {
+            jcf_JcAbXslHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcTouchButtonAndroidResources: [1] JV;
 jsd_JcTouchButtonAndroidResources :: () {
 }
 jci_JcTouchButtonAndroidResources: bool;
+jcf_JcTouchButtonAndroidResources: bool;
 jdc_JcTouchButtonAndroidResources: *JDesc;
 jdesc_JcTouchButtonAndroidResources :: () -> *JDesc {
     if jdc_JcTouchButtonAndroidResources return jdc_JcTouchButtonAndroidResources;
@@ -36,12 +37,25 @@ jdisp_JcTouchButtonAndroidResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonAndroidResources_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonAndroidResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInit_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTouchButtonAndroidResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonAndroidResources {
+        jr_init_failed(jdesc_JcTouchButtonAndroidResources());
+        return JNULL;
+    }
     if !jci_JcTouchButtonAndroidResources {
         jci_JcTouchButtonAndroidResources = true;
-        jt1 = s_JcInit_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTouchButtonAndroidResources();
+        if jxp {
+            jcf_JcTouchButtonAndroidResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -19,6 +19,7 @@ jsv_JcWorkFlowEntity: [1] JV;
 jsd_JcWorkFlowEntity :: () {
 }
 jci_JcWorkFlowEntity: bool;
+jcf_JcWorkFlowEntity: bool;
 jdc_JcWorkFlowEntity: *JDesc;
 jdesc_JcWorkFlowEntity :: () -> *JDesc {
     if jdc_JcWorkFlowEntity return jdc_JcWorkFlowEntity;
@@ -68,12 +69,25 @@ jdisp_JcWorkFlowEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkFlowEntity_m_jclinit_0 :: () -> JV {
+jcb_JcWorkFlowEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWorkFlowEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowEntity {
+        jr_init_failed(jdesc_JcWorkFlowEntity());
+        return JNULL;
+    }
     if !jci_JcWorkFlowEntity {
         jci_JcWorkFlowEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWorkFlowEntity();
+        if jxp {
+            jcf_JcWorkFlowEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface: [1] JV;
 jsd_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface :: () {
 }
 jci_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface: bool;
+jcf_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface: bool;
 jdc_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface: *JDesc;
 jdesc_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface :: () -> *JDesc {
     if jdc_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface return jdc_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface;
@@ -37,9 +38,22 @@ jdisp_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface :: (s: s32, jt
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {
+        jr_init_failed(jdesc_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface {
         jci_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface = true;
+        jcb_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface();
+        if jxp {
+            jcf_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

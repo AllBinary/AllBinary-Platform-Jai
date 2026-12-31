@@ -15,6 +15,7 @@ jsv_JcAbSqlColumn: [1] JV;
 jsd_JcAbSqlColumn :: () {
 }
 jci_JcAbSqlColumn: bool;
+jcf_JcAbSqlColumn: bool;
 jdc_JcAbSqlColumn: *JDesc;
 jdesc_JcAbSqlColumn :: () -> *JDesc {
     if jdc_JcAbSqlColumn return jdc_JcAbSqlColumn;
@@ -51,12 +52,25 @@ jdisp_JcAbSqlColumn :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbSqlColumn_m_jclinit_0 :: () -> JV {
+jcb_JcAbSqlColumn :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbSqlColumn_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbSqlColumn {
+        jr_init_failed(jdesc_JcAbSqlColumn());
+        return JNULL;
+    }
     if !jci_JcAbSqlColumn {
         jci_JcAbSqlColumn = true;
-        jt1 = s_JcAbSqlTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbSqlColumn();
+        if jxp {
+            jcf_JcAbSqlColumn = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

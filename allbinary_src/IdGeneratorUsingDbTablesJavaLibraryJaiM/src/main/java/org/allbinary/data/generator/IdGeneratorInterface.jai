@@ -6,6 +6,7 @@ jsv_JcIdGeneratorInterface: [1] JV;
 jsd_JcIdGeneratorInterface :: () {
 }
 jci_JcIdGeneratorInterface: bool;
+jcf_JcIdGeneratorInterface: bool;
 jdc_JcIdGeneratorInterface: *JDesc;
 jdesc_JcIdGeneratorInterface :: () -> *JDesc {
     if jdc_JcIdGeneratorInterface return jdc_JcIdGeneratorInterface;
@@ -30,9 +31,22 @@ jdisp_JcIdGeneratorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcIdGeneratorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcIdGeneratorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcIdGeneratorInterface {
+        jr_init_failed(jdesc_JcIdGeneratorInterface());
+        return JNULL;
+    }
     if !jci_JcIdGeneratorInterface {
         jci_JcIdGeneratorInterface = true;
+        jcb_JcIdGeneratorInterface();
+        if jxp {
+            jcf_JcIdGeneratorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

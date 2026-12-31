@@ -18,6 +18,7 @@ jsv_JcRequestParams: [1] JV;
 jsd_JcRequestParams :: () {
 }
 jci_JcRequestParams: bool;
+jcf_JcRequestParams: bool;
 jdc_JcRequestParams: *JDesc;
 jdesc_JcRequestParams :: () -> *JDesc {
     if jdc_JcRequestParams return jdc_JcRequestParams;
@@ -64,9 +65,22 @@ jdisp_JcRequestParams :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRequestParams :: () -> JV {
+    return JNULL;
+}
 s_JcRequestParams_m_jclinit_0 :: () -> JV {
+    if jcf_JcRequestParams {
+        jr_init_failed(jdesc_JcRequestParams());
+        return JNULL;
+    }
     if !jci_JcRequestParams {
         jci_JcRequestParams = true;
+        jcb_JcRequestParams();
+        if jxp {
+            jcf_JcRequestParams = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

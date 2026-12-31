@@ -7,6 +7,7 @@ jsv_JcAllBinaryCustomDisplayable: [1] JV;
 jsd_JcAllBinaryCustomDisplayable :: () {
 }
 jci_JcAllBinaryCustomDisplayable: bool;
+jcf_JcAllBinaryCustomDisplayable: bool;
 jdc_JcAllBinaryCustomDisplayable: *JDesc;
 jdesc_JcAllBinaryCustomDisplayable :: () -> *JDesc {
     if jdc_JcAllBinaryCustomDisplayable return jdc_JcAllBinaryCustomDisplayable;
@@ -36,9 +37,22 @@ jdisp_JcAllBinaryCustomDisplayable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryCustomDisplayable :: () -> JV {
+    return JNULL;
+}
 s_JcAllBinaryCustomDisplayable_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryCustomDisplayable {
+        jr_init_failed(jdesc_JcAllBinaryCustomDisplayable());
+        return JNULL;
+    }
     if !jci_JcAllBinaryCustomDisplayable {
         jci_JcAllBinaryCustomDisplayable = true;
+        jcb_JcAllBinaryCustomDisplayable();
+        if jxp {
+            jcf_JcAllBinaryCustomDisplayable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

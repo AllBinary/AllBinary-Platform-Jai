@@ -14,6 +14,7 @@ jsd_JcBasicGameResources :: () {
     jsv_JcBasicGameResources[0] = JNULL;
 }
 jci_JcBasicGameResources: bool;
+jcf_JcBasicGameResources: bool;
 jdc_JcBasicGameResources: *JDesc;
 jdesc_JcBasicGameResources :: () -> *JDesc {
     if jdc_JcBasicGameResources return jdc_JcBasicGameResources;
@@ -50,13 +51,26 @@ jdisp_JcBasicGameResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicGameResources_m_jclinit_0 :: () -> JV {
+jcb_JcBasicGameResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStringMaker_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer] = jt1;
+    return JNULL;
+}
+s_JcBasicGameResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGameResources {
+        jr_init_failed(jdesc_JcBasicGameResources());
+        return JNULL;
+    }
     if !jci_JcBasicGameResources {
         jci_JcBasicGameResources = true;
-        jt1 = s_JcStringMaker_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer] = jt1;
+        jcb_JcBasicGameResources();
+        if jxp {
+            jcf_JcBasicGameResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

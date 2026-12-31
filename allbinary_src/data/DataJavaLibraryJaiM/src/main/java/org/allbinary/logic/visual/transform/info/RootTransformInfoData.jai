@@ -8,6 +8,7 @@ jsd_JcRootTransformInfoData :: () {
     jsv_JcRootTransformInfoData[0] = JNULL;
 }
 jci_JcRootTransformInfoData: bool;
+jcf_JcRootTransformInfoData: bool;
 jdc_JcRootTransformInfoData: *JDesc;
 jdesc_JcRootTransformInfoData :: () -> *JDesc {
     if jdc_JcRootTransformInfoData return jdc_JcRootTransformInfoData;
@@ -35,10 +36,23 @@ jdisp_JcRootTransformInfoData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRootTransformInfoData :: () -> JV {
+    jsv_JcRootTransformInfoData[X_JcRootTransformInfoData_f_NAME] = jr_s("ROOT_TRANSFORM_INFO_NAME");
+    return JNULL;
+}
 s_JcRootTransformInfoData_m_jclinit_0 :: () -> JV {
+    if jcf_JcRootTransformInfoData {
+        jr_init_failed(jdesc_JcRootTransformInfoData());
+        return JNULL;
+    }
     if !jci_JcRootTransformInfoData {
         jci_JcRootTransformInfoData = true;
-        jsv_JcRootTransformInfoData[X_JcRootTransformInfoData_f_NAME] = jr_s("ROOT_TRANSFORM_INFO_NAME");
+        jcb_JcRootTransformInfoData();
+        if jxp {
+            jcf_JcRootTransformInfoData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

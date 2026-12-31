@@ -8,6 +8,7 @@ jsd_JcWorkSound :: () {
     jsv_JcWorkSound[0] = JNULL;
 }
 jci_JcWorkSound: bool;
+jcf_JcWorkSound: bool;
 jdc_JcWorkSound: *JDesc;
 jdesc_JcWorkSound :: () -> *JDesc {
     if jdc_JcWorkSound return jdc_JcWorkSound;
@@ -35,15 +36,28 @@ jdisp_JcWorkSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkSound_m_jclinit_0 :: () -> JV {
+jcb_JcWorkSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcWorkSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWorkSound[X_JcWorkSound_f_soundInterface] = jt1;
+    return JNULL;
+}
+s_JcWorkSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkSound {
+        jr_init_failed(jdesc_JcWorkSound());
+        return JNULL;
+    }
     if !jci_JcWorkSound {
         jci_JcWorkSound = true;
-        jt1 = s_JcCompositeSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcWorkSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWorkSound[X_JcWorkSound_f_soundInterface] = jt1;
+        jcb_JcWorkSound();
+        if jxp {
+            jcf_JcWorkSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

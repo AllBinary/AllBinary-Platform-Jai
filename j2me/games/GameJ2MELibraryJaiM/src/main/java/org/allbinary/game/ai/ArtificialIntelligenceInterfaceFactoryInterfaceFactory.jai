@@ -12,6 +12,7 @@ jsd_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory :: () {
     jsv_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory[0] = JNULL;
 }
 jci_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory: bool;
+jcf_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory: bool;
 jdc_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory: *JDesc;
 jdesc_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory :: () -> *JDesc {
     if jdc_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory return jdc_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory;
@@ -46,13 +47,26 @@ jdisp_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory :: (s: s32, jthis
     }
     return jr_no_method(jthis, s);
 }
-s_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory[X_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory {
+        jr_init_failed(jdesc_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory {
         jci_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory = true;
-        jt1 = s_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory[X_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_f_SINGLETON] = jt1;
+        jcb_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory();
+        if jxp {
+            jcf_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -16,6 +16,7 @@ jsv_JcSimpleWeaponProperties: [1] JV;
 jsd_JcSimpleWeaponProperties :: () {
 }
 jci_JcSimpleWeaponProperties: bool;
+jcf_JcSimpleWeaponProperties: bool;
 jdc_JcSimpleWeaponProperties: *JDesc;
 jdesc_JcSimpleWeaponProperties :: () -> *JDesc {
     if jdc_JcSimpleWeaponProperties return jdc_JcSimpleWeaponProperties;
@@ -60,9 +61,22 @@ jdisp_JcSimpleWeaponProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSimpleWeaponProperties :: () -> JV {
+    return JNULL;
+}
 s_JcSimpleWeaponProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimpleWeaponProperties {
+        jr_init_failed(jdesc_JcSimpleWeaponProperties());
+        return JNULL;
+    }
     if !jci_JcSimpleWeaponProperties {
         jci_JcSimpleWeaponProperties = true;
+        jcb_JcSimpleWeaponProperties();
+        if jxp {
+            jcf_JcSimpleWeaponProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

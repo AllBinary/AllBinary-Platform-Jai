@@ -49,6 +49,7 @@ jsv_JcKeyboardActionScriptInputJPanel: [1] JV;
 jsd_JcKeyboardActionScriptInputJPanel :: () {
 }
 jci_JcKeyboardActionScriptInputJPanel: bool;
+jcf_JcKeyboardActionScriptInputJPanel: bool;
 jdc_JcKeyboardActionScriptInputJPanel: *JDesc;
 jdesc_JcKeyboardActionScriptInputJPanel :: () -> *JDesc {
     if jdc_JcKeyboardActionScriptInputJPanel return jdc_JcKeyboardActionScriptInputJPanel;
@@ -134,12 +135,25 @@ jdisp_JcKeyboardActionScriptInputJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcKeyboardActionScriptInputJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcKeyboardActionScriptInputJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcKeyboardActionScriptInputJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyboardActionScriptInputJPanel {
+        jr_init_failed(jdesc_JcKeyboardActionScriptInputJPanel());
+        return JNULL;
+    }
     if !jci_JcKeyboardActionScriptInputJPanel {
         jci_JcKeyboardActionScriptInputJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcKeyboardActionScriptInputJPanel();
+        if jxp {
+            jcf_JcKeyboardActionScriptInputJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

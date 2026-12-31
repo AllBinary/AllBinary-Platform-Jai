@@ -9,6 +9,7 @@ jsv_JcScreenCapture: [1] JV;
 jsd_JcScreenCapture :: () {
 }
 jci_JcScreenCapture: bool;
+jcf_JcScreenCapture: bool;
 jdc_JcScreenCapture: *JDesc;
 jdesc_JcScreenCapture :: () -> *JDesc {
     if jdc_JcScreenCapture return jdc_JcScreenCapture;
@@ -42,9 +43,22 @@ jdisp_JcScreenCapture :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcScreenCapture :: () -> JV {
+    return JNULL;
+}
 s_JcScreenCapture_m_jclinit_0 :: () -> JV {
+    if jcf_JcScreenCapture {
+        jr_init_failed(jdesc_JcScreenCapture());
+        return JNULL;
+    }
     if !jci_JcScreenCapture {
         jci_JcScreenCapture = true;
+        jcb_JcScreenCapture();
+        if jxp {
+            jcf_JcScreenCapture = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

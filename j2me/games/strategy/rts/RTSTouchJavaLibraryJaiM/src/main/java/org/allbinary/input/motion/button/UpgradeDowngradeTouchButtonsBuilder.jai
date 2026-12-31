@@ -8,6 +8,7 @@ jsv_JcUpgradeDowngradeTouchButtonsBuilder: [1] JV;
 jsd_JcUpgradeDowngradeTouchButtonsBuilder :: () {
 }
 jci_JcUpgradeDowngradeTouchButtonsBuilder: bool;
+jcf_JcUpgradeDowngradeTouchButtonsBuilder: bool;
 jdc_JcUpgradeDowngradeTouchButtonsBuilder: *JDesc;
 jdesc_JcUpgradeDowngradeTouchButtonsBuilder :: () -> *JDesc {
     if jdc_JcUpgradeDowngradeTouchButtonsBuilder return jdc_JcUpgradeDowngradeTouchButtonsBuilder;
@@ -38,12 +39,25 @@ jdisp_JcUpgradeDowngradeTouchButtonsBuilder :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpgradeDowngradeTouchButtonsBuilder_m_jclinit_0 :: () -> JV {
+jcb_JcUpgradeDowngradeTouchButtonsBuilder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseTouchInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUpgradeDowngradeTouchButtonsBuilder_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpgradeDowngradeTouchButtonsBuilder {
+        jr_init_failed(jdesc_JcUpgradeDowngradeTouchButtonsBuilder());
+        return JNULL;
+    }
     if !jci_JcUpgradeDowngradeTouchButtonsBuilder {
         jci_JcUpgradeDowngradeTouchButtonsBuilder = true;
-        jt1 = s_JcBaseTouchInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUpgradeDowngradeTouchButtonsBuilder();
+        if jxp {
+            jcf_JcUpgradeDowngradeTouchButtonsBuilder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

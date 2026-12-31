@@ -7,6 +7,7 @@ jsv_JcOrderItemIdGenerator: [1] JV;
 jsd_JcOrderItemIdGenerator :: () {
 }
 jci_JcOrderItemIdGenerator: bool;
+jcf_JcOrderItemIdGenerator: bool;
 jdc_JcOrderItemIdGenerator: *JDesc;
 jdesc_JcOrderItemIdGenerator :: () -> *JDesc {
     if jdc_JcOrderItemIdGenerator return jdc_JcOrderItemIdGenerator;
@@ -35,12 +36,25 @@ jdisp_JcOrderItemIdGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderItemIdGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcOrderItemIdGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderItemIdGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderItemIdGenerator {
+        jr_init_failed(jdesc_JcOrderItemIdGenerator());
+        return JNULL;
+    }
     if !jci_JcOrderItemIdGenerator {
         jci_JcOrderItemIdGenerator = true;
-        jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOrderItemIdGenerator();
+        if jxp {
+            jcf_JcOrderItemIdGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

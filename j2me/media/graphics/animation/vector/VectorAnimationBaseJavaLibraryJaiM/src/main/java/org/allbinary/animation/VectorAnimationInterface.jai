@@ -6,6 +6,7 @@ jsv_JcVectorAnimationInterface: [1] JV;
 jsd_JcVectorAnimationInterface :: () {
 }
 jci_JcVectorAnimationInterface: bool;
+jcf_JcVectorAnimationInterface: bool;
 jdc_JcVectorAnimationInterface: *JDesc;
 jdesc_JcVectorAnimationInterface :: () -> *JDesc {
     if jdc_JcVectorAnimationInterface return jdc_JcVectorAnimationInterface;
@@ -32,9 +33,22 @@ jdisp_JcVectorAnimationInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVectorAnimationInterface :: () -> JV {
+    return JNULL;
+}
 s_JcVectorAnimationInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorAnimationInterface {
+        jr_init_failed(jdesc_JcVectorAnimationInterface());
+        return JNULL;
+    }
     if !jci_JcVectorAnimationInterface {
         jci_JcVectorAnimationInterface = true;
+        jcb_JcVectorAnimationInterface();
+        if jxp {
+            jcf_JcVectorAnimationInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

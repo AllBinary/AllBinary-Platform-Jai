@@ -11,6 +11,7 @@ jsd_JcCompositeShaderUpdater :: () {
     jsv_JcCompositeShaderUpdater[0] = JNULL;
 }
 jci_JcCompositeShaderUpdater: bool;
+jcf_JcCompositeShaderUpdater: bool;
 jdc_JcCompositeShaderUpdater: *JDesc;
 jdesc_JcCompositeShaderUpdater :: () -> *JDesc {
     if jdc_JcCompositeShaderUpdater return jdc_JcCompositeShaderUpdater;
@@ -40,31 +41,44 @@ jdisp_JcCompositeShaderUpdater :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompositeShaderUpdater_m_jclinit_0 :: () -> JV {
+jcb_JcCompositeShaderUpdater :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9: JV;
+    jt1 = s_JcShaderUpdater_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getArrayInstance_0, JV.[]);
+    if jxp return JNULL;
+    jt3 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_send(jt3, Z_jm__getArrayInstance_0, JV.[]);
+    if jxp return JNULL;
+    jt5 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt6 = jr_send(jt5, Z_jm__getArrayInstance_0, JV.[]);
+    if jxp return JNULL;
+    jt7 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt8 = jr_getf(jt7, Q_f__NULL__INT__ARRAY);
+    if jxp return JNULL;
+    jt9 = s_JcCompositeShaderUpdater_m_jnew_4(jt2, jt4, jt6, jt8);
+    if jxp return JNULL;
+    jsv_JcCompositeShaderUpdater[X_JcCompositeShaderUpdater_f_instanceC] = jt9;
+    return JNULL;
+}
+s_JcCompositeShaderUpdater_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompositeShaderUpdater {
+        jr_init_failed(jdesc_JcCompositeShaderUpdater());
+        return JNULL;
+    }
     if !jci_JcCompositeShaderUpdater {
         jci_JcCompositeShaderUpdater = true;
-        jt1 = s_JcShaderUpdater_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getArrayInstance_0, JV.[]);
-        if jxp return JNULL;
-        jt3 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt4 = jr_send(jt3, Z_jm__getArrayInstance_0, JV.[]);
-        if jxp return JNULL;
-        jt5 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt6 = jr_send(jt5, Z_jm__getArrayInstance_0, JV.[]);
-        if jxp return JNULL;
-        jt7 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt8 = jr_getf(jt7, Q_f__NULL__INT__ARRAY);
-        if jxp return JNULL;
-        jt9 = s_JcCompositeShaderUpdater_m_jnew_4(jt2, jt4, jt6, jt8);
-        if jxp return JNULL;
-        jsv_JcCompositeShaderUpdater[X_JcCompositeShaderUpdater_f_instanceC] = jt9;
+        jcb_JcCompositeShaderUpdater();
+        if jxp {
+            jcf_JcCompositeShaderUpdater = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

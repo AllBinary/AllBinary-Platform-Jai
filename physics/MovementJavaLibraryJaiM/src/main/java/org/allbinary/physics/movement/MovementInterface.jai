@@ -8,6 +8,7 @@ jsv_JcMovementInterface: [1] JV;
 jsd_JcMovementInterface :: () {
 }
 jci_JcMovementInterface: bool;
+jcf_JcMovementInterface: bool;
 jdc_JcMovementInterface: *JDesc;
 jdesc_JcMovementInterface :: () -> *JDesc {
     if jdc_JcMovementInterface return jdc_JcMovementInterface;
@@ -36,9 +37,22 @@ jdisp_JcMovementInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMovementInterface :: () -> JV {
+    return JNULL;
+}
 s_JcMovementInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcMovementInterface {
+        jr_init_failed(jdesc_JcMovementInterface());
+        return JNULL;
+    }
     if !jci_JcMovementInterface {
         jci_JcMovementInterface = true;
+        jcb_JcMovementInterface();
+        if jxp {
+            jcf_JcMovementInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcTitleProgressBarPortionSetProgressRunnable: [1] JV;
 jsd_JcTitleProgressBarPortionSetProgressRunnable :: () {
 }
 jci_JcTitleProgressBarPortionSetProgressRunnable: bool;
+jcf_JcTitleProgressBarPortionSetProgressRunnable: bool;
 jdc_JcTitleProgressBarPortionSetProgressRunnable: *JDesc;
 jdesc_JcTitleProgressBarPortionSetProgressRunnable :: () -> *JDesc {
     if jdc_JcTitleProgressBarPortionSetProgressRunnable return jdc_JcTitleProgressBarPortionSetProgressRunnable;
@@ -35,12 +36,25 @@ jdisp_JcTitleProgressBarPortionSetProgressRunnable :: (s: s32, jthis: JV, a: [] 
     }
     return jr_no_method(jthis, s);
 }
-s_JcTitleProgressBarPortionSetProgressRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcTitleProgressBarPortionSetProgressRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProgressRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTitleProgressBarPortionSetProgressRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcTitleProgressBarPortionSetProgressRunnable {
+        jr_init_failed(jdesc_JcTitleProgressBarPortionSetProgressRunnable());
+        return JNULL;
+    }
     if !jci_JcTitleProgressBarPortionSetProgressRunnable {
         jci_JcTitleProgressBarPortionSetProgressRunnable = true;
-        jt1 = s_JcProgressRunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTitleProgressBarPortionSetProgressRunnable();
+        if jxp {
+            jcf_JcTitleProgressBarPortionSetProgressRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

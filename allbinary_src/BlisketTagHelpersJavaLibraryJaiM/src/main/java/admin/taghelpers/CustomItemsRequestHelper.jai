@@ -19,6 +19,7 @@ jsv_JcCustomItemsRequestHelper: [1] JV;
 jsd_JcCustomItemsRequestHelper :: () {
 }
 jci_JcCustomItemsRequestHelper: bool;
+jcf_JcCustomItemsRequestHelper: bool;
 jdc_JcCustomItemsRequestHelper: *JDesc;
 jdesc_JcCustomItemsRequestHelper :: () -> *JDesc {
     if jdc_JcCustomItemsRequestHelper return jdc_JcCustomItemsRequestHelper;
@@ -61,12 +62,25 @@ jdisp_JcCustomItemsRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomItemsRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcCustomItemsRequestHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifyTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomItemsRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomItemsRequestHelper {
+        jr_init_failed(jdesc_JcCustomItemsRequestHelper());
+        return JNULL;
+    }
     if !jci_JcCustomItemsRequestHelper {
         jci_JcCustomItemsRequestHelper = true;
-        jt1 = s_JcModifyTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomItemsRequestHelper();
+        if jxp {
+            jcf_JcCustomItemsRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

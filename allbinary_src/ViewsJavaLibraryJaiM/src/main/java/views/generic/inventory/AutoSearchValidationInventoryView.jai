@@ -10,6 +10,7 @@ jsv_JcAutoSearchValidationInventoryView: [1] JV;
 jsd_JcAutoSearchValidationInventoryView :: () {
 }
 jci_JcAutoSearchValidationInventoryView: bool;
+jcf_JcAutoSearchValidationInventoryView: bool;
 jdc_JcAutoSearchValidationInventoryView: *JDesc;
 jdesc_JcAutoSearchValidationInventoryView :: () -> *JDesc {
     if jdc_JcAutoSearchValidationInventoryView return jdc_JcAutoSearchValidationInventoryView;
@@ -42,12 +43,25 @@ jdisp_JcAutoSearchValidationInventoryView :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcAutoSearchValidationInventoryView_m_jclinit_0 :: () -> JV {
+jcb_JcAutoSearchValidationInventoryView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInventorySearch_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAutoSearchValidationInventoryView_m_jclinit_0 :: () -> JV {
+    if jcf_JcAutoSearchValidationInventoryView {
+        jr_init_failed(jdesc_JcAutoSearchValidationInventoryView());
+        return JNULL;
+    }
     if !jci_JcAutoSearchValidationInventoryView {
         jci_JcAutoSearchValidationInventoryView = true;
-        jt1 = s_JcInventorySearch_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAutoSearchValidationInventoryView();
+        if jxp {
+            jcf_JcAutoSearchValidationInventoryView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

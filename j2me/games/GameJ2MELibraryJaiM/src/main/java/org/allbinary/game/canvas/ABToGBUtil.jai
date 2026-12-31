@@ -10,6 +10,7 @@ jsd_JcABToGBUtil :: () {
     jsv_JcABToGBUtil[0] = JNULL;
 }
 jci_JcABToGBUtil: bool;
+jcf_JcABToGBUtil: bool;
 jdc_JcABToGBUtil: *JDesc;
 jdesc_JcABToGBUtil :: () -> *JDesc {
     if jdc_JcABToGBUtil return jdc_JcABToGBUtil;
@@ -39,13 +40,26 @@ jdisp_JcABToGBUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABToGBUtil_m_jclinit_0 :: () -> JV {
+jcb_JcABToGBUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABToGBUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcABToGBUtil[X_JcABToGBUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcABToGBUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcABToGBUtil {
+        jr_init_failed(jdesc_JcABToGBUtil());
+        return JNULL;
+    }
     if !jci_JcABToGBUtil {
         jci_JcABToGBUtil = true;
-        jt1 = s_JcABToGBUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcABToGBUtil[X_JcABToGBUtil_f_instance] = jt1;
+        jcb_JcABToGBUtil();
+        if jxp {
+            jcf_JcABToGBUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

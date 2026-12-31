@@ -13,6 +13,7 @@ jsd_JcWebCommandProcessor :: () {
     jsv_JcWebCommandProcessor[0] = JNULL;
 }
 jci_JcWebCommandProcessor: bool;
+jcf_JcWebCommandProcessor: bool;
 jdc_JcWebCommandProcessor: *JDesc;
 jdesc_JcWebCommandProcessor :: () -> *JDesc {
     if jdc_JcWebCommandProcessor return jdc_JcWebCommandProcessor;
@@ -46,13 +47,26 @@ jdisp_JcWebCommandProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWebCommandProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcWebCommandProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWebCommandProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWebCommandProcessor[X_JcWebCommandProcessor_f_instance] = jt1;
+    return JNULL;
+}
+s_JcWebCommandProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcWebCommandProcessor {
+        jr_init_failed(jdesc_JcWebCommandProcessor());
+        return JNULL;
+    }
     if !jci_JcWebCommandProcessor {
         jci_JcWebCommandProcessor = true;
-        jt1 = s_JcWebCommandProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWebCommandProcessor[X_JcWebCommandProcessor_f_instance] = jt1;
+        jcb_JcWebCommandProcessor();
+        if jxp {
+            jcf_JcWebCommandProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

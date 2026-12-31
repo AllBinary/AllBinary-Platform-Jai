@@ -18,6 +18,7 @@ jsv_JcHighScoresPaintable: [1] JV;
 jsd_JcHighScoresPaintable :: () {
 }
 jci_JcHighScoresPaintable: bool;
+jcf_JcHighScoresPaintable: bool;
 jdc_JcHighScoresPaintable: *JDesc;
 jdesc_JcHighScoresPaintable :: () -> *JDesc {
     if jdc_JcHighScoresPaintable return jdc_JcHighScoresPaintable;
@@ -65,12 +66,25 @@ jdisp_JcHighScoresPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHighScoresPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcHighScoresPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHighScoresPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoresPaintable {
+        jr_init_failed(jdesc_JcHighScoresPaintable());
+        return JNULL;
+    }
     if !jci_JcHighScoresPaintable {
         jci_JcHighScoresPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHighScoresPaintable();
+        if jxp {
+            jcf_JcHighScoresPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

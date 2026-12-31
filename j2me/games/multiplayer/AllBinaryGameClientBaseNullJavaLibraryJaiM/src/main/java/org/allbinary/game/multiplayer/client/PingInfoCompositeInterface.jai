@@ -6,6 +6,7 @@ jsv_JcPingInfoCompositeInterface: [1] JV;
 jsd_JcPingInfoCompositeInterface :: () {
 }
 jci_JcPingInfoCompositeInterface: bool;
+jcf_JcPingInfoCompositeInterface: bool;
 jdc_JcPingInfoCompositeInterface: *JDesc;
 jdesc_JcPingInfoCompositeInterface :: () -> *JDesc {
     if jdc_JcPingInfoCompositeInterface return jdc_JcPingInfoCompositeInterface;
@@ -30,9 +31,22 @@ jdisp_JcPingInfoCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPingInfoCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPingInfoCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPingInfoCompositeInterface {
+        jr_init_failed(jdesc_JcPingInfoCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcPingInfoCompositeInterface {
         jci_JcPingInfoCompositeInterface = true;
+        jcb_JcPingInfoCompositeInterface();
+        if jxp {
+            jcf_JcPingInfoCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

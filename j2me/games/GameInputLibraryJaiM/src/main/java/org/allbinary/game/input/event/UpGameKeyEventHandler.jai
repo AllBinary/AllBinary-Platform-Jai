@@ -16,6 +16,7 @@ jsd_JcUpGameKeyEventHandler :: () {
     jsv_JcUpGameKeyEventHandler[1] = JNULL;
 }
 jci_JcUpGameKeyEventHandler: bool;
+jcf_JcUpGameKeyEventHandler: bool;
 jdc_JcUpGameKeyEventHandler: *JDesc;
 jdesc_JcUpGameKeyEventHandler :: () -> *JDesc {
     if jdc_JcUpGameKeyEventHandler return jdc_JcUpGameKeyEventHandler;
@@ -54,29 +55,42 @@ jdisp_JcUpGameKeyEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpGameKeyEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcUpGameKeyEventHandler :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = s_JcUpGameKeyEventHandlerBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcUpGameKeyEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUpGameKeyEventHandler[X_JcUpGameKeyEventHandler_f_instance] = jt1;
+    jt1 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt2 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt3 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt4 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt5 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt6 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt7 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6]);
+    jsv_JcUpGameKeyEventHandler[X_JcUpGameKeyEventHandler_f_instanceArray] = jt7;
+    return JNULL;
+}
+s_JcUpGameKeyEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpGameKeyEventHandler {
+        jr_init_failed(jdesc_JcUpGameKeyEventHandler());
+        return JNULL;
+    }
     if !jci_JcUpGameKeyEventHandler {
         jci_JcUpGameKeyEventHandler = true;
-        jt1 = s_JcUpGameKeyEventHandlerBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcUpGameKeyEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcUpGameKeyEventHandler[X_JcUpGameKeyEventHandler_f_instance] = jt1;
-        jt1 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt2 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt3 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt4 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt5 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt6 = s_JcUpGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt7 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6]);
-        jsv_JcUpGameKeyEventHandler[X_JcUpGameKeyEventHandler_f_instanceArray] = jt7;
+        jcb_JcUpGameKeyEventHandler();
+        if jxp {
+            jcf_JcUpGameKeyEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

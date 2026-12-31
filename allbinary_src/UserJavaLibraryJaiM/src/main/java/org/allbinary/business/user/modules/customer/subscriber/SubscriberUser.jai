@@ -11,6 +11,7 @@ jsv_JcSubscriberUser: [1] JV;
 jsd_JcSubscriberUser :: () {
 }
 jci_JcSubscriberUser: bool;
+jcf_JcSubscriberUser: bool;
 jdc_JcSubscriberUser: *JDesc;
 jdesc_JcSubscriberUser :: () -> *JDesc {
     if jdc_JcSubscriberUser return jdc_JcSubscriberUser;
@@ -47,12 +48,25 @@ jdisp_JcSubscriberUser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSubscriberUser_m_jclinit_0 :: () -> JV {
+jcb_JcSubscriberUser :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUser_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSubscriberUser_m_jclinit_0 :: () -> JV {
+    if jcf_JcSubscriberUser {
+        jr_init_failed(jdesc_JcSubscriberUser());
+        return JNULL;
+    }
     if !jci_JcSubscriberUser {
         jci_JcSubscriberUser = true;
-        jt1 = s_JcUser_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSubscriberUser();
+        if jxp {
+            jcf_JcSubscriberUser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

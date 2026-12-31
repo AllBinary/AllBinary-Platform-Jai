@@ -10,6 +10,7 @@ jsd_JcSWTProcessor :: () {
     jsv_JcSWTProcessor[0] = JNULL;
 }
 jci_JcSWTProcessor: bool;
+jcf_JcSWTProcessor: bool;
 jdc_JcSWTProcessor: *JDesc;
 jdesc_JcSWTProcessor :: () -> *JDesc {
     if jdc_JcSWTProcessor return jdc_JcSWTProcessor;
@@ -40,13 +41,26 @@ jdisp_JcSWTProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSWTProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSWTProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSWTProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSWTProcessor[X_JcSWTProcessor_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSWTProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSWTProcessor {
+        jr_init_failed(jdesc_JcSWTProcessor());
+        return JNULL;
+    }
     if !jci_JcSWTProcessor {
         jci_JcSWTProcessor = true;
-        jt1 = s_JcSWTProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSWTProcessor[X_JcSWTProcessor_f_instance] = jt1;
+        jcb_JcSWTProcessor();
+        if jxp {
+            jcf_JcSWTProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

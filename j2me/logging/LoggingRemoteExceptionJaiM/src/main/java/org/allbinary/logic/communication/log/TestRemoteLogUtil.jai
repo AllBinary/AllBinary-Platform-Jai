@@ -8,6 +8,7 @@ jsd_JcTestRemoteLogUtil :: () {
     jsv_JcTestRemoteLogUtil[0] = JNULL;
 }
 jci_JcTestRemoteLogUtil: bool;
+jcf_JcTestRemoteLogUtil: bool;
 jdc_JcTestRemoteLogUtil: *JDesc;
 jdesc_JcTestRemoteLogUtil :: () -> *JDesc {
     if jdc_JcTestRemoteLogUtil return jdc_JcTestRemoteLogUtil;
@@ -35,10 +36,23 @@ jdisp_JcTestRemoteLogUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTestRemoteLogUtil :: () -> JV {
+    jsv_JcTestRemoteLogUtil[X_JcTestRemoteLogUtil_f_PATH] = jr_s("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\");
+    return JNULL;
+}
 s_JcTestRemoteLogUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTestRemoteLogUtil {
+        jr_init_failed(jdesc_JcTestRemoteLogUtil());
+        return JNULL;
+    }
     if !jci_JcTestRemoteLogUtil {
         jci_JcTestRemoteLogUtil = true;
-        jsv_JcTestRemoteLogUtil[X_JcTestRemoteLogUtil_f_PATH] = jr_s("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\");
+        jcb_JcTestRemoteLogUtil();
+        if jxp {
+            jcf_JcTestRemoteLogUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

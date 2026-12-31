@@ -12,6 +12,7 @@ jsv_JcPaymentTransactionHelper: [1] JV;
 jsd_JcPaymentTransactionHelper :: () {
 }
 jci_JcPaymentTransactionHelper: bool;
+jcf_JcPaymentTransactionHelper: bool;
 jdc_JcPaymentTransactionHelper: *JDesc;
 jdesc_JcPaymentTransactionHelper :: () -> *JDesc {
     if jdc_JcPaymentTransactionHelper return jdc_JcPaymentTransactionHelper;
@@ -46,12 +47,25 @@ jdisp_JcPaymentTransactionHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentTransactionHelper_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentTransactionHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentTransactionHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentTransactionHelper {
+        jr_init_failed(jdesc_JcPaymentTransactionHelper());
+        return JNULL;
+    }
     if !jci_JcPaymentTransactionHelper {
         jci_JcPaymentTransactionHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentTransactionHelper();
+        if jxp {
+            jcf_JcPaymentTransactionHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

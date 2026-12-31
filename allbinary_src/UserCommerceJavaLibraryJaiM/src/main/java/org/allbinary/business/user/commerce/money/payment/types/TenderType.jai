@@ -9,6 +9,7 @@ jsv_JcTenderType: [1] JV;
 jsd_JcTenderType :: () {
 }
 jci_JcTenderType: bool;
+jcf_JcTenderType: bool;
 jdc_JcTenderType: *JDesc;
 jdesc_JcTenderType :: () -> *JDesc {
     if jdc_JcTenderType return jdc_JcTenderType;
@@ -38,9 +39,22 @@ jdisp_JcTenderType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTenderType :: () -> JV {
+    return JNULL;
+}
 s_JcTenderType_m_jclinit_0 :: () -> JV {
+    if jcf_JcTenderType {
+        jr_init_failed(jdesc_JcTenderType());
+        return JNULL;
+    }
     if !jci_JcTenderType {
         jci_JcTenderType = true;
+        jcb_JcTenderType();
+        if jxp {
+            jcf_JcTenderType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

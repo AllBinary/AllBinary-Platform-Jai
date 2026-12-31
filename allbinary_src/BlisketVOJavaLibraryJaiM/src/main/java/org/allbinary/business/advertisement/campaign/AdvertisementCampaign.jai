@@ -12,6 +12,7 @@ jsv_JcAdvertisementCampaign: [1] JV;
 jsd_JcAdvertisementCampaign :: () {
 }
 jci_JcAdvertisementCampaign: bool;
+jcf_JcAdvertisementCampaign: bool;
 jdc_JcAdvertisementCampaign: *JDesc;
 jdesc_JcAdvertisementCampaign :: () -> *JDesc {
     if jdc_JcAdvertisementCampaign return jdc_JcAdvertisementCampaign;
@@ -48,9 +49,22 @@ jdisp_JcAdvertisementCampaign :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvertisementCampaign :: () -> JV {
+    return JNULL;
+}
 s_JcAdvertisementCampaign_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementCampaign {
+        jr_init_failed(jdesc_JcAdvertisementCampaign());
+        return JNULL;
+    }
     if !jci_JcAdvertisementCampaign {
         jci_JcAdvertisementCampaign = true;
+        jcb_JcAdvertisementCampaign();
+        if jxp {
+            jcf_JcAdvertisementCampaign = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

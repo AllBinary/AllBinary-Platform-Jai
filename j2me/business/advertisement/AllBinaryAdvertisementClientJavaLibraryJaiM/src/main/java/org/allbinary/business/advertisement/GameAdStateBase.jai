@@ -30,6 +30,7 @@ jsv_JcGameAdStateBase: [1] JV;
 jsd_JcGameAdStateBase :: () {
 }
 jci_JcGameAdStateBase: bool;
+jcf_JcGameAdStateBase: bool;
 jdc_JcGameAdStateBase: *JDesc;
 jdesc_JcGameAdStateBase :: () -> *JDesc {
     if jdc_JcGameAdStateBase return jdc_JcGameAdStateBase;
@@ -99,9 +100,22 @@ jdisp_JcGameAdStateBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameAdStateBase :: () -> JV {
+    return JNULL;
+}
 s_JcGameAdStateBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameAdStateBase {
+        jr_init_failed(jdesc_JcGameAdStateBase());
+        return JNULL;
+    }
     if !jci_JcGameAdStateBase {
         jci_JcGameAdStateBase = true;
+        jcb_JcGameAdStateBase();
+        if jxp {
+            jcf_JcGameAdStateBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

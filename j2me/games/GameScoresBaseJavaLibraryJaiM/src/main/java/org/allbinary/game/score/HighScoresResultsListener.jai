@@ -6,6 +6,7 @@ jsv_JcHighScoresResultsListener: [1] JV;
 jsd_JcHighScoresResultsListener :: () {
 }
 jci_JcHighScoresResultsListener: bool;
+jcf_JcHighScoresResultsListener: bool;
 jdc_JcHighScoresResultsListener: *JDesc;
 jdesc_JcHighScoresResultsListener :: () -> *JDesc {
     if jdc_JcHighScoresResultsListener return jdc_JcHighScoresResultsListener;
@@ -30,9 +31,22 @@ jdisp_JcHighScoresResultsListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHighScoresResultsListener :: () -> JV {
+    return JNULL;
+}
 s_JcHighScoresResultsListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoresResultsListener {
+        jr_init_failed(jdesc_JcHighScoresResultsListener());
+        return JNULL;
+    }
     if !jci_JcHighScoresResultsListener {
         jci_JcHighScoresResultsListener = true;
+        jcb_JcHighScoresResultsListener();
+        if jxp {
+            jcf_JcHighScoresResultsListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

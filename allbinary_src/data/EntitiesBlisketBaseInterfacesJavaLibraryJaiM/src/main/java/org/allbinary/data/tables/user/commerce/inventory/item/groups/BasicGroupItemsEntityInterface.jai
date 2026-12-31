@@ -8,6 +8,7 @@ jsv_JcBasicGroupItemsEntityInterface: [1] JV;
 jsd_JcBasicGroupItemsEntityInterface :: () {
 }
 jci_JcBasicGroupItemsEntityInterface: bool;
+jcf_JcBasicGroupItemsEntityInterface: bool;
 jdc_JcBasicGroupItemsEntityInterface: *JDesc;
 jdesc_JcBasicGroupItemsEntityInterface :: () -> *JDesc {
     if jdc_JcBasicGroupItemsEntityInterface return jdc_JcBasicGroupItemsEntityInterface;
@@ -37,9 +38,22 @@ jdisp_JcBasicGroupItemsEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicGroupItemsEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBasicGroupItemsEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGroupItemsEntityInterface {
+        jr_init_failed(jdesc_JcBasicGroupItemsEntityInterface());
+        return JNULL;
+    }
     if !jci_JcBasicGroupItemsEntityInterface {
         jci_JcBasicGroupItemsEntityInterface = true;
+        jcb_JcBasicGroupItemsEntityInterface();
+        if jxp {
+            jcf_JcBasicGroupItemsEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

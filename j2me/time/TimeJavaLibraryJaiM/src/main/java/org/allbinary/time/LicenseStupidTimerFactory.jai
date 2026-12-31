@@ -8,6 +8,7 @@ jsd_JcLicenseStupidTimerFactory :: () {
     jsv_JcLicenseStupidTimerFactory[0] = JNULL;
 }
 jci_JcLicenseStupidTimerFactory: bool;
+jcf_JcLicenseStupidTimerFactory: bool;
 jdc_JcLicenseStupidTimerFactory: *JDesc;
 jdesc_JcLicenseStupidTimerFactory :: () -> *JDesc {
     if jdc_JcLicenseStupidTimerFactory return jdc_JcLicenseStupidTimerFactory;
@@ -35,13 +36,26 @@ jdisp_JcLicenseStupidTimerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLicenseStupidTimerFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLicenseStupidTimerFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStupidTimer_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLicenseStupidTimerFactory[X_JcLicenseStupidTimerFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLicenseStupidTimerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseStupidTimerFactory {
+        jr_init_failed(jdesc_JcLicenseStupidTimerFactory());
+        return JNULL;
+    }
     if !jci_JcLicenseStupidTimerFactory {
         jci_JcLicenseStupidTimerFactory = true;
-        jt1 = s_JcStupidTimer_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLicenseStupidTimerFactory[X_JcLicenseStupidTimerFactory_f_instance] = jt1;
+        jcb_JcLicenseStupidTimerFactory();
+        if jxp {
+            jcf_JcLicenseStupidTimerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

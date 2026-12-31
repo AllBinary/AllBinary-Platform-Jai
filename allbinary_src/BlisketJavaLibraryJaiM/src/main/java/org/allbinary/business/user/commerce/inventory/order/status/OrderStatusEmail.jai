@@ -15,6 +15,7 @@ jsv_JcOrderStatusEmail: [1] JV;
 jsd_JcOrderStatusEmail :: () {
 }
 jci_JcOrderStatusEmail: bool;
+jcf_JcOrderStatusEmail: bool;
 jdc_JcOrderStatusEmail: *JDesc;
 jdesc_JcOrderStatusEmail :: () -> *JDesc {
     if jdc_JcOrderStatusEmail return jdc_JcOrderStatusEmail;
@@ -51,9 +52,22 @@ jdisp_JcOrderStatusEmail :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrderStatusEmail :: () -> JV {
+    return JNULL;
+}
 s_JcOrderStatusEmail_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderStatusEmail {
+        jr_init_failed(jdesc_JcOrderStatusEmail());
+        return JNULL;
+    }
     if !jci_JcOrderStatusEmail {
         jci_JcOrderStatusEmail = true;
+        jcb_JcOrderStatusEmail();
+        if jxp {
+            jcf_JcOrderStatusEmail = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

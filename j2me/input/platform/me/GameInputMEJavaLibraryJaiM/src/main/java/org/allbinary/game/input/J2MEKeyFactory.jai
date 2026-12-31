@@ -18,6 +18,7 @@ jsd_JcJ2MEKeyFactory :: () {
     jsv_JcJ2MEKeyFactory[0] = JNULL;
 }
 jci_JcJ2MEKeyFactory: bool;
+jcf_JcJ2MEKeyFactory: bool;
 jdc_JcJ2MEKeyFactory: *JDesc;
 jdesc_JcJ2MEKeyFactory :: () -> *JDesc {
     if jdc_JcJ2MEKeyFactory return jdc_JcJ2MEKeyFactory;
@@ -64,13 +65,26 @@ jdisp_JcJ2MEKeyFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcJ2MEKeyFactory_m_jclinit_0 :: () -> JV {
+jcb_JcJ2MEKeyFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJ2MEKeyFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcJ2MEKeyFactory[X_JcJ2MEKeyFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcJ2MEKeyFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcJ2MEKeyFactory {
+        jr_init_failed(jdesc_JcJ2MEKeyFactory());
+        return JNULL;
+    }
     if !jci_JcJ2MEKeyFactory {
         jci_JcJ2MEKeyFactory = true;
-        jt1 = s_JcJ2MEKeyFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcJ2MEKeyFactory[X_JcJ2MEKeyFactory_f_instance] = jt1;
+        jcb_JcJ2MEKeyFactory();
+        if jxp {
+            jcf_JcJ2MEKeyFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

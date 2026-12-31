@@ -9,6 +9,7 @@ jsd_JcEarlySoundsFactory :: () {
     jsv_JcEarlySoundsFactory[0] = JNULL;
 }
 jci_JcEarlySoundsFactory: bool;
+jcf_JcEarlySoundsFactory: bool;
 jdc_JcEarlySoundsFactory: *JDesc;
 jdesc_JcEarlySoundsFactory :: () -> *JDesc {
     if jdc_JcEarlySoundsFactory return jdc_JcEarlySoundsFactory;
@@ -38,15 +39,28 @@ jdisp_JcEarlySoundsFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEarlySoundsFactory_m_jclinit_0 :: () -> JV {
+jcb_JcEarlySoundsFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseSoundsFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcEarlySoundsFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcEarlySoundsFactory[X_JcEarlySoundsFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcEarlySoundsFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcEarlySoundsFactory {
+        jr_init_failed(jdesc_JcEarlySoundsFactory());
+        return JNULL;
+    }
     if !jci_JcEarlySoundsFactory {
         jci_JcEarlySoundsFactory = true;
-        jt1 = s_JcBaseSoundsFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcEarlySoundsFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcEarlySoundsFactory[X_JcEarlySoundsFactory_f_instance] = jt1;
+        jcb_JcEarlySoundsFactory();
+        if jxp {
+            jcf_JcEarlySoundsFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

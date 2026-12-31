@@ -12,6 +12,7 @@ jsd_JcTrackballGameInputMotionEventProcessor :: () {
     jsv_JcTrackballGameInputMotionEventProcessor[0] = JNULL;
 }
 jci_JcTrackballGameInputMotionEventProcessor: bool;
+jcf_JcTrackballGameInputMotionEventProcessor: bool;
 jdc_JcTrackballGameInputMotionEventProcessor: *JDesc;
 jdesc_JcTrackballGameInputMotionEventProcessor :: () -> *JDesc {
     if jdc_JcTrackballGameInputMotionEventProcessor return jdc_JcTrackballGameInputMotionEventProcessor;
@@ -44,15 +45,28 @@ jdisp_JcTrackballGameInputMotionEventProcessor :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
-s_JcTrackballGameInputMotionEventProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcTrackballGameInputMotionEventProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMotionEventProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTrackballGameInputMotionEventProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTrackballGameInputMotionEventProcessor[X_JcTrackballGameInputMotionEventProcessor_f_PROCESSOR] = jt1;
+    return JNULL;
+}
+s_JcTrackballGameInputMotionEventProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcTrackballGameInputMotionEventProcessor {
+        jr_init_failed(jdesc_JcTrackballGameInputMotionEventProcessor());
+        return JNULL;
+    }
     if !jci_JcTrackballGameInputMotionEventProcessor {
         jci_JcTrackballGameInputMotionEventProcessor = true;
-        jt1 = s_JcMotionEventProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTrackballGameInputMotionEventProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTrackballGameInputMotionEventProcessor[X_JcTrackballGameInputMotionEventProcessor_f_PROCESSOR] = jt1;
+        jcb_JcTrackballGameInputMotionEventProcessor();
+        if jxp {
+            jcf_JcTrackballGameInputMotionEventProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcStoreFrontTag: [1] JV;
 jsd_JcStoreFrontTag :: () {
 }
 jci_JcStoreFrontTag: bool;
+jcf_JcStoreFrontTag: bool;
 jdc_JcStoreFrontTag: *JDesc;
 jdesc_JcStoreFrontTag :: () -> *JDesc {
     if jdc_JcStoreFrontTag return jdc_JcStoreFrontTag;
@@ -36,12 +37,25 @@ jdisp_JcStoreFrontTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontTag_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreFrontTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontTag {
+        jr_init_failed(jdesc_JcStoreFrontTag());
+        return JNULL;
+    }
     if !jci_JcStoreFrontTag {
         jci_JcStoreFrontTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreFrontTag();
+        if jxp {
+            jcf_JcStoreFrontTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

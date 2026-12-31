@@ -7,6 +7,7 @@ jsv_JcNativeLibraryClassLoader: [1] JV;
 jsd_JcNativeLibraryClassLoader :: () {
 }
 jci_JcNativeLibraryClassLoader: bool;
+jcf_JcNativeLibraryClassLoader: bool;
 jdc_JcNativeLibraryClassLoader: *JDesc;
 jdesc_JcNativeLibraryClassLoader :: () -> *JDesc {
     if jdc_JcNativeLibraryClassLoader return jdc_JcNativeLibraryClassLoader;
@@ -32,12 +33,25 @@ jdisp_JcNativeLibraryClassLoader :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNativeLibraryClassLoader_m_jclinit_0 :: () -> JV {
+jcb_JcNativeLibraryClassLoader :: () -> JV {
     jt1: JV;
+    jt1 = s_JcClassLoader_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNativeLibraryClassLoader_m_jclinit_0 :: () -> JV {
+    if jcf_JcNativeLibraryClassLoader {
+        jr_init_failed(jdesc_JcNativeLibraryClassLoader());
+        return JNULL;
+    }
     if !jci_JcNativeLibraryClassLoader {
         jci_JcNativeLibraryClassLoader = true;
-        jt1 = s_JcClassLoader_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNativeLibraryClassLoader();
+        if jxp {
+            jcf_JcNativeLibraryClassLoader = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

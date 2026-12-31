@@ -6,6 +6,7 @@ jsv_JcAllBinaryPlatformImageRotationAnimationFactory: [1] JV;
 jsd_JcAllBinaryPlatformImageRotationAnimationFactory :: () {
 }
 jci_JcAllBinaryPlatformImageRotationAnimationFactory: bool;
+jcf_JcAllBinaryPlatformImageRotationAnimationFactory: bool;
 jdc_JcAllBinaryPlatformImageRotationAnimationFactory: *JDesc;
 jdesc_JcAllBinaryPlatformImageRotationAnimationFactory :: () -> *JDesc {
     if jdc_JcAllBinaryPlatformImageRotationAnimationFactory return jdc_JcAllBinaryPlatformImageRotationAnimationFactory;
@@ -30,12 +31,25 @@ jdisp_JcAllBinaryPlatformImageRotationAnimationFactory :: (s: s32, jthis: JV, a:
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryPlatformImageRotationAnimationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryPlatformImageRotationAnimationFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryAndroidImageRotationAnimationFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryPlatformImageRotationAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryPlatformImageRotationAnimationFactory {
+        jr_init_failed(jdesc_JcAllBinaryPlatformImageRotationAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcAllBinaryPlatformImageRotationAnimationFactory {
         jci_JcAllBinaryPlatformImageRotationAnimationFactory = true;
-        jt1 = s_JcAllBinaryAndroidImageRotationAnimationFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryPlatformImageRotationAnimationFactory();
+        if jxp {
+            jcf_JcAllBinaryPlatformImageRotationAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

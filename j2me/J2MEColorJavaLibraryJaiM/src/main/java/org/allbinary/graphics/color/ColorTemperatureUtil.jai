@@ -10,6 +10,7 @@ jsd_JcColorTemperatureUtil :: () {
     jsv_JcColorTemperatureUtil[0] = JNULL;
 }
 jci_JcColorTemperatureUtil: bool;
+jcf_JcColorTemperatureUtil: bool;
 jdc_JcColorTemperatureUtil: *JDesc;
 jdesc_JcColorTemperatureUtil :: () -> *JDesc {
     if jdc_JcColorTemperatureUtil return jdc_JcColorTemperatureUtil;
@@ -40,13 +41,26 @@ jdisp_JcColorTemperatureUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorTemperatureUtil_m_jclinit_0 :: () -> JV {
+jcb_JcColorTemperatureUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcColorTemperatureUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcColorTemperatureUtil[X_JcColorTemperatureUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcColorTemperatureUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorTemperatureUtil {
+        jr_init_failed(jdesc_JcColorTemperatureUtil());
+        return JNULL;
+    }
     if !jci_JcColorTemperatureUtil {
         jci_JcColorTemperatureUtil = true;
-        jt1 = s_JcColorTemperatureUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcColorTemperatureUtil[X_JcColorTemperatureUtil_f_instance] = jt1;
+        jcb_JcColorTemperatureUtil();
+        if jxp {
+            jcf_JcColorTemperatureUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

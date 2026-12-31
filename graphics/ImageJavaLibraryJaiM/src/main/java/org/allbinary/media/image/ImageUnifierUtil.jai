@@ -12,6 +12,7 @@ jsd_JcImageUnifierUtil :: () {
     jsv_JcImageUnifierUtil[0] = JNULL;
 }
 jci_JcImageUnifierUtil: bool;
+jcf_JcImageUnifierUtil: bool;
 jdc_JcImageUnifierUtil: *JDesc;
 jdesc_JcImageUnifierUtil :: () -> *JDesc {
     if jdc_JcImageUnifierUtil return jdc_JcImageUnifierUtil;
@@ -45,13 +46,26 @@ jdisp_JcImageUnifierUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageUnifierUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImageUnifierUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageUnifierUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageUnifierUtil[X_JcImageUnifierUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImageUnifierUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageUnifierUtil {
+        jr_init_failed(jdesc_JcImageUnifierUtil());
+        return JNULL;
+    }
     if !jci_JcImageUnifierUtil {
         jci_JcImageUnifierUtil = true;
-        jt1 = s_JcImageUnifierUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageUnifierUtil[X_JcImageUnifierUtil_f_instance] = jt1;
+        jcb_JcImageUnifierUtil();
+        if jxp {
+            jcf_JcImageUnifierUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

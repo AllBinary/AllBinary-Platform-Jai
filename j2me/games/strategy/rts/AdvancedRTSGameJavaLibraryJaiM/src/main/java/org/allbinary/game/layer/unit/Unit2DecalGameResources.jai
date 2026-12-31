@@ -10,6 +10,7 @@ jsd_JcUnit2DecalGameResources :: () {
     jsv_JcUnit2DecalGameResources[0] = JNULL;
 }
 jci_JcUnit2DecalGameResources: bool;
+jcf_JcUnit2DecalGameResources: bool;
 jdc_JcUnit2DecalGameResources: *JDesc;
 jdesc_JcUnit2DecalGameResources :: () -> *JDesc {
     if jdc_JcUnit2DecalGameResources return jdc_JcUnit2DecalGameResources;
@@ -41,17 +42,30 @@ jdisp_JcUnit2DecalGameResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUnit2DecalGameResources_m_jclinit_0 :: () -> JV {
+jcb_JcUnit2DecalGameResources :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcBasicGameResources_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcUnit2DecalGameResources[X_JcUnit2DecalGameResources_f_instance] = jt2;
+    return JNULL;
+}
+s_JcUnit2DecalGameResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnit2DecalGameResources {
+        jr_init_failed(jdesc_JcUnit2DecalGameResources());
+        return JNULL;
+    }
     if !jci_JcUnit2DecalGameResources {
         jci_JcUnit2DecalGameResources = true;
-        jt1 = s_JcBasicGameResources_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcUnit2DecalGameResources[X_JcUnit2DecalGameResources_f_instance] = jt2;
+        jcb_JcUnit2DecalGameResources();
+        if jxp {
+            jcf_JcUnit2DecalGameResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcPriorityRunnable: [1] JV;
 jsd_JcPriorityRunnable :: () {
 }
 jci_JcPriorityRunnable: bool;
+jcf_JcPriorityRunnable: bool;
 jdc_JcPriorityRunnable: *JDesc;
 jdesc_JcPriorityRunnable :: () -> *JDesc {
     if jdc_JcPriorityRunnable return jdc_JcPriorityRunnable;
@@ -37,9 +38,22 @@ jdisp_JcPriorityRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPriorityRunnable :: () -> JV {
+    return JNULL;
+}
 s_JcPriorityRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcPriorityRunnable {
+        jr_init_failed(jdesc_JcPriorityRunnable());
+        return JNULL;
+    }
     if !jci_JcPriorityRunnable {
         jci_JcPriorityRunnable = true;
+        jcb_JcPriorityRunnable();
+        if jxp {
+            jcf_JcPriorityRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

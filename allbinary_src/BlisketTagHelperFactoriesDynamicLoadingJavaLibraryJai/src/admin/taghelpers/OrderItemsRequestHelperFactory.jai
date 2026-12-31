@@ -11,6 +11,7 @@ jsd_JcOrderItemsRequestHelperFactory :: () {
     jsv_JcOrderItemsRequestHelperFactory[1] = JNULL;
 }
 jci_JcOrderItemsRequestHelperFactory: bool;
+jcf_JcOrderItemsRequestHelperFactory: bool;
 jdc_JcOrderItemsRequestHelperFactory: *JDesc;
 jdesc_JcOrderItemsRequestHelperFactory :: () -> *JDesc {
     if jdc_JcOrderItemsRequestHelperFactory return jdc_JcOrderItemsRequestHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcOrderItemsRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrderItemsRequestHelperFactory :: () -> JV {
+    jsv_JcOrderItemsRequestHelperFactory[X_JcOrderItemsRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.OrderItemsRequestHelper");
+    jsv_JcOrderItemsRequestHelperFactory[X_JcOrderItemsRequestHelperFactory_f_FACTORYNAME] = jr_s("OrderItemsRequestHelperFactory");
+    return JNULL;
+}
 s_JcOrderItemsRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderItemsRequestHelperFactory {
+        jr_init_failed(jdesc_JcOrderItemsRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcOrderItemsRequestHelperFactory {
         jci_JcOrderItemsRequestHelperFactory = true;
-        jsv_JcOrderItemsRequestHelperFactory[X_JcOrderItemsRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.OrderItemsRequestHelper");
-        jsv_JcOrderItemsRequestHelperFactory[X_JcOrderItemsRequestHelperFactory_f_FACTORYNAME] = jr_s("OrderItemsRequestHelperFactory");
+        jcb_JcOrderItemsRequestHelperFactory();
+        if jxp {
+            jcf_JcOrderItemsRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

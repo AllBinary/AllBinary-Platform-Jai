@@ -8,6 +8,7 @@ jsd_JcGeologicalResourceInfoHudPaintableSingleton :: () {
     jsv_JcGeologicalResourceInfoHudPaintableSingleton[0] = JNULL;
 }
 jci_JcGeologicalResourceInfoHudPaintableSingleton: bool;
+jcf_JcGeologicalResourceInfoHudPaintableSingleton: bool;
 jdc_JcGeologicalResourceInfoHudPaintableSingleton: *JDesc;
 jdesc_JcGeologicalResourceInfoHudPaintableSingleton :: () -> *JDesc {
     if jdc_JcGeologicalResourceInfoHudPaintableSingleton return jdc_JcGeologicalResourceInfoHudPaintableSingleton;
@@ -35,13 +36,26 @@ jdisp_JcGeologicalResourceInfoHudPaintableSingleton :: (s: s32, jthis: JV, a: []
     }
     return jr_no_method(jthis, s);
 }
-s_JcGeologicalResourceInfoHudPaintableSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcGeologicalResourceInfoHudPaintableSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGeologicalResourceInfoHudPaintable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGeologicalResourceInfoHudPaintableSingleton[X_JcGeologicalResourceInfoHudPaintableSingleton_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGeologicalResourceInfoHudPaintableSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeologicalResourceInfoHudPaintableSingleton {
+        jr_init_failed(jdesc_JcGeologicalResourceInfoHudPaintableSingleton());
+        return JNULL;
+    }
     if !jci_JcGeologicalResourceInfoHudPaintableSingleton {
         jci_JcGeologicalResourceInfoHudPaintableSingleton = true;
-        jt1 = s_JcGeologicalResourceInfoHudPaintable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGeologicalResourceInfoHudPaintableSingleton[X_JcGeologicalResourceInfoHudPaintableSingleton_f_instance] = jt1;
+        jcb_JcGeologicalResourceInfoHudPaintableSingleton();
+        if jxp {
+            jcf_JcGeologicalResourceInfoHudPaintableSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

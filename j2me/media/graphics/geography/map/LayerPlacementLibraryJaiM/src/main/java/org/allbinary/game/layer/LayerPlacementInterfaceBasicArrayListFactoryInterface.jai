@@ -7,6 +7,7 @@ jsv_JcLayerPlacementInterfaceBasicArrayListFactoryInterface: [1] JV;
 jsd_JcLayerPlacementInterfaceBasicArrayListFactoryInterface :: () {
 }
 jci_JcLayerPlacementInterfaceBasicArrayListFactoryInterface: bool;
+jcf_JcLayerPlacementInterfaceBasicArrayListFactoryInterface: bool;
 jdc_JcLayerPlacementInterfaceBasicArrayListFactoryInterface: *JDesc;
 jdesc_JcLayerPlacementInterfaceBasicArrayListFactoryInterface :: () -> *JDesc {
     if jdc_JcLayerPlacementInterfaceBasicArrayListFactoryInterface return jdc_JcLayerPlacementInterfaceBasicArrayListFactoryInterface;
@@ -33,9 +34,22 @@ jdisp_JcLayerPlacementInterfaceBasicArrayListFactoryInterface :: (s: s32, jthis:
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerPlacementInterfaceBasicArrayListFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcLayerPlacementInterfaceBasicArrayListFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerPlacementInterfaceBasicArrayListFactoryInterface {
+        jr_init_failed(jdesc_JcLayerPlacementInterfaceBasicArrayListFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcLayerPlacementInterfaceBasicArrayListFactoryInterface {
         jci_JcLayerPlacementInterfaceBasicArrayListFactoryInterface = true;
+        jcb_JcLayerPlacementInterfaceBasicArrayListFactoryInterface();
+        if jxp {
+            jcf_JcLayerPlacementInterfaceBasicArrayListFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

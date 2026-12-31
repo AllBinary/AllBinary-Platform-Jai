@@ -20,6 +20,7 @@ jsv_JcAbeClientLicense: [1] JV;
 jsd_JcAbeClientLicense :: () {
 }
 jci_JcAbeClientLicense: bool;
+jcf_JcAbeClientLicense: bool;
 jdc_JcAbeClientLicense: *JDesc;
 jdesc_JcAbeClientLicense :: () -> *JDesc {
     if jdc_JcAbeClientLicense return jdc_JcAbeClientLicense;
@@ -68,9 +69,22 @@ jdisp_JcAbeClientLicense :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbeClientLicense :: () -> JV {
+    return JNULL;
+}
 s_JcAbeClientLicense_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbeClientLicense {
+        jr_init_failed(jdesc_JcAbeClientLicense());
+        return JNULL;
+    }
     if !jci_JcAbeClientLicense {
         jci_JcAbeClientLicense = true;
+        jcb_JcAbeClientLicense();
+        if jxp {
+            jcf_JcAbeClientLicense = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

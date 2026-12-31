@@ -10,6 +10,7 @@ jsv_JcAdvancedRTSProperties: [1] JV;
 jsd_JcAdvancedRTSProperties :: () {
 }
 jci_JcAdvancedRTSProperties: bool;
+jcf_JcAdvancedRTSProperties: bool;
 jdc_JcAdvancedRTSProperties: *JDesc;
 jdesc_JcAdvancedRTSProperties :: () -> *JDesc {
     if jdc_JcAdvancedRTSProperties return jdc_JcAdvancedRTSProperties;
@@ -38,9 +39,22 @@ jdisp_JcAdvancedRTSProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvancedRTSProperties :: () -> JV {
+    return JNULL;
+}
 s_JcAdvancedRTSProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvancedRTSProperties {
+        jr_init_failed(jdesc_JcAdvancedRTSProperties());
+        return JNULL;
+    }
     if !jci_JcAdvancedRTSProperties {
         jci_JcAdvancedRTSProperties = true;
+        jcb_JcAdvancedRTSProperties();
+        if jxp {
+            jcf_JcAdvancedRTSProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

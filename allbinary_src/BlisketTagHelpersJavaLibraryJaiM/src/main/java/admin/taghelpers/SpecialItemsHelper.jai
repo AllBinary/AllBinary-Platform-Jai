@@ -12,6 +12,7 @@ jsv_JcSpecialItemsHelper: [1] JV;
 jsd_JcSpecialItemsHelper :: () {
 }
 jci_JcSpecialItemsHelper: bool;
+jcf_JcSpecialItemsHelper: bool;
 jdc_JcSpecialItemsHelper: *JDesc;
 jdesc_JcSpecialItemsHelper :: () -> *JDesc {
     if jdc_JcSpecialItemsHelper return jdc_JcSpecialItemsHelper;
@@ -46,12 +47,25 @@ jdisp_JcSpecialItemsHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialItemsHelper_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialItemsHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialItemsHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialItemsHelper {
+        jr_init_failed(jdesc_JcSpecialItemsHelper());
+        return JNULL;
+    }
     if !jci_JcSpecialItemsHelper {
         jci_JcSpecialItemsHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpecialItemsHelper();
+        if jxp {
+            jcf_JcSpecialItemsHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

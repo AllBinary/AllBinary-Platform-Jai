@@ -48,6 +48,7 @@ jsd_JcLOGGING :: () {
     jsv_JcLOGGING[19] = JNULL;
 }
 jci_JcLOGGING: bool;
+jcf_JcLOGGING: bool;
 jdc_JcLOGGING: *JDesc;
 jdesc_JcLOGGING :: () -> *JDesc {
     if jdc_JcLOGGING return jdc_JcLOGGING;
@@ -75,70 +76,83 @@ jdisp_JcLOGGING :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLOGGING_m_jclinit_0 :: () -> JV {
+jcb_JcLOGGING :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicArrayListD_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_logging] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Graphics Paint"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_GRAPHICSPAINT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Graphics Creation"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_GRAPHICSCREATION] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Graphics Deletion"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_GRAPHICSDELETION] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Loading Error"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_LOADINGERROR] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Menu Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_MENUEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Mouse Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_MOUSEEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Keyboard Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_KEYEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_ACTIONEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Adjustment Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_ADJUSTMENTEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Component Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_COMPONENTEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Container Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_CONTAINEREVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Focus Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_FOCUSEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Hierarchy Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_HIERARCHYEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Input Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_INPUTEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Invocation Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_INVOCATIONEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Item Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_ITEMEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Paint Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_PAINTEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Text Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_TEXTEVENT] = jt1;
+    jt1 = s_JcLOGGING_m_jnew_1(jr_s("Window Action Event"));
+    if jxp return JNULL;
+    jsv_JcLOGGING[X_JcLOGGING_f_WINDOWEVENT] = jt1;
+    return JNULL;
+}
+s_JcLOGGING_m_jclinit_0 :: () -> JV {
+    if jcf_JcLOGGING {
+        jr_init_failed(jdesc_JcLOGGING());
+        return JNULL;
+    }
     if !jci_JcLOGGING {
         jci_JcLOGGING = true;
-        jt1 = s_JcBasicArrayListD_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_logging] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Graphics Paint"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_GRAPHICSPAINT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Graphics Creation"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_GRAPHICSCREATION] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Graphics Deletion"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_GRAPHICSDELETION] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Loading Error"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_LOADINGERROR] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Menu Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_MENUEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Mouse Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_MOUSEEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Keyboard Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_KEYEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_ACTIONEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Adjustment Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_ADJUSTMENTEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Component Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_COMPONENTEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Container Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_CONTAINEREVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Focus Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_FOCUSEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Hierarchy Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_HIERARCHYEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Input Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_INPUTEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Invocation Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_INVOCATIONEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Item Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_ITEMEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Paint Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_PAINTEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Text Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_TEXTEVENT] = jt1;
-        jt1 = s_JcLOGGING_m_jnew_1(jr_s("Window Action Event"));
-        if jxp return JNULL;
-        jsv_JcLOGGING[X_JcLOGGING_f_WINDOWEVENT] = jt1;
+        jcb_JcLOGGING();
+        if jxp {
+            jcf_JcLOGGING = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

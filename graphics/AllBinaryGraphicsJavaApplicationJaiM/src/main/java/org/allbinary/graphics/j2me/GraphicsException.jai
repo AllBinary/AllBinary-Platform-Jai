@@ -10,6 +10,7 @@ jsv_JcGraphicsException: [1] JV;
 jsd_JcGraphicsException :: () {
 }
 jci_JcGraphicsException: bool;
+jcf_JcGraphicsException: bool;
 jdc_JcGraphicsException: *JDesc;
 jdesc_JcGraphicsException :: () -> *JDesc {
     if jdc_JcGraphicsException return jdc_JcGraphicsException;
@@ -40,12 +41,25 @@ jdisp_JcGraphicsException :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGraphicsException_m_jclinit_0 :: () -> JV {
+jcb_JcGraphicsException :: () -> JV {
     jt1: JV;
+    jt1 = s_JcException_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGraphicsException_m_jclinit_0 :: () -> JV {
+    if jcf_JcGraphicsException {
+        jr_init_failed(jdesc_JcGraphicsException());
+        return JNULL;
+    }
     if !jci_JcGraphicsException {
         jci_JcGraphicsException = true;
-        jt1 = s_JcException_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGraphicsException();
+        if jxp {
+            jcf_JcGraphicsException = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

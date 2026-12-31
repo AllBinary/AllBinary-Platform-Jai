@@ -16,6 +16,7 @@ jsd_JcDisplayInBrowserContraintsData :: () {
     jsv_JcDisplayInBrowserContraintsData[4] = JNULL;
 }
 jci_JcDisplayInBrowserContraintsData: bool;
+jcf_JcDisplayInBrowserContraintsData: bool;
 jdc_JcDisplayInBrowserContraintsData: *JDesc;
 jdesc_JcDisplayInBrowserContraintsData :: () -> *JDesc {
     if jdc_JcDisplayInBrowserContraintsData return jdc_JcDisplayInBrowserContraintsData;
@@ -43,14 +44,27 @@ jdisp_JcDisplayInBrowserContraintsData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDisplayInBrowserContraintsData :: () -> JV {
+    jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_NAME] = jr_s("DISPLAYBROWSERCONSTRAINTS_NAME");
+    jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_FRAMEABLE] = jr_s("DISPLAYBROWSERCONSTRAINTS_FRAMEABLE");
+    jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_MOUNTABLE] = jr_s("DISPLAYBROWSERCONSTRAINTS_MOUNTABLE");
+    jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_QUICKFRAMEABLE] = jr_s("DISPLAYBROWSERCONSTRAINTS_QUICKFRAMEABLE");
+    jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_MOUNTABLELINK] = jr_s("DISPLAYBROWSERCONSTRAINTS_MOUNTABLELINK");
+    return JNULL;
+}
 s_JcDisplayInBrowserContraintsData_m_jclinit_0 :: () -> JV {
+    if jcf_JcDisplayInBrowserContraintsData {
+        jr_init_failed(jdesc_JcDisplayInBrowserContraintsData());
+        return JNULL;
+    }
     if !jci_JcDisplayInBrowserContraintsData {
         jci_JcDisplayInBrowserContraintsData = true;
-        jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_NAME] = jr_s("DISPLAYBROWSERCONSTRAINTS_NAME");
-        jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_FRAMEABLE] = jr_s("DISPLAYBROWSERCONSTRAINTS_FRAMEABLE");
-        jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_MOUNTABLE] = jr_s("DISPLAYBROWSERCONSTRAINTS_MOUNTABLE");
-        jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_QUICKFRAMEABLE] = jr_s("DISPLAYBROWSERCONSTRAINTS_QUICKFRAMEABLE");
-        jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_MOUNTABLELINK] = jr_s("DISPLAYBROWSERCONSTRAINTS_MOUNTABLELINK");
+        jcb_JcDisplayInBrowserContraintsData();
+        if jxp {
+            jcf_JcDisplayInBrowserContraintsData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcParamsUtil: [1] JV;
 jsd_JcParamsUtil :: () {
 }
 jci_JcParamsUtil: bool;
+jcf_JcParamsUtil: bool;
 jdc_JcParamsUtil: *JDesc;
 jdesc_JcParamsUtil :: () -> *JDesc {
     if jdc_JcParamsUtil return jdc_JcParamsUtil;
@@ -33,9 +34,22 @@ jdisp_JcParamsUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcParamsUtil :: () -> JV {
+    return JNULL;
+}
 s_JcParamsUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcParamsUtil {
+        jr_init_failed(jdesc_JcParamsUtil());
+        return JNULL;
+    }
     if !jci_JcParamsUtil {
         jci_JcParamsUtil = true;
+        jcb_JcParamsUtil();
+        if jxp {
+            jcf_JcParamsUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

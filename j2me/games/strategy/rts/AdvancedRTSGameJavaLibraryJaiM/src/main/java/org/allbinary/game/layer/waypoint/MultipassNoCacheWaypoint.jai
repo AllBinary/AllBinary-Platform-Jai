@@ -17,6 +17,7 @@ jsv_JcMultipassNoCacheWaypoint: [1] JV;
 jsd_JcMultipassNoCacheWaypoint :: () {
 }
 jci_JcMultipassNoCacheWaypoint: bool;
+jcf_JcMultipassNoCacheWaypoint: bool;
 jdc_JcMultipassNoCacheWaypoint: *JDesc;
 jdesc_JcMultipassNoCacheWaypoint :: () -> *JDesc {
     if jdc_JcMultipassNoCacheWaypoint return jdc_JcMultipassNoCacheWaypoint;
@@ -62,12 +63,25 @@ jdisp_JcMultipassNoCacheWaypoint :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultipassNoCacheWaypoint_m_jclinit_0 :: () -> JV {
+jcb_JcMultipassNoCacheWaypoint :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWaypointBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultipassNoCacheWaypoint_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipassNoCacheWaypoint {
+        jr_init_failed(jdesc_JcMultipassNoCacheWaypoint());
+        return JNULL;
+    }
     if !jci_JcMultipassNoCacheWaypoint {
         jci_JcMultipassNoCacheWaypoint = true;
-        jt1 = s_JcWaypointBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultipassNoCacheWaypoint();
+        if jxp {
+            jcf_JcMultipassNoCacheWaypoint = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

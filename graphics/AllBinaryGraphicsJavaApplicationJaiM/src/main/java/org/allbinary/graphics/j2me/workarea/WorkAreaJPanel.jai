@@ -43,6 +43,7 @@
 //@sel Z_jm__center_0
 //@sel Z_jm__center_1
 //@sel Z_jm__run_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__canvasJPanelList
 //@fld Q_f__canvasHolderJPanel
@@ -58,6 +59,7 @@ jsd_JcWorkAreaJPanel :: () {
     jsv_JcWorkAreaJPanel[0] = JNULL;
 }
 jci_JcWorkAreaJPanel: bool;
+jcf_JcWorkAreaJPanel: bool;
 jdc_JcWorkAreaJPanel: *JDesc;
 jdesc_JcWorkAreaJPanel :: () -> *JDesc {
     if jdc_JcWorkAreaJPanel return jdc_JcWorkAreaJPanel;
@@ -68,6 +70,7 @@ jdesc_JcWorkAreaJPanel :: () -> *JDesc {
     jr_add_interface_name(d, "JcMyCanvasEventListener");
     jr_add_interface_name(d, "JcEventListener");
     jr_add_interface_name(d, "JcRunnable");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__canvasJPanelList, JNULL);
     jr_add_slot(d, Q_f__canvasHolderJPanel, JNULL);
@@ -177,12 +180,25 @@ jdisp_JcWorkAreaJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkAreaJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcWorkAreaJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWorkAreaJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkAreaJPanel {
+        jr_init_failed(jdesc_JcWorkAreaJPanel());
+        return JNULL;
+    }
     if !jci_JcWorkAreaJPanel {
         jci_JcWorkAreaJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWorkAreaJPanel();
+        if jxp {
+            jcf_JcWorkAreaJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -211,6 +227,10 @@ i_JcWorkAreaJPanel_m_jinit__JcWorkAreaJPanel_4 :: (jthis: JV, a1: JV, a2: JV, a3
     jt1, jt2, jt3: JV;
     jex1: JV;
     jt1 = i_JcJPanel_m_jinit__JcJPanel_0(jthis);
+    if jxp return JNULL;
+    jt1 = jr_newarr(JV.[jI(0)], JNULL);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -295,6 +315,10 @@ i_JcWorkAreaJPanel_m_jinit__JcWorkAreaJPanel_2 :: (jthis: JV, a1: JV, a2: JV) ->
     jb1: bool;
     jex1: JV;
     jt1 = i_JcJPanel_m_jinit__JcJPanel_0(jthis);
+    if jxp return JNULL;
+    jt1 = jr_newarr(JV.[jI(0)], JNULL);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -553,17 +577,25 @@ i_JcWorkAreaJPanel_m_jm__getCanvasHashMap_0 :: (jthis: JV) -> JV {
     return v_l__canvasJPanelHashMap;
 }
 i_JcWorkAreaJPanel_m_jm__play_0 :: (jthis: JV) -> JV {
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__isPlaying, jB(true));
     if jxp return JNULL;
     return JNULL;
 }
 i_JcWorkAreaJPanel_m_jm__stop_0 :: (jthis: JV) -> JV {
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__isPlaying, jB(false));
     if jxp return JNULL;
     return JNULL;
 }
 i_JcWorkAreaJPanel_m_jm__isPlaying_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__isPlaying);
     if jxp return JNULL;
     return jt1;
@@ -833,6 +865,8 @@ i_JcWorkAreaJPanel_m_jm__select____1_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__canvasJPanel: JV;
     jt1, jt2: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__canvasJPanelList);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__size_0, JV.[]);

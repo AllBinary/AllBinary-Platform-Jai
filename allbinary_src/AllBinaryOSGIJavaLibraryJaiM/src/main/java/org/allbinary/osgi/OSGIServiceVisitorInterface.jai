@@ -6,6 +6,7 @@ jsv_JcOSGIServiceVisitorInterface: [1] JV;
 jsd_JcOSGIServiceVisitorInterface :: () {
 }
 jci_JcOSGIServiceVisitorInterface: bool;
+jcf_JcOSGIServiceVisitorInterface: bool;
 jdc_JcOSGIServiceVisitorInterface: *JDesc;
 jdesc_JcOSGIServiceVisitorInterface :: () -> *JDesc {
     if jdc_JcOSGIServiceVisitorInterface return jdc_JcOSGIServiceVisitorInterface;
@@ -31,9 +32,22 @@ jdisp_JcOSGIServiceVisitorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOSGIServiceVisitorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcOSGIServiceVisitorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcOSGIServiceVisitorInterface {
+        jr_init_failed(jdesc_JcOSGIServiceVisitorInterface());
+        return JNULL;
+    }
     if !jci_JcOSGIServiceVisitorInterface {
         jci_JcOSGIServiceVisitorInterface = true;
+        jcb_JcOSGIServiceVisitorInterface();
+        if jxp {
+            jcf_JcOSGIServiceVisitorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

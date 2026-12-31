@@ -16,6 +16,7 @@ jsd_JcImageActionScriptOutputData :: () {
     jsv_JcImageActionScriptOutputData[4] = JNULL;
 }
 jci_JcImageActionScriptOutputData: bool;
+jcf_JcImageActionScriptOutputData: bool;
 jdc_JcImageActionScriptOutputData: *JDesc;
 jdesc_JcImageActionScriptOutputData :: () -> *JDesc {
     if jdc_JcImageActionScriptOutputData return jdc_JcImageActionScriptOutputData;
@@ -43,14 +44,27 @@ jdisp_JcImageActionScriptOutputData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageActionScriptOutputData :: () -> JV {
+    jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_NAME] = jr_s("IMAGE_ACTION_OUTPUT_NAME");
+    jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_SAVE] = jr_s("SAVE_IMAGE_ACTION_OUTPUT_NAME");
+    jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_DISPLAY] = jr_s("DISPLAY_IMAGE_ACTION_OUTPUT_NAME");
+    jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_TYPE] = jr_s("TYPE_IMAGE_ACTION_OUTPUT_NAME");
+    jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_TYPES] = jr_s("TYPES_IMAGE_ACTION_OUTPUT_NAME");
+    return JNULL;
+}
 s_JcImageActionScriptOutputData_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageActionScriptOutputData {
+        jr_init_failed(jdesc_JcImageActionScriptOutputData());
+        return JNULL;
+    }
     if !jci_JcImageActionScriptOutputData {
         jci_JcImageActionScriptOutputData = true;
-        jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_NAME] = jr_s("IMAGE_ACTION_OUTPUT_NAME");
-        jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_SAVE] = jr_s("SAVE_IMAGE_ACTION_OUTPUT_NAME");
-        jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_DISPLAY] = jr_s("DISPLAY_IMAGE_ACTION_OUTPUT_NAME");
-        jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_TYPE] = jr_s("TYPE_IMAGE_ACTION_OUTPUT_NAME");
-        jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_TYPES] = jr_s("TYPES_IMAGE_ACTION_OUTPUT_NAME");
+        jcb_JcImageActionScriptOutputData();
+        if jxp {
+            jcf_JcImageActionScriptOutputData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

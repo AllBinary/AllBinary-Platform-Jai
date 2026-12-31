@@ -8,6 +8,7 @@ jsv_JcCollidableCharacterNoDamageBehavior: [1] JV;
 jsd_JcCollidableCharacterNoDamageBehavior :: () {
 }
 jci_JcCollidableCharacterNoDamageBehavior: bool;
+jcf_JcCollidableCharacterNoDamageBehavior: bool;
 jdc_JcCollidableCharacterNoDamageBehavior: *JDesc;
 jdesc_JcCollidableCharacterNoDamageBehavior :: () -> *JDesc {
     if jdc_JcCollidableCharacterNoDamageBehavior return jdc_JcCollidableCharacterNoDamageBehavior;
@@ -36,12 +37,25 @@ jdisp_JcCollidableCharacterNoDamageBehavior :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableCharacterNoDamageBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableCharacterNoDamageBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableCharacterNoDamageBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableCharacterNoDamageBehavior {
+        jr_init_failed(jdesc_JcCollidableCharacterNoDamageBehavior());
+        return JNULL;
+    }
     if !jci_JcCollidableCharacterNoDamageBehavior {
         jci_JcCollidableCharacterNoDamageBehavior = true;
-        jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableCharacterNoDamageBehavior();
+        if jxp {
+            jcf_JcCollidableCharacterNoDamageBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

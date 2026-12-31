@@ -9,6 +9,7 @@ jsv_JcProgressMidlet: [1] JV;
 jsd_JcProgressMidlet :: () {
 }
 jci_JcProgressMidlet: bool;
+jcf_JcProgressMidlet: bool;
 jdc_JcProgressMidlet: *JDesc;
 jdesc_JcProgressMidlet :: () -> *JDesc {
     if jdc_JcProgressMidlet return jdc_JcProgressMidlet;
@@ -38,12 +39,25 @@ jdisp_JcProgressMidlet :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcProgressMidlet_m_jclinit_0 :: () -> JV {
+jcb_JcProgressMidlet :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryMidlet_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcProgressMidlet_m_jclinit_0 :: () -> JV {
+    if jcf_JcProgressMidlet {
+        jr_init_failed(jdesc_JcProgressMidlet());
+        return JNULL;
+    }
     if !jci_JcProgressMidlet {
         jci_JcProgressMidlet = true;
-        jt1 = s_JcAllBinaryMidlet_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcProgressMidlet();
+        if jxp {
+            jcf_JcProgressMidlet = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

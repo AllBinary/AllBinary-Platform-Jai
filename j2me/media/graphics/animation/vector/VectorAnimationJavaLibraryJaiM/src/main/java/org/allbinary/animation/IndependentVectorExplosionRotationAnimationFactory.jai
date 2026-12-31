@@ -13,6 +13,7 @@ jsv_JcIndependentVectorExplosionRotationAnimationFactory: [1] JV;
 jsd_JcIndependentVectorExplosionRotationAnimationFactory :: () {
 }
 jci_JcIndependentVectorExplosionRotationAnimationFactory: bool;
+jcf_JcIndependentVectorExplosionRotationAnimationFactory: bool;
 jdc_JcIndependentVectorExplosionRotationAnimationFactory: *JDesc;
 jdesc_JcIndependentVectorExplosionRotationAnimationFactory :: () -> *JDesc {
     if jdc_JcIndependentVectorExplosionRotationAnimationFactory return jdc_JcIndependentVectorExplosionRotationAnimationFactory;
@@ -47,9 +48,22 @@ jdisp_JcIndependentVectorExplosionRotationAnimationFactory :: (s: s32, jthis: JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcIndependentVectorExplosionRotationAnimationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcIndependentVectorExplosionRotationAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcIndependentVectorExplosionRotationAnimationFactory {
+        jr_init_failed(jdesc_JcIndependentVectorExplosionRotationAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcIndependentVectorExplosionRotationAnimationFactory {
         jci_JcIndependentVectorExplosionRotationAnimationFactory = true;
+        jcb_JcIndependentVectorExplosionRotationAnimationFactory();
+        if jxp {
+            jcf_JcIndependentVectorExplosionRotationAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

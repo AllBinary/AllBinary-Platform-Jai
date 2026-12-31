@@ -19,6 +19,7 @@ jsv_JcHackRotationSpriteIndexedAnimation: [1] JV;
 jsd_JcHackRotationSpriteIndexedAnimation :: () {
 }
 jci_JcHackRotationSpriteIndexedAnimation: bool;
+jcf_JcHackRotationSpriteIndexedAnimation: bool;
 jdc_JcHackRotationSpriteIndexedAnimation: *JDesc;
 jdesc_JcHackRotationSpriteIndexedAnimation :: () -> *JDesc {
     if jdc_JcHackRotationSpriteIndexedAnimation return jdc_JcHackRotationSpriteIndexedAnimation;
@@ -67,12 +68,25 @@ jdisp_JcHackRotationSpriteIndexedAnimation :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcHackRotationSpriteIndexedAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcHackRotationSpriteIndexedAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRotationAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHackRotationSpriteIndexedAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcHackRotationSpriteIndexedAnimation {
+        jr_init_failed(jdesc_JcHackRotationSpriteIndexedAnimation());
+        return JNULL;
+    }
     if !jci_JcHackRotationSpriteIndexedAnimation {
         jci_JcHackRotationSpriteIndexedAnimation = true;
-        jt1 = s_JcRotationAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHackRotationSpriteIndexedAnimation();
+        if jxp {
+            jcf_JcHackRotationSpriteIndexedAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

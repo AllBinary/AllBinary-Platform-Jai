@@ -9,6 +9,7 @@ jsd_JcDropLayerProcessor :: () {
     jsv_JcDropLayerProcessor[0] = JNULL;
 }
 jci_JcDropLayerProcessor: bool;
+jcf_JcDropLayerProcessor: bool;
 jdc_JcDropLayerProcessor: *JDesc;
 jdesc_JcDropLayerProcessor :: () -> *JDesc {
     if jdc_JcDropLayerProcessor return jdc_JcDropLayerProcessor;
@@ -38,15 +39,28 @@ jdisp_JcDropLayerProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDropLayerProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcDropLayerProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicLayerProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcDropLayerProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDropLayerProcessor[X_JcDropLayerProcessor_f_LAYER__PROCESSOR] = jt1;
+    return JNULL;
+}
+s_JcDropLayerProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcDropLayerProcessor {
+        jr_init_failed(jdesc_JcDropLayerProcessor());
+        return JNULL;
+    }
     if !jci_JcDropLayerProcessor {
         jci_JcDropLayerProcessor = true;
-        jt1 = s_JcBasicLayerProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcDropLayerProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDropLayerProcessor[X_JcDropLayerProcessor_f_LAYER__PROCESSOR] = jt1;
+        jcb_JcDropLayerProcessor();
+        if jxp {
+            jcf_JcDropLayerProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

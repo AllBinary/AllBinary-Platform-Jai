@@ -5,6 +5,7 @@ jsv_JcGL11Ext: [1] JV;
 jsd_JcGL11Ext :: () {
 }
 jci_JcGL11Ext: bool;
+jcf_JcGL11Ext: bool;
 jdc_JcGL11Ext: *JDesc;
 jdesc_JcGL11Ext :: () -> *JDesc {
     if jdc_JcGL11Ext return jdc_JcGL11Ext;
@@ -24,9 +25,22 @@ jhas_JcGL11Ext :: (s: s32) -> bool {
 jdisp_JcGL11Ext :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcGL11Ext :: () -> JV {
+    return JNULL;
+}
 s_JcGL11Ext_m_jclinit_0 :: () -> JV {
+    if jcf_JcGL11Ext {
+        jr_init_failed(jdesc_JcGL11Ext());
+        return JNULL;
+    }
     if !jci_JcGL11Ext {
         jci_JcGL11Ext = true;
+        jcb_JcGL11Ext();
+        if jxp {
+            jcf_JcGL11Ext = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

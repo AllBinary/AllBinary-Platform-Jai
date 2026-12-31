@@ -24,6 +24,7 @@ jsd_JcBasicWeaponPart :: () {
     jsv_JcBasicWeaponPart[0] = JNULL;
 }
 jci_JcBasicWeaponPart: bool;
+jcf_JcBasicWeaponPart: bool;
 jdc_JcBasicWeaponPart: *JDesc;
 jdesc_JcBasicWeaponPart :: () -> *JDesc {
     if jdc_JcBasicWeaponPart return jdc_JcBasicWeaponPart;
@@ -77,17 +78,30 @@ jdisp_JcBasicWeaponPart :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicWeaponPart_m_jclinit_0 :: () -> JV {
+jcb_JcBasicWeaponPart :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getInstance_1, JV.[jI(0)]);
+    if jxp return JNULL;
+    jt3 = s_JcBasicWeaponPart_m_jm__createBasicWeaponPart_1(jt2);
+    if jxp return JNULL;
+    jsv_JcBasicWeaponPart[X_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART] = jt3;
+    return JNULL;
+}
+s_JcBasicWeaponPart_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicWeaponPart {
+        jr_init_failed(jdesc_JcBasicWeaponPart());
+        return JNULL;
+    }
     if !jci_JcBasicWeaponPart {
         jci_JcBasicWeaponPart = true;
-        jt1 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getInstance_1, JV.[jI(0)]);
-        if jxp return JNULL;
-        jt3 = s_JcBasicWeaponPart_m_jm__createBasicWeaponPart_1(jt2);
-        if jxp return JNULL;
-        jsv_JcBasicWeaponPart[X_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART] = jt3;
+        jcb_JcBasicWeaponPart();
+        if jxp {
+            jcf_JcBasicWeaponPart = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcNullRecordFilter :: () {
     jsv_JcNullRecordFilter[0] = JNULL;
 }
 jci_JcNullRecordFilter: bool;
+jcf_JcNullRecordFilter: bool;
 jdc_JcNullRecordFilter: *JDesc;
 jdesc_JcNullRecordFilter :: () -> *JDesc {
     if jdc_JcNullRecordFilter return jdc_JcNullRecordFilter;
@@ -39,13 +40,26 @@ jdisp_JcNullRecordFilter :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullRecordFilter_m_jclinit_0 :: () -> JV {
+jcb_JcNullRecordFilter :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullRecordFilter_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullRecordFilter[X_JcNullRecordFilter_f_NULL__RECORD__FILTER] = jt1;
+    return JNULL;
+}
+s_JcNullRecordFilter_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullRecordFilter {
+        jr_init_failed(jdesc_JcNullRecordFilter());
+        return JNULL;
+    }
     if !jci_JcNullRecordFilter {
         jci_JcNullRecordFilter = true;
-        jt1 = s_JcNullRecordFilter_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullRecordFilter[X_JcNullRecordFilter_f_NULL__RECORD__FILTER] = jt1;
+        jcb_JcNullRecordFilter();
+        if jxp {
+            jcf_JcNullRecordFilter = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

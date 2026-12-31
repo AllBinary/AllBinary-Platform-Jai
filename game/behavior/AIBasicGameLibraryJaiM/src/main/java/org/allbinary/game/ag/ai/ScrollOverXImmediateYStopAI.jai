@@ -7,6 +7,7 @@ jsv_JcScrollOverXImmediateYStopAI: [1] JV;
 jsd_JcScrollOverXImmediateYStopAI :: () {
 }
 jci_JcScrollOverXImmediateYStopAI: bool;
+jcf_JcScrollOverXImmediateYStopAI: bool;
 jdc_JcScrollOverXImmediateYStopAI: *JDesc;
 jdesc_JcScrollOverXImmediateYStopAI :: () -> *JDesc {
     if jdc_JcScrollOverXImmediateYStopAI return jdc_JcScrollOverXImmediateYStopAI;
@@ -33,12 +34,25 @@ jdisp_JcScrollOverXImmediateYStopAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollOverXImmediateYStopAI_m_jclinit_0 :: () -> JV {
+jcb_JcScrollOverXImmediateYStopAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollOverXImmediateYStopAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollOverXImmediateYStopAI {
+        jr_init_failed(jdesc_JcScrollOverXImmediateYStopAI());
+        return JNULL;
+    }
     if !jci_JcScrollOverXImmediateYStopAI {
         jci_JcScrollOverXImmediateYStopAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollOverXImmediateYStopAI();
+        if jxp {
+            jcf_JcScrollOverXImmediateYStopAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -2,15 +2,16 @@
 
 //@class JcMyCanvasEventService class
 //@sel Z_jinit__JcMyCanvasEventService_0
-jsv_JcMyCanvasEventService: [8] JV;
-X_JcMyCanvasEventService_f_listenerList :: 0;
-X_JcMyCanvasEventService_f_DELETE :: 1;
-X_JcMyCanvasEventService_f_DUPLICATE :: 2;
-X_JcMyCanvasEventService_f_SELECT :: 3;
-X_JcMyCanvasEventService_f_ROTATE :: 4;
-X_JcMyCanvasEventService_f_EXPLODE :: 5;
-X_JcMyCanvasEventService_f_AUTOEXPLODE :: 6;
-X_JcMyCanvasEventService_f_CENTER :: 7;
+jsv_JcMyCanvasEventService: [9] JV;
+X_JcMyCanvasEventService_f_CLASS__LOCK__OBJECT :: 0;
+X_JcMyCanvasEventService_f_listenerList :: 1;
+X_JcMyCanvasEventService_f_DELETE :: 2;
+X_JcMyCanvasEventService_f_DUPLICATE :: 3;
+X_JcMyCanvasEventService_f_SELECT :: 4;
+X_JcMyCanvasEventService_f_ROTATE :: 5;
+X_JcMyCanvasEventService_f_EXPLODE :: 6;
+X_JcMyCanvasEventService_f_AUTOEXPLODE :: 7;
+X_JcMyCanvasEventService_f_CENTER :: 8;
 jsd_JcMyCanvasEventService :: () {
     jsv_JcMyCanvasEventService[0] = JNULL;
     jsv_JcMyCanvasEventService[1] = JNULL;
@@ -20,8 +21,10 @@ jsd_JcMyCanvasEventService :: () {
     jsv_JcMyCanvasEventService[5] = JNULL;
     jsv_JcMyCanvasEventService[6] = JNULL;
     jsv_JcMyCanvasEventService[7] = JNULL;
+    jsv_JcMyCanvasEventService[8] = JNULL;
 }
 jci_JcMyCanvasEventService: bool;
+jcf_JcMyCanvasEventService: bool;
 jdc_JcMyCanvasEventService: *JDesc;
 jdesc_JcMyCanvasEventService :: () -> *JDesc {
     if jdc_JcMyCanvasEventService return jdc_JcMyCanvasEventService;
@@ -49,20 +52,36 @@ jdisp_JcMyCanvasEventService :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMyCanvasEventService_m_jclinit_0 :: () -> JV {
+jcb_JcMyCanvasEventService :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcEventListenerList_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_listenerList] = jt1;
+    jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_DELETE] = jr_s("delete");
+    jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_DUPLICATE] = jr_s("duplicate");
+    jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_SELECT] = jr_s("select");
+    jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_ROTATE] = jr_s("rotate");
+    jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_EXPLODE] = jr_s("explode");
+    jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_AUTOEXPLODE] = jr_s("autoExplode");
+    jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_CENTER] = jr_s("center");
+    return JNULL;
+}
+s_JcMyCanvasEventService_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyCanvasEventService {
+        jr_init_failed(jdesc_JcMyCanvasEventService());
+        return JNULL;
+    }
     if !jci_JcMyCanvasEventService {
         jci_JcMyCanvasEventService = true;
-        jt1 = s_JcEventListenerList_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_listenerList] = jt1;
-        jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_DELETE] = jr_s("delete");
-        jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_DUPLICATE] = jr_s("duplicate");
-        jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_SELECT] = jr_s("select");
-        jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_ROTATE] = jr_s("rotate");
-        jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_EXPLODE] = jr_s("explode");
-        jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_AUTOEXPLODE] = jr_s("autoExplode");
-        jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_CENTER] = jr_s("center");
+        jcb_JcMyCanvasEventService();
+        if jxp {
+            jcf_JcMyCanvasEventService = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -88,6 +107,7 @@ s_JcMyCanvasEventService_m_jm__addListener_1 :: (a1: JV) -> JV {
     jt1, jt2, jt3: JV;
     s_JcMyCanvasEventService_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_listenerList];
     jt2 = jr_send(v_l__listener, Z_jm__getClass_0, JV.[]);
     if jxp return JNULL;
@@ -100,6 +120,7 @@ s_JcMyCanvasEventService_m_jm__removeListener_1 :: (a1: JV) -> JV {
     jt1, jt2, jt3: JV;
     s_JcMyCanvasEventService_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_listenerList];
     jt2 = jr_send(v_l__listener, Z_jm__getClass_0, JV.[]);
     if jxp return JNULL;
@@ -115,6 +136,7 @@ s_JcMyCanvasEventService_m_jm__fire_1 :: (a1: JV) -> JV {
     jb1: bool;
     s_JcMyCanvasEventService_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_listenerList];
     jt2 = jr_send(jt1, Z_jm__getListenerList_0, JV.[]);
     if jxp return JNULL;

@@ -7,6 +7,7 @@ jsv_JcLinesGraphicItemFactory: [1] JV;
 jsd_JcLinesGraphicItemFactory :: () {
 }
 jci_JcLinesGraphicItemFactory: bool;
+jcf_JcLinesGraphicItemFactory: bool;
 jdc_JcLinesGraphicItemFactory: *JDesc;
 jdesc_JcLinesGraphicItemFactory :: () -> *JDesc {
     if jdc_JcLinesGraphicItemFactory return jdc_JcLinesGraphicItemFactory;
@@ -37,9 +38,22 @@ jdisp_JcLinesGraphicItemFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLinesGraphicItemFactory :: () -> JV {
+    return JNULL;
+}
 s_JcLinesGraphicItemFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLinesGraphicItemFactory {
+        jr_init_failed(jdesc_JcLinesGraphicItemFactory());
+        return JNULL;
+    }
     if !jci_JcLinesGraphicItemFactory {
         jci_JcLinesGraphicItemFactory = true;
+        jcb_JcLinesGraphicItemFactory();
+        if jxp {
+            jcf_JcLinesGraphicItemFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -25,6 +25,7 @@ jsv_JcCpu: [1] JV;
 jsd_JcCpu :: () {
 }
 jci_JcCpu: bool;
+jcf_JcCpu: bool;
 jdc_JcCpu: *JDesc;
 jdesc_JcCpu :: () -> *JDesc {
     if jdc_JcCpu return jdc_JcCpu;
@@ -88,9 +89,22 @@ jdisp_JcCpu :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCpu :: () -> JV {
+    return JNULL;
+}
 s_JcCpu_m_jclinit_0 :: () -> JV {
+    if jcf_JcCpu {
+        jr_init_failed(jdesc_JcCpu());
+        return JNULL;
+    }
     if !jci_JcCpu {
         jci_JcCpu = true;
+        jcb_JcCpu();
+        if jxp {
+            jcf_JcCpu = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

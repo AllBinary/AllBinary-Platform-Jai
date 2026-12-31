@@ -13,6 +13,7 @@ jsv_JcAndroidMediaPlayerWrapperListener: [1] JV;
 jsd_JcAndroidMediaPlayerWrapperListener :: () {
 }
 jci_JcAndroidMediaPlayerWrapperListener: bool;
+jcf_JcAndroidMediaPlayerWrapperListener: bool;
 jdc_JcAndroidMediaPlayerWrapperListener: *JDesc;
 jdesc_JcAndroidMediaPlayerWrapperListener :: () -> *JDesc {
     if jdc_JcAndroidMediaPlayerWrapperListener return jdc_JcAndroidMediaPlayerWrapperListener;
@@ -44,9 +45,22 @@ jdisp_JcAndroidMediaPlayerWrapperListener :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidMediaPlayerWrapperListener :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidMediaPlayerWrapperListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidMediaPlayerWrapperListener {
+        jr_init_failed(jdesc_JcAndroidMediaPlayerWrapperListener());
+        return JNULL;
+    }
     if !jci_JcAndroidMediaPlayerWrapperListener {
         jci_JcAndroidMediaPlayerWrapperListener = true;
+        jcb_JcAndroidMediaPlayerWrapperListener();
+        if jxp {
+            jcf_JcAndroidMediaPlayerWrapperListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -170,6 +184,7 @@ jsv_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener: [
 jsd_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener :: () {
 }
 jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener: bool;
+jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener: bool;
 jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener: *JDesc;
 jdesc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener :: () -> *JDesc {
     if jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener return jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener;
@@ -200,9 +215,22 @@ jdisp_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener {
+        jr_init_failed(jdesc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener());
+        return JNULL;
+    }
     if !jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener {
         jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener = true;
+        jcb_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener();
+        if jxp {
+            jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -236,6 +264,7 @@ jsv_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener: [1] JV;
 jsd_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener :: () {
 }
 jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener: bool;
+jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener: bool;
 jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener: *JDesc;
 jdesc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener :: () -> *JDesc {
     if jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener return jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener;
@@ -266,9 +295,22 @@ jdisp_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener :: (s: 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener {
+        jr_init_failed(jdesc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener());
+        return JNULL;
+    }
     if !jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener {
         jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener = true;
+        jcb_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener();
+        if jxp {
+            jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -301,6 +343,7 @@ jsv_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener: [1] JV;
 jsd_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener :: () {
 }
 jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener: bool;
+jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener: bool;
 jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener: *JDesc;
 jdesc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener :: () -> *JDesc {
     if jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener return jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener;
@@ -331,9 +374,22 @@ jdisp_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener :: (s: s32
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener {
+        jr_init_failed(jdesc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener());
+        return JNULL;
+    }
     if !jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener {
         jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener = true;
+        jcb_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener();
+        if jxp {
+            jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -368,6 +424,7 @@ jsv_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener: [1] JV
 jsd_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener :: () {
 }
 jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener: bool;
+jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener: bool;
 jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener: *JDesc;
 jdesc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener :: () -> *JDesc {
     if jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener return jdc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener;
@@ -398,9 +455,22 @@ jdisp_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener :: (s
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener {
+        jr_init_failed(jdesc_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener());
+        return JNULL;
+    }
     if !jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener {
         jci_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener = true;
+        jcb_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener();
+        if jxp {
+            jcf_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -435,6 +505,7 @@ jsv_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateList
 jsd_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener :: () {
 }
 jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener: bool;
+jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener: bool;
 jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener: *JDesc;
 jdesc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener :: () -> *JDesc {
     if jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener return jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener;
@@ -463,12 +534,25 @@ jdisp_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateLi
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener {
+        jr_init_failed(jdesc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener());
+        return JNULL;
+    }
     if !jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener {
         jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener = true;
-        jt1 = s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnBufferingUpdateListener_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener();
+        if jxp {
+            jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -538,6 +622,7 @@ jsv_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener: [
 jsd_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener :: () {
 }
 jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener: bool;
+jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener: bool;
 jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener: *JDesc;
 jdesc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener :: () -> *JDesc {
     if jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener return jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener;
@@ -566,12 +651,25 @@ jdisp_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener 
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener {
+        jr_init_failed(jdesc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener());
+        return JNULL;
+    }
     if !jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener {
         jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener = true;
-        jt1 = s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnPreparedListener_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener();
+        if jxp {
+            jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -636,6 +734,7 @@ jsv_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener: [1] 
 jsd_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener :: () {
 }
 jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener: bool;
+jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener: bool;
 jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener: *JDesc;
 jdesc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener :: () -> *JDesc {
     if jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener return jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener;
@@ -664,12 +763,25 @@ jdisp_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener :: 
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener {
+        jr_init_failed(jdesc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener());
+        return JNULL;
+    }
     if !jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener {
         jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener = true;
-        jt1 = s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnErrorListener_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener();
+        if jxp {
+            jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -748,6 +860,7 @@ jsv_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener:
 jsd_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener :: () {
 }
 jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener: bool;
+jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener: bool;
 jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener: *JDesc;
 jdesc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener :: () -> *JDesc {
     if jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener return jdc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener;
@@ -776,12 +889,25 @@ jdisp_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListene
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener {
+        jr_init_failed(jdesc_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener());
+        return JNULL;
+    }
     if !jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener {
         jci_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener = true;
-        jt1 = s_JcAndroidMediaPlayerWrapperListener__MediaPlayerOnCompletionListener_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener();
+        if jxp {
+            jcf_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -21,6 +21,7 @@ jsv_JcGeographicMapTopViewGameLayerBehavior1: [1] JV;
 jsd_JcGeographicMapTopViewGameLayerBehavior1 :: () {
 }
 jci_JcGeographicMapTopViewGameLayerBehavior1: bool;
+jcf_JcGeographicMapTopViewGameLayerBehavior1: bool;
 jdc_JcGeographicMapTopViewGameLayerBehavior1: *JDesc;
 jdesc_JcGeographicMapTopViewGameLayerBehavior1 :: () -> *JDesc {
     if jdc_JcGeographicMapTopViewGameLayerBehavior1 return jdc_JcGeographicMapTopViewGameLayerBehavior1;
@@ -69,12 +70,25 @@ jdisp_JcGeographicMapTopViewGameLayerBehavior1 :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
-s_JcGeographicMapTopViewGameLayerBehavior1_m_jclinit_0 :: () -> JV {
+jcb_JcGeographicMapTopViewGameLayerBehavior1 :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGeographicMapTopViewLayerBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGeographicMapTopViewGameLayerBehavior1_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapTopViewGameLayerBehavior1 {
+        jr_init_failed(jdesc_JcGeographicMapTopViewGameLayerBehavior1());
+        return JNULL;
+    }
     if !jci_JcGeographicMapTopViewGameLayerBehavior1 {
         jci_JcGeographicMapTopViewGameLayerBehavior1 = true;
-        jt1 = s_JcGeographicMapTopViewLayerBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGeographicMapTopViewGameLayerBehavior1();
+        if jxp {
+            jcf_JcGeographicMapTopViewGameLayerBehavior1 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@
 //@sel Z_jm__onGeographicMapCellPositionEvent_1
 //@sel Z_jm__paintDots_1
 //@sel Z_jm__paint_1
+//@fld Q_f__lockObject
 //@fld Q_f__allBinaryTiledLayer
 //@fld Q_f__geographicMapCellPositionFactory
 //@fld Q_f__list
@@ -18,6 +19,7 @@ jsv_JcMiniMapLayer: [1] JV;
 jsd_JcMiniMapLayer :: () {
 }
 jci_JcMiniMapLayer: bool;
+jcf_JcMiniMapLayer: bool;
 jdc_JcMiniMapLayer: *JDesc;
 jdesc_JcMiniMapLayer :: () -> *JDesc {
     if jdc_JcMiniMapLayer return jdc_JcMiniMapLayer;
@@ -25,6 +27,7 @@ jdesc_JcMiniMapLayer :: () -> *JDesc {
     jdc_JcMiniMapLayer = d;
     jr_set_super(d, jdesc_JcAllBinaryLayer());
     jr_add_interface_name(d, "JcGeographicMapCellPositionEventListenerInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__allBinaryTiledLayer, JNULL);
     jr_add_slot(d, Q_f__geographicMapCellPositionFactory, JNULL);
     jr_add_slot(d, Q_f__list, JNULL);
@@ -61,12 +64,25 @@ jdisp_JcMiniMapLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMiniMapLayer_m_jclinit_0 :: () -> JV {
+jcb_JcMiniMapLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMiniMapLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcMiniMapLayer {
+        jr_init_failed(jdesc_JcMiniMapLayer());
+        return JNULL;
+    }
     if !jci_JcMiniMapLayer {
         jci_JcMiniMapLayer = true;
-        jt1 = s_JcAllBinaryLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMiniMapLayer();
+        if jxp {
+            jcf_JcMiniMapLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -108,6 +124,10 @@ i_JcMiniMapLayer_m_jinit__JcMiniMapLayer_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
     jt10 = s_JcRectangle_m_jnew_3(jt5, jt7, jt9);
     if jxp return JNULL;
     jt11 = i_JcAllBinaryLayer_m_jinit__JcAllBinaryLayer_3(jthis, jt2, jt10, v_l__viewPosition);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = jr_send(v_l__geographicMapInterface, Z_jm__getAllBinaryTiledLayer_0, JV.[]);
     if jxp return JNULL;
@@ -184,6 +204,8 @@ i_JcMiniMapLayer_m_jm__onRemoveGeographicMapCellPositionEvent_1 :: (jthis: JV, a
     v_l__index: JV;
     jt1, jt2: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(v_l__geographicMapCellPositionEvent, Z_jm__getSource_0, JV.[]);
     if jxp return JNULL;
     v_l__colorCompositeInterface = jt1;
@@ -222,6 +244,8 @@ i_JcMiniMapLayer_m_jm__onGeographicMapCellPositionEvent_1 :: (jthis: JV, a1: JV)
     v_l__basicColor: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(v_l__geographicMapCellPositionEvent, Z_jm__getSource_0, JV.[]);
     if jxp return JNULL;
     v_l__colorCompositeInterface = jt1;

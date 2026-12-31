@@ -8,6 +8,7 @@ jsv_JcDeleteCloud: [1] JV;
 jsd_JcDeleteCloud :: () {
 }
 jci_JcDeleteCloud: bool;
+jcf_JcDeleteCloud: bool;
 jdc_JcDeleteCloud: *JDesc;
 jdesc_JcDeleteCloud :: () -> *JDesc {
     if jdc_JcDeleteCloud return jdc_JcDeleteCloud;
@@ -38,9 +39,22 @@ jdisp_JcDeleteCloud :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDeleteCloud :: () -> JV {
+    return JNULL;
+}
 s_JcDeleteCloud_m_jclinit_0 :: () -> JV {
+    if jcf_JcDeleteCloud {
+        jr_init_failed(jdesc_JcDeleteCloud());
+        return JNULL;
+    }
     if !jci_JcDeleteCloud {
         jci_JcDeleteCloud = true;
+        jcb_JcDeleteCloud();
+        if jxp {
+            jcf_JcDeleteCloud = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

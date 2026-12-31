@@ -22,6 +22,7 @@ jsd_JcHighScoreNamePersistanceSingleton :: () {
     jsv_JcHighScoreNamePersistanceSingleton[0] = JNULL;
 }
 jci_JcHighScoreNamePersistanceSingleton: bool;
+jcf_JcHighScoreNamePersistanceSingleton: bool;
 jdc_JcHighScoreNamePersistanceSingleton: *JDesc;
 jdesc_JcHighScoreNamePersistanceSingleton :: () -> *JDesc {
     if jdc_JcHighScoreNamePersistanceSingleton return jdc_JcHighScoreNamePersistanceSingleton;
@@ -70,13 +71,26 @@ jdisp_JcHighScoreNamePersistanceSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcHighScoreNamePersistanceSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcHighScoreNamePersistanceSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHighScoreNamePersistanceSingleton_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHighScoreNamePersistanceSingleton[X_JcHighScoreNamePersistanceSingleton_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcHighScoreNamePersistanceSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoreNamePersistanceSingleton {
+        jr_init_failed(jdesc_JcHighScoreNamePersistanceSingleton());
+        return JNULL;
+    }
     if !jci_JcHighScoreNamePersistanceSingleton {
         jci_JcHighScoreNamePersistanceSingleton = true;
-        jt1 = s_JcHighScoreNamePersistanceSingleton_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHighScoreNamePersistanceSingleton[X_JcHighScoreNamePersistanceSingleton_f_SINGLETON] = jt1;
+        jcb_JcHighScoreNamePersistanceSingleton();
+        if jxp {
+            jcf_JcHighScoreNamePersistanceSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

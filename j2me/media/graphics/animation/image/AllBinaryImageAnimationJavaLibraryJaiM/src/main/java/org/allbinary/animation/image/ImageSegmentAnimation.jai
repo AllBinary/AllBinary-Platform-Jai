@@ -28,6 +28,7 @@ jsv_JcImageSegmentAnimation: [1] JV;
 jsd_JcImageSegmentAnimation :: () {
 }
 jci_JcImageSegmentAnimation: bool;
+jcf_JcImageSegmentAnimation: bool;
 jdc_JcImageSegmentAnimation: *JDesc;
 jdesc_JcImageSegmentAnimation :: () -> *JDesc {
     if jdc_JcImageSegmentAnimation return jdc_JcImageSegmentAnimation;
@@ -90,12 +91,25 @@ jdisp_JcImageSegmentAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageSegmentAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcImageSegmentAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageSegmentAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageSegmentAnimation {
+        jr_init_failed(jdesc_JcImageSegmentAnimation());
+        return JNULL;
+    }
     if !jci_JcImageSegmentAnimation {
         jci_JcImageSegmentAnimation = true;
-        jt1 = s_JcImageAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageSegmentAnimation();
+        if jxp {
+            jcf_JcImageSegmentAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

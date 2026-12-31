@@ -11,6 +11,7 @@ jsd_JcGameDifficultyFactory :: () {
     jsv_JcGameDifficultyFactory[0] = JNULL;
 }
 jci_JcGameDifficultyFactory: bool;
+jcf_JcGameDifficultyFactory: bool;
 jdc_JcGameDifficultyFactory: *JDesc;
 jdesc_JcGameDifficultyFactory :: () -> *JDesc {
     if jdc_JcGameDifficultyFactory return jdc_JcGameDifficultyFactory;
@@ -43,13 +44,26 @@ jdisp_JcGameDifficultyFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameDifficultyFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameDifficultyFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameDifficultyFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameDifficultyFactory[X_JcGameDifficultyFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameDifficultyFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameDifficultyFactory {
+        jr_init_failed(jdesc_JcGameDifficultyFactory());
+        return JNULL;
+    }
     if !jci_JcGameDifficultyFactory {
         jci_JcGameDifficultyFactory = true;
-        jt1 = s_JcGameDifficultyFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameDifficultyFactory[X_JcGameDifficultyFactory_f_instance] = jt1;
+        jcb_JcGameDifficultyFactory();
+        if jxp {
+            jcf_JcGameDifficultyFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

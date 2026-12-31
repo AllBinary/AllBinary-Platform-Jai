@@ -9,6 +9,7 @@ jsv_JcRealTimeStoreFrontStatisticsView: [1] JV;
 jsd_JcRealTimeStoreFrontStatisticsView :: () {
 }
 jci_JcRealTimeStoreFrontStatisticsView: bool;
+jcf_JcRealTimeStoreFrontStatisticsView: bool;
 jdc_JcRealTimeStoreFrontStatisticsView: *JDesc;
 jdesc_JcRealTimeStoreFrontStatisticsView :: () -> *JDesc {
     if jdc_JcRealTimeStoreFrontStatisticsView return jdc_JcRealTimeStoreFrontStatisticsView;
@@ -38,9 +39,22 @@ jdisp_JcRealTimeStoreFrontStatisticsView :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRealTimeStoreFrontStatisticsView :: () -> JV {
+    return JNULL;
+}
 s_JcRealTimeStoreFrontStatisticsView_m_jclinit_0 :: () -> JV {
+    if jcf_JcRealTimeStoreFrontStatisticsView {
+        jr_init_failed(jdesc_JcRealTimeStoreFrontStatisticsView());
+        return JNULL;
+    }
     if !jci_JcRealTimeStoreFrontStatisticsView {
         jci_JcRealTimeStoreFrontStatisticsView = true;
+        jcb_JcRealTimeStoreFrontStatisticsView();
+        if jxp {
+            jcf_JcRealTimeStoreFrontStatisticsView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

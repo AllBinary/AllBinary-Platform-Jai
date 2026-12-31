@@ -8,6 +8,7 @@ jsd_JcLogFactory :: () {
     jsv_JcLogFactory[0] = JNULL;
 }
 jci_JcLogFactory: bool;
+jcf_JcLogFactory: bool;
 jdc_JcLogFactory: *JDesc;
 jdesc_JcLogFactory :: () -> *JDesc {
     if jdc_JcLogFactory return jdc_JcLogFactory;
@@ -35,29 +36,42 @@ jdisp_JcLogFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLogFactory :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9: JV;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jt3 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_getf(jt3, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jt5 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt6 = jr_getf(jt5, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jt7 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt8 = jr_getf(jt7, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jt9 = s_JcLog_m_jnew_4(jt2, jt4, jt6, jt8);
+    if jxp return JNULL;
+    jsv_JcLogFactory[X_JcLogFactory_f_LOG] = jt9;
+    return JNULL;
+}
+s_JcLogFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogFactory {
+        jr_init_failed(jdesc_JcLogFactory());
+        return JNULL;
+    }
     if !jci_JcLogFactory {
         jci_JcLogFactory = true;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jt3 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt4 = jr_getf(jt3, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jt5 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt6 = jr_getf(jt5, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jt7 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt8 = jr_getf(jt7, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jt9 = s_JcLog_m_jnew_4(jt2, jt4, jt6, jt8);
-        if jxp return JNULL;
-        jsv_JcLogFactory[X_JcLogFactory_f_LOG] = jt9;
+        jcb_JcLogFactory();
+        if jxp {
+            jcf_JcLogFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcMyCommandInterface: [1] JV;
 jsd_JcMyCommandInterface :: () {
 }
 jci_JcMyCommandInterface: bool;
+jcf_JcMyCommandInterface: bool;
 jdc_JcMyCommandInterface: *JDesc;
 jdesc_JcMyCommandInterface :: () -> *JDesc {
     if jdc_JcMyCommandInterface return jdc_JcMyCommandInterface;
@@ -33,9 +34,22 @@ jdisp_JcMyCommandInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMyCommandInterface :: () -> JV {
+    return JNULL;
+}
 s_JcMyCommandInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyCommandInterface {
+        jr_init_failed(jdesc_JcMyCommandInterface());
+        return JNULL;
+    }
     if !jci_JcMyCommandInterface {
         jci_JcMyCommandInterface = true;
+        jcb_JcMyCommandInterface();
+        if jxp {
+            jcf_JcMyCommandInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

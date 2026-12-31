@@ -33,6 +33,7 @@ jsv_JcClientInformation: [1] JV;
 jsd_JcClientInformation :: () {
 }
 jci_JcClientInformation: bool;
+jcf_JcClientInformation: bool;
 jdc_JcClientInformation: *JDesc;
 jdesc_JcClientInformation :: () -> *JDesc {
     if jdc_JcClientInformation return jdc_JcClientInformation;
@@ -103,9 +104,22 @@ jdisp_JcClientInformation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcClientInformation :: () -> JV {
+    return JNULL;
+}
 s_JcClientInformation_m_jclinit_0 :: () -> JV {
+    if jcf_JcClientInformation {
+        jr_init_failed(jdesc_JcClientInformation());
+        return JNULL;
+    }
     if !jci_JcClientInformation {
         jci_JcClientInformation = true;
+        jcb_JcClientInformation();
+        if jxp {
+            jcf_JcClientInformation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

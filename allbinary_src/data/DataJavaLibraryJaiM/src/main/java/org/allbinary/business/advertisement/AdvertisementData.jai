@@ -10,6 +10,7 @@ jsd_JcAdvertisementData :: () {
     jsv_JcAdvertisementData[0] = JNULL;
 }
 jci_JcAdvertisementData: bool;
+jcf_JcAdvertisementData: bool;
 jdc_JcAdvertisementData: *JDesc;
 jdesc_JcAdvertisementData :: () -> *JDesc {
     if jdc_JcAdvertisementData return jdc_JcAdvertisementData;
@@ -39,13 +40,26 @@ jdisp_JcAdvertisementData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdvertisementData_m_jclinit_0 :: () -> JV {
+jcb_JcAdvertisementData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAdvertisementData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAdvertisementData[X_JcAdvertisementData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAdvertisementData_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementData {
+        jr_init_failed(jdesc_JcAdvertisementData());
+        return JNULL;
+    }
     if !jci_JcAdvertisementData {
         jci_JcAdvertisementData = true;
-        jt1 = s_JcAdvertisementData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAdvertisementData[X_JcAdvertisementData_f_instance] = jt1;
+        jcb_JcAdvertisementData();
+        if jxp {
+            jcf_JcAdvertisementData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

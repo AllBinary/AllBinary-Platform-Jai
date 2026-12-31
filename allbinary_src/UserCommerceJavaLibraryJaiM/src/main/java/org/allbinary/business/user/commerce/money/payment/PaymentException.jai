@@ -6,6 +6,7 @@ jsv_JcPaymentException: [1] JV;
 jsd_JcPaymentException :: () {
 }
 jci_JcPaymentException: bool;
+jcf_JcPaymentException: bool;
 jdc_JcPaymentException: *JDesc;
 jdesc_JcPaymentException :: () -> *JDesc {
     if jdc_JcPaymentException return jdc_JcPaymentException;
@@ -30,12 +31,25 @@ jdisp_JcPaymentException :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentException_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentException :: () -> JV {
     jt1: JV;
+    jt1 = s_JcException_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentException_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentException {
+        jr_init_failed(jdesc_JcPaymentException());
+        return JNULL;
+    }
     if !jci_JcPaymentException {
         jci_JcPaymentException = true;
-        jt1 = s_JcException_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentException();
+        if jxp {
+            jcf_JcPaymentException = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

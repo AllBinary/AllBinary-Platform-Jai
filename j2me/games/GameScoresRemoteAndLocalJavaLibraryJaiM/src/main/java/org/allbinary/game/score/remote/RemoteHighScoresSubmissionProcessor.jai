@@ -3,6 +3,7 @@
 //@class JcRemoteHighScoresSubmissionProcessor class
 //@sel Z_jinit__JcRemoteHighScoresSubmissionProcessor_0
 //@sel Z_jm__process_3
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__noCrypt
@@ -10,6 +11,7 @@ jsv_JcRemoteHighScoresSubmissionProcessor: [1] JV;
 jsd_JcRemoteHighScoresSubmissionProcessor :: () {
 }
 jci_JcRemoteHighScoresSubmissionProcessor: bool;
+jcf_JcRemoteHighScoresSubmissionProcessor: bool;
 jdc_JcRemoteHighScoresSubmissionProcessor: *JDesc;
 jdesc_JcRemoteHighScoresSubmissionProcessor :: () -> *JDesc {
     if jdc_JcRemoteHighScoresSubmissionProcessor return jdc_JcRemoteHighScoresSubmissionProcessor;
@@ -17,6 +19,7 @@ jdesc_JcRemoteHighScoresSubmissionProcessor :: () -> *JDesc {
     jdc_JcRemoteHighScoresSubmissionProcessor = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcRemoteHighScoresSubmissionProcessorInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__noCrypt, JNULL);
@@ -43,9 +46,22 @@ jdisp_JcRemoteHighScoresSubmissionProcessor :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRemoteHighScoresSubmissionProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcRemoteHighScoresSubmissionProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcRemoteHighScoresSubmissionProcessor {
+        jr_init_failed(jdesc_JcRemoteHighScoresSubmissionProcessor());
+        return JNULL;
+    }
     if !jci_JcRemoteHighScoresSubmissionProcessor {
         jci_JcRemoteHighScoresSubmissionProcessor = true;
+        jcb_JcRemoteHighScoresSubmissionProcessor();
+        if jxp {
+            jcf_JcRemoteHighScoresSubmissionProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -63,6 +79,10 @@ s_JcRemoteHighScoresSubmissionProcessor_m_jnew_0 :: () -> JV {
 i_JcRemoteHighScoresSubmissionProcessor_m_jinit__JcRemoteHighScoresSubmissionProcessor_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -89,6 +109,8 @@ i_JcRemoteHighScoresSubmissionProcessor_m_jm__process_3 :: (jthis: JV, a1: JV, a
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__logUtil);
         if jxp break jty1;

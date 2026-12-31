@@ -7,6 +7,7 @@ jsv_JcViewUnusedTag: [1] JV;
 jsd_JcViewUnusedTag :: () {
 }
 jci_JcViewUnusedTag: bool;
+jcf_JcViewUnusedTag: bool;
 jdc_JcViewUnusedTag: *JDesc;
 jdesc_JcViewUnusedTag :: () -> *JDesc {
     if jdc_JcViewUnusedTag return jdc_JcViewUnusedTag;
@@ -36,12 +37,25 @@ jdisp_JcViewUnusedTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcViewUnusedTag_m_jclinit_0 :: () -> JV {
+jcb_JcViewUnusedTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcViewUnusedTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewUnusedTag {
+        jr_init_failed(jdesc_JcViewUnusedTag());
+        return JNULL;
+    }
     if !jci_JcViewUnusedTag {
         jci_JcViewUnusedTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcViewUnusedTag();
+        if jxp {
+            jcf_JcViewUnusedTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -24,6 +24,7 @@ jsd_JcBasePatrolAI :: () {
     jsv_JcBasePatrolAI[3] = JNULL;
 }
 jci_JcBasePatrolAI: bool;
+jcf_JcBasePatrolAI: bool;
 jdc_JcBasePatrolAI: *JDesc;
 jdesc_JcBasePatrolAI :: () -> *JDesc {
     if jdc_JcBasePatrolAI return jdc_JcBasePatrolAI;
@@ -63,32 +64,45 @@ jdisp_JcBasePatrolAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasePatrolAI_m_jclinit_0 :: () -> JV {
+jcb_JcBasePatrolAI :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(2)]);
+    if jxp return JNULL;
+    jsv_JcBasePatrolAI[X_JcBasePatrolAI_f_MAX__DISTANCE] = jt2;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(3)]);
+    if jxp return JNULL;
+    jsv_JcBasePatrolAI[X_JcBasePatrolAI_f_DIRECTION__ARRAY] = jt2;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(4)]);
+    if jxp return JNULL;
+    jsv_JcBasePatrolAI[X_JcBasePatrolAI_f_FIRING__DISTANCE] = jt2;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(5)]);
+    if jxp return JNULL;
+    jsv_JcBasePatrolAI[X_JcBasePatrolAI_f_SPEED] = jt2;
+    return JNULL;
+}
+s_JcBasePatrolAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasePatrolAI {
+        jr_init_failed(jdesc_JcBasePatrolAI());
+        return JNULL;
+    }
     if !jci_JcBasePatrolAI {
         jci_JcBasePatrolAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(2)]);
-        if jxp return JNULL;
-        jsv_JcBasePatrolAI[X_JcBasePatrolAI_f_MAX__DISTANCE] = jt2;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(3)]);
-        if jxp return JNULL;
-        jsv_JcBasePatrolAI[X_JcBasePatrolAI_f_DIRECTION__ARRAY] = jt2;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(4)]);
-        if jxp return JNULL;
-        jsv_JcBasePatrolAI[X_JcBasePatrolAI_f_FIRING__DISTANCE] = jt2;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(5)]);
-        if jxp return JNULL;
-        jsv_JcBasePatrolAI[X_JcBasePatrolAI_f_SPEED] = jt2;
+        jcb_JcBasePatrolAI();
+        if jxp {
+            jcf_JcBasePatrolAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

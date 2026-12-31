@@ -11,6 +11,7 @@ jsd_JcNullEmulatorView :: () {
     jsv_JcNullEmulatorView[0] = JNULL;
 }
 jci_JcNullEmulatorView: bool;
+jcf_JcNullEmulatorView: bool;
 jdc_JcNullEmulatorView: *JDesc;
 jdesc_JcNullEmulatorView :: () -> *JDesc {
     if jdc_JcNullEmulatorView return jdc_JcNullEmulatorView;
@@ -45,13 +46,26 @@ jdisp_JcNullEmulatorView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullEmulatorView_m_jclinit_0 :: () -> JV {
+jcb_JcNullEmulatorView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullEmulatorView_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullEmulatorView[X_JcNullEmulatorView_f_NULL__EMULATOR__VIEW] = jt1;
+    return JNULL;
+}
+s_JcNullEmulatorView_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullEmulatorView {
+        jr_init_failed(jdesc_JcNullEmulatorView());
+        return JNULL;
+    }
     if !jci_JcNullEmulatorView {
         jci_JcNullEmulatorView = true;
-        jt1 = s_JcNullEmulatorView_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullEmulatorView[X_JcNullEmulatorView_f_NULL__EMULATOR__VIEW] = jt1;
+        jcb_JcNullEmulatorView();
+        if jxp {
+            jcf_JcNullEmulatorView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

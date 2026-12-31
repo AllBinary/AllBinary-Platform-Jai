@@ -9,6 +9,7 @@ jsv_JcXmlValidationTransformTag: [1] JV;
 jsd_JcXmlValidationTransformTag :: () {
 }
 jci_JcXmlValidationTransformTag: bool;
+jcf_JcXmlValidationTransformTag: bool;
 jdc_JcXmlValidationTransformTag: *JDesc;
 jdesc_JcXmlValidationTransformTag :: () -> *JDesc {
     if jdc_JcXmlValidationTransformTag return jdc_JcXmlValidationTransformTag;
@@ -41,12 +42,25 @@ jdisp_JcXmlValidationTransformTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXmlValidationTransformTag_m_jclinit_0 :: () -> JV {
+jcb_JcXmlValidationTransformTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcXmlValidationTransformTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlValidationTransformTag {
+        jr_init_failed(jdesc_JcXmlValidationTransformTag());
+        return JNULL;
+    }
     if !jci_JcXmlValidationTransformTag {
         jci_JcXmlValidationTransformTag = true;
-        jt1 = s_JcTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcXmlValidationTransformTag();
+        if jxp {
+            jcf_JcXmlValidationTransformTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

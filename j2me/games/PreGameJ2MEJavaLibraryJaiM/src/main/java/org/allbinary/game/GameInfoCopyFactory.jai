@@ -6,6 +6,7 @@ jsv_JcGameInfoCopyFactory: [1] JV;
 jsd_JcGameInfoCopyFactory :: () {
 }
 jci_JcGameInfoCopyFactory: bool;
+jcf_JcGameInfoCopyFactory: bool;
 jdc_JcGameInfoCopyFactory: *JDesc;
 jdesc_JcGameInfoCopyFactory :: () -> *JDesc {
     if jdc_JcGameInfoCopyFactory return jdc_JcGameInfoCopyFactory;
@@ -33,9 +34,22 @@ jdisp_JcGameInfoCopyFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameInfoCopyFactory :: () -> JV {
+    return JNULL;
+}
 s_JcGameInfoCopyFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInfoCopyFactory {
+        jr_init_failed(jdesc_JcGameInfoCopyFactory());
+        return JNULL;
+    }
     if !jci_JcGameInfoCopyFactory {
         jci_JcGameInfoCopyFactory = true;
+        jcb_JcGameInfoCopyFactory();
+        if jxp {
+            jcf_JcGameInfoCopyFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

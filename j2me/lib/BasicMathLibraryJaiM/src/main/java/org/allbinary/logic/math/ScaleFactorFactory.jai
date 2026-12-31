@@ -10,6 +10,7 @@ jsd_JcScaleFactorFactory :: () {
     jsv_JcScaleFactorFactory[0] = JNULL;
 }
 jci_JcScaleFactorFactory: bool;
+jcf_JcScaleFactorFactory: bool;
 jdc_JcScaleFactorFactory: *JDesc;
 jdesc_JcScaleFactorFactory :: () -> *JDesc {
     if jdc_JcScaleFactorFactory return jdc_JcScaleFactorFactory;
@@ -39,13 +40,26 @@ jdisp_JcScaleFactorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScaleFactorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcScaleFactorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScaleFactorFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcScaleFactorFactory[X_JcScaleFactorFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcScaleFactorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcScaleFactorFactory {
+        jr_init_failed(jdesc_JcScaleFactorFactory());
+        return JNULL;
+    }
     if !jci_JcScaleFactorFactory {
         jci_JcScaleFactorFactory = true;
-        jt1 = s_JcScaleFactorFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcScaleFactorFactory[X_JcScaleFactorFactory_f_instance] = jt1;
+        jcb_JcScaleFactorFactory();
+        if jxp {
+            jcf_JcScaleFactorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

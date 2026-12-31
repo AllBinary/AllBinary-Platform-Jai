@@ -8,6 +8,7 @@ jsv_JcMachineAccessControlAddress: [1] JV;
 jsd_JcMachineAccessControlAddress :: () {
 }
 jci_JcMachineAccessControlAddress: bool;
+jcf_JcMachineAccessControlAddress: bool;
 jdc_JcMachineAccessControlAddress: *JDesc;
 jdesc_JcMachineAccessControlAddress :: () -> *JDesc {
     if jdc_JcMachineAccessControlAddress return jdc_JcMachineAccessControlAddress;
@@ -41,9 +42,22 @@ jdisp_JcMachineAccessControlAddress :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMachineAccessControlAddress :: () -> JV {
+    return JNULL;
+}
 s_JcMachineAccessControlAddress_m_jclinit_0 :: () -> JV {
+    if jcf_JcMachineAccessControlAddress {
+        jr_init_failed(jdesc_JcMachineAccessControlAddress());
+        return JNULL;
+    }
     if !jci_JcMachineAccessControlAddress {
         jci_JcMachineAccessControlAddress = true;
+        jcb_JcMachineAccessControlAddress();
+        if jxp {
+            jcf_JcMachineAccessControlAddress = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcHealthBarFactory: [1] JV;
 jsd_JcHealthBarFactory :: () {
 }
 jci_JcHealthBarFactory: bool;
+jcf_JcHealthBarFactory: bool;
 jdc_JcHealthBarFactory: *JDesc;
 jdesc_JcHealthBarFactory :: () -> *JDesc {
     if jdc_JcHealthBarFactory return jdc_JcHealthBarFactory;
@@ -36,9 +37,22 @@ jdisp_JcHealthBarFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHealthBarFactory :: () -> JV {
+    return JNULL;
+}
 s_JcHealthBarFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealthBarFactory {
+        jr_init_failed(jdesc_JcHealthBarFactory());
+        return JNULL;
+    }
     if !jci_JcHealthBarFactory {
         jci_JcHealthBarFactory = true;
+        jcb_JcHealthBarFactory();
+        if jxp {
+            jcf_JcHealthBarFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsd_JcFontDebugBase :: () {
     jsv_JcFontDebugBase[0] = JNULL;
 }
 jci_JcFontDebugBase: bool;
+jcf_JcFontDebugBase: bool;
 jdc_JcFontDebugBase: *JDesc;
 jdesc_JcFontDebugBase :: () -> *JDesc {
     if jdc_JcFontDebugBase return jdc_JcFontDebugBase;
@@ -46,13 +47,26 @@ jdisp_JcFontDebugBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFontDebugBase_m_jclinit_0 :: () -> JV {
+jcb_JcFontDebugBase :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFontDebugBase_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFontDebugBase[X_JcFontDebugBase_f_instanceBase] = jt1;
+    return JNULL;
+}
+s_JcFontDebugBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcFontDebugBase {
+        jr_init_failed(jdesc_JcFontDebugBase());
+        return JNULL;
+    }
     if !jci_JcFontDebugBase {
         jci_JcFontDebugBase = true;
-        jt1 = s_JcFontDebugBase_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFontDebugBase[X_JcFontDebugBase_f_instanceBase] = jt1;
+        jcb_JcFontDebugBase();
+        if jxp {
+            jcf_JcFontDebugBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

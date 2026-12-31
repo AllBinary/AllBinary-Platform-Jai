@@ -6,6 +6,7 @@ jsv_JcInventoryViewFactory: [1] JV;
 jsd_JcInventoryViewFactory :: () {
 }
 jci_JcInventoryViewFactory: bool;
+jcf_JcInventoryViewFactory: bool;
 jdc_JcInventoryViewFactory: *JDesc;
 jdesc_JcInventoryViewFactory :: () -> *JDesc {
     if jdc_JcInventoryViewFactory return jdc_JcInventoryViewFactory;
@@ -33,9 +34,22 @@ jdisp_JcInventoryViewFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInventoryViewFactory :: () -> JV {
+    return JNULL;
+}
 s_JcInventoryViewFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryViewFactory {
+        jr_init_failed(jdesc_JcInventoryViewFactory());
+        return JNULL;
+    }
     if !jci_JcInventoryViewFactory {
         jci_JcInventoryViewFactory = true;
+        jcb_JcInventoryViewFactory();
+        if jxp {
+            jcf_JcInventoryViewFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -5,6 +5,7 @@
 //@sel Z_jm__initialize_1
 //@sel Z_jm__setFile_2
 //@sel Z_jm__getNext_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__idGeneratorEntity
 //@fld Q_f__name
@@ -14,6 +15,7 @@ jsd_JcUniqueIdGenerator :: () {
     jsv_JcUniqueIdGenerator[0] = JNULL;
 }
 jci_JcUniqueIdGenerator: bool;
+jcf_JcUniqueIdGenerator: bool;
 jdc_JcUniqueIdGenerator: *JDesc;
 jdesc_JcUniqueIdGenerator :: () -> *JDesc {
     if jdc_JcUniqueIdGenerator return jdc_JcUniqueIdGenerator;
@@ -21,6 +23,7 @@ jdesc_JcUniqueIdGenerator :: () -> *JDesc {
     jdc_JcUniqueIdGenerator = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcIdGeneratorInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__idGeneratorEntity, JNULL);
     jr_add_slot(d, Q_f__name, JNULL);
@@ -51,10 +54,23 @@ jdisp_JcUniqueIdGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUniqueIdGenerator :: () -> JV {
+    jsv_JcUniqueIdGenerator[X_JcUniqueIdGenerator_f_EXT] = jr_s(".unq");
+    return JNULL;
+}
 s_JcUniqueIdGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcUniqueIdGenerator {
+        jr_init_failed(jdesc_JcUniqueIdGenerator());
+        return JNULL;
+    }
     if !jci_JcUniqueIdGenerator {
         jci_JcUniqueIdGenerator = true;
-        jsv_JcUniqueIdGenerator[X_JcUniqueIdGenerator_f_EXT] = jr_s(".unq");
+        jcb_JcUniqueIdGenerator();
+        if jxp {
+            jcf_JcUniqueIdGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -72,6 +88,10 @@ s_JcUniqueIdGenerator_m_jnew_0 :: () -> JV {
 i_JcUniqueIdGenerator_m_jinit__JcUniqueIdGenerator_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -142,6 +162,9 @@ i_JcUniqueIdGenerator_m_jm__initialize_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcUniqueIdGenerator_m_jm__setFile_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__filePathName: JV = a1;
     v_l__name: JV = a2;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__name, v_l__name);
     if jxp return JNULL;
     return JNULL;
@@ -153,6 +176,8 @@ i_JcUniqueIdGenerator_m_jm__getNext_0 :: (jthis: JV) -> JV {
     v_l__commonStrings: JV;
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__idGeneratorEntity);
         if jxp break jty1;

@@ -12,6 +12,7 @@ jsv_JcDeleteValidationStoreFrontView: [1] JV;
 jsd_JcDeleteValidationStoreFrontView :: () {
 }
 jci_JcDeleteValidationStoreFrontView: bool;
+jcf_JcDeleteValidationStoreFrontView: bool;
 jdc_JcDeleteValidationStoreFrontView: *JDesc;
 jdesc_JcDeleteValidationStoreFrontView :: () -> *JDesc {
     if jdc_JcDeleteValidationStoreFrontView return jdc_JcDeleteValidationStoreFrontView;
@@ -48,12 +49,25 @@ jdisp_JcDeleteValidationStoreFrontView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDeleteValidationStoreFrontView_m_jclinit_0 :: () -> JV {
+jcb_JcDeleteValidationStoreFrontView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreFrontComponent_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDeleteValidationStoreFrontView_m_jclinit_0 :: () -> JV {
+    if jcf_JcDeleteValidationStoreFrontView {
+        jr_init_failed(jdesc_JcDeleteValidationStoreFrontView());
+        return JNULL;
+    }
     if !jci_JcDeleteValidationStoreFrontView {
         jci_JcDeleteValidationStoreFrontView = true;
-        jt1 = s_JcStoreFrontComponent_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDeleteValidationStoreFrontView();
+        if jxp {
+            jcf_JcDeleteValidationStoreFrontView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

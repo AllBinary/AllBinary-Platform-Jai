@@ -20,6 +20,7 @@ jsv_JcHealthTechnology: [1] JV;
 jsd_JcHealthTechnology :: () {
 }
 jci_JcHealthTechnology: bool;
+jcf_JcHealthTechnology: bool;
 jdc_JcHealthTechnology: *JDesc;
 jdesc_JcHealthTechnology :: () -> *JDesc {
     if jdc_JcHealthTechnology return jdc_JcHealthTechnology;
@@ -71,9 +72,22 @@ jdisp_JcHealthTechnology :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHealthTechnology :: () -> JV {
+    return JNULL;
+}
 s_JcHealthTechnology_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealthTechnology {
+        jr_init_failed(jdesc_JcHealthTechnology());
+        return JNULL;
+    }
     if !jci_JcHealthTechnology {
         jci_JcHealthTechnology = true;
+        jcb_JcHealthTechnology();
+        if jxp {
+            jcf_JcHealthTechnology = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

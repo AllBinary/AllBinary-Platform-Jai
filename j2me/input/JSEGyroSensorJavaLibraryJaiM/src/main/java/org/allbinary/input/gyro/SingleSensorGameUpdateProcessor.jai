@@ -10,6 +10,7 @@ jsv_JcSingleSensorGameUpdateProcessor: [1] JV;
 jsd_JcSingleSensorGameUpdateProcessor :: () {
 }
 jci_JcSingleSensorGameUpdateProcessor: bool;
+jcf_JcSingleSensorGameUpdateProcessor: bool;
 jdc_JcSingleSensorGameUpdateProcessor: *JDesc;
 jdesc_JcSingleSensorGameUpdateProcessor :: () -> *JDesc {
     if jdc_JcSingleSensorGameUpdateProcessor return jdc_JcSingleSensorGameUpdateProcessor;
@@ -43,12 +44,25 @@ jdisp_JcSingleSensorGameUpdateProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSingleSensorGameUpdateProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSingleSensorGameUpdateProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSensorGameUpdateProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSingleSensorGameUpdateProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSingleSensorGameUpdateProcessor {
+        jr_init_failed(jdesc_JcSingleSensorGameUpdateProcessor());
+        return JNULL;
+    }
     if !jci_JcSingleSensorGameUpdateProcessor {
         jci_JcSingleSensorGameUpdateProcessor = true;
-        jt1 = s_JcSensorGameUpdateProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSingleSensorGameUpdateProcessor();
+        if jxp {
+            jcf_JcSingleSensorGameUpdateProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

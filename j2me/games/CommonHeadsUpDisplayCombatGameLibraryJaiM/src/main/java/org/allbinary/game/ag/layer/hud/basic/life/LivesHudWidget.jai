@@ -15,6 +15,7 @@ jsv_JcLivesHudWidget: [1] JV;
 jsd_JcLivesHudWidget :: () {
 }
 jci_JcLivesHudWidget: bool;
+jcf_JcLivesHudWidget: bool;
 jdc_JcLivesHudWidget: *JDesc;
 jdesc_JcLivesHudWidget :: () -> *JDesc {
     if jdc_JcLivesHudWidget return jdc_JcLivesHudWidget;
@@ -55,12 +56,25 @@ jdisp_JcLivesHudWidget :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLivesHudWidget_m_jclinit_0 :: () -> JV {
+jcb_JcLivesHudWidget :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLivesHudWidget_m_jclinit_0 :: () -> JV {
+    if jcf_JcLivesHudWidget {
+        jr_init_failed(jdesc_JcLivesHudWidget());
+        return JNULL;
+    }
     if !jci_JcLivesHudWidget {
         jci_JcLivesHudWidget = true;
-        jt1 = s_JcBasicHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLivesHudWidget();
+        if jxp {
+            jcf_JcLivesHudWidget = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

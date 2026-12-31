@@ -8,6 +8,7 @@ jsv_JcPickedUpLayerType: [1] JV;
 jsd_JcPickedUpLayerType :: () {
 }
 jci_JcPickedUpLayerType: bool;
+jcf_JcPickedUpLayerType: bool;
 jdc_JcPickedUpLayerType: *JDesc;
 jdesc_JcPickedUpLayerType :: () -> *JDesc {
     if jdc_JcPickedUpLayerType return jdc_JcPickedUpLayerType;
@@ -35,9 +36,22 @@ jdisp_JcPickedUpLayerType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPickedUpLayerType :: () -> JV {
+    return JNULL;
+}
 s_JcPickedUpLayerType_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickedUpLayerType {
+        jr_init_failed(jdesc_JcPickedUpLayerType());
+        return JNULL;
+    }
     if !jci_JcPickedUpLayerType {
         jci_JcPickedUpLayerType = true;
+        jcb_JcPickedUpLayerType();
+        if jxp {
+            jcf_JcPickedUpLayerType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

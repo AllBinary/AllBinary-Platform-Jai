@@ -16,6 +16,7 @@ jsv_JcBasicEmailInfo: [1] JV;
 jsd_JcBasicEmailInfo :: () {
 }
 jci_JcBasicEmailInfo: bool;
+jcf_JcBasicEmailInfo: bool;
 jdc_JcBasicEmailInfo: *JDesc;
 jdesc_JcBasicEmailInfo :: () -> *JDesc {
     if jdc_JcBasicEmailInfo return jdc_JcBasicEmailInfo;
@@ -56,9 +57,22 @@ jdisp_JcBasicEmailInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicEmailInfo :: () -> JV {
+    return JNULL;
+}
 s_JcBasicEmailInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicEmailInfo {
+        jr_init_failed(jdesc_JcBasicEmailInfo());
+        return JNULL;
+    }
     if !jci_JcBasicEmailInfo {
         jci_JcBasicEmailInfo = true;
+        jcb_JcBasicEmailInfo();
+        if jxp {
+            jcf_JcBasicEmailInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

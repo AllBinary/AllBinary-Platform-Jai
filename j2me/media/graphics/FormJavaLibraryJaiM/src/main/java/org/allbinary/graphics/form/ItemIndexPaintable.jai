@@ -9,6 +9,7 @@ jsd_JcItemIndexPaintable :: () {
     jsv_JcItemIndexPaintable[0] = JNULL;
 }
 jci_JcItemIndexPaintable: bool;
+jcf_JcItemIndexPaintable: bool;
 jdc_JcItemIndexPaintable: *JDesc;
 jdesc_JcItemIndexPaintable :: () -> *JDesc {
     if jdc_JcItemIndexPaintable return jdc_JcItemIndexPaintable;
@@ -38,13 +39,26 @@ jdisp_JcItemIndexPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcItemIndexPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcItemIndexPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcItemIndexPaintable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcItemIndexPaintable[X_JcItemIndexPaintable_f_instance] = jt1;
+    return JNULL;
+}
+s_JcItemIndexPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcItemIndexPaintable {
+        jr_init_failed(jdesc_JcItemIndexPaintable());
+        return JNULL;
+    }
     if !jci_JcItemIndexPaintable {
         jci_JcItemIndexPaintable = true;
-        jt1 = s_JcItemIndexPaintable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcItemIndexPaintable[X_JcItemIndexPaintable_f_instance] = jt1;
+        jcb_JcItemIndexPaintable();
+        if jxp {
+            jcf_JcItemIndexPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

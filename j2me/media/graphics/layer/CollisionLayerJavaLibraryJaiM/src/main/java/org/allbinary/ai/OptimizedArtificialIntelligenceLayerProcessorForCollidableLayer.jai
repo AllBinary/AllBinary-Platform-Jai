@@ -8,6 +8,7 @@ jsv_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer: [1] JV;
 jsd_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer :: () {
 }
 jci_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer: bool;
+jcf_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer: bool;
 jdc_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer: *JDesc;
 jdesc_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer :: () -> *JDesc {
     if jdc_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer return jdc_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer;
@@ -39,12 +40,25 @@ jdisp_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer :: (s: s
     }
     return jr_no_method(jthis, s);
 }
-s_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_m_jclinit_0 :: () -> JV {
+jcb_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {
+        jr_init_failed(jdesc_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer());
+        return JNULL;
+    }
     if !jci_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {
         jci_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer = true;
-        jt1 = s_JcLayerProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer();
+        if jxp {
+            jcf_JcOptimizedArtificialIntelligenceLayerProcessorForCollidableLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

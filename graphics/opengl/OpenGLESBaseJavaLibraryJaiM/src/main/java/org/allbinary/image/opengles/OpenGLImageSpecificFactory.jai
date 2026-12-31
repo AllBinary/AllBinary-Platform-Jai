@@ -12,6 +12,7 @@ jsd_JcOpenGLImageSpecificFactory :: () {
     jsv_JcOpenGLImageSpecificFactory[0] = JNULL;
 }
 jci_JcOpenGLImageSpecificFactory: bool;
+jcf_JcOpenGLImageSpecificFactory: bool;
 jdc_JcOpenGLImageSpecificFactory: *JDesc;
 jdesc_JcOpenGLImageSpecificFactory :: () -> *JDesc {
     if jdc_JcOpenGLImageSpecificFactory return jdc_JcOpenGLImageSpecificFactory;
@@ -45,13 +46,26 @@ jdisp_JcOpenGLImageSpecificFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLImageSpecificFactory_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLImageSpecificFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLImageSpecificFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLImageSpecificFactory[X_JcOpenGLImageSpecificFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLImageSpecificFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLImageSpecificFactory {
+        jr_init_failed(jdesc_JcOpenGLImageSpecificFactory());
+        return JNULL;
+    }
     if !jci_JcOpenGLImageSpecificFactory {
         jci_JcOpenGLImageSpecificFactory = true;
-        jt1 = s_JcOpenGLImageSpecificFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLImageSpecificFactory[X_JcOpenGLImageSpecificFactory_f_instance] = jt1;
+        jcb_JcOpenGLImageSpecificFactory();
+        if jxp {
+            jcf_JcOpenGLImageSpecificFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

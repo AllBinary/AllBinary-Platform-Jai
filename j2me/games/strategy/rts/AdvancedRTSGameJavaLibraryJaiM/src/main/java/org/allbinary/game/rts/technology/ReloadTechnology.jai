@@ -20,6 +20,7 @@ jsv_JcReloadTechnology: [1] JV;
 jsd_JcReloadTechnology :: () {
 }
 jci_JcReloadTechnology: bool;
+jcf_JcReloadTechnology: bool;
 jdc_JcReloadTechnology: *JDesc;
 jdesc_JcReloadTechnology :: () -> *JDesc {
     if jdc_JcReloadTechnology return jdc_JcReloadTechnology;
@@ -71,9 +72,22 @@ jdisp_JcReloadTechnology :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcReloadTechnology :: () -> JV {
+    return JNULL;
+}
 s_JcReloadTechnology_m_jclinit_0 :: () -> JV {
+    if jcf_JcReloadTechnology {
+        jr_init_failed(jdesc_JcReloadTechnology());
+        return JNULL;
+    }
     if !jci_JcReloadTechnology {
         jci_JcReloadTechnology = true;
+        jcb_JcReloadTechnology();
+        if jxp {
+            jcf_JcReloadTechnology = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

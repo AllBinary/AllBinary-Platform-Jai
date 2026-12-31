@@ -6,6 +6,7 @@ jsv_JcOSGIActivatorUtil: [1] JV;
 jsd_JcOSGIActivatorUtil :: () {
 }
 jci_JcOSGIActivatorUtil: bool;
+jcf_JcOSGIActivatorUtil: bool;
 jdc_JcOSGIActivatorUtil: *JDesc;
 jdesc_JcOSGIActivatorUtil :: () -> *JDesc {
     if jdc_JcOSGIActivatorUtil return jdc_JcOSGIActivatorUtil;
@@ -33,9 +34,22 @@ jdisp_JcOSGIActivatorUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOSGIActivatorUtil :: () -> JV {
+    return JNULL;
+}
 s_JcOSGIActivatorUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcOSGIActivatorUtil {
+        jr_init_failed(jdesc_JcOSGIActivatorUtil());
+        return JNULL;
+    }
     if !jci_JcOSGIActivatorUtil {
         jci_JcOSGIActivatorUtil = true;
+        jcb_JcOSGIActivatorUtil();
+        if jxp {
+            jcf_JcOSGIActivatorUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

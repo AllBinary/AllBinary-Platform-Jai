@@ -12,6 +12,7 @@ jsv_JcMyCanvasEventListener: [1] JV;
 jsd_JcMyCanvasEventListener :: () {
 }
 jci_JcMyCanvasEventListener: bool;
+jcf_JcMyCanvasEventListener: bool;
 jdc_JcMyCanvasEventListener: *JDesc;
 jdesc_JcMyCanvasEventListener :: () -> *JDesc {
     if jdc_JcMyCanvasEventListener return jdc_JcMyCanvasEventListener;
@@ -48,9 +49,22 @@ jdisp_JcMyCanvasEventListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMyCanvasEventListener :: () -> JV {
+    return JNULL;
+}
 s_JcMyCanvasEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyCanvasEventListener {
+        jr_init_failed(jdesc_JcMyCanvasEventListener());
+        return JNULL;
+    }
     if !jci_JcMyCanvasEventListener {
         jci_JcMyCanvasEventListener = true;
+        jcb_JcMyCanvasEventListener();
+        if jxp {
+            jcf_JcMyCanvasEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

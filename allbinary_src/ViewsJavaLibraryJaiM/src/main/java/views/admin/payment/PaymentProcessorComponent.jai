@@ -9,6 +9,7 @@ jsv_JcPaymentProcessorComponent: [1] JV;
 jsd_JcPaymentProcessorComponent :: () {
 }
 jci_JcPaymentProcessorComponent: bool;
+jcf_JcPaymentProcessorComponent: bool;
 jdc_JcPaymentProcessorComponent: *JDesc;
 jdesc_JcPaymentProcessorComponent :: () -> *JDesc {
     if jdc_JcPaymentProcessorComponent return jdc_JcPaymentProcessorComponent;
@@ -38,12 +39,25 @@ jdisp_JcPaymentProcessorComponent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentProcessorComponent_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentProcessorComponent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentProcessorComponent_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentProcessorComponent {
+        jr_init_failed(jdesc_JcPaymentProcessorComponent());
+        return JNULL;
+    }
     if !jci_JcPaymentProcessorComponent {
         jci_JcPaymentProcessorComponent = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentProcessorComponent();
+        if jxp {
+            jcf_JcPaymentProcessorComponent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

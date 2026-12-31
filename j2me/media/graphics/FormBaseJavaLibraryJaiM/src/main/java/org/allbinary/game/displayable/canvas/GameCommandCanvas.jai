@@ -49,6 +49,7 @@ jsd_JcGameCommandCanvas :: () {
     jsv_JcGameCommandCanvas[0] = jI(0);
 }
 jci_JcGameCommandCanvas: bool;
+jcf_JcGameCommandCanvas: bool;
 jdc_JcGameCommandCanvas: *JDesc;
 jdesc_JcGameCommandCanvas :: () -> *JDesc {
     if jdc_JcGameCommandCanvas return jdc_JcGameCommandCanvas;
@@ -139,13 +140,26 @@ jdisp_JcGameCommandCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameCommandCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcGameCommandCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMyCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcGameCommandCanvas[X_JcGameCommandCanvas_f_id] = jI(0);
+    return JNULL;
+}
+s_JcGameCommandCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameCommandCanvas {
+        jr_init_failed(jdesc_JcGameCommandCanvas());
+        return JNULL;
+    }
     if !jci_JcGameCommandCanvas {
         jci_JcGameCommandCanvas = true;
-        jt1 = s_JcMyCanvas_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcGameCommandCanvas[X_JcGameCommandCanvas_f_id] = jI(0);
+        jcb_JcGameCommandCanvas();
+        if jxp {
+            jcf_JcGameCommandCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

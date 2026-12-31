@@ -12,6 +12,7 @@ jsd_JcScreenInfo :: () {
     jsv_JcScreenInfo[0] = JNULL;
 }
 jci_JcScreenInfo: bool;
+jcf_JcScreenInfo: bool;
 jdc_JcScreenInfo: *JDesc;
 jdesc_JcScreenInfo :: () -> *JDesc {
     if jdc_JcScreenInfo return jdc_JcScreenInfo;
@@ -43,13 +44,26 @@ jdisp_JcScreenInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScreenInfo_m_jclinit_0 :: () -> JV {
+jcb_JcScreenInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScreenInfo_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcScreenInfo[X_JcScreenInfo_f_instance] = jt1;
+    return JNULL;
+}
+s_JcScreenInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcScreenInfo {
+        jr_init_failed(jdesc_JcScreenInfo());
+        return JNULL;
+    }
     if !jci_JcScreenInfo {
         jci_JcScreenInfo = true;
-        jt1 = s_JcScreenInfo_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcScreenInfo[X_JcScreenInfo_f_instance] = jt1;
+        jcb_JcScreenInfo();
+        if jxp {
+            jcf_JcScreenInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

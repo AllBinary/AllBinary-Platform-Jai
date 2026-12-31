@@ -17,6 +17,7 @@ jsd_JcCustomGPoint :: () {
     jsv_JcCustomGPoint[0] = JNULL;
 }
 jci_JcCustomGPoint: bool;
+jcf_JcCustomGPoint: bool;
 jdc_JcCustomGPoint: *JDesc;
 jdesc_JcCustomGPoint :: () -> *JDesc {
     if jdc_JcCustomGPoint return jdc_JcCustomGPoint;
@@ -56,15 +57,28 @@ jdisp_JcCustomGPoint :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomGPoint_m_jclinit_0 :: () -> JV {
+jcb_JcCustomGPoint :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGPoint_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcCustomGPoint_m_jnew_3(jI(0), jI(0), jI(0));
+    if jxp return JNULL;
+    jsv_JcCustomGPoint[X_JcCustomGPoint_f_NULL__CUSTOM__POINT] = jt1;
+    return JNULL;
+}
+s_JcCustomGPoint_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomGPoint {
+        jr_init_failed(jdesc_JcCustomGPoint());
+        return JNULL;
+    }
     if !jci_JcCustomGPoint {
         jci_JcCustomGPoint = true;
-        jt1 = s_JcGPoint_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcCustomGPoint_m_jnew_3(jI(0), jI(0), jI(0));
-        if jxp return JNULL;
-        jsv_JcCustomGPoint[X_JcCustomGPoint_f_NULL__CUSTOM__POINT] = jt1;
+        jcb_JcCustomGPoint();
+        if jxp {
+            jcf_JcCustomGPoint = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

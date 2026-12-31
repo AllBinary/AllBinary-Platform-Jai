@@ -59,6 +59,7 @@ jsd_JcInitializer :: () {
     jsv_JcInitializer[3] = jI(0);
 }
 jci_JcInitializer: bool;
+jcf_JcInitializer: bool;
 jdc_JcInitializer: *JDesc;
 jdesc_JcInitializer :: () -> *JDesc {
     if jdc_JcInitializer return jdc_JcInitializer;
@@ -137,13 +138,26 @@ jdisp_JcInitializer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInitializer :: () -> JV {
+    jsv_JcInitializer[X_JcInitializer_f_MAXDB] = jI(30);
+    jsv_JcInitializer[X_JcInitializer_f_MAX] = jI(16);
+    jsv_JcInitializer[X_JcInitializer_f_MIN] = jI(4);
+    jsv_JcInitializer[X_JcInitializer_f_MINPASSWORD] = jI(0);
+    return JNULL;
+}
 s_JcInitializer_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitializer {
+        jr_init_failed(jdesc_JcInitializer());
+        return JNULL;
+    }
     if !jci_JcInitializer {
         jci_JcInitializer = true;
-        jsv_JcInitializer[X_JcInitializer_f_MAXDB] = jI(30);
-        jsv_JcInitializer[X_JcInitializer_f_MAX] = jI(16);
-        jsv_JcInitializer[X_JcInitializer_f_MIN] = jI(4);
-        jsv_JcInitializer[X_JcInitializer_f_MINPASSWORD] = jI(0);
+        jcb_JcInitializer();
+        if jxp {
+            jcf_JcInitializer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

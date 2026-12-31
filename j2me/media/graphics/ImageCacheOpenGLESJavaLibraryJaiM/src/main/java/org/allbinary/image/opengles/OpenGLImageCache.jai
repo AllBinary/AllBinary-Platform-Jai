@@ -18,6 +18,7 @@ jsv_JcOpenGLImageCache: [1] JV;
 jsd_JcOpenGLImageCache :: () {
 }
 jci_JcOpenGLImageCache: bool;
+jcf_JcOpenGLImageCache: bool;
 jdc_JcOpenGLImageCache: *JDesc;
 jdesc_JcOpenGLImageCache :: () -> *JDesc {
     if jdc_JcOpenGLImageCache return jdc_JcOpenGLImageCache;
@@ -63,12 +64,25 @@ jdisp_JcOpenGLImageCache :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLImageCache_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLImageCache :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageCache_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOpenGLImageCache_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLImageCache {
+        jr_init_failed(jdesc_JcOpenGLImageCache());
+        return JNULL;
+    }
     if !jci_JcOpenGLImageCache {
         jci_JcOpenGLImageCache = true;
-        jt1 = s_JcImageCache_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOpenGLImageCache();
+        if jxp {
+            jcf_JcOpenGLImageCache = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

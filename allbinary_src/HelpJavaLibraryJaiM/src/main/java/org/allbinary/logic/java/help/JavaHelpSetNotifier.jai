@@ -8,6 +8,7 @@ jsd_JcJavaHelpSetNotifier :: () {
     jsv_JcJavaHelpSetNotifier[0] = JNULL;
 }
 jci_JcJavaHelpSetNotifier: bool;
+jcf_JcJavaHelpSetNotifier: bool;
 jdc_JcJavaHelpSetNotifier: *JDesc;
 jdesc_JcJavaHelpSetNotifier :: () -> *JDesc {
     if jdc_JcJavaHelpSetNotifier return jdc_JcJavaHelpSetNotifier;
@@ -35,13 +36,26 @@ jdisp_JcJavaHelpSetNotifier :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcJavaHelpSetNotifier_m_jclinit_0 :: () -> JV {
+jcb_JcJavaHelpSetNotifier :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicArrayListD_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcJavaHelpSetNotifier[X_JcJavaHelpSetNotifier_f_vector] = jt1;
+    return JNULL;
+}
+s_JcJavaHelpSetNotifier_m_jclinit_0 :: () -> JV {
+    if jcf_JcJavaHelpSetNotifier {
+        jr_init_failed(jdesc_JcJavaHelpSetNotifier());
+        return JNULL;
+    }
     if !jci_JcJavaHelpSetNotifier {
         jci_JcJavaHelpSetNotifier = true;
-        jt1 = s_JcBasicArrayListD_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcJavaHelpSetNotifier[X_JcJavaHelpSetNotifier_f_vector] = jt1;
+        jcb_JcJavaHelpSetNotifier();
+        if jxp {
+            jcf_JcJavaHelpSetNotifier = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

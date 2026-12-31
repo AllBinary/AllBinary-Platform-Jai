@@ -32,6 +32,7 @@ jsd_JcOpenGLConfiguration :: () {
     jsv_JcOpenGLConfiguration[0] = JNULL;
 }
 jci_JcOpenGLConfiguration: bool;
+jcf_JcOpenGLConfiguration: bool;
 jdc_JcOpenGLConfiguration: *JDesc;
 jdesc_JcOpenGLConfiguration :: () -> *JDesc {
     if jdc_JcOpenGLConfiguration return jdc_JcOpenGLConfiguration;
@@ -98,15 +99,28 @@ jdisp_JcOpenGLConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLConfiguration_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLConfiguration :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcOpenGLConfiguration[X_JcOpenGLConfiguration_f_instance] = jt2;
+    return JNULL;
+}
+s_JcOpenGLConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLConfiguration {
+        jr_init_failed(jdesc_JcOpenGLConfiguration());
+        return JNULL;
+    }
     if !jci_JcOpenGLConfiguration {
         jci_JcOpenGLConfiguration = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcOpenGLConfiguration[X_JcOpenGLConfiguration_f_instance] = jt2;
+        jcb_JcOpenGLConfiguration();
+        if jxp {
+            jcf_JcOpenGLConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

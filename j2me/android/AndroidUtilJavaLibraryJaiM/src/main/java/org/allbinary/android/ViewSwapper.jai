@@ -16,6 +16,7 @@ jsd_JcViewSwapper :: () {
     jsv_JcViewSwapper[0] = JNULL;
 }
 jci_JcViewSwapper: bool;
+jcf_JcViewSwapper: bool;
 jdc_JcViewSwapper: *JDesc;
 jdesc_JcViewSwapper :: () -> *JDesc {
     if jdc_JcViewSwapper return jdc_JcViewSwapper;
@@ -51,13 +52,26 @@ jdisp_JcViewSwapper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcViewSwapper_m_jclinit_0 :: () -> JV {
+jcb_JcViewSwapper :: () -> JV {
     jt1: JV;
+    jt1 = jr_newarr(JV.[jI(0)], JNULL);
+    if jxp return JNULL;
+    jsv_JcViewSwapper[X_JcViewSwapper_f_NULL__VIEW__ARRAY] = jt1;
+    return JNULL;
+}
+s_JcViewSwapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewSwapper {
+        jr_init_failed(jdesc_JcViewSwapper());
+        return JNULL;
+    }
     if !jci_JcViewSwapper {
         jci_JcViewSwapper = true;
-        jt1 = jr_newarr(JV.[jI(0)], JNULL);
-        if jxp return JNULL;
-        jsv_JcViewSwapper[X_JcViewSwapper_f_NULL__VIEW__ARRAY] = jt1;
+        jcb_JcViewSwapper();
+        if jxp {
+            jcf_JcViewSwapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcWholesaleUser: [1] JV;
 jsd_JcWholesaleUser :: () {
 }
 jci_JcWholesaleUser: bool;
+jcf_JcWholesaleUser: bool;
 jdc_JcWholesaleUser: *JDesc;
 jdesc_JcWholesaleUser :: () -> *JDesc {
     if jdc_JcWholesaleUser return jdc_JcWholesaleUser;
@@ -42,12 +43,25 @@ jdisp_JcWholesaleUser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWholesaleUser_m_jclinit_0 :: () -> JV {
+jcb_JcWholesaleUser :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUser_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWholesaleUser_m_jclinit_0 :: () -> JV {
+    if jcf_JcWholesaleUser {
+        jr_init_failed(jdesc_JcWholesaleUser());
+        return JNULL;
+    }
     if !jci_JcWholesaleUser {
         jci_JcWholesaleUser = true;
-        jt1 = s_JcUser_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWholesaleUser();
+        if jxp {
+            jcf_JcWholesaleUser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

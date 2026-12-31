@@ -8,6 +8,7 @@ jsd_JcServiceClientInformationInterfaceFactory :: () {
     jsv_JcServiceClientInformationInterfaceFactory[0] = JNULL;
 }
 jci_JcServiceClientInformationInterfaceFactory: bool;
+jcf_JcServiceClientInformationInterfaceFactory: bool;
 jdc_JcServiceClientInformationInterfaceFactory: *JDesc;
 jdesc_JcServiceClientInformationInterfaceFactory :: () -> *JDesc {
     if jdc_JcServiceClientInformationInterfaceFactory return jdc_JcServiceClientInformationInterfaceFactory;
@@ -35,13 +36,26 @@ jdisp_JcServiceClientInformationInterfaceFactory :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcServiceClientInformationInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcServiceClientInformationInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTestClientInformation_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcServiceClientInformationInterfaceFactory[X_JcServiceClientInformationInterfaceFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcServiceClientInformationInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcServiceClientInformationInterfaceFactory {
+        jr_init_failed(jdesc_JcServiceClientInformationInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcServiceClientInformationInterfaceFactory {
         jci_JcServiceClientInformationInterfaceFactory = true;
-        jt1 = s_JcTestClientInformation_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcServiceClientInformationInterfaceFactory[X_JcServiceClientInformationInterfaceFactory_f_instance] = jt1;
+        jcb_JcServiceClientInformationInterfaceFactory();
+        if jxp {
+            jcf_JcServiceClientInformationInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -16,6 +16,7 @@ jsv_JcGameNotificationEvent: [1] JV;
 jsd_JcGameNotificationEvent :: () {
 }
 jci_JcGameNotificationEvent: bool;
+jcf_JcGameNotificationEvent: bool;
 jdc_JcGameNotificationEvent: *JDesc;
 jdesc_JcGameNotificationEvent :: () -> *JDesc {
     if jdc_JcGameNotificationEvent return jdc_JcGameNotificationEvent;
@@ -56,12 +57,25 @@ jdisp_JcGameNotificationEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameNotificationEvent_m_jclinit_0 :: () -> JV {
+jcb_JcGameNotificationEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameNotificationEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameNotificationEvent {
+        jr_init_failed(jdesc_JcGameNotificationEvent());
+        return JNULL;
+    }
     if !jci_JcGameNotificationEvent {
         jci_JcGameNotificationEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameNotificationEvent();
+        if jxp {
+            jcf_JcGameNotificationEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

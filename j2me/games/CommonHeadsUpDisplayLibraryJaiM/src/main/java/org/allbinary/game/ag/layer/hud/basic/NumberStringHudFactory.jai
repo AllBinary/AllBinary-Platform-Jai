@@ -10,6 +10,7 @@ jsd_JcNumberStringHudFactory :: () {
     jsv_JcNumberStringHudFactory[0] = JNULL;
 }
 jci_JcNumberStringHudFactory: bool;
+jcf_JcNumberStringHudFactory: bool;
 jdc_JcNumberStringHudFactory: *JDesc;
 jdesc_JcNumberStringHudFactory :: () -> *JDesc {
     if jdc_JcNumberStringHudFactory return jdc_JcNumberStringHudFactory;
@@ -40,13 +41,26 @@ jdisp_JcNumberStringHudFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNumberStringHudFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNumberStringHudFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jsv_JcNumberStringHudFactory[X_JcNumberStringHudFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNumberStringHudFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNumberStringHudFactory {
+        jr_init_failed(jdesc_JcNumberStringHudFactory());
+        return JNULL;
+    }
     if !jci_JcNumberStringHudFactory {
         jci_JcNumberStringHudFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jsv_JcNumberStringHudFactory[X_JcNumberStringHudFactory_f_instance] = jt1;
+        jcb_JcNumberStringHudFactory();
+        if jxp {
+            jcf_JcNumberStringHudFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

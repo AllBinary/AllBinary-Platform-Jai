@@ -9,6 +9,7 @@ jsd_JcCapturedBufferedImagesCacheSingleton :: () {
     jsv_JcCapturedBufferedImagesCacheSingleton[0] = JNULL;
 }
 jci_JcCapturedBufferedImagesCacheSingleton: bool;
+jcf_JcCapturedBufferedImagesCacheSingleton: bool;
 jdc_JcCapturedBufferedImagesCacheSingleton: *JDesc;
 jdesc_JcCapturedBufferedImagesCacheSingleton :: () -> *JDesc {
     if jdc_JcCapturedBufferedImagesCacheSingleton return jdc_JcCapturedBufferedImagesCacheSingleton;
@@ -37,13 +38,26 @@ jdisp_JcCapturedBufferedImagesCacheSingleton :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcCapturedBufferedImagesCacheSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcCapturedBufferedImagesCacheSingleton :: () -> JV {
     jt1: JV;
+    jsv_JcCapturedBufferedImagesCacheSingleton[X_JcCapturedBufferedImagesCacheSingleton_f_cacheInterface] = JNULL;
+    jt1 = s_JcCapturedBufferedImagesCacheSingleton_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCapturedBufferedImagesCacheSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcCapturedBufferedImagesCacheSingleton {
+        jr_init_failed(jdesc_JcCapturedBufferedImagesCacheSingleton());
+        return JNULL;
+    }
     if !jci_JcCapturedBufferedImagesCacheSingleton {
         jci_JcCapturedBufferedImagesCacheSingleton = true;
-        jsv_JcCapturedBufferedImagesCacheSingleton[X_JcCapturedBufferedImagesCacheSingleton_f_cacheInterface] = JNULL;
-        jt1 = s_JcCapturedBufferedImagesCacheSingleton_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcCapturedBufferedImagesCacheSingleton();
+        if jxp {
+            jcf_JcCapturedBufferedImagesCacheSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

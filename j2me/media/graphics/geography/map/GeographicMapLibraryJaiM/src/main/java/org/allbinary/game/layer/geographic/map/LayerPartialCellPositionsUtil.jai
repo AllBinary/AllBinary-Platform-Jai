@@ -10,6 +10,7 @@ jsd_JcLayerPartialCellPositionsUtil :: () {
     jsv_JcLayerPartialCellPositionsUtil[0] = JNULL;
 }
 jci_JcLayerPartialCellPositionsUtil: bool;
+jcf_JcLayerPartialCellPositionsUtil: bool;
 jdc_JcLayerPartialCellPositionsUtil: *JDesc;
 jdesc_JcLayerPartialCellPositionsUtil :: () -> *JDesc {
     if jdc_JcLayerPartialCellPositionsUtil return jdc_JcLayerPartialCellPositionsUtil;
@@ -41,13 +42,26 @@ jdisp_JcLayerPartialCellPositionsUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerPartialCellPositionsUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLayerPartialCellPositionsUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerPartialCellPositionsUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLayerPartialCellPositionsUtil[X_JcLayerPartialCellPositionsUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLayerPartialCellPositionsUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerPartialCellPositionsUtil {
+        jr_init_failed(jdesc_JcLayerPartialCellPositionsUtil());
+        return JNULL;
+    }
     if !jci_JcLayerPartialCellPositionsUtil {
         jci_JcLayerPartialCellPositionsUtil = true;
-        jt1 = s_JcLayerPartialCellPositionsUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLayerPartialCellPositionsUtil[X_JcLayerPartialCellPositionsUtil_f_instance] = jt1;
+        jcb_JcLayerPartialCellPositionsUtil();
+        if jxp {
+            jcf_JcLayerPartialCellPositionsUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

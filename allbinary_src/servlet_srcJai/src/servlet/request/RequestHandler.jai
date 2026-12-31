@@ -13,6 +13,7 @@ jsv_JcRequestHandler: [1] JV;
 jsd_JcRequestHandler :: () {
 }
 jci_JcRequestHandler: bool;
+jcf_JcRequestHandler: bool;
 jdc_JcRequestHandler: *JDesc;
 jdesc_JcRequestHandler :: () -> *JDesc {
     if jdc_JcRequestHandler return jdc_JcRequestHandler;
@@ -53,12 +54,25 @@ jdisp_JcRequestHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRequestHandler_m_jclinit_0 :: () -> JV {
+jcb_JcRequestHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpServlet_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRequestHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcRequestHandler {
+        jr_init_failed(jdesc_JcRequestHandler());
+        return JNULL;
+    }
     if !jci_JcRequestHandler {
         jci_JcRequestHandler = true;
-        jt1 = s_JcHttpServlet_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRequestHandler();
+        if jxp {
+            jcf_JcRequestHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -99,7 +113,7 @@ i_JcRequestHandler_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__out: JV;
     v_l__workflowInterface: JV;
     v_l__e: JV;
-    jt1, jt2, jt3, jt4, jt5: JV;
+    jt1, jt2, jt3, jt4: JV;
     jex1: JV;
     while jty1 := true {
         jt1 = jr_send(v_l__response, Z_jm__setContentType_1, JV.[jr_s("text/html")]);
@@ -147,15 +161,10 @@ i_JcRequestHandler_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 jt2 = jr_send(jt1, Z_jm__put_4, JV.[jr_s("Servlet LicensingException"), jthis, jr_s("processRequest()"), v_l__e]);
                 if jxp return JNULL;
             }
-            jt1 = jr_getf(jthis, Q_f__abcs);
+            jss_JcURLGLOBALS();
             if jxp return JNULL;
-            jt2 = jr_getf(jt1, Q_f__globals);
-            if jxp return JNULL;
-            jt3 = jr_getf(jt2, Q_f__URLGLOBALS);
-            if jxp return JNULL;
-            jt4 = jr_getf(jt3, Q_f__LICENSEERRORPAGE);
-            if jxp return JNULL;
-            jt5 = jr_send(v_l__response, Z_jm__sendRedirect_1, JV.[jt4]);
+            jt1 = jsv_JcURLGLOBALS[X_JcURLGLOBALS_f_LICENSEERRORPAGE];
+            jt2 = jr_send(v_l__response, Z_jm__sendRedirect_1, JV.[jt1]);
             if jxp return JNULL;
         } else if jr_catch_match(jex1, string.["JcException"]) {
             jxp = false;
@@ -176,15 +185,10 @@ i_JcRequestHandler_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 jt2 = jr_send(jt1, Z_jm__put_4, JV.[jr_s("Servlet Exception"), jthis, jr_s("processRequest()"), v_l__e]);
                 if jxp return JNULL;
             }
-            jt1 = jr_getf(jthis, Q_f__abcs);
+            jss_JcURLGLOBALS();
             if jxp return JNULL;
-            jt2 = jr_getf(jt1, Q_f__globals);
-            if jxp return JNULL;
-            jt3 = jr_getf(jt2, Q_f__URLGLOBALS);
-            if jxp return JNULL;
-            jt4 = jr_getf(jt3, Q_f__ERRORPAGE);
-            if jxp return JNULL;
-            jt5 = jr_send(v_l__response, Z_jm__sendRedirect_1, JV.[jt4]);
+            jt1 = jsv_JcURLGLOBALS[X_JcURLGLOBALS_f_ERRORPAGE];
+            jt2 = jr_send(v_l__response, Z_jm__sendRedirect_1, JV.[jt1]);
             if jxp return JNULL;
         }
     }

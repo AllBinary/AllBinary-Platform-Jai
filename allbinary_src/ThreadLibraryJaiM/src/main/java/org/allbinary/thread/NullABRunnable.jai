@@ -9,6 +9,7 @@ jsd_JcNullABRunnable :: () {
     jsv_JcNullABRunnable[0] = JNULL;
 }
 jci_JcNullABRunnable: bool;
+jcf_JcNullABRunnable: bool;
 jdc_JcNullABRunnable: *JDesc;
 jdesc_JcNullABRunnable :: () -> *JDesc {
     if jdc_JcNullABRunnable return jdc_JcNullABRunnable;
@@ -38,15 +39,28 @@ jdisp_JcNullABRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullABRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcNullABRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullABRunnable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullABRunnable[X_JcNullABRunnable_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNullABRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullABRunnable {
+        jr_init_failed(jdesc_JcNullABRunnable());
+        return JNULL;
+    }
     if !jci_JcNullABRunnable {
         jci_JcNullABRunnable = true;
-        jt1 = s_JcABRunnable_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullABRunnable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullABRunnable[X_JcNullABRunnable_f_instance] = jt1;
+        jcb_JcNullABRunnable();
+        if jxp {
+            jcf_JcNullABRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -75,6 +89,9 @@ s_JcNullABRunnable_m_jm__getInstance_0 :: () -> JV {
     return jt1;
 }
 i_JcNullABRunnable_m_jm__isRunning_0 :: (jthis: JV) -> JV {
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return jB(false);
 }
 

@@ -12,6 +12,7 @@ jsv_JcLayerProcessor: [1] JV;
 jsd_JcLayerProcessor :: () {
 }
 jci_JcLayerProcessor: bool;
+jcf_JcLayerProcessor: bool;
 jdc_JcLayerProcessor: *JDesc;
 jdesc_JcLayerProcessor :: () -> *JDesc {
     if jdc_JcLayerProcessor return jdc_JcLayerProcessor;
@@ -47,9 +48,22 @@ jdisp_JcLayerProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcLayerProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerProcessor {
+        jr_init_failed(jdesc_JcLayerProcessor());
+        return JNULL;
+    }
     if !jci_JcLayerProcessor {
         jci_JcLayerProcessor = true;
+        jcb_JcLayerProcessor();
+        if jxp {
+            jcf_JcLayerProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

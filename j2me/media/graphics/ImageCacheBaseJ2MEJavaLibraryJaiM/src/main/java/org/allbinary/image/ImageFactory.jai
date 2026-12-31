@@ -12,6 +12,7 @@ jsd_JcImageFactory :: () {
     jsv_JcImageFactory[0] = JNULL;
 }
 jci_JcImageFactory: bool;
+jcf_JcImageFactory: bool;
 jdc_JcImageFactory: *JDesc;
 jdesc_JcImageFactory :: () -> *JDesc {
     if jdc_JcImageFactory return jdc_JcImageFactory;
@@ -47,13 +48,26 @@ jdisp_JcImageFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageFactory_m_jclinit_0 :: () -> JV {
+jcb_JcImageFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageFactory[X_JcImageFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImageFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageFactory {
+        jr_init_failed(jdesc_JcImageFactory());
+        return JNULL;
+    }
     if !jci_JcImageFactory {
         jci_JcImageFactory = true;
-        jt1 = s_JcImageFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageFactory[X_JcImageFactory_f_instance] = jt1;
+        jcb_JcImageFactory();
+        if jxp {
+            jcf_JcImageFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

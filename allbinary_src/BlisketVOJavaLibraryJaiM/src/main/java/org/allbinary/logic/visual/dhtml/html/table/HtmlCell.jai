@@ -18,6 +18,7 @@ jsv_JcHtmlCell: [1] JV;
 jsd_JcHtmlCell :: () {
 }
 jci_JcHtmlCell: bool;
+jcf_JcHtmlCell: bool;
 jdc_JcHtmlCell: *JDesc;
 jdesc_JcHtmlCell :: () -> *JDesc {
     if jdc_JcHtmlCell return jdc_JcHtmlCell;
@@ -56,12 +57,25 @@ jdisp_JcHtmlCell :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlCell_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlCell :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHtmlCell_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlCell {
+        jr_init_failed(jdesc_JcHtmlCell());
+        return JNULL;
+    }
     if !jci_JcHtmlCell {
         jci_JcHtmlCell = true;
-        jt1 = s_JcHtmlTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHtmlCell();
+        if jxp {
+            jcf_JcHtmlCell = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

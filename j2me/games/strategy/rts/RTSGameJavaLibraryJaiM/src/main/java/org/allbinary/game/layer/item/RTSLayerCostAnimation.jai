@@ -21,6 +21,7 @@ jsv_JcRTSLayerCostAnimation: [1] JV;
 jsd_JcRTSLayerCostAnimation :: () {
 }
 jci_JcRTSLayerCostAnimation: bool;
+jcf_JcRTSLayerCostAnimation: bool;
 jdc_JcRTSLayerCostAnimation: *JDesc;
 jdesc_JcRTSLayerCostAnimation :: () -> *JDesc {
     if jdc_JcRTSLayerCostAnimation return jdc_JcRTSLayerCostAnimation;
@@ -67,12 +68,25 @@ jdisp_JcRTSLayerCostAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRTSLayerCostAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcRTSLayerCostAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRTSLayerCostAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSLayerCostAnimation {
+        jr_init_failed(jdesc_JcRTSLayerCostAnimation());
+        return JNULL;
+    }
     if !jci_JcRTSLayerCostAnimation {
         jci_JcRTSLayerCostAnimation = true;
-        jt1 = s_JcAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRTSLayerCostAnimation();
+        if jxp {
+            jcf_JcRTSLayerCostAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

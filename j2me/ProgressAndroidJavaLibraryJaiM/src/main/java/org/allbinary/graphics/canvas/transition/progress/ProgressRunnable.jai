@@ -9,6 +9,7 @@ jsv_JcProgressRunnable: [1] JV;
 jsd_JcProgressRunnable :: () {
 }
 jci_JcProgressRunnable: bool;
+jcf_JcProgressRunnable: bool;
 jdc_JcProgressRunnable: *JDesc;
 jdesc_JcProgressRunnable :: () -> *JDesc {
     if jdc_JcProgressRunnable return jdc_JcProgressRunnable;
@@ -37,12 +38,25 @@ jdisp_JcProgressRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcProgressRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcProgressRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcARunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcProgressRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcProgressRunnable {
+        jr_init_failed(jdesc_JcProgressRunnable());
+        return JNULL;
+    }
     if !jci_JcProgressRunnable {
         jci_JcProgressRunnable = true;
-        jt1 = s_JcARunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcProgressRunnable();
+        if jxp {
+            jcf_JcProgressRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

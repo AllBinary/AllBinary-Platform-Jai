@@ -11,6 +11,7 @@ jsd_JcThreadPoolStrings :: () {
     jsv_JcThreadPoolStrings[0] = JNULL;
 }
 jci_JcThreadPoolStrings: bool;
+jcf_JcThreadPoolStrings: bool;
 jdc_JcThreadPoolStrings: *JDesc;
 jdesc_JcThreadPoolStrings :: () -> *JDesc {
     if jdc_JcThreadPoolStrings return jdc_JcThreadPoolStrings;
@@ -41,13 +42,26 @@ jdisp_JcThreadPoolStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcThreadPoolStrings_m_jclinit_0 :: () -> JV {
+jcb_JcThreadPoolStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcThreadPoolStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcThreadPoolStrings[X_JcThreadPoolStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcThreadPoolStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcThreadPoolStrings {
+        jr_init_failed(jdesc_JcThreadPoolStrings());
+        return JNULL;
+    }
     if !jci_JcThreadPoolStrings {
         jci_JcThreadPoolStrings = true;
-        jt1 = s_JcThreadPoolStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcThreadPoolStrings[X_JcThreadPoolStrings_f_instance] = jt1;
+        jcb_JcThreadPoolStrings();
+        if jxp {
+            jcf_JcThreadPoolStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

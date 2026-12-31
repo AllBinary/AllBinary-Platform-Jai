@@ -55,6 +55,7 @@ jsd_JcAbFile :: () {
     jsv_JcAbFile[0] = JNULL;
 }
 jci_JcAbFile: bool;
+jcf_JcAbFile: bool;
 jdc_JcAbFile: *JDesc;
 jdesc_JcAbFile :: () -> *JDesc {
     if jdc_JcAbFile return jdc_JcAbFile;
@@ -173,17 +174,30 @@ jdisp_JcAbFile :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbFile_m_jclinit_0 :: () -> JV {
+jcb_JcAbFile :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jt3 = s_JcAbFile_m_jm__createAbFileFromRawPath_1(jt2);
+    if jxp return JNULL;
+    jsv_JcAbFile[X_JcAbFile_f_NULL__FILE] = jt3;
+    return JNULL;
+}
+s_JcAbFile_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbFile {
+        jr_init_failed(jdesc_JcAbFile());
+        return JNULL;
+    }
     if !jci_JcAbFile {
         jci_JcAbFile = true;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jt3 = s_JcAbFile_m_jm__createAbFileFromRawPath_1(jt2);
-        if jxp return JNULL;
-        jsv_JcAbFile[X_JcAbFile_f_NULL__FILE] = jt3;
+        jcb_JcAbFile();
+        if jxp {
+            jcf_JcAbFile = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

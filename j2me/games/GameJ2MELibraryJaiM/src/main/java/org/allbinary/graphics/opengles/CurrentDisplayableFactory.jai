@@ -32,6 +32,7 @@ jsd_JcCurrentDisplayableFactory :: () {
     jsv_JcCurrentDisplayableFactory[0] = JNULL;
 }
 jci_JcCurrentDisplayableFactory: bool;
+jcf_JcCurrentDisplayableFactory: bool;
 jdc_JcCurrentDisplayableFactory: *JDesc;
 jdesc_JcCurrentDisplayableFactory :: () -> *JDesc {
     if jdc_JcCurrentDisplayableFactory return jdc_JcCurrentDisplayableFactory;
@@ -93,13 +94,26 @@ jdisp_JcCurrentDisplayableFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCurrentDisplayableFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCurrentDisplayableFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCurrentDisplayableFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCurrentDisplayableFactory[X_JcCurrentDisplayableFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCurrentDisplayableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCurrentDisplayableFactory {
+        jr_init_failed(jdesc_JcCurrentDisplayableFactory());
+        return JNULL;
+    }
     if !jci_JcCurrentDisplayableFactory {
         jci_JcCurrentDisplayableFactory = true;
-        jt1 = s_JcCurrentDisplayableFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCurrentDisplayableFactory[X_JcCurrentDisplayableFactory_f_instance] = jt1;
+        jcb_JcCurrentDisplayableFactory();
+        if jxp {
+            jcf_JcCurrentDisplayableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

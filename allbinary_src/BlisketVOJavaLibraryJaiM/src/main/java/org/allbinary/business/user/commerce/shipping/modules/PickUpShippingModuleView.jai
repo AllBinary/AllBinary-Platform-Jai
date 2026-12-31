@@ -14,6 +14,7 @@ jsv_JcPickUpShippingModuleView: [1] JV;
 jsd_JcPickUpShippingModuleView :: () {
 }
 jci_JcPickUpShippingModuleView: bool;
+jcf_JcPickUpShippingModuleView: bool;
 jdc_JcPickUpShippingModuleView: *JDesc;
 jdesc_JcPickUpShippingModuleView :: () -> *JDesc {
     if jdc_JcPickUpShippingModuleView return jdc_JcPickUpShippingModuleView;
@@ -57,12 +58,25 @@ jdisp_JcPickUpShippingModuleView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPickUpShippingModuleView_m_jclinit_0 :: () -> JV {
+jcb_JcPickUpShippingModuleView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPickUpShippingModule_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPickUpShippingModuleView_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickUpShippingModuleView {
+        jr_init_failed(jdesc_JcPickUpShippingModuleView());
+        return JNULL;
+    }
     if !jci_JcPickUpShippingModuleView {
         jci_JcPickUpShippingModuleView = true;
-        jt1 = s_JcPickUpShippingModule_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPickUpShippingModuleView();
+        if jxp {
+            jcf_JcPickUpShippingModuleView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

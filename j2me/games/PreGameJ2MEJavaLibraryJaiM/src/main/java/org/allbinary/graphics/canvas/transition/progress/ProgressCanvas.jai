@@ -52,6 +52,7 @@ jsv_JcProgressCanvas: [1] JV;
 jsd_JcProgressCanvas :: () {
 }
 jci_JcProgressCanvas: bool;
+jcf_JcProgressCanvas: bool;
 jdc_JcProgressCanvas: *JDesc;
 jdesc_JcProgressCanvas :: () -> *JDesc {
     if jdc_JcProgressCanvas return jdc_JcProgressCanvas;
@@ -149,12 +150,25 @@ jdisp_JcProgressCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcProgressCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcProgressCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRunnableCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcProgressCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcProgressCanvas {
+        jr_init_failed(jdesc_JcProgressCanvas());
+        return JNULL;
+    }
     if !jci_JcProgressCanvas {
         jci_JcProgressCanvas = true;
-        jt1 = s_JcRunnableCanvas_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcProgressCanvas();
+        if jxp {
+            jcf_JcProgressCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

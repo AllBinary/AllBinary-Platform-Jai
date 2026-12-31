@@ -15,6 +15,7 @@ jsv_JcTestInputExample: [1] JV;
 jsd_JcTestInputExample :: () {
 }
 jci_JcTestInputExample: bool;
+jcf_JcTestInputExample: bool;
 jdc_JcTestInputExample: *JDesc;
 jdesc_JcTestInputExample :: () -> *JDesc {
     if jdc_JcTestInputExample return jdc_JcTestInputExample;
@@ -60,9 +61,22 @@ jdisp_JcTestInputExample :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTestInputExample :: () -> JV {
+    return JNULL;
+}
 s_JcTestInputExample_m_jclinit_0 :: () -> JV {
+    if jcf_JcTestInputExample {
+        jr_init_failed(jdesc_JcTestInputExample());
+        return JNULL;
+    }
     if !jci_JcTestInputExample {
         jci_JcTestInputExample = true;
+        jcb_JcTestInputExample();
+        if jxp {
+            jcf_JcTestInputExample = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

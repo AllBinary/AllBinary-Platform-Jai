@@ -15,6 +15,7 @@ jsv_JcValidationTransformTag: [1] JV;
 jsd_JcValidationTransformTag :: () {
 }
 jci_JcValidationTransformTag: bool;
+jcf_JcValidationTransformTag: bool;
 jdc_JcValidationTransformTag: *JDesc;
 jdesc_JcValidationTransformTag :: () -> *JDesc {
     if jdc_JcValidationTransformTag return jdc_JcValidationTransformTag;
@@ -57,12 +58,25 @@ jdisp_JcValidationTransformTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcValidationTransformTag_m_jclinit_0 :: () -> JV {
+jcb_JcValidationTransformTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcValidationTransformTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcValidationTransformTag {
+        jr_init_failed(jdesc_JcValidationTransformTag());
+        return JNULL;
+    }
     if !jci_JcValidationTransformTag {
         jci_JcValidationTransformTag = true;
-        jt1 = s_JcTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcValidationTransformTag();
+        if jxp {
+            jcf_JcValidationTransformTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

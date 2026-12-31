@@ -11,6 +11,7 @@ jsv_JcPlayerType: [1] JV;
 jsd_JcPlayerType :: () {
 }
 jci_JcPlayerType: bool;
+jcf_JcPlayerType: bool;
 jdc_JcPlayerType: *JDesc;
 jdesc_JcPlayerType :: () -> *JDesc {
     if jdc_JcPlayerType return jdc_JcPlayerType;
@@ -43,9 +44,22 @@ jdisp_JcPlayerType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPlayerType :: () -> JV {
+    return JNULL;
+}
 s_JcPlayerType_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlayerType {
+        jr_init_failed(jdesc_JcPlayerType());
+        return JNULL;
+    }
     if !jci_JcPlayerType {
         jci_JcPlayerType = true;
+        jcb_JcPlayerType();
+        if jxp {
+            jcf_JcPlayerType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

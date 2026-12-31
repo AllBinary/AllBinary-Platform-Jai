@@ -10,6 +10,7 @@ jsv_JcTransformInfoHttpSearch: [1] JV;
 jsd_JcTransformInfoHttpSearch :: () {
 }
 jci_JcTransformInfoHttpSearch: bool;
+jcf_JcTransformInfoHttpSearch: bool;
 jdc_JcTransformInfoHttpSearch: *JDesc;
 jdesc_JcTransformInfoHttpSearch :: () -> *JDesc {
     if jdc_JcTransformInfoHttpSearch return jdc_JcTransformInfoHttpSearch;
@@ -42,12 +43,25 @@ jdisp_JcTransformInfoHttpSearch :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoHttpSearch_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoHttpSearch :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoHttp_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransformInfoHttpSearch_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoHttpSearch {
+        jr_init_failed(jdesc_JcTransformInfoHttpSearch());
+        return JNULL;
+    }
     if !jci_JcTransformInfoHttpSearch {
         jci_JcTransformInfoHttpSearch = true;
-        jt1 = s_JcTransformInfoHttp_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransformInfoHttpSearch();
+        if jxp {
+            jcf_JcTransformInfoHttpSearch = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

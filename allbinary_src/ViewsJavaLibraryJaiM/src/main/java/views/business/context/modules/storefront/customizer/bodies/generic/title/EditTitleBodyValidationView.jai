@@ -12,6 +12,7 @@ jsv_JcEditTitleBodyValidationView: [1] JV;
 jsd_JcEditTitleBodyValidationView :: () {
 }
 jci_JcEditTitleBodyValidationView: bool;
+jcf_JcEditTitleBodyValidationView: bool;
 jdc_JcEditTitleBodyValidationView: *JDesc;
 jdesc_JcEditTitleBodyValidationView :: () -> *JDesc {
     if jdc_JcEditTitleBodyValidationView return jdc_JcEditTitleBodyValidationView;
@@ -48,12 +49,25 @@ jdisp_JcEditTitleBodyValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEditTitleBodyValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcEditTitleBodyValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTitleBodyCustomizerView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEditTitleBodyValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcEditTitleBodyValidationView {
+        jr_init_failed(jdesc_JcEditTitleBodyValidationView());
+        return JNULL;
+    }
     if !jci_JcEditTitleBodyValidationView {
         jci_JcEditTitleBodyValidationView = true;
-        jt1 = s_JcTitleBodyCustomizerView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEditTitleBodyValidationView();
+        if jxp {
+            jcf_JcEditTitleBodyValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

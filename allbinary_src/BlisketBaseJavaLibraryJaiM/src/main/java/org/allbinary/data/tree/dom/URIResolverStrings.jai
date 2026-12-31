@@ -16,6 +16,7 @@ jsd_JcURIResolverStrings :: () {
     jsv_JcURIResolverStrings[0] = JNULL;
 }
 jci_JcURIResolverStrings: bool;
+jcf_JcURIResolverStrings: bool;
 jdc_JcURIResolverStrings: *JDesc;
 jdesc_JcURIResolverStrings :: () -> *JDesc {
     if jdc_JcURIResolverStrings return jdc_JcURIResolverStrings;
@@ -51,13 +52,26 @@ jdisp_JcURIResolverStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcURIResolverStrings_m_jclinit_0 :: () -> JV {
+jcb_JcURIResolverStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcURIResolverStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcURIResolverStrings[X_JcURIResolverStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcURIResolverStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcURIResolverStrings {
+        jr_init_failed(jdesc_JcURIResolverStrings());
+        return JNULL;
+    }
     if !jci_JcURIResolverStrings {
         jci_JcURIResolverStrings = true;
-        jt1 = s_JcURIResolverStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcURIResolverStrings[X_JcURIResolverStrings_f_instance] = jt1;
+        jcb_JcURIResolverStrings();
+        if jxp {
+            jcf_JcURIResolverStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

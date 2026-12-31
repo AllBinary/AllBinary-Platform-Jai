@@ -10,6 +10,7 @@ jsd_JcRaceTrackGameFeature :: () {
     jsv_JcRaceTrackGameFeature[1] = JNULL;
 }
 jci_JcRaceTrackGameFeature: bool;
+jcf_JcRaceTrackGameFeature: bool;
 jdc_JcRaceTrackGameFeature: *JDesc;
 jdesc_JcRaceTrackGameFeature :: () -> *JDesc {
     if jdc_JcRaceTrackGameFeature return jdc_JcRaceTrackGameFeature;
@@ -34,18 +35,31 @@ jdisp_JcRaceTrackGameFeature :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRaceTrackGameFeature_m_jclinit_0 :: () -> JV {
+jcb_JcRaceTrackGameFeature :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameFeature_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcRaceTrackGameFeature_m_jnew_1(jr_s("Mini Map"));
+    if jxp return JNULL;
+    jsv_JcRaceTrackGameFeature[X_JcRaceTrackGameFeature_f_MINI__MAP] = jt1;
+    jt1 = s_JcRaceTrackGameFeature_m_jnew_1(jr_s("Auto Finish AI"));
+    if jxp return JNULL;
+    jsv_JcRaceTrackGameFeature[X_JcRaceTrackGameFeature_f_AUTO__FINISH__AI] = jt1;
+    return JNULL;
+}
+s_JcRaceTrackGameFeature_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackGameFeature {
+        jr_init_failed(jdesc_JcRaceTrackGameFeature());
+        return JNULL;
+    }
     if !jci_JcRaceTrackGameFeature {
         jci_JcRaceTrackGameFeature = true;
-        jt1 = s_JcGameFeature_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcRaceTrackGameFeature_m_jnew_1(jr_s("Mini Map"));
-        if jxp return JNULL;
-        jsv_JcRaceTrackGameFeature[X_JcRaceTrackGameFeature_f_MINI__MAP] = jt1;
-        jt1 = s_JcRaceTrackGameFeature_m_jnew_1(jr_s("Auto Finish AI"));
-        if jxp return JNULL;
-        jsv_JcRaceTrackGameFeature[X_JcRaceTrackGameFeature_f_AUTO__FINISH__AI] = jt1;
+        jcb_JcRaceTrackGameFeature();
+        if jxp {
+            jcf_JcRaceTrackGameFeature = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

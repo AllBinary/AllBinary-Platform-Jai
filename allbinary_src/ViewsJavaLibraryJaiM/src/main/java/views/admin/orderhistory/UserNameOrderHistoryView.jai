@@ -23,6 +23,7 @@ jsv_JcUserNameOrderHistoryView: [1] JV;
 jsd_JcUserNameOrderHistoryView :: () {
 }
 jci_JcUserNameOrderHistoryView: bool;
+jcf_JcUserNameOrderHistoryView: bool;
 jdc_JcUserNameOrderHistoryView: *JDesc;
 jdesc_JcUserNameOrderHistoryView :: () -> *JDesc {
     if jdc_JcUserNameOrderHistoryView return jdc_JcUserNameOrderHistoryView;
@@ -74,12 +75,25 @@ jdisp_JcUserNameOrderHistoryView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUserNameOrderHistoryView_m_jclinit_0 :: () -> JV {
+jcb_JcUserNameOrderHistoryView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUserNameOrderHistoryView_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserNameOrderHistoryView {
+        jr_init_failed(jdesc_JcUserNameOrderHistoryView());
+        return JNULL;
+    }
     if !jci_JcUserNameOrderHistoryView {
         jci_JcUserNameOrderHistoryView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUserNameOrderHistoryView();
+        if jxp {
+            jcf_JcUserNameOrderHistoryView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

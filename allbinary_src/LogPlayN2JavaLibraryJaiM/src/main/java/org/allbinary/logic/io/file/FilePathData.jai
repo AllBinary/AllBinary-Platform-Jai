@@ -10,6 +10,7 @@ jsd_JcFilePathData :: () {
     jsv_JcFilePathData[0] = JNULL;
 }
 jci_JcFilePathData: bool;
+jcf_JcFilePathData: bool;
 jdc_JcFilePathData: *JDesc;
 jdesc_JcFilePathData :: () -> *JDesc {
     if jdc_JcFilePathData return jdc_JcFilePathData;
@@ -39,13 +40,26 @@ jdisp_JcFilePathData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFilePathData_m_jclinit_0 :: () -> JV {
+jcb_JcFilePathData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFilePathData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFilePathData[X_JcFilePathData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFilePathData_m_jclinit_0 :: () -> JV {
+    if jcf_JcFilePathData {
+        jr_init_failed(jdesc_JcFilePathData());
+        return JNULL;
+    }
     if !jci_JcFilePathData {
         jci_JcFilePathData = true;
-        jt1 = s_JcFilePathData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFilePathData[X_JcFilePathData_f_instance] = jt1;
+        jcb_JcFilePathData();
+        if jxp {
+            jcf_JcFilePathData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

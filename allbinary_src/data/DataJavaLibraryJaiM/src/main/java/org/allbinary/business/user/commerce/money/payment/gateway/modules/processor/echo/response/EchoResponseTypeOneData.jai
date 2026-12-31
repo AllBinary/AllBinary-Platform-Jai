@@ -8,6 +8,7 @@ jsd_JcEchoResponseTypeOneData :: () {
     jsv_JcEchoResponseTypeOneData[0] = JNULL;
 }
 jci_JcEchoResponseTypeOneData: bool;
+jcf_JcEchoResponseTypeOneData: bool;
 jdc_JcEchoResponseTypeOneData: *JDesc;
 jdesc_JcEchoResponseTypeOneData :: () -> *JDesc {
     if jdc_JcEchoResponseTypeOneData return jdc_JcEchoResponseTypeOneData;
@@ -35,10 +36,23 @@ jdisp_JcEchoResponseTypeOneData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEchoResponseTypeOneData :: () -> JV {
+    jsv_JcEchoResponseTypeOneData[X_JcEchoResponseTypeOneData_f_NAME] = jr_s("ECHOTYPE1");
+    return JNULL;
+}
 s_JcEchoResponseTypeOneData_m_jclinit_0 :: () -> JV {
+    if jcf_JcEchoResponseTypeOneData {
+        jr_init_failed(jdesc_JcEchoResponseTypeOneData());
+        return JNULL;
+    }
     if !jci_JcEchoResponseTypeOneData {
         jci_JcEchoResponseTypeOneData = true;
-        jsv_JcEchoResponseTypeOneData[X_JcEchoResponseTypeOneData_f_NAME] = jr_s("ECHOTYPE1");
+        jcb_JcEchoResponseTypeOneData();
+        if jxp {
+            jcf_JcEchoResponseTypeOneData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

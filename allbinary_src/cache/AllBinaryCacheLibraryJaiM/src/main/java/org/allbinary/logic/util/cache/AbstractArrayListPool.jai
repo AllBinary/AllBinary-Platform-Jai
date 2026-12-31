@@ -13,6 +13,7 @@ jsv_JcAbstractArrayListPool: [1] JV;
 jsd_JcAbstractArrayListPool :: () {
 }
 jci_JcAbstractArrayListPool: bool;
+jcf_JcAbstractArrayListPool: bool;
 jdc_JcAbstractArrayListPool: *JDesc;
 jdesc_JcAbstractArrayListPool :: () -> *JDesc {
     if jdc_JcAbstractArrayListPool return jdc_JcAbstractArrayListPool;
@@ -49,9 +50,22 @@ jdisp_JcAbstractArrayListPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbstractArrayListPool :: () -> JV {
+    return JNULL;
+}
 s_JcAbstractArrayListPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbstractArrayListPool {
+        jr_init_failed(jdesc_JcAbstractArrayListPool());
+        return JNULL;
+    }
     if !jci_JcAbstractArrayListPool {
         jci_JcAbstractArrayListPool = true;
+        jcb_JcAbstractArrayListPool();
+        if jxp {
+            jcf_JcAbstractArrayListPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

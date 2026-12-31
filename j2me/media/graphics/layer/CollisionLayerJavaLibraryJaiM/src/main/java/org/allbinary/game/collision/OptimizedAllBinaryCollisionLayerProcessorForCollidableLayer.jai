@@ -8,6 +8,7 @@ jsv_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer: [1] JV;
 jsd_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer :: () {
 }
 jci_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer: bool;
+jcf_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer: bool;
 jdc_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer: *JDesc;
 jdesc_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer :: () -> *JDesc {
     if jdc_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer return jdc_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer;
@@ -39,12 +40,25 @@ jdisp_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer :: (s: s32, 
     }
     return jr_no_method(jthis, s);
 }
-s_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_m_jclinit_0 :: () -> JV {
+jcb_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
+        jr_init_failed(jdesc_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer());
+        return JNULL;
+    }
     if !jci_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer {
         jci_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer = true;
-        jt1 = s_JcLayerProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer();
+        if jxp {
+            jcf_JcOptimizedAllBinaryCollisionLayerProcessorForCollidableLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

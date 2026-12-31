@@ -9,6 +9,7 @@ jsv_JcInputAutomationRobotInterfaceWrapper: [1] JV;
 jsd_JcInputAutomationRobotInterfaceWrapper :: () {
 }
 jci_JcInputAutomationRobotInterfaceWrapper: bool;
+jcf_JcInputAutomationRobotInterfaceWrapper: bool;
 jdc_JcInputAutomationRobotInterfaceWrapper: *JDesc;
 jdesc_JcInputAutomationRobotInterfaceWrapper :: () -> *JDesc {
     if jdc_JcInputAutomationRobotInterfaceWrapper return jdc_JcInputAutomationRobotInterfaceWrapper;
@@ -38,9 +39,22 @@ jdisp_JcInputAutomationRobotInterfaceWrapper :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationRobotInterfaceWrapper :: () -> JV {
+    return JNULL;
+}
 s_JcInputAutomationRobotInterfaceWrapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationRobotInterfaceWrapper {
+        jr_init_failed(jdesc_JcInputAutomationRobotInterfaceWrapper());
+        return JNULL;
+    }
     if !jci_JcInputAutomationRobotInterfaceWrapper {
         jci_JcInputAutomationRobotInterfaceWrapper = true;
+        jcb_JcInputAutomationRobotInterfaceWrapper();
+        if jxp {
+            jcf_JcInputAutomationRobotInterfaceWrapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

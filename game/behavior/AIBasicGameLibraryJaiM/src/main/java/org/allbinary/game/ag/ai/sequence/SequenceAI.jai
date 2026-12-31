@@ -16,6 +16,7 @@ jsd_JcSequenceAI :: () {
     jsv_JcSequenceAI[0] = JNULL;
 }
 jci_JcSequenceAI: bool;
+jcf_JcSequenceAI: bool;
 jdc_JcSequenceAI: *JDesc;
 jdesc_JcSequenceAI :: () -> *JDesc {
     if jdc_JcSequenceAI return jdc_JcSequenceAI;
@@ -55,13 +56,26 @@ jdisp_JcSequenceAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSequenceAI_m_jclinit_0 :: () -> JV {
+jcb_JcSequenceAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcArrayAI_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcSequenceAI[X_JcSequenceAI_f_SEQUENCE__AI] = jr_s("Sequence AI");
+    return JNULL;
+}
+s_JcSequenceAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcSequenceAI {
+        jr_init_failed(jdesc_JcSequenceAI());
+        return JNULL;
+    }
     if !jci_JcSequenceAI {
         jci_JcSequenceAI = true;
-        jt1 = s_JcArrayAI_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcSequenceAI[X_JcSequenceAI_f_SEQUENCE__AI] = jr_s("Sequence AI");
+        jcb_JcSequenceAI();
+        if jxp {
+            jcf_JcSequenceAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

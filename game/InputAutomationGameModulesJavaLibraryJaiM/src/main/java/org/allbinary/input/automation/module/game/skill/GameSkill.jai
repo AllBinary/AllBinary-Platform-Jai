@@ -24,6 +24,7 @@ jsd_JcGameSkill :: () {
     jsv_JcGameSkill[0] = JNULL;
 }
 jci_JcGameSkill: bool;
+jcf_JcGameSkill: bool;
 jdc_JcGameSkill: *JDesc;
 jdesc_JcGameSkill :: () -> *JDesc {
     if jdc_JcGameSkill return jdc_JcGameSkill;
@@ -73,15 +74,28 @@ jdisp_JcGameSkill :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameSkill_m_jclinit_0 :: () -> JV {
+jcb_JcGameSkill :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcGameSkill[X_JcGameSkill_f_hashMap] = jt2;
+    return JNULL;
+}
+s_JcGameSkill_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameSkill {
+        jr_init_failed(jdesc_JcGameSkill());
+        return JNULL;
+    }
     if !jci_JcGameSkill {
         jci_JcGameSkill = true;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcGameSkill[X_JcGameSkill_f_hashMap] = jt2;
+        jcb_JcGameSkill();
+        if jxp {
+            jcf_JcGameSkill = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -15,6 +15,7 @@ jsv_JcPermissionItemsEntity: [1] JV;
 jsd_JcPermissionItemsEntity :: () {
 }
 jci_JcPermissionItemsEntity: bool;
+jcf_JcPermissionItemsEntity: bool;
 jdc_JcPermissionItemsEntity: *JDesc;
 jdesc_JcPermissionItemsEntity :: () -> *JDesc {
     if jdc_JcPermissionItemsEntity return jdc_JcPermissionItemsEntity;
@@ -58,12 +59,25 @@ jdisp_JcPermissionItemsEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPermissionItemsEntity_m_jclinit_0 :: () -> JV {
+jcb_JcPermissionItemsEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPermissionItemsEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcPermissionItemsEntity {
+        jr_init_failed(jdesc_JcPermissionItemsEntity());
+        return JNULL;
+    }
     if !jci_JcPermissionItemsEntity {
         jci_JcPermissionItemsEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPermissionItemsEntity();
+        if jxp {
+            jcf_JcPermissionItemsEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

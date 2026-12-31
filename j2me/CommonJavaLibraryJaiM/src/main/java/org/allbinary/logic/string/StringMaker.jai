@@ -22,6 +22,7 @@ jsv_JcStringMaker: [1] JV;
 jsd_JcStringMaker :: () {
 }
 jci_JcStringMaker: bool;
+jcf_JcStringMaker: bool;
 jdc_JcStringMaker: *JDesc;
 jdesc_JcStringMaker :: () -> *JDesc {
     if jdc_JcStringMaker return jdc_JcStringMaker;
@@ -79,9 +80,22 @@ jdisp_JcStringMaker :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStringMaker :: () -> JV {
+    return JNULL;
+}
 s_JcStringMaker_m_jclinit_0 :: () -> JV {
+    if jcf_JcStringMaker {
+        jr_init_failed(jdesc_JcStringMaker());
+        return JNULL;
+    }
     if !jci_JcStringMaker {
         jci_JcStringMaker = true;
+        jcb_JcStringMaker();
+        if jxp {
+            jcf_JcStringMaker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

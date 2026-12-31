@@ -8,6 +8,7 @@ jsv_JcInit: [1] JV;
 jsd_JcInit :: () {
 }
 jci_JcInit: bool;
+jcf_JcInit: bool;
 jdc_JcInit: *JDesc;
 jdesc_JcInit :: () -> *JDesc {
     if jdc_JcInit return jdc_JcInit;
@@ -39,9 +40,22 @@ jdisp_JcInit :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInit :: () -> JV {
+    return JNULL;
+}
 s_JcInit_m_jclinit_0 :: () -> JV {
+    if jcf_JcInit {
+        jr_init_failed(jdesc_JcInit());
+        return JNULL;
+    }
     if !jci_JcInit {
         jci_JcInit = true;
+        jcb_JcInit();
+        if jxp {
+            jcf_JcInit = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

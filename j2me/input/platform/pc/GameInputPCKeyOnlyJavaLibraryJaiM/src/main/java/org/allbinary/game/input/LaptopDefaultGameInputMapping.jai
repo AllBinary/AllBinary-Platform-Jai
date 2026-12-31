@@ -6,6 +6,7 @@ jsv_JcLaptopDefaultGameInputMapping: [1] JV;
 jsd_JcLaptopDefaultGameInputMapping :: () {
 }
 jci_JcLaptopDefaultGameInputMapping: bool;
+jcf_JcLaptopDefaultGameInputMapping: bool;
 jdc_JcLaptopDefaultGameInputMapping: *JDesc;
 jdesc_JcLaptopDefaultGameInputMapping :: () -> *JDesc {
     if jdc_JcLaptopDefaultGameInputMapping return jdc_JcLaptopDefaultGameInputMapping;
@@ -33,12 +34,25 @@ jdisp_JcLaptopDefaultGameInputMapping :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLaptopDefaultGameInputMapping_m_jclinit_0 :: () -> JV {
+jcb_JcLaptopDefaultGameInputMapping :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPersistentInputMapping_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLaptopDefaultGameInputMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcLaptopDefaultGameInputMapping {
+        jr_init_failed(jdesc_JcLaptopDefaultGameInputMapping());
+        return JNULL;
+    }
     if !jci_JcLaptopDefaultGameInputMapping {
         jci_JcLaptopDefaultGameInputMapping = true;
-        jt1 = s_JcPersistentInputMapping_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLaptopDefaultGameInputMapping();
+        if jxp {
+            jcf_JcLaptopDefaultGameInputMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

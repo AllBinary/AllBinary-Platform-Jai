@@ -10,6 +10,7 @@ jsd_JcHttpRequestUtil :: () {
     jsv_JcHttpRequestUtil[0] = JNULL;
 }
 jci_JcHttpRequestUtil: bool;
+jcf_JcHttpRequestUtil: bool;
 jdc_JcHttpRequestUtil: *JDesc;
 jdesc_JcHttpRequestUtil :: () -> *JDesc {
     if jdc_JcHttpRequestUtil return jdc_JcHttpRequestUtil;
@@ -41,13 +42,26 @@ jdisp_JcHttpRequestUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHttpRequestUtil_m_jclinit_0 :: () -> JV {
+jcb_JcHttpRequestUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpRequestUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHttpRequestUtil[X_JcHttpRequestUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHttpRequestUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcHttpRequestUtil {
+        jr_init_failed(jdesc_JcHttpRequestUtil());
+        return JNULL;
+    }
     if !jci_JcHttpRequestUtil {
         jci_JcHttpRequestUtil = true;
-        jt1 = s_JcHttpRequestUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHttpRequestUtil[X_JcHttpRequestUtil_f_instance] = jt1;
+        jcb_JcHttpRequestUtil();
+        if jxp {
+            jcf_JcHttpRequestUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

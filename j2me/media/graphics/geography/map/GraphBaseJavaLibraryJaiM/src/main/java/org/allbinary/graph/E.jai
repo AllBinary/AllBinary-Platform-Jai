@@ -9,6 +9,7 @@ jsd_JcE :: () {
     jsv_JcE[0] = JNULL;
 }
 jci_JcE: bool;
+jcf_JcE: bool;
 jdc_JcE: *JDesc;
 jdesc_JcE :: () -> *JDesc {
     if jdc_JcE return jdc_JcE;
@@ -38,13 +39,26 @@ jdisp_JcE :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcE_m_jclinit_0 :: () -> JV {
+jcb_JcE :: () -> JV {
     jt1: JV;
+    jt1 = s_JcE_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcE[X_JcE_f_e] = jt1;
+    return JNULL;
+}
+s_JcE_m_jclinit_0 :: () -> JV {
+    if jcf_JcE {
+        jr_init_failed(jdesc_JcE());
+        return JNULL;
+    }
     if !jci_JcE {
         jci_JcE = true;
-        jt1 = s_JcE_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcE[X_JcE_f_e] = jt1;
+        jcb_JcE();
+        if jxp {
+            jcf_JcE = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

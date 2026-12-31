@@ -18,6 +18,7 @@ jsd_JcTransformTemplateCustomizerUtil :: () {
     jsv_JcTransformTemplateCustomizerUtil[0] = JNULL;
 }
 jci_JcTransformTemplateCustomizerUtil: bool;
+jcf_JcTransformTemplateCustomizerUtil: bool;
 jdc_JcTransformTemplateCustomizerUtil: *JDesc;
 jdesc_JcTransformTemplateCustomizerUtil :: () -> *JDesc {
     if jdc_JcTransformTemplateCustomizerUtil return jdc_JcTransformTemplateCustomizerUtil;
@@ -56,13 +57,26 @@ jdisp_JcTransformTemplateCustomizerUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformTemplateCustomizerUtil_m_jclinit_0 :: () -> JV {
+jcb_JcTransformTemplateCustomizerUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformTemplateCustomizerUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTransformTemplateCustomizerUtil[X_JcTransformTemplateCustomizerUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTransformTemplateCustomizerUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformTemplateCustomizerUtil {
+        jr_init_failed(jdesc_JcTransformTemplateCustomizerUtil());
+        return JNULL;
+    }
     if !jci_JcTransformTemplateCustomizerUtil {
         jci_JcTransformTemplateCustomizerUtil = true;
-        jt1 = s_JcTransformTemplateCustomizerUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTransformTemplateCustomizerUtil[X_JcTransformTemplateCustomizerUtil_f_instance] = jt1;
+        jcb_JcTransformTemplateCustomizerUtil();
+        if jxp {
+            jcf_JcTransformTemplateCustomizerUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

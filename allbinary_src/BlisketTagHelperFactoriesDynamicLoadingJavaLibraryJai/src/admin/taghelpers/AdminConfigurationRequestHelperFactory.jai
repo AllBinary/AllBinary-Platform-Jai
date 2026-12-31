@@ -11,6 +11,7 @@ jsd_JcAdminConfigurationRequestHelperFactory :: () {
     jsv_JcAdminConfigurationRequestHelperFactory[1] = JNULL;
 }
 jci_JcAdminConfigurationRequestHelperFactory: bool;
+jcf_JcAdminConfigurationRequestHelperFactory: bool;
 jdc_JcAdminConfigurationRequestHelperFactory: *JDesc;
 jdesc_JcAdminConfigurationRequestHelperFactory :: () -> *JDesc {
     if jdc_JcAdminConfigurationRequestHelperFactory return jdc_JcAdminConfigurationRequestHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcAdminConfigurationRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdminConfigurationRequestHelperFactory :: () -> JV {
+    jsv_JcAdminConfigurationRequestHelperFactory[X_JcAdminConfigurationRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.AdminConfigurationRequestHelper");
+    jsv_JcAdminConfigurationRequestHelperFactory[X_JcAdminConfigurationRequestHelperFactory_f_FACTORYNAME] = jr_s("AdminConfigurationRequestHelperFactory");
+    return JNULL;
+}
 s_JcAdminConfigurationRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdminConfigurationRequestHelperFactory {
+        jr_init_failed(jdesc_JcAdminConfigurationRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcAdminConfigurationRequestHelperFactory {
         jci_JcAdminConfigurationRequestHelperFactory = true;
-        jsv_JcAdminConfigurationRequestHelperFactory[X_JcAdminConfigurationRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.AdminConfigurationRequestHelper");
-        jsv_JcAdminConfigurationRequestHelperFactory[X_JcAdminConfigurationRequestHelperFactory_f_FACTORYNAME] = jr_s("AdminConfigurationRequestHelperFactory");
+        jcb_JcAdminConfigurationRequestHelperFactory();
+        if jxp {
+            jcf_JcAdminConfigurationRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

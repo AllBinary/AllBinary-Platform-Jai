@@ -6,6 +6,7 @@ jsv_JcSwtOpenGLESImageBridge: [1] JV;
 jsd_JcSwtOpenGLESImageBridge :: () {
 }
 jci_JcSwtOpenGLESImageBridge: bool;
+jcf_JcSwtOpenGLESImageBridge: bool;
 jdc_JcSwtOpenGLESImageBridge: *JDesc;
 jdesc_JcSwtOpenGLESImageBridge :: () -> *JDesc {
     if jdc_JcSwtOpenGLESImageBridge return jdc_JcSwtOpenGLESImageBridge;
@@ -33,9 +34,22 @@ jdisp_JcSwtOpenGLESImageBridge :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSwtOpenGLESImageBridge :: () -> JV {
+    return JNULL;
+}
 s_JcSwtOpenGLESImageBridge_m_jclinit_0 :: () -> JV {
+    if jcf_JcSwtOpenGLESImageBridge {
+        jr_init_failed(jdesc_JcSwtOpenGLESImageBridge());
+        return JNULL;
+    }
     if !jci_JcSwtOpenGLESImageBridge {
         jci_JcSwtOpenGLESImageBridge = true;
+        jcb_JcSwtOpenGLESImageBridge();
+        if jxp {
+            jcf_JcSwtOpenGLESImageBridge = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

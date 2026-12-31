@@ -10,6 +10,7 @@ jsd_JcExceptionUtil :: () {
     jsv_JcExceptionUtil[0] = JNULL;
 }
 jci_JcExceptionUtil: bool;
+jcf_JcExceptionUtil: bool;
 jdc_JcExceptionUtil: *JDesc;
 jdesc_JcExceptionUtil :: () -> *JDesc {
     if jdc_JcExceptionUtil return jdc_JcExceptionUtil;
@@ -40,13 +41,26 @@ jdisp_JcExceptionUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcExceptionUtil_m_jclinit_0 :: () -> JV {
+jcb_JcExceptionUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcExceptionUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcExceptionUtil[X_JcExceptionUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcExceptionUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcExceptionUtil {
+        jr_init_failed(jdesc_JcExceptionUtil());
+        return JNULL;
+    }
     if !jci_JcExceptionUtil {
         jci_JcExceptionUtil = true;
-        jt1 = s_JcExceptionUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcExceptionUtil[X_JcExceptionUtil_f_instance] = jt1;
+        jcb_JcExceptionUtil();
+        if jxp {
+            jcf_JcExceptionUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

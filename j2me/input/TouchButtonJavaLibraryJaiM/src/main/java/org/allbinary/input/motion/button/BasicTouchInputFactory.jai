@@ -6,6 +6,7 @@
 //@sel Z_jm__updateAll_1
 //@sel Z_jm__updateAllFromList_2
 //@sel Z_jm__getList_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__SPECIAL__BUTTON__SEVEN__TESTING__ONLY
 //@fld Q_f__SPECIAL__BUTTON__EIGHT__TESTING__ONLY
@@ -28,12 +29,14 @@ jsd_JcBasicTouchInputFactory :: () {
     jsv_JcBasicTouchInputFactory[0] = JNULL;
 }
 jci_JcBasicTouchInputFactory: bool;
+jcf_JcBasicTouchInputFactory: bool;
 jdc_JcBasicTouchInputFactory: *JDesc;
 jdesc_JcBasicTouchInputFactory :: () -> *JDesc {
     if jdc_JcBasicTouchInputFactory return jdc_JcBasicTouchInputFactory;
     d := jr_desc_new("JcBasicTouchInputFactory", "org.allbinary.input.motion.button", "class", jhas_JcBasicTouchInputFactory, jdisp_JcBasicTouchInputFactory, jnewi_JcBasicTouchInputFactory);
     jdc_JcBasicTouchInputFactory = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__SPECIAL__BUTTON__SEVEN__TESTING__ONLY, JNULL);
     jr_add_slot(d, Q_f__SPECIAL__BUTTON__EIGHT__TESTING__ONLY, JNULL);
@@ -79,15 +82,28 @@ jdisp_JcBasicTouchInputFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicTouchInputFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicTouchInputFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcBasicTouchInputFactory[X_JcBasicTouchInputFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcBasicTouchInputFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTouchInputFactory {
+        jr_init_failed(jdesc_JcBasicTouchInputFactory());
+        return JNULL;
+    }
     if !jci_JcBasicTouchInputFactory {
         jci_JcBasicTouchInputFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcBasicTouchInputFactory[X_JcBasicTouchInputFactory_f_instance] = jt2;
+        jcb_JcBasicTouchInputFactory();
+        if jxp {
+            jcf_JcBasicTouchInputFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -123,6 +139,10 @@ i_JcBasicTouchInputFactory_m_jinit__JcBasicTouchInputFactory_0 :: (jthis: JV) ->
     v_l__MAX: JV;
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -222,6 +242,8 @@ i_JcBasicTouchInputFactory_m_jinit__JcBasicTouchInputFactory_0 :: (jthis: JV) ->
 i_JcBasicTouchInputFactory_m_jm__init_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__inputToGameKeyMapping: JV = a1;
     jt1, jt2, jt3: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__initialized);
     if jxp return JNULL;
     if !(jr_tb(jt1)) {

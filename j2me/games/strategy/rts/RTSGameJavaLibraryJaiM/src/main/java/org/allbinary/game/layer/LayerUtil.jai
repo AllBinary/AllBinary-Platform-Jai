@@ -8,6 +8,7 @@ jsd_JcLayerUtil :: () {
     jsv_JcLayerUtil[0] = JNULL;
 }
 jci_JcLayerUtil: bool;
+jcf_JcLayerUtil: bool;
 jdc_JcLayerUtil: *JDesc;
 jdesc_JcLayerUtil :: () -> *JDesc {
     if jdc_JcLayerUtil return jdc_JcLayerUtil;
@@ -35,10 +36,23 @@ jdisp_JcLayerUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerUtil :: () -> JV {
+    jsv_JcLayerUtil[X_JcLayerUtil_f_HASHTABLE] = jr_s("Hashtable: ");
+    return JNULL;
+}
 s_JcLayerUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerUtil {
+        jr_init_failed(jdesc_JcLayerUtil());
+        return JNULL;
+    }
     if !jci_JcLayerUtil {
         jci_JcLayerUtil = true;
-        jsv_JcLayerUtil[X_JcLayerUtil_f_HASHTABLE] = jr_s("Hashtable: ");
+        jcb_JcLayerUtil();
+        if jxp {
+            jcf_JcLayerUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcDomSearchHelper: [1] JV;
 jsd_JcDomSearchHelper :: () {
 }
 jci_JcDomSearchHelper: bool;
+jcf_JcDomSearchHelper: bool;
 jdc_JcDomSearchHelper: *JDesc;
 jdesc_JcDomSearchHelper :: () -> *JDesc {
     if jdc_JcDomSearchHelper return jdc_JcDomSearchHelper;
@@ -33,9 +34,22 @@ jdisp_JcDomSearchHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDomSearchHelper :: () -> JV {
+    return JNULL;
+}
 s_JcDomSearchHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcDomSearchHelper {
+        jr_init_failed(jdesc_JcDomSearchHelper());
+        return JNULL;
+    }
     if !jci_JcDomSearchHelper {
         jci_JcDomSearchHelper = true;
+        jcb_JcDomSearchHelper();
+        if jxp {
+            jcf_JcDomSearchHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

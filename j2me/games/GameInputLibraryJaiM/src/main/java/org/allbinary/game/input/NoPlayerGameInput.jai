@@ -10,6 +10,7 @@ jsd_JcNoPlayerGameInput :: () {
     jsv_JcNoPlayerGameInput[0] = JNULL;
 }
 jci_JcNoPlayerGameInput: bool;
+jcf_JcNoPlayerGameInput: bool;
 jdc_JcNoPlayerGameInput: *JDesc;
 jdesc_JcNoPlayerGameInput :: () -> *JDesc {
     if jdc_JcNoPlayerGameInput return jdc_JcNoPlayerGameInput;
@@ -41,15 +42,28 @@ jdisp_JcNoPlayerGameInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoPlayerGameInput_m_jclinit_0 :: () -> JV {
+jcb_JcNoPlayerGameInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerGameInput_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNoPlayerGameInput_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoPlayerGameInput[X_JcNoPlayerGameInput_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcNoPlayerGameInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoPlayerGameInput {
+        jr_init_failed(jdesc_JcNoPlayerGameInput());
+        return JNULL;
+    }
     if !jci_JcNoPlayerGameInput {
         jci_JcNoPlayerGameInput = true;
-        jt1 = s_JcPlayerGameInput_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNoPlayerGameInput_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoPlayerGameInput[X_JcNoPlayerGameInput_f_SINGLETON] = jt1;
+        jcb_JcNoPlayerGameInput();
+        if jxp {
+            jcf_JcNoPlayerGameInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -91,6 +105,8 @@ i_JcNoPlayerGameInput_m_jm__onDownGameKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         return jt1;
     }
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 i_JcNoPlayerGameInput_m_jm__onUpGameKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
@@ -101,6 +117,8 @@ i_JcNoPlayerGameInput_m_jm__onUpGameKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         return jt1;
     }
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 

@@ -17,6 +17,7 @@ jsd_JcRelativeRelationship :: () {
     jsv_JcRelativeRelationship[0] = JNULL;
 }
 jci_JcRelativeRelationship: bool;
+jcf_JcRelativeRelationship: bool;
 jdc_JcRelativeRelationship: *JDesc;
 jdesc_JcRelativeRelationship :: () -> *JDesc {
     if jdc_JcRelativeRelationship return jdc_JcRelativeRelationship;
@@ -55,21 +56,34 @@ jdisp_JcRelativeRelationship :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRelativeRelationship_m_jclinit_0 :: () -> JV {
+jcb_JcRelativeRelationship :: () -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
+    jt1 = s_JcPointFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__ZERO__ZERO);
+    if jxp return JNULL;
+    jt3 = s_JcBasicArrayListUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_send(jt3, Z_jm__getImmutableInstance_0, JV.[]);
+    if jxp return JNULL;
+    jt5 = s_JcRelativeRelationship_m_jnew_2(jt2, jt4);
+    if jxp return JNULL;
+    jsv_JcRelativeRelationship[X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP] = jt5;
+    return JNULL;
+}
+s_JcRelativeRelationship_m_jclinit_0 :: () -> JV {
+    if jcf_JcRelativeRelationship {
+        jr_init_failed(jdesc_JcRelativeRelationship());
+        return JNULL;
+    }
     if !jci_JcRelativeRelationship {
         jci_JcRelativeRelationship = true;
-        jt1 = s_JcPointFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__ZERO__ZERO);
-        if jxp return JNULL;
-        jt3 = s_JcBasicArrayListUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt4 = jr_send(jt3, Z_jm__getImmutableInstance_0, JV.[]);
-        if jxp return JNULL;
-        jt5 = s_JcRelativeRelationship_m_jnew_2(jt2, jt4);
-        if jxp return JNULL;
-        jsv_JcRelativeRelationship[X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP] = jt5;
+        jcb_JcRelativeRelationship();
+        if jxp {
+            jcf_JcRelativeRelationship = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

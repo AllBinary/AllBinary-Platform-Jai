@@ -7,6 +7,7 @@ jsv_JcOpenGLESGL11ExtImageFactory: [1] JV;
 jsd_JcOpenGLESGL11ExtImageFactory :: () {
 }
 jci_JcOpenGLESGL11ExtImageFactory: bool;
+jcf_JcOpenGLESGL11ExtImageFactory: bool;
 jdc_JcOpenGLESGL11ExtImageFactory: *JDesc;
 jdesc_JcOpenGLESGL11ExtImageFactory :: () -> *JDesc {
     if jdc_JcOpenGLESGL11ExtImageFactory return jdc_JcOpenGLESGL11ExtImageFactory;
@@ -36,12 +37,25 @@ jdisp_JcOpenGLESGL11ExtImageFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLESGL11ExtImageFactory_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLESGL11ExtImageFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLImageFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOpenGLESGL11ExtImageFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESGL11ExtImageFactory {
+        jr_init_failed(jdesc_JcOpenGLESGL11ExtImageFactory());
+        return JNULL;
+    }
     if !jci_JcOpenGLESGL11ExtImageFactory {
         jci_JcOpenGLESGL11ExtImageFactory = true;
-        jt1 = s_JcOpenGLImageFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOpenGLESGL11ExtImageFactory();
+        if jxp {
+            jcf_JcOpenGLESGL11ExtImageFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

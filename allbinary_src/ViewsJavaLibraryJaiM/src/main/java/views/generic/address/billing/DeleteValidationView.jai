@@ -12,6 +12,7 @@ jsv_JcDeleteValidationView: [1] JV;
 jsd_JcDeleteValidationView :: () {
 }
 jci_JcDeleteValidationView: bool;
+jcf_JcDeleteValidationView: bool;
 jdc_JcDeleteValidationView: *JDesc;
 jdesc_JcDeleteValidationView :: () -> *JDesc {
     if jdc_JcDeleteValidationView return jdc_JcDeleteValidationView;
@@ -48,12 +49,25 @@ jdisp_JcDeleteValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDeleteValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcDeleteValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBillingAddressView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDeleteValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcDeleteValidationView {
+        jr_init_failed(jdesc_JcDeleteValidationView());
+        return JNULL;
+    }
     if !jci_JcDeleteValidationView {
         jci_JcDeleteValidationView = true;
-        jt1 = s_JcBillingAddressView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDeleteValidationView();
+        if jxp {
+            jcf_JcDeleteValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

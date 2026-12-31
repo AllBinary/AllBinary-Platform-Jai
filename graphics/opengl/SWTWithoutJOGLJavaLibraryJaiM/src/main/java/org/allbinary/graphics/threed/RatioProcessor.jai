@@ -7,6 +7,7 @@ jsv_JcRatioProcessor: [1] JV;
 jsd_JcRatioProcessor :: () {
 }
 jci_JcRatioProcessor: bool;
+jcf_JcRatioProcessor: bool;
 jdc_JcRatioProcessor: *JDesc;
 jdesc_JcRatioProcessor :: () -> *JDesc {
     if jdc_JcRatioProcessor return jdc_JcRatioProcessor;
@@ -36,9 +37,22 @@ jdisp_JcRatioProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRatioProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcRatioProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcRatioProcessor {
+        jr_init_failed(jdesc_JcRatioProcessor());
+        return JNULL;
+    }
     if !jci_JcRatioProcessor {
         jci_JcRatioProcessor = true;
+        jcb_JcRatioProcessor();
+        if jxp {
+            jcf_JcRatioProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

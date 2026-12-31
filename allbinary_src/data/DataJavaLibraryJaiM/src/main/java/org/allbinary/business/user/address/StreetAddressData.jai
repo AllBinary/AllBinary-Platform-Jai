@@ -34,6 +34,7 @@ jsd_JcStreetAddressData :: () {
     jsv_JcStreetAddressData[13] = JNULL;
 }
 jci_JcStreetAddressData: bool;
+jcf_JcStreetAddressData: bool;
 jdc_JcStreetAddressData: *JDesc;
 jdesc_JcStreetAddressData :: () -> *JDesc {
     if jdc_JcStreetAddressData return jdc_JcStreetAddressData;
@@ -61,23 +62,36 @@ jdisp_JcStreetAddressData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStreetAddressData :: () -> JV {
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_MAX] = jI(255);
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_MIN] = jI(0);
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_FORM] = jr_s("FORM");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_STATES] = jr_s("STATES");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_NUMBEROFADDRESSES] = jr_s("STREETADDRESS_NUMBEROFADDRESSES");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID] = jr_s("STREETADDRESS_ID");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_DEFAULT] = jr_s("STREETADDRESS_DEFAULT_ADDRESS");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_ADDRESS] = jr_s("STREETADDRESS_ADDRESS");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_NAME] = jr_s("STREETADDRESS_NAME");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_STREET] = jr_s("STREETADDRESS_STREET");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_CITY] = jr_s("STREETADDRESS_CITY");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_STATE] = jr_s("STREETADDRESS_STATE");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_CODE] = jr_s("STREETADDRESS_CODE");
+    jsv_JcStreetAddressData[X_JcStreetAddressData_f_COUNTRY] = jr_s("STREETADDRESS_COUNTRY");
+    return JNULL;
+}
 s_JcStreetAddressData_m_jclinit_0 :: () -> JV {
+    if jcf_JcStreetAddressData {
+        jr_init_failed(jdesc_JcStreetAddressData());
+        return JNULL;
+    }
     if !jci_JcStreetAddressData {
         jci_JcStreetAddressData = true;
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_MAX] = jI(255);
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_MIN] = jI(0);
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_FORM] = jr_s("FORM");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_STATES] = jr_s("STATES");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_NUMBEROFADDRESSES] = jr_s("STREETADDRESS_NUMBEROFADDRESSES");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID] = jr_s("STREETADDRESS_ID");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_DEFAULT] = jr_s("STREETADDRESS_DEFAULT_ADDRESS");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_ADDRESS] = jr_s("STREETADDRESS_ADDRESS");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_NAME] = jr_s("STREETADDRESS_NAME");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_STREET] = jr_s("STREETADDRESS_STREET");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_CITY] = jr_s("STREETADDRESS_CITY");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_STATE] = jr_s("STREETADDRESS_STATE");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_CODE] = jr_s("STREETADDRESS_CODE");
-        jsv_JcStreetAddressData[X_JcStreetAddressData_f_COUNTRY] = jr_s("STREETADDRESS_COUNTRY");
+        jcb_JcStreetAddressData();
+        if jxp {
+            jcf_JcStreetAddressData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

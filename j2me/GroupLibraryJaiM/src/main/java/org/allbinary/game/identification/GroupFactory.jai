@@ -15,6 +15,7 @@ jsd_JcGroupFactory :: () {
     jsv_JcGroupFactory[0] = JNULL;
 }
 jci_JcGroupFactory: bool;
+jcf_JcGroupFactory: bool;
 jdc_JcGroupFactory: *JDesc;
 jdesc_JcGroupFactory :: () -> *JDesc {
     if jdc_JcGroupFactory return jdc_JcGroupFactory;
@@ -52,13 +53,26 @@ jdisp_JcGroupFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGroupFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGroupFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGroupFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGroupFactory[X_JcGroupFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGroupFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGroupFactory {
+        jr_init_failed(jdesc_JcGroupFactory());
+        return JNULL;
+    }
     if !jci_JcGroupFactory {
         jci_JcGroupFactory = true;
-        jt1 = s_JcGroupFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGroupFactory[X_JcGroupFactory_f_instance] = jt1;
+        jcb_JcGroupFactory();
+        if jxp {
+            jcf_JcGroupFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

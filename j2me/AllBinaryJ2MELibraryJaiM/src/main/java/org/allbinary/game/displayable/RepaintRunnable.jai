@@ -8,6 +8,7 @@ jsv_JcRepaintRunnable: [1] JV;
 jsd_JcRepaintRunnable :: () {
 }
 jci_JcRepaintRunnable: bool;
+jcf_JcRepaintRunnable: bool;
 jdc_JcRepaintRunnable: *JDesc;
 jdesc_JcRepaintRunnable :: () -> *JDesc {
     if jdc_JcRepaintRunnable return jdc_JcRepaintRunnable;
@@ -35,12 +36,25 @@ jdisp_JcRepaintRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRepaintRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcRepaintRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcARunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRepaintRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcRepaintRunnable {
+        jr_init_failed(jdesc_JcRepaintRunnable());
+        return JNULL;
+    }
     if !jci_JcRepaintRunnable {
         jci_JcRepaintRunnable = true;
-        jt1 = s_JcARunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRepaintRunnable();
+        if jxp {
+            jcf_JcRepaintRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

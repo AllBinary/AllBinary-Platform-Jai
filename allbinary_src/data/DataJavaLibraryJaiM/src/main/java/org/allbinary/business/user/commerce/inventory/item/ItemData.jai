@@ -8,6 +8,7 @@ jsd_JcItemData :: () {
     jsv_JcItemData[0] = JNULL;
 }
 jci_JcItemData: bool;
+jcf_JcItemData: bool;
 jdc_JcItemData: *JDesc;
 jdesc_JcItemData :: () -> *JDesc {
     if jdc_JcItemData return jdc_JcItemData;
@@ -35,10 +36,23 @@ jdisp_JcItemData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcItemData :: () -> JV {
+    jsv_JcItemData[X_JcItemData_f_ITEM] = jr_s("ITEM");
+    return JNULL;
+}
 s_JcItemData_m_jclinit_0 :: () -> JV {
+    if jcf_JcItemData {
+        jr_init_failed(jdesc_JcItemData());
+        return JNULL;
+    }
     if !jci_JcItemData {
         jci_JcItemData = true;
-        jsv_JcItemData[X_JcItemData_f_ITEM] = jr_s("ITEM");
+        jcb_JcItemData();
+        if jxp {
+            jcf_JcItemData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

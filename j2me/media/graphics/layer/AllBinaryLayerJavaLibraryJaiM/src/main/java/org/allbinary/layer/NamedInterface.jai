@@ -6,6 +6,7 @@ jsv_JcNamedInterface: [1] JV;
 jsd_JcNamedInterface :: () {
 }
 jci_JcNamedInterface: bool;
+jcf_JcNamedInterface: bool;
 jdc_JcNamedInterface: *JDesc;
 jdesc_JcNamedInterface :: () -> *JDesc {
     if jdc_JcNamedInterface return jdc_JcNamedInterface;
@@ -30,9 +31,22 @@ jdisp_JcNamedInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNamedInterface :: () -> JV {
+    return JNULL;
+}
 s_JcNamedInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcNamedInterface {
+        jr_init_failed(jdesc_JcNamedInterface());
+        return JNULL;
+    }
     if !jci_JcNamedInterface {
         jci_JcNamedInterface = true;
+        jcb_JcNamedInterface();
+        if jxp {
+            jcf_JcNamedInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

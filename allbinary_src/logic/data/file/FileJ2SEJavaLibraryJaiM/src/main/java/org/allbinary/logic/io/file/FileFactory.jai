@@ -11,6 +11,7 @@ jsd_JcFileFactory :: () {
     jsv_JcFileFactory[0] = JNULL;
 }
 jci_JcFileFactory: bool;
+jcf_JcFileFactory: bool;
 jdc_JcFileFactory: *JDesc;
 jdesc_JcFileFactory :: () -> *JDesc {
     if jdc_JcFileFactory return jdc_JcFileFactory;
@@ -44,13 +45,26 @@ jdisp_JcFileFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileFactory_m_jclinit_0 :: () -> JV {
+jcb_JcFileFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileFactory[X_JcFileFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFileFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileFactory {
+        jr_init_failed(jdesc_JcFileFactory());
+        return JNULL;
+    }
     if !jci_JcFileFactory {
         jci_JcFileFactory = true;
-        jt1 = s_JcFileFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFileFactory[X_JcFileFactory_f_instance] = jt1;
+        jcb_JcFileFactory();
+        if jxp {
+            jcf_JcFileFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

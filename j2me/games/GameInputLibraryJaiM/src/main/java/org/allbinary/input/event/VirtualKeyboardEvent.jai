@@ -6,6 +6,7 @@ jsv_JcVirtualKeyboardEvent: [1] JV;
 jsd_JcVirtualKeyboardEvent :: () {
 }
 jci_JcVirtualKeyboardEvent: bool;
+jcf_JcVirtualKeyboardEvent: bool;
 jdc_JcVirtualKeyboardEvent: *JDesc;
 jdesc_JcVirtualKeyboardEvent :: () -> *JDesc {
     if jdc_JcVirtualKeyboardEvent return jdc_JcVirtualKeyboardEvent;
@@ -30,12 +31,25 @@ jdisp_JcVirtualKeyboardEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVirtualKeyboardEvent_m_jclinit_0 :: () -> JV {
+jcb_JcVirtualKeyboardEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcVirtualKeyboardEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcVirtualKeyboardEvent {
+        jr_init_failed(jdesc_JcVirtualKeyboardEvent());
+        return JNULL;
+    }
     if !jci_JcVirtualKeyboardEvent {
         jci_JcVirtualKeyboardEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcVirtualKeyboardEvent();
+        if jxp {
+            jcf_JcVirtualKeyboardEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

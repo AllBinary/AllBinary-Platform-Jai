@@ -11,6 +11,7 @@
 //@sel Z_jm__fireEvent_1
 //@sel Z_jm__process_2
 //@sel Z_jm__getEventListenerInterfaceListP_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__eventListenerInterfaceList
 jsv_JcBasicEventHandler: [1] JV;
@@ -19,6 +20,7 @@ jsd_JcBasicEventHandler :: () {
     jsv_JcBasicEventHandler[0] = JNULL;
 }
 jci_JcBasicEventHandler: bool;
+jcf_JcBasicEventHandler: bool;
 jdc_JcBasicEventHandler: *JDesc;
 jdesc_JcBasicEventHandler :: () -> *JDesc {
     if jdc_JcBasicEventHandler return jdc_JcBasicEventHandler;
@@ -26,6 +28,7 @@ jdesc_JcBasicEventHandler :: () -> *JDesc {
     jdc_JcBasicEventHandler = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcBasicEventHandlerInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__eventListenerInterfaceList, JNULL);
     jr_link(d);
@@ -67,10 +70,23 @@ jdisp_JcBasicEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicEventHandler :: () -> JV {
+    jsv_JcBasicEventHandler[X_JcBasicEventHandler_f_PERFORMANCE__MESSAGE] = jr_s("Use Custom onEvent Methods for needed optimization");
+    return JNULL;
+}
 s_JcBasicEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicEventHandler {
+        jr_init_failed(jdesc_JcBasicEventHandler());
+        return JNULL;
+    }
     if !jci_JcBasicEventHandler {
         jci_JcBasicEventHandler = true;
-        jsv_JcBasicEventHandler[X_JcBasicEventHandler_f_PERFORMANCE__MESSAGE] = jr_s("Use Custom onEvent Methods for needed optimization");
+        jcb_JcBasicEventHandler();
+        if jxp {
+            jcf_JcBasicEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -88,6 +104,10 @@ s_JcBasicEventHandler_m_jnew_0 :: () -> JV {
 i_JcBasicEventHandler_m_jinit__JcBasicEventHandler_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -179,6 +199,8 @@ i_JcBasicEventHandler_m_jm__toString_0 :: (jthis: JV) -> JV {
 }
 i_JcBasicEventHandler_m_jm__removeAllListeners_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcBasicArrayListD_m_jnew_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__eventListenerInterfaceList, jt1);
@@ -203,6 +225,8 @@ i_JcBasicEventHandler_m_jm__addListenerSingleThreaded_1 :: (jthis: JV, a1: JV) -
 i_JcBasicEventHandler_m_jm__addListenerInterface_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__eventListenerInterface: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__eventListenerInterfaceList);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__contains_1, JV.[v_l__eventListenerInterface]);
@@ -227,6 +251,8 @@ i_JcBasicEventHandler_m_jm__removeListenerSingleThreaded_1 :: (jthis: JV, a1: JV
 i_JcBasicEventHandler_m_jm__removeListener_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__eventListenerInterface: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__eventListenerInterfaceList);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__remove_1, JV.[v_l__eventListenerInterface]);
@@ -242,6 +268,8 @@ i_JcBasicEventHandler_m_jm__fireEvent_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     jb1: bool;
     jex2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     v_l__index = jI(0);
     v_l__eventListenerInterface = JNULL;
     while jl1 := true {

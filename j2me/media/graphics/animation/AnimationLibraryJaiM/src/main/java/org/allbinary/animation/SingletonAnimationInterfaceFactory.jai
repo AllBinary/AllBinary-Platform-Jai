@@ -10,6 +10,7 @@ jsv_JcSingletonAnimationInterfaceFactory: [1] JV;
 jsd_JcSingletonAnimationInterfaceFactory :: () {
 }
 jci_JcSingletonAnimationInterfaceFactory: bool;
+jcf_JcSingletonAnimationInterfaceFactory: bool;
 jdc_JcSingletonAnimationInterfaceFactory: *JDesc;
 jdesc_JcSingletonAnimationInterfaceFactory :: () -> *JDesc {
     if jdc_JcSingletonAnimationInterfaceFactory return jdc_JcSingletonAnimationInterfaceFactory;
@@ -43,9 +44,22 @@ jdisp_JcSingletonAnimationInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSingletonAnimationInterfaceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcSingletonAnimationInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSingletonAnimationInterfaceFactory {
+        jr_init_failed(jdesc_JcSingletonAnimationInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcSingletonAnimationInterfaceFactory {
         jci_JcSingletonAnimationInterfaceFactory = true;
+        jcb_JcSingletonAnimationInterfaceFactory();
+        if jxp {
+            jcf_JcSingletonAnimationInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

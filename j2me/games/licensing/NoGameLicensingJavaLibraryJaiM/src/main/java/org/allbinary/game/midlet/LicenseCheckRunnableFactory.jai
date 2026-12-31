@@ -7,6 +7,7 @@ jsv_JcLicenseCheckRunnableFactory: [1] JV;
 jsd_JcLicenseCheckRunnableFactory :: () {
 }
 jci_JcLicenseCheckRunnableFactory: bool;
+jcf_JcLicenseCheckRunnableFactory: bool;
 jdc_JcLicenseCheckRunnableFactory: *JDesc;
 jdesc_JcLicenseCheckRunnableFactory :: () -> *JDesc {
     if jdc_JcLicenseCheckRunnableFactory return jdc_JcLicenseCheckRunnableFactory;
@@ -36,9 +37,22 @@ jdisp_JcLicenseCheckRunnableFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLicenseCheckRunnableFactory :: () -> JV {
+    return JNULL;
+}
 s_JcLicenseCheckRunnableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseCheckRunnableFactory {
+        jr_init_failed(jdesc_JcLicenseCheckRunnableFactory());
+        return JNULL;
+    }
     if !jci_JcLicenseCheckRunnableFactory {
         jci_JcLicenseCheckRunnableFactory = true;
+        jcb_JcLicenseCheckRunnableFactory();
+        if jxp {
+            jcf_JcLicenseCheckRunnableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

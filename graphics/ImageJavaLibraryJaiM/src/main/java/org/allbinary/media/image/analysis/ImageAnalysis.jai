@@ -10,6 +10,7 @@ jsd_JcImageAnalysis :: () {
     jsv_JcImageAnalysis[0] = JNULL;
 }
 jci_JcImageAnalysis: bool;
+jcf_JcImageAnalysis: bool;
 jdc_JcImageAnalysis: *JDesc;
 jdesc_JcImageAnalysis :: () -> *JDesc {
     if jdc_JcImageAnalysis return jdc_JcImageAnalysis;
@@ -40,13 +41,26 @@ jdisp_JcImageAnalysis :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageAnalysis_m_jclinit_0 :: () -> JV {
+jcb_JcImageAnalysis :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageAnalysis_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageAnalysis[X_JcImageAnalysis_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImageAnalysis_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageAnalysis {
+        jr_init_failed(jdesc_JcImageAnalysis());
+        return JNULL;
+    }
     if !jci_JcImageAnalysis {
         jci_JcImageAnalysis = true;
-        jt1 = s_JcImageAnalysis_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageAnalysis[X_JcImageAnalysis_f_instance] = jt1;
+        jcb_JcImageAnalysis();
+        if jxp {
+            jcf_JcImageAnalysis = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

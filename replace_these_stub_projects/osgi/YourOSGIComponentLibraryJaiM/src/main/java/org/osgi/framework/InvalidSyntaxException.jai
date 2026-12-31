@@ -6,6 +6,7 @@ jsv_JcInvalidSyntaxException: [1] JV;
 jsd_JcInvalidSyntaxException :: () {
 }
 jci_JcInvalidSyntaxException: bool;
+jcf_JcInvalidSyntaxException: bool;
 jdc_JcInvalidSyntaxException: *JDesc;
 jdesc_JcInvalidSyntaxException :: () -> *JDesc {
     if jdc_JcInvalidSyntaxException return jdc_JcInvalidSyntaxException;
@@ -33,12 +34,25 @@ jdisp_JcInvalidSyntaxException :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInvalidSyntaxException_m_jclinit_0 :: () -> JV {
+jcb_JcInvalidSyntaxException :: () -> JV {
     jt1: JV;
+    jt1 = s_JcException_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInvalidSyntaxException_m_jclinit_0 :: () -> JV {
+    if jcf_JcInvalidSyntaxException {
+        jr_init_failed(jdesc_JcInvalidSyntaxException());
+        return JNULL;
+    }
     if !jci_JcInvalidSyntaxException {
         jci_JcInvalidSyntaxException = true;
-        jt1 = s_JcException_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInvalidSyntaxException();
+        if jxp {
+            jcf_JcInvalidSyntaxException = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

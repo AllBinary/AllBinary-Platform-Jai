@@ -10,6 +10,7 @@ jsv_JcBasicInputMappingHelpPaintable: [1] JV;
 jsd_JcBasicInputMappingHelpPaintable :: () {
 }
 jci_JcBasicInputMappingHelpPaintable: bool;
+jcf_JcBasicInputMappingHelpPaintable: bool;
 jdc_JcBasicInputMappingHelpPaintable: *JDesc;
 jdesc_JcBasicInputMappingHelpPaintable :: () -> *JDesc {
     if jdc_JcBasicInputMappingHelpPaintable return jdc_JcBasicInputMappingHelpPaintable;
@@ -40,12 +41,25 @@ jdisp_JcBasicInputMappingHelpPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicInputMappingHelpPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcBasicInputMappingHelpPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHelpPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicInputMappingHelpPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicInputMappingHelpPaintable {
+        jr_init_failed(jdesc_JcBasicInputMappingHelpPaintable());
+        return JNULL;
+    }
     if !jci_JcBasicInputMappingHelpPaintable {
         jci_JcBasicInputMappingHelpPaintable = true;
-        jt1 = s_JcHelpPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicInputMappingHelpPaintable();
+        if jxp {
+            jcf_JcBasicInputMappingHelpPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

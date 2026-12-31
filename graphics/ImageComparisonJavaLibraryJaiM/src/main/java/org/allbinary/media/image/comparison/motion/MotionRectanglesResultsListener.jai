@@ -6,6 +6,7 @@ jsv_JcMotionRectanglesResultsListener: [1] JV;
 jsd_JcMotionRectanglesResultsListener :: () {
 }
 jci_JcMotionRectanglesResultsListener: bool;
+jcf_JcMotionRectanglesResultsListener: bool;
 jdc_JcMotionRectanglesResultsListener: *JDesc;
 jdesc_JcMotionRectanglesResultsListener :: () -> *JDesc {
     if jdc_JcMotionRectanglesResultsListener return jdc_JcMotionRectanglesResultsListener;
@@ -31,9 +32,22 @@ jdisp_JcMotionRectanglesResultsListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionRectanglesResultsListener :: () -> JV {
+    return JNULL;
+}
 s_JcMotionRectanglesResultsListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionRectanglesResultsListener {
+        jr_init_failed(jdesc_JcMotionRectanglesResultsListener());
+        return JNULL;
+    }
     if !jci_JcMotionRectanglesResultsListener {
         jci_JcMotionRectanglesResultsListener = true;
+        jcb_JcMotionRectanglesResultsListener();
+        if jxp {
+            jcf_JcMotionRectanglesResultsListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

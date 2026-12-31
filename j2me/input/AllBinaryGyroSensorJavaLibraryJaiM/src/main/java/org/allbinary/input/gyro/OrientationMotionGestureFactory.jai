@@ -14,6 +14,7 @@ jsd_JcOrientationMotionGestureFactory :: () {
     jsv_JcOrientationMotionGestureFactory[0] = JNULL;
 }
 jci_JcOrientationMotionGestureFactory: bool;
+jcf_JcOrientationMotionGestureFactory: bool;
 jdc_JcOrientationMotionGestureFactory: *JDesc;
 jdesc_JcOrientationMotionGestureFactory :: () -> *JDesc {
     if jdc_JcOrientationMotionGestureFactory return jdc_JcOrientationMotionGestureFactory;
@@ -47,15 +48,28 @@ jdisp_JcOrientationMotionGestureFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrientationMotionGestureFactory_m_jclinit_0 :: () -> JV {
+jcb_JcOrientationMotionGestureFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcOrientationMotionGestureFactory[X_JcOrientationMotionGestureFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcOrientationMotionGestureFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrientationMotionGestureFactory {
+        jr_init_failed(jdesc_JcOrientationMotionGestureFactory());
+        return JNULL;
+    }
     if !jci_JcOrientationMotionGestureFactory {
         jci_JcOrientationMotionGestureFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcOrientationMotionGestureFactory[X_JcOrientationMotionGestureFactory_f_instance] = jt2;
+        jcb_JcOrientationMotionGestureFactory();
+        if jxp {
+            jcf_JcOrientationMotionGestureFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

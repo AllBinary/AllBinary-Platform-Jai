@@ -7,6 +7,7 @@ jsv_JcViewCustomizersTag: [1] JV;
 jsd_JcViewCustomizersTag :: () {
 }
 jci_JcViewCustomizersTag: bool;
+jcf_JcViewCustomizersTag: bool;
 jdc_JcViewCustomizersTag: *JDesc;
 jdesc_JcViewCustomizersTag :: () -> *JDesc {
     if jdc_JcViewCustomizersTag return jdc_JcViewCustomizersTag;
@@ -36,12 +37,25 @@ jdisp_JcViewCustomizersTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcViewCustomizersTag_m_jclinit_0 :: () -> JV {
+jcb_JcViewCustomizersTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcViewCustomizersTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewCustomizersTag {
+        jr_init_failed(jdesc_JcViewCustomizersTag());
+        return JNULL;
+    }
     if !jci_JcViewCustomizersTag {
         jci_JcViewCustomizersTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcViewCustomizersTag();
+        if jxp {
+            jcf_JcViewCustomizersTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

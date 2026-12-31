@@ -6,6 +6,7 @@ jsv_JcGameInputMotionEventProcessorFactory: [1] JV;
 jsd_JcGameInputMotionEventProcessorFactory :: () {
 }
 jci_JcGameInputMotionEventProcessorFactory: bool;
+jcf_JcGameInputMotionEventProcessorFactory: bool;
 jdc_JcGameInputMotionEventProcessorFactory: *JDesc;
 jdesc_JcGameInputMotionEventProcessorFactory :: () -> *JDesc {
     if jdc_JcGameInputMotionEventProcessorFactory return jdc_JcGameInputMotionEventProcessorFactory;
@@ -33,9 +34,22 @@ jdisp_JcGameInputMotionEventProcessorFactory :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameInputMotionEventProcessorFactory :: () -> JV {
+    return JNULL;
+}
 s_JcGameInputMotionEventProcessorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInputMotionEventProcessorFactory {
+        jr_init_failed(jdesc_JcGameInputMotionEventProcessorFactory());
+        return JNULL;
+    }
     if !jci_JcGameInputMotionEventProcessorFactory {
         jci_JcGameInputMotionEventProcessorFactory = true;
+        jcb_JcGameInputMotionEventProcessorFactory();
+        if jxp {
+            jcf_JcGameInputMotionEventProcessorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

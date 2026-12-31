@@ -14,6 +14,7 @@ jsd_JcTransformFactory :: () {
     jsv_JcTransformFactory[0] = JNULL;
 }
 jci_JcTransformFactory: bool;
+jcf_JcTransformFactory: bool;
 jdc_JcTransformFactory: *JDesc;
 jdesc_JcTransformFactory :: () -> *JDesc {
     if jdc_JcTransformFactory return jdc_JcTransformFactory;
@@ -51,13 +52,26 @@ jdisp_JcTransformFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTransformFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTransformFactory[X_JcTransformFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTransformFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformFactory {
+        jr_init_failed(jdesc_JcTransformFactory());
+        return JNULL;
+    }
     if !jci_JcTransformFactory {
         jci_JcTransformFactory = true;
-        jt1 = s_JcTransformFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTransformFactory[X_JcTransformFactory_f_instance] = jt1;
+        jcb_JcTransformFactory();
+        if jxp {
+            jcf_JcTransformFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

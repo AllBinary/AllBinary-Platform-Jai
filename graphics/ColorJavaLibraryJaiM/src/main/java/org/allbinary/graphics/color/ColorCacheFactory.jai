@@ -8,6 +8,7 @@ jsd_JcColorCacheFactory :: () {
     jsv_JcColorCacheFactory[0] = JNULL;
 }
 jci_JcColorCacheFactory: bool;
+jcf_JcColorCacheFactory: bool;
 jdc_JcColorCacheFactory: *JDesc;
 jdesc_JcColorCacheFactory :: () -> *JDesc {
     if jdc_JcColorCacheFactory return jdc_JcColorCacheFactory;
@@ -35,13 +36,26 @@ jdisp_JcColorCacheFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorCacheFactory_m_jclinit_0 :: () -> JV {
+jcb_JcColorCacheFactory :: () -> JV {
     jt1: JV;
+    jsv_JcColorCacheFactory[X_JcColorCacheFactory_f_cacheInterface] = JNULL;
+    jt1 = s_JcColorCacheFactory_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcColorCacheFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorCacheFactory {
+        jr_init_failed(jdesc_JcColorCacheFactory());
+        return JNULL;
+    }
     if !jci_JcColorCacheFactory {
         jci_JcColorCacheFactory = true;
-        jsv_JcColorCacheFactory[X_JcColorCacheFactory_f_cacheInterface] = JNULL;
-        jt1 = s_JcColorCacheFactory_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcColorCacheFactory();
+        if jxp {
+            jcf_JcColorCacheFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

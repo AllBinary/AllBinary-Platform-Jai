@@ -13,6 +13,7 @@ jsd_JcConstrainedMotionRectangles :: () {
     jsv_JcConstrainedMotionRectangles[0] = JNULL;
 }
 jci_JcConstrainedMotionRectangles: bool;
+jcf_JcConstrainedMotionRectangles: bool;
 jdc_JcConstrainedMotionRectangles: *JDesc;
 jdesc_JcConstrainedMotionRectangles :: () -> *JDesc {
     if jdc_JcConstrainedMotionRectangles return jdc_JcConstrainedMotionRectangles;
@@ -45,13 +46,26 @@ jdisp_JcConstrainedMotionRectangles :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcConstrainedMotionRectangles_m_jclinit_0 :: () -> JV {
+jcb_JcConstrainedMotionRectangles :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMotionRectangles_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcConstrainedMotionRectangles[X_JcConstrainedMotionRectangles_f_NAME] = jr_s("constrainedMotionRectangles_");
+    return JNULL;
+}
+s_JcConstrainedMotionRectangles_m_jclinit_0 :: () -> JV {
+    if jcf_JcConstrainedMotionRectangles {
+        jr_init_failed(jdesc_JcConstrainedMotionRectangles());
+        return JNULL;
+    }
     if !jci_JcConstrainedMotionRectangles {
         jci_JcConstrainedMotionRectangles = true;
-        jt1 = s_JcMotionRectangles_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcConstrainedMotionRectangles[X_JcConstrainedMotionRectangles_f_NAME] = jr_s("constrainedMotionRectangles_");
+        jcb_JcConstrainedMotionRectangles();
+        if jxp {
+            jcf_JcConstrainedMotionRectangles = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

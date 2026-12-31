@@ -8,6 +8,7 @@ jsv_JcCompleteMotionGestureInputEventListener: [1] JV;
 jsd_JcCompleteMotionGestureInputEventListener :: () {
 }
 jci_JcCompleteMotionGestureInputEventListener: bool;
+jcf_JcCompleteMotionGestureInputEventListener: bool;
 jdc_JcCompleteMotionGestureInputEventListener: *JDesc;
 jdesc_JcCompleteMotionGestureInputEventListener :: () -> *JDesc {
     if jdc_JcCompleteMotionGestureInputEventListener return jdc_JcCompleteMotionGestureInputEventListener;
@@ -40,9 +41,22 @@ jdisp_JcCompleteMotionGestureInputEventListener :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCompleteMotionGestureInputEventListener :: () -> JV {
+    return JNULL;
+}
 s_JcCompleteMotionGestureInputEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompleteMotionGestureInputEventListener {
+        jr_init_failed(jdesc_JcCompleteMotionGestureInputEventListener());
+        return JNULL;
+    }
     if !jci_JcCompleteMotionGestureInputEventListener {
         jci_JcCompleteMotionGestureInputEventListener = true;
+        jcb_JcCompleteMotionGestureInputEventListener();
+        if jxp {
+            jcf_JcCompleteMotionGestureInputEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

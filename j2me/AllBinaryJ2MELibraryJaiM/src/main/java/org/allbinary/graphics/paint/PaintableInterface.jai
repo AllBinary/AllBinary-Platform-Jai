@@ -7,6 +7,7 @@ jsv_JcPaintableInterface: [1] JV;
 jsd_JcPaintableInterface :: () {
 }
 jci_JcPaintableInterface: bool;
+jcf_JcPaintableInterface: bool;
 jdc_JcPaintableInterface: *JDesc;
 jdesc_JcPaintableInterface :: () -> *JDesc {
     if jdc_JcPaintableInterface return jdc_JcPaintableInterface;
@@ -33,9 +34,22 @@ jdisp_JcPaintableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaintableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPaintableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaintableInterface {
+        jr_init_failed(jdesc_JcPaintableInterface());
+        return JNULL;
+    }
     if !jci_JcPaintableInterface {
         jci_JcPaintableInterface = true;
+        jcb_JcPaintableInterface();
+        if jxp {
+            jcf_JcPaintableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

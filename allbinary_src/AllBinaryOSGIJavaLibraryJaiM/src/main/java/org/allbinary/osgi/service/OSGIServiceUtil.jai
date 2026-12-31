@@ -10,6 +10,7 @@ jsd_JcOSGIServiceUtil :: () {
     jsv_JcOSGIServiceUtil[0] = JNULL;
 }
 jci_JcOSGIServiceUtil: bool;
+jcf_JcOSGIServiceUtil: bool;
 jdc_JcOSGIServiceUtil: *JDesc;
 jdesc_JcOSGIServiceUtil :: () -> *JDesc {
     if jdc_JcOSGIServiceUtil return jdc_JcOSGIServiceUtil;
@@ -40,13 +41,26 @@ jdisp_JcOSGIServiceUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOSGIServiceUtil_m_jclinit_0 :: () -> JV {
+jcb_JcOSGIServiceUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOSGIServiceUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOSGIServiceUtil[X_JcOSGIServiceUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOSGIServiceUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcOSGIServiceUtil {
+        jr_init_failed(jdesc_JcOSGIServiceUtil());
+        return JNULL;
+    }
     if !jci_JcOSGIServiceUtil {
         jci_JcOSGIServiceUtil = true;
-        jt1 = s_JcOSGIServiceUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOSGIServiceUtil[X_JcOSGIServiceUtil_f_instance] = jt1;
+        jcb_JcOSGIServiceUtil();
+        if jxp {
+            jcf_JcOSGIServiceUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

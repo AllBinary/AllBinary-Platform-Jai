@@ -28,6 +28,7 @@ jsv_JcAdvancedRTSGameLayer: [1] JV;
 jsd_JcAdvancedRTSGameLayer :: () {
 }
 jci_JcAdvancedRTSGameLayer: bool;
+jcf_JcAdvancedRTSGameLayer: bool;
 jdc_JcAdvancedRTSGameLayer: *JDesc;
 jdesc_JcAdvancedRTSGameLayer :: () -> *JDesc {
     if jdc_JcAdvancedRTSGameLayer return jdc_JcAdvancedRTSGameLayer;
@@ -92,12 +93,25 @@ jdisp_JcAdvancedRTSGameLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdvancedRTSGameLayer_m_jclinit_0 :: () -> JV {
+jcb_JcAdvancedRTSGameLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRTSLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdvancedRTSGameLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvancedRTSGameLayer {
+        jr_init_failed(jdesc_JcAdvancedRTSGameLayer());
+        return JNULL;
+    }
     if !jci_JcAdvancedRTSGameLayer {
         jci_JcAdvancedRTSGameLayer = true;
-        jt1 = s_JcRTSLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdvancedRTSGameLayer();
+        if jxp {
+            jcf_JcAdvancedRTSGameLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

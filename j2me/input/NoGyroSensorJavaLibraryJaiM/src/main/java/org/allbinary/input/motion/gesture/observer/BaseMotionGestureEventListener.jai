@@ -7,6 +7,7 @@ jsv_JcBaseMotionGestureEventListener: [1] JV;
 jsd_JcBaseMotionGestureEventListener :: () {
 }
 jci_JcBaseMotionGestureEventListener: bool;
+jcf_JcBaseMotionGestureEventListener: bool;
 jdc_JcBaseMotionGestureEventListener: *JDesc;
 jdesc_JcBaseMotionGestureEventListener :: () -> *JDesc {
     if jdc_JcBaseMotionGestureEventListener return jdc_JcBaseMotionGestureEventListener;
@@ -34,9 +35,22 @@ jdisp_JcBaseMotionGestureEventListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseMotionGestureEventListener :: () -> JV {
+    return JNULL;
+}
 s_JcBaseMotionGestureEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseMotionGestureEventListener {
+        jr_init_failed(jdesc_JcBaseMotionGestureEventListener());
+        return JNULL;
+    }
     if !jci_JcBaseMotionGestureEventListener {
         jci_JcBaseMotionGestureEventListener = true;
+        jcb_JcBaseMotionGestureEventListener();
+        if jxp {
+            jcf_JcBaseMotionGestureEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

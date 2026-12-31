@@ -18,6 +18,7 @@ jsd_JcPickupBehavior :: () {
     jsv_JcPickupBehavior[0] = JNULL;
 }
 jci_JcPickupBehavior: bool;
+jcf_JcPickupBehavior: bool;
 jdc_JcPickupBehavior: *JDesc;
 jdesc_JcPickupBehavior :: () -> *JDesc {
     if jdc_JcPickupBehavior return jdc_JcPickupBehavior;
@@ -60,15 +61,28 @@ jdisp_JcPickupBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPickupBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcPickupBehavior :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcPickupBehavior[X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR] = jt2;
+    return JNULL;
+}
+s_JcPickupBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickupBehavior {
+        jr_init_failed(jdesc_JcPickupBehavior());
+        return JNULL;
+    }
     if !jci_JcPickupBehavior {
         jci_JcPickupBehavior = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcPickupBehavior[X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR] = jt2;
+        jcb_JcPickupBehavior();
+        if jxp {
+            jcf_JcPickupBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

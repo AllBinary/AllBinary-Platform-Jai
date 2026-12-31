@@ -6,6 +6,7 @@ jsv_JcAbSqlTablePresentation: [1] JV;
 jsd_JcAbSqlTablePresentation :: () {
 }
 jci_JcAbSqlTablePresentation: bool;
+jcf_JcAbSqlTablePresentation: bool;
 jdc_JcAbSqlTablePresentation: *JDesc;
 jdesc_JcAbSqlTablePresentation :: () -> *JDesc {
     if jdc_JcAbSqlTablePresentation return jdc_JcAbSqlTablePresentation;
@@ -30,12 +31,25 @@ jdisp_JcAbSqlTablePresentation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbSqlTablePresentation_m_jclinit_0 :: () -> JV {
+jcb_JcAbSqlTablePresentation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBasic_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbSqlTablePresentation_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbSqlTablePresentation {
+        jr_init_failed(jdesc_JcAbSqlTablePresentation());
+        return JNULL;
+    }
     if !jci_JcAbSqlTablePresentation {
         jci_JcAbSqlTablePresentation = true;
-        jt1 = s_JcAbSqlBasic_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbSqlTablePresentation();
+        if jxp {
+            jcf_JcAbSqlTablePresentation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

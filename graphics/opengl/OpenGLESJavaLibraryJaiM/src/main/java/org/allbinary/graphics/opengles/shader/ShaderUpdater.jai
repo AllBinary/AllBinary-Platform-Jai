@@ -11,6 +11,7 @@ jsd_JcShaderUpdater :: () {
     jsv_JcShaderUpdater[0] = JNULL;
 }
 jci_JcShaderUpdater: bool;
+jcf_JcShaderUpdater: bool;
 jdc_JcShaderUpdater: *JDesc;
 jdesc_JcShaderUpdater :: () -> *JDesc {
     if jdc_JcShaderUpdater return jdc_JcShaderUpdater;
@@ -42,13 +43,26 @@ jdisp_JcShaderUpdater :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShaderUpdater_m_jclinit_0 :: () -> JV {
+jcb_JcShaderUpdater :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShaderUpdater_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcShaderUpdater[X_JcShaderUpdater_f_instance] = jt1;
+    return JNULL;
+}
+s_JcShaderUpdater_m_jclinit_0 :: () -> JV {
+    if jcf_JcShaderUpdater {
+        jr_init_failed(jdesc_JcShaderUpdater());
+        return JNULL;
+    }
     if !jci_JcShaderUpdater {
         jci_JcShaderUpdater = true;
-        jt1 = s_JcShaderUpdater_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcShaderUpdater[X_JcShaderUpdater_f_instance] = jt1;
+        jcb_JcShaderUpdater();
+        if jxp {
+            jcf_JcShaderUpdater = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

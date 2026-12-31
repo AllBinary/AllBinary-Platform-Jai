@@ -12,6 +12,7 @@ jsv_JcHorizontalManeuverAI: [1] JV;
 jsd_JcHorizontalManeuverAI :: () {
 }
 jci_JcHorizontalManeuverAI: bool;
+jcf_JcHorizontalManeuverAI: bool;
 jdc_JcHorizontalManeuverAI: *JDesc;
 jdesc_JcHorizontalManeuverAI :: () -> *JDesc {
     if jdc_JcHorizontalManeuverAI return jdc_JcHorizontalManeuverAI;
@@ -46,12 +47,25 @@ jdisp_JcHorizontalManeuverAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHorizontalManeuverAI_m_jclinit_0 :: () -> JV {
+jcb_JcHorizontalManeuverAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHorizontalManeuverAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcHorizontalManeuverAI {
+        jr_init_failed(jdesc_JcHorizontalManeuverAI());
+        return JNULL;
+    }
     if !jci_JcHorizontalManeuverAI {
         jci_JcHorizontalManeuverAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHorizontalManeuverAI();
+        if jxp {
+            jcf_JcHorizontalManeuverAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

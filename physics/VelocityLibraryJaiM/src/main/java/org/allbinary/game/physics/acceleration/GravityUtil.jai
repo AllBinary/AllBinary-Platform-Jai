@@ -11,6 +11,7 @@ jsd_JcGravityUtil :: () {
     jsv_JcGravityUtil[0] = JNULL;
 }
 jci_JcGravityUtil: bool;
+jcf_JcGravityUtil: bool;
 jdc_JcGravityUtil: *JDesc;
 jdesc_JcGravityUtil :: () -> *JDesc {
     if jdc_JcGravityUtil return jdc_JcGravityUtil;
@@ -42,13 +43,26 @@ jdisp_JcGravityUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGravityUtil_m_jclinit_0 :: () -> JV {
+jcb_JcGravityUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGravityUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGravityUtil[X_JcGravityUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGravityUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcGravityUtil {
+        jr_init_failed(jdesc_JcGravityUtil());
+        return JNULL;
+    }
     if !jci_JcGravityUtil {
         jci_JcGravityUtil = true;
-        jt1 = s_JcGravityUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGravityUtil[X_JcGravityUtil_f_instance] = jt1;
+        jcb_JcGravityUtil();
+        if jxp {
+            jcf_JcGravityUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

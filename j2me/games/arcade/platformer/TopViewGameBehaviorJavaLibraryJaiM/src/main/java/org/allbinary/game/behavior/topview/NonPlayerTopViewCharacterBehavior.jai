@@ -10,6 +10,7 @@ jsv_JcNonPlayerTopViewCharacterBehavior: [1] JV;
 jsd_JcNonPlayerTopViewCharacterBehavior :: () {
 }
 jci_JcNonPlayerTopViewCharacterBehavior: bool;
+jcf_JcNonPlayerTopViewCharacterBehavior: bool;
 jdc_JcNonPlayerTopViewCharacterBehavior: *JDesc;
 jdesc_JcNonPlayerTopViewCharacterBehavior :: () -> *JDesc {
     if jdc_JcNonPlayerTopViewCharacterBehavior return jdc_JcNonPlayerTopViewCharacterBehavior;
@@ -43,12 +44,25 @@ jdisp_JcNonPlayerTopViewCharacterBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcNonPlayerTopViewCharacterBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcNonPlayerTopViewCharacterBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTopViewCharacterBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNonPlayerTopViewCharacterBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcNonPlayerTopViewCharacterBehavior {
+        jr_init_failed(jdesc_JcNonPlayerTopViewCharacterBehavior());
+        return JNULL;
+    }
     if !jci_JcNonPlayerTopViewCharacterBehavior {
         jci_JcNonPlayerTopViewCharacterBehavior = true;
-        jt1 = s_JcTopViewCharacterBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNonPlayerTopViewCharacterBehavior();
+        if jxp {
+            jcf_JcNonPlayerTopViewCharacterBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

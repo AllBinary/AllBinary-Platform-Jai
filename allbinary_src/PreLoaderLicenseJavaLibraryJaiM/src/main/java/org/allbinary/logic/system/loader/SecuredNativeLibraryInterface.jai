@@ -10,6 +10,7 @@ jsv_JcSecuredNativeLibraryInterface: [1] JV;
 jsd_JcSecuredNativeLibraryInterface :: () {
 }
 jci_JcSecuredNativeLibraryInterface: bool;
+jcf_JcSecuredNativeLibraryInterface: bool;
 jdc_JcSecuredNativeLibraryInterface: *JDesc;
 jdesc_JcSecuredNativeLibraryInterface :: () -> *JDesc {
     if jdc_JcSecuredNativeLibraryInterface return jdc_JcSecuredNativeLibraryInterface;
@@ -42,9 +43,22 @@ jdisp_JcSecuredNativeLibraryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSecuredNativeLibraryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcSecuredNativeLibraryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcSecuredNativeLibraryInterface {
+        jr_init_failed(jdesc_JcSecuredNativeLibraryInterface());
+        return JNULL;
+    }
     if !jci_JcSecuredNativeLibraryInterface {
         jci_JcSecuredNativeLibraryInterface = true;
+        jcb_JcSecuredNativeLibraryInterface();
+        if jxp {
+            jcf_JcSecuredNativeLibraryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

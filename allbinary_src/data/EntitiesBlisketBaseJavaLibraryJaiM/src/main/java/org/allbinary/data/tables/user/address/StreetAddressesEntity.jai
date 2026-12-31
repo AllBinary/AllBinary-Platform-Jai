@@ -23,6 +23,7 @@ jsv_JcStreetAddressesEntity: [1] JV;
 jsd_JcStreetAddressesEntity :: () {
 }
 jci_JcStreetAddressesEntity: bool;
+jcf_JcStreetAddressesEntity: bool;
 jdc_JcStreetAddressesEntity: *JDesc;
 jdesc_JcStreetAddressesEntity :: () -> *JDesc {
     if jdc_JcStreetAddressesEntity return jdc_JcStreetAddressesEntity;
@@ -83,12 +84,25 @@ jdisp_JcStreetAddressesEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStreetAddressesEntity_m_jclinit_0 :: () -> JV {
+jcb_JcStreetAddressesEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStreetAddressesEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcStreetAddressesEntity {
+        jr_init_failed(jdesc_JcStreetAddressesEntity());
+        return JNULL;
+    }
     if !jci_JcStreetAddressesEntity {
         jci_JcStreetAddressesEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStreetAddressesEntity();
+        if jxp {
+            jcf_JcStreetAddressesEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -17,6 +17,7 @@ jsd_JcPlatformKeyFactory :: () {
     jsv_JcPlatformKeyFactory[0] = JNULL;
 }
 jci_JcPlatformKeyFactory: bool;
+jcf_JcPlatformKeyFactory: bool;
 jdc_JcPlatformKeyFactory: *JDesc;
 jdesc_JcPlatformKeyFactory :: () -> *JDesc {
     if jdc_JcPlatformKeyFactory return jdc_JcPlatformKeyFactory;
@@ -62,15 +63,28 @@ jdisp_JcPlatformKeyFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlatformKeyFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPlatformKeyFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcPlatformKeyFactory[X_JcPlatformKeyFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcPlatformKeyFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlatformKeyFactory {
+        jr_init_failed(jdesc_JcPlatformKeyFactory());
+        return JNULL;
+    }
     if !jci_JcPlatformKeyFactory {
         jci_JcPlatformKeyFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcPlatformKeyFactory[X_JcPlatformKeyFactory_f_instance] = jt2;
+        jcb_JcPlatformKeyFactory();
+        if jxp {
+            jcf_JcPlatformKeyFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

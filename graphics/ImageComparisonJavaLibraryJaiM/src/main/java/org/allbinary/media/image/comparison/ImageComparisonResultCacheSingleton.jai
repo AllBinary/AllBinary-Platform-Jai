@@ -9,6 +9,7 @@ jsd_JcImageComparisonResultCacheSingleton :: () {
     jsv_JcImageComparisonResultCacheSingleton[0] = JNULL;
 }
 jci_JcImageComparisonResultCacheSingleton: bool;
+jcf_JcImageComparisonResultCacheSingleton: bool;
 jdc_JcImageComparisonResultCacheSingleton: *JDesc;
 jdesc_JcImageComparisonResultCacheSingleton :: () -> *JDesc {
     if jdc_JcImageComparisonResultCacheSingleton return jdc_JcImageComparisonResultCacheSingleton;
@@ -37,13 +38,26 @@ jdisp_JcImageComparisonResultCacheSingleton :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageComparisonResultCacheSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcImageComparisonResultCacheSingleton :: () -> JV {
     jt1: JV;
+    jsv_JcImageComparisonResultCacheSingleton[X_JcImageComparisonResultCacheSingleton_f_cacheInterface] = JNULL;
+    jt1 = s_JcImageComparisonResultCacheSingleton_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageComparisonResultCacheSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageComparisonResultCacheSingleton {
+        jr_init_failed(jdesc_JcImageComparisonResultCacheSingleton());
+        return JNULL;
+    }
     if !jci_JcImageComparisonResultCacheSingleton {
         jci_JcImageComparisonResultCacheSingleton = true;
-        jsv_JcImageComparisonResultCacheSingleton[X_JcImageComparisonResultCacheSingleton_f_cacheInterface] = JNULL;
-        jt1 = s_JcImageComparisonResultCacheSingleton_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcImageComparisonResultCacheSingleton();
+        if jxp {
+            jcf_JcImageComparisonResultCacheSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

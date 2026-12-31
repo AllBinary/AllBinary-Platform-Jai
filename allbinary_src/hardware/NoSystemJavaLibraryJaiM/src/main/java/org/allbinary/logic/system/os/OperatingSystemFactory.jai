@@ -3,6 +3,7 @@
 //@class JcOperatingSystemFactory class
 //@sel Z_jinit__JcOperatingSystemFactory_0
 //@sel Z_jm__getOperatingSystemInstance_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__genericOperatingSystem
 jsv_JcOperatingSystemFactory: [1] JV;
@@ -11,12 +12,14 @@ jsd_JcOperatingSystemFactory :: () {
     jsv_JcOperatingSystemFactory[0] = JNULL;
 }
 jci_JcOperatingSystemFactory: bool;
+jcf_JcOperatingSystemFactory: bool;
 jdc_JcOperatingSystemFactory: *JDesc;
 jdesc_JcOperatingSystemFactory :: () -> *JDesc {
     if jdc_JcOperatingSystemFactory return jdc_JcOperatingSystemFactory;
     d := jr_desc_new("JcOperatingSystemFactory", "org.allbinary.logic.system.os", "class", jhas_JcOperatingSystemFactory, jdisp_JcOperatingSystemFactory, jnewi_JcOperatingSystemFactory);
     jdc_JcOperatingSystemFactory = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__genericOperatingSystem, JNULL);
     jr_link(d);
@@ -42,13 +45,26 @@ jdisp_JcOperatingSystemFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOperatingSystemFactory_m_jclinit_0 :: () -> JV {
+jcb_JcOperatingSystemFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOperatingSystemFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOperatingSystemFactory[X_JcOperatingSystemFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOperatingSystemFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOperatingSystemFactory {
+        jr_init_failed(jdesc_JcOperatingSystemFactory());
+        return JNULL;
+    }
     if !jci_JcOperatingSystemFactory {
         jci_JcOperatingSystemFactory = true;
-        jt1 = s_JcOperatingSystemFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOperatingSystemFactory[X_JcOperatingSystemFactory_f_instance] = jt1;
+        jcb_JcOperatingSystemFactory();
+        if jxp {
+            jcf_JcOperatingSystemFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -74,6 +90,10 @@ i_JcOperatingSystemFactory_m_jinit__JcOperatingSystemFactory_0 :: (jthis: JV) ->
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
@@ -91,6 +111,8 @@ i_JcOperatingSystemFactory_m_jm__getOperatingSystemInstance_0 :: (jthis: JV) -> 
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcCommonStrings_m_jm__getInstance_0();
     if jxp return JNULL;
     v_l__commonStrings = jt1;

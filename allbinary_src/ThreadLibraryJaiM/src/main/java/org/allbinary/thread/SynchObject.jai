@@ -6,6 +6,7 @@ jsv_JcSynchObject: [1] JV;
 jsd_JcSynchObject :: () {
 }
 jci_JcSynchObject: bool;
+jcf_JcSynchObject: bool;
 jdc_JcSynchObject: *JDesc;
 jdesc_JcSynchObject :: () -> *JDesc {
     if jdc_JcSynchObject return jdc_JcSynchObject;
@@ -33,9 +34,22 @@ jdisp_JcSynchObject :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSynchObject :: () -> JV {
+    return JNULL;
+}
 s_JcSynchObject_m_jclinit_0 :: () -> JV {
+    if jcf_JcSynchObject {
+        jr_init_failed(jdesc_JcSynchObject());
+        return JNULL;
+    }
     if !jci_JcSynchObject {
         jci_JcSynchObject = true;
+        jcb_JcSynchObject();
+        if jxp {
+            jcf_JcSynchObject = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcPostGameCommandFactory :: () {
     jsv_JcPostGameCommandFactory[0] = JNULL;
 }
 jci_JcPostGameCommandFactory: bool;
+jcf_JcPostGameCommandFactory: bool;
 jdc_JcPostGameCommandFactory: *JDesc;
 jdesc_JcPostGameCommandFactory :: () -> *JDesc {
     if jdc_JcPostGameCommandFactory return jdc_JcPostGameCommandFactory;
@@ -38,13 +39,26 @@ jdisp_JcPostGameCommandFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPostGameCommandFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPostGameCommandFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPostGameCommandFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPostGameCommandFactory[X_JcPostGameCommandFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPostGameCommandFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPostGameCommandFactory {
+        jr_init_failed(jdesc_JcPostGameCommandFactory());
+        return JNULL;
+    }
     if !jci_JcPostGameCommandFactory {
         jci_JcPostGameCommandFactory = true;
-        jt1 = s_JcPostGameCommandFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPostGameCommandFactory[X_JcPostGameCommandFactory_f_instance] = jt1;
+        jcb_JcPostGameCommandFactory();
+        if jxp {
+            jcf_JcPostGameCommandFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

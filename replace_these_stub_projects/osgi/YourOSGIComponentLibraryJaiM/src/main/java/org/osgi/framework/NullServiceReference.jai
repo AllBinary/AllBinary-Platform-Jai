@@ -9,6 +9,7 @@ jsv_JcNullServiceReference: [1] JV;
 jsd_JcNullServiceReference :: () {
 }
 jci_JcNullServiceReference: bool;
+jcf_JcNullServiceReference: bool;
 jdc_JcNullServiceReference: *JDesc;
 jdesc_JcNullServiceReference :: () -> *JDesc {
     if jdc_JcNullServiceReference return jdc_JcNullServiceReference;
@@ -42,9 +43,22 @@ jdisp_JcNullServiceReference :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNullServiceReference :: () -> JV {
+    return JNULL;
+}
 s_JcNullServiceReference_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullServiceReference {
+        jr_init_failed(jdesc_JcNullServiceReference());
+        return JNULL;
+    }
     if !jci_JcNullServiceReference {
         jci_JcNullServiceReference = true;
+        jcb_JcNullServiceReference();
+        if jxp {
+            jcf_JcNullServiceReference = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

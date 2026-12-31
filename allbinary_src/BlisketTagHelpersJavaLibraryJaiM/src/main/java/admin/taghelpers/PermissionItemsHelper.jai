@@ -12,6 +12,7 @@ jsv_JcPermissionItemsHelper: [1] JV;
 jsd_JcPermissionItemsHelper :: () {
 }
 jci_JcPermissionItemsHelper: bool;
+jcf_JcPermissionItemsHelper: bool;
 jdc_JcPermissionItemsHelper: *JDesc;
 jdesc_JcPermissionItemsHelper :: () -> *JDesc {
     if jdc_JcPermissionItemsHelper return jdc_JcPermissionItemsHelper;
@@ -46,12 +47,25 @@ jdisp_JcPermissionItemsHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPermissionItemsHelper_m_jclinit_0 :: () -> JV {
+jcb_JcPermissionItemsHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPermissionItemsHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcPermissionItemsHelper {
+        jr_init_failed(jdesc_JcPermissionItemsHelper());
+        return JNULL;
+    }
     if !jci_JcPermissionItemsHelper {
         jci_JcPermissionItemsHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPermissionItemsHelper();
+        if jxp {
+            jcf_JcPermissionItemsHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

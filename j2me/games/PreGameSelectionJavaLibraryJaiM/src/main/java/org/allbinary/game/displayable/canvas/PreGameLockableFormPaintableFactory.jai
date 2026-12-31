@@ -8,6 +8,7 @@ jsv_JcPreGameLockableFormPaintableFactory: [1] JV;
 jsd_JcPreGameLockableFormPaintableFactory :: () {
 }
 jci_JcPreGameLockableFormPaintableFactory: bool;
+jcf_JcPreGameLockableFormPaintableFactory: bool;
 jdc_JcPreGameLockableFormPaintableFactory: *JDesc;
 jdesc_JcPreGameLockableFormPaintableFactory :: () -> *JDesc {
     if jdc_JcPreGameLockableFormPaintableFactory return jdc_JcPreGameLockableFormPaintableFactory;
@@ -35,12 +36,25 @@ jdisp_JcPreGameLockableFormPaintableFactory :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
-s_JcPreGameLockableFormPaintableFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPreGameLockableFormPaintableFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcItemPaintableFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPreGameLockableFormPaintableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreGameLockableFormPaintableFactory {
+        jr_init_failed(jdesc_JcPreGameLockableFormPaintableFactory());
+        return JNULL;
+    }
     if !jci_JcPreGameLockableFormPaintableFactory {
         jci_JcPreGameLockableFormPaintableFactory = true;
-        jt1 = s_JcItemPaintableFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPreGameLockableFormPaintableFactory();
+        if jxp {
+            jcf_JcPreGameLockableFormPaintableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

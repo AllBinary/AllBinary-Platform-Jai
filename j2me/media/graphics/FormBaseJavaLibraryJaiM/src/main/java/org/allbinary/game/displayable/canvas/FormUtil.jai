@@ -9,6 +9,7 @@ jsd_JcFormUtil :: () {
     jsv_JcFormUtil[0] = JNULL;
 }
 jci_JcFormUtil: bool;
+jcf_JcFormUtil: bool;
 jdc_JcFormUtil: *JDesc;
 jdesc_JcFormUtil :: () -> *JDesc {
     if jdc_JcFormUtil return jdc_JcFormUtil;
@@ -38,13 +39,26 @@ jdisp_JcFormUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFormUtil_m_jclinit_0 :: () -> JV {
+jcb_JcFormUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFormUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFormUtil[X_JcFormUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFormUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcFormUtil {
+        jr_init_failed(jdesc_JcFormUtil());
+        return JNULL;
+    }
     if !jci_JcFormUtil {
         jci_JcFormUtil = true;
-        jt1 = s_JcFormUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFormUtil[X_JcFormUtil_f_instance] = jt1;
+        jcb_JcFormUtil();
+        if jxp {
+            jcf_JcFormUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

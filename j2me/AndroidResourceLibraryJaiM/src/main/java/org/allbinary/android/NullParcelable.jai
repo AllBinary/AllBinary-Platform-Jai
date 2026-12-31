@@ -10,6 +10,7 @@ jsd_JcNullParcelable :: () {
     jsv_JcNullParcelable[0] = JNULL;
 }
 jci_JcNullParcelable: bool;
+jcf_JcNullParcelable: bool;
 jdc_JcNullParcelable: *JDesc;
 jdesc_JcNullParcelable :: () -> *JDesc {
     if jdc_JcNullParcelable return jdc_JcNullParcelable;
@@ -42,13 +43,26 @@ jdisp_JcNullParcelable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullParcelable_m_jclinit_0 :: () -> JV {
+jcb_JcNullParcelable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullParcelable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullParcelable[X_JcNullParcelable_f_NULL__PARCELABLE] = jt1;
+    return JNULL;
+}
+s_JcNullParcelable_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullParcelable {
+        jr_init_failed(jdesc_JcNullParcelable());
+        return JNULL;
+    }
     if !jci_JcNullParcelable {
         jci_JcNullParcelable = true;
-        jt1 = s_JcNullParcelable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullParcelable[X_JcNullParcelable_f_NULL__PARCELABLE] = jt1;
+        jcb_JcNullParcelable();
+        if jxp {
+            jcf_JcNullParcelable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

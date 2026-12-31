@@ -8,6 +8,7 @@ jsd_JcRemoteHighScoresSubmissionProcessorFactory :: () {
     jsv_JcRemoteHighScoresSubmissionProcessorFactory[0] = JNULL;
 }
 jci_JcRemoteHighScoresSubmissionProcessorFactory: bool;
+jcf_JcRemoteHighScoresSubmissionProcessorFactory: bool;
 jdc_JcRemoteHighScoresSubmissionProcessorFactory: *JDesc;
 jdesc_JcRemoteHighScoresSubmissionProcessorFactory :: () -> *JDesc {
     if jdc_JcRemoteHighScoresSubmissionProcessorFactory return jdc_JcRemoteHighScoresSubmissionProcessorFactory;
@@ -35,13 +36,26 @@ jdisp_JcRemoteHighScoresSubmissionProcessorFactory :: (s: s32, jthis: JV, a: [] 
     }
     return jr_no_method(jthis, s);
 }
-s_JcRemoteHighScoresSubmissionProcessorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcRemoteHighScoresSubmissionProcessorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRemoteHighScoresSubmissionProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRemoteHighScoresSubmissionProcessorFactory[X_JcRemoteHighScoresSubmissionProcessorFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcRemoteHighScoresSubmissionProcessorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRemoteHighScoresSubmissionProcessorFactory {
+        jr_init_failed(jdesc_JcRemoteHighScoresSubmissionProcessorFactory());
+        return JNULL;
+    }
     if !jci_JcRemoteHighScoresSubmissionProcessorFactory {
         jci_JcRemoteHighScoresSubmissionProcessorFactory = true;
-        jt1 = s_JcRemoteHighScoresSubmissionProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRemoteHighScoresSubmissionProcessorFactory[X_JcRemoteHighScoresSubmissionProcessorFactory_f_SINGLETON] = jt1;
+        jcb_JcRemoteHighScoresSubmissionProcessorFactory();
+        if jxp {
+            jcf_JcRemoteHighScoresSubmissionProcessorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

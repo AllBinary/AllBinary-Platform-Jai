@@ -12,6 +12,7 @@ jsd_JcShaderStrings :: () {
     jsv_JcShaderStrings[0] = JNULL;
 }
 jci_JcShaderStrings: bool;
+jcf_JcShaderStrings: bool;
 jdc_JcShaderStrings: *JDesc;
 jdesc_JcShaderStrings :: () -> *JDesc {
     if jdc_JcShaderStrings return jdc_JcShaderStrings;
@@ -43,13 +44,26 @@ jdisp_JcShaderStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShaderStrings_m_jclinit_0 :: () -> JV {
+jcb_JcShaderStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShaderStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcShaderStrings[X_JcShaderStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcShaderStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcShaderStrings {
+        jr_init_failed(jdesc_JcShaderStrings());
+        return JNULL;
+    }
     if !jci_JcShaderStrings {
         jci_JcShaderStrings = true;
-        jt1 = s_JcShaderStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcShaderStrings[X_JcShaderStrings_f_instance] = jt1;
+        jcb_JcShaderStrings();
+        if jxp {
+            jcf_JcShaderStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

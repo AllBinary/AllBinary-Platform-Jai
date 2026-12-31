@@ -12,6 +12,7 @@ jsv_JcCssElementValidation: [1] JV;
 jsd_JcCssElementValidation :: () {
 }
 jci_JcCssElementValidation: bool;
+jcf_JcCssElementValidation: bool;
 jdc_JcCssElementValidation: *JDesc;
 jdesc_JcCssElementValidation :: () -> *JDesc {
     if jdc_JcCssElementValidation return jdc_JcCssElementValidation;
@@ -51,12 +52,25 @@ jdisp_JcCssElementValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCssElementValidation_m_jclinit_0 :: () -> JV {
+jcb_JcCssElementValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCssElementView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCssElementValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcCssElementValidation {
+        jr_init_failed(jdesc_JcCssElementValidation());
+        return JNULL;
+    }
     if !jci_JcCssElementValidation {
         jci_JcCssElementValidation = true;
-        jt1 = s_JcCssElementView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCssElementValidation();
+        if jxp {
+            jcf_JcCssElementValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

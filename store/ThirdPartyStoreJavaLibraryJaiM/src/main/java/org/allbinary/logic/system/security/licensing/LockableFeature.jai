@@ -8,6 +8,7 @@ jsv_JcLockableFeature: [1] JV;
 jsd_JcLockableFeature :: () {
 }
 jci_JcLockableFeature: bool;
+jcf_JcLockableFeature: bool;
 jdc_JcLockableFeature: *JDesc;
 jdesc_JcLockableFeature :: () -> *JDesc {
     if jdc_JcLockableFeature return jdc_JcLockableFeature;
@@ -35,9 +36,22 @@ jdisp_JcLockableFeature :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLockableFeature :: () -> JV {
+    return JNULL;
+}
 s_JcLockableFeature_m_jclinit_0 :: () -> JV {
+    if jcf_JcLockableFeature {
+        jr_init_failed(jdesc_JcLockableFeature());
+        return JNULL;
+    }
     if !jci_JcLockableFeature {
         jci_JcLockableFeature = true;
+        jcb_JcLockableFeature();
+        if jxp {
+            jcf_JcLockableFeature = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

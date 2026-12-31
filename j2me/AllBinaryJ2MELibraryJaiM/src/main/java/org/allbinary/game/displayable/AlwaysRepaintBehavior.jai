@@ -11,6 +11,7 @@ jsd_JcAlwaysRepaintBehavior :: () {
     jsv_JcAlwaysRepaintBehavior[0] = JNULL;
 }
 jci_JcAlwaysRepaintBehavior: bool;
+jcf_JcAlwaysRepaintBehavior: bool;
 jdc_JcAlwaysRepaintBehavior: *JDesc;
 jdesc_JcAlwaysRepaintBehavior :: () -> *JDesc {
     if jdc_JcAlwaysRepaintBehavior return jdc_JcAlwaysRepaintBehavior;
@@ -43,15 +44,28 @@ jdisp_JcAlwaysRepaintBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAlwaysRepaintBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcAlwaysRepaintBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRepaintBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcAlwaysRepaintBehavior_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAlwaysRepaintBehavior[X_JcAlwaysRepaintBehavior_f_instanceC] = jt1;
+    return JNULL;
+}
+s_JcAlwaysRepaintBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcAlwaysRepaintBehavior {
+        jr_init_failed(jdesc_JcAlwaysRepaintBehavior());
+        return JNULL;
+    }
     if !jci_JcAlwaysRepaintBehavior {
         jci_JcAlwaysRepaintBehavior = true;
-        jt1 = s_JcRepaintBehavior_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcAlwaysRepaintBehavior_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAlwaysRepaintBehavior[X_JcAlwaysRepaintBehavior_f_instanceC] = jt1;
+        jcb_JcAlwaysRepaintBehavior();
+        if jxp {
+            jcf_JcAlwaysRepaintBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

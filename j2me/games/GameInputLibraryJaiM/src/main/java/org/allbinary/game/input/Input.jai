@@ -13,6 +13,7 @@ jsv_JcInput: [1] JV;
 jsd_JcInput :: () {
 }
 jci_JcInput: bool;
+jcf_JcInput: bool;
 jdc_JcInput: *JDesc;
 jdesc_JcInput :: () -> *JDesc {
     if jdc_JcInput return jdc_JcInput;
@@ -49,9 +50,22 @@ jdisp_JcInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInput :: () -> JV {
+    return JNULL;
+}
 s_JcInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcInput {
+        jr_init_failed(jdesc_JcInput());
+        return JNULL;
+    }
     if !jci_JcInput {
         jci_JcInput = true;
+        jcb_JcInput();
+        if jxp {
+            jcf_JcInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

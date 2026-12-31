@@ -16,6 +16,7 @@ jsd_JcAbFileSystem :: () {
     jsv_JcAbFileSystem[0] = JNULL;
 }
 jci_JcAbFileSystem: bool;
+jcf_JcAbFileSystem: bool;
 jdc_JcAbFileSystem: *JDesc;
 jdesc_JcAbFileSystem :: () -> *JDesc {
     if jdc_JcAbFileSystem return jdc_JcAbFileSystem;
@@ -57,13 +58,26 @@ jdisp_JcAbFileSystem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbFileSystem_m_jclinit_0 :: () -> JV {
+jcb_JcAbFileSystem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbFileSystem_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbFileSystem[X_JcAbFileSystem_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAbFileSystem_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbFileSystem {
+        jr_init_failed(jdesc_JcAbFileSystem());
+        return JNULL;
+    }
     if !jci_JcAbFileSystem {
         jci_JcAbFileSystem = true;
-        jt1 = s_JcAbFileSystem_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbFileSystem[X_JcAbFileSystem_f_instance] = jt1;
+        jcb_JcAbFileSystem();
+        if jxp {
+            jcf_JcAbFileSystem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

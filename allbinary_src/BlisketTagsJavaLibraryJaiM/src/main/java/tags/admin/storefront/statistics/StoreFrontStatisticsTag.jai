@@ -7,6 +7,7 @@ jsv_JcStoreFrontStatisticsTag: [1] JV;
 jsd_JcStoreFrontStatisticsTag :: () {
 }
 jci_JcStoreFrontStatisticsTag: bool;
+jcf_JcStoreFrontStatisticsTag: bool;
 jdc_JcStoreFrontStatisticsTag: *JDesc;
 jdesc_JcStoreFrontStatisticsTag :: () -> *JDesc {
     if jdc_JcStoreFrontStatisticsTag return jdc_JcStoreFrontStatisticsTag;
@@ -36,12 +37,25 @@ jdisp_JcStoreFrontStatisticsTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontStatisticsTag_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontStatisticsTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreFrontStatisticsTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontStatisticsTag {
+        jr_init_failed(jdesc_JcStoreFrontStatisticsTag());
+        return JNULL;
+    }
     if !jci_JcStoreFrontStatisticsTag {
         jci_JcStoreFrontStatisticsTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreFrontStatisticsTag();
+        if jxp {
+            jcf_JcStoreFrontStatisticsTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

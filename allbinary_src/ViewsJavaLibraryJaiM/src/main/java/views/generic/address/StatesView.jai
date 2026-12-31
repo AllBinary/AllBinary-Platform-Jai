@@ -9,6 +9,7 @@ jsv_JcStatesView: [1] JV;
 jsd_JcStatesView :: () {
 }
 jci_JcStatesView: bool;
+jcf_JcStatesView: bool;
 jdc_JcStatesView: *JDesc;
 jdesc_JcStatesView :: () -> *JDesc {
     if jdc_JcStatesView return jdc_JcStatesView;
@@ -41,9 +42,22 @@ jdisp_JcStatesView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStatesView :: () -> JV {
+    return JNULL;
+}
 s_JcStatesView_m_jclinit_0 :: () -> JV {
+    if jcf_JcStatesView {
+        jr_init_failed(jdesc_JcStatesView());
+        return JNULL;
+    }
     if !jci_JcStatesView {
         jci_JcStatesView = true;
+        jcb_JcStatesView();
+        if jxp {
+            jcf_JcStatesView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

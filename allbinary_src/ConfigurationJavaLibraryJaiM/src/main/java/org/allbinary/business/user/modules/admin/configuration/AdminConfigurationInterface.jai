@@ -8,6 +8,7 @@ jsv_JcAdminConfigurationInterface: [1] JV;
 jsd_JcAdminConfigurationInterface :: () {
 }
 jci_JcAdminConfigurationInterface: bool;
+jcf_JcAdminConfigurationInterface: bool;
 jdc_JcAdminConfigurationInterface: *JDesc;
 jdesc_JcAdminConfigurationInterface :: () -> *JDesc {
     if jdc_JcAdminConfigurationInterface return jdc_JcAdminConfigurationInterface;
@@ -36,9 +37,22 @@ jdisp_JcAdminConfigurationInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdminConfigurationInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAdminConfigurationInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdminConfigurationInterface {
+        jr_init_failed(jdesc_JcAdminConfigurationInterface());
+        return JNULL;
+    }
     if !jci_JcAdminConfigurationInterface {
         jci_JcAdminConfigurationInterface = true;
+        jcb_JcAdminConfigurationInterface();
+        if jxp {
+            jcf_JcAdminConfigurationInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

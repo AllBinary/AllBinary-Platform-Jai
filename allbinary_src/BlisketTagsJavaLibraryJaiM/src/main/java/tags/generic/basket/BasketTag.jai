@@ -7,6 +7,7 @@ jsv_JcBasketTag: [1] JV;
 jsd_JcBasketTag :: () {
 }
 jci_JcBasketTag: bool;
+jcf_JcBasketTag: bool;
 jdc_JcBasketTag: *JDesc;
 jdesc_JcBasketTag :: () -> *JDesc {
     if jdc_JcBasketTag return jdc_JcBasketTag;
@@ -36,12 +37,25 @@ jdisp_JcBasketTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasketTag_m_jclinit_0 :: () -> JV {
+jcb_JcBasketTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasketTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasketTag {
+        jr_init_failed(jdesc_JcBasketTag());
+        return JNULL;
+    }
     if !jci_JcBasketTag {
         jci_JcBasketTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasketTag();
+        if jxp {
+            jcf_JcBasketTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

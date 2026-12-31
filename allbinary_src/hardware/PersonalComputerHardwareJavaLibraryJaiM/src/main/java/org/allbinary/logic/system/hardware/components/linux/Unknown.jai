@@ -9,6 +9,7 @@ jsv_JcUnknown: [1] JV;
 jsd_JcUnknown :: () {
 }
 jci_JcUnknown: bool;
+jcf_JcUnknown: bool;
 jdc_JcUnknown: *JDesc;
 jdesc_JcUnknown :: () -> *JDesc {
     if jdc_JcUnknown return jdc_JcUnknown;
@@ -39,9 +40,22 @@ jdisp_JcUnknown :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUnknown :: () -> JV {
+    return JNULL;
+}
 s_JcUnknown_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnknown {
+        jr_init_failed(jdesc_JcUnknown());
+        return JNULL;
+    }
     if !jci_JcUnknown {
         jci_JcUnknown = true;
+        jcb_JcUnknown();
+        if jxp {
+            jcf_JcUnknown = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

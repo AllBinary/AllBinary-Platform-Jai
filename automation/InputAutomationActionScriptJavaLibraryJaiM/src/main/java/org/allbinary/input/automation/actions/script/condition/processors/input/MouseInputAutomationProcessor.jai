@@ -6,6 +6,7 @@ jsv_JcMouseInputAutomationProcessor: [1] JV;
 jsd_JcMouseInputAutomationProcessor :: () {
 }
 jci_JcMouseInputAutomationProcessor: bool;
+jcf_JcMouseInputAutomationProcessor: bool;
 jdc_JcMouseInputAutomationProcessor: *JDesc;
 jdesc_JcMouseInputAutomationProcessor :: () -> *JDesc {
     if jdc_JcMouseInputAutomationProcessor return jdc_JcMouseInputAutomationProcessor;
@@ -33,9 +34,22 @@ jdisp_JcMouseInputAutomationProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMouseInputAutomationProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcMouseInputAutomationProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcMouseInputAutomationProcessor {
+        jr_init_failed(jdesc_JcMouseInputAutomationProcessor());
+        return JNULL;
+    }
     if !jci_JcMouseInputAutomationProcessor {
         jci_JcMouseInputAutomationProcessor = true;
+        jcb_JcMouseInputAutomationProcessor();
+        if jxp {
+            jcf_JcMouseInputAutomationProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

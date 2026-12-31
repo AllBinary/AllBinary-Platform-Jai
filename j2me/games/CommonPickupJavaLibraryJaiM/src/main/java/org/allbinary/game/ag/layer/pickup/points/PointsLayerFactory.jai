@@ -8,6 +8,7 @@ jsv_JcPointsLayerFactory: [1] JV;
 jsd_JcPointsLayerFactory :: () {
 }
 jci_JcPointsLayerFactory: bool;
+jcf_JcPointsLayerFactory: bool;
 jdc_JcPointsLayerFactory: *JDesc;
 jdesc_JcPointsLayerFactory :: () -> *JDesc {
     if jdc_JcPointsLayerFactory return jdc_JcPointsLayerFactory;
@@ -36,9 +37,22 @@ jdisp_JcPointsLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPointsLayerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcPointsLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPointsLayerFactory {
+        jr_init_failed(jdesc_JcPointsLayerFactory());
+        return JNULL;
+    }
     if !jci_JcPointsLayerFactory {
         jci_JcPointsLayerFactory = true;
+        jcb_JcPointsLayerFactory();
+        if jxp {
+            jcf_JcPointsLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

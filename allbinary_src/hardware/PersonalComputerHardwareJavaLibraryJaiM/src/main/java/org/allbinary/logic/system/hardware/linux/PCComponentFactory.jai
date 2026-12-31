@@ -12,6 +12,7 @@ jsd_JcPCComponentFactory :: () {
     jsv_JcPCComponentFactory[0] = JNULL;
 }
 jci_JcPCComponentFactory: bool;
+jcf_JcPCComponentFactory: bool;
 jdc_JcPCComponentFactory: *JDesc;
 jdesc_JcPCComponentFactory :: () -> *JDesc {
     if jdc_JcPCComponentFactory return jdc_JcPCComponentFactory;
@@ -45,13 +46,26 @@ jdisp_JcPCComponentFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPCComponentFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPCComponentFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPCComponentFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPCComponentFactory[X_JcPCComponentFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPCComponentFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPCComponentFactory {
+        jr_init_failed(jdesc_JcPCComponentFactory());
+        return JNULL;
+    }
     if !jci_JcPCComponentFactory {
         jci_JcPCComponentFactory = true;
-        jt1 = s_JcPCComponentFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPCComponentFactory[X_JcPCComponentFactory_f_instance] = jt1;
+        jcb_JcPCComponentFactory();
+        if jxp {
+            jcf_JcPCComponentFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

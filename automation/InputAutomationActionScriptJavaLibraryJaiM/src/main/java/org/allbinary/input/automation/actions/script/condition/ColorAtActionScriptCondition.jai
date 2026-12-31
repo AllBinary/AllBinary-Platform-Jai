@@ -23,6 +23,7 @@ jsd_JcColorAtActionScriptCondition :: () {
     jsv_JcColorAtActionScriptCondition[0] = JNULL;
 }
 jci_JcColorAtActionScriptCondition: bool;
+jcf_JcColorAtActionScriptCondition: bool;
 jdc_JcColorAtActionScriptCondition: *JDesc;
 jdesc_JcColorAtActionScriptCondition :: () -> *JDesc {
     if jdc_JcColorAtActionScriptCondition return jdc_JcColorAtActionScriptCondition;
@@ -77,13 +78,26 @@ jdisp_JcColorAtActionScriptCondition :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorAtActionScriptCondition_m_jclinit_0 :: () -> JV {
+jcb_JcColorAtActionScriptCondition :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcColorAtActionScriptCondition[X_JcColorAtActionScriptCondition_f_NAME] = jr_s("If Color At");
+    return JNULL;
+}
+s_JcColorAtActionScriptCondition_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorAtActionScriptCondition {
+        jr_init_failed(jdesc_JcColorAtActionScriptCondition());
+        return JNULL;
+    }
     if !jci_JcColorAtActionScriptCondition {
         jci_JcColorAtActionScriptCondition = true;
-        jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcColorAtActionScriptCondition[X_JcColorAtActionScriptCondition_f_NAME] = jr_s("If Color At");
+        jcb_JcColorAtActionScriptCondition();
+        if jxp {
+            jcf_JcColorAtActionScriptCondition = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcTrackingEventFactory: [1] JV;
 jsd_JcTrackingEventFactory :: () {
 }
 jci_JcTrackingEventFactory: bool;
+jcf_JcTrackingEventFactory: bool;
 jdc_JcTrackingEventFactory: *JDesc;
 jdesc_JcTrackingEventFactory :: () -> *JDesc {
     if jdc_JcTrackingEventFactory return jdc_JcTrackingEventFactory;
@@ -37,9 +38,22 @@ jdisp_JcTrackingEventFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTrackingEventFactory :: () -> JV {
+    return JNULL;
+}
 s_JcTrackingEventFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTrackingEventFactory {
+        jr_init_failed(jdesc_JcTrackingEventFactory());
+        return JNULL;
+    }
     if !jci_JcTrackingEventFactory {
         jci_JcTrackingEventFactory = true;
+        jcb_JcTrackingEventFactory();
+        if jxp {
+            jcf_JcTrackingEventFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcGraphicsFeature: [1] JV;
 jsd_JcGraphicsFeature :: () {
 }
 jci_JcGraphicsFeature: bool;
+jcf_JcGraphicsFeature: bool;
 jdc_JcGraphicsFeature: *JDesc;
 jdesc_JcGraphicsFeature :: () -> *JDesc {
     if jdc_JcGraphicsFeature return jdc_JcGraphicsFeature;
@@ -30,12 +31,25 @@ jdisp_JcGraphicsFeature :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGraphicsFeature_m_jclinit_0 :: () -> JV {
+jcb_JcGraphicsFeature :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFeature_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGraphicsFeature_m_jclinit_0 :: () -> JV {
+    if jcf_JcGraphicsFeature {
+        jr_init_failed(jdesc_JcGraphicsFeature());
+        return JNULL;
+    }
     if !jci_JcGraphicsFeature {
         jci_JcGraphicsFeature = true;
-        jt1 = s_JcFeature_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGraphicsFeature();
+        if jxp {
+            jcf_JcGraphicsFeature = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

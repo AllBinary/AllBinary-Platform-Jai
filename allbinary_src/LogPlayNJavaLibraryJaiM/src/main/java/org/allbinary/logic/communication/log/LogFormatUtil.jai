@@ -24,6 +24,7 @@ jsd_JcLogFormatUtil :: () {
     jsv_JcLogFormatUtil[0] = JNULL;
 }
 jci_JcLogFormatUtil: bool;
+jcf_JcLogFormatUtil: bool;
 jdc_JcLogFormatUtil: *JDesc;
 jdesc_JcLogFormatUtil :: () -> *JDesc {
     if jdc_JcLogFormatUtil return jdc_JcLogFormatUtil;
@@ -71,13 +72,26 @@ jdisp_JcLogFormatUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogFormatUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLogFormatUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLogFormatUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLogFormatUtil[X_JcLogFormatUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLogFormatUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogFormatUtil {
+        jr_init_failed(jdesc_JcLogFormatUtil());
+        return JNULL;
+    }
     if !jci_JcLogFormatUtil {
         jci_JcLogFormatUtil = true;
-        jt1 = s_JcLogFormatUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLogFormatUtil[X_JcLogFormatUtil_f_instance] = jt1;
+        jcb_JcLogFormatUtil();
+        if jxp {
+            jcf_JcLogFormatUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

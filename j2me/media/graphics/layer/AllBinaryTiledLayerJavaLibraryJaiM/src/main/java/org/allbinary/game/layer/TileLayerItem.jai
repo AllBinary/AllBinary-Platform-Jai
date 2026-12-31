@@ -17,6 +17,7 @@ jsv_JcTileLayerItem: [1] JV;
 jsd_JcTileLayerItem :: () {
 }
 jci_JcTileLayerItem: bool;
+jcf_JcTileLayerItem: bool;
 jdc_JcTileLayerItem: *JDesc;
 jdesc_JcTileLayerItem :: () -> *JDesc {
     if jdc_JcTileLayerItem return jdc_JcTileLayerItem;
@@ -63,12 +64,25 @@ jdisp_JcTileLayerItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTileLayerItem_m_jclinit_0 :: () -> JV {
+jcb_JcTileLayerItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABCustomItem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTileLayerItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcTileLayerItem {
+        jr_init_failed(jdesc_JcTileLayerItem());
+        return JNULL;
+    }
     if !jci_JcTileLayerItem {
         jci_JcTileLayerItem = true;
-        jt1 = s_JcABCustomItem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTileLayerItem();
+        if jxp {
+            jcf_JcTileLayerItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

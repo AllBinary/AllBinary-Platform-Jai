@@ -15,6 +15,7 @@ jsd_JcDropLayerFactory :: () {
     jsv_JcDropLayerFactory[0] = JNULL;
 }
 jci_JcDropLayerFactory: bool;
+jcf_JcDropLayerFactory: bool;
 jdc_JcDropLayerFactory: *JDesc;
 jdesc_JcDropLayerFactory :: () -> *JDesc {
     if jdc_JcDropLayerFactory return jdc_JcDropLayerFactory;
@@ -54,13 +55,26 @@ jdisp_JcDropLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDropLayerFactory_m_jclinit_0 :: () -> JV {
+jcb_JcDropLayerFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDropLayerFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDropLayerFactory[X_JcDropLayerFactory_f_DROP__LAYER__FACTORY] = jt1;
+    return JNULL;
+}
+s_JcDropLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcDropLayerFactory {
+        jr_init_failed(jdesc_JcDropLayerFactory());
+        return JNULL;
+    }
     if !jci_JcDropLayerFactory {
         jci_JcDropLayerFactory = true;
-        jt1 = s_JcDropLayerFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDropLayerFactory[X_JcDropLayerFactory_f_DROP__LAYER__FACTORY] = jt1;
+        jcb_JcDropLayerFactory();
+        if jxp {
+            jcf_JcDropLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

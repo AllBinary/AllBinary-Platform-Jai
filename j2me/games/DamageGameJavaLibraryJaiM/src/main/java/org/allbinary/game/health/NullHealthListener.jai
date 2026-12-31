@@ -9,6 +9,7 @@ jsd_JcNullHealthListener :: () {
     jsv_JcNullHealthListener[0] = JNULL;
 }
 jci_JcNullHealthListener: bool;
+jcf_JcNullHealthListener: bool;
 jdc_JcNullHealthListener: *JDesc;
 jdesc_JcNullHealthListener :: () -> *JDesc {
     if jdc_JcNullHealthListener return jdc_JcNullHealthListener;
@@ -39,13 +40,26 @@ jdisp_JcNullHealthListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullHealthListener_m_jclinit_0 :: () -> JV {
+jcb_JcNullHealthListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullHealthListener_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullHealthListener[X_JcNullHealthListener_f_NULL__HEALTH__LISTENER] = jt1;
+    return JNULL;
+}
+s_JcNullHealthListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullHealthListener {
+        jr_init_failed(jdesc_JcNullHealthListener());
+        return JNULL;
+    }
     if !jci_JcNullHealthListener {
         jci_JcNullHealthListener = true;
-        jt1 = s_JcNullHealthListener_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullHealthListener[X_JcNullHealthListener_f_NULL__HEALTH__LISTENER] = jt1;
+        jcb_JcNullHealthListener();
+        if jxp {
+            jcf_JcNullHealthListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

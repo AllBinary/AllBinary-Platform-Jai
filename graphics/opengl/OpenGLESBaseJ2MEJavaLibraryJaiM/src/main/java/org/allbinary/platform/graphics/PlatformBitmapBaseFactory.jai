@@ -9,6 +9,7 @@ jsd_JcPlatformBitmapBaseFactory :: () {
     jsv_JcPlatformBitmapBaseFactory[0] = JNULL;
 }
 jci_JcPlatformBitmapBaseFactory: bool;
+jcf_JcPlatformBitmapBaseFactory: bool;
 jdc_JcPlatformBitmapBaseFactory: *JDesc;
 jdesc_JcPlatformBitmapBaseFactory :: () -> *JDesc {
     if jdc_JcPlatformBitmapBaseFactory return jdc_JcPlatformBitmapBaseFactory;
@@ -38,13 +39,26 @@ jdisp_JcPlatformBitmapBaseFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlatformBitmapBaseFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPlatformBitmapBaseFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlatformBitmapBaseFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPlatformBitmapBaseFactory[X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY] = jt1;
+    return JNULL;
+}
+s_JcPlatformBitmapBaseFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlatformBitmapBaseFactory {
+        jr_init_failed(jdesc_JcPlatformBitmapBaseFactory());
+        return JNULL;
+    }
     if !jci_JcPlatformBitmapBaseFactory {
         jci_JcPlatformBitmapBaseFactory = true;
-        jt1 = s_JcPlatformBitmapBaseFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPlatformBitmapBaseFactory[X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY] = jt1;
+        jcb_JcPlatformBitmapBaseFactory();
+        if jxp {
+            jcf_JcPlatformBitmapBaseFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

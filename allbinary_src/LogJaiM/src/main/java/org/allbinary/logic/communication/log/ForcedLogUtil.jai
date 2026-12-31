@@ -6,6 +6,7 @@ jsv_JcForcedLogUtil: [1] JV;
 jsd_JcForcedLogUtil :: () {
 }
 jci_JcForcedLogUtil: bool;
+jcf_JcForcedLogUtil: bool;
 jdc_JcForcedLogUtil: *JDesc;
 jdesc_JcForcedLogUtil :: () -> *JDesc {
     if jdc_JcForcedLogUtil return jdc_JcForcedLogUtil;
@@ -33,9 +34,22 @@ jdisp_JcForcedLogUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcForcedLogUtil :: () -> JV {
+    return JNULL;
+}
 s_JcForcedLogUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcForcedLogUtil {
+        jr_init_failed(jdesc_JcForcedLogUtil());
+        return JNULL;
+    }
     if !jci_JcForcedLogUtil {
         jci_JcForcedLogUtil = true;
+        jcb_JcForcedLogUtil();
+        if jxp {
+            jcf_JcForcedLogUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

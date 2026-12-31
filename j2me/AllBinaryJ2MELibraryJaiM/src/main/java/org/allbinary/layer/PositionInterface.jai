@@ -6,6 +6,7 @@ jsv_JcPositionInterface: [1] JV;
 jsd_JcPositionInterface :: () {
 }
 jci_JcPositionInterface: bool;
+jcf_JcPositionInterface: bool;
 jdc_JcPositionInterface: *JDesc;
 jdesc_JcPositionInterface :: () -> *JDesc {
     if jdc_JcPositionInterface return jdc_JcPositionInterface;
@@ -30,9 +31,22 @@ jdisp_JcPositionInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPositionInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPositionInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPositionInterface {
+        jr_init_failed(jdesc_JcPositionInterface());
+        return JNULL;
+    }
     if !jci_JcPositionInterface {
         jci_JcPositionInterface = true;
+        jcb_JcPositionInterface();
+        if jxp {
+            jcf_JcPositionInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

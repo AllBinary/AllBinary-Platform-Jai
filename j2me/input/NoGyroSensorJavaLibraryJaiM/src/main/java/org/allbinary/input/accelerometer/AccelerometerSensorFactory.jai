@@ -8,6 +8,7 @@ jsd_JcAccelerometerSensorFactory :: () {
     jsv_JcAccelerometerSensorFactory[0] = JNULL;
 }
 jci_JcAccelerometerSensorFactory: bool;
+jcf_JcAccelerometerSensorFactory: bool;
 jdc_JcAccelerometerSensorFactory: *JDesc;
 jdesc_JcAccelerometerSensorFactory :: () -> *JDesc {
     if jdc_JcAccelerometerSensorFactory return jdc_JcAccelerometerSensorFactory;
@@ -35,14 +36,27 @@ jdisp_JcAccelerometerSensorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAccelerometerSensorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAccelerometerSensorFactory :: () -> JV {
     jt1: JV;
+    jss_JcAllBinaryOrientationSensor();
+    if jxp return JNULL;
+    jt1 = jsv_JcAllBinaryOrientationSensor[X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR];
+    jsv_JcAccelerometerSensorFactory[X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor] = jt1;
+    return JNULL;
+}
+s_JcAccelerometerSensorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAccelerometerSensorFactory {
+        jr_init_failed(jdesc_JcAccelerometerSensorFactory());
+        return JNULL;
+    }
     if !jci_JcAccelerometerSensorFactory {
         jci_JcAccelerometerSensorFactory = true;
-        jss_JcAllBinaryOrientationSensor();
-        if jxp return JNULL;
-        jt1 = jsv_JcAllBinaryOrientationSensor[X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR];
-        jsv_JcAccelerometerSensorFactory[X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor] = jt1;
+        jcb_JcAccelerometerSensorFactory();
+        if jxp {
+            jcf_JcAccelerometerSensorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

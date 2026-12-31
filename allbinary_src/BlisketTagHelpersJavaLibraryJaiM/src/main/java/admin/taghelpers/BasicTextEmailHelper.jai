@@ -10,6 +10,7 @@ jsv_JcBasicTextEmailHelper: [1] JV;
 jsd_JcBasicTextEmailHelper :: () {
 }
 jci_JcBasicTextEmailHelper: bool;
+jcf_JcBasicTextEmailHelper: bool;
 jdc_JcBasicTextEmailHelper: *JDesc;
 jdesc_JcBasicTextEmailHelper :: () -> *JDesc {
     if jdc_JcBasicTextEmailHelper return jdc_JcBasicTextEmailHelper;
@@ -39,12 +40,25 @@ jdisp_JcBasicTextEmailHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicTextEmailHelper_m_jclinit_0 :: () -> JV {
+jcb_JcBasicTextEmailHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelper_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicTextEmailHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTextEmailHelper {
+        jr_init_failed(jdesc_JcBasicTextEmailHelper());
+        return JNULL;
+    }
     if !jci_JcBasicTextEmailHelper {
         jci_JcBasicTextEmailHelper = true;
-        jt1 = s_JcTagHelper_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicTextEmailHelper();
+        if jxp {
+            jcf_JcBasicTextEmailHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

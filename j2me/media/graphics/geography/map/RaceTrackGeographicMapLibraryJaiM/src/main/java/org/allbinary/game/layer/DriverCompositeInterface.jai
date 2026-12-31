@@ -6,6 +6,7 @@ jsv_JcDriverCompositeInterface: [1] JV;
 jsd_JcDriverCompositeInterface :: () {
 }
 jci_JcDriverCompositeInterface: bool;
+jcf_JcDriverCompositeInterface: bool;
 jdc_JcDriverCompositeInterface: *JDesc;
 jdesc_JcDriverCompositeInterface :: () -> *JDesc {
     if jdc_JcDriverCompositeInterface return jdc_JcDriverCompositeInterface;
@@ -30,9 +31,22 @@ jdisp_JcDriverCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDriverCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDriverCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDriverCompositeInterface {
+        jr_init_failed(jdesc_JcDriverCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcDriverCompositeInterface {
         jci_JcDriverCompositeInterface = true;
+        jcb_JcDriverCompositeInterface();
+        if jxp {
+            jcf_JcDriverCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

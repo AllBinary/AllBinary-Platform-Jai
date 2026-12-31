@@ -22,6 +22,7 @@ jsv_JcImageArrayAnimation: [1] JV;
 jsd_JcImageArrayAnimation :: () {
 }
 jci_JcImageArrayAnimation: bool;
+jcf_JcImageArrayAnimation: bool;
 jdc_JcImageArrayAnimation: *JDesc;
 jdesc_JcImageArrayAnimation :: () -> *JDesc {
     if jdc_JcImageArrayAnimation return jdc_JcImageArrayAnimation;
@@ -74,12 +75,25 @@ jdisp_JcImageArrayAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageArrayAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcImageArrayAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcIndexedAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageArrayAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageArrayAnimation {
+        jr_init_failed(jdesc_JcImageArrayAnimation());
+        return JNULL;
+    }
     if !jci_JcImageArrayAnimation {
         jci_JcImageArrayAnimation = true;
-        jt1 = s_JcIndexedAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageArrayAnimation();
+        if jxp {
+            jcf_JcImageArrayAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -24,6 +24,7 @@ jsd_JcShippingMethodsData :: () {
     jsv_JcShippingMethodsData[8] = JNULL;
 }
 jci_JcShippingMethodsData: bool;
+jcf_JcShippingMethodsData: bool;
 jdc_JcShippingMethodsData: *JDesc;
 jdesc_JcShippingMethodsData :: () -> *JDesc {
     if jdc_JcShippingMethodsData return jdc_JcShippingMethodsData;
@@ -51,18 +52,31 @@ jdisp_JcShippingMethodsData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShippingMethodsData :: () -> JV {
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODSORDERSUMMARIES] = jr_s("SHIPPINGMETHODS_ORDERSUMMARIES");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODORDERSUMMARY] = jr_s("SHIPPINGMETHOD_ORDERSUMMARY");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODS] = jr_s("SHIPPINGMETHODS");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_NAME] = jr_s("SHIPPINGMETHODS_NAME");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGCOST] = jr_s("SHIPPINGMETHOD_SHIPPINGCOST");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TAXRATE] = jr_s("SHIPPINGMETHOD_TAXRATE");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SUBTOTAL] = jr_s("SHIPPINGMETHOD_SUBTOTAL");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TAX] = jr_s("SHIPPINGMETHOD_TAX");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TOTAL] = jr_s("SHIPPINGMETHOD_TOTAL");
+    return JNULL;
+}
 s_JcShippingMethodsData_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingMethodsData {
+        jr_init_failed(jdesc_JcShippingMethodsData());
+        return JNULL;
+    }
     if !jci_JcShippingMethodsData {
         jci_JcShippingMethodsData = true;
-        jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODSORDERSUMMARIES] = jr_s("SHIPPINGMETHODS_ORDERSUMMARIES");
-        jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODORDERSUMMARY] = jr_s("SHIPPINGMETHOD_ORDERSUMMARY");
-        jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODS] = jr_s("SHIPPINGMETHODS");
-        jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_NAME] = jr_s("SHIPPINGMETHODS_NAME");
-        jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGCOST] = jr_s("SHIPPINGMETHOD_SHIPPINGCOST");
-        jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TAXRATE] = jr_s("SHIPPINGMETHOD_TAXRATE");
-        jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SUBTOTAL] = jr_s("SHIPPINGMETHOD_SUBTOTAL");
-        jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TAX] = jr_s("SHIPPINGMETHOD_TAX");
-        jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TOTAL] = jr_s("SHIPPINGMETHOD_TOTAL");
+        jcb_JcShippingMethodsData();
+        if jxp {
+            jcf_JcShippingMethodsData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

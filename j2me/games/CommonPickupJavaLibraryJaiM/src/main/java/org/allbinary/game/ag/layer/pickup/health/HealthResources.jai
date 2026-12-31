@@ -9,6 +9,7 @@ jsd_JcHealthResources :: () {
     jsv_JcHealthResources[0] = JNULL;
 }
 jci_JcHealthResources: bool;
+jcf_JcHealthResources: bool;
 jdc_JcHealthResources: *JDesc;
 jdesc_JcHealthResources :: () -> *JDesc {
     if jdc_JcHealthResources return jdc_JcHealthResources;
@@ -37,13 +38,26 @@ jdisp_JcHealthResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHealthResources_m_jclinit_0 :: () -> JV {
+jcb_JcHealthResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHealthResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHealthResources[X_JcHealthResources_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcHealthResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealthResources {
+        jr_init_failed(jdesc_JcHealthResources());
+        return JNULL;
+    }
     if !jci_JcHealthResources {
         jci_JcHealthResources = true;
-        jt1 = s_JcHealthResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHealthResources[X_JcHealthResources_f_SINGLETON] = jt1;
+        jcb_JcHealthResources();
+        if jxp {
+            jcf_JcHealthResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

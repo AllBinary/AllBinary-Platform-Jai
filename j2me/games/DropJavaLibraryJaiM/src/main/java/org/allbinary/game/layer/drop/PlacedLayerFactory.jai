@@ -14,6 +14,7 @@ jsd_JcPlacedLayerFactory :: () {
     jsv_JcPlacedLayerFactory[0] = JNULL;
 }
 jci_JcPlacedLayerFactory: bool;
+jcf_JcPlacedLayerFactory: bool;
 jdc_JcPlacedLayerFactory: *JDesc;
 jdesc_JcPlacedLayerFactory :: () -> *JDesc {
     if jdc_JcPlacedLayerFactory return jdc_JcPlacedLayerFactory;
@@ -51,13 +52,26 @@ jdisp_JcPlacedLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlacedLayerFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPlacedLayerFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlacedLayerFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPlacedLayerFactory[X_JcPlacedLayerFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPlacedLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlacedLayerFactory {
+        jr_init_failed(jdesc_JcPlacedLayerFactory());
+        return JNULL;
+    }
     if !jci_JcPlacedLayerFactory {
         jci_JcPlacedLayerFactory = true;
-        jt1 = s_JcPlacedLayerFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPlacedLayerFactory[X_JcPlacedLayerFactory_f_instance] = jt1;
+        jcb_JcPlacedLayerFactory();
+        if jxp {
+            jcf_JcPlacedLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

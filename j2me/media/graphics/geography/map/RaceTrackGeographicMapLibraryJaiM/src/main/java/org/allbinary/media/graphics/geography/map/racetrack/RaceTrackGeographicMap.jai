@@ -9,6 +9,7 @@ jsv_JcRaceTrackGeographicMap: [1] JV;
 jsd_JcRaceTrackGeographicMap :: () {
 }
 jci_JcRaceTrackGeographicMap: bool;
+jcf_JcRaceTrackGeographicMap: bool;
 jdc_JcRaceTrackGeographicMap: *JDesc;
 jdesc_JcRaceTrackGeographicMap :: () -> *JDesc {
     if jdc_JcRaceTrackGeographicMap return jdc_JcRaceTrackGeographicMap;
@@ -38,12 +39,25 @@ jdisp_JcRaceTrackGeographicMap :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRaceTrackGeographicMap_m_jclinit_0 :: () -> JV {
+jcb_JcRaceTrackGeographicMap :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseRaceTrackGeographicMap_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRaceTrackGeographicMap_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackGeographicMap {
+        jr_init_failed(jdesc_JcRaceTrackGeographicMap());
+        return JNULL;
+    }
     if !jci_JcRaceTrackGeographicMap {
         jci_JcRaceTrackGeographicMap = true;
-        jt1 = s_JcBaseRaceTrackGeographicMap_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRaceTrackGeographicMap();
+        if jxp {
+            jcf_JcRaceTrackGeographicMap = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcTouchButtonResource: [1] JV;
 jsd_JcTouchButtonResource :: () {
 }
 jci_JcTouchButtonResource: bool;
+jcf_JcTouchButtonResource: bool;
 jdc_JcTouchButtonResource: *JDesc;
 jdesc_JcTouchButtonResource :: () -> *JDesc {
     if jdc_JcTouchButtonResource return jdc_JcTouchButtonResource;
@@ -34,9 +35,22 @@ jdisp_JcTouchButtonResource :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTouchButtonResource :: () -> JV {
+    return JNULL;
+}
 s_JcTouchButtonResource_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonResource {
+        jr_init_failed(jdesc_JcTouchButtonResource());
+        return JNULL;
+    }
     if !jci_JcTouchButtonResource {
         jci_JcTouchButtonResource = true;
+        jcb_JcTouchButtonResource();
+        if jxp {
+            jcf_JcTouchButtonResource = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

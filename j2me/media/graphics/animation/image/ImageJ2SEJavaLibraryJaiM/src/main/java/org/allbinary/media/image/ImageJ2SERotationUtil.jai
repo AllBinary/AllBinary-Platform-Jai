@@ -18,6 +18,7 @@ jsd_JcImageJ2SERotationUtil :: () {
     jsv_JcImageJ2SERotationUtil[0] = JNULL;
 }
 jci_JcImageJ2SERotationUtil: bool;
+jcf_JcImageJ2SERotationUtil: bool;
 jdc_JcImageJ2SERotationUtil: *JDesc;
 jdesc_JcImageJ2SERotationUtil :: () -> *JDesc {
     if jdc_JcImageJ2SERotationUtil return jdc_JcImageJ2SERotationUtil;
@@ -62,13 +63,26 @@ jdisp_JcImageJ2SERotationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageJ2SERotationUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImageJ2SERotationUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageJ2SERotationUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageJ2SERotationUtil[X_JcImageJ2SERotationUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImageJ2SERotationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageJ2SERotationUtil {
+        jr_init_failed(jdesc_JcImageJ2SERotationUtil());
+        return JNULL;
+    }
     if !jci_JcImageJ2SERotationUtil {
         jci_JcImageJ2SERotationUtil = true;
-        jt1 = s_JcImageJ2SERotationUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageJ2SERotationUtil[X_JcImageJ2SERotationUtil_f_instance] = jt1;
+        jcb_JcImageJ2SERotationUtil();
+        if jxp {
+            jcf_JcImageJ2SERotationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

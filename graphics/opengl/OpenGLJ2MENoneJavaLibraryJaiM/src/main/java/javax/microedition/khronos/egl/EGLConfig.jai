@@ -6,6 +6,7 @@ jsv_JcEGLConfig: [1] JV;
 jsd_JcEGLConfig :: () {
 }
 jci_JcEGLConfig: bool;
+jcf_JcEGLConfig: bool;
 jdc_JcEGLConfig: *JDesc;
 jdesc_JcEGLConfig :: () -> *JDesc {
     if jdc_JcEGLConfig return jdc_JcEGLConfig;
@@ -33,9 +34,22 @@ jdisp_JcEGLConfig :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEGLConfig :: () -> JV {
+    return JNULL;
+}
 s_JcEGLConfig_m_jclinit_0 :: () -> JV {
+    if jcf_JcEGLConfig {
+        jr_init_failed(jdesc_JcEGLConfig());
+        return JNULL;
+    }
     if !jci_JcEGLConfig {
         jci_JcEGLConfig = true;
+        jcb_JcEGLConfig();
+        if jxp {
+            jcf_JcEGLConfig = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

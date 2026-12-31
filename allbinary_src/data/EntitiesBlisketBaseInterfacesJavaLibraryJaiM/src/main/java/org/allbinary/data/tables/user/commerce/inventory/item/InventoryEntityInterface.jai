@@ -11,6 +11,7 @@ jsv_JcInventoryEntityInterface: [1] JV;
 jsd_JcInventoryEntityInterface :: () {
 }
 jci_JcInventoryEntityInterface: bool;
+jcf_JcInventoryEntityInterface: bool;
 jdc_JcInventoryEntityInterface: *JDesc;
 jdesc_JcInventoryEntityInterface :: () -> *JDesc {
     if jdc_JcInventoryEntityInterface return jdc_JcInventoryEntityInterface;
@@ -46,9 +47,22 @@ jdisp_JcInventoryEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInventoryEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcInventoryEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryEntityInterface {
+        jr_init_failed(jdesc_JcInventoryEntityInterface());
+        return JNULL;
+    }
     if !jci_JcInventoryEntityInterface {
         jci_JcInventoryEntityInterface = true;
+        jcb_JcInventoryEntityInterface();
+        if jxp {
+            jcf_JcInventoryEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

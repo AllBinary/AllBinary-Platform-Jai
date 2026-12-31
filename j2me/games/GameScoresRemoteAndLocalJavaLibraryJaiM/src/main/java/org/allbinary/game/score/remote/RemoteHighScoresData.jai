@@ -14,6 +14,7 @@ jsd_JcRemoteHighScoresData :: () {
     jsv_JcRemoteHighScoresData[0] = JNULL;
 }
 jci_JcRemoteHighScoresData: bool;
+jcf_JcRemoteHighScoresData: bool;
 jdc_JcRemoteHighScoresData: *JDesc;
 jdesc_JcRemoteHighScoresData :: () -> *JDesc {
     if jdc_JcRemoteHighScoresData return jdc_JcRemoteHighScoresData;
@@ -47,13 +48,26 @@ jdisp_JcRemoteHighScoresData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRemoteHighScoresData_m_jclinit_0 :: () -> JV {
+jcb_JcRemoteHighScoresData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRemoteHighScoresData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRemoteHighScoresData[X_JcRemoteHighScoresData_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcRemoteHighScoresData_m_jclinit_0 :: () -> JV {
+    if jcf_JcRemoteHighScoresData {
+        jr_init_failed(jdesc_JcRemoteHighScoresData());
+        return JNULL;
+    }
     if !jci_JcRemoteHighScoresData {
         jci_JcRemoteHighScoresData = true;
-        jt1 = s_JcRemoteHighScoresData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRemoteHighScoresData[X_JcRemoteHighScoresData_f_SINGLETON] = jt1;
+        jcb_JcRemoteHighScoresData();
+        if jxp {
+            jcf_JcRemoteHighScoresData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcInventoryRequestHelperFactory: [1] JV;
 jsd_JcInventoryRequestHelperFactory :: () {
 }
 jci_JcInventoryRequestHelperFactory: bool;
+jcf_JcInventoryRequestHelperFactory: bool;
 jdc_JcInventoryRequestHelperFactory: *JDesc;
 jdesc_JcInventoryRequestHelperFactory :: () -> *JDesc {
     if jdc_JcInventoryRequestHelperFactory return jdc_JcInventoryRequestHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcInventoryRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventoryRequestHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcInventoryRequestHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInventoryRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryRequestHelperFactory {
+        jr_init_failed(jdesc_JcInventoryRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcInventoryRequestHelperFactory {
         jci_JcInventoryRequestHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInventoryRequestHelperFactory();
+        if jxp {
+            jcf_JcInventoryRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

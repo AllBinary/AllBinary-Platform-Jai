@@ -6,6 +6,7 @@ jsv_JcHtmlHiddenInput: [1] JV;
 jsd_JcHtmlHiddenInput :: () {
 }
 jci_JcHtmlHiddenInput: bool;
+jcf_JcHtmlHiddenInput: bool;
 jdc_JcHtmlHiddenInput: *JDesc;
 jdesc_JcHtmlHiddenInput :: () -> *JDesc {
     if jdc_JcHtmlHiddenInput return jdc_JcHtmlHiddenInput;
@@ -33,9 +34,22 @@ jdisp_JcHtmlHiddenInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHtmlHiddenInput :: () -> JV {
+    return JNULL;
+}
 s_JcHtmlHiddenInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlHiddenInput {
+        jr_init_failed(jdesc_JcHtmlHiddenInput());
+        return JNULL;
+    }
     if !jci_JcHtmlHiddenInput {
         jci_JcHtmlHiddenInput = true;
+        jcb_JcHtmlHiddenInput();
+        if jxp {
+            jcf_JcHtmlHiddenInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

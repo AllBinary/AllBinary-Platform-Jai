@@ -6,6 +6,7 @@ jsv_JcDisplayChangeEvent: [1] JV;
 jsd_JcDisplayChangeEvent :: () {
 }
 jci_JcDisplayChangeEvent: bool;
+jcf_JcDisplayChangeEvent: bool;
 jdc_JcDisplayChangeEvent: *JDesc;
 jdesc_JcDisplayChangeEvent :: () -> *JDesc {
     if jdc_JcDisplayChangeEvent return jdc_JcDisplayChangeEvent;
@@ -30,12 +31,25 @@ jdisp_JcDisplayChangeEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDisplayChangeEvent_m_jclinit_0 :: () -> JV {
+jcb_JcDisplayChangeEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDisplayChangeEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcDisplayChangeEvent {
+        jr_init_failed(jdesc_JcDisplayChangeEvent());
+        return JNULL;
+    }
     if !jci_JcDisplayChangeEvent {
         jci_JcDisplayChangeEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDisplayChangeEvent();
+        if jxp {
+            jcf_JcDisplayChangeEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

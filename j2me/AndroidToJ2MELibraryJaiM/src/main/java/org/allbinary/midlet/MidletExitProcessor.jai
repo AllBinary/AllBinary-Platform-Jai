@@ -8,6 +8,7 @@ jsv_JcMidletExitProcessor: [1] JV;
 jsd_JcMidletExitProcessor :: () {
 }
 jci_JcMidletExitProcessor: bool;
+jcf_JcMidletExitProcessor: bool;
 jdc_JcMidletExitProcessor: *JDesc;
 jdesc_JcMidletExitProcessor :: () -> *JDesc {
     if jdc_JcMidletExitProcessor return jdc_JcMidletExitProcessor;
@@ -35,12 +36,25 @@ jdisp_JcMidletExitProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMidletExitProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcMidletExitProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMidletExitProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcMidletExitProcessor {
+        jr_init_failed(jdesc_JcMidletExitProcessor());
+        return JNULL;
+    }
     if !jci_JcMidletExitProcessor {
         jci_JcMidletExitProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMidletExitProcessor();
+        if jxp {
+            jcf_JcMidletExitProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

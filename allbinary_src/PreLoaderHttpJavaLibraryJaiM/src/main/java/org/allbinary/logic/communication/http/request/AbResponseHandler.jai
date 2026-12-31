@@ -7,6 +7,7 @@ jsv_JcAbResponseHandler: [1] JV;
 jsd_JcAbResponseHandler :: () {
 }
 jci_JcAbResponseHandler: bool;
+jcf_JcAbResponseHandler: bool;
 jdc_JcAbResponseHandler: *JDesc;
 jdesc_JcAbResponseHandler :: () -> *JDesc {
     if jdc_JcAbResponseHandler return jdc_JcAbResponseHandler;
@@ -35,9 +36,22 @@ jdisp_JcAbResponseHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbResponseHandler :: () -> JV {
+    return JNULL;
+}
 s_JcAbResponseHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbResponseHandler {
+        jr_init_failed(jdesc_JcAbResponseHandler());
+        return JNULL;
+    }
     if !jci_JcAbResponseHandler {
         jci_JcAbResponseHandler = true;
+        jcb_JcAbResponseHandler();
+        if jxp {
+            jcf_JcAbResponseHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

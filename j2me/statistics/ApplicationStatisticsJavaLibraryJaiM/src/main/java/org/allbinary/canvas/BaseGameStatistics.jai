@@ -31,6 +31,7 @@ jsv_JcBaseGameStatistics: [1] JV;
 jsd_JcBaseGameStatistics :: () {
 }
 jci_JcBaseGameStatistics: bool;
+jcf_JcBaseGameStatistics: bool;
 jdc_JcBaseGameStatistics: *JDesc;
 jdesc_JcBaseGameStatistics :: () -> *JDesc {
     if jdc_JcBaseGameStatistics return jdc_JcBaseGameStatistics;
@@ -94,9 +95,22 @@ jdisp_JcBaseGameStatistics :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseGameStatistics :: () -> JV {
+    return JNULL;
+}
 s_JcBaseGameStatistics_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseGameStatistics {
+        jr_init_failed(jdesc_JcBaseGameStatistics());
+        return JNULL;
+    }
     if !jci_JcBaseGameStatistics {
         jci_JcBaseGameStatistics = true;
+        jcb_JcBaseGameStatistics();
+        if jxp {
+            jcf_JcBaseGameStatistics = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

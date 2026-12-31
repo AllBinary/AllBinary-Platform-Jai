@@ -16,6 +16,7 @@ jsv_JcAdvertisementCampaignInternalEntity: [1] JV;
 jsd_JcAdvertisementCampaignInternalEntity :: () {
 }
 jci_JcAdvertisementCampaignInternalEntity: bool;
+jcf_JcAdvertisementCampaignInternalEntity: bool;
 jdc_JcAdvertisementCampaignInternalEntity: *JDesc;
 jdesc_JcAdvertisementCampaignInternalEntity :: () -> *JDesc {
     if jdc_JcAdvertisementCampaignInternalEntity return jdc_JcAdvertisementCampaignInternalEntity;
@@ -62,12 +63,25 @@ jdisp_JcAdvertisementCampaignInternalEntity :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdvertisementCampaignInternalEntity_m_jclinit_0 :: () -> JV {
+jcb_JcAdvertisementCampaignInternalEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdvertisementCampaignInternalEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementCampaignInternalEntity {
+        jr_init_failed(jdesc_JcAdvertisementCampaignInternalEntity());
+        return JNULL;
+    }
     if !jci_JcAdvertisementCampaignInternalEntity {
         jci_JcAdvertisementCampaignInternalEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdvertisementCampaignInternalEntity();
+        if jxp {
+            jcf_JcAdvertisementCampaignInternalEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

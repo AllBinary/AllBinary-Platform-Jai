@@ -8,6 +8,7 @@ jsv_JcHorizontalItemIndexDx: [1] JV;
 jsd_JcHorizontalItemIndexDx :: () {
 }
 jci_JcHorizontalItemIndexDx: bool;
+jcf_JcHorizontalItemIndexDx: bool;
 jdc_JcHorizontalItemIndexDx: *JDesc;
 jdesc_JcHorizontalItemIndexDx :: () -> *JDesc {
     if jdc_JcHorizontalItemIndexDx return jdc_JcHorizontalItemIndexDx;
@@ -35,12 +36,25 @@ jdisp_JcHorizontalItemIndexDx :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHorizontalItemIndexDx_m_jclinit_0 :: () -> JV {
+jcb_JcHorizontalItemIndexDx :: () -> JV {
     jt1: JV;
+    jt1 = s_JcItemIndexDx_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHorizontalItemIndexDx_m_jclinit_0 :: () -> JV {
+    if jcf_JcHorizontalItemIndexDx {
+        jr_init_failed(jdesc_JcHorizontalItemIndexDx());
+        return JNULL;
+    }
     if !jci_JcHorizontalItemIndexDx {
         jci_JcHorizontalItemIndexDx = true;
-        jt1 = s_JcItemIndexDx_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHorizontalItemIndexDx();
+        if jxp {
+            jcf_JcHorizontalItemIndexDx = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

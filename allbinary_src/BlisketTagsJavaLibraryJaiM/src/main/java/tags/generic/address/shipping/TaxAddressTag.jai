@@ -7,6 +7,7 @@ jsv_JcTaxAddressTag: [1] JV;
 jsd_JcTaxAddressTag :: () {
 }
 jci_JcTaxAddressTag: bool;
+jcf_JcTaxAddressTag: bool;
 jdc_JcTaxAddressTag: *JDesc;
 jdesc_JcTaxAddressTag :: () -> *JDesc {
     if jdc_JcTaxAddressTag return jdc_JcTaxAddressTag;
@@ -36,12 +37,25 @@ jdisp_JcTaxAddressTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTaxAddressTag_m_jclinit_0 :: () -> JV {
+jcb_JcTaxAddressTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTaxAddressTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcTaxAddressTag {
+        jr_init_failed(jdesc_JcTaxAddressTag());
+        return JNULL;
+    }
     if !jci_JcTaxAddressTag {
         jci_JcTaxAddressTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTaxAddressTag();
+        if jxp {
+            jcf_JcTaxAddressTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

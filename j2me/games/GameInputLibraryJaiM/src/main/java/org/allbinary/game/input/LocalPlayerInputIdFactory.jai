@@ -22,6 +22,7 @@ jsd_JcLocalPlayerInputIdFactory :: () {
     jsv_JcLocalPlayerInputIdFactory[0] = JNULL;
 }
 jci_JcLocalPlayerInputIdFactory: bool;
+jcf_JcLocalPlayerInputIdFactory: bool;
 jdc_JcLocalPlayerInputIdFactory: *JDesc;
 jdesc_JcLocalPlayerInputIdFactory :: () -> *JDesc {
     if jdc_JcLocalPlayerInputIdFactory return jdc_JcLocalPlayerInputIdFactory;
@@ -70,13 +71,26 @@ jdisp_JcLocalPlayerInputIdFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLocalPlayerInputIdFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLocalPlayerInputIdFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLocalPlayerInputIdFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLocalPlayerInputIdFactory[X_JcLocalPlayerInputIdFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLocalPlayerInputIdFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLocalPlayerInputIdFactory {
+        jr_init_failed(jdesc_JcLocalPlayerInputIdFactory());
+        return JNULL;
+    }
     if !jci_JcLocalPlayerInputIdFactory {
         jci_JcLocalPlayerInputIdFactory = true;
-        jt1 = s_JcLocalPlayerInputIdFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLocalPlayerInputIdFactory[X_JcLocalPlayerInputIdFactory_f_instance] = jt1;
+        jcb_JcLocalPlayerInputIdFactory();
+        if jxp {
+            jcf_JcLocalPlayerInputIdFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

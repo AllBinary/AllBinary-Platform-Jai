@@ -11,6 +11,7 @@ jsv_JcOrderItemsTag: [1] JV;
 jsd_JcOrderItemsTag :: () {
 }
 jci_JcOrderItemsTag: bool;
+jcf_JcOrderItemsTag: bool;
 jdc_JcOrderItemsTag: *JDesc;
 jdesc_JcOrderItemsTag :: () -> *JDesc {
     if jdc_JcOrderItemsTag return jdc_JcOrderItemsTag;
@@ -46,12 +47,25 @@ jdisp_JcOrderItemsTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderItemsTag_m_jclinit_0 :: () -> JV {
+jcb_JcOrderItemsTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderItemsTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderItemsTag {
+        jr_init_failed(jdesc_JcOrderItemsTag());
+        return JNULL;
+    }
     if !jci_JcOrderItemsTag {
         jci_JcOrderItemsTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOrderItemsTag();
+        if jxp {
+            jcf_JcOrderItemsTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

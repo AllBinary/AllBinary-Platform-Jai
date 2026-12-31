@@ -11,6 +11,7 @@ jsv_JcOnlyTouchButtonRecognizer: [1] JV;
 jsd_JcOnlyTouchButtonRecognizer :: () {
 }
 jci_JcOnlyTouchButtonRecognizer: bool;
+jcf_JcOnlyTouchButtonRecognizer: bool;
 jdc_JcOnlyTouchButtonRecognizer: *JDesc;
 jdesc_JcOnlyTouchButtonRecognizer :: () -> *JDesc {
     if jdc_JcOnlyTouchButtonRecognizer return jdc_JcOnlyTouchButtonRecognizer;
@@ -46,12 +47,25 @@ jdisp_JcOnlyTouchButtonRecognizer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOnlyTouchButtonRecognizer_m_jclinit_0 :: () -> JV {
+jcb_JcOnlyTouchButtonRecognizer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMotionRecognizer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOnlyTouchButtonRecognizer_m_jclinit_0 :: () -> JV {
+    if jcf_JcOnlyTouchButtonRecognizer {
+        jr_init_failed(jdesc_JcOnlyTouchButtonRecognizer());
+        return JNULL;
+    }
     if !jci_JcOnlyTouchButtonRecognizer {
         jci_JcOnlyTouchButtonRecognizer = true;
-        jt1 = s_JcMotionRecognizer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOnlyTouchButtonRecognizer();
+        if jxp {
+            jcf_JcOnlyTouchButtonRecognizer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

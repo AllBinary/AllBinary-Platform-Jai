@@ -15,6 +15,7 @@ jsd_JcInventorySearchUtil :: () {
     jsv_JcInventorySearchUtil[0] = JNULL;
 }
 jci_JcInventorySearchUtil: bool;
+jcf_JcInventorySearchUtil: bool;
 jdc_JcInventorySearchUtil: *JDesc;
 jdesc_JcInventorySearchUtil :: () -> *JDesc {
     if jdc_JcInventorySearchUtil return jdc_JcInventorySearchUtil;
@@ -52,13 +53,26 @@ jdisp_JcInventorySearchUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventorySearchUtil_m_jclinit_0 :: () -> JV {
+jcb_JcInventorySearchUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInventorySearchUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInventorySearchUtil[X_JcInventorySearchUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcInventorySearchUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventorySearchUtil {
+        jr_init_failed(jdesc_JcInventorySearchUtil());
+        return JNULL;
+    }
     if !jci_JcInventorySearchUtil {
         jci_JcInventorySearchUtil = true;
-        jt1 = s_JcInventorySearchUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInventorySearchUtil[X_JcInventorySearchUtil_f_instance] = jt1;
+        jcb_JcInventorySearchUtil();
+        if jxp {
+            jcf_JcInventorySearchUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

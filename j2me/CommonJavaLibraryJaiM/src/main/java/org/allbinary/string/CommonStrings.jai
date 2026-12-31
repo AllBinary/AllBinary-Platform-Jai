@@ -60,6 +60,7 @@ jsd_JcCommonStrings :: () {
     jsv_JcCommonStrings[0] = JNULL;
 }
 jci_JcCommonStrings: bool;
+jcf_JcCommonStrings: bool;
 jdc_JcCommonStrings: *JDesc;
 jdesc_JcCommonStrings :: () -> *JDesc {
     if jdc_JcCommonStrings return jdc_JcCommonStrings;
@@ -139,13 +140,26 @@ jdisp_JcCommonStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommonStrings_m_jclinit_0 :: () -> JV {
+jcb_JcCommonStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommonStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCommonStrings[X_JcCommonStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCommonStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommonStrings {
+        jr_init_failed(jdesc_JcCommonStrings());
+        return JNULL;
+    }
     if !jci_JcCommonStrings {
         jci_JcCommonStrings = true;
-        jt1 = s_JcCommonStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCommonStrings[X_JcCommonStrings_f_instance] = jt1;
+        jcb_JcCommonStrings();
+        if jxp {
+            jcf_JcCommonStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

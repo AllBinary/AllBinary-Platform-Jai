@@ -13,12 +13,15 @@
 //@fld Q_f__softwareInformation
 //@fld Q_f__ascending
 //@fld Q_f__ASCENDING
-jsv_JcRemoteHighScores: [1] JV;
-X_JcRemoteHighScores_f_hashTable :: 0;
+jsv_JcRemoteHighScores: [2] JV;
+X_JcRemoteHighScores_f_CLASS__LOCK__OBJECT :: 0;
+X_JcRemoteHighScores_f_hashTable :: 1;
 jsd_JcRemoteHighScores :: () {
     jsv_JcRemoteHighScores[0] = JNULL;
+    jsv_JcRemoteHighScores[1] = JNULL;
 }
 jci_JcRemoteHighScores: bool;
+jcf_JcRemoteHighScores: bool;
 jdc_JcRemoteHighScores: *JDesc;
 jdesc_JcRemoteHighScores :: () -> *JDesc {
     if jdc_JcRemoteHighScores return jdc_JcRemoteHighScores;
@@ -59,17 +62,33 @@ jdisp_JcRemoteHighScores :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRemoteHighScores_m_jclinit_0 :: () -> JV {
+jcb_JcRemoteHighScores :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcHighScores_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRemoteHighScores[X_JcRemoteHighScores_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcRemoteHighScores[X_JcRemoteHighScores_f_hashTable] = jt2;
+    return JNULL;
+}
+s_JcRemoteHighScores_m_jclinit_0 :: () -> JV {
+    if jcf_JcRemoteHighScores {
+        jr_init_failed(jdesc_JcRemoteHighScores());
+        return JNULL;
+    }
     if !jci_JcRemoteHighScores {
         jci_JcRemoteHighScores = true;
-        jt1 = s_JcHighScores_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcRemoteHighScores[X_JcRemoteHighScores_f_hashTable] = jt2;
+        jcb_JcRemoteHighScores();
+        if jxp {
+            jcf_JcRemoteHighScores = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -140,6 +159,7 @@ s_JcRemoteHighScores_m_jm__getInstance_6 :: (a1: JV, a2: JV, a3: JV, a4: JV, a5:
     jt1: JV;
     s_JcRemoteHighScores_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcRemoteHighScores[X_JcRemoteHighScores_f_CLASS__LOCK__OBJECT];
     jt1 = s_JcRemoteHighScores_m_jm__getInstancePreload_7(v_l__abeClientInformation, v_l__softwareInformation, v_l__gameInfo, v_l__heading, v_l__columnTwoHeading, v_l__isAscending, jB(true));
     if jxp return JNULL;
     return jt1;
@@ -160,6 +180,7 @@ s_JcRemoteHighScores_m_jm__getInstancePreload_7 :: (a1: JV, a2: JV, a3: JV, a4: 
     jex1: JV;
     s_JcRemoteHighScores_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcRemoteHighScores[X_JcRemoteHighScores_f_CLASS__LOCK__OBJECT];
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     v_l__logUtil = jt1;

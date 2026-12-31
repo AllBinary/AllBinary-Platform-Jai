@@ -12,6 +12,7 @@ jsv_JcVectorExplosionAnimationFactory: [1] JV;
 jsd_JcVectorExplosionAnimationFactory :: () {
 }
 jci_JcVectorExplosionAnimationFactory: bool;
+jcf_JcVectorExplosionAnimationFactory: bool;
 jdc_JcVectorExplosionAnimationFactory: *JDesc;
 jdesc_JcVectorExplosionAnimationFactory :: () -> *JDesc {
     if jdc_JcVectorExplosionAnimationFactory return jdc_JcVectorExplosionAnimationFactory;
@@ -46,9 +47,22 @@ jdisp_JcVectorExplosionAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVectorExplosionAnimationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcVectorExplosionAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorExplosionAnimationFactory {
+        jr_init_failed(jdesc_JcVectorExplosionAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcVectorExplosionAnimationFactory {
         jci_JcVectorExplosionAnimationFactory = true;
+        jcb_JcVectorExplosionAnimationFactory();
+        if jxp {
+            jcf_JcVectorExplosionAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

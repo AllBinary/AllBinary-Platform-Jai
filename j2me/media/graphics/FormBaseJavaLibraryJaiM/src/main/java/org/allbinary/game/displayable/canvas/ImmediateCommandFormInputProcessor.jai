@@ -12,6 +12,7 @@ jsv_JcImmediateCommandFormInputProcessor: [1] JV;
 jsd_JcImmediateCommandFormInputProcessor :: () {
 }
 jci_JcImmediateCommandFormInputProcessor: bool;
+jcf_JcImmediateCommandFormInputProcessor: bool;
 jdc_JcImmediateCommandFormInputProcessor: *JDesc;
 jdesc_JcImmediateCommandFormInputProcessor :: () -> *JDesc {
     if jdc_JcImmediateCommandFormInputProcessor return jdc_JcImmediateCommandFormInputProcessor;
@@ -46,12 +47,25 @@ jdisp_JcImmediateCommandFormInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcImmediateCommandFormInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcImmediateCommandFormInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommandFormInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImmediateCommandFormInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcImmediateCommandFormInputProcessor {
+        jr_init_failed(jdesc_JcImmediateCommandFormInputProcessor());
+        return JNULL;
+    }
     if !jci_JcImmediateCommandFormInputProcessor {
         jci_JcImmediateCommandFormInputProcessor = true;
-        jt1 = s_JcCommandFormInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImmediateCommandFormInputProcessor();
+        if jxp {
+            jcf_JcImmediateCommandFormInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -91,6 +105,8 @@ i_JcImmediateCommandFormInputProcessor_m_jm__onPressGameKeyEvent_1 :: (jthis: JV
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcCommandFormInputProcessor(), Z_jm__onPressGameKeyEvent_1, JV.[v_l__gameKeyEvent]);
         if jxp break jty1;
@@ -140,6 +156,8 @@ i_JcImmediateCommandFormInputProcessor_m_jm__onDownGameKeyEvent_1 :: (jthis: JV,
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcCommandFormInputProcessor(), Z_jm__onDownGameKeyEvent_1, JV.[v_l__gameKeyEvent]);
         if jxp break jty1;
@@ -189,6 +207,8 @@ i_JcImmediateCommandFormInputProcessor_m_jm__onUpGameKeyEvent_1 :: (jthis: JV, a
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcCommandFormInputProcessor(), Z_jm__onUpGameKeyEvent_1, JV.[v_l__gameKeyEvent]);
         if jxp break jty1;

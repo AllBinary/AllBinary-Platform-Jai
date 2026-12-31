@@ -50,6 +50,7 @@ jsd_JcBasicViewData :: () {
     jsv_JcBasicViewData[0] = JNULL;
 }
 jci_JcBasicViewData: bool;
+jcf_JcBasicViewData: bool;
 jdc_JcBasicViewData: *JDesc;
 jdesc_JcBasicViewData :: () -> *JDesc {
     if jdc_JcBasicViewData return jdc_JcBasicViewData;
@@ -119,13 +120,26 @@ jdisp_JcBasicViewData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicViewData_m_jclinit_0 :: () -> JV {
+jcb_JcBasicViewData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicViewData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicViewData[X_JcBasicViewData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicViewData_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicViewData {
+        jr_init_failed(jdesc_JcBasicViewData());
+        return JNULL;
+    }
     if !jci_JcBasicViewData {
         jci_JcBasicViewData = true;
-        jt1 = s_JcBasicViewData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicViewData[X_JcBasicViewData_f_instance] = jt1;
+        jcb_JcBasicViewData();
+        if jxp {
+            jcf_JcBasicViewData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

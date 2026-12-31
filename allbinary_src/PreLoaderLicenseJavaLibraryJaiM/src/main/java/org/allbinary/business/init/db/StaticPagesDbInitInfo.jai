@@ -9,6 +9,7 @@ jsd_JcStaticPagesDbInitInfo :: () {
     jsv_JcStaticPagesDbInitInfo[0] = JNULL;
 }
 jci_JcStaticPagesDbInitInfo: bool;
+jcf_JcStaticPagesDbInitInfo: bool;
 jdc_JcStaticPagesDbInitInfo: *JDesc;
 jdesc_JcStaticPagesDbInitInfo :: () -> *JDesc {
     if jdc_JcStaticPagesDbInitInfo return jdc_JcStaticPagesDbInitInfo;
@@ -38,13 +39,26 @@ jdisp_JcStaticPagesDbInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStaticPagesDbInitInfo_m_jclinit_0 :: () -> JV {
+jcb_JcStaticPagesDbInitInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDbInitInfo_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcStaticPagesDbInitInfo[X_JcStaticPagesDbInitInfo_f_INITFILE] = jr_s("staticpagesbinitdata.dat");
+    return JNULL;
+}
+s_JcStaticPagesDbInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcStaticPagesDbInitInfo {
+        jr_init_failed(jdesc_JcStaticPagesDbInitInfo());
+        return JNULL;
+    }
     if !jci_JcStaticPagesDbInitInfo {
         jci_JcStaticPagesDbInitInfo = true;
-        jt1 = s_JcDbInitInfo_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcStaticPagesDbInitInfo[X_JcStaticPagesDbInitInfo_f_INITFILE] = jr_s("staticpagesbinitdata.dat");
+        jcb_JcStaticPagesDbInitInfo();
+        if jxp {
+            jcf_JcStaticPagesDbInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

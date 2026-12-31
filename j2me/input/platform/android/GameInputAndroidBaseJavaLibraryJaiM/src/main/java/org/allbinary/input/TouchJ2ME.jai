@@ -9,6 +9,7 @@ jsv_JcTouchJ2ME: [1] JV;
 jsd_JcTouchJ2ME :: () {
 }
 jci_JcTouchJ2ME: bool;
+jcf_JcTouchJ2ME: bool;
 jdc_JcTouchJ2ME: *JDesc;
 jdesc_JcTouchJ2ME :: () -> *JDesc {
     if jdc_JcTouchJ2ME return jdc_JcTouchJ2ME;
@@ -42,9 +43,22 @@ jdisp_JcTouchJ2ME :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTouchJ2ME :: () -> JV {
+    return JNULL;
+}
 s_JcTouchJ2ME_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchJ2ME {
+        jr_init_failed(jdesc_JcTouchJ2ME());
+        return JNULL;
+    }
     if !jci_JcTouchJ2ME {
         jci_JcTouchJ2ME = true;
+        jcb_JcTouchJ2ME();
+        if jxp {
+            jcf_JcTouchJ2ME = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

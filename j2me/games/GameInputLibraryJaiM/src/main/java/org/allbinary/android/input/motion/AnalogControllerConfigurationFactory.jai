@@ -14,6 +14,7 @@ jsd_JcAnalogControllerConfigurationFactory :: () {
     jsv_JcAnalogControllerConfigurationFactory[0] = JNULL;
 }
 jci_JcAnalogControllerConfigurationFactory: bool;
+jcf_JcAnalogControllerConfigurationFactory: bool;
 jdc_JcAnalogControllerConfigurationFactory: *JDesc;
 jdesc_JcAnalogControllerConfigurationFactory :: () -> *JDesc {
     if jdc_JcAnalogControllerConfigurationFactory return jdc_JcAnalogControllerConfigurationFactory;
@@ -49,13 +50,26 @@ jdisp_JcAnalogControllerConfigurationFactory :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcAnalogControllerConfigurationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAnalogControllerConfigurationFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnalogControllerConfigurationFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAnalogControllerConfigurationFactory[X_JcAnalogControllerConfigurationFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAnalogControllerConfigurationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnalogControllerConfigurationFactory {
+        jr_init_failed(jdesc_JcAnalogControllerConfigurationFactory());
+        return JNULL;
+    }
     if !jci_JcAnalogControllerConfigurationFactory {
         jci_JcAnalogControllerConfigurationFactory = true;
-        jt1 = s_JcAnalogControllerConfigurationFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAnalogControllerConfigurationFactory[X_JcAnalogControllerConfigurationFactory_f_instance] = jt1;
+        jcb_JcAnalogControllerConfigurationFactory();
+        if jxp {
+            jcf_JcAnalogControllerConfigurationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

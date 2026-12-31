@@ -31,6 +31,7 @@ jsv_JcScrollMapPlayerGameInput: [1] JV;
 jsd_JcScrollMapPlayerGameInput :: () {
 }
 jci_JcScrollMapPlayerGameInput: bool;
+jcf_JcScrollMapPlayerGameInput: bool;
 jdc_JcScrollMapPlayerGameInput: *JDesc;
 jdesc_JcScrollMapPlayerGameInput :: () -> *JDesc {
     if jdc_JcScrollMapPlayerGameInput return jdc_JcScrollMapPlayerGameInput;
@@ -97,12 +98,25 @@ jdisp_JcScrollMapPlayerGameInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollMapPlayerGameInput_m_jclinit_0 :: () -> JV {
+jcb_JcScrollMapPlayerGameInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerGameInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollMapPlayerGameInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollMapPlayerGameInput {
+        jr_init_failed(jdesc_JcScrollMapPlayerGameInput());
+        return JNULL;
+    }
     if !jci_JcScrollMapPlayerGameInput {
         jci_JcScrollMapPlayerGameInput = true;
-        jt1 = s_JcPlayerGameInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollMapPlayerGameInput();
+        if jxp {
+            jcf_JcScrollMapPlayerGameInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

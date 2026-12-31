@@ -36,6 +36,7 @@ jsv_JcGraphicItemInterface: [1] JV;
 jsd_JcGraphicItemInterface :: () {
 }
 jci_JcGraphicItemInterface: bool;
+jcf_JcGraphicItemInterface: bool;
 jdc_JcGraphicItemInterface: *JDesc;
 jdesc_JcGraphicItemInterface :: () -> *JDesc {
     if jdc_JcGraphicItemInterface return jdc_JcGraphicItemInterface;
@@ -120,9 +121,22 @@ jdisp_JcGraphicItemInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGraphicItemInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGraphicItemInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGraphicItemInterface {
+        jr_init_failed(jdesc_JcGraphicItemInterface());
+        return JNULL;
+    }
     if !jci_JcGraphicItemInterface {
         jci_JcGraphicItemInterface = true;
+        jcb_JcGraphicItemInterface();
+        if jxp {
+            jcf_JcGraphicItemInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

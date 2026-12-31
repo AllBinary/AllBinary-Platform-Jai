@@ -6,6 +6,7 @@ jsv_JcBufferedIOUtil: [1] JV;
 jsd_JcBufferedIOUtil :: () {
 }
 jci_JcBufferedIOUtil: bool;
+jcf_JcBufferedIOUtil: bool;
 jdc_JcBufferedIOUtil: *JDesc;
 jdesc_JcBufferedIOUtil :: () -> *JDesc {
     if jdc_JcBufferedIOUtil return jdc_JcBufferedIOUtil;
@@ -33,9 +34,22 @@ jdisp_JcBufferedIOUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBufferedIOUtil :: () -> JV {
+    return JNULL;
+}
 s_JcBufferedIOUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcBufferedIOUtil {
+        jr_init_failed(jdesc_JcBufferedIOUtil());
+        return JNULL;
+    }
     if !jci_JcBufferedIOUtil {
         jci_JcBufferedIOUtil = true;
+        jcb_JcBufferedIOUtil();
+        if jxp {
+            jcf_JcBufferedIOUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

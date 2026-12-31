@@ -32,6 +32,7 @@ jsv_JcSearchParams: [1] JV;
 jsd_JcSearchParams :: () {
 }
 jci_JcSearchParams: bool;
+jcf_JcSearchParams: bool;
 jdc_JcSearchParams: *JDesc;
 jdesc_JcSearchParams :: () -> *JDesc {
     if jdc_JcSearchParams return jdc_JcSearchParams;
@@ -102,9 +103,22 @@ jdisp_JcSearchParams :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSearchParams :: () -> JV {
+    return JNULL;
+}
 s_JcSearchParams_m_jclinit_0 :: () -> JV {
+    if jcf_JcSearchParams {
+        jr_init_failed(jdesc_JcSearchParams());
+        return JNULL;
+    }
     if !jci_JcSearchParams {
         jci_JcSearchParams = true;
+        jcb_JcSearchParams();
+        if jxp {
+            jcf_JcSearchParams = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

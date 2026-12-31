@@ -17,6 +17,7 @@ jsd_JcAllBinarySensor :: () {
     jsv_JcAllBinarySensor[1] = jI(0);
 }
 jci_JcAllBinarySensor: bool;
+jcf_JcAllBinarySensor: bool;
 jdc_JcAllBinarySensor: *JDesc;
 jdesc_JcAllBinarySensor :: () -> *JDesc {
     if jdc_JcAllBinarySensor return jdc_JcAllBinarySensor;
@@ -57,14 +58,27 @@ jdisp_JcAllBinarySensor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinarySensor_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinarySensor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinarySensor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAllBinarySensor[X_JcAllBinarySensor_f_NULL__ALLBINARY__SENSOR] = jt1;
+    jsv_JcAllBinarySensor[X_JcAllBinarySensor_f_max] = jI(100);
+    return JNULL;
+}
+s_JcAllBinarySensor_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinarySensor {
+        jr_init_failed(jdesc_JcAllBinarySensor());
+        return JNULL;
+    }
     if !jci_JcAllBinarySensor {
         jci_JcAllBinarySensor = true;
-        jt1 = s_JcAllBinarySensor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAllBinarySensor[X_JcAllBinarySensor_f_NULL__ALLBINARY__SENSOR] = jt1;
-        jsv_JcAllBinarySensor[X_JcAllBinarySensor_f_max] = jI(100);
+        jcb_JcAllBinarySensor();
+        if jxp {
+            jcf_JcAllBinarySensor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

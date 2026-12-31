@@ -6,6 +6,7 @@ jsv_JcHtmlAnchor: [1] JV;
 jsd_JcHtmlAnchor :: () {
 }
 jci_JcHtmlAnchor: bool;
+jcf_JcHtmlAnchor: bool;
 jdc_JcHtmlAnchor: *JDesc;
 jdesc_JcHtmlAnchor :: () -> *JDesc {
     if jdc_JcHtmlAnchor return jdc_JcHtmlAnchor;
@@ -33,9 +34,22 @@ jdisp_JcHtmlAnchor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHtmlAnchor :: () -> JV {
+    return JNULL;
+}
 s_JcHtmlAnchor_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlAnchor {
+        jr_init_failed(jdesc_JcHtmlAnchor());
+        return JNULL;
+    }
     if !jci_JcHtmlAnchor {
         jci_JcHtmlAnchor = true;
+        jcb_JcHtmlAnchor();
+        if jxp {
+            jcf_JcHtmlAnchor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcOrientationToGameKeyEvent: [1] JV;
 jsd_JcOrientationToGameKeyEvent :: () {
 }
 jci_JcOrientationToGameKeyEvent: bool;
+jcf_JcOrientationToGameKeyEvent: bool;
 jdc_JcOrientationToGameKeyEvent: *JDesc;
 jdesc_JcOrientationToGameKeyEvent :: () -> *JDesc {
     if jdc_JcOrientationToGameKeyEvent return jdc_JcOrientationToGameKeyEvent;
@@ -49,9 +50,22 @@ jdisp_JcOrientationToGameKeyEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrientationToGameKeyEvent :: () -> JV {
+    return JNULL;
+}
 s_JcOrientationToGameKeyEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrientationToGameKeyEvent {
+        jr_init_failed(jdesc_JcOrientationToGameKeyEvent());
+        return JNULL;
+    }
     if !jci_JcOrientationToGameKeyEvent {
         jci_JcOrientationToGameKeyEvent = true;
+        jcb_JcOrientationToGameKeyEvent();
+        if jxp {
+            jcf_JcOrientationToGameKeyEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

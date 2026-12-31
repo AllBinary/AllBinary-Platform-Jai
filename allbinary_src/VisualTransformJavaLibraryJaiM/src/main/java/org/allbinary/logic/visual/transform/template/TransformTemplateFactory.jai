@@ -10,6 +10,7 @@ jsd_JcTransformTemplateFactory :: () {
     jsv_JcTransformTemplateFactory[0] = JNULL;
 }
 jci_JcTransformTemplateFactory: bool;
+jcf_JcTransformTemplateFactory: bool;
 jdc_JcTransformTemplateFactory: *JDesc;
 jdesc_JcTransformTemplateFactory :: () -> *JDesc {
     if jdc_JcTransformTemplateFactory return jdc_JcTransformTemplateFactory;
@@ -40,13 +41,26 @@ jdisp_JcTransformTemplateFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformTemplateFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTransformTemplateFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformTemplateFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTransformTemplateFactory[X_JcTransformTemplateFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTransformTemplateFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformTemplateFactory {
+        jr_init_failed(jdesc_JcTransformTemplateFactory());
+        return JNULL;
+    }
     if !jci_JcTransformTemplateFactory {
         jci_JcTransformTemplateFactory = true;
-        jt1 = s_JcTransformTemplateFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTransformTemplateFactory[X_JcTransformTemplateFactory_f_instance] = jt1;
+        jcb_JcTransformTemplateFactory();
+        if jxp {
+            jcf_JcTransformTemplateFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

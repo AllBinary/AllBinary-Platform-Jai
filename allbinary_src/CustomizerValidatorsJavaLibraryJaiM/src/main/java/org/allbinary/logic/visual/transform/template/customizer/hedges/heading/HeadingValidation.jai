@@ -18,6 +18,7 @@ jsv_JcHeadingValidation: [1] JV;
 jsd_JcHeadingValidation :: () {
 }
 jci_JcHeadingValidation: bool;
+jcf_JcHeadingValidation: bool;
 jdc_JcHeadingValidation: *JDesc;
 jdesc_JcHeadingValidation :: () -> *JDesc {
     if jdc_JcHeadingValidation return jdc_JcHeadingValidation;
@@ -67,12 +68,25 @@ jdisp_JcHeadingValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHeadingValidation_m_jclinit_0 :: () -> JV {
+jcb_JcHeadingValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHeadingValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcHeadingValidation {
+        jr_init_failed(jdesc_JcHeadingValidation());
+        return JNULL;
+    }
     if !jci_JcHeadingValidation {
         jci_JcHeadingValidation = true;
-        jt1 = s_JcValidation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHeadingValidation();
+        if jxp {
+            jcf_JcHeadingValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

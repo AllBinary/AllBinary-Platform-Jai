@@ -9,6 +9,7 @@ jsd_JcAlphaProcessor :: () {
     jsv_JcAlphaProcessor[0] = JNULL;
 }
 jci_JcAlphaProcessor: bool;
+jcf_JcAlphaProcessor: bool;
 jdc_JcAlphaProcessor: *JDesc;
 jdesc_JcAlphaProcessor :: () -> *JDesc {
     if jdc_JcAlphaProcessor return jdc_JcAlphaProcessor;
@@ -38,15 +39,28 @@ jdisp_JcAlphaProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAlphaProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcAlphaProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAlphaBaseProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcAlphaProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAlphaProcessor[X_JcAlphaProcessor_f_instanceC] = jt1;
+    return JNULL;
+}
+s_JcAlphaProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcAlphaProcessor {
+        jr_init_failed(jdesc_JcAlphaProcessor());
+        return JNULL;
+    }
     if !jci_JcAlphaProcessor {
         jci_JcAlphaProcessor = true;
-        jt1 = s_JcAlphaBaseProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcAlphaProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAlphaProcessor[X_JcAlphaProcessor_f_instanceC] = jt1;
+        jcb_JcAlphaProcessor();
+        if jxp {
+            jcf_JcAlphaProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

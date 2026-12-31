@@ -18,6 +18,7 @@ jsv_JcAbTransformer: [1] JV;
 jsd_JcAbTransformer :: () {
 }
 jci_JcAbTransformer: bool;
+jcf_JcAbTransformer: bool;
 jdc_JcAbTransformer: *JDesc;
 jdesc_JcAbTransformer :: () -> *JDesc {
     if jdc_JcAbTransformer return jdc_JcAbTransformer;
@@ -62,9 +63,22 @@ jdisp_JcAbTransformer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbTransformer :: () -> JV {
+    return JNULL;
+}
 s_JcAbTransformer_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbTransformer {
+        jr_init_failed(jdesc_JcAbTransformer());
+        return JNULL;
+    }
     if !jci_JcAbTransformer {
         jci_JcAbTransformer = true;
+        jcb_JcAbTransformer();
+        if jxp {
+            jcf_JcAbTransformer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

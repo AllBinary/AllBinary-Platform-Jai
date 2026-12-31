@@ -10,6 +10,7 @@ jsv_JcHighScoresBase: [1] JV;
 jsd_JcHighScoresBase :: () {
 }
 jci_JcHighScoresBase: bool;
+jcf_JcHighScoresBase: bool;
 jdc_JcHighScoresBase: *JDesc;
 jdesc_JcHighScoresBase :: () -> *JDesc {
     if jdc_JcHighScoresBase return jdc_JcHighScoresBase;
@@ -45,9 +46,22 @@ jdisp_JcHighScoresBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHighScoresBase :: () -> JV {
+    return JNULL;
+}
 s_JcHighScoresBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoresBase {
+        jr_init_failed(jdesc_JcHighScoresBase());
+        return JNULL;
+    }
     if !jci_JcHighScoresBase {
         jci_JcHighScoresBase = true;
+        jcb_JcHighScoresBase();
+        if jxp {
+            jcf_JcHighScoresBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

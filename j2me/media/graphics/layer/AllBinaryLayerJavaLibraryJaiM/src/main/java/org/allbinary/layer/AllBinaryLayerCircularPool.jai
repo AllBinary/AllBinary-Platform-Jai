@@ -7,6 +7,7 @@ jsv_JcAllBinaryLayerCircularPool: [1] JV;
 jsd_JcAllBinaryLayerCircularPool :: () {
 }
 jci_JcAllBinaryLayerCircularPool: bool;
+jcf_JcAllBinaryLayerCircularPool: bool;
 jdc_JcAllBinaryLayerCircularPool: *JDesc;
 jdesc_JcAllBinaryLayerCircularPool :: () -> *JDesc {
     if jdc_JcAllBinaryLayerCircularPool return jdc_JcAllBinaryLayerCircularPool;
@@ -36,12 +37,25 @@ jdisp_JcAllBinaryLayerCircularPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryLayerCircularPool_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryLayerCircularPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseCircularPool_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryLayerCircularPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryLayerCircularPool {
+        jr_init_failed(jdesc_JcAllBinaryLayerCircularPool());
+        return JNULL;
+    }
     if !jci_JcAllBinaryLayerCircularPool {
         jci_JcAllBinaryLayerCircularPool = true;
-        jt1 = s_JcBaseCircularPool_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryLayerCircularPool();
+        if jxp {
+            jcf_JcAllBinaryLayerCircularPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

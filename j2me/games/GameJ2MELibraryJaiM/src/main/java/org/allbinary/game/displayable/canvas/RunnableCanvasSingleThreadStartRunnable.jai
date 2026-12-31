@@ -10,6 +10,7 @@ jsv_JcRunnableCanvasSingleThreadStartRunnable: [1] JV;
 jsd_JcRunnableCanvasSingleThreadStartRunnable :: () {
 }
 jci_JcRunnableCanvasSingleThreadStartRunnable: bool;
+jcf_JcRunnableCanvasSingleThreadStartRunnable: bool;
 jdc_JcRunnableCanvasSingleThreadStartRunnable: *JDesc;
 jdesc_JcRunnableCanvasSingleThreadStartRunnable :: () -> *JDesc {
     if jdc_JcRunnableCanvasSingleThreadStartRunnable return jdc_JcRunnableCanvasSingleThreadStartRunnable;
@@ -40,12 +41,25 @@ jdisp_JcRunnableCanvasSingleThreadStartRunnable :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
-s_JcRunnableCanvasSingleThreadStartRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcRunnableCanvasSingleThreadStartRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRunnableCanvasSingleThreadStartRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcRunnableCanvasSingleThreadStartRunnable {
+        jr_init_failed(jdesc_JcRunnableCanvasSingleThreadStartRunnable());
+        return JNULL;
+    }
     if !jci_JcRunnableCanvasSingleThreadStartRunnable {
         jci_JcRunnableCanvasSingleThreadStartRunnable = true;
-        jt1 = s_JcGameRunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRunnableCanvasSingleThreadStartRunnable();
+        if jxp {
+            jcf_JcRunnableCanvasSingleThreadStartRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

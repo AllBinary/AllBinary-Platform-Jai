@@ -2,34 +2,37 @@
 
 //@class JcFileLog class
 //@sel Z_jinit__JcFileLog_0
-jsv_JcFileLog: [12] JV;
-X_JcFileLog_f_stringUtil :: 0;
-X_JcFileLog_f_logLength :: 1;
-X_JcFileLog_f_logPath :: 2;
-X_JcFileLog_f_extension :: 3;
-X_JcFileLog_f_fileName :: 4;
-X_JcFileLog_f_backupFileName :: 5;
-X_JcFileLog_f_ORG__ALLBINARY :: 6;
-X_JcFileLog_f_firstTime :: 7;
-X_JcFileLog_f_logFile :: 8;
-X_JcFileLog_f_logFileBak :: 9;
-X_JcFileLog_f_fileOut :: 10;
-X_JcFileLog_f_backupIndex :: 11;
+jsv_JcFileLog: [13] JV;
+X_JcFileLog_f_CLASS__LOCK__OBJECT :: 0;
+X_JcFileLog_f_stringUtil :: 1;
+X_JcFileLog_f_logLength :: 2;
+X_JcFileLog_f_logPath :: 3;
+X_JcFileLog_f_extension :: 4;
+X_JcFileLog_f_fileName :: 5;
+X_JcFileLog_f_backupFileName :: 6;
+X_JcFileLog_f_ORG__ALLBINARY :: 7;
+X_JcFileLog_f_firstTime :: 8;
+X_JcFileLog_f_logFile :: 9;
+X_JcFileLog_f_logFileBak :: 10;
+X_JcFileLog_f_fileOut :: 11;
+X_JcFileLog_f_backupIndex :: 12;
 jsd_JcFileLog :: () {
     jsv_JcFileLog[0] = JNULL;
-    jsv_JcFileLog[1] = jI(0);
-    jsv_JcFileLog[2] = JNULL;
+    jsv_JcFileLog[1] = JNULL;
+    jsv_JcFileLog[2] = jI(0);
     jsv_JcFileLog[3] = JNULL;
     jsv_JcFileLog[4] = JNULL;
     jsv_JcFileLog[5] = JNULL;
     jsv_JcFileLog[6] = JNULL;
-    jsv_JcFileLog[7] = jB(false);
-    jsv_JcFileLog[8] = JNULL;
+    jsv_JcFileLog[7] = JNULL;
+    jsv_JcFileLog[8] = jB(false);
     jsv_JcFileLog[9] = JNULL;
     jsv_JcFileLog[10] = JNULL;
-    jsv_JcFileLog[11] = jI(0);
+    jsv_JcFileLog[11] = JNULL;
+    jsv_JcFileLog[12] = jI(0);
 }
 jci_JcFileLog: bool;
+jcf_JcFileLog: bool;
 jdc_JcFileLog: *JDesc;
 jdesc_JcFileLog :: () -> *JDesc {
     if jdc_JcFileLog return jdc_JcFileLog;
@@ -57,39 +60,55 @@ jdisp_JcFileLog :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileLog_m_jclinit_0 :: () -> JV {
+jcb_JcFileLog :: () -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileLog[X_JcFileLog_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jsv_JcFileLog[X_JcFileLog_f_stringUtil] = jt1;
+    jsv_JcFileLog[X_JcFileLog_f_logLength] = jI(33000000);
+    jsv_JcFileLog[X_JcFileLog_f_logPath] = jr_s("g:\\log\\");
+    jt1 = jr_rt_newString_1(jr_s("dat"));
+    if jxp return JNULL;
+    jsv_JcFileLog[X_JcFileLog_f_extension] = jt1;
+    jt1 = jr_str(jr_s("log."));
+    if jxp return JNULL;
+    jt2 = jsv_JcFileLog[X_JcFileLog_f_extension];
+    jt3 = jr_str(jt2);
+    if jxp return JNULL;
+    jt4 = jr_cat(jt1, jt3);
+    if jxp return JNULL;
+    jt5 = jr_rt_newString_1(jt4);
+    if jxp return JNULL;
+    jsv_JcFileLog[X_JcFileLog_f_fileName] = jt5;
+    jt1 = jsv_JcFileLog[X_JcFileLog_f_fileName];
+    jt2 = jr_send(jt1, Z_jm__concat_1, JV.[jr_s(".bak")]);
+    if jxp return JNULL;
+    jsv_JcFileLog[X_JcFileLog_f_backupFileName] = jt2;
+    jsv_JcFileLog[X_JcFileLog_f_ORG__ALLBINARY] = jr_s("org.allbinary: ");
+    jsv_JcFileLog[X_JcFileLog_f_firstTime] = jB(true);
+    jt1 = jsv_JcFileLog[X_JcFileLog_f_logPath];
+    jt2 = jsv_JcFileLog[X_JcFileLog_f_fileName];
+    jt3 = s_JcFile_m_jnew_2(jt1, jt2);
+    if jxp return JNULL;
+    jsv_JcFileLog[X_JcFileLog_f_logFile] = jt3;
+    return JNULL;
+}
+s_JcFileLog_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileLog {
+        jr_init_failed(jdesc_JcFileLog());
+        return JNULL;
+    }
     if !jci_JcFileLog {
         jci_JcFileLog = true;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jsv_JcFileLog[X_JcFileLog_f_stringUtil] = jt1;
-        jsv_JcFileLog[X_JcFileLog_f_logLength] = jI(33000000);
-        jsv_JcFileLog[X_JcFileLog_f_logPath] = jr_s("g:\\log\\");
-        jt1 = jr_rt_newString_1(jr_s("dat"));
-        if jxp return JNULL;
-        jsv_JcFileLog[X_JcFileLog_f_extension] = jt1;
-        jt1 = jr_str(jr_s("log."));
-        if jxp return JNULL;
-        jt2 = jsv_JcFileLog[X_JcFileLog_f_extension];
-        jt3 = jr_str(jt2);
-        if jxp return JNULL;
-        jt4 = jr_cat(jt1, jt3);
-        if jxp return JNULL;
-        jt5 = jr_rt_newString_1(jt4);
-        if jxp return JNULL;
-        jsv_JcFileLog[X_JcFileLog_f_fileName] = jt5;
-        jt1 = jsv_JcFileLog[X_JcFileLog_f_fileName];
-        jt2 = jr_send(jt1, Z_jm__concat_1, JV.[jr_s(".bak")]);
-        if jxp return JNULL;
-        jsv_JcFileLog[X_JcFileLog_f_backupFileName] = jt2;
-        jsv_JcFileLog[X_JcFileLog_f_ORG__ALLBINARY] = jr_s("org.allbinary: ");
-        jsv_JcFileLog[X_JcFileLog_f_firstTime] = jB(true);
-        jt1 = jsv_JcFileLog[X_JcFileLog_f_logPath];
-        jt2 = jsv_JcFileLog[X_JcFileLog_f_fileName];
-        jt3 = s_JcFile_m_jnew_2(jt1, jt2);
-        if jxp return JNULL;
-        jsv_JcFileLog[X_JcFileLog_f_logFile] = jt3;
+        jcb_JcFileLog();
+        if jxp {
+            jcf_JcFileLog = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -118,6 +137,7 @@ s_JcFileLog_m_jm__createLogFile_0 :: () -> JV {
     jex1: JV;
     s_JcFileLog_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcFileLog[X_JcFileLog_f_CLASS__LOCK__OBJECT];
     while jty1 := true {
         jt1 = jsv_JcFileLog[X_JcFileLog_f_logPath];
         jt2 = jsv_JcFileLog[X_JcFileLog_f_fileName];
@@ -189,6 +209,7 @@ s_JcFileLog_m_jm__createLogFileBackup_0 :: () -> JV {
     jex1: JV;
     s_JcFileLog_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcFileLog[X_JcFileLog_f_CLASS__LOCK__OBJECT];
     while jty1 := true {
         jt1 = s_JcStringMaker_m_jnew_0();
         if jxp break jty1;
@@ -327,6 +348,7 @@ s_JcFileLog_m_jm__put____1_3 :: (a1: JV, a2: JV, a3: JV) -> JV {
     jt1: JV;
     s_JcFileLog_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcFileLog[X_JcFileLog_f_CLASS__LOCK__OBJECT];
     jt1 = s_JcFileLog_m_jm__put_4(v_l__specialMessage, v_l__anyType, v_l__functionName, JNULL);
     if jxp return JNULL;
     return jt1;
@@ -364,6 +386,7 @@ s_JcFileLog_m_jm__put____1_4 :: (a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
     jex1: JV;
     s_JcFileLog_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcFileLog[X_JcFileLog_f_CLASS__LOCK__OBJECT];
     while jty1 := true {
         jt1 = jsv_JcFileLog[X_JcFileLog_f_firstTime];
         if jr_jeq(jt1, jB(true)) {
@@ -491,6 +514,7 @@ s_JcFileLog_m_jm__put____2_3 :: (a1: JV, a2: JV, a3: JV) -> JV {
     jt1: JV;
     s_JcFileLog_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcFileLog[X_JcFileLog_f_CLASS__LOCK__OBJECT];
     jt1 = s_JcFileLog_m_jm__put_4(v_l__specialMessage, v_l__className, v_l__functionName, JNULL);
     if jxp return JNULL;
     return jt1;
@@ -508,6 +532,7 @@ s_JcFileLog_m_jm__put____2_4 :: (a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
     jex1: JV;
     s_JcFileLog_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcFileLog[X_JcFileLog_f_CLASS__LOCK__OBJECT];
     while jty1 := true {
         jt1 = jsv_JcFileLog[X_JcFileLog_f_firstTime];
         if jr_jeq(jt1, jB(true)) {

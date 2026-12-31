@@ -7,6 +7,7 @@ jsv_JcKeyPressesAIFactory: [1] JV;
 jsd_JcKeyPressesAIFactory :: () {
 }
 jci_JcKeyPressesAIFactory: bool;
+jcf_JcKeyPressesAIFactory: bool;
 jdc_JcKeyPressesAIFactory: *JDesc;
 jdesc_JcKeyPressesAIFactory :: () -> *JDesc {
     if jdc_JcKeyPressesAIFactory return jdc_JcKeyPressesAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcKeyPressesAIFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcKeyPressesAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcKeyPressesAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyPressesAIFactory {
+        jr_init_failed(jdesc_JcKeyPressesAIFactory());
+        return JNULL;
+    }
     if !jci_JcKeyPressesAIFactory {
         jci_JcKeyPressesAIFactory = true;
+        jcb_JcKeyPressesAIFactory();
+        if jxp {
+            jcf_JcKeyPressesAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

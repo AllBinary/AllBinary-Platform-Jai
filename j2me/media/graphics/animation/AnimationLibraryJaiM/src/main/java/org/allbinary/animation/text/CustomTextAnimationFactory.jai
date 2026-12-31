@@ -19,6 +19,7 @@ jsv_JcCustomTextAnimationFactory: [1] JV;
 jsd_JcCustomTextAnimationFactory :: () {
 }
 jci_JcCustomTextAnimationFactory: bool;
+jcf_JcCustomTextAnimationFactory: bool;
 jdc_JcCustomTextAnimationFactory: *JDesc;
 jdesc_JcCustomTextAnimationFactory :: () -> *JDesc {
     if jdc_JcCustomTextAnimationFactory return jdc_JcCustomTextAnimationFactory;
@@ -61,9 +62,22 @@ jdisp_JcCustomTextAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomTextAnimationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCustomTextAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomTextAnimationFactory {
+        jr_init_failed(jdesc_JcCustomTextAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcCustomTextAnimationFactory {
         jci_JcCustomTextAnimationFactory = true;
+        jcb_JcCustomTextAnimationFactory();
+        if jxp {
+            jcf_JcCustomTextAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

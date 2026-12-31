@@ -7,6 +7,7 @@ jsv_JcBasicDataTableInterface: [1] JV;
 jsd_JcBasicDataTableInterface :: () {
 }
 jci_JcBasicDataTableInterface: bool;
+jcf_JcBasicDataTableInterface: bool;
 jdc_JcBasicDataTableInterface: *JDesc;
 jdesc_JcBasicDataTableInterface :: () -> *JDesc {
     if jdc_JcBasicDataTableInterface return jdc_JcBasicDataTableInterface;
@@ -33,9 +34,22 @@ jdisp_JcBasicDataTableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicDataTableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBasicDataTableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicDataTableInterface {
+        jr_init_failed(jdesc_JcBasicDataTableInterface());
+        return JNULL;
+    }
     if !jci_JcBasicDataTableInterface {
         jci_JcBasicDataTableInterface = true;
+        jcb_JcBasicDataTableInterface();
+        if jxp {
+            jcf_JcBasicDataTableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

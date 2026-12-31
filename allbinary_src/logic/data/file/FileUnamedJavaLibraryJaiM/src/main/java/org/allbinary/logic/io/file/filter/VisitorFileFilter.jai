@@ -10,6 +10,7 @@ jsv_JcVisitorFileFilter: [1] JV;
 jsd_JcVisitorFileFilter :: () {
 }
 jci_JcVisitorFileFilter: bool;
+jcf_JcVisitorFileFilter: bool;
 jdc_JcVisitorFileFilter: *JDesc;
 jdesc_JcVisitorFileFilter :: () -> *JDesc {
     if jdc_JcVisitorFileFilter return jdc_JcVisitorFileFilter;
@@ -42,9 +43,22 @@ jdisp_JcVisitorFileFilter :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVisitorFileFilter :: () -> JV {
+    return JNULL;
+}
 s_JcVisitorFileFilter_m_jclinit_0 :: () -> JV {
+    if jcf_JcVisitorFileFilter {
+        jr_init_failed(jdesc_JcVisitorFileFilter());
+        return JNULL;
+    }
     if !jci_JcVisitorFileFilter {
         jci_JcVisitorFileFilter = true;
+        jcb_JcVisitorFileFilter();
+        if jxp {
+            jcf_JcVisitorFileFilter = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

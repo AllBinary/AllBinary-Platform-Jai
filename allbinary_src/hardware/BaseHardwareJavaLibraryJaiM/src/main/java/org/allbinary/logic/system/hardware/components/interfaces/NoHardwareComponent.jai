@@ -10,6 +10,7 @@ jsd_JcNoHardwareComponent :: () {
     jsv_JcNoHardwareComponent[0] = JNULL;
 }
 jci_JcNoHardwareComponent: bool;
+jcf_JcNoHardwareComponent: bool;
 jdc_JcNoHardwareComponent: *JDesc;
 jdesc_JcNoHardwareComponent :: () -> *JDesc {
     if jdc_JcNoHardwareComponent return jdc_JcNoHardwareComponent;
@@ -42,13 +43,26 @@ jdisp_JcNoHardwareComponent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoHardwareComponent_m_jclinit_0 :: () -> JV {
+jcb_JcNoHardwareComponent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNoHardwareComponent_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoHardwareComponent[X_JcNoHardwareComponent_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNoHardwareComponent_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoHardwareComponent {
+        jr_init_failed(jdesc_JcNoHardwareComponent());
+        return JNULL;
+    }
     if !jci_JcNoHardwareComponent {
         jci_JcNoHardwareComponent = true;
-        jt1 = s_JcNoHardwareComponent_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoHardwareComponent[X_JcNoHardwareComponent_f_instance] = jt1;
+        jcb_JcNoHardwareComponent();
+        if jxp {
+            jcf_JcNoHardwareComponent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

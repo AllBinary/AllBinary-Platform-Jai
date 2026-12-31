@@ -8,6 +8,7 @@ jsd_JcURLGLOBALS :: () {
     jsv_JcURLGLOBALS[0] = JNULL;
 }
 jci_JcURLGLOBALS: bool;
+jcf_JcURLGLOBALS: bool;
 jdc_JcURLGLOBALS: *JDesc;
 jdesc_JcURLGLOBALS :: () -> *JDesc {
     if jdc_JcURLGLOBALS return jdc_JcURLGLOBALS;
@@ -35,14 +36,27 @@ jdisp_JcURLGLOBALS :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcURLGLOBALS_m_jclinit_0 :: () -> JV {
+jcb_JcURLGLOBALS :: () -> JV {
     jt1: JV;
+    jss_JcAppUrlGlobals();
+    if jxp return JNULL;
+    jt1 = jsv_JcAppUrlGlobals[X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS];
+    jsv_JcURLGLOBALS[X_JcURLGLOBALS_f_urlGlobalsInterface] = jt1;
+    return JNULL;
+}
+s_JcURLGLOBALS_m_jclinit_0 :: () -> JV {
+    if jcf_JcURLGLOBALS {
+        jr_init_failed(jdesc_JcURLGLOBALS());
+        return JNULL;
+    }
     if !jci_JcURLGLOBALS {
         jci_JcURLGLOBALS = true;
-        jss_JcAppUrlGlobals();
-        if jxp return JNULL;
-        jt1 = jsv_JcAppUrlGlobals[X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS];
-        jsv_JcURLGLOBALS[X_JcURLGLOBALS_f_urlGlobalsInterface] = jt1;
+        jcb_JcURLGLOBALS();
+        if jxp {
+            jcf_JcURLGLOBALS = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

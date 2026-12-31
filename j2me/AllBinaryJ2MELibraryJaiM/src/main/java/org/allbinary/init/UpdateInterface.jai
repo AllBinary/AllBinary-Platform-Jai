@@ -6,6 +6,7 @@ jsv_JcUpdateInterface: [1] JV;
 jsd_JcUpdateInterface :: () {
 }
 jci_JcUpdateInterface: bool;
+jcf_JcUpdateInterface: bool;
 jdc_JcUpdateInterface: *JDesc;
 jdesc_JcUpdateInterface :: () -> *JDesc {
     if jdc_JcUpdateInterface return jdc_JcUpdateInterface;
@@ -30,9 +31,22 @@ jdisp_JcUpdateInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUpdateInterface :: () -> JV {
+    return JNULL;
+}
 s_JcUpdateInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateInterface {
+        jr_init_failed(jdesc_JcUpdateInterface());
+        return JNULL;
+    }
     if !jci_JcUpdateInterface {
         jci_JcUpdateInterface = true;
+        jcb_JcUpdateInterface();
+        if jxp {
+            jcf_JcUpdateInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -16,6 +16,7 @@ jsv_JcQuoteRequestEntity: [1] JV;
 jsd_JcQuoteRequestEntity :: () {
 }
 jci_JcQuoteRequestEntity: bool;
+jcf_JcQuoteRequestEntity: bool;
 jdc_JcQuoteRequestEntity: *JDesc;
 jdesc_JcQuoteRequestEntity :: () -> *JDesc {
     if jdc_JcQuoteRequestEntity return jdc_JcQuoteRequestEntity;
@@ -62,12 +63,25 @@ jdisp_JcQuoteRequestEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcQuoteRequestEntity_m_jclinit_0 :: () -> JV {
+jcb_JcQuoteRequestEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcQuoteRequestEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcQuoteRequestEntity {
+        jr_init_failed(jdesc_JcQuoteRequestEntity());
+        return JNULL;
+    }
     if !jci_JcQuoteRequestEntity {
         jci_JcQuoteRequestEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcQuoteRequestEntity();
+        if jxp {
+            jcf_JcQuoteRequestEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

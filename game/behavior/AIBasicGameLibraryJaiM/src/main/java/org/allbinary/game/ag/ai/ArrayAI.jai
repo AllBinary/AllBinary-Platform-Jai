@@ -9,6 +9,7 @@ jsv_JcArrayAI: [1] JV;
 jsd_JcArrayAI :: () {
 }
 jci_JcArrayAI: bool;
+jcf_JcArrayAI: bool;
 jdc_JcArrayAI: *JDesc;
 jdesc_JcArrayAI :: () -> *JDesc {
     if jdc_JcArrayAI return jdc_JcArrayAI;
@@ -38,12 +39,25 @@ jdisp_JcArrayAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcArrayAI_m_jclinit_0 :: () -> JV {
+jcb_JcArrayAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcArrayAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcArrayAI {
+        jr_init_failed(jdesc_JcArrayAI());
+        return JNULL;
+    }
     if !jci_JcArrayAI {
         jci_JcArrayAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcArrayAI();
+        if jxp {
+            jcf_JcArrayAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

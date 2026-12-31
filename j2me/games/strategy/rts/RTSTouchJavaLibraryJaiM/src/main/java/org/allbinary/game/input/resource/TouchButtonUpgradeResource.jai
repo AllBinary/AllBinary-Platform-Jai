@@ -8,6 +8,7 @@ jsd_JcTouchButtonUpgradeResource :: () {
     jsv_JcTouchButtonUpgradeResource[0] = JNULL;
 }
 jci_JcTouchButtonUpgradeResource: bool;
+jcf_JcTouchButtonUpgradeResource: bool;
 jdc_JcTouchButtonUpgradeResource: *JDesc;
 jdesc_JcTouchButtonUpgradeResource :: () -> *JDesc {
     if jdc_JcTouchButtonUpgradeResource return jdc_JcTouchButtonUpgradeResource;
@@ -35,15 +36,28 @@ jdisp_JcTouchButtonUpgradeResource :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonUpgradeResource_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonUpgradeResource :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTouchButtonResource_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTouchButtonUpgradeResource_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTouchButtonUpgradeResource[X_JcTouchButtonUpgradeResource_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTouchButtonUpgradeResource_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonUpgradeResource {
+        jr_init_failed(jdesc_JcTouchButtonUpgradeResource());
+        return JNULL;
+    }
     if !jci_JcTouchButtonUpgradeResource {
         jci_JcTouchButtonUpgradeResource = true;
-        jt1 = s_JcTouchButtonResource_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTouchButtonUpgradeResource_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTouchButtonUpgradeResource[X_JcTouchButtonUpgradeResource_f_instance] = jt1;
+        jcb_JcTouchButtonUpgradeResource();
+        if jxp {
+            jcf_JcTouchButtonUpgradeResource = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

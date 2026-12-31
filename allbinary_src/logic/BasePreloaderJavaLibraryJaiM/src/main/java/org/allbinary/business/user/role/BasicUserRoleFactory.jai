@@ -29,6 +29,7 @@ jsd_JcBasicUserRoleFactory :: () {
     jsv_JcBasicUserRoleFactory[0] = JNULL;
 }
 jci_JcBasicUserRoleFactory: bool;
+jcf_JcBasicUserRoleFactory: bool;
 jdc_JcBasicUserRoleFactory: *JDesc;
 jdesc_JcBasicUserRoleFactory :: () -> *JDesc {
     if jdc_JcBasicUserRoleFactory return jdc_JcBasicUserRoleFactory;
@@ -77,13 +78,26 @@ jdisp_JcBasicUserRoleFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicUserRoleFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicUserRoleFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicUserRoleFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicUserRoleFactory[X_JcBasicUserRoleFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicUserRoleFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicUserRoleFactory {
+        jr_init_failed(jdesc_JcBasicUserRoleFactory());
+        return JNULL;
+    }
     if !jci_JcBasicUserRoleFactory {
         jci_JcBasicUserRoleFactory = true;
-        jt1 = s_JcBasicUserRoleFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicUserRoleFactory[X_JcBasicUserRoleFactory_f_instance] = jt1;
+        jcb_JcBasicUserRoleFactory();
+        if jxp {
+            jcf_JcBasicUserRoleFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

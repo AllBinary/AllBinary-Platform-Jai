@@ -7,6 +7,7 @@ jsv_JcAllCommandsVisitor: [1] JV;
 jsd_JcAllCommandsVisitor :: () {
 }
 jci_JcAllCommandsVisitor: bool;
+jcf_JcAllCommandsVisitor: bool;
 jdc_JcAllCommandsVisitor: *JDesc;
 jdesc_JcAllCommandsVisitor :: () -> *JDesc {
     if jdc_JcAllCommandsVisitor return jdc_JcAllCommandsVisitor;
@@ -36,12 +37,25 @@ jdisp_JcAllCommandsVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllCommandsVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcAllCommandsVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllCommandsVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllCommandsVisitor {
+        jr_init_failed(jdesc_JcAllCommandsVisitor());
+        return JNULL;
+    }
     if !jci_JcAllCommandsVisitor {
         jci_JcAllCommandsVisitor = true;
-        jt1 = s_JcVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllCommandsVisitor();
+        if jxp {
+            jcf_JcAllCommandsVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

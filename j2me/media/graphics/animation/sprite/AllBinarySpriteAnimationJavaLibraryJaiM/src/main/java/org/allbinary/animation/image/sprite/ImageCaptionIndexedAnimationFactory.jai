@@ -22,6 +22,7 @@ jsv_JcImageCaptionIndexedAnimationFactory: [1] JV;
 jsd_JcImageCaptionIndexedAnimationFactory :: () {
 }
 jci_JcImageCaptionIndexedAnimationFactory: bool;
+jcf_JcImageCaptionIndexedAnimationFactory: bool;
 jdc_JcImageCaptionIndexedAnimationFactory: *JDesc;
 jdesc_JcImageCaptionIndexedAnimationFactory :: () -> *JDesc {
     if jdc_JcImageCaptionIndexedAnimationFactory return jdc_JcImageCaptionIndexedAnimationFactory;
@@ -65,9 +66,22 @@ jdisp_JcImageCaptionIndexedAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageCaptionIndexedAnimationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcImageCaptionIndexedAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCaptionIndexedAnimationFactory {
+        jr_init_failed(jdesc_JcImageCaptionIndexedAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcImageCaptionIndexedAnimationFactory {
         jci_JcImageCaptionIndexedAnimationFactory = true;
+        jcb_JcImageCaptionIndexedAnimationFactory();
+        if jxp {
+            jcf_JcImageCaptionIndexedAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

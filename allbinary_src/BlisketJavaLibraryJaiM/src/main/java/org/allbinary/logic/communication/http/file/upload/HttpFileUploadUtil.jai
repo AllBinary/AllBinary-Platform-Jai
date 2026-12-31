@@ -10,6 +10,7 @@ jsd_JcHttpFileUploadUtil :: () {
     jsv_JcHttpFileUploadUtil[0] = JNULL;
 }
 jci_JcHttpFileUploadUtil: bool;
+jcf_JcHttpFileUploadUtil: bool;
 jdc_JcHttpFileUploadUtil: *JDesc;
 jdesc_JcHttpFileUploadUtil :: () -> *JDesc {
     if jdc_JcHttpFileUploadUtil return jdc_JcHttpFileUploadUtil;
@@ -40,13 +41,26 @@ jdisp_JcHttpFileUploadUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHttpFileUploadUtil_m_jclinit_0 :: () -> JV {
+jcb_JcHttpFileUploadUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpFileUploadUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHttpFileUploadUtil[X_JcHttpFileUploadUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHttpFileUploadUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcHttpFileUploadUtil {
+        jr_init_failed(jdesc_JcHttpFileUploadUtil());
+        return JNULL;
+    }
     if !jci_JcHttpFileUploadUtil {
         jci_JcHttpFileUploadUtil = true;
-        jt1 = s_JcHttpFileUploadUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHttpFileUploadUtil[X_JcHttpFileUploadUtil_f_instance] = jt1;
+        jcb_JcHttpFileUploadUtil();
+        if jxp {
+            jcf_JcHttpFileUploadUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

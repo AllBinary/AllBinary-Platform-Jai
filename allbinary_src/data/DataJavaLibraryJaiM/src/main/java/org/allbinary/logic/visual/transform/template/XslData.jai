@@ -10,6 +10,7 @@ jsd_JcXslData :: () {
     jsv_JcXslData[0] = JNULL;
 }
 jci_JcXslData: bool;
+jcf_JcXslData: bool;
 jdc_JcXslData: *JDesc;
 jdesc_JcXslData :: () -> *JDesc {
     if jdc_JcXslData return jdc_JcXslData;
@@ -39,13 +40,26 @@ jdisp_JcXslData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXslData_m_jclinit_0 :: () -> JV {
+jcb_JcXslData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcXslData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcXslData[X_JcXslData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcXslData_m_jclinit_0 :: () -> JV {
+    if jcf_JcXslData {
+        jr_init_failed(jdesc_JcXslData());
+        return JNULL;
+    }
     if !jci_JcXslData {
         jci_JcXslData = true;
-        jt1 = s_JcXslData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcXslData[X_JcXslData_f_instance] = jt1;
+        jcb_JcXslData();
+        if jxp {
+            jcf_JcXslData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

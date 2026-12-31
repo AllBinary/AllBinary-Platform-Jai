@@ -8,6 +8,7 @@ jsv_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory: [1] JV;
 jsd_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory :: () {
 }
 jci_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory: bool;
+jcf_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory: bool;
 jdc_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory: *JDesc;
 jdesc_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory :: () -> *JDesc {
     if jdc_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory return jdc_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory;
@@ -35,12 +36,25 @@ jdisp_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory :: (s: s32, jthi
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory {
+        jr_init_failed(jdesc_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory {
         jci_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory = true;
-        jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory();
+        if jxp {
+            jcf_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcGroup: [1] JV;
 jsd_JcGroup :: () {
 }
 jci_JcGroup: bool;
+jcf_JcGroup: bool;
 jdc_JcGroup: *JDesc;
 jdesc_JcGroup :: () -> *JDesc {
     if jdc_JcGroup return jdc_JcGroup;
@@ -49,9 +50,22 @@ jdisp_JcGroup :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGroup :: () -> JV {
+    return JNULL;
+}
 s_JcGroup_m_jclinit_0 :: () -> JV {
+    if jcf_JcGroup {
+        jr_init_failed(jdesc_JcGroup());
+        return JNULL;
+    }
     if !jci_JcGroup {
         jci_JcGroup = true;
+        jcb_JcGroup();
+        if jxp {
+            jcf_JcGroup = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

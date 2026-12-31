@@ -11,6 +11,7 @@ jsv_JcCssPropertyValues: [1] JV;
 jsd_JcCssPropertyValues :: () {
 }
 jci_JcCssPropertyValues: bool;
+jcf_JcCssPropertyValues: bool;
 jdc_JcCssPropertyValues: *JDesc;
 jdesc_JcCssPropertyValues :: () -> *JDesc {
     if jdc_JcCssPropertyValues return jdc_JcCssPropertyValues;
@@ -47,9 +48,22 @@ jdisp_JcCssPropertyValues :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCssPropertyValues :: () -> JV {
+    return JNULL;
+}
 s_JcCssPropertyValues_m_jclinit_0 :: () -> JV {
+    if jcf_JcCssPropertyValues {
+        jr_init_failed(jdesc_JcCssPropertyValues());
+        return JNULL;
+    }
     if !jci_JcCssPropertyValues {
         jci_JcCssPropertyValues = true;
+        jcb_JcCssPropertyValues();
+        if jxp {
+            jcf_JcCssPropertyValues = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcOrderIdGenerator: [1] JV;
 jsd_JcOrderIdGenerator :: () {
 }
 jci_JcOrderIdGenerator: bool;
+jcf_JcOrderIdGenerator: bool;
 jdc_JcOrderIdGenerator: *JDesc;
 jdesc_JcOrderIdGenerator :: () -> *JDesc {
     if jdc_JcOrderIdGenerator return jdc_JcOrderIdGenerator;
@@ -35,12 +36,25 @@ jdisp_JcOrderIdGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderIdGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcOrderIdGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderIdGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderIdGenerator {
+        jr_init_failed(jdesc_JcOrderIdGenerator());
+        return JNULL;
+    }
     if !jci_JcOrderIdGenerator {
         jci_JcOrderIdGenerator = true;
-        jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOrderIdGenerator();
+        if jxp {
+            jcf_JcOrderIdGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -34,6 +34,7 @@ jsv_JcHtmlTable: [1] JV;
 jsd_JcHtmlTable :: () {
 }
 jci_JcHtmlTable: bool;
+jcf_JcHtmlTable: bool;
 jdc_JcHtmlTable: *JDesc;
 jdesc_JcHtmlTable :: () -> *JDesc {
     if jdc_JcHtmlTable return jdc_JcHtmlTable;
@@ -88,12 +89,25 @@ jdisp_JcHtmlTable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlTable_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlTable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHtmlTable_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlTable {
+        jr_init_failed(jdesc_JcHtmlTable());
+        return JNULL;
+    }
     if !jci_JcHtmlTable {
         jci_JcHtmlTable = true;
-        jt1 = s_JcHtmlTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHtmlTable();
+        if jxp {
+            jcf_JcHtmlTable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

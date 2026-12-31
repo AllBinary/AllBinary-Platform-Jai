@@ -11,6 +11,7 @@ jsd_JcVectorAnimationUtil :: () {
     jsv_JcVectorAnimationUtil[0] = JNULL;
 }
 jci_JcVectorAnimationUtil: bool;
+jcf_JcVectorAnimationUtil: bool;
 jdc_JcVectorAnimationUtil: *JDesc;
 jdesc_JcVectorAnimationUtil :: () -> *JDesc {
     if jdc_JcVectorAnimationUtil return jdc_JcVectorAnimationUtil;
@@ -44,13 +45,26 @@ jdisp_JcVectorAnimationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVectorAnimationUtil_m_jclinit_0 :: () -> JV {
+jcb_JcVectorAnimationUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVectorAnimationUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcVectorAnimationUtil[X_JcVectorAnimationUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcVectorAnimationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorAnimationUtil {
+        jr_init_failed(jdesc_JcVectorAnimationUtil());
+        return JNULL;
+    }
     if !jci_JcVectorAnimationUtil {
         jci_JcVectorAnimationUtil = true;
-        jt1 = s_JcVectorAnimationUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcVectorAnimationUtil[X_JcVectorAnimationUtil_f_instance] = jt1;
+        jcb_JcVectorAnimationUtil();
+        if jxp {
+            jcf_JcVectorAnimationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

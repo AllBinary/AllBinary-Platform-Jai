@@ -13,6 +13,7 @@ jsd_JcImageTypeUtil :: () {
     jsv_JcImageTypeUtil[0] = JNULL;
 }
 jci_JcImageTypeUtil: bool;
+jcf_JcImageTypeUtil: bool;
 jdc_JcImageTypeUtil: *JDesc;
 jdesc_JcImageTypeUtil :: () -> *JDesc {
     if jdc_JcImageTypeUtil return jdc_JcImageTypeUtil;
@@ -46,13 +47,26 @@ jdisp_JcImageTypeUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageTypeUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImageTypeUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageTypeUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageTypeUtil[X_JcImageTypeUtil_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcImageTypeUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageTypeUtil {
+        jr_init_failed(jdesc_JcImageTypeUtil());
+        return JNULL;
+    }
     if !jci_JcImageTypeUtil {
         jci_JcImageTypeUtil = true;
-        jt1 = s_JcImageTypeUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageTypeUtil[X_JcImageTypeUtil_f_SINGLETON] = jt1;
+        jcb_JcImageTypeUtil();
+        if jxp {
+            jcf_JcImageTypeUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

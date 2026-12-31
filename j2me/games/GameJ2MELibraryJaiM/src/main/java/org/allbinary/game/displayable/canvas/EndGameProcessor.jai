@@ -10,6 +10,7 @@ jsv_JcEndGameProcessor: [1] JV;
 jsd_JcEndGameProcessor :: () {
 }
 jci_JcEndGameProcessor: bool;
+jcf_JcEndGameProcessor: bool;
 jdc_JcEndGameProcessor: *JDesc;
 jdesc_JcEndGameProcessor :: () -> *JDesc {
     if jdc_JcEndGameProcessor return jdc_JcEndGameProcessor;
@@ -39,12 +40,25 @@ jdisp_JcEndGameProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEndGameProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcEndGameProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEndGameProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcEndGameProcessor {
+        jr_init_failed(jdesc_JcEndGameProcessor());
+        return JNULL;
+    }
     if !jci_JcEndGameProcessor {
         jci_JcEndGameProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEndGameProcessor();
+        if jxp {
+            jcf_JcEndGameProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

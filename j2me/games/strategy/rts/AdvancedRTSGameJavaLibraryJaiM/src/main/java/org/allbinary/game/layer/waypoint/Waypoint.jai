@@ -22,6 +22,7 @@ jsv_JcWaypoint: [1] JV;
 jsd_JcWaypoint :: () {
 }
 jci_JcWaypoint: bool;
+jcf_JcWaypoint: bool;
 jdc_JcWaypoint: *JDesc;
 jdesc_JcWaypoint :: () -> *JDesc {
     if jdc_JcWaypoint return jdc_JcWaypoint;
@@ -74,12 +75,25 @@ jdisp_JcWaypoint :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypoint_m_jclinit_0 :: () -> JV {
+jcb_JcWaypoint :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWaypointBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWaypoint_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypoint {
+        jr_init_failed(jdesc_JcWaypoint());
+        return JNULL;
+    }
     if !jci_JcWaypoint {
         jci_JcWaypoint = true;
-        jt1 = s_JcWaypointBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWaypoint();
+        if jxp {
+            jcf_JcWaypoint = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

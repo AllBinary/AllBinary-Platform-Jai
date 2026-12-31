@@ -7,6 +7,7 @@ jsv_JcWorkFlowInterface: [1] JV;
 jsd_JcWorkFlowInterface :: () {
 }
 jci_JcWorkFlowInterface: bool;
+jcf_JcWorkFlowInterface: bool;
 jdc_JcWorkFlowInterface: *JDesc;
 jdesc_JcWorkFlowInterface :: () -> *JDesc {
     if jdc_JcWorkFlowInterface return jdc_JcWorkFlowInterface;
@@ -33,9 +34,22 @@ jdisp_JcWorkFlowInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWorkFlowInterface :: () -> JV {
+    return JNULL;
+}
 s_JcWorkFlowInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowInterface {
+        jr_init_failed(jdesc_JcWorkFlowInterface());
+        return JNULL;
+    }
     if !jci_JcWorkFlowInterface {
         jci_JcWorkFlowInterface = true;
+        jcb_JcWorkFlowInterface();
+        if jxp {
+            jcf_JcWorkFlowInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

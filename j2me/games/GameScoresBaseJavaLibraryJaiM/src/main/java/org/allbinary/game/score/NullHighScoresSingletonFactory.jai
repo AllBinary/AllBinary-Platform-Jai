@@ -8,6 +8,7 @@ jsd_JcNullHighScoresSingletonFactory :: () {
     jsv_JcNullHighScoresSingletonFactory[0] = JNULL;
 }
 jci_JcNullHighScoresSingletonFactory: bool;
+jcf_JcNullHighScoresSingletonFactory: bool;
 jdc_JcNullHighScoresSingletonFactory: *JDesc;
 jdesc_JcNullHighScoresSingletonFactory :: () -> *JDesc {
     if jdc_JcNullHighScoresSingletonFactory return jdc_JcNullHighScoresSingletonFactory;
@@ -35,21 +36,34 @@ jdisp_JcNullHighScoresSingletonFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullHighScoresSingletonFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNullHighScoresSingletonFactory :: () -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__LOADING);
+    if jxp return JNULL;
+    jt3 = s_JcCommonStrings_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_getf(jt3, Q_f__PERIODS);
+    if jxp return JNULL;
+    jt5 = s_JcHighScores_m_jnew_3(jt2, jr_s("High Scores Not Loaded"), jt4);
+    if jxp return JNULL;
+    jsv_JcNullHighScoresSingletonFactory[X_JcNullHighScoresSingletonFactory_f_SINGLETON] = jt5;
+    return JNULL;
+}
+s_JcNullHighScoresSingletonFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullHighScoresSingletonFactory {
+        jr_init_failed(jdesc_JcNullHighScoresSingletonFactory());
+        return JNULL;
+    }
     if !jci_JcNullHighScoresSingletonFactory {
         jci_JcNullHighScoresSingletonFactory = true;
-        jt1 = s_JcCommonStrings_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__LOADING);
-        if jxp return JNULL;
-        jt3 = s_JcCommonStrings_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt4 = jr_getf(jt3, Q_f__PERIODS);
-        if jxp return JNULL;
-        jt5 = s_JcHighScores_m_jnew_3(jt2, jr_s("High Scores Not Loaded"), jt4);
-        if jxp return JNULL;
-        jsv_JcNullHighScoresSingletonFactory[X_JcNullHighScoresSingletonFactory_f_SINGLETON] = jt5;
+        jcb_JcNullHighScoresSingletonFactory();
+        if jxp {
+            jcf_JcNullHighScoresSingletonFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

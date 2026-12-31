@@ -13,6 +13,7 @@ jsv_JcSensorGameUpdateProcessor: [1] JV;
 jsd_JcSensorGameUpdateProcessor :: () {
 }
 jci_JcSensorGameUpdateProcessor: bool;
+jcf_JcSensorGameUpdateProcessor: bool;
 jdc_JcSensorGameUpdateProcessor: *JDesc;
 jdesc_JcSensorGameUpdateProcessor :: () -> *JDesc {
     if jdc_JcSensorGameUpdateProcessor return jdc_JcSensorGameUpdateProcessor;
@@ -53,9 +54,22 @@ jdisp_JcSensorGameUpdateProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSensorGameUpdateProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcSensorGameUpdateProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSensorGameUpdateProcessor {
+        jr_init_failed(jdesc_JcSensorGameUpdateProcessor());
+        return JNULL;
+    }
     if !jci_JcSensorGameUpdateProcessor {
         jci_JcSensorGameUpdateProcessor = true;
+        jcb_JcSensorGameUpdateProcessor();
+        if jxp {
+            jcf_JcSensorGameUpdateProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

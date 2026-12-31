@@ -17,6 +17,7 @@ jsv_JcWorkAreaJPanelInterface: [1] JV;
 jsd_JcWorkAreaJPanelInterface :: () {
 }
 jci_JcWorkAreaJPanelInterface: bool;
+jcf_JcWorkAreaJPanelInterface: bool;
 jdc_JcWorkAreaJPanelInterface: *JDesc;
 jdesc_JcWorkAreaJPanelInterface :: () -> *JDesc {
     if jdc_JcWorkAreaJPanelInterface return jdc_JcWorkAreaJPanelInterface;
@@ -64,9 +65,22 @@ jdisp_JcWorkAreaJPanelInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWorkAreaJPanelInterface :: () -> JV {
+    return JNULL;
+}
 s_JcWorkAreaJPanelInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkAreaJPanelInterface {
+        jr_init_failed(jdesc_JcWorkAreaJPanelInterface());
+        return JNULL;
+    }
     if !jci_JcWorkAreaJPanelInterface {
         jci_JcWorkAreaJPanelInterface = true;
+        jcb_JcWorkAreaJPanelInterface();
+        if jxp {
+            jcf_JcWorkAreaJPanelInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

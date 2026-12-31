@@ -11,6 +11,7 @@ jsd_JcFileUploadData :: () {
     jsv_JcFileUploadData[0] = JNULL;
 }
 jci_JcFileUploadData: bool;
+jcf_JcFileUploadData: bool;
 jdc_JcFileUploadData: *JDesc;
 jdesc_JcFileUploadData :: () -> *JDesc {
     if jdc_JcFileUploadData return jdc_JcFileUploadData;
@@ -41,13 +42,26 @@ jdisp_JcFileUploadData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileUploadData_m_jclinit_0 :: () -> JV {
+jcb_JcFileUploadData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileUploadData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileUploadData[X_JcFileUploadData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFileUploadData_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileUploadData {
+        jr_init_failed(jdesc_JcFileUploadData());
+        return JNULL;
+    }
     if !jci_JcFileUploadData {
         jci_JcFileUploadData = true;
-        jt1 = s_JcFileUploadData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFileUploadData[X_JcFileUploadData_f_instance] = jt1;
+        jcb_JcFileUploadData();
+        if jxp {
+            jcf_JcFileUploadData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

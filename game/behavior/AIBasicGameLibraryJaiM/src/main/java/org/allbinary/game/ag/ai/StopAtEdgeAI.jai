@@ -7,6 +7,7 @@ jsv_JcStopAtEdgeAI: [1] JV;
 jsd_JcStopAtEdgeAI :: () {
 }
 jci_JcStopAtEdgeAI: bool;
+jcf_JcStopAtEdgeAI: bool;
 jdc_JcStopAtEdgeAI: *JDesc;
 jdesc_JcStopAtEdgeAI :: () -> *JDesc {
     if jdc_JcStopAtEdgeAI return jdc_JcStopAtEdgeAI;
@@ -33,12 +34,25 @@ jdisp_JcStopAtEdgeAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStopAtEdgeAI_m_jclinit_0 :: () -> JV {
+jcb_JcStopAtEdgeAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStopAtEdgeAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcStopAtEdgeAI {
+        jr_init_failed(jdesc_JcStopAtEdgeAI());
+        return JNULL;
+    }
     if !jci_JcStopAtEdgeAI {
         jci_JcStopAtEdgeAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStopAtEdgeAI();
+        if jxp {
+            jcf_JcStopAtEdgeAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

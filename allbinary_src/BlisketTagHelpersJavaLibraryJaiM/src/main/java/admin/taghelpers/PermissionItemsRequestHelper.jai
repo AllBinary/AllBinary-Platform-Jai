@@ -26,6 +26,7 @@ jsv_JcPermissionItemsRequestHelper: [1] JV;
 jsd_JcPermissionItemsRequestHelper :: () {
 }
 jci_JcPermissionItemsRequestHelper: bool;
+jcf_JcPermissionItemsRequestHelper: bool;
 jdc_JcPermissionItemsRequestHelper: *JDesc;
 jdesc_JcPermissionItemsRequestHelper :: () -> *JDesc {
     if jdc_JcPermissionItemsRequestHelper return jdc_JcPermissionItemsRequestHelper;
@@ -75,12 +76,25 @@ jdisp_JcPermissionItemsRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPermissionItemsRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcPermissionItemsRequestHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifyTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPermissionItemsRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcPermissionItemsRequestHelper {
+        jr_init_failed(jdesc_JcPermissionItemsRequestHelper());
+        return JNULL;
+    }
     if !jci_JcPermissionItemsRequestHelper {
         jci_JcPermissionItemsRequestHelper = true;
-        jt1 = s_JcModifyTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPermissionItemsRequestHelper();
+        if jxp {
+            jcf_JcPermissionItemsRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

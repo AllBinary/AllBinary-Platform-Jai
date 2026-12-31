@@ -10,6 +10,7 @@ jsd_JcVisitor :: () {
     jsv_JcVisitor[0] = JNULL;
 }
 jci_JcVisitor: bool;
+jcf_JcVisitor: bool;
 jdc_JcVisitor: *JDesc;
 jdesc_JcVisitor :: () -> *JDesc {
     if jdc_JcVisitor return jdc_JcVisitor;
@@ -41,13 +42,26 @@ jdisp_JcVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisitor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcVisitor[X_JcVisitor_f_instance] = jt1;
+    return JNULL;
+}
+s_JcVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcVisitor {
+        jr_init_failed(jdesc_JcVisitor());
+        return JNULL;
+    }
     if !jci_JcVisitor {
         jci_JcVisitor = true;
-        jt1 = s_JcVisitor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcVisitor[X_JcVisitor_f_instance] = jt1;
+        jcb_JcVisitor();
+        if jxp {
+            jcf_JcVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

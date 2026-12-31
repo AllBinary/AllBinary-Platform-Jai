@@ -9,6 +9,7 @@ jsd_JcDemoGameMidletEventHandler :: () {
     jsv_JcDemoGameMidletEventHandler[0] = JNULL;
 }
 jci_JcDemoGameMidletEventHandler: bool;
+jcf_JcDemoGameMidletEventHandler: bool;
 jdc_JcDemoGameMidletEventHandler: *JDesc;
 jdesc_JcDemoGameMidletEventHandler :: () -> *JDesc {
     if jdc_JcDemoGameMidletEventHandler return jdc_JcDemoGameMidletEventHandler;
@@ -38,15 +39,28 @@ jdisp_JcDemoGameMidletEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDemoGameMidletEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcDemoGameMidletEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcDemoGameMidletEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDemoGameMidletEventHandler[X_JcDemoGameMidletEventHandler_f_gameKeyEventHandler] = jt1;
+    return JNULL;
+}
+s_JcDemoGameMidletEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcDemoGameMidletEventHandler {
+        jr_init_failed(jdesc_JcDemoGameMidletEventHandler());
+        return JNULL;
+    }
     if !jci_JcDemoGameMidletEventHandler {
         jci_JcDemoGameMidletEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcDemoGameMidletEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDemoGameMidletEventHandler[X_JcDemoGameMidletEventHandler_f_gameKeyEventHandler] = jt1;
+        jcb_JcDemoGameMidletEventHandler();
+        if jxp {
+            jcf_JcDemoGameMidletEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

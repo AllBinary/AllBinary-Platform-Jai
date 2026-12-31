@@ -8,6 +8,7 @@ jsd_JcExplosionBasicSound :: () {
     jsv_JcExplosionBasicSound[0] = JNULL;
 }
 jci_JcExplosionBasicSound: bool;
+jcf_JcExplosionBasicSound: bool;
 jdc_JcExplosionBasicSound: *JDesc;
 jdesc_JcExplosionBasicSound :: () -> *JDesc {
     if jdc_JcExplosionBasicSound return jdc_JcExplosionBasicSound;
@@ -35,15 +36,28 @@ jdisp_JcExplosionBasicSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcExplosionBasicSound_m_jclinit_0 :: () -> JV {
+jcb_JcExplosionBasicSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcExplosionBasicSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcExplosionBasicSound[X_JcExplosionBasicSound_f_soundInterface] = jt1;
+    return JNULL;
+}
+s_JcExplosionBasicSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcExplosionBasicSound {
+        jr_init_failed(jdesc_JcExplosionBasicSound());
+        return JNULL;
+    }
     if !jci_JcExplosionBasicSound {
         jci_JcExplosionBasicSound = true;
-        jt1 = s_JcCompositeSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcExplosionBasicSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcExplosionBasicSound[X_JcExplosionBasicSound_f_soundInterface] = jt1;
+        jcb_JcExplosionBasicSound();
+        if jxp {
+            jcf_JcExplosionBasicSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

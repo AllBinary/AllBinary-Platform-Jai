@@ -9,6 +9,7 @@ jsd_JcLinePathRelativeAnimation :: () {
     jsv_JcLinePathRelativeAnimation[0] = JNULL;
 }
 jci_JcLinePathRelativeAnimation: bool;
+jcf_JcLinePathRelativeAnimation: bool;
 jdc_JcLinePathRelativeAnimation: *JDesc;
 jdesc_JcLinePathRelativeAnimation :: () -> *JDesc {
     if jdc_JcLinePathRelativeAnimation return jdc_JcLinePathRelativeAnimation;
@@ -38,15 +39,28 @@ jdisp_JcLinePathRelativeAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLinePathRelativeAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcLinePathRelativeAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLinePathAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcLinePathRelativeAnimation_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLinePathRelativeAnimation[X_JcLinePathRelativeAnimation_f_instanceC] = jt1;
+    return JNULL;
+}
+s_JcLinePathRelativeAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcLinePathRelativeAnimation {
+        jr_init_failed(jdesc_JcLinePathRelativeAnimation());
+        return JNULL;
+    }
     if !jci_JcLinePathRelativeAnimation {
         jci_JcLinePathRelativeAnimation = true;
-        jt1 = s_JcLinePathAnimation_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcLinePathRelativeAnimation_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLinePathRelativeAnimation[X_JcLinePathRelativeAnimation_f_instanceC] = jt1;
+        jcb_JcLinePathRelativeAnimation();
+        if jxp {
+            jcf_JcLinePathRelativeAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsd_JcOpenGLBitmapFactory :: () {
     jsv_JcOpenGLBitmapFactory[0] = JNULL;
 }
 jci_JcOpenGLBitmapFactory: bool;
+jcf_JcOpenGLBitmapFactory: bool;
 jdc_JcOpenGLBitmapFactory: *JDesc;
 jdesc_JcOpenGLBitmapFactory :: () -> *JDesc {
     if jdc_JcOpenGLBitmapFactory return jdc_JcOpenGLBitmapFactory;
@@ -46,15 +47,28 @@ jdisp_JcOpenGLBitmapFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLBitmapFactory_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLBitmapFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlatformBitmapBaseFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcOpenGLBitmapFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLBitmapFactory[X_JcOpenGLBitmapFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLBitmapFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLBitmapFactory {
+        jr_init_failed(jdesc_JcOpenGLBitmapFactory());
+        return JNULL;
+    }
     if !jci_JcOpenGLBitmapFactory {
         jci_JcOpenGLBitmapFactory = true;
-        jt1 = s_JcPlatformBitmapBaseFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcOpenGLBitmapFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLBitmapFactory[X_JcOpenGLBitmapFactory_f_instance] = jt1;
+        jcb_JcOpenGLBitmapFactory();
+        if jxp {
+            jcf_JcOpenGLBitmapFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

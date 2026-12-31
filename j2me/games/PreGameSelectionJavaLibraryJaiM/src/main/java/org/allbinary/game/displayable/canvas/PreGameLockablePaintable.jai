@@ -10,6 +10,7 @@ jsv_JcPreGameLockablePaintable: [1] JV;
 jsd_JcPreGameLockablePaintable :: () {
 }
 jci_JcPreGameLockablePaintable: bool;
+jcf_JcPreGameLockablePaintable: bool;
 jdc_JcPreGameLockablePaintable: *JDesc;
 jdesc_JcPreGameLockablePaintable :: () -> *JDesc {
     if jdc_JcPreGameLockablePaintable return jdc_JcPreGameLockablePaintable;
@@ -40,12 +41,25 @@ jdisp_JcPreGameLockablePaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPreGameLockablePaintable_m_jclinit_0 :: () -> JV {
+jcb_JcPreGameLockablePaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLockablePaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPreGameLockablePaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreGameLockablePaintable {
+        jr_init_failed(jdesc_JcPreGameLockablePaintable());
+        return JNULL;
+    }
     if !jci_JcPreGameLockablePaintable {
         jci_JcPreGameLockablePaintable = true;
-        jt1 = s_JcLockablePaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPreGameLockablePaintable();
+        if jxp {
+            jcf_JcPreGameLockablePaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcCreditCardType :: () {
     jsv_JcCreditCardType[0] = jI(0);
 }
 jci_JcCreditCardType: bool;
+jcf_JcCreditCardType: bool;
 jdc_JcCreditCardType: *JDesc;
 jdesc_JcCreditCardType :: () -> *JDesc {
     if jdc_JcCreditCardType return jdc_JcCreditCardType;
@@ -37,10 +38,23 @@ jdisp_JcCreditCardType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCreditCardType :: () -> JV {
+    jsv_JcCreditCardType[X_JcCreditCardType_f_MAXLEN] = jI(19);
+    return JNULL;
+}
 s_JcCreditCardType_m_jclinit_0 :: () -> JV {
+    if jcf_JcCreditCardType {
+        jr_init_failed(jdesc_JcCreditCardType());
+        return JNULL;
+    }
     if !jci_JcCreditCardType {
         jci_JcCreditCardType = true;
-        jsv_JcCreditCardType[X_JcCreditCardType_f_MAXLEN] = jI(19);
+        jcb_JcCreditCardType();
+        if jxp {
+            jcf_JcCreditCardType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

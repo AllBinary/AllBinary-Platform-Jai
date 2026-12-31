@@ -8,6 +8,7 @@ jsv_JcCompoundTransform: [1] JV;
 jsd_JcCompoundTransform :: () {
 }
 jci_JcCompoundTransform: bool;
+jcf_JcCompoundTransform: bool;
 jdc_JcCompoundTransform: *JDesc;
 jdesc_JcCompoundTransform :: () -> *JDesc {
     if jdc_JcCompoundTransform return jdc_JcCompoundTransform;
@@ -34,12 +35,25 @@ jdisp_JcCompoundTransform :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompoundTransform_m_jclinit_0 :: () -> JV {
+jcb_JcCompoundTransform :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbTransformer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCompoundTransform_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompoundTransform {
+        jr_init_failed(jdesc_JcCompoundTransform());
+        return JNULL;
+    }
     if !jci_JcCompoundTransform {
         jci_JcCompoundTransform = true;
-        jt1 = s_JcAbTransformer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCompoundTransform();
+        if jxp {
+            jcf_JcCompoundTransform = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

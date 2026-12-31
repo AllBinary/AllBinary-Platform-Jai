@@ -7,6 +7,7 @@ jsv_JcOrderTag: [1] JV;
 jsd_JcOrderTag :: () {
 }
 jci_JcOrderTag: bool;
+jcf_JcOrderTag: bool;
 jdc_JcOrderTag: *JDesc;
 jdesc_JcOrderTag :: () -> *JDesc {
     if jdc_JcOrderTag return jdc_JcOrderTag;
@@ -36,12 +37,25 @@ jdisp_JcOrderTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderTag_m_jclinit_0 :: () -> JV {
+jcb_JcOrderTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderTag {
+        jr_init_failed(jdesc_JcOrderTag());
+        return JNULL;
+    }
     if !jci_JcOrderTag {
         jci_JcOrderTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOrderTag();
+        if jxp {
+            jcf_JcOrderTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

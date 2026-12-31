@@ -5,6 +5,7 @@ jsv_JcColorChangeListener: [1] JV;
 jsd_JcColorChangeListener :: () {
 }
 jci_JcColorChangeListener: bool;
+jcf_JcColorChangeListener: bool;
 jdc_JcColorChangeListener: *JDesc;
 jdesc_JcColorChangeListener :: () -> *JDesc {
     if jdc_JcColorChangeListener return jdc_JcColorChangeListener;
@@ -24,9 +25,22 @@ jhas_JcColorChangeListener :: (s: s32) -> bool {
 jdisp_JcColorChangeListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcColorChangeListener :: () -> JV {
+    return JNULL;
+}
 s_JcColorChangeListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorChangeListener {
+        jr_init_failed(jdesc_JcColorChangeListener());
+        return JNULL;
+    }
     if !jci_JcColorChangeListener {
         jci_JcColorChangeListener = true;
+        jcb_JcColorChangeListener();
+        if jxp {
+            jcf_JcColorChangeListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

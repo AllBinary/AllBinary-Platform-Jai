@@ -11,6 +11,7 @@ jsv_JcAdjustedCircleAnimation: [1] JV;
 jsd_JcAdjustedCircleAnimation :: () {
 }
 jci_JcAdjustedCircleAnimation: bool;
+jcf_JcAdjustedCircleAnimation: bool;
 jdc_JcAdjustedCircleAnimation: *JDesc;
 jdesc_JcAdjustedCircleAnimation :: () -> *JDesc {
     if jdc_JcAdjustedCircleAnimation return jdc_JcAdjustedCircleAnimation;
@@ -43,12 +44,25 @@ jdisp_JcAdjustedCircleAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdjustedCircleAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcAdjustedCircleAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCircleAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdjustedCircleAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdjustedCircleAnimation {
+        jr_init_failed(jdesc_JcAdjustedCircleAnimation());
+        return JNULL;
+    }
     if !jci_JcAdjustedCircleAnimation {
         jci_JcAdjustedCircleAnimation = true;
-        jt1 = s_JcCircleAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdjustedCircleAnimation();
+        if jxp {
+            jcf_JcAdjustedCircleAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsv_JcAbEmail: [1] JV;
 jsd_JcAbEmail :: () {
 }
 jci_JcAbEmail: bool;
+jcf_JcAbEmail: bool;
 jdc_JcAbEmail: *JDesc;
 jdesc_JcAbEmail :: () -> *JDesc {
     if jdc_JcAbEmail return jdc_JcAbEmail;
@@ -54,9 +55,22 @@ jdisp_JcAbEmail :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbEmail :: () -> JV {
+    return JNULL;
+}
 s_JcAbEmail_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbEmail {
+        jr_init_failed(jdesc_JcAbEmail());
+        return JNULL;
+    }
     if !jci_JcAbEmail {
         jci_JcAbEmail = true;
+        jcb_JcAbEmail();
+        if jxp {
+            jcf_JcAbEmail = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

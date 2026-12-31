@@ -6,6 +6,7 @@ jsv_JcAvianUtil: [1] JV;
 jsd_JcAvianUtil :: () {
 }
 jci_JcAvianUtil: bool;
+jcf_JcAvianUtil: bool;
 jdc_JcAvianUtil: *JDesc;
 jdesc_JcAvianUtil :: () -> *JDesc {
     if jdc_JcAvianUtil return jdc_JcAvianUtil;
@@ -33,9 +34,22 @@ jdisp_JcAvianUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAvianUtil :: () -> JV {
+    return JNULL;
+}
 s_JcAvianUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAvianUtil {
+        jr_init_failed(jdesc_JcAvianUtil());
+        return JNULL;
+    }
     if !jci_JcAvianUtil {
         jci_JcAvianUtil = true;
+        jcb_JcAvianUtil();
+        if jxp {
+            jcf_JcAvianUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

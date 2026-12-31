@@ -12,6 +12,7 @@ jsd_JcExplosionResources :: () {
     jsv_JcExplosionResources[0] = JNULL;
 }
 jci_JcExplosionResources: bool;
+jcf_JcExplosionResources: bool;
 jdc_JcExplosionResources: *JDesc;
 jdesc_JcExplosionResources :: () -> *JDesc {
     if jdc_JcExplosionResources return jdc_JcExplosionResources;
@@ -43,13 +44,26 @@ jdisp_JcExplosionResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcExplosionResources_m_jclinit_0 :: () -> JV {
+jcb_JcExplosionResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcExplosionResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcExplosionResources[X_JcExplosionResources_f_instance] = jt1;
+    return JNULL;
+}
+s_JcExplosionResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcExplosionResources {
+        jr_init_failed(jdesc_JcExplosionResources());
+        return JNULL;
+    }
     if !jci_JcExplosionResources {
         jci_JcExplosionResources = true;
-        jt1 = s_JcExplosionResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcExplosionResources[X_JcExplosionResources_f_instance] = jt1;
+        jcb_JcExplosionResources();
+        if jxp {
+            jcf_JcExplosionResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

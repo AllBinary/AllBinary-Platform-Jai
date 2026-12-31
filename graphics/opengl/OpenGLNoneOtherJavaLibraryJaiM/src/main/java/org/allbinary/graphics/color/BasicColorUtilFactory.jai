@@ -6,6 +6,7 @@ jsv_JcBasicColorUtilFactory: [1] JV;
 jsd_JcBasicColorUtilFactory :: () {
 }
 jci_JcBasicColorUtilFactory: bool;
+jcf_JcBasicColorUtilFactory: bool;
 jdc_JcBasicColorUtilFactory: *JDesc;
 jdesc_JcBasicColorUtilFactory :: () -> *JDesc {
     if jdc_JcBasicColorUtilFactory return jdc_JcBasicColorUtilFactory;
@@ -33,9 +34,22 @@ jdisp_JcBasicColorUtilFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicColorUtilFactory :: () -> JV {
+    return JNULL;
+}
 s_JcBasicColorUtilFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicColorUtilFactory {
+        jr_init_failed(jdesc_JcBasicColorUtilFactory());
+        return JNULL;
+    }
     if !jci_JcBasicColorUtilFactory {
         jci_JcBasicColorUtilFactory = true;
+        jcb_JcBasicColorUtilFactory();
+        if jxp {
+            jcf_JcBasicColorUtilFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

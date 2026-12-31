@@ -14,6 +14,7 @@ jsv_JcFullScreenPaintable: [1] JV;
 jsd_JcFullScreenPaintable :: () {
 }
 jci_JcFullScreenPaintable: bool;
+jcf_JcFullScreenPaintable: bool;
 jdc_JcFullScreenPaintable: *JDesc;
 jdesc_JcFullScreenPaintable :: () -> *JDesc {
     if jdc_JcFullScreenPaintable return jdc_JcFullScreenPaintable;
@@ -52,12 +53,25 @@ jdisp_JcFullScreenPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFullScreenPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcFullScreenPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcFullScreenPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcFullScreenPaintable {
+        jr_init_failed(jdesc_JcFullScreenPaintable());
+        return JNULL;
+    }
     if !jci_JcFullScreenPaintable {
         jci_JcFullScreenPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcFullScreenPaintable();
+        if jxp {
+            jcf_JcFullScreenPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

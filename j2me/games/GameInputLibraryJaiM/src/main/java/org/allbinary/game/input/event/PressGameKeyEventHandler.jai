@@ -14,6 +14,7 @@ jsd_JcPressGameKeyEventHandler :: () {
     jsv_JcPressGameKeyEventHandler[0] = JNULL;
 }
 jci_JcPressGameKeyEventHandler: bool;
+jcf_JcPressGameKeyEventHandler: bool;
 jdc_JcPressGameKeyEventHandler: *JDesc;
 jdesc_JcPressGameKeyEventHandler :: () -> *JDesc {
     if jdc_JcPressGameKeyEventHandler return jdc_JcPressGameKeyEventHandler;
@@ -52,15 +53,28 @@ jdisp_JcPressGameKeyEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPressGameKeyEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcPressGameKeyEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcPressGameKeyEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPressGameKeyEventHandler[X_JcPressGameKeyEventHandler_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPressGameKeyEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcPressGameKeyEventHandler {
+        jr_init_failed(jdesc_JcPressGameKeyEventHandler());
+        return JNULL;
+    }
     if !jci_JcPressGameKeyEventHandler {
         jci_JcPressGameKeyEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcPressGameKeyEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPressGameKeyEventHandler[X_JcPressGameKeyEventHandler_f_instance] = jt1;
+        jcb_JcPressGameKeyEventHandler();
+        if jxp {
+            jcf_JcPressGameKeyEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

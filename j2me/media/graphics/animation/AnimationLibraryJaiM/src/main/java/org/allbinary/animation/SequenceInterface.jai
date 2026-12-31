@@ -7,6 +7,7 @@ jsv_JcSequenceInterface: [1] JV;
 jsd_JcSequenceInterface :: () {
 }
 jci_JcSequenceInterface: bool;
+jcf_JcSequenceInterface: bool;
 jdc_JcSequenceInterface: *JDesc;
 jdesc_JcSequenceInterface :: () -> *JDesc {
     if jdc_JcSequenceInterface return jdc_JcSequenceInterface;
@@ -33,9 +34,22 @@ jdisp_JcSequenceInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSequenceInterface :: () -> JV {
+    return JNULL;
+}
 s_JcSequenceInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcSequenceInterface {
+        jr_init_failed(jdesc_JcSequenceInterface());
+        return JNULL;
+    }
     if !jci_JcSequenceInterface {
         jci_JcSequenceInterface = true;
+        jcb_JcSequenceInterface();
+        if jxp {
+            jcf_JcSequenceInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

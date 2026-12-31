@@ -10,6 +10,7 @@ jsd_JcTransactionResultEntityFactory :: () {
     jsv_JcTransactionResultEntityFactory[0] = JNULL;
 }
 jci_JcTransactionResultEntityFactory: bool;
+jcf_JcTransactionResultEntityFactory: bool;
 jdc_JcTransactionResultEntityFactory: *JDesc;
 jdesc_JcTransactionResultEntityFactory :: () -> *JDesc {
     if jdc_JcTransactionResultEntityFactory return jdc_JcTransactionResultEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcTransactionResultEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransactionResultEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTransactionResultEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransactionResultEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTransactionResultEntityFactory[X_JcTransactionResultEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTransactionResultEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransactionResultEntityFactory {
+        jr_init_failed(jdesc_JcTransactionResultEntityFactory());
+        return JNULL;
+    }
     if !jci_JcTransactionResultEntityFactory {
         jci_JcTransactionResultEntityFactory = true;
-        jt1 = s_JcTransactionResultEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTransactionResultEntityFactory[X_JcTransactionResultEntityFactory_f_instance] = jt1;
+        jcb_JcTransactionResultEntityFactory();
+        if jxp {
+            jcf_JcTransactionResultEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -51,6 +51,7 @@ jsd_JcLazyImageRotationAnimation :: () {
     jsv_JcLazyImageRotationAnimation[0] = JNULL;
 }
 jci_JcLazyImageRotationAnimation: bool;
+jcf_JcLazyImageRotationAnimation: bool;
 jdc_JcLazyImageRotationAnimation: *JDesc;
 jdesc_JcLazyImageRotationAnimation :: () -> *JDesc {
     if jdc_JcLazyImageRotationAnimation return jdc_JcLazyImageRotationAnimation;
@@ -154,13 +155,26 @@ jdisp_JcLazyImageRotationAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLazyImageRotationAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcLazyImageRotationAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRotationAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcLazyImageRotationAnimation[X_JcLazyImageRotationAnimation_f_SET__REAL__ANIMATION] = jr_s("setRealAnimation");
+    return JNULL;
+}
+s_JcLazyImageRotationAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcLazyImageRotationAnimation {
+        jr_init_failed(jdesc_JcLazyImageRotationAnimation());
+        return JNULL;
+    }
     if !jci_JcLazyImageRotationAnimation {
         jci_JcLazyImageRotationAnimation = true;
-        jt1 = s_JcRotationAnimation_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcLazyImageRotationAnimation[X_JcLazyImageRotationAnimation_f_SET__REAL__ANIMATION] = jr_s("setRealAnimation");
+        jcb_JcLazyImageRotationAnimation();
+        if jxp {
+            jcf_JcLazyImageRotationAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -235,8 +249,12 @@ i_JcLazyImageRotationAnimation_m_jinit__JcLazyImageRotationAnimation_5 :: (jthis
 }
 i_JcLazyImageRotationAnimation_m_jm__setRealAnimation_0 :: (jthis: JV) -> JV {
     v_l__animation: JV;
+    v_l__loaded: JV;
+    v_l__frame: JV;
+    v_l__size: JV;
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
+    jb1, jb2, jb3: bool;
     jex1: JV;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__animation);
@@ -254,11 +272,39 @@ i_JcLazyImageRotationAnimation_m_jm__setRealAnimation_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt3 = jr_send(jt1, Z_jm__getInstance_1, JV.[jt2]);
         if jxp break jty1;
-        jr_setf(jthis, Q_f__animation, jt3);
+        v_l__loaded = jt3;
+        jt1 = jr_send(v_l__animation, Z_jm__getFrame_0, JV.[]);
         if jxp break jty1;
-        jt1 = jr_getf(jthis, Q_f__animation);
+        v_l__frame = jt1;
+        jt1 = jr_send(v_l__loaded, Z_jm__getSize_0, JV.[]);
         if jxp break jty1;
-        jt2 = jr_send(jt1, Z_jm__setState_1, JV.[v_l__animation]);
+        v_l__size = jt1;
+        jb1 = jr_gt(v_l__size, jI(0));
+        if jxp break jty1;
+        jb3 = jb1;
+        if jb3 {
+            jb2 = jr_ge(v_l__frame, v_l__size);
+            if jxp break jty1;
+            jb3 = jb2;
+        }
+        if jb3 {
+            jt1 = jr_op_rem_i(v_l__frame, v_l__size);
+            if jxp break jty1;
+            jt2 = jr_send(v_l__loaded, Z_jm__setFrame_1, JV.[jt1]);
+            if jxp break jty1;
+            jt1 = jr_send(v_l__animation, Z_jm__getDx_0, JV.[]);
+            if jxp break jty1;
+            jt2 = jr_send(v_l__loaded, Z_jm__setDx_1, JV.[jt1]);
+            if jxp break jty1;
+            jt1 = jr_send(v_l__animation, Z_jm__getDy_0, JV.[]);
+            if jxp break jty1;
+            jt2 = jr_send(v_l__loaded, Z_jm__setDy_1, JV.[jt1]);
+            if jxp break jty1;
+        } else {
+            jt1 = jr_send(v_l__loaded, Z_jm__setState_1, JV.[v_l__animation]);
+            if jxp break jty1;
+        }
+        jr_setf(jthis, Q_f__animation, v_l__loaded);
         if jxp break jty1;
         break jty1;
     }
@@ -698,6 +744,7 @@ jsv_JcLazyImageRotationAnimation__ActualRotationAnimation: [1] JV;
 jsd_JcLazyImageRotationAnimation__ActualRotationAnimation :: () {
 }
 jci_JcLazyImageRotationAnimation__ActualRotationAnimation: bool;
+jcf_JcLazyImageRotationAnimation__ActualRotationAnimation: bool;
 jdc_JcLazyImageRotationAnimation__ActualRotationAnimation: *JDesc;
 jdesc_JcLazyImageRotationAnimation__ActualRotationAnimation :: () -> *JDesc {
     if jdc_JcLazyImageRotationAnimation__ActualRotationAnimation return jdc_JcLazyImageRotationAnimation__ActualRotationAnimation;
@@ -732,12 +779,25 @@ jdisp_JcLazyImageRotationAnimation__ActualRotationAnimation :: (s: s32, jthis: J
     }
     return jr_no_method(jthis, s);
 }
-s_JcLazyImageRotationAnimation__ActualRotationAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcLazyImageRotationAnimation__ActualRotationAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRotationAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLazyImageRotationAnimation__ActualRotationAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcLazyImageRotationAnimation__ActualRotationAnimation {
+        jr_init_failed(jdesc_JcLazyImageRotationAnimation__ActualRotationAnimation());
+        return JNULL;
+    }
     if !jci_JcLazyImageRotationAnimation__ActualRotationAnimation {
         jci_JcLazyImageRotationAnimation__ActualRotationAnimation = true;
-        jt1 = s_JcRotationAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLazyImageRotationAnimation__ActualRotationAnimation();
+        if jxp {
+            jcf_JcLazyImageRotationAnimation__ActualRotationAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

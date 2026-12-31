@@ -6,6 +6,7 @@ jsv_JcJNDIUtil: [1] JV;
 jsd_JcJNDIUtil :: () {
 }
 jci_JcJNDIUtil: bool;
+jcf_JcJNDIUtil: bool;
 jdc_JcJNDIUtil: *JDesc;
 jdesc_JcJNDIUtil :: () -> *JDesc {
     if jdc_JcJNDIUtil return jdc_JcJNDIUtil;
@@ -33,9 +34,22 @@ jdisp_JcJNDIUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcJNDIUtil :: () -> JV {
+    return JNULL;
+}
 s_JcJNDIUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcJNDIUtil {
+        jr_init_failed(jdesc_JcJNDIUtil());
+        return JNULL;
+    }
     if !jci_JcJNDIUtil {
         jci_JcJNDIUtil = true;
+        jcb_JcJNDIUtil();
+        if jxp {
+            jcf_JcJNDIUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

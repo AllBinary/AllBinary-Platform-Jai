@@ -19,6 +19,7 @@ jsv_JcTouchButtonLocationHelper: [1] JV;
 jsd_JcTouchButtonLocationHelper :: () {
 }
 jci_JcTouchButtonLocationHelper: bool;
+jcf_JcTouchButtonLocationHelper: bool;
 jdc_JcTouchButtonLocationHelper: *JDesc;
 jdesc_JcTouchButtonLocationHelper :: () -> *JDesc {
     if jdc_JcTouchButtonLocationHelper return jdc_JcTouchButtonLocationHelper;
@@ -66,9 +67,22 @@ jdisp_JcTouchButtonLocationHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTouchButtonLocationHelper :: () -> JV {
+    return JNULL;
+}
 s_JcTouchButtonLocationHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonLocationHelper {
+        jr_init_failed(jdesc_JcTouchButtonLocationHelper());
+        return JNULL;
+    }
     if !jci_JcTouchButtonLocationHelper {
         jci_JcTouchButtonLocationHelper = true;
+        jcb_JcTouchButtonLocationHelper();
+        if jxp {
+            jcf_JcTouchButtonLocationHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

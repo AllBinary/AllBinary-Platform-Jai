@@ -19,6 +19,7 @@ jsd_JcGameInputMappingInstructionsCanvas :: () {
     jsv_JcGameInputMappingInstructionsCanvas[2] = JNULL;
 }
 jci_JcGameInputMappingInstructionsCanvas: bool;
+jcf_JcGameInputMappingInstructionsCanvas: bool;
 jdc_JcGameInputMappingInstructionsCanvas: *JDesc;
 jdesc_JcGameInputMappingInstructionsCanvas :: () -> *JDesc {
     if jdc_JcGameInputMappingInstructionsCanvas return jdc_JcGameInputMappingInstructionsCanvas;
@@ -52,33 +53,46 @@ jdisp_JcGameInputMappingInstructionsCanvas :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameInputMappingInstructionsCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcGameInputMappingInstructionsCanvas :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcGameCommandCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jss_JcCommand();
+    if jxp return JNULL;
+    jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
+    jt4 = s_JcCommand_m_jnew_4(jr_s("Help"), jt2, jt3, jI(1));
+    if jxp return JNULL;
+    jsv_JcGameInputMappingInstructionsCanvas[X_JcGameInputMappingInstructionsCanvas_f_DISPLAY] = jt4;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jss_JcCommand();
+    if jxp return JNULL;
+    jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
+    jt4 = s_JcCommand_m_jnew_4(jr_s("Close"), jt2, jt3, jI(1));
+    if jxp return JNULL;
+    jsv_JcGameInputMappingInstructionsCanvas[X_JcGameInputMappingInstructionsCanvas_f_CLOSE] = jt4;
+    jsv_JcGameInputMappingInstructionsCanvas[X_JcGameInputMappingInstructionsCanvas_f_NAME] = jr_s("GameInputMappingInstructionsCanvas");
+    return JNULL;
+}
+s_JcGameInputMappingInstructionsCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInputMappingInstructionsCanvas {
+        jr_init_failed(jdesc_JcGameInputMappingInstructionsCanvas());
+        return JNULL;
+    }
     if !jci_JcGameInputMappingInstructionsCanvas {
         jci_JcGameInputMappingInstructionsCanvas = true;
-        jt1 = s_JcGameCommandCanvas_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jss_JcCommand();
-        if jxp return JNULL;
-        jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
-        jt4 = s_JcCommand_m_jnew_4(jr_s("Help"), jt2, jt3, jI(1));
-        if jxp return JNULL;
-        jsv_JcGameInputMappingInstructionsCanvas[X_JcGameInputMappingInstructionsCanvas_f_DISPLAY] = jt4;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jss_JcCommand();
-        if jxp return JNULL;
-        jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
-        jt4 = s_JcCommand_m_jnew_4(jr_s("Close"), jt2, jt3, jI(1));
-        if jxp return JNULL;
-        jsv_JcGameInputMappingInstructionsCanvas[X_JcGameInputMappingInstructionsCanvas_f_CLOSE] = jt4;
-        jsv_JcGameInputMappingInstructionsCanvas[X_JcGameInputMappingInstructionsCanvas_f_NAME] = jr_s("GameInputMappingInstructionsCanvas");
+        jcb_JcGameInputMappingInstructionsCanvas();
+        if jxp {
+            jcf_JcGameInputMappingInstructionsCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -5,18 +5,21 @@
 //@sel Z_jm__setListener_1
 //@sel Z_jm__fire_1
 //@sel Z_jm__fireEvent_1
+//@fld Q_f__lockObject
 jsv_JcResizableListenerHandler: [1] JV;
 X_JcResizableListenerHandler_f_instance :: 0;
 jsd_JcResizableListenerHandler :: () {
     jsv_JcResizableListenerHandler[0] = JNULL;
 }
 jci_JcResizableListenerHandler: bool;
+jcf_JcResizableListenerHandler: bool;
 jdc_JcResizableListenerHandler: *JDesc;
 jdesc_JcResizableListenerHandler :: () -> *JDesc {
     if jdc_JcResizableListenerHandler return jdc_JcResizableListenerHandler;
     d := jr_desc_new("JcResizableListenerHandler", "org.allbinary.graphics", "class", jhas_JcResizableListenerHandler, jdisp_JcResizableListenerHandler, jnewi_JcResizableListenerHandler);
     jdc_JcResizableListenerHandler = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_link(d);
     return d;
 }
@@ -44,13 +47,26 @@ jdisp_JcResizableListenerHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcResizableListenerHandler_m_jclinit_0 :: () -> JV {
+jcb_JcResizableListenerHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcResizableListenerHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcResizableListenerHandler[X_JcResizableListenerHandler_f_instance] = jt1;
+    return JNULL;
+}
+s_JcResizableListenerHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcResizableListenerHandler {
+        jr_init_failed(jdesc_JcResizableListenerHandler());
+        return JNULL;
+    }
     if !jci_JcResizableListenerHandler {
         jci_JcResizableListenerHandler = true;
-        jt1 = s_JcResizableListenerHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcResizableListenerHandler[X_JcResizableListenerHandler_f_instance] = jt1;
+        jcb_JcResizableListenerHandler();
+        if jxp {
+            jcf_JcResizableListenerHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -68,6 +84,10 @@ s_JcResizableListenerHandler_m_jnew_0 :: () -> JV {
 i_JcResizableListenerHandler_m_jinit__JcResizableListenerHandler_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     return JNULL;
 }
@@ -88,6 +108,9 @@ i_JcResizableListenerHandler_m_jm__fire_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcResizableListenerHandler_m_jm__fireEvent_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__value: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 

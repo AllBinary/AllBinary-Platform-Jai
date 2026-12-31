@@ -28,6 +28,7 @@ jsd_JcBasketData :: () {
     jsv_JcBasketData[10] = JNULL;
 }
 jci_JcBasketData: bool;
+jcf_JcBasketData: bool;
 jdc_JcBasketData: *JDesc;
 jdesc_JcBasketData :: () -> *JDesc {
     if jdc_JcBasketData return jdc_JcBasketData;
@@ -55,20 +56,33 @@ jdisp_JcBasketData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasketData :: () -> JV {
+    jsv_JcBasketData[X_JcBasketData_f_BASKET] = jr_s("BASKET");
+    jsv_JcBasketData[X_JcBasketData_f_NAME] = jr_s("NAME");
+    jsv_JcBasketData[X_JcBasketData_f_BASKETREVIEW] = jr_s("BASKET_REVIEW");
+    jsv_JcBasketData[X_JcBasketData_f_TOTALWEIGHT] = jr_s("BASKET_TOTALWEIGTH");
+    jsv_JcBasketData[X_JcBasketData_f_ITEMTOTAL] = jr_s("BASKET_ITEMTOTAL");
+    jsv_JcBasketData[X_JcBasketData_f_ITEMTOTALINBASKET] = jr_s("BASKET_ITEMTOTALINBASKET");
+    jsv_JcBasketData[X_JcBasketData_f_SUBTOTAL] = jr_s("BASKET_SUBTOTAL");
+    jsv_JcBasketData[X_JcBasketData_f_ISEMPTY] = jr_s("BASKET_ISEMPTY");
+    jsv_JcBasketData[X_JcBasketData_f_INSERT] = jr_s("BASKET_INSERT");
+    jsv_JcBasketData[X_JcBasketData_f_DELETE] = jr_s("BASKET_DELETE");
+    jsv_JcBasketData[X_JcBasketData_f_ADJUST] = jr_s("BASKET_ADJUST");
+    return JNULL;
+}
 s_JcBasketData_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasketData {
+        jr_init_failed(jdesc_JcBasketData());
+        return JNULL;
+    }
     if !jci_JcBasketData {
         jci_JcBasketData = true;
-        jsv_JcBasketData[X_JcBasketData_f_BASKET] = jr_s("BASKET");
-        jsv_JcBasketData[X_JcBasketData_f_NAME] = jr_s("NAME");
-        jsv_JcBasketData[X_JcBasketData_f_BASKETREVIEW] = jr_s("BASKET_REVIEW");
-        jsv_JcBasketData[X_JcBasketData_f_TOTALWEIGHT] = jr_s("BASKET_TOTALWEIGTH");
-        jsv_JcBasketData[X_JcBasketData_f_ITEMTOTAL] = jr_s("BASKET_ITEMTOTAL");
-        jsv_JcBasketData[X_JcBasketData_f_ITEMTOTALINBASKET] = jr_s("BASKET_ITEMTOTALINBASKET");
-        jsv_JcBasketData[X_JcBasketData_f_SUBTOTAL] = jr_s("BASKET_SUBTOTAL");
-        jsv_JcBasketData[X_JcBasketData_f_ISEMPTY] = jr_s("BASKET_ISEMPTY");
-        jsv_JcBasketData[X_JcBasketData_f_INSERT] = jr_s("BASKET_INSERT");
-        jsv_JcBasketData[X_JcBasketData_f_DELETE] = jr_s("BASKET_DELETE");
-        jsv_JcBasketData[X_JcBasketData_f_ADJUST] = jr_s("BASKET_ADJUST");
+        jcb_JcBasketData();
+        if jxp {
+            jcf_JcBasketData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcCategoryTag: [1] JV;
 jsd_JcCategoryTag :: () {
 }
 jci_JcCategoryTag: bool;
+jcf_JcCategoryTag: bool;
 jdc_JcCategoryTag: *JDesc;
 jdesc_JcCategoryTag :: () -> *JDesc {
     if jdc_JcCategoryTag return jdc_JcCategoryTag;
@@ -49,12 +50,25 @@ jdisp_JcCategoryTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCategoryTag_m_jclinit_0 :: () -> JV {
+jcb_JcCategoryTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCategoryTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryTag {
+        jr_init_failed(jdesc_JcCategoryTag());
+        return JNULL;
+    }
     if !jci_JcCategoryTag {
         jci_JcCategoryTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCategoryTag();
+        if jxp {
+            jcf_JcCategoryTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

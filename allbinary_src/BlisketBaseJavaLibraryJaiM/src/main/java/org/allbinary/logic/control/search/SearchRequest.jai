@@ -22,6 +22,7 @@ jsv_JcSearchRequest: [1] JV;
 jsd_JcSearchRequest :: () {
 }
 jci_JcSearchRequest: bool;
+jcf_JcSearchRequest: bool;
 jdc_JcSearchRequest: *JDesc;
 jdesc_JcSearchRequest :: () -> *JDesc {
     if jdc_JcSearchRequest return jdc_JcSearchRequest;
@@ -73,12 +74,25 @@ jdisp_JcSearchRequest :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSearchRequest_m_jclinit_0 :: () -> JV {
+jcb_JcSearchRequest :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbContext_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSearchRequest_m_jclinit_0 :: () -> JV {
+    if jcf_JcSearchRequest {
+        jr_init_failed(jdesc_JcSearchRequest());
+        return JNULL;
+    }
     if !jci_JcSearchRequest {
         jci_JcSearchRequest = true;
-        jt1 = s_JcAbContext_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSearchRequest();
+        if jxp {
+            jcf_JcSearchRequest = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

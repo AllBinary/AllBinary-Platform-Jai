@@ -12,6 +12,7 @@ jsv_JcPaymentTag: [1] JV;
 jsd_JcPaymentTag :: () {
 }
 jci_JcPaymentTag: bool;
+jcf_JcPaymentTag: bool;
 jdc_JcPaymentTag: *JDesc;
 jdesc_JcPaymentTag :: () -> *JDesc {
     if jdc_JcPaymentTag return jdc_JcPaymentTag;
@@ -48,12 +49,25 @@ jdisp_JcPaymentTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentTag_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentTag {
+        jr_init_failed(jdesc_JcPaymentTag());
+        return JNULL;
+    }
     if !jci_JcPaymentTag {
         jci_JcPaymentTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentTag();
+        if jxp {
+            jcf_JcPaymentTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

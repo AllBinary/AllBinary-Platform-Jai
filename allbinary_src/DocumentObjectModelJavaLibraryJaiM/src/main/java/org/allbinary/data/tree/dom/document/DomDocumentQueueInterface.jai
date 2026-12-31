@@ -7,6 +7,7 @@ jsv_JcDomDocumentQueueInterface: [1] JV;
 jsd_JcDomDocumentQueueInterface :: () {
 }
 jci_JcDomDocumentQueueInterface: bool;
+jcf_JcDomDocumentQueueInterface: bool;
 jdc_JcDomDocumentQueueInterface: *JDesc;
 jdesc_JcDomDocumentQueueInterface :: () -> *JDesc {
     if jdc_JcDomDocumentQueueInterface return jdc_JcDomDocumentQueueInterface;
@@ -33,9 +34,22 @@ jdisp_JcDomDocumentQueueInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDomDocumentQueueInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDomDocumentQueueInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDomDocumentQueueInterface {
+        jr_init_failed(jdesc_JcDomDocumentQueueInterface());
+        return JNULL;
+    }
     if !jci_JcDomDocumentQueueInterface {
         jci_JcDomDocumentQueueInterface = true;
+        jcb_JcDomDocumentQueueInterface();
+        if jxp {
+            jcf_JcDomDocumentQueueInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

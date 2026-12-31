@@ -6,6 +6,7 @@ jsv_JcNoLicense: [1] JV;
 jsd_JcNoLicense :: () {
 }
 jci_JcNoLicense: bool;
+jcf_JcNoLicense: bool;
 jdc_JcNoLicense: *JDesc;
 jdesc_JcNoLicense :: () -> *JDesc {
     if jdc_JcNoLicense return jdc_JcNoLicense;
@@ -33,9 +34,22 @@ jdisp_JcNoLicense :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNoLicense :: () -> JV {
+    return JNULL;
+}
 s_JcNoLicense_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoLicense {
+        jr_init_failed(jdesc_JcNoLicense());
+        return JNULL;
+    }
     if !jci_JcNoLicense {
         jci_JcNoLicense = true;
+        jcb_JcNoLicense();
+        if jxp {
+            jcf_JcNoLicense = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

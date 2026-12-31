@@ -10,6 +10,7 @@ jsd_JcBillingAddressesEntityFactory :: () {
     jsv_JcBillingAddressesEntityFactory[0] = JNULL;
 }
 jci_JcBillingAddressesEntityFactory: bool;
+jcf_JcBillingAddressesEntityFactory: bool;
 jdc_JcBillingAddressesEntityFactory: *JDesc;
 jdesc_JcBillingAddressesEntityFactory :: () -> *JDesc {
     if jdc_JcBillingAddressesEntityFactory return jdc_JcBillingAddressesEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcBillingAddressesEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBillingAddressesEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBillingAddressesEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBillingAddressesEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBillingAddressesEntityFactory[X_JcBillingAddressesEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBillingAddressesEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBillingAddressesEntityFactory {
+        jr_init_failed(jdesc_JcBillingAddressesEntityFactory());
+        return JNULL;
+    }
     if !jci_JcBillingAddressesEntityFactory {
         jci_JcBillingAddressesEntityFactory = true;
-        jt1 = s_JcBillingAddressesEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBillingAddressesEntityFactory[X_JcBillingAddressesEntityFactory_f_instance] = jt1;
+        jcb_JcBillingAddressesEntityFactory();
+        if jxp {
+            jcf_JcBillingAddressesEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

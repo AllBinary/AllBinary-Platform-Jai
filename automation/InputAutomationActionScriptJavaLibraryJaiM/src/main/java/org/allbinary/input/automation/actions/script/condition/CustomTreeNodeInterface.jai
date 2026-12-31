@@ -6,6 +6,7 @@ jsv_JcCustomTreeNodeInterface: [1] JV;
 jsd_JcCustomTreeNodeInterface :: () {
 }
 jci_JcCustomTreeNodeInterface: bool;
+jcf_JcCustomTreeNodeInterface: bool;
 jdc_JcCustomTreeNodeInterface: *JDesc;
 jdesc_JcCustomTreeNodeInterface :: () -> *JDesc {
     if jdc_JcCustomTreeNodeInterface return jdc_JcCustomTreeNodeInterface;
@@ -31,9 +32,22 @@ jdisp_JcCustomTreeNodeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomTreeNodeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCustomTreeNodeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomTreeNodeInterface {
+        jr_init_failed(jdesc_JcCustomTreeNodeInterface());
+        return JNULL;
+    }
     if !jci_JcCustomTreeNodeInterface {
         jci_JcCustomTreeNodeInterface = true;
+        jcb_JcCustomTreeNodeInterface();
+        if jxp {
+            jcf_JcCustomTreeNodeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

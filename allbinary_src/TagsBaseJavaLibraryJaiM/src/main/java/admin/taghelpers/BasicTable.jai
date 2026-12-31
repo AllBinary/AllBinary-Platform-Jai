@@ -11,6 +11,7 @@ jsv_JcBasicTable: [1] JV;
 jsd_JcBasicTable :: () {
 }
 jci_JcBasicTable: bool;
+jcf_JcBasicTable: bool;
 jdc_JcBasicTable: *JDesc;
 jdesc_JcBasicTable :: () -> *JDesc {
     if jdc_JcBasicTable return jdc_JcBasicTable;
@@ -48,9 +49,22 @@ jdisp_JcBasicTable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicTable :: () -> JV {
+    return JNULL;
+}
 s_JcBasicTable_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTable {
+        jr_init_failed(jdesc_JcBasicTable());
+        return JNULL;
+    }
     if !jci_JcBasicTable {
         jci_JcBasicTable = true;
+        jcb_JcBasicTable();
+        if jxp {
+            jcf_JcBasicTable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

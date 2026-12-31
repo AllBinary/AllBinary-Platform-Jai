@@ -6,6 +6,7 @@ jsv_JcShakeAnimationListenerFactory: [1] JV;
 jsd_JcShakeAnimationListenerFactory :: () {
 }
 jci_JcShakeAnimationListenerFactory: bool;
+jcf_JcShakeAnimationListenerFactory: bool;
 jdc_JcShakeAnimationListenerFactory: *JDesc;
 jdesc_JcShakeAnimationListenerFactory :: () -> *JDesc {
     if jdc_JcShakeAnimationListenerFactory return jdc_JcShakeAnimationListenerFactory;
@@ -33,9 +34,22 @@ jdisp_JcShakeAnimationListenerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShakeAnimationListenerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcShakeAnimationListenerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcShakeAnimationListenerFactory {
+        jr_init_failed(jdesc_JcShakeAnimationListenerFactory());
+        return JNULL;
+    }
     if !jci_JcShakeAnimationListenerFactory {
         jci_JcShakeAnimationListenerFactory = true;
+        jcb_JcShakeAnimationListenerFactory();
+        if jxp {
+            jcf_JcShakeAnimationListenerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

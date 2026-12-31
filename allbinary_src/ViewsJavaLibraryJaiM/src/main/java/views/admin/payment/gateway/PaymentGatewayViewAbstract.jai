@@ -10,6 +10,7 @@ jsv_JcPaymentGatewayViewAbstract: [1] JV;
 jsd_JcPaymentGatewayViewAbstract :: () {
 }
 jci_JcPaymentGatewayViewAbstract: bool;
+jcf_JcPaymentGatewayViewAbstract: bool;
 jdc_JcPaymentGatewayViewAbstract: *JDesc;
 jdesc_JcPaymentGatewayViewAbstract :: () -> *JDesc {
     if jdc_JcPaymentGatewayViewAbstract return jdc_JcPaymentGatewayViewAbstract;
@@ -41,12 +42,25 @@ jdisp_JcPaymentGatewayViewAbstract :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentGatewayViewAbstract_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentGatewayViewAbstract :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoHttpComposite_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentGatewayViewAbstract_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayViewAbstract {
+        jr_init_failed(jdesc_JcPaymentGatewayViewAbstract());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayViewAbstract {
         jci_JcPaymentGatewayViewAbstract = true;
-        jt1 = s_JcTransformInfoHttpComposite_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentGatewayViewAbstract();
+        if jxp {
+            jcf_JcPaymentGatewayViewAbstract = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

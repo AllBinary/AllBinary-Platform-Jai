@@ -89,6 +89,7 @@ jsd_JcPaymentTransactionKeysFactory :: () {
     jsv_JcPaymentTransactionKeysFactory[0] = JNULL;
 }
 jci_JcPaymentTransactionKeysFactory: bool;
+jcf_JcPaymentTransactionKeysFactory: bool;
 jdc_JcPaymentTransactionKeysFactory: *JDesc;
 jdesc_JcPaymentTransactionKeysFactory :: () -> *JDesc {
     if jdc_JcPaymentTransactionKeysFactory return jdc_JcPaymentTransactionKeysFactory;
@@ -197,13 +198,26 @@ jdisp_JcPaymentTransactionKeysFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentTransactionKeysFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentTransactionKeysFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaymentTransactionKeysFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPaymentTransactionKeysFactory[X_JcPaymentTransactionKeysFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPaymentTransactionKeysFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentTransactionKeysFactory {
+        jr_init_failed(jdesc_JcPaymentTransactionKeysFactory());
+        return JNULL;
+    }
     if !jci_JcPaymentTransactionKeysFactory {
         jci_JcPaymentTransactionKeysFactory = true;
-        jt1 = s_JcPaymentTransactionKeysFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPaymentTransactionKeysFactory[X_JcPaymentTransactionKeysFactory_f_instance] = jt1;
+        jcb_JcPaymentTransactionKeysFactory();
+        if jxp {
+            jcf_JcPaymentTransactionKeysFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

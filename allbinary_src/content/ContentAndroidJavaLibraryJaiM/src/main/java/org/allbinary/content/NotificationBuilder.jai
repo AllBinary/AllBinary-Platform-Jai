@@ -9,6 +9,7 @@ jsd_JcNotificationBuilder :: () {
     jsv_JcNotificationBuilder[0] = JNULL;
 }
 jci_JcNotificationBuilder: bool;
+jcf_JcNotificationBuilder: bool;
 jdc_JcNotificationBuilder: *JDesc;
 jdesc_JcNotificationBuilder :: () -> *JDesc {
     if jdc_JcNotificationBuilder return jdc_JcNotificationBuilder;
@@ -38,13 +39,26 @@ jdisp_JcNotificationBuilder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNotificationBuilder_m_jclinit_0 :: () -> JV {
+jcb_JcNotificationBuilder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNotificationBuilder_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNotificationBuilder[X_JcNotificationBuilder_f_NULL__NOTIFICATION__BUILDER] = jt1;
+    return JNULL;
+}
+s_JcNotificationBuilder_m_jclinit_0 :: () -> JV {
+    if jcf_JcNotificationBuilder {
+        jr_init_failed(jdesc_JcNotificationBuilder());
+        return JNULL;
+    }
     if !jci_JcNotificationBuilder {
         jci_JcNotificationBuilder = true;
-        jt1 = s_JcNotificationBuilder_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNotificationBuilder[X_JcNotificationBuilder_f_NULL__NOTIFICATION__BUILDER] = jt1;
+        jcb_JcNotificationBuilder();
+        if jxp {
+            jcf_JcNotificationBuilder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

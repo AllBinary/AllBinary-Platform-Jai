@@ -6,6 +6,7 @@ jsv_JcRaceTrackStartPointUtil: [1] JV;
 jsd_JcRaceTrackStartPointUtil :: () {
 }
 jci_JcRaceTrackStartPointUtil: bool;
+jcf_JcRaceTrackStartPointUtil: bool;
 jdc_JcRaceTrackStartPointUtil: *JDesc;
 jdesc_JcRaceTrackStartPointUtil :: () -> *JDesc {
     if jdc_JcRaceTrackStartPointUtil return jdc_JcRaceTrackStartPointUtil;
@@ -33,9 +34,22 @@ jdisp_JcRaceTrackStartPointUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRaceTrackStartPointUtil :: () -> JV {
+    return JNULL;
+}
 s_JcRaceTrackStartPointUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackStartPointUtil {
+        jr_init_failed(jdesc_JcRaceTrackStartPointUtil());
+        return JNULL;
+    }
     if !jci_JcRaceTrackStartPointUtil {
         jci_JcRaceTrackStartPointUtil = true;
+        jcb_JcRaceTrackStartPointUtil();
+        if jxp {
+            jcf_JcRaceTrackStartPointUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

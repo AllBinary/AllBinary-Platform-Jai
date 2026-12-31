@@ -10,6 +10,7 @@ jsd_JcLevelLayersFinder :: () {
     jsv_JcLevelLayersFinder[0] = JNULL;
 }
 jci_JcLevelLayersFinder: bool;
+jcf_JcLevelLayersFinder: bool;
 jdc_JcLevelLayersFinder: *JDesc;
 jdesc_JcLevelLayersFinder :: () -> *JDesc {
     if jdc_JcLevelLayersFinder return jdc_JcLevelLayersFinder;
@@ -40,13 +41,26 @@ jdisp_JcLevelLayersFinder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLevelLayersFinder_m_jclinit_0 :: () -> JV {
+jcb_JcLevelLayersFinder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLevelLayersFinder_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLevelLayersFinder[X_JcLevelLayersFinder_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLevelLayersFinder_m_jclinit_0 :: () -> JV {
+    if jcf_JcLevelLayersFinder {
+        jr_init_failed(jdesc_JcLevelLayersFinder());
+        return JNULL;
+    }
     if !jci_JcLevelLayersFinder {
         jci_JcLevelLayersFinder = true;
-        jt1 = s_JcLevelLayersFinder_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLevelLayersFinder[X_JcLevelLayersFinder_f_instance] = jt1;
+        jcb_JcLevelLayersFinder();
+        if jxp {
+            jcf_JcLevelLayersFinder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

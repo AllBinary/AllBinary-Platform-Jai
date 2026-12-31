@@ -7,6 +7,7 @@ jsv_JcTextItemVisitor: [1] JV;
 jsd_JcTextItemVisitor :: () {
 }
 jci_JcTextItemVisitor: bool;
+jcf_JcTextItemVisitor: bool;
 jdc_JcTextItemVisitor: *JDesc;
 jdesc_JcTextItemVisitor :: () -> *JDesc {
     if jdc_JcTextItemVisitor return jdc_JcTextItemVisitor;
@@ -36,12 +37,25 @@ jdisp_JcTextItemVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTextItemVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcTextItemVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTextItemVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcTextItemVisitor {
+        jr_init_failed(jdesc_JcTextItemVisitor());
+        return JNULL;
+    }
     if !jci_JcTextItemVisitor {
         jci_JcTextItemVisitor = true;
-        jt1 = s_JcVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTextItemVisitor();
+        if jxp {
+            jcf_JcTextItemVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

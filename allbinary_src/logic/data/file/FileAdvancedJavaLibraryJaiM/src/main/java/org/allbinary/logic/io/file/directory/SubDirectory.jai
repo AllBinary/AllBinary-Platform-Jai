@@ -14,6 +14,7 @@ jsd_JcSubDirectory :: () {
     jsv_JcSubDirectory[0] = JNULL;
 }
 jci_JcSubDirectory: bool;
+jcf_JcSubDirectory: bool;
 jdc_JcSubDirectory: *JDesc;
 jdesc_JcSubDirectory :: () -> *JDesc {
     if jdc_JcSubDirectory return jdc_JcSubDirectory;
@@ -52,13 +53,26 @@ jdisp_JcSubDirectory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSubDirectory_m_jclinit_0 :: () -> JV {
+jcb_JcSubDirectory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSubDirectory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSubDirectory[X_JcSubDirectory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSubDirectory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSubDirectory {
+        jr_init_failed(jdesc_JcSubDirectory());
+        return JNULL;
+    }
     if !jci_JcSubDirectory {
         jci_JcSubDirectory = true;
-        jt1 = s_JcSubDirectory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSubDirectory[X_JcSubDirectory_f_instance] = jt1;
+        jcb_JcSubDirectory();
+        if jxp {
+            jcf_JcSubDirectory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

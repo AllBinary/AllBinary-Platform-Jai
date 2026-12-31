@@ -7,6 +7,7 @@ jsv_JcSpecialStrafeRightGameInputInterfaceProcessor: [1] JV;
 jsd_JcSpecialStrafeRightGameInputInterfaceProcessor :: () {
 }
 jci_JcSpecialStrafeRightGameInputInterfaceProcessor: bool;
+jcf_JcSpecialStrafeRightGameInputInterfaceProcessor: bool;
 jdc_JcSpecialStrafeRightGameInputInterfaceProcessor: *JDesc;
 jdesc_JcSpecialStrafeRightGameInputInterfaceProcessor :: () -> *JDesc {
     if jdc_JcSpecialStrafeRightGameInputInterfaceProcessor return jdc_JcSpecialStrafeRightGameInputInterfaceProcessor;
@@ -33,12 +34,25 @@ jdisp_JcSpecialStrafeRightGameInputInterfaceProcessor :: (s: s32, jthis: JV, a: 
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialStrafeRightGameInputInterfaceProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialStrafeRightGameInputInterfaceProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSpecialGameInputInterfaceProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialStrafeRightGameInputInterfaceProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialStrafeRightGameInputInterfaceProcessor {
+        jr_init_failed(jdesc_JcSpecialStrafeRightGameInputInterfaceProcessor());
+        return JNULL;
+    }
     if !jci_JcSpecialStrafeRightGameInputInterfaceProcessor {
         jci_JcSpecialStrafeRightGameInputInterfaceProcessor = true;
-        jt1 = s_JcSpecialGameInputInterfaceProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpecialStrafeRightGameInputInterfaceProcessor();
+        if jxp {
+            jcf_JcSpecialStrafeRightGameInputInterfaceProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

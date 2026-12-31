@@ -10,6 +10,7 @@ jsv_JcColorCompositeSpriteIndexedAnimationFactory: [1] JV;
 jsd_JcColorCompositeSpriteIndexedAnimationFactory :: () {
 }
 jci_JcColorCompositeSpriteIndexedAnimationFactory: bool;
+jcf_JcColorCompositeSpriteIndexedAnimationFactory: bool;
 jdc_JcColorCompositeSpriteIndexedAnimationFactory: *JDesc;
 jdesc_JcColorCompositeSpriteIndexedAnimationFactory :: () -> *JDesc {
     if jdc_JcColorCompositeSpriteIndexedAnimationFactory return jdc_JcColorCompositeSpriteIndexedAnimationFactory;
@@ -41,12 +42,25 @@ jdisp_JcColorCompositeSpriteIndexedAnimationFactory :: (s: s32, jthis: JV, a: []
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorCompositeSpriteIndexedAnimationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcColorCompositeSpriteIndexedAnimationFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcColorCompositeSpriteIndexedAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorCompositeSpriteIndexedAnimationFactory {
+        jr_init_failed(jdesc_JcColorCompositeSpriteIndexedAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcColorCompositeSpriteIndexedAnimationFactory {
         jci_JcColorCompositeSpriteIndexedAnimationFactory = true;
-        jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcColorCompositeSpriteIndexedAnimationFactory();
+        if jxp {
+            jcf_JcColorCompositeSpriteIndexedAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

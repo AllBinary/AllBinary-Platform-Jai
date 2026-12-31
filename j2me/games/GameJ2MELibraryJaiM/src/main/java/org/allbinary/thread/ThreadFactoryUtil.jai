@@ -13,6 +13,7 @@ jsd_JcThreadFactoryUtil :: () {
     jsv_JcThreadFactoryUtil[0] = JNULL;
 }
 jci_JcThreadFactoryUtil: bool;
+jcf_JcThreadFactoryUtil: bool;
 jdc_JcThreadFactoryUtil: *JDesc;
 jdesc_JcThreadFactoryUtil :: () -> *JDesc {
     if jdc_JcThreadFactoryUtil return jdc_JcThreadFactoryUtil;
@@ -49,13 +50,26 @@ jdisp_JcThreadFactoryUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcThreadFactoryUtil_m_jclinit_0 :: () -> JV {
+jcb_JcThreadFactoryUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcThreadFactoryUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcThreadFactoryUtil[X_JcThreadFactoryUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcThreadFactoryUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcThreadFactoryUtil {
+        jr_init_failed(jdesc_JcThreadFactoryUtil());
+        return JNULL;
+    }
     if !jci_JcThreadFactoryUtil {
         jci_JcThreadFactoryUtil = true;
-        jt1 = s_JcThreadFactoryUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcThreadFactoryUtil[X_JcThreadFactoryUtil_f_instance] = jt1;
+        jcb_JcThreadFactoryUtil();
+        if jxp {
+            jcf_JcThreadFactoryUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

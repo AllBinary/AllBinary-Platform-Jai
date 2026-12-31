@@ -30,6 +30,7 @@ jsv_JcShaderComposite: [1] JV;
 jsd_JcShaderComposite :: () {
 }
 jci_JcShaderComposite: bool;
+jcf_JcShaderComposite: bool;
 jdc_JcShaderComposite: *JDesc;
 jdesc_JcShaderComposite :: () -> *JDesc {
     if jdc_JcShaderComposite return jdc_JcShaderComposite;
@@ -79,9 +80,22 @@ jdisp_JcShaderComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShaderComposite :: () -> JV {
+    return JNULL;
+}
 s_JcShaderComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcShaderComposite {
+        jr_init_failed(jdesc_JcShaderComposite());
+        return JNULL;
+    }
     if !jci_JcShaderComposite {
         jci_JcShaderComposite = true;
+        jcb_JcShaderComposite();
+        if jxp {
+            jcf_JcShaderComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

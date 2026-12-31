@@ -5,6 +5,7 @@
 //@sel Z_jm__processRelease_2
 //@sel Z_jm__releaseTouchButtonInput_3
 //@sel Z_jm__pressTouchButtonInput_3
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__rectangleCollisionUtil
 //@fld Q_f__upGameKeyEventHandler
@@ -16,12 +17,14 @@ jsv_JcTouchButtonRecognizer: [1] JV;
 jsd_JcTouchButtonRecognizer :: () {
 }
 jci_JcTouchButtonRecognizer: bool;
+jcf_JcTouchButtonRecognizer: bool;
 jdc_JcTouchButtonRecognizer: *JDesc;
 jdesc_JcTouchButtonRecognizer :: () -> *JDesc {
     if jdc_JcTouchButtonRecognizer return jdc_JcTouchButtonRecognizer;
     d := jr_desc_new("JcTouchButtonRecognizer", "org.allbinary.input.motion.button", "class", jhas_JcTouchButtonRecognizer, jdisp_JcTouchButtonRecognizer, jnewi_JcTouchButtonRecognizer);
     jdc_JcTouchButtonRecognizer = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__rectangleCollisionUtil, JNULL);
     jr_add_slot(d, Q_f__upGameKeyEventHandler, JNULL);
@@ -56,9 +59,22 @@ jdisp_JcTouchButtonRecognizer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTouchButtonRecognizer :: () -> JV {
+    return JNULL;
+}
 s_JcTouchButtonRecognizer_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonRecognizer {
+        jr_init_failed(jdesc_JcTouchButtonRecognizer());
+        return JNULL;
+    }
     if !jci_JcTouchButtonRecognizer {
         jci_JcTouchButtonRecognizer = true;
+        jcb_JcTouchButtonRecognizer();
+        if jxp {
+            jcf_JcTouchButtonRecognizer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -76,6 +92,10 @@ s_JcTouchButtonRecognizer_m_jnew_0 :: () -> JV {
 i_JcTouchButtonRecognizer_m_jinit__JcTouchButtonRecognizer_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -160,6 +180,8 @@ i_JcTouchButtonRecognizer_m_jm__releaseTouchButtonInput_3 :: (jthis: JV, a1: JV,
     v_l__index: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__lastPressedTouchButtonInput);
     if jxp return JNULL;
     v_l__touchButtonInput = jt1;
@@ -246,6 +268,8 @@ i_JcTouchButtonRecognizer_m_jm__pressTouchButtonInput_3 :: (jthis: JV, a1: JV, a
     v_l__index: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcTouchButtonFactory_m_jm__getInstance_0();
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__getList_0, JV.[]);

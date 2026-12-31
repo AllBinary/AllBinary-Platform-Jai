@@ -7,6 +7,7 @@ jsv_JcMultiGeographicMapBehavior: [1] JV;
 jsd_JcMultiGeographicMapBehavior :: () {
 }
 jci_JcMultiGeographicMapBehavior: bool;
+jcf_JcMultiGeographicMapBehavior: bool;
 jdc_JcMultiGeographicMapBehavior: *JDesc;
 jdesc_JcMultiGeographicMapBehavior :: () -> *JDesc {
     if jdc_JcMultiGeographicMapBehavior return jdc_JcMultiGeographicMapBehavior;
@@ -36,9 +37,22 @@ jdisp_JcMultiGeographicMapBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMultiGeographicMapBehavior :: () -> JV {
+    return JNULL;
+}
 s_JcMultiGeographicMapBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultiGeographicMapBehavior {
+        jr_init_failed(jdesc_JcMultiGeographicMapBehavior());
+        return JNULL;
+    }
     if !jci_JcMultiGeographicMapBehavior {
         jci_JcMultiGeographicMapBehavior = true;
+        jcb_JcMultiGeographicMapBehavior();
+        if jxp {
+            jcf_JcMultiGeographicMapBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -19,6 +19,7 @@ jsd_JcGenericProfileActionScript :: () {
     jsv_JcGenericProfileActionScript[0] = JNULL;
 }
 jci_JcGenericProfileActionScript: bool;
+jcf_JcGenericProfileActionScript: bool;
 jdc_JcGenericProfileActionScript: *JDesc;
 jdesc_JcGenericProfileActionScript :: () -> *JDesc {
     if jdc_JcGenericProfileActionScript return jdc_JcGenericProfileActionScript;
@@ -62,13 +63,26 @@ jdisp_JcGenericProfileActionScript :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGenericProfileActionScript_m_jclinit_0 :: () -> JV {
+jcb_JcGenericProfileActionScript :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDefaultMutableTreeNode_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcGenericProfileActionScript[X_JcGenericProfileActionScript_f_NAME] = jr_s("Root");
+    return JNULL;
+}
+s_JcGenericProfileActionScript_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfileActionScript {
+        jr_init_failed(jdesc_JcGenericProfileActionScript());
+        return JNULL;
+    }
     if !jci_JcGenericProfileActionScript {
         jci_JcGenericProfileActionScript = true;
-        jt1 = s_JcDefaultMutableTreeNode_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcGenericProfileActionScript[X_JcGenericProfileActionScript_f_NAME] = jr_s("Root");
+        jcb_JcGenericProfileActionScript();
+        if jxp {
+            jcf_JcGenericProfileActionScript = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

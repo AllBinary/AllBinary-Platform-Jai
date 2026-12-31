@@ -8,6 +8,7 @@ jsv_JcViewEditorWebStoreAdminUserFactory: [1] JV;
 jsd_JcViewEditorWebStoreAdminUserFactory :: () {
 }
 jci_JcViewEditorWebStoreAdminUserFactory: bool;
+jcf_JcViewEditorWebStoreAdminUserFactory: bool;
 jdc_JcViewEditorWebStoreAdminUserFactory: *JDesc;
 jdesc_JcViewEditorWebStoreAdminUserFactory :: () -> *JDesc {
     if jdc_JcViewEditorWebStoreAdminUserFactory return jdc_JcViewEditorWebStoreAdminUserFactory;
@@ -40,9 +41,22 @@ jdisp_JcViewEditorWebStoreAdminUserFactory :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcViewEditorWebStoreAdminUserFactory :: () -> JV {
+    return JNULL;
+}
 s_JcViewEditorWebStoreAdminUserFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewEditorWebStoreAdminUserFactory {
+        jr_init_failed(jdesc_JcViewEditorWebStoreAdminUserFactory());
+        return JNULL;
+    }
     if !jci_JcViewEditorWebStoreAdminUserFactory {
         jci_JcViewEditorWebStoreAdminUserFactory = true;
+        jcb_JcViewEditorWebStoreAdminUserFactory();
+        if jxp {
+            jcf_JcViewEditorWebStoreAdminUserFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

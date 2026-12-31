@@ -12,6 +12,7 @@ jsd_JcRandomRotationFactory :: () {
     jsv_JcRandomRotationFactory[0] = JNULL;
 }
 jci_JcRandomRotationFactory: bool;
+jcf_JcRandomRotationFactory: bool;
 jdc_JcRandomRotationFactory: *JDesc;
 jdesc_JcRandomRotationFactory :: () -> *JDesc {
     if jdc_JcRandomRotationFactory return jdc_JcRandomRotationFactory;
@@ -45,13 +46,26 @@ jdisp_JcRandomRotationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRandomRotationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcRandomRotationFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRandomRotationFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRandomRotationFactory[X_JcRandomRotationFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcRandomRotationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRandomRotationFactory {
+        jr_init_failed(jdesc_JcRandomRotationFactory());
+        return JNULL;
+    }
     if !jci_JcRandomRotationFactory {
         jci_JcRandomRotationFactory = true;
-        jt1 = s_JcRandomRotationFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRandomRotationFactory[X_JcRandomRotationFactory_f_instance] = jt1;
+        jcb_JcRandomRotationFactory();
+        if jxp {
+            jcf_JcRandomRotationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

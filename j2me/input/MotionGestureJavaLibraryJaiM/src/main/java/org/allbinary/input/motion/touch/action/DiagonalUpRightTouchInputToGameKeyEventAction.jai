@@ -8,6 +8,7 @@ jsd_JcDiagonalUpRightTouchInputToGameKeyEventAction :: () {
     jsv_JcDiagonalUpRightTouchInputToGameKeyEventAction[0] = JNULL;
 }
 jci_JcDiagonalUpRightTouchInputToGameKeyEventAction: bool;
+jcf_JcDiagonalUpRightTouchInputToGameKeyEventAction: bool;
 jdc_JcDiagonalUpRightTouchInputToGameKeyEventAction: *JDesc;
 jdesc_JcDiagonalUpRightTouchInputToGameKeyEventAction :: () -> *JDesc {
     if jdc_JcDiagonalUpRightTouchInputToGameKeyEventAction return jdc_JcDiagonalUpRightTouchInputToGameKeyEventAction;
@@ -35,17 +36,30 @@ jdisp_JcDiagonalUpRightTouchInputToGameKeyEventAction :: (s: s32, jthis: JV, a: 
     }
     return jr_no_method(jthis, s);
 }
-s_JcDiagonalUpRightTouchInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+jcb_JcDiagonalUpRightTouchInputToGameKeyEventAction :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcDiagonalUpRightTouchInputToGameKeyEventAction[X_JcDiagonalUpRightTouchInputToGameKeyEventAction_f_instance] = jt2;
+    return JNULL;
+}
+s_JcDiagonalUpRightTouchInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcDiagonalUpRightTouchInputToGameKeyEventAction {
+        jr_init_failed(jdesc_JcDiagonalUpRightTouchInputToGameKeyEventAction());
+        return JNULL;
+    }
     if !jci_JcDiagonalUpRightTouchInputToGameKeyEventAction {
         jci_JcDiagonalUpRightTouchInputToGameKeyEventAction = true;
-        jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcDiagonalUpRightTouchInputToGameKeyEventAction[X_JcDiagonalUpRightTouchInputToGameKeyEventAction_f_instance] = jt2;
+        jcb_JcDiagonalUpRightTouchInputToGameKeyEventAction();
+        if jxp {
+            jcf_JcDiagonalUpRightTouchInputToGameKeyEventAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

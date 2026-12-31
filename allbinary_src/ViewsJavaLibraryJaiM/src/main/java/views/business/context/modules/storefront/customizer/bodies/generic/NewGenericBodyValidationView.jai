@@ -14,6 +14,7 @@ jsv_JcNewGenericBodyValidationView: [1] JV;
 jsd_JcNewGenericBodyValidationView :: () {
 }
 jci_JcNewGenericBodyValidationView: bool;
+jcf_JcNewGenericBodyValidationView: bool;
 jdc_JcNewGenericBodyValidationView: *JDesc;
 jdesc_JcNewGenericBodyValidationView :: () -> *JDesc {
     if jdc_JcNewGenericBodyValidationView return jdc_JcNewGenericBodyValidationView;
@@ -54,12 +55,25 @@ jdisp_JcNewGenericBodyValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNewGenericBodyValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcNewGenericBodyValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGenericBodyCustomizerView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNewGenericBodyValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcNewGenericBodyValidationView {
+        jr_init_failed(jdesc_JcNewGenericBodyValidationView());
+        return JNULL;
+    }
     if !jci_JcNewGenericBodyValidationView {
         jci_JcNewGenericBodyValidationView = true;
-        jt1 = s_JcGenericBodyCustomizerView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNewGenericBodyValidationView();
+        if jxp {
+            jcf_JcNewGenericBodyValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

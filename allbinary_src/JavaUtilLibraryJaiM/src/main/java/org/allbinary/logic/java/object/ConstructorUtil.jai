@@ -6,6 +6,7 @@ jsv_JcConstructorUtil: [1] JV;
 jsd_JcConstructorUtil :: () {
 }
 jci_JcConstructorUtil: bool;
+jcf_JcConstructorUtil: bool;
 jdc_JcConstructorUtil: *JDesc;
 jdesc_JcConstructorUtil :: () -> *JDesc {
     if jdc_JcConstructorUtil return jdc_JcConstructorUtil;
@@ -33,9 +34,22 @@ jdisp_JcConstructorUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcConstructorUtil :: () -> JV {
+    return JNULL;
+}
 s_JcConstructorUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcConstructorUtil {
+        jr_init_failed(jdesc_JcConstructorUtil());
+        return JNULL;
+    }
     if !jci_JcConstructorUtil {
         jci_JcConstructorUtil = true;
+        jcb_JcConstructorUtil();
+        if jxp {
+            jcf_JcConstructorUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

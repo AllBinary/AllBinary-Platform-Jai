@@ -16,6 +16,7 @@ jsv_JcCssStyleValidation: [1] JV;
 jsd_JcCssStyleValidation :: () {
 }
 jci_JcCssStyleValidation: bool;
+jcf_JcCssStyleValidation: bool;
 jdc_JcCssStyleValidation: *JDesc;
 jdesc_JcCssStyleValidation :: () -> *JDesc {
     if jdc_JcCssStyleValidation return jdc_JcCssStyleValidation;
@@ -62,12 +63,25 @@ jdisp_JcCssStyleValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCssStyleValidation_m_jclinit_0 :: () -> JV {
+jcb_JcCssStyleValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCssStyleValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcCssStyleValidation {
+        jr_init_failed(jdesc_JcCssStyleValidation());
+        return JNULL;
+    }
     if !jci_JcCssStyleValidation {
         jci_JcCssStyleValidation = true;
-        jt1 = s_JcValidation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCssStyleValidation();
+        if jxp {
+            jcf_JcCssStyleValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

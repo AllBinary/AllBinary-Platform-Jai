@@ -13,6 +13,7 @@ jsv_JcSecretComposite: [1] JV;
 jsd_JcSecretComposite :: () {
 }
 jci_JcSecretComposite: bool;
+jcf_JcSecretComposite: bool;
 jdc_JcSecretComposite: *JDesc;
 jdesc_JcSecretComposite :: () -> *JDesc {
     if jdc_JcSecretComposite return jdc_JcSecretComposite;
@@ -47,12 +48,25 @@ jdisp_JcSecretComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSecretComposite_m_jclinit_0 :: () -> JV {
+jcb_JcSecretComposite :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseSecretComposite_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSecretComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcSecretComposite {
+        jr_init_failed(jdesc_JcSecretComposite());
+        return JNULL;
+    }
     if !jci_JcSecretComposite {
         jci_JcSecretComposite = true;
-        jt1 = s_JcBaseSecretComposite_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSecretComposite();
+        if jxp {
+            jcf_JcSecretComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

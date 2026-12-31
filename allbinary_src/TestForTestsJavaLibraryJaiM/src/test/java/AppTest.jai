@@ -9,6 +9,7 @@ jsv_JcAppTest: [1] JV;
 jsd_JcAppTest :: () {
 }
 jci_JcAppTest: bool;
+jcf_JcAppTest: bool;
 jdc_JcAppTest: *JDesc;
 jdesc_JcAppTest :: () -> *JDesc {
     if jdc_JcAppTest return jdc_JcAppTest;
@@ -42,9 +43,22 @@ jdisp_JcAppTest :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAppTest :: () -> JV {
+    return JNULL;
+}
 s_JcAppTest_m_jclinit_0 :: () -> JV {
+    if jcf_JcAppTest {
+        jr_init_failed(jdesc_JcAppTest());
+        return JNULL;
+    }
     if !jci_JcAppTest {
         jci_JcAppTest = true;
+        jcb_JcAppTest();
+        if jxp {
+            jcf_JcAppTest = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

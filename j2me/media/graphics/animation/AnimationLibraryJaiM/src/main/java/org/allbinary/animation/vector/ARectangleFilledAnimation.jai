@@ -10,6 +10,7 @@ jsv_JcARectangleFilledAnimation: [1] JV;
 jsd_JcARectangleFilledAnimation :: () {
 }
 jci_JcARectangleFilledAnimation: bool;
+jcf_JcARectangleFilledAnimation: bool;
 jdc_JcARectangleFilledAnimation: *JDesc;
 jdesc_JcARectangleFilledAnimation :: () -> *JDesc {
     if jdc_JcARectangleFilledAnimation return jdc_JcARectangleFilledAnimation;
@@ -43,12 +44,25 @@ jdisp_JcARectangleFilledAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcARectangleFilledAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcARectangleFilledAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRectangleFilledAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcARectangleFilledAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcARectangleFilledAnimation {
+        jr_init_failed(jdesc_JcARectangleFilledAnimation());
+        return JNULL;
+    }
     if !jci_JcARectangleFilledAnimation {
         jci_JcARectangleFilledAnimation = true;
-        jt1 = s_JcRectangleFilledAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcARectangleFilledAnimation();
+        if jxp {
+            jcf_JcARectangleFilledAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

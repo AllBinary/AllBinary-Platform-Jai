@@ -11,6 +11,7 @@ jsv_JcBasicTransformerInterface: [1] JV;
 jsd_JcBasicTransformerInterface :: () {
 }
 jci_JcBasicTransformerInterface: bool;
+jcf_JcBasicTransformerInterface: bool;
 jdc_JcBasicTransformerInterface: *JDesc;
 jdesc_JcBasicTransformerInterface :: () -> *JDesc {
     if jdc_JcBasicTransformerInterface return jdc_JcBasicTransformerInterface;
@@ -46,9 +47,22 @@ jdisp_JcBasicTransformerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicTransformerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBasicTransformerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTransformerInterface {
+        jr_init_failed(jdesc_JcBasicTransformerInterface());
+        return JNULL;
+    }
     if !jci_JcBasicTransformerInterface {
         jci_JcBasicTransformerInterface = true;
+        jcb_JcBasicTransformerInterface();
+        if jxp {
+            jcf_JcBasicTransformerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

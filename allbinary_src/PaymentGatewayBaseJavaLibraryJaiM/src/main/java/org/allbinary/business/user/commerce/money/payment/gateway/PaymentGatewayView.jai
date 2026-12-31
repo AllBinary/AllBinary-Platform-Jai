@@ -12,6 +12,7 @@ jsv_JcPaymentGatewayView: [1] JV;
 jsd_JcPaymentGatewayView :: () {
 }
 jci_JcPaymentGatewayView: bool;
+jcf_JcPaymentGatewayView: bool;
 jdc_JcPaymentGatewayView: *JDesc;
 jdesc_JcPaymentGatewayView :: () -> *JDesc {
     if jdc_JcPaymentGatewayView return jdc_JcPaymentGatewayView;
@@ -46,9 +47,22 @@ jdisp_JcPaymentGatewayView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentGatewayView :: () -> JV {
+    return JNULL;
+}
 s_JcPaymentGatewayView_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayView {
+        jr_init_failed(jdesc_JcPaymentGatewayView());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayView {
         jci_JcPaymentGatewayView = true;
+        jcb_JcPaymentGatewayView();
+        if jxp {
+            jcf_JcPaymentGatewayView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

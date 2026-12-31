@@ -7,6 +7,7 @@ jsv_JcFullTouchButton: [1] JV;
 jsd_JcFullTouchButton :: () {
 }
 jci_JcFullTouchButton: bool;
+jcf_JcFullTouchButton: bool;
 jdc_JcFullTouchButton: *JDesc;
 jdesc_JcFullTouchButton :: () -> *JDesc {
     if jdc_JcFullTouchButton return jdc_JcFullTouchButton;
@@ -33,12 +34,25 @@ jdisp_JcFullTouchButton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFullTouchButton_m_jclinit_0 :: () -> JV {
+jcb_JcFullTouchButton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTouchButton_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcFullTouchButton_m_jclinit_0 :: () -> JV {
+    if jcf_JcFullTouchButton {
+        jr_init_failed(jdesc_JcFullTouchButton());
+        return JNULL;
+    }
     if !jci_JcFullTouchButton {
         jci_JcFullTouchButton = true;
-        jt1 = s_JcTouchButton_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcFullTouchButton();
+        if jxp {
+            jcf_JcFullTouchButton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

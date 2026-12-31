@@ -10,6 +10,7 @@ jsv_JcVertex: [1] JV;
 jsd_JcVertex :: () {
 }
 jci_JcVertex: bool;
+jcf_JcVertex: bool;
 jdc_JcVertex: *JDesc;
 jdesc_JcVertex :: () -> *JDesc {
     if jdc_JcVertex return jdc_JcVertex;
@@ -42,9 +43,22 @@ jdisp_JcVertex :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVertex :: () -> JV {
+    return JNULL;
+}
 s_JcVertex_m_jclinit_0 :: () -> JV {
+    if jcf_JcVertex {
+        jr_init_failed(jdesc_JcVertex());
+        return JNULL;
+    }
     if !jci_JcVertex {
         jci_JcVertex = true;
+        jcb_JcVertex();
+        if jxp {
+            jcf_JcVertex = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

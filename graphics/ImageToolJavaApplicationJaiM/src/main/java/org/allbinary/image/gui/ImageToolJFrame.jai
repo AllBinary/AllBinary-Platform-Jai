@@ -71,6 +71,7 @@ jsd_JcImageToolJFrame :: () {
     jsv_JcImageToolJFrame[0] = JNULL;
 }
 jci_JcImageToolJFrame: bool;
+jcf_JcImageToolJFrame: bool;
 jdc_JcImageToolJFrame: *JDesc;
 jdesc_JcImageToolJFrame :: () -> *JDesc {
     if jdc_JcImageToolJFrame return jdc_JcImageToolJFrame;
@@ -191,12 +192,25 @@ jdisp_JcImageToolJFrame :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageToolJFrame_m_jclinit_0 :: () -> JV {
+jcb_JcImageToolJFrame :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJFrame_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageToolJFrame_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageToolJFrame {
+        jr_init_failed(jdesc_JcImageToolJFrame());
+        return JNULL;
+    }
     if !jci_JcImageToolJFrame {
         jci_JcImageToolJFrame = true;
-        jt1 = s_JcJFrame_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageToolJFrame();
+        if jxp {
+            jcf_JcImageToolJFrame = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

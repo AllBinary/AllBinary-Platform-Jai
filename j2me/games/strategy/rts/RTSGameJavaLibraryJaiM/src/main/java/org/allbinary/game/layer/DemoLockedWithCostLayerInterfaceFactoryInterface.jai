@@ -6,6 +6,7 @@ jsv_JcDemoLockedWithCostLayerInterfaceFactoryInterface: [1] JV;
 jsd_JcDemoLockedWithCostLayerInterfaceFactoryInterface :: () {
 }
 jci_JcDemoLockedWithCostLayerInterfaceFactoryInterface: bool;
+jcf_JcDemoLockedWithCostLayerInterfaceFactoryInterface: bool;
 jdc_JcDemoLockedWithCostLayerInterfaceFactoryInterface: *JDesc;
 jdesc_JcDemoLockedWithCostLayerInterfaceFactoryInterface :: () -> *JDesc {
     if jdc_JcDemoLockedWithCostLayerInterfaceFactoryInterface return jdc_JcDemoLockedWithCostLayerInterfaceFactoryInterface;
@@ -31,9 +32,22 @@ jdisp_JcDemoLockedWithCostLayerInterfaceFactoryInterface :: (s: s32, jthis: JV, 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDemoLockedWithCostLayerInterfaceFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDemoLockedWithCostLayerInterfaceFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDemoLockedWithCostLayerInterfaceFactoryInterface {
+        jr_init_failed(jdesc_JcDemoLockedWithCostLayerInterfaceFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcDemoLockedWithCostLayerInterfaceFactoryInterface {
         jci_JcDemoLockedWithCostLayerInterfaceFactoryInterface = true;
+        jcb_JcDemoLockedWithCostLayerInterfaceFactoryInterface();
+        if jxp {
+            jcf_JcDemoLockedWithCostLayerInterfaceFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

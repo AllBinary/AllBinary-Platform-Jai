@@ -21,6 +21,7 @@ jsd_JcXslHelper :: () {
     jsv_JcXslHelper[0] = JNULL;
 }
 jci_JcXslHelper: bool;
+jcf_JcXslHelper: bool;
 jdc_JcXslHelper: *JDesc;
 jdesc_JcXslHelper :: () -> *JDesc {
     if jdc_JcXslHelper return jdc_JcXslHelper;
@@ -73,13 +74,26 @@ jdisp_JcXslHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXslHelper_m_jclinit_0 :: () -> JV {
+jcb_JcXslHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcXslHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcXslHelper[X_JcXslHelper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcXslHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcXslHelper {
+        jr_init_failed(jdesc_JcXslHelper());
+        return JNULL;
+    }
     if !jci_JcXslHelper {
         jci_JcXslHelper = true;
-        jt1 = s_JcXslHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcXslHelper[X_JcXslHelper_f_instance] = jt1;
+        jcb_JcXslHelper();
+        if jxp {
+            jcf_JcXslHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -434,6 +448,7 @@ jsd_JcXslHelper__Processor :: () {
     jsv_JcXslHelper__Processor[6] = JNULL;
 }
 jci_JcXslHelper__Processor: bool;
+jcf_JcXslHelper__Processor: bool;
 jdc_JcXslHelper__Processor: *JDesc;
 jdesc_JcXslHelper__Processor :: () -> *JDesc {
     if jdc_JcXslHelper__Processor return jdc_JcXslHelper__Processor;
@@ -464,31 +479,44 @@ jdisp_JcXslHelper__Processor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXslHelper__Processor_m_jclinit_0 :: () -> JV {
+jcb_JcXslHelper__Processor :: () -> JV {
     jt1: JV;
+    jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_QUIXSLT__FACTORY__PROPERTY] = jr_s("allbinary.xslt.quixslt.factory");
+    jt1 = s_JcXslHelper__Processor_m_jm__named_2(jr_s("GAE"), jr_s("org.apache.xalan.processor.TransformerFactoryImpl"));
+    if jxp return JNULL;
+    jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_GAE] = jt1;
+    unsupported_java_form(); // unsupported('Otherwise - expression - MethodReferenceExpr')
+    jt1 = s_JcXslHelper__Processor_m_jnew_2(jr_s("JAXP"), JNULL);
+    if jxp return JNULL;
+    jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_JAXP] = jt1;
+    jt1 = s_JcXslHelper__Processor_m_jm__named_2(jr_s("JDK_XSLTC"), jr_s("com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl"));
+    if jxp return JNULL;
+    jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_JDK__XSLTC] = jt1;
+    jt1 = s_JcXslHelper__Processor_m_jm__named_2(jr_s("SAXON"), jr_s("net.sf.saxon.TransformerFactoryImpl"));
+    if jxp return JNULL;
+    jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_SAXON] = jt1;
+    jt1 = s_JcXslHelper__Processor_m_jm__named_2(jr_s("XALAN"), jr_s("org.apache.xalan.xsltc.trax.TransformerFactoryImpl"));
+    if jxp return JNULL;
+    jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_XALAN] = jt1;
+    unsupported_java_form(); // unsupported('Otherwise - expression - MethodReferenceExpr')
+    jt1 = s_JcXslHelper__Processor_m_jnew_2(jr_s("QUIXSLT"), JNULL);
+    if jxp return JNULL;
+    jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_QUIXSLT] = jt1;
+    return JNULL;
+}
+s_JcXslHelper__Processor_m_jclinit_0 :: () -> JV {
+    if jcf_JcXslHelper__Processor {
+        jr_init_failed(jdesc_JcXslHelper__Processor());
+        return JNULL;
+    }
     if !jci_JcXslHelper__Processor {
         jci_JcXslHelper__Processor = true;
-        jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_QUIXSLT__FACTORY__PROPERTY] = jr_s("allbinary.xslt.quixslt.factory");
-        jt1 = s_JcXslHelper__Processor_m_jm__named_2(jr_s("GAE"), jr_s("org.apache.xalan.processor.TransformerFactoryImpl"));
-        if jxp return JNULL;
-        jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_GAE] = jt1;
-        unsupported_java_form(); // unsupported('Otherwise - expression - MethodReferenceExpr')
-        jt1 = s_JcXslHelper__Processor_m_jnew_2(jr_s("JAXP"), JNULL);
-        if jxp return JNULL;
-        jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_JAXP] = jt1;
-        jt1 = s_JcXslHelper__Processor_m_jm__named_2(jr_s("JDK_XSLTC"), jr_s("com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl"));
-        if jxp return JNULL;
-        jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_JDK__XSLTC] = jt1;
-        jt1 = s_JcXslHelper__Processor_m_jm__named_2(jr_s("SAXON"), jr_s("net.sf.saxon.TransformerFactoryImpl"));
-        if jxp return JNULL;
-        jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_SAXON] = jt1;
-        jt1 = s_JcXslHelper__Processor_m_jm__named_2(jr_s("XALAN"), jr_s("org.apache.xalan.xsltc.trax.TransformerFactoryImpl"));
-        if jxp return JNULL;
-        jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_XALAN] = jt1;
-        unsupported_java_form(); // unsupported('Otherwise - expression - MethodReferenceExpr')
-        jt1 = s_JcXslHelper__Processor_m_jnew_2(jr_s("QUIXSLT"), JNULL);
-        if jxp return JNULL;
-        jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_QUIXSLT] = jt1;
+        jcb_JcXslHelper__Processor();
+        if jxp {
+            jcf_JcXslHelper__Processor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -595,6 +623,7 @@ i_JcXslHelper__Processor_m_jm__toString_0 :: (jthis: JV) -> JV {
 //@class JcXslHelper_TemplatesCache class
 //@sel Z_jinit__JcXslHelper__TemplatesCache_1
 //@sel Z_jm__get_1
+//@fld Q_f__lockObject
 //@fld Q_f__resolver
 //@fld Q_f__processor
 //@fld Q_f__templates
@@ -602,12 +631,14 @@ jsv_JcXslHelper__TemplatesCache: [1] JV;
 jsd_JcXslHelper__TemplatesCache :: () {
 }
 jci_JcXslHelper__TemplatesCache: bool;
+jcf_JcXslHelper__TemplatesCache: bool;
 jdc_JcXslHelper__TemplatesCache: *JDesc;
 jdesc_JcXslHelper__TemplatesCache :: () -> *JDesc {
     if jdc_JcXslHelper__TemplatesCache return jdc_JcXslHelper__TemplatesCache;
     d := jr_desc_new("JcXslHelper_TemplatesCache", "org.allbinary.data.tree.dom", "class", jhas_JcXslHelper__TemplatesCache, jdisp_JcXslHelper__TemplatesCache, jr_no_new_instance);
     jdc_JcXslHelper__TemplatesCache = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__resolver, JNULL);
     jr_add_slot(d, Q_f__processor, JNULL);
     jr_add_slot(d, Q_f__templates, JNULL);
@@ -631,9 +662,22 @@ jdisp_JcXslHelper__TemplatesCache :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcXslHelper__TemplatesCache :: () -> JV {
+    return JNULL;
+}
 s_JcXslHelper__TemplatesCache_m_jclinit_0 :: () -> JV {
+    if jcf_JcXslHelper__TemplatesCache {
+        jr_init_failed(jdesc_JcXslHelper__TemplatesCache());
+        return JNULL;
+    }
     if !jci_JcXslHelper__TemplatesCache {
         jci_JcXslHelper__TemplatesCache = true;
+        jcb_JcXslHelper__TemplatesCache();
+        if jxp {
+            jcf_JcXslHelper__TemplatesCache = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -654,6 +698,10 @@ i_JcXslHelper__TemplatesCache_m_jinit__JcXslHelper__TemplatesCache_1 :: (jthis: 
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__resolver, v_l__resolver);
     if jxp return JNULL;
     return JNULL;
@@ -664,6 +712,8 @@ i_JcXslHelper__TemplatesCache_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__factory: JV;
     jt1, jt2: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcXslHelper_m_jm__getInstance_0();
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__getProcessor_0, JV.[]);

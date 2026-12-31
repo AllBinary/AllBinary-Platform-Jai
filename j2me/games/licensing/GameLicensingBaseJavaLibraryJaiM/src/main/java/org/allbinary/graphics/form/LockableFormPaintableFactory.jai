@@ -8,6 +8,7 @@ jsv_JcLockableFormPaintableFactory: [1] JV;
 jsd_JcLockableFormPaintableFactory :: () {
 }
 jci_JcLockableFormPaintableFactory: bool;
+jcf_JcLockableFormPaintableFactory: bool;
 jdc_JcLockableFormPaintableFactory: *JDesc;
 jdesc_JcLockableFormPaintableFactory :: () -> *JDesc {
     if jdc_JcLockableFormPaintableFactory return jdc_JcLockableFormPaintableFactory;
@@ -35,12 +36,25 @@ jdisp_JcLockableFormPaintableFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLockableFormPaintableFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLockableFormPaintableFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcItemPaintableFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLockableFormPaintableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLockableFormPaintableFactory {
+        jr_init_failed(jdesc_JcLockableFormPaintableFactory());
+        return JNULL;
+    }
     if !jci_JcLockableFormPaintableFactory {
         jci_JcLockableFormPaintableFactory = true;
-        jt1 = s_JcItemPaintableFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLockableFormPaintableFactory();
+        if jxp {
+            jcf_JcLockableFormPaintableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

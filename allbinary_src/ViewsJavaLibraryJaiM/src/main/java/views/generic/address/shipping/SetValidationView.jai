@@ -11,6 +11,7 @@ jsv_JcSetValidationView: [1] JV;
 jsd_JcSetValidationView :: () {
 }
 jci_JcSetValidationView: bool;
+jcf_JcSetValidationView: bool;
 jdc_JcSetValidationView: *JDesc;
 jdesc_JcSetValidationView :: () -> *JDesc {
     if jdc_JcSetValidationView return jdc_JcSetValidationView;
@@ -46,12 +47,25 @@ jdisp_JcSetValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSetValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcSetValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShippingAddressView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSetValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcSetValidationView {
+        jr_init_failed(jdesc_JcSetValidationView());
+        return JNULL;
+    }
     if !jci_JcSetValidationView {
         jci_JcSetValidationView = true;
-        jt1 = s_JcShippingAddressView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSetValidationView();
+        if jxp {
+            jcf_JcSetValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

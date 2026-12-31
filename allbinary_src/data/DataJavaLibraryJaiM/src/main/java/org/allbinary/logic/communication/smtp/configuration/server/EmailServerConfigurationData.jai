@@ -14,6 +14,7 @@ jsd_JcEmailServerConfigurationData :: () {
     jsv_JcEmailServerConfigurationData[3] = JNULL;
 }
 jci_JcEmailServerConfigurationData: bool;
+jcf_JcEmailServerConfigurationData: bool;
 jdc_JcEmailServerConfigurationData: *JDesc;
 jdesc_JcEmailServerConfigurationData :: () -> *JDesc {
     if jdc_JcEmailServerConfigurationData return jdc_JcEmailServerConfigurationData;
@@ -41,13 +42,26 @@ jdisp_JcEmailServerConfigurationData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEmailServerConfigurationData :: () -> JV {
+    jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_NAME] = jr_s("EMAIL_SERVER_CONFIGURATION_NAME");
+    jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_SERVER] = jr_s("EMAIL_SERVER_CONFIGURATION_SERVER");
+    jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_ACCOUNT] = jr_s("EMAIL_SERVER_CONFIGURATION_ACCOUNT");
+    jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_PASSWORD] = jr_s("EMAIL_SERVER_CONFIGURATION_PASSWORD");
+    return JNULL;
+}
 s_JcEmailServerConfigurationData_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmailServerConfigurationData {
+        jr_init_failed(jdesc_JcEmailServerConfigurationData());
+        return JNULL;
+    }
     if !jci_JcEmailServerConfigurationData {
         jci_JcEmailServerConfigurationData = true;
-        jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_NAME] = jr_s("EMAIL_SERVER_CONFIGURATION_NAME");
-        jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_SERVER] = jr_s("EMAIL_SERVER_CONFIGURATION_SERVER");
-        jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_ACCOUNT] = jr_s("EMAIL_SERVER_CONFIGURATION_ACCOUNT");
-        jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_PASSWORD] = jr_s("EMAIL_SERVER_CONFIGURATION_PASSWORD");
+        jcb_JcEmailServerConfigurationData();
+        if jxp {
+            jcf_JcEmailServerConfigurationData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

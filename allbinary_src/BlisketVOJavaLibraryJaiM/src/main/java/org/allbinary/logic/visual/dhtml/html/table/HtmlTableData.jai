@@ -20,6 +20,7 @@ jsd_JcHtmlTableData :: () {
     jsv_JcHtmlTableData[0] = JNULL;
 }
 jci_JcHtmlTableData: bool;
+jcf_JcHtmlTableData: bool;
 jdc_JcHtmlTableData: *JDesc;
 jdesc_JcHtmlTableData :: () -> *JDesc {
     if jdc_JcHtmlTableData return jdc_JcHtmlTableData;
@@ -59,13 +60,26 @@ jdisp_JcHtmlTableData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlTableData_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlTableData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlTableData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHtmlTableData[X_JcHtmlTableData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHtmlTableData_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlTableData {
+        jr_init_failed(jdesc_JcHtmlTableData());
+        return JNULL;
+    }
     if !jci_JcHtmlTableData {
         jci_JcHtmlTableData = true;
-        jt1 = s_JcHtmlTableData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHtmlTableData[X_JcHtmlTableData_f_instance] = jt1;
+        jcb_JcHtmlTableData();
+        if jxp {
+            jcf_JcHtmlTableData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

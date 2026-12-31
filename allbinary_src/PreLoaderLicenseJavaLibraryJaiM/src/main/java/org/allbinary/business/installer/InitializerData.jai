@@ -50,6 +50,7 @@ jsd_JcInitializerData :: () {
     jsv_JcInitializerData[0] = JNULL;
 }
 jci_JcInitializerData: bool;
+jcf_JcInitializerData: bool;
 jdc_JcInitializerData: *JDesc;
 jdesc_JcInitializerData :: () -> *JDesc {
     if jdc_JcInitializerData return jdc_JcInitializerData;
@@ -120,13 +121,26 @@ jdisp_JcInitializerData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInitializerData_m_jclinit_0 :: () -> JV {
+jcb_JcInitializerData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitializerData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInitializerData[X_JcInitializerData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcInitializerData_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitializerData {
+        jr_init_failed(jdesc_JcInitializerData());
+        return JNULL;
+    }
     if !jci_JcInitializerData {
         jci_JcInitializerData = true;
-        jt1 = s_JcInitializerData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInitializerData[X_JcInitializerData_f_instance] = jt1;
+        jcb_JcInitializerData();
+        if jxp {
+            jcf_JcInitializerData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

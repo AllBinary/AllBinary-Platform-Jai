@@ -8,6 +8,7 @@ jsv_JcPaymentTransactionKeys: [1] JV;
 jsd_JcPaymentTransactionKeys :: () {
 }
 jci_JcPaymentTransactionKeys: bool;
+jcf_JcPaymentTransactionKeys: bool;
 jdc_JcPaymentTransactionKeys: *JDesc;
 jdesc_JcPaymentTransactionKeys :: () -> *JDesc {
     if jdc_JcPaymentTransactionKeys return jdc_JcPaymentTransactionKeys;
@@ -35,9 +36,22 @@ jdisp_JcPaymentTransactionKeys :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentTransactionKeys :: () -> JV {
+    return JNULL;
+}
 s_JcPaymentTransactionKeys_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentTransactionKeys {
+        jr_init_failed(jdesc_JcPaymentTransactionKeys());
+        return JNULL;
+    }
     if !jci_JcPaymentTransactionKeys {
         jci_JcPaymentTransactionKeys = true;
+        jcb_JcPaymentTransactionKeys();
+        if jxp {
+            jcf_JcPaymentTransactionKeys = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

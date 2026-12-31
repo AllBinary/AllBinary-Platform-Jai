@@ -10,6 +10,7 @@ jsd_JcReleaseTouchInputToGameKeyEventAction :: () {
     jsv_JcReleaseTouchInputToGameKeyEventAction[0] = JNULL;
 }
 jci_JcReleaseTouchInputToGameKeyEventAction: bool;
+jcf_JcReleaseTouchInputToGameKeyEventAction: bool;
 jdc_JcReleaseTouchInputToGameKeyEventAction: *JDesc;
 jdesc_JcReleaseTouchInputToGameKeyEventAction :: () -> *JDesc {
     if jdc_JcReleaseTouchInputToGameKeyEventAction return jdc_JcReleaseTouchInputToGameKeyEventAction;
@@ -40,17 +41,30 @@ jdisp_JcReleaseTouchInputToGameKeyEventAction :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
-s_JcReleaseTouchInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+jcb_JcReleaseTouchInputToGameKeyEventAction :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcReleaseTouchInputToGameKeyEventAction[X_JcReleaseTouchInputToGameKeyEventAction_f_instance] = jt2;
+    return JNULL;
+}
+s_JcReleaseTouchInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcReleaseTouchInputToGameKeyEventAction {
+        jr_init_failed(jdesc_JcReleaseTouchInputToGameKeyEventAction());
+        return JNULL;
+    }
     if !jci_JcReleaseTouchInputToGameKeyEventAction {
         jci_JcReleaseTouchInputToGameKeyEventAction = true;
-        jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcReleaseTouchInputToGameKeyEventAction[X_JcReleaseTouchInputToGameKeyEventAction_f_instance] = jt2;
+        jcb_JcReleaseTouchInputToGameKeyEventAction();
+        if jxp {
+            jcf_JcReleaseTouchInputToGameKeyEventAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

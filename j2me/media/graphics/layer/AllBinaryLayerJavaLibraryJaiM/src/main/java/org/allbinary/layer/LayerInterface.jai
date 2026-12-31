@@ -23,6 +23,7 @@ jsv_JcLayerInterface: [1] JV;
 jsd_JcLayerInterface :: () {
 }
 jci_JcLayerInterface: bool;
+jcf_JcLayerInterface: bool;
 jdc_JcLayerInterface: *JDesc;
 jdesc_JcLayerInterface :: () -> *JDesc {
     if jdc_JcLayerInterface return jdc_JcLayerInterface;
@@ -85,9 +86,22 @@ jdisp_JcLayerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcLayerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerInterface {
+        jr_init_failed(jdesc_JcLayerInterface());
+        return JNULL;
+    }
     if !jci_JcLayerInterface {
         jci_JcLayerInterface = true;
+        jcb_JcLayerInterface();
+        if jxp {
+            jcf_JcLayerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

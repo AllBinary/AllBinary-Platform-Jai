@@ -8,6 +8,7 @@ jsd_JcBufferedImagePoolSingleton :: () {
     jsv_JcBufferedImagePoolSingleton[0] = JNULL;
 }
 jci_JcBufferedImagePoolSingleton: bool;
+jcf_JcBufferedImagePoolSingleton: bool;
 jdc_JcBufferedImagePoolSingleton: *JDesc;
 jdesc_JcBufferedImagePoolSingleton :: () -> *JDesc {
     if jdc_JcBufferedImagePoolSingleton return jdc_JcBufferedImagePoolSingleton;
@@ -35,13 +36,26 @@ jdisp_JcBufferedImagePoolSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBufferedImagePoolSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcBufferedImagePoolSingleton :: () -> JV {
     jt1: JV;
+    jsv_JcBufferedImagePoolSingleton[X_JcBufferedImagePoolSingleton_f_poolInterface] = JNULL;
+    jt1 = s_JcBufferedImagePoolSingleton_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBufferedImagePoolSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcBufferedImagePoolSingleton {
+        jr_init_failed(jdesc_JcBufferedImagePoolSingleton());
+        return JNULL;
+    }
     if !jci_JcBufferedImagePoolSingleton {
         jci_JcBufferedImagePoolSingleton = true;
-        jsv_JcBufferedImagePoolSingleton[X_JcBufferedImagePoolSingleton_f_poolInterface] = JNULL;
-        jt1 = s_JcBufferedImagePoolSingleton_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcBufferedImagePoolSingleton();
+        if jxp {
+            jcf_JcBufferedImagePoolSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

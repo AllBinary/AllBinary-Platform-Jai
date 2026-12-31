@@ -6,6 +6,7 @@ jsv_JcKeyInputViewCompositeInterface: [1] JV;
 jsd_JcKeyInputViewCompositeInterface :: () {
 }
 jci_JcKeyInputViewCompositeInterface: bool;
+jcf_JcKeyInputViewCompositeInterface: bool;
 jdc_JcKeyInputViewCompositeInterface: *JDesc;
 jdesc_JcKeyInputViewCompositeInterface :: () -> *JDesc {
     if jdc_JcKeyInputViewCompositeInterface return jdc_JcKeyInputViewCompositeInterface;
@@ -31,9 +32,22 @@ jdisp_JcKeyInputViewCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcKeyInputViewCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcKeyInputViewCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyInputViewCompositeInterface {
+        jr_init_failed(jdesc_JcKeyInputViewCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcKeyInputViewCompositeInterface {
         jci_JcKeyInputViewCompositeInterface = true;
+        jcb_JcKeyInputViewCompositeInterface();
+        if jxp {
+            jcf_JcKeyInputViewCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

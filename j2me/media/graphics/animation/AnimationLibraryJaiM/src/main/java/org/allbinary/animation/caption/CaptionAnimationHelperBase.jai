@@ -12,6 +12,7 @@ jsd_JcCaptionAnimationHelperBase :: () {
     jsv_JcCaptionAnimationHelperBase[0] = JNULL;
 }
 jci_JcCaptionAnimationHelperBase: bool;
+jcf_JcCaptionAnimationHelperBase: bool;
 jdc_JcCaptionAnimationHelperBase: *JDesc;
 jdesc_JcCaptionAnimationHelperBase :: () -> *JDesc {
     if jdc_JcCaptionAnimationHelperBase return jdc_JcCaptionAnimationHelperBase;
@@ -47,15 +48,28 @@ jdisp_JcCaptionAnimationHelperBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCaptionAnimationHelperBase_m_jclinit_0 :: () -> JV {
+jcb_JcCaptionAnimationHelperBase :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcCaptionAnimationHelperBase_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCaptionAnimationHelperBase[X_JcCaptionAnimationHelperBase_f_INSTANCE] = jt1;
+    return JNULL;
+}
+s_JcCaptionAnimationHelperBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcCaptionAnimationHelperBase {
+        jr_init_failed(jdesc_JcCaptionAnimationHelperBase());
+        return JNULL;
+    }
     if !jci_JcCaptionAnimationHelperBase {
         jci_JcCaptionAnimationHelperBase = true;
-        jt1 = s_JcAnimation_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcCaptionAnimationHelperBase_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCaptionAnimationHelperBase[X_JcCaptionAnimationHelperBase_f_INSTANCE] = jt1;
+        jcb_JcCaptionAnimationHelperBase();
+        if jxp {
+            jcf_JcCaptionAnimationHelperBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

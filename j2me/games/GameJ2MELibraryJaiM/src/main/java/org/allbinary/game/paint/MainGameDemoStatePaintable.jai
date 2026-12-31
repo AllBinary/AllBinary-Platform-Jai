@@ -11,6 +11,7 @@ jsv_JcMainGameDemoStatePaintable: [1] JV;
 jsd_JcMainGameDemoStatePaintable :: () {
 }
 jci_JcMainGameDemoStatePaintable: bool;
+jcf_JcMainGameDemoStatePaintable: bool;
 jdc_JcMainGameDemoStatePaintable: *JDesc;
 jdesc_JcMainGameDemoStatePaintable :: () -> *JDesc {
     if jdc_JcMainGameDemoStatePaintable return jdc_JcMainGameDemoStatePaintable;
@@ -43,12 +44,25 @@ jdisp_JcMainGameDemoStatePaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMainGameDemoStatePaintable_m_jclinit_0 :: () -> JV {
+jcb_JcMainGameDemoStatePaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMainGameDemoStatePaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcMainGameDemoStatePaintable {
+        jr_init_failed(jdesc_JcMainGameDemoStatePaintable());
+        return JNULL;
+    }
     if !jci_JcMainGameDemoStatePaintable {
         jci_JcMainGameDemoStatePaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMainGameDemoStatePaintable();
+        if jxp {
+            jcf_JcMainGameDemoStatePaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

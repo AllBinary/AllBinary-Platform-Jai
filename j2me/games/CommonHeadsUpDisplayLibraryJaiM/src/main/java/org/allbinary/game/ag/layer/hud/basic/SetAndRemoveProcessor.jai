@@ -8,6 +8,7 @@ jsv_JcSetAndRemoveProcessor: [1] JV;
 jsd_JcSetAndRemoveProcessor :: () {
 }
 jci_JcSetAndRemoveProcessor: bool;
+jcf_JcSetAndRemoveProcessor: bool;
 jdc_JcSetAndRemoveProcessor: *JDesc;
 jdesc_JcSetAndRemoveProcessor :: () -> *JDesc {
     if jdc_JcSetAndRemoveProcessor return jdc_JcSetAndRemoveProcessor;
@@ -35,12 +36,25 @@ jdisp_JcSetAndRemoveProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSetAndRemoveProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSetAndRemoveProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSetAndRemoveProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSetAndRemoveProcessor {
+        jr_init_failed(jdesc_JcSetAndRemoveProcessor());
+        return JNULL;
+    }
     if !jci_JcSetAndRemoveProcessor {
         jci_JcSetAndRemoveProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSetAndRemoveProcessor();
+        if jxp {
+            jcf_JcSetAndRemoveProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

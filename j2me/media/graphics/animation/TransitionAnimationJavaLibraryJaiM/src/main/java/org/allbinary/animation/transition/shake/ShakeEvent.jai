@@ -6,6 +6,7 @@ jsv_JcShakeEvent: [1] JV;
 jsd_JcShakeEvent :: () {
 }
 jci_JcShakeEvent: bool;
+jcf_JcShakeEvent: bool;
 jdc_JcShakeEvent: *JDesc;
 jdesc_JcShakeEvent :: () -> *JDesc {
     if jdc_JcShakeEvent return jdc_JcShakeEvent;
@@ -33,9 +34,22 @@ jdisp_JcShakeEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShakeEvent :: () -> JV {
+    return JNULL;
+}
 s_JcShakeEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcShakeEvent {
+        jr_init_failed(jdesc_JcShakeEvent());
+        return JNULL;
+    }
     if !jci_JcShakeEvent {
         jci_JcShakeEvent = true;
+        jcb_JcShakeEvent();
+        if jxp {
+            jcf_JcShakeEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -20,6 +20,7 @@ jsd_JcFlagGameResources :: () {
     jsv_JcFlagGameResources[3] = JNULL;
 }
 jci_JcFlagGameResources: bool;
+jcf_JcFlagGameResources: bool;
 jdc_JcFlagGameResources: *JDesc;
 jdesc_JcFlagGameResources :: () -> *JDesc {
     if jdc_JcFlagGameResources return jdc_JcFlagGameResources;
@@ -54,23 +55,36 @@ jdisp_JcFlagGameResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFlagGameResources_m_jclinit_0 :: () -> JV {
+jcb_JcFlagGameResources :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcBasicGameResources_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcFlagGameResources[X_JcFlagGameResources_f_ICON] = jr_s("_icon");
+    jsv_JcFlagGameResources[X_JcFlagGameResources_f_BUILD] = jr_s("_build");
+    jsv_JcFlagGameResources[X_JcFlagGameResources_f_DESTROY] = jr_s("_destroy");
+    jt1 = jr_str(jr_s("_icon"));
+    if jxp return JNULL;
+    jt2 = jsv_JcFlagGameResources[X_JcFlagGameResources_f_BUILD];
+    jt3 = jr_str(jt2);
+    if jxp return JNULL;
+    jt4 = jr_cat(jt1, jt3);
+    if jxp return JNULL;
+    jsv_JcFlagGameResources[X_JcFlagGameResources_f_ICON__BUILD] = jt4;
+    return JNULL;
+}
+s_JcFlagGameResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcFlagGameResources {
+        jr_init_failed(jdesc_JcFlagGameResources());
+        return JNULL;
+    }
     if !jci_JcFlagGameResources {
         jci_JcFlagGameResources = true;
-        jt1 = s_JcBasicGameResources_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcFlagGameResources[X_JcFlagGameResources_f_ICON] = jr_s("_icon");
-        jsv_JcFlagGameResources[X_JcFlagGameResources_f_BUILD] = jr_s("_build");
-        jsv_JcFlagGameResources[X_JcFlagGameResources_f_DESTROY] = jr_s("_destroy");
-        jt1 = jr_str(jr_s("_icon"));
-        if jxp return JNULL;
-        jt2 = jsv_JcFlagGameResources[X_JcFlagGameResources_f_BUILD];
-        jt3 = jr_str(jt2);
-        if jxp return JNULL;
-        jt4 = jr_cat(jt1, jt3);
-        if jxp return JNULL;
-        jsv_JcFlagGameResources[X_JcFlagGameResources_f_ICON__BUILD] = jt4;
+        jcb_JcFlagGameResources();
+        if jxp {
+            jcf_JcFlagGameResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

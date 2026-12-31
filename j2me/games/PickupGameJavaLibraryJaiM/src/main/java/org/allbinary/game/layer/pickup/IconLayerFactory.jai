@@ -6,6 +6,7 @@ jsv_JcIconLayerFactory: [1] JV;
 jsd_JcIconLayerFactory :: () {
 }
 jci_JcIconLayerFactory: bool;
+jcf_JcIconLayerFactory: bool;
 jdc_JcIconLayerFactory: *JDesc;
 jdesc_JcIconLayerFactory :: () -> *JDesc {
     if jdc_JcIconLayerFactory return jdc_JcIconLayerFactory;
@@ -33,9 +34,22 @@ jdisp_JcIconLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcIconLayerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcIconLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcIconLayerFactory {
+        jr_init_failed(jdesc_JcIconLayerFactory());
+        return JNULL;
+    }
     if !jci_JcIconLayerFactory {
         jci_JcIconLayerFactory = true;
+        jcb_JcIconLayerFactory();
+        if jxp {
+            jcf_JcIconLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

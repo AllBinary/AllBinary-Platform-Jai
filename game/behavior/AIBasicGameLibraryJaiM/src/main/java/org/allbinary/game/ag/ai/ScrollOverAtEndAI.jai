@@ -7,6 +7,7 @@ jsv_JcScrollOverAtEndAI: [1] JV;
 jsd_JcScrollOverAtEndAI :: () {
 }
 jci_JcScrollOverAtEndAI: bool;
+jcf_JcScrollOverAtEndAI: bool;
 jdc_JcScrollOverAtEndAI: *JDesc;
 jdesc_JcScrollOverAtEndAI :: () -> *JDesc {
     if jdc_JcScrollOverAtEndAI return jdc_JcScrollOverAtEndAI;
@@ -33,12 +34,25 @@ jdisp_JcScrollOverAtEndAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollOverAtEndAI_m_jclinit_0 :: () -> JV {
+jcb_JcScrollOverAtEndAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollOverAtEndAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollOverAtEndAI {
+        jr_init_failed(jdesc_JcScrollOverAtEndAI());
+        return JNULL;
+    }
     if !jci_JcScrollOverAtEndAI {
         jci_JcScrollOverAtEndAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollOverAtEndAI();
+        if jxp {
+            jcf_JcScrollOverAtEndAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

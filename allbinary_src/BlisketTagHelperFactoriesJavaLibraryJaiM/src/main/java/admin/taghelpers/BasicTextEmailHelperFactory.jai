@@ -8,6 +8,7 @@ jsv_JcBasicTextEmailHelperFactory: [1] JV;
 jsd_JcBasicTextEmailHelperFactory :: () {
 }
 jci_JcBasicTextEmailHelperFactory: bool;
+jcf_JcBasicTextEmailHelperFactory: bool;
 jdc_JcBasicTextEmailHelperFactory: *JDesc;
 jdesc_JcBasicTextEmailHelperFactory :: () -> *JDesc {
     if jdc_JcBasicTextEmailHelperFactory return jdc_JcBasicTextEmailHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcBasicTextEmailHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicTextEmailHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicTextEmailHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicTextEmailHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTextEmailHelperFactory {
+        jr_init_failed(jdesc_JcBasicTextEmailHelperFactory());
+        return JNULL;
+    }
     if !jci_JcBasicTextEmailHelperFactory {
         jci_JcBasicTextEmailHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicTextEmailHelperFactory();
+        if jxp {
+            jcf_JcBasicTextEmailHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

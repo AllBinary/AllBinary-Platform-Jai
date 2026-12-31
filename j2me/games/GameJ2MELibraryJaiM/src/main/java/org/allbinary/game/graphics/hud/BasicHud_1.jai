@@ -49,6 +49,7 @@ jsv_JcBasicHud__1: [1] JV;
 jsd_JcBasicHud__1 :: () {
 }
 jci_JcBasicHud__1: bool;
+jcf_JcBasicHud__1: bool;
 jdc_JcBasicHud__1: *JDesc;
 jdesc_JcBasicHud__1 :: () -> *JDesc {
     if jdc_JcBasicHud__1 return jdc_JcBasicHud__1;
@@ -142,9 +143,22 @@ jdisp_JcBasicHud__1 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicHud__1 :: () -> JV {
+    return JNULL;
+}
 s_JcBasicHud__1_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicHud__1 {
+        jr_init_failed(jdesc_JcBasicHud__1());
+        return JNULL;
+    }
     if !jci_JcBasicHud__1 {
         jci_JcBasicHud__1 = true;
+        jcb_JcBasicHud__1();
+        if jxp {
+            jcf_JcBasicHud__1 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

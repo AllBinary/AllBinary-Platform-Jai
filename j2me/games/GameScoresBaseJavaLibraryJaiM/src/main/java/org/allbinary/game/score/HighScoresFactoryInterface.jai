@@ -8,6 +8,7 @@ jsv_JcHighScoresFactoryInterface: [1] JV;
 jsd_JcHighScoresFactoryInterface :: () {
 }
 jci_JcHighScoresFactoryInterface: bool;
+jcf_JcHighScoresFactoryInterface: bool;
 jdc_JcHighScoresFactoryInterface: *JDesc;
 jdesc_JcHighScoresFactoryInterface :: () -> *JDesc {
     if jdc_JcHighScoresFactoryInterface return jdc_JcHighScoresFactoryInterface;
@@ -36,9 +37,22 @@ jdisp_JcHighScoresFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHighScoresFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcHighScoresFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoresFactoryInterface {
+        jr_init_failed(jdesc_JcHighScoresFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcHighScoresFactoryInterface {
         jci_JcHighScoresFactoryInterface = true;
+        jcb_JcHighScoresFactoryInterface();
+        if jxp {
+            jcf_JcHighScoresFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -52,6 +52,7 @@ jsd_JcSearchData :: () {
     jsv_JcSearchData[22] = JNULL;
 }
 jci_JcSearchData: bool;
+jcf_JcSearchData: bool;
 jdc_JcSearchData: *JDesc;
 jdesc_JcSearchData :: () -> *JDesc {
     if jdc_JcSearchData return jdc_JcSearchData;
@@ -79,32 +80,45 @@ jdisp_JcSearchData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSearchData :: () -> JV {
+    jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__PAGES] = jr_s("SEARCHDATA_TOTALNUMBEROFPAGES");
+    jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE] = jr_s("SEARCHDATA_TOTALNUMBEROFITEMSONTHISPAGE");
+    jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__ITEMS] = jr_s("SEARCHDATA_TOTALNUMBEROFITEMS");
+    jsv_JcSearchData[X_JcSearchData_f_DEFAULT__PAGE__LENGTH] = jI(10);
+    jsv_JcSearchData[X_JcSearchData_f_GENERATESTATICPAGES] = jr_s("Generate Static Pages");
+    jsv_JcSearchData[X_JcSearchData_f_SEARCHBYSUMMARY] = jr_s("Search By Summary");
+    jsv_JcSearchData[X_JcSearchData_f_SEARCHBYDESCRIPTION] = jr_s("Search By Description");
+    jsv_JcSearchData[X_JcSearchData_f_SEARCHBYCATEGORY] = jr_s("Search By Category");
+    jsv_JcSearchData[X_JcSearchData_f_SEARCHCATEGORIES] = jr_s("Search Categories");
+    jsv_JcSearchData[X_JcSearchData_f_FILENAME] = jr_s("SEARCHDATA_BASEFILENAME");
+    jsv_JcSearchData[X_JcSearchData_f_COLUMNNAME] = jr_s("COLUMN_NAME");
+    jsv_JcSearchData[X_JcSearchData_f_COLUMNVALUE] = jr_s("COLUMN_VALUE");
+    jsv_JcSearchData[X_JcSearchData_f_PARAMS] = jr_s("SEARCHDATA_PARAMS");
+    jsv_JcSearchData[X_JcSearchData_f_LENGTH] = jr_s("SEARCHDATA_LENGTH");
+    jsv_JcSearchData[X_JcSearchData_f_ORDER] = jr_s("SEARCHDATA_ORDER");
+    jsv_JcSearchData[X_JcSearchData_f_PAGE] = jr_s("SEARCHDATA_PAGE");
+    jsv_JcSearchData[X_JcSearchData_f_FIELDS] = jr_s("SEARCHDATA_FIELDS");
+    jsv_JcSearchData[X_JcSearchData_f_FIELD] = jr_s("SEARCHDATA_FIELD");
+    jsv_JcSearchData[X_JcSearchData_f_SORTBY] = jr_s("SEARCHDATA_SORTBY");
+    jsv_JcSearchData[X_JcSearchData_f_TYPE] = jr_s("SEARCHDATA_TYPE");
+    jsv_JcSearchData[X_JcSearchData_f_PAGE__INFO] = jr_s("pageInfo");
+    jsv_JcSearchData[X_JcSearchData_f_SEARCH] = jr_s("search");
+    jsv_JcSearchData[X_JcSearchData_f_MAKEPUBLIC] = jr_s("Make Public");
+    return JNULL;
+}
 s_JcSearchData_m_jclinit_0 :: () -> JV {
+    if jcf_JcSearchData {
+        jr_init_failed(jdesc_JcSearchData());
+        return JNULL;
+    }
     if !jci_JcSearchData {
         jci_JcSearchData = true;
-        jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__PAGES] = jr_s("SEARCHDATA_TOTALNUMBEROFPAGES");
-        jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE] = jr_s("SEARCHDATA_TOTALNUMBEROFITEMSONTHISPAGE");
-        jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__ITEMS] = jr_s("SEARCHDATA_TOTALNUMBEROFITEMS");
-        jsv_JcSearchData[X_JcSearchData_f_DEFAULT__PAGE__LENGTH] = jI(10);
-        jsv_JcSearchData[X_JcSearchData_f_GENERATESTATICPAGES] = jr_s("Generate Static Pages");
-        jsv_JcSearchData[X_JcSearchData_f_SEARCHBYSUMMARY] = jr_s("Search By Summary");
-        jsv_JcSearchData[X_JcSearchData_f_SEARCHBYDESCRIPTION] = jr_s("Search By Description");
-        jsv_JcSearchData[X_JcSearchData_f_SEARCHBYCATEGORY] = jr_s("Search By Category");
-        jsv_JcSearchData[X_JcSearchData_f_SEARCHCATEGORIES] = jr_s("Search Categories");
-        jsv_JcSearchData[X_JcSearchData_f_FILENAME] = jr_s("SEARCHDATA_BASEFILENAME");
-        jsv_JcSearchData[X_JcSearchData_f_COLUMNNAME] = jr_s("COLUMN_NAME");
-        jsv_JcSearchData[X_JcSearchData_f_COLUMNVALUE] = jr_s("COLUMN_VALUE");
-        jsv_JcSearchData[X_JcSearchData_f_PARAMS] = jr_s("SEARCHDATA_PARAMS");
-        jsv_JcSearchData[X_JcSearchData_f_LENGTH] = jr_s("SEARCHDATA_LENGTH");
-        jsv_JcSearchData[X_JcSearchData_f_ORDER] = jr_s("SEARCHDATA_ORDER");
-        jsv_JcSearchData[X_JcSearchData_f_PAGE] = jr_s("SEARCHDATA_PAGE");
-        jsv_JcSearchData[X_JcSearchData_f_FIELDS] = jr_s("SEARCHDATA_FIELDS");
-        jsv_JcSearchData[X_JcSearchData_f_FIELD] = jr_s("SEARCHDATA_FIELD");
-        jsv_JcSearchData[X_JcSearchData_f_SORTBY] = jr_s("SEARCHDATA_SORTBY");
-        jsv_JcSearchData[X_JcSearchData_f_TYPE] = jr_s("SEARCHDATA_TYPE");
-        jsv_JcSearchData[X_JcSearchData_f_PAGE__INFO] = jr_s("pageInfo");
-        jsv_JcSearchData[X_JcSearchData_f_SEARCH] = jr_s("search");
-        jsv_JcSearchData[X_JcSearchData_f_MAKEPUBLIC] = jr_s("Make Public");
+        jcb_JcSearchData();
+        if jxp {
+            jcf_JcSearchData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

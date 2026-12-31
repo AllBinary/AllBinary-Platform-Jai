@@ -7,6 +7,7 @@ jsv_JcGraphicsPipeline: [1] JV;
 jsd_JcGraphicsPipeline :: () {
 }
 jci_JcGraphicsPipeline: bool;
+jcf_JcGraphicsPipeline: bool;
 jdc_JcGraphicsPipeline: *JDesc;
 jdesc_JcGraphicsPipeline :: () -> *JDesc {
     if jdc_JcGraphicsPipeline return jdc_JcGraphicsPipeline;
@@ -33,12 +34,25 @@ jdisp_JcGraphicsPipeline :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGraphicsPipeline_m_jclinit_0 :: () -> JV {
+jcb_JcGraphicsPipeline :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicGraphicsPipeline_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGraphicsPipeline_m_jclinit_0 :: () -> JV {
+    if jcf_JcGraphicsPipeline {
+        jr_init_failed(jdesc_JcGraphicsPipeline());
+        return JNULL;
+    }
     if !jci_JcGraphicsPipeline {
         jci_JcGraphicsPipeline = true;
-        jt1 = s_JcBasicGraphicsPipeline_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGraphicsPipeline();
+        if jxp {
+            jcf_JcGraphicsPipeline = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

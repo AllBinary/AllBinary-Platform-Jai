@@ -9,6 +9,7 @@ jsd_JcDestroyedLayerProcessor :: () {
     jsv_JcDestroyedLayerProcessor[0] = JNULL;
 }
 jci_JcDestroyedLayerProcessor: bool;
+jcf_JcDestroyedLayerProcessor: bool;
 jdc_JcDestroyedLayerProcessor: *JDesc;
 jdesc_JcDestroyedLayerProcessor :: () -> *JDesc {
     if jdc_JcDestroyedLayerProcessor return jdc_JcDestroyedLayerProcessor;
@@ -38,16 +39,29 @@ jdisp_JcDestroyedLayerProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDestroyedLayerProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcDestroyedLayerProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicLayerProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jss_JcBasicLayerProcessor();
+    if jxp return JNULL;
+    jt1 = jsv_JcBasicLayerProcessor[X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR];
+    jsv_JcDestroyedLayerProcessor[X_JcDestroyedLayerProcessor_f_DESTROYED__LAYER__PROCESSOR] = jt1;
+    return JNULL;
+}
+s_JcDestroyedLayerProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcDestroyedLayerProcessor {
+        jr_init_failed(jdesc_JcDestroyedLayerProcessor());
+        return JNULL;
+    }
     if !jci_JcDestroyedLayerProcessor {
         jci_JcDestroyedLayerProcessor = true;
-        jt1 = s_JcBasicLayerProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jss_JcBasicLayerProcessor();
-        if jxp return JNULL;
-        jt1 = jsv_JcBasicLayerProcessor[X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR];
-        jsv_JcDestroyedLayerProcessor[X_JcDestroyedLayerProcessor_f_DESTROYED__LAYER__PROCESSOR] = jt1;
+        jcb_JcDestroyedLayerProcessor();
+        if jxp {
+            jcf_JcDestroyedLayerProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -135,6 +149,8 @@ i_JcDestroyedLayerProcessor_m_jm__process_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp return JNULL;
             v_l__destroyedEvent = jt1;
             jt1 = jr_send(v_l__destroyedEventHandler, Z_jm__fireEvent_1, JV.[v_l__destroyedEvent]);
+            if jxp return JNULL;
+            jt1 = jr_send(v_l__layerInterface, Z_jm__release_0, JV.[]);
             if jxp return JNULL;
         } else {
             jt1 = s_JcCommonStrings_m_jm__getInstance_0();

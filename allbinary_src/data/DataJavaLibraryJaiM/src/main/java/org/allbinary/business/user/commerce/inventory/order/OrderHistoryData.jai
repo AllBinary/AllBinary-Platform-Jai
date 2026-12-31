@@ -88,6 +88,7 @@ jsd_JcOrderHistoryData :: () {
     jsv_JcOrderHistoryData[40] = JNULL;
 }
 jci_JcOrderHistoryData: bool;
+jcf_JcOrderHistoryData: bool;
 jdc_JcOrderHistoryData: *JDesc;
 jdesc_JcOrderHistoryData :: () -> *JDesc {
     if jdc_JcOrderHistoryData return jdc_JcOrderHistoryData;
@@ -115,50 +116,63 @@ jdisp_JcOrderHistoryData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrderHistoryData :: () -> JV {
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_MAXIDLEN] = jI(19);
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_DATEDELTA] = jr_s("DATE_DELTA");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_DATETYPE] = jr_s("DATE_TYPE");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TYPELONG] = jr_s("TYPE_LONG");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TYPECAESAR] = jr_s("TYPE_CAESAR");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TODATE] = jr_s("TO_DATE");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_FROMHOUR] = jr_s("FROM_HOUR");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_FROMDAY] = jr_s("FROM_DAY");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_FROMMONTH] = jr_s("FROM_MONTH");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_FROMYEAR] = jr_s("FROM_YEAR");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TOHOUR] = jr_s("TO_HOUR");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TODAY] = jr_s("TO_DAY");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TOMONTH] = jr_s("TO_MONTH");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TOYEAR] = jr_s("TO_YEAR");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_ORDERHISTORY] = jr_s("ORDERHISTORY");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPEDDATE] = jr_s("ORDERHISTORY_SHIPPED_DATE");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_ORDERDATE] = jr_s("ORDERHISTORY_ORDER_DATE");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TRANSDATE] = jr_s("ORDERHISTORY_TRANS_DATE");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELDATE] = jr_s("ORDERHISTORY_CANCEL_DATE");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPEDDATEFORMATTED] = jr_s("ORDERHISTORY_SHIPPED_DATE_FORMATTED");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_ORDERDATEFORMATTED] = jr_s("ORDERHISTORY_ORDER_DATE_FORMATTED");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TRANSDATEFORMATTED] = jr_s("ORDERHISTORY_TRANS_DATE_FORMATTED");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELDATEFORMATTED] = jr_s("ORDERHISTORY_CANCEL_DATE_FORMATTED");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SUBTOTAL] = jr_s("ORDERHISTORY_SUB_TOTAL");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPINGCOST] = jr_s("ORDERHISTORY_SHIPPING_COST");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TAX] = jr_s("ORDERHISTORY_TAX");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TOTAL] = jr_s("ORDERHISTORY_TOTAL");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELINFO] = jr_s("ORDERHISTORY_CANCEL_INFO");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELTYPE] = jr_s("ORDERHISTORY_CANCEL_TYPE");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_STATUS] = jr_s("ORDERHISTORY_STATUS");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PREPROCESSINGNAME] = jr_s("PREPROCESSING");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PROCESSINGNAME] = jr_s("PROCESSING");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELLEDNAME] = jr_s("CANCELLED");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PARTIALLYSHIPPEDNAME] = jr_s("PARTIALLYSHIPPED");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPEDNAME] = jr_s("SHIPPED");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PREPROCESSING] = jr_s("Order Preprocessing");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PROCESSING] = jr_s("Order Processing");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELLED] = jr_s("Order Cancelled");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PARTIALLYSHIPPED] = jr_s("Order Partially Shipped");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPED] = jr_s("Order Shipped");
+    jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SETSTATUS] = jr_s("Set Status");
+    return JNULL;
+}
 s_JcOrderHistoryData_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderHistoryData {
+        jr_init_failed(jdesc_JcOrderHistoryData());
+        return JNULL;
+    }
     if !jci_JcOrderHistoryData {
         jci_JcOrderHistoryData = true;
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_MAXIDLEN] = jI(19);
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_DATEDELTA] = jr_s("DATE_DELTA");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_DATETYPE] = jr_s("DATE_TYPE");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TYPELONG] = jr_s("TYPE_LONG");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TYPECAESAR] = jr_s("TYPE_CAESAR");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TODATE] = jr_s("TO_DATE");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_FROMHOUR] = jr_s("FROM_HOUR");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_FROMDAY] = jr_s("FROM_DAY");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_FROMMONTH] = jr_s("FROM_MONTH");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_FROMYEAR] = jr_s("FROM_YEAR");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TOHOUR] = jr_s("TO_HOUR");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TODAY] = jr_s("TO_DAY");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TOMONTH] = jr_s("TO_MONTH");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TOYEAR] = jr_s("TO_YEAR");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_ORDERHISTORY] = jr_s("ORDERHISTORY");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPEDDATE] = jr_s("ORDERHISTORY_SHIPPED_DATE");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_ORDERDATE] = jr_s("ORDERHISTORY_ORDER_DATE");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TRANSDATE] = jr_s("ORDERHISTORY_TRANS_DATE");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELDATE] = jr_s("ORDERHISTORY_CANCEL_DATE");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPEDDATEFORMATTED] = jr_s("ORDERHISTORY_SHIPPED_DATE_FORMATTED");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_ORDERDATEFORMATTED] = jr_s("ORDERHISTORY_ORDER_DATE_FORMATTED");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TRANSDATEFORMATTED] = jr_s("ORDERHISTORY_TRANS_DATE_FORMATTED");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELDATEFORMATTED] = jr_s("ORDERHISTORY_CANCEL_DATE_FORMATTED");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SUBTOTAL] = jr_s("ORDERHISTORY_SUB_TOTAL");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPINGCOST] = jr_s("ORDERHISTORY_SHIPPING_COST");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TAX] = jr_s("ORDERHISTORY_TAX");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TOTAL] = jr_s("ORDERHISTORY_TOTAL");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELINFO] = jr_s("ORDERHISTORY_CANCEL_INFO");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELTYPE] = jr_s("ORDERHISTORY_CANCEL_TYPE");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_STATUS] = jr_s("ORDERHISTORY_STATUS");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PREPROCESSINGNAME] = jr_s("PREPROCESSING");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PROCESSINGNAME] = jr_s("PROCESSING");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELLEDNAME] = jr_s("CANCELLED");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PARTIALLYSHIPPEDNAME] = jr_s("PARTIALLYSHIPPED");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPEDNAME] = jr_s("SHIPPED");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PREPROCESSING] = jr_s("Order Preprocessing");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PROCESSING] = jr_s("Order Processing");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELLED] = jr_s("Order Cancelled");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PARTIALLYSHIPPED] = jr_s("Order Partially Shipped");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPED] = jr_s("Order Shipped");
-        jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SETSTATUS] = jr_s("Set Status");
+        jcb_JcOrderHistoryData();
+        if jxp {
+            jcf_JcOrderHistoryData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

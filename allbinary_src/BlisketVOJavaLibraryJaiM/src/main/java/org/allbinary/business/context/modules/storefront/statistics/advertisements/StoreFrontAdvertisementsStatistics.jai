@@ -9,6 +9,7 @@ jsv_JcStoreFrontAdvertisementsStatistics: [1] JV;
 jsd_JcStoreFrontAdvertisementsStatistics :: () {
 }
 jci_JcStoreFrontAdvertisementsStatistics: bool;
+jcf_JcStoreFrontAdvertisementsStatistics: bool;
 jdc_JcStoreFrontAdvertisementsStatistics: *JDesc;
 jdesc_JcStoreFrontAdvertisementsStatistics :: () -> *JDesc {
     if jdc_JcStoreFrontAdvertisementsStatistics return jdc_JcStoreFrontAdvertisementsStatistics;
@@ -40,9 +41,22 @@ jdisp_JcStoreFrontAdvertisementsStatistics :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStoreFrontAdvertisementsStatistics :: () -> JV {
+    return JNULL;
+}
 s_JcStoreFrontAdvertisementsStatistics_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontAdvertisementsStatistics {
+        jr_init_failed(jdesc_JcStoreFrontAdvertisementsStatistics());
+        return JNULL;
+    }
     if !jci_JcStoreFrontAdvertisementsStatistics {
         jci_JcStoreFrontAdvertisementsStatistics = true;
+        jcb_JcStoreFrontAdvertisementsStatistics();
+        if jxp {
+            jcf_JcStoreFrontAdvertisementsStatistics = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

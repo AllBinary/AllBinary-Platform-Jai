@@ -26,6 +26,7 @@ jsd_JcInputToGameKeyMapping :: () {
     jsv_JcInputToGameKeyMapping[0] = JNULL;
 }
 jci_JcInputToGameKeyMapping: bool;
+jcf_JcInputToGameKeyMapping: bool;
 jdc_JcInputToGameKeyMapping: *JDesc;
 jdesc_JcInputToGameKeyMapping :: () -> *JDesc {
     if jdc_JcInputToGameKeyMapping return jdc_JcInputToGameKeyMapping;
@@ -85,17 +86,30 @@ jdisp_JcInputToGameKeyMapping :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputToGameKeyMapping_m_jclinit_0 :: () -> JV {
+jcb_JcInputToGameKeyMapping :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcInputMapping_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcInputToGameKeyMapping[X_JcInputToGameKeyMapping_f_instance] = jt2;
+    return JNULL;
+}
+s_JcInputToGameKeyMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputToGameKeyMapping {
+        jr_init_failed(jdesc_JcInputToGameKeyMapping());
+        return JNULL;
+    }
     if !jci_JcInputToGameKeyMapping {
         jci_JcInputToGameKeyMapping = true;
-        jt1 = s_JcInputMapping_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcInputToGameKeyMapping[X_JcInputToGameKeyMapping_f_instance] = jt2;
+        jcb_JcInputToGameKeyMapping();
+        if jxp {
+            jcf_JcInputToGameKeyMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

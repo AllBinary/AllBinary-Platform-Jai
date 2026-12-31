@@ -19,6 +19,7 @@ jsv_JcNameSpaceRequestParams: [1] JV;
 jsd_JcNameSpaceRequestParams :: () {
 }
 jci_JcNameSpaceRequestParams: bool;
+jcf_JcNameSpaceRequestParams: bool;
 jdc_JcNameSpaceRequestParams: *JDesc;
 jdesc_JcNameSpaceRequestParams :: () -> *JDesc {
     if jdc_JcNameSpaceRequestParams return jdc_JcNameSpaceRequestParams;
@@ -71,12 +72,25 @@ jdisp_JcNameSpaceRequestParams :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNameSpaceRequestParams_m_jclinit_0 :: () -> JV {
+jcb_JcNameSpaceRequestParams :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRequestParams_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNameSpaceRequestParams_m_jclinit_0 :: () -> JV {
+    if jcf_JcNameSpaceRequestParams {
+        jr_init_failed(jdesc_JcNameSpaceRequestParams());
+        return JNULL;
+    }
     if !jci_JcNameSpaceRequestParams {
         jci_JcNameSpaceRequestParams = true;
-        jt1 = s_JcRequestParams_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNameSpaceRequestParams();
+        if jxp {
+            jcf_JcNameSpaceRequestParams = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

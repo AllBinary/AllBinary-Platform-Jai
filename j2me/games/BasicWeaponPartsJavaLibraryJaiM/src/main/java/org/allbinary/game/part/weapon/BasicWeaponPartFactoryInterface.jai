@@ -6,6 +6,7 @@ jsv_JcBasicWeaponPartFactoryInterface: [1] JV;
 jsd_JcBasicWeaponPartFactoryInterface :: () {
 }
 jci_JcBasicWeaponPartFactoryInterface: bool;
+jcf_JcBasicWeaponPartFactoryInterface: bool;
 jdc_JcBasicWeaponPartFactoryInterface: *JDesc;
 jdesc_JcBasicWeaponPartFactoryInterface :: () -> *JDesc {
     if jdc_JcBasicWeaponPartFactoryInterface return jdc_JcBasicWeaponPartFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcBasicWeaponPartFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicWeaponPartFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBasicWeaponPartFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicWeaponPartFactoryInterface {
+        jr_init_failed(jdesc_JcBasicWeaponPartFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcBasicWeaponPartFactoryInterface {
         jci_JcBasicWeaponPartFactoryInterface = true;
+        jcb_JcBasicWeaponPartFactoryInterface();
+        if jxp {
+            jcf_JcBasicWeaponPartFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

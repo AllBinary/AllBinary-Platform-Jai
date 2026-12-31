@@ -14,6 +14,7 @@ jsv_JcMyCanvasEventSource: [1] JV;
 jsd_JcMyCanvasEventSource :: () {
 }
 jci_JcMyCanvasEventSource: bool;
+jcf_JcMyCanvasEventSource: bool;
 jdc_JcMyCanvasEventSource: *JDesc;
 jdesc_JcMyCanvasEventSource :: () -> *JDesc {
     if jdc_JcMyCanvasEventSource return jdc_JcMyCanvasEventSource;
@@ -51,9 +52,22 @@ jdisp_JcMyCanvasEventSource :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMyCanvasEventSource :: () -> JV {
+    return JNULL;
+}
 s_JcMyCanvasEventSource_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyCanvasEventSource {
+        jr_init_failed(jdesc_JcMyCanvasEventSource());
+        return JNULL;
+    }
     if !jci_JcMyCanvasEventSource {
         jci_JcMyCanvasEventSource = true;
+        jcb_JcMyCanvasEventSource();
+        if jxp {
+            jcf_JcMyCanvasEventSource = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcTopViewCharacterBehavior: [1] JV;
 jsd_JcTopViewCharacterBehavior :: () {
 }
 jci_JcTopViewCharacterBehavior: bool;
+jcf_JcTopViewCharacterBehavior: bool;
 jdc_JcTopViewCharacterBehavior: *JDesc;
 jdesc_JcTopViewCharacterBehavior :: () -> *JDesc {
     if jdc_JcTopViewCharacterBehavior return jdc_JcTopViewCharacterBehavior;
@@ -42,9 +43,22 @@ jdisp_JcTopViewCharacterBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTopViewCharacterBehavior :: () -> JV {
+    return JNULL;
+}
 s_JcTopViewCharacterBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcTopViewCharacterBehavior {
+        jr_init_failed(jdesc_JcTopViewCharacterBehavior());
+        return JNULL;
+    }
     if !jci_JcTopViewCharacterBehavior {
         jci_JcTopViewCharacterBehavior = true;
+        jcb_JcTopViewCharacterBehavior();
+        if jxp {
+            jcf_JcTopViewCharacterBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

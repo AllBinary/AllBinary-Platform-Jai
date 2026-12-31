@@ -18,6 +18,7 @@ jsv_JcCategoryAbstractFactory: [1] JV;
 jsd_JcCategoryAbstractFactory :: () {
 }
 jci_JcCategoryAbstractFactory: bool;
+jcf_JcCategoryAbstractFactory: bool;
 jdc_JcCategoryAbstractFactory: *JDesc;
 jdesc_JcCategoryAbstractFactory :: () -> *JDesc {
     if jdc_JcCategoryAbstractFactory return jdc_JcCategoryAbstractFactory;
@@ -68,9 +69,22 @@ jdisp_JcCategoryAbstractFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryAbstractFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCategoryAbstractFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryAbstractFactory {
+        jr_init_failed(jdesc_JcCategoryAbstractFactory());
+        return JNULL;
+    }
     if !jci_JcCategoryAbstractFactory {
         jci_JcCategoryAbstractFactory = true;
+        jcb_JcCategoryAbstractFactory();
+        if jxp {
+            jcf_JcCategoryAbstractFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

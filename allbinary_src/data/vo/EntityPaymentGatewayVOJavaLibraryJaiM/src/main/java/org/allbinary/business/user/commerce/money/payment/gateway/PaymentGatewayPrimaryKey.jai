@@ -13,6 +13,7 @@ jsv_JcPaymentGatewayPrimaryKey: [1] JV;
 jsd_JcPaymentGatewayPrimaryKey :: () {
 }
 jci_JcPaymentGatewayPrimaryKey: bool;
+jcf_JcPaymentGatewayPrimaryKey: bool;
 jdc_JcPaymentGatewayPrimaryKey: *JDesc;
 jdesc_JcPaymentGatewayPrimaryKey :: () -> *JDesc {
     if jdc_JcPaymentGatewayPrimaryKey return jdc_JcPaymentGatewayPrimaryKey;
@@ -50,9 +51,22 @@ jdisp_JcPaymentGatewayPrimaryKey :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentGatewayPrimaryKey :: () -> JV {
+    return JNULL;
+}
 s_JcPaymentGatewayPrimaryKey_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayPrimaryKey {
+        jr_init_failed(jdesc_JcPaymentGatewayPrimaryKey());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayPrimaryKey {
         jci_JcPaymentGatewayPrimaryKey = true;
+        jcb_JcPaymentGatewayPrimaryKey();
+        if jxp {
+            jcf_JcPaymentGatewayPrimaryKey = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

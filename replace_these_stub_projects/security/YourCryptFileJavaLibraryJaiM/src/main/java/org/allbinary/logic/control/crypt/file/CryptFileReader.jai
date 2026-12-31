@@ -8,6 +8,7 @@ jsv_JcCryptFileReader: [1] JV;
 jsd_JcCryptFileReader :: () {
 }
 jci_JcCryptFileReader: bool;
+jcf_JcCryptFileReader: bool;
 jdc_JcCryptFileReader: *JDesc;
 jdesc_JcCryptFileReader :: () -> *JDesc {
     if jdc_JcCryptFileReader return jdc_JcCryptFileReader;
@@ -36,9 +37,22 @@ jdisp_JcCryptFileReader :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCryptFileReader :: () -> JV {
+    return JNULL;
+}
 s_JcCryptFileReader_m_jclinit_0 :: () -> JV {
+    if jcf_JcCryptFileReader {
+        jr_init_failed(jdesc_JcCryptFileReader());
+        return JNULL;
+    }
     if !jci_JcCryptFileReader {
         jci_JcCryptFileReader = true;
+        jcb_JcCryptFileReader();
+        if jxp {
+            jcf_JcCryptFileReader = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

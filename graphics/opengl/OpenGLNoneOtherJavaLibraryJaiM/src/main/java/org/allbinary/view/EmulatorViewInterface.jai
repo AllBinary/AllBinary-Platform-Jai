@@ -8,6 +8,7 @@ jsv_JcEmulatorViewInterface: [1] JV;
 jsd_JcEmulatorViewInterface :: () {
 }
 jci_JcEmulatorViewInterface: bool;
+jcf_JcEmulatorViewInterface: bool;
 jdc_JcEmulatorViewInterface: *JDesc;
 jdesc_JcEmulatorViewInterface :: () -> *JDesc {
     if jdc_JcEmulatorViewInterface return jdc_JcEmulatorViewInterface;
@@ -36,9 +37,22 @@ jdisp_JcEmulatorViewInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEmulatorViewInterface :: () -> JV {
+    return JNULL;
+}
 s_JcEmulatorViewInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmulatorViewInterface {
+        jr_init_failed(jdesc_JcEmulatorViewInterface());
+        return JNULL;
+    }
     if !jci_JcEmulatorViewInterface {
         jci_JcEmulatorViewInterface = true;
+        jcb_JcEmulatorViewInterface();
+        if jxp {
+            jcf_JcEmulatorViewInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

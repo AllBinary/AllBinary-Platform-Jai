@@ -44,6 +44,7 @@ jsd_JcXmlRpcAbeClient :: () {
     jsv_JcXmlRpcAbeClient[0] = jB(false);
 }
 jci_JcXmlRpcAbeClient: bool;
+jcf_JcXmlRpcAbeClient: bool;
 jdc_JcXmlRpcAbeClient: *JDesc;
 jdesc_JcXmlRpcAbeClient :: () -> *JDesc {
     if jdc_JcXmlRpcAbeClient return jdc_JcXmlRpcAbeClient;
@@ -118,10 +119,23 @@ jdisp_JcXmlRpcAbeClient :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcXmlRpcAbeClient :: () -> JV {
+    jsv_JcXmlRpcAbeClient[X_JcXmlRpcAbeClient_f_isOnline] = jB(true);
+    return JNULL;
+}
 s_JcXmlRpcAbeClient_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlRpcAbeClient {
+        jr_init_failed(jdesc_JcXmlRpcAbeClient());
+        return JNULL;
+    }
     if !jci_JcXmlRpcAbeClient {
         jci_JcXmlRpcAbeClient = true;
-        jsv_JcXmlRpcAbeClient[X_JcXmlRpcAbeClient_f_isOnline] = jB(true);
+        jcb_JcXmlRpcAbeClient();
+        if jxp {
+            jcf_JcXmlRpcAbeClient = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

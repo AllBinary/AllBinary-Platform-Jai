@@ -3,6 +3,7 @@
 //@class JcRemoteHighScoresProcessor class
 //@sel Z_jinit__JcRemoteHighScoresProcessor_0
 //@sel Z_jm__process_3
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__noCrypt
@@ -10,6 +11,7 @@ jsv_JcRemoteHighScoresProcessor: [1] JV;
 jsd_JcRemoteHighScoresProcessor :: () {
 }
 jci_JcRemoteHighScoresProcessor: bool;
+jcf_JcRemoteHighScoresProcessor: bool;
 jdc_JcRemoteHighScoresProcessor: *JDesc;
 jdesc_JcRemoteHighScoresProcessor :: () -> *JDesc {
     if jdc_JcRemoteHighScoresProcessor return jdc_JcRemoteHighScoresProcessor;
@@ -17,6 +19,7 @@ jdesc_JcRemoteHighScoresProcessor :: () -> *JDesc {
     jdc_JcRemoteHighScoresProcessor = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcRemoteHighScoresProcessorInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__noCrypt, JNULL);
@@ -43,9 +46,22 @@ jdisp_JcRemoteHighScoresProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRemoteHighScoresProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcRemoteHighScoresProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcRemoteHighScoresProcessor {
+        jr_init_failed(jdesc_JcRemoteHighScoresProcessor());
+        return JNULL;
+    }
     if !jci_JcRemoteHighScoresProcessor {
         jci_JcRemoteHighScoresProcessor = true;
+        jcb_JcRemoteHighScoresProcessor();
+        if jxp {
+            jcf_JcRemoteHighScoresProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -63,6 +79,10 @@ s_JcRemoteHighScoresProcessor_m_jnew_0 :: () -> JV {
 i_JcRemoteHighScoresProcessor_m_jinit__JcRemoteHighScoresProcessor_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -87,6 +107,8 @@ i_JcRemoteHighScoresProcessor_m_jm__process_3 :: (jthis: JV, a1: JV, a2: JV, a3:
     v_l__displayInfoSingleton: JV;
     v_l__resultHashtable: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__logUtil);
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__commonStrings);

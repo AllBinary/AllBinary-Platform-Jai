@@ -8,6 +8,7 @@ jsd_JcGroupData :: () {
     jsv_JcGroupData[0] = JNULL;
 }
 jci_JcGroupData: bool;
+jcf_JcGroupData: bool;
 jdc_JcGroupData: *JDesc;
 jdesc_JcGroupData :: () -> *JDesc {
     if jdc_JcGroupData return jdc_JcGroupData;
@@ -35,10 +36,23 @@ jdisp_JcGroupData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGroupData :: () -> JV {
+    jsv_JcGroupData[X_JcGroupData_f_NAME] = jr_s("GROUP_NAME");
+    return JNULL;
+}
 s_JcGroupData_m_jclinit_0 :: () -> JV {
+    if jcf_JcGroupData {
+        jr_init_failed(jdesc_JcGroupData());
+        return JNULL;
+    }
     if !jci_JcGroupData {
         jci_JcGroupData = true;
-        jsv_JcGroupData[X_JcGroupData_f_NAME] = jr_s("GROUP_NAME");
+        jcb_JcGroupData();
+        if jxp {
+            jcf_JcGroupData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsv_JcUserEmailEventConfigurationInterface: [1] JV;
 jsd_JcUserEmailEventConfigurationInterface :: () {
 }
 jci_JcUserEmailEventConfigurationInterface: bool;
+jcf_JcUserEmailEventConfigurationInterface: bool;
 jdc_JcUserEmailEventConfigurationInterface: *JDesc;
 jdesc_JcUserEmailEventConfigurationInterface :: () -> *JDesc {
     if jdc_JcUserEmailEventConfigurationInterface return jdc_JcUserEmailEventConfigurationInterface;
@@ -42,9 +43,22 @@ jdisp_JcUserEmailEventConfigurationInterface :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserEmailEventConfigurationInterface :: () -> JV {
+    return JNULL;
+}
 s_JcUserEmailEventConfigurationInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserEmailEventConfigurationInterface {
+        jr_init_failed(jdesc_JcUserEmailEventConfigurationInterface());
+        return JNULL;
+    }
     if !jci_JcUserEmailEventConfigurationInterface {
         jci_JcUserEmailEventConfigurationInterface = true;
+        jcb_JcUserEmailEventConfigurationInterface();
+        if jxp {
+            jcf_JcUserEmailEventConfigurationInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

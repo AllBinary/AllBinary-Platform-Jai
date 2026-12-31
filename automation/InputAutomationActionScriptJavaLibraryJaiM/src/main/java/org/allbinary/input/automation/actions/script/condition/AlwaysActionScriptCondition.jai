@@ -20,6 +20,7 @@ jsd_JcAlwaysActionScriptCondition :: () {
     jsv_JcAlwaysActionScriptCondition[0] = JNULL;
 }
 jci_JcAlwaysActionScriptCondition: bool;
+jcf_JcAlwaysActionScriptCondition: bool;
 jdc_JcAlwaysActionScriptCondition: *JDesc;
 jdesc_JcAlwaysActionScriptCondition :: () -> *JDesc {
     if jdc_JcAlwaysActionScriptCondition return jdc_JcAlwaysActionScriptCondition;
@@ -69,13 +70,26 @@ jdisp_JcAlwaysActionScriptCondition :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAlwaysActionScriptCondition_m_jclinit_0 :: () -> JV {
+jcb_JcAlwaysActionScriptCondition :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcAlwaysActionScriptCondition[X_JcAlwaysActionScriptCondition_f_NAME] = jr_s("Always On/Off");
+    return JNULL;
+}
+s_JcAlwaysActionScriptCondition_m_jclinit_0 :: () -> JV {
+    if jcf_JcAlwaysActionScriptCondition {
+        jr_init_failed(jdesc_JcAlwaysActionScriptCondition());
+        return JNULL;
+    }
     if !jci_JcAlwaysActionScriptCondition {
         jci_JcAlwaysActionScriptCondition = true;
-        jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcAlwaysActionScriptCondition[X_JcAlwaysActionScriptCondition_f_NAME] = jr_s("Always On/Off");
+        jcb_JcAlwaysActionScriptCondition();
+        if jxp {
+            jcf_JcAlwaysActionScriptCondition = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

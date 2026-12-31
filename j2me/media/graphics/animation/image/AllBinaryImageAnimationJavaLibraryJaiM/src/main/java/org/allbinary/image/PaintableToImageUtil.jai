@@ -8,6 +8,7 @@ jsd_JcPaintableToImageUtil :: () {
     jsv_JcPaintableToImageUtil[0] = JNULL;
 }
 jci_JcPaintableToImageUtil: bool;
+jcf_JcPaintableToImageUtil: bool;
 jdc_JcPaintableToImageUtil: *JDesc;
 jdesc_JcPaintableToImageUtil :: () -> *JDesc {
     if jdc_JcPaintableToImageUtil return jdc_JcPaintableToImageUtil;
@@ -35,13 +36,26 @@ jdisp_JcPaintableToImageUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaintableToImageUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPaintableToImageUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintableToImageUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPaintableToImageUtil[X_JcPaintableToImageUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPaintableToImageUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaintableToImageUtil {
+        jr_init_failed(jdesc_JcPaintableToImageUtil());
+        return JNULL;
+    }
     if !jci_JcPaintableToImageUtil {
         jci_JcPaintableToImageUtil = true;
-        jt1 = s_JcPaintableToImageUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPaintableToImageUtil[X_JcPaintableToImageUtil_f_instance] = jt1;
+        jcb_JcPaintableToImageUtil();
+        if jxp {
+            jcf_JcPaintableToImageUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

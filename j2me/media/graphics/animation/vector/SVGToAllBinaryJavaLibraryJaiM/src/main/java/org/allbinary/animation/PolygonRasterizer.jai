@@ -11,6 +11,7 @@ jsd_JcPolygonRasterizer :: () {
     jsv_JcPolygonRasterizer[0] = JNULL;
 }
 jci_JcPolygonRasterizer: bool;
+jcf_JcPolygonRasterizer: bool;
 jdc_JcPolygonRasterizer: *JDesc;
 jdesc_JcPolygonRasterizer :: () -> *JDesc {
     if jdc_JcPolygonRasterizer return jdc_JcPolygonRasterizer;
@@ -44,13 +45,26 @@ jdisp_JcPolygonRasterizer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPolygonRasterizer_m_jclinit_0 :: () -> JV {
+jcb_JcPolygonRasterizer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPolygonRasterizer_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPolygonRasterizer[X_JcPolygonRasterizer_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPolygonRasterizer_m_jclinit_0 :: () -> JV {
+    if jcf_JcPolygonRasterizer {
+        jr_init_failed(jdesc_JcPolygonRasterizer());
+        return JNULL;
+    }
     if !jci_JcPolygonRasterizer {
         jci_JcPolygonRasterizer = true;
-        jt1 = s_JcPolygonRasterizer_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPolygonRasterizer[X_JcPolygonRasterizer_f_instance] = jt1;
+        jcb_JcPolygonRasterizer();
+        if jxp {
+            jcf_JcPolygonRasterizer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

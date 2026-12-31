@@ -16,6 +16,7 @@ jsd_JcDownKeyEventHandler :: () {
     jsv_JcDownKeyEventHandler[1] = JNULL;
 }
 jci_JcDownKeyEventHandler: bool;
+jcf_JcDownKeyEventHandler: bool;
 jdc_JcDownKeyEventHandler: *JDesc;
 jdesc_JcDownKeyEventHandler :: () -> *JDesc {
     if jdc_JcDownKeyEventHandler return jdc_JcDownKeyEventHandler;
@@ -54,29 +55,42 @@ jdisp_JcDownKeyEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDownKeyEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcDownKeyEventHandler :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = s_JcDownKeyEventHandlerBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcDownKeyEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDownKeyEventHandler[X_JcDownKeyEventHandler_f_instance] = jt1;
+    jt1 = s_JcDownKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt2 = s_JcDownKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt3 = s_JcDownKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt4 = s_JcDownKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt5 = s_JcDownKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt6 = s_JcDownKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt7 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6]);
+    jsv_JcDownKeyEventHandler[X_JcDownKeyEventHandler_f_instanceArray] = jt7;
+    return JNULL;
+}
+s_JcDownKeyEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownKeyEventHandler {
+        jr_init_failed(jdesc_JcDownKeyEventHandler());
+        return JNULL;
+    }
     if !jci_JcDownKeyEventHandler {
         jci_JcDownKeyEventHandler = true;
-        jt1 = s_JcDownKeyEventHandlerBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcDownKeyEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDownKeyEventHandler[X_JcDownKeyEventHandler_f_instance] = jt1;
-        jt1 = s_JcDownKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt2 = s_JcDownKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt3 = s_JcDownKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt4 = s_JcDownKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt5 = s_JcDownKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt6 = s_JcDownKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt7 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6]);
-        jsv_JcDownKeyEventHandler[X_JcDownKeyEventHandler_f_instanceArray] = jt7;
+        jcb_JcDownKeyEventHandler();
+        if jxp {
+            jcf_JcDownKeyEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -190,6 +204,8 @@ i_JcDownKeyEventHandler_m_jm__removeListener_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__index: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcDownKeyEventHandlerBase(), Z_jm__removeListener_1, JV.[v_l__eventListenerInterface]);
     if jxp return JNULL;
     jt1 = jsv_JcDownKeyEventHandler[X_JcDownKeyEventHandler_f_instanceArray];

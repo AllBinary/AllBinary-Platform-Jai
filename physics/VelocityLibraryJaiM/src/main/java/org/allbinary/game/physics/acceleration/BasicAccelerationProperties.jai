@@ -12,6 +12,7 @@ jsv_JcBasicAccelerationProperties: [1] JV;
 jsd_JcBasicAccelerationProperties :: () {
 }
 jci_JcBasicAccelerationProperties: bool;
+jcf_JcBasicAccelerationProperties: bool;
 jdc_JcBasicAccelerationProperties: *JDesc;
 jdesc_JcBasicAccelerationProperties :: () -> *JDesc {
     if jdc_JcBasicAccelerationProperties return jdc_JcBasicAccelerationProperties;
@@ -46,9 +47,22 @@ jdisp_JcBasicAccelerationProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicAccelerationProperties :: () -> JV {
+    return JNULL;
+}
 s_JcBasicAccelerationProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicAccelerationProperties {
+        jr_init_failed(jdesc_JcBasicAccelerationProperties());
+        return JNULL;
+    }
     if !jci_JcBasicAccelerationProperties {
         jci_JcBasicAccelerationProperties = true;
+        jcb_JcBasicAccelerationProperties();
+        if jxp {
+            jcf_JcBasicAccelerationProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

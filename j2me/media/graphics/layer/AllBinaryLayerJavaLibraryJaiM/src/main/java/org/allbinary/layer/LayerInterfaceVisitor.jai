@@ -6,6 +6,7 @@ jsv_JcLayerInterfaceVisitor: [1] JV;
 jsd_JcLayerInterfaceVisitor :: () {
 }
 jci_JcLayerInterfaceVisitor: bool;
+jcf_JcLayerInterfaceVisitor: bool;
 jdc_JcLayerInterfaceVisitor: *JDesc;
 jdesc_JcLayerInterfaceVisitor :: () -> *JDesc {
     if jdc_JcLayerInterfaceVisitor return jdc_JcLayerInterfaceVisitor;
@@ -30,9 +31,22 @@ jdisp_JcLayerInterfaceVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerInterfaceVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcLayerInterfaceVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerInterfaceVisitor {
+        jr_init_failed(jdesc_JcLayerInterfaceVisitor());
+        return JNULL;
+    }
     if !jci_JcLayerInterfaceVisitor {
         jci_JcLayerInterfaceVisitor = true;
+        jcb_JcLayerInterfaceVisitor();
+        if jxp {
+            jcf_JcLayerInterfaceVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

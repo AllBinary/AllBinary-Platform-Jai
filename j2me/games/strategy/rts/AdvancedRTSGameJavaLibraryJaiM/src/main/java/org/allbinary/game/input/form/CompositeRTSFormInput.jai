@@ -19,6 +19,7 @@ jsv_JcCompositeRTSFormInput: [1] JV;
 jsd_JcCompositeRTSFormInput :: () {
 }
 jci_JcCompositeRTSFormInput: bool;
+jcf_JcCompositeRTSFormInput: bool;
 jdc_JcCompositeRTSFormInput: *JDesc;
 jdesc_JcCompositeRTSFormInput :: () -> *JDesc {
     if jdc_JcCompositeRTSFormInput return jdc_JcCompositeRTSFormInput;
@@ -66,12 +67,25 @@ jdisp_JcCompositeRTSFormInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompositeRTSFormInput_m_jclinit_0 :: () -> JV {
+jcb_JcCompositeRTSFormInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRTSFormInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCompositeRTSFormInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompositeRTSFormInput {
+        jr_init_failed(jdesc_JcCompositeRTSFormInput());
+        return JNULL;
+    }
     if !jci_JcCompositeRTSFormInput {
         jci_JcCompositeRTSFormInput = true;
-        jt1 = s_JcRTSFormInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCompositeRTSFormInput();
+        if jxp {
+            jcf_JcCompositeRTSFormInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

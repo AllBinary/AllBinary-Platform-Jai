@@ -12,6 +12,7 @@ jsd_JcNoHighScoresFactory :: () {
     jsv_JcNoHighScoresFactory[0] = JNULL;
 }
 jci_JcNoHighScoresFactory: bool;
+jcf_JcNoHighScoresFactory: bool;
 jdc_JcNoHighScoresFactory: *JDesc;
 jdesc_JcNoHighScoresFactory :: () -> *JDesc {
     if jdc_JcNoHighScoresFactory return jdc_JcNoHighScoresFactory;
@@ -45,15 +46,28 @@ jdisp_JcNoHighScoresFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoHighScoresFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNoHighScoresFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHighScoresBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNoHighScoresFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoHighScoresFactory[X_JcNoHighScoresFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNoHighScoresFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoHighScoresFactory {
+        jr_init_failed(jdesc_JcNoHighScoresFactory());
+        return JNULL;
+    }
     if !jci_JcNoHighScoresFactory {
         jci_JcNoHighScoresFactory = true;
-        jt1 = s_JcHighScoresBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNoHighScoresFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoHighScoresFactory[X_JcNoHighScoresFactory_f_instance] = jt1;
+        jcb_JcNoHighScoresFactory();
+        if jxp {
+            jcf_JcNoHighScoresFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

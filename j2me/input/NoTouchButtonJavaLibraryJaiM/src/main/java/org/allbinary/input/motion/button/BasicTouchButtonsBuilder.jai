@@ -10,6 +10,7 @@ jsd_JcBasicTouchButtonsBuilder :: () {
     jsv_JcBasicTouchButtonsBuilder[0] = JNULL;
 }
 jci_JcBasicTouchButtonsBuilder: bool;
+jcf_JcBasicTouchButtonsBuilder: bool;
 jdc_JcBasicTouchButtonsBuilder: *JDesc;
 jdesc_JcBasicTouchButtonsBuilder :: () -> *JDesc {
     if jdc_JcBasicTouchButtonsBuilder return jdc_JcBasicTouchButtonsBuilder;
@@ -40,15 +41,28 @@ jdisp_JcBasicTouchButtonsBuilder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicTouchButtonsBuilder_m_jclinit_0 :: () -> JV {
+jcb_JcBasicTouchButtonsBuilder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseTouchInput_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcBasicTouchButtonsBuilder_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicTouchButtonsBuilder[X_JcBasicTouchButtonsBuilder_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcBasicTouchButtonsBuilder_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTouchButtonsBuilder {
+        jr_init_failed(jdesc_JcBasicTouchButtonsBuilder());
+        return JNULL;
+    }
     if !jci_JcBasicTouchButtonsBuilder {
         jci_JcBasicTouchButtonsBuilder = true;
-        jt1 = s_JcBaseTouchInput_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBasicTouchButtonsBuilder_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicTouchButtonsBuilder[X_JcBasicTouchButtonsBuilder_f_SINGLETON] = jt1;
+        jcb_JcBasicTouchButtonsBuilder();
+        if jxp {
+            jcf_JcBasicTouchButtonsBuilder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

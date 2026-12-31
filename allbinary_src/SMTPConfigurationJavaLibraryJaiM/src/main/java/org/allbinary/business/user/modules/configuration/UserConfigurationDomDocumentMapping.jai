@@ -9,6 +9,7 @@ jsv_JcUserConfigurationDomDocumentMapping: [1] JV;
 jsd_JcUserConfigurationDomDocumentMapping :: () {
 }
 jci_JcUserConfigurationDomDocumentMapping: bool;
+jcf_JcUserConfigurationDomDocumentMapping: bool;
 jdc_JcUserConfigurationDomDocumentMapping: *JDesc;
 jdesc_JcUserConfigurationDomDocumentMapping :: () -> *JDesc {
     if jdc_JcUserConfigurationDomDocumentMapping return jdc_JcUserConfigurationDomDocumentMapping;
@@ -39,9 +40,22 @@ jdisp_JcUserConfigurationDomDocumentMapping :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserConfigurationDomDocumentMapping :: () -> JV {
+    return JNULL;
+}
 s_JcUserConfigurationDomDocumentMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserConfigurationDomDocumentMapping {
+        jr_init_failed(jdesc_JcUserConfigurationDomDocumentMapping());
+        return JNULL;
+    }
     if !jci_JcUserConfigurationDomDocumentMapping {
         jci_JcUserConfigurationDomDocumentMapping = true;
+        jcb_JcUserConfigurationDomDocumentMapping();
+        if jxp {
+            jcf_JcUserConfigurationDomDocumentMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

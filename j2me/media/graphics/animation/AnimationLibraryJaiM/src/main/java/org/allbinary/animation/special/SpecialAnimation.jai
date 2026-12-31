@@ -14,6 +14,7 @@ jsd_JcSpecialAnimation :: () {
     jsv_JcSpecialAnimation[0] = JNULL;
 }
 jci_JcSpecialAnimation: bool;
+jcf_JcSpecialAnimation: bool;
 jdc_JcSpecialAnimation: *JDesc;
 jdesc_JcSpecialAnimation :: () -> *JDesc {
     if jdc_JcSpecialAnimation return jdc_JcSpecialAnimation;
@@ -51,17 +52,30 @@ jdisp_JcSpecialAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialAnimation :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcIndexedAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcIndexedAnimationBehavior_m_jnew_2(jI(1), jI(250));
+    if jxp return JNULL;
+    jt2 = s_JcSpecialAnimation_m_jnew_1(jt1);
+    if jxp return JNULL;
+    jsv_JcSpecialAnimation[X_JcSpecialAnimation_f_NULL__SPECIAL__ANIMATION] = jt2;
+    return JNULL;
+}
+s_JcSpecialAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialAnimation {
+        jr_init_failed(jdesc_JcSpecialAnimation());
+        return JNULL;
+    }
     if !jci_JcSpecialAnimation {
         jci_JcSpecialAnimation = true;
-        jt1 = s_JcIndexedAnimation_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcIndexedAnimationBehavior_m_jnew_2(jI(1), jI(250));
-        if jxp return JNULL;
-        jt2 = s_JcSpecialAnimation_m_jnew_1(jt1);
-        if jxp return JNULL;
-        jsv_JcSpecialAnimation[X_JcSpecialAnimation_f_NULL__SPECIAL__ANIMATION] = jt2;
+        jcb_JcSpecialAnimation();
+        if jxp {
+            jcf_JcSpecialAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

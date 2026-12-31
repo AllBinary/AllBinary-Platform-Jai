@@ -9,6 +9,7 @@ jsd_JcImageToRotationImageArrayUtil :: () {
     jsv_JcImageToRotationImageArrayUtil[0] = JNULL;
 }
 jci_JcImageToRotationImageArrayUtil: bool;
+jcf_JcImageToRotationImageArrayUtil: bool;
 jdc_JcImageToRotationImageArrayUtil: *JDesc;
 jdesc_JcImageToRotationImageArrayUtil :: () -> *JDesc {
     if jdc_JcImageToRotationImageArrayUtil return jdc_JcImageToRotationImageArrayUtil;
@@ -38,13 +39,26 @@ jdisp_JcImageToRotationImageArrayUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageToRotationImageArrayUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImageToRotationImageArrayUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageToRotationImageArrayUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageToRotationImageArrayUtil[X_JcImageToRotationImageArrayUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImageToRotationImageArrayUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageToRotationImageArrayUtil {
+        jr_init_failed(jdesc_JcImageToRotationImageArrayUtil());
+        return JNULL;
+    }
     if !jci_JcImageToRotationImageArrayUtil {
         jci_JcImageToRotationImageArrayUtil = true;
-        jt1 = s_JcImageToRotationImageArrayUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageToRotationImageArrayUtil[X_JcImageToRotationImageArrayUtil_f_instance] = jt1;
+        jcb_JcImageToRotationImageArrayUtil();
+        if jxp {
+            jcf_JcImageToRotationImageArrayUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -48,6 +48,7 @@ jsd_JcBasicOptionItemData :: () {
     jsv_JcBasicOptionItemData[20] = JNULL;
 }
 jci_JcBasicOptionItemData: bool;
+jcf_JcBasicOptionItemData: bool;
 jdc_JcBasicOptionItemData: *JDesc;
 jdesc_JcBasicOptionItemData :: () -> *JDesc {
     if jdc_JcBasicOptionItemData return jdc_JcBasicOptionItemData;
@@ -75,30 +76,43 @@ jdisp_JcBasicOptionItemData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicOptionItemData :: () -> JV {
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TITLE] = jr_s("BASICOPTIONITEM_OPTION_ONE_TITLE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM] = jr_s("BASICOPTIONITEM_DEFAULT_OPTION_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE] = jr_s("BASICOPTIONITEM_DEFAULT_OPTION_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_ONE_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_ONE_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_TWO_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_TWO_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_THREE_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_THREE_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_FOUR_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_FOUR_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_FIVE_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_FIVE_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_SIX_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_SIX_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_SEVEN_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_SEVEN_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_EIGHT_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_EIGHT_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_NINE_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_NINE_VALUE");
+    return JNULL;
+}
 s_JcBasicOptionItemData_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicOptionItemData {
+        jr_init_failed(jdesc_JcBasicOptionItemData());
+        return JNULL;
+    }
     if !jci_JcBasicOptionItemData {
         jci_JcBasicOptionItemData = true;
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TITLE] = jr_s("BASICOPTIONITEM_OPTION_ONE_TITLE");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM] = jr_s("BASICOPTIONITEM_DEFAULT_OPTION_ITEM");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE] = jr_s("BASICOPTIONITEM_DEFAULT_OPTION_VALUE");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_ONE_ITEM");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_ONE_VALUE");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_TWO_ITEM");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_TWO_VALUE");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_THREE_ITEM");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_THREE_VALUE");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_FOUR_ITEM");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_FOUR_VALUE");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_FIVE_ITEM");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_FIVE_VALUE");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_SIX_ITEM");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_SIX_VALUE");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_SEVEN_ITEM");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_SEVEN_VALUE");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_EIGHT_ITEM");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_EIGHT_VALUE");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_NINE_ITEM");
-        jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_NINE_VALUE");
+        jcb_JcBasicOptionItemData();
+        if jxp {
+            jcf_JcBasicOptionItemData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

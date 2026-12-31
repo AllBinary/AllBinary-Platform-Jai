@@ -6,6 +6,7 @@ jsv_JcLongArrayIdentifierInterface: [1] JV;
 jsd_JcLongArrayIdentifierInterface :: () {
 }
 jci_JcLongArrayIdentifierInterface: bool;
+jcf_JcLongArrayIdentifierInterface: bool;
 jdc_JcLongArrayIdentifierInterface: *JDesc;
 jdesc_JcLongArrayIdentifierInterface :: () -> *JDesc {
     if jdc_JcLongArrayIdentifierInterface return jdc_JcLongArrayIdentifierInterface;
@@ -30,9 +31,22 @@ jdisp_JcLongArrayIdentifierInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLongArrayIdentifierInterface :: () -> JV {
+    return JNULL;
+}
 s_JcLongArrayIdentifierInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcLongArrayIdentifierInterface {
+        jr_init_failed(jdesc_JcLongArrayIdentifierInterface());
+        return JNULL;
+    }
     if !jci_JcLongArrayIdentifierInterface {
         jci_JcLongArrayIdentifierInterface = true;
+        jcb_JcLongArrayIdentifierInterface();
+        if jxp {
+            jcf_JcLongArrayIdentifierInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

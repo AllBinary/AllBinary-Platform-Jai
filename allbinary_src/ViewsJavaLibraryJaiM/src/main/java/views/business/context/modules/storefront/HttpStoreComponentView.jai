@@ -9,6 +9,7 @@ jsv_JcHttpStoreComponentView: [1] JV;
 jsd_JcHttpStoreComponentView :: () {
 }
 jci_JcHttpStoreComponentView: bool;
+jcf_JcHttpStoreComponentView: bool;
 jdc_JcHttpStoreComponentView: *JDesc;
 jdesc_JcHttpStoreComponentView :: () -> *JDesc {
     if jdc_JcHttpStoreComponentView return jdc_JcHttpStoreComponentView;
@@ -37,12 +38,25 @@ jdisp_JcHttpStoreComponentView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHttpStoreComponentView_m_jclinit_0 :: () -> JV {
+jcb_JcHttpStoreComponentView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHttpStoreComponentView_m_jclinit_0 :: () -> JV {
+    if jcf_JcHttpStoreComponentView {
+        jr_init_failed(jdesc_JcHttpStoreComponentView());
+        return JNULL;
+    }
     if !jci_JcHttpStoreComponentView {
         jci_JcHttpStoreComponentView = true;
-        jt1 = s_JcHttpComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHttpStoreComponentView();
+        if jxp {
+            jcf_JcHttpStoreComponentView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

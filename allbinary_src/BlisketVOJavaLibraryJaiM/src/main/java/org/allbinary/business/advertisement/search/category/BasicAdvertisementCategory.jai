@@ -8,6 +8,7 @@ jsv_JcBasicAdvertisementCategory: [1] JV;
 jsd_JcBasicAdvertisementCategory :: () {
 }
 jci_JcBasicAdvertisementCategory: bool;
+jcf_JcBasicAdvertisementCategory: bool;
 jdc_JcBasicAdvertisementCategory: *JDesc;
 jdesc_JcBasicAdvertisementCategory :: () -> *JDesc {
     if jdc_JcBasicAdvertisementCategory return jdc_JcBasicAdvertisementCategory;
@@ -36,9 +37,22 @@ jdisp_JcBasicAdvertisementCategory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicAdvertisementCategory :: () -> JV {
+    return JNULL;
+}
 s_JcBasicAdvertisementCategory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicAdvertisementCategory {
+        jr_init_failed(jdesc_JcBasicAdvertisementCategory());
+        return JNULL;
+    }
     if !jci_JcBasicAdvertisementCategory {
         jci_JcBasicAdvertisementCategory = true;
+        jcb_JcBasicAdvertisementCategory();
+        if jxp {
+            jcf_JcBasicAdvertisementCategory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcPrintLicenseInitInfo :: () {
     jsv_JcPrintLicenseInitInfo[0] = JNULL;
 }
 jci_JcPrintLicenseInitInfo: bool;
+jcf_JcPrintLicenseInitInfo: bool;
 jdc_JcPrintLicenseInitInfo: *JDesc;
 jdesc_JcPrintLicenseInitInfo :: () -> *JDesc {
     if jdc_JcPrintLicenseInitInfo return jdc_JcPrintLicenseInitInfo;
@@ -38,10 +39,23 @@ jdisp_JcPrintLicenseInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPrintLicenseInitInfo :: () -> JV {
+    jsv_JcPrintLicenseInitInfo[X_JcPrintLicenseInitInfo_f_PATH] = jr_s("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\");
+    return JNULL;
+}
 s_JcPrintLicenseInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcPrintLicenseInitInfo {
+        jr_init_failed(jdesc_JcPrintLicenseInitInfo());
+        return JNULL;
+    }
     if !jci_JcPrintLicenseInitInfo {
         jci_JcPrintLicenseInitInfo = true;
-        jsv_JcPrintLicenseInitInfo[X_JcPrintLicenseInitInfo_f_PATH] = jr_s("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\");
+        jcb_JcPrintLicenseInitInfo();
+        if jxp {
+            jcf_JcPrintLicenseInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

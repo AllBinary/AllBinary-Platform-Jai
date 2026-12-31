@@ -17,6 +17,7 @@ jsv_JcPrimitiveLongUtil: [1] JV;
 jsd_JcPrimitiveLongUtil :: () {
 }
 jci_JcPrimitiveLongUtil: bool;
+jcf_JcPrimitiveLongUtil: bool;
 jdc_JcPrimitiveLongUtil: *JDesc;
 jdesc_JcPrimitiveLongUtil :: () -> *JDesc {
     if jdc_JcPrimitiveLongUtil return jdc_JcPrimitiveLongUtil;
@@ -56,9 +57,22 @@ jdisp_JcPrimitiveLongUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPrimitiveLongUtil :: () -> JV {
+    return JNULL;
+}
 s_JcPrimitiveLongUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPrimitiveLongUtil {
+        jr_init_failed(jdesc_JcPrimitiveLongUtil());
+        return JNULL;
+    }
     if !jci_JcPrimitiveLongUtil {
         jci_JcPrimitiveLongUtil = true;
+        jcb_JcPrimitiveLongUtil();
+        if jxp {
+            jcf_JcPrimitiveLongUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

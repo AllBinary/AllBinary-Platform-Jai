@@ -13,6 +13,7 @@ jsd_JcStatusFactory :: () {
     jsv_JcStatusFactory[0] = JNULL;
 }
 jci_JcStatusFactory: bool;
+jcf_JcStatusFactory: bool;
 jdc_JcStatusFactory: *JDesc;
 jdesc_JcStatusFactory :: () -> *JDesc {
     if jdc_JcStatusFactory return jdc_JcStatusFactory;
@@ -47,13 +48,26 @@ jdisp_JcStatusFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStatusFactory_m_jclinit_0 :: () -> JV {
+jcb_JcStatusFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStatusFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStatusFactory[X_JcStatusFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStatusFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStatusFactory {
+        jr_init_failed(jdesc_JcStatusFactory());
+        return JNULL;
+    }
     if !jci_JcStatusFactory {
         jci_JcStatusFactory = true;
-        jt1 = s_JcStatusFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStatusFactory[X_JcStatusFactory_f_instance] = jt1;
+        jcb_JcStatusFactory();
+        if jxp {
+            jcf_JcStatusFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

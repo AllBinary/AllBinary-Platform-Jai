@@ -15,6 +15,7 @@ jsd_JcGestureOnlyMotionRecognizer :: () {
     jsv_JcGestureOnlyMotionRecognizer[1] = JNULL;
 }
 jci_JcGestureOnlyMotionRecognizer: bool;
+jcf_JcGestureOnlyMotionRecognizer: bool;
 jdc_JcGestureOnlyMotionRecognizer: *JDesc;
 jdesc_JcGestureOnlyMotionRecognizer :: () -> *JDesc {
     if jdc_JcGestureOnlyMotionRecognizer return jdc_JcGestureOnlyMotionRecognizer;
@@ -50,16 +51,29 @@ jdisp_JcGestureOnlyMotionRecognizer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGestureOnlyMotionRecognizer_m_jclinit_0 :: () -> JV {
+jcb_JcGestureOnlyMotionRecognizer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMotionRecognizer_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcGestureOnlyMotionRecognizer[X_JcGestureOnlyMotionRecognizer_f_index] = jI(0);
+    jt1 = s_JcGPointCircularPool_m_jnew_1(jI(40));
+    if jxp return JNULL;
+    jsv_JcGestureOnlyMotionRecognizer[X_JcGestureOnlyMotionRecognizer_f_pointCircularPool] = jt1;
+    return JNULL;
+}
+s_JcGestureOnlyMotionRecognizer_m_jclinit_0 :: () -> JV {
+    if jcf_JcGestureOnlyMotionRecognizer {
+        jr_init_failed(jdesc_JcGestureOnlyMotionRecognizer());
+        return JNULL;
+    }
     if !jci_JcGestureOnlyMotionRecognizer {
         jci_JcGestureOnlyMotionRecognizer = true;
-        jt1 = s_JcMotionRecognizer_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcGestureOnlyMotionRecognizer[X_JcGestureOnlyMotionRecognizer_f_index] = jI(0);
-        jt1 = s_JcGPointCircularPool_m_jnew_1(jI(40));
-        if jxp return JNULL;
-        jsv_JcGestureOnlyMotionRecognizer[X_JcGestureOnlyMotionRecognizer_f_pointCircularPool] = jt1;
+        jcb_JcGestureOnlyMotionRecognizer();
+        if jxp {
+            jcf_JcGestureOnlyMotionRecognizer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

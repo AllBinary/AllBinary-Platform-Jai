@@ -26,6 +26,7 @@ jsd_JcBasicGroupItemData :: () {
     jsv_JcBasicGroupItemData[9] = JNULL;
 }
 jci_JcBasicGroupItemData: bool;
+jcf_JcBasicGroupItemData: bool;
 jdc_JcBasicGroupItemData: *JDesc;
 jdesc_JcBasicGroupItemData :: () -> *JDesc {
     if jdc_JcBasicGroupItemData return jdc_JcBasicGroupItemData;
@@ -53,19 +54,32 @@ jdisp_JcBasicGroupItemData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicGroupItemData :: () -> JV {
+    jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__ONE] = jr_s("BASICGROUPITEM_ONE");
+    jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__TWO] = jr_s("BASICGROUPITEM_TWO");
+    jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__THREE] = jr_s("BASICGROUPITEM_THREE");
+    jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__FOUR] = jr_s("BASICGROUPITEM_FOUR");
+    jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__FIVE] = jr_s("BASICGROUPITEM_FIVE");
+    jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__SIX] = jr_s("BASICGROUPITEM_SIX");
+    jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__SEVEN] = jr_s("BASICGROUPITEM_SEVEN");
+    jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__EIGHT] = jr_s("BASICGROUPITEM_EIGHT");
+    jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__NINE] = jr_s("BASICGROUPITEM_NINE");
+    jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__TEN] = jr_s("BASICGROUPITEM_TEN");
+    return JNULL;
+}
 s_JcBasicGroupItemData_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGroupItemData {
+        jr_init_failed(jdesc_JcBasicGroupItemData());
+        return JNULL;
+    }
     if !jci_JcBasicGroupItemData {
         jci_JcBasicGroupItemData = true;
-        jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__ONE] = jr_s("BASICGROUPITEM_ONE");
-        jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__TWO] = jr_s("BASICGROUPITEM_TWO");
-        jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__THREE] = jr_s("BASICGROUPITEM_THREE");
-        jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__FOUR] = jr_s("BASICGROUPITEM_FOUR");
-        jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__FIVE] = jr_s("BASICGROUPITEM_FIVE");
-        jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__SIX] = jr_s("BASICGROUPITEM_SIX");
-        jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__SEVEN] = jr_s("BASICGROUPITEM_SEVEN");
-        jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__EIGHT] = jr_s("BASICGROUPITEM_EIGHT");
-        jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__NINE] = jr_s("BASICGROUPITEM_NINE");
-        jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__TEN] = jr_s("BASICGROUPITEM_TEN");
+        jcb_JcBasicGroupItemData();
+        if jxp {
+            jcf_JcBasicGroupItemData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcLayerCaptionResources :: () {
     jsv_JcLayerCaptionResources[0] = JNULL;
 }
 jci_JcLayerCaptionResources: bool;
+jcf_JcLayerCaptionResources: bool;
 jdc_JcLayerCaptionResources: *JDesc;
 jdesc_JcLayerCaptionResources :: () -> *JDesc {
     if jdc_JcLayerCaptionResources return jdc_JcLayerCaptionResources;
@@ -37,13 +38,26 @@ jdisp_JcLayerCaptionResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerCaptionResources_m_jclinit_0 :: () -> JV {
+jcb_JcLayerCaptionResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerCaptionResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLayerCaptionResources[X_JcLayerCaptionResources_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLayerCaptionResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerCaptionResources {
+        jr_init_failed(jdesc_JcLayerCaptionResources());
+        return JNULL;
+    }
     if !jci_JcLayerCaptionResources {
         jci_JcLayerCaptionResources = true;
-        jt1 = s_JcLayerCaptionResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLayerCaptionResources[X_JcLayerCaptionResources_f_instance] = jt1;
+        jcb_JcLayerCaptionResources();
+        if jxp {
+            jcf_JcLayerCaptionResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

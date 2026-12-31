@@ -6,6 +6,7 @@ jsv_JcNullControl: [1] JV;
 jsd_JcNullControl :: () {
 }
 jci_JcNullControl: bool;
+jcf_JcNullControl: bool;
 jdc_JcNullControl: *JDesc;
 jdesc_JcNullControl :: () -> *JDesc {
     if jdc_JcNullControl return jdc_JcNullControl;
@@ -34,9 +35,22 @@ jdisp_JcNullControl :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNullControl :: () -> JV {
+    return JNULL;
+}
 s_JcNullControl_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullControl {
+        jr_init_failed(jdesc_JcNullControl());
+        return JNULL;
+    }
     if !jci_JcNullControl {
         jci_JcNullControl = true;
+        jcb_JcNullControl();
+        if jxp {
+            jcf_JcNullControl = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

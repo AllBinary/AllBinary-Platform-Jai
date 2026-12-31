@@ -9,6 +9,7 @@ jsd_JcNullIntermissionEnableListener :: () {
     jsv_JcNullIntermissionEnableListener[0] = JNULL;
 }
 jci_JcNullIntermissionEnableListener: bool;
+jcf_JcNullIntermissionEnableListener: bool;
 jdc_JcNullIntermissionEnableListener: *JDesc;
 jdesc_JcNullIntermissionEnableListener :: () -> *JDesc {
     if jdc_JcNullIntermissionEnableListener return jdc_JcNullIntermissionEnableListener;
@@ -39,13 +40,26 @@ jdisp_JcNullIntermissionEnableListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullIntermissionEnableListener_m_jclinit_0 :: () -> JV {
+jcb_JcNullIntermissionEnableListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullIntermissionEnableListener_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullIntermissionEnableListener[X_JcNullIntermissionEnableListener_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcNullIntermissionEnableListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullIntermissionEnableListener {
+        jr_init_failed(jdesc_JcNullIntermissionEnableListener());
+        return JNULL;
+    }
     if !jci_JcNullIntermissionEnableListener {
         jci_JcNullIntermissionEnableListener = true;
-        jt1 = s_JcNullIntermissionEnableListener_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullIntermissionEnableListener[X_JcNullIntermissionEnableListener_f_SINGLETON] = jt1;
+        jcb_JcNullIntermissionEnableListener();
+        if jxp {
+            jcf_JcNullIntermissionEnableListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

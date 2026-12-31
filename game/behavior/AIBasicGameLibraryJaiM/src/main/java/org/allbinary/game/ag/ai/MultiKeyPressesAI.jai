@@ -13,6 +13,7 @@ jsv_JcMultiKeyPressesAI: [1] JV;
 jsd_JcMultiKeyPressesAI :: () {
 }
 jci_JcMultiKeyPressesAI: bool;
+jcf_JcMultiKeyPressesAI: bool;
 jdc_JcMultiKeyPressesAI: *JDesc;
 jdesc_JcMultiKeyPressesAI :: () -> *JDesc {
     if jdc_JcMultiKeyPressesAI return jdc_JcMultiKeyPressesAI;
@@ -49,12 +50,25 @@ jdisp_JcMultiKeyPressesAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultiKeyPressesAI_m_jclinit_0 :: () -> JV {
+jcb_JcMultiKeyPressesAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcKeyPressesAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultiKeyPressesAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultiKeyPressesAI {
+        jr_init_failed(jdesc_JcMultiKeyPressesAI());
+        return JNULL;
+    }
     if !jci_JcMultiKeyPressesAI {
         jci_JcMultiKeyPressesAI = true;
-        jt1 = s_JcKeyPressesAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultiKeyPressesAI();
+        if jxp {
+            jcf_JcMultiKeyPressesAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

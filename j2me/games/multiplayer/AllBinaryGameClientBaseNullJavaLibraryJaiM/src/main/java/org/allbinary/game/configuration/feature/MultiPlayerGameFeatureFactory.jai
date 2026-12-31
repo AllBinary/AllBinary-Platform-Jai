@@ -9,6 +9,7 @@ jsd_JcMultiPlayerGameFeatureFactory :: () {
     jsv_JcMultiPlayerGameFeatureFactory[0] = JNULL;
 }
 jci_JcMultiPlayerGameFeatureFactory: bool;
+jcf_JcMultiPlayerGameFeatureFactory: bool;
 jdc_JcMultiPlayerGameFeatureFactory: *JDesc;
 jdesc_JcMultiPlayerGameFeatureFactory :: () -> *JDesc {
     if jdc_JcMultiPlayerGameFeatureFactory return jdc_JcMultiPlayerGameFeatureFactory;
@@ -38,13 +39,26 @@ jdisp_JcMultiPlayerGameFeatureFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultiPlayerGameFeatureFactory_m_jclinit_0 :: () -> JV {
+jcb_JcMultiPlayerGameFeatureFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMultiPlayerGameFeatureFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMultiPlayerGameFeatureFactory[X_JcMultiPlayerGameFeatureFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMultiPlayerGameFeatureFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultiPlayerGameFeatureFactory {
+        jr_init_failed(jdesc_JcMultiPlayerGameFeatureFactory());
+        return JNULL;
+    }
     if !jci_JcMultiPlayerGameFeatureFactory {
         jci_JcMultiPlayerGameFeatureFactory = true;
-        jt1 = s_JcMultiPlayerGameFeatureFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMultiPlayerGameFeatureFactory[X_JcMultiPlayerGameFeatureFactory_f_instance] = jt1;
+        jcb_JcMultiPlayerGameFeatureFactory();
+        if jxp {
+            jcf_JcMultiPlayerGameFeatureFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

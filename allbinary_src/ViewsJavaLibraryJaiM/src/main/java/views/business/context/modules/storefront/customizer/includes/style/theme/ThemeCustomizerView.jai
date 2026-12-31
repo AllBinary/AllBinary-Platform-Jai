@@ -10,6 +10,7 @@ jsv_JcThemeCustomizerView: [1] JV;
 jsd_JcThemeCustomizerView :: () {
 }
 jci_JcThemeCustomizerView: bool;
+jcf_JcThemeCustomizerView: bool;
 jdc_JcThemeCustomizerView: *JDesc;
 jdesc_JcThemeCustomizerView :: () -> *JDesc {
     if jdc_JcThemeCustomizerView return jdc_JcThemeCustomizerView;
@@ -40,12 +41,25 @@ jdisp_JcThemeCustomizerView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcThemeCustomizerView_m_jclinit_0 :: () -> JV {
+jcb_JcThemeCustomizerView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcThemeCustomizerView_m_jclinit_0 :: () -> JV {
+    if jcf_JcThemeCustomizerView {
+        jr_init_failed(jdesc_JcThemeCustomizerView());
+        return JNULL;
+    }
     if !jci_JcThemeCustomizerView {
         jci_JcThemeCustomizerView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcThemeCustomizerView();
+        if jxp {
+            jcf_JcThemeCustomizerView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

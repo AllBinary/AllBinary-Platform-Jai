@@ -9,6 +9,7 @@ jsd_JcLogDbInitInfo :: () {
     jsv_JcLogDbInitInfo[0] = JNULL;
 }
 jci_JcLogDbInitInfo: bool;
+jcf_JcLogDbInitInfo: bool;
 jdc_JcLogDbInitInfo: *JDesc;
 jdesc_JcLogDbInitInfo :: () -> *JDesc {
     if jdc_JcLogDbInitInfo return jdc_JcLogDbInitInfo;
@@ -38,13 +39,26 @@ jdisp_JcLogDbInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogDbInitInfo_m_jclinit_0 :: () -> JV {
+jcb_JcLogDbInitInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDbInitInfo_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcLogDbInitInfo[X_JcLogDbInitInfo_f_INITFILE] = jr_s("logdbinitdata.dat");
+    return JNULL;
+}
+s_JcLogDbInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogDbInitInfo {
+        jr_init_failed(jdesc_JcLogDbInitInfo());
+        return JNULL;
+    }
     if !jci_JcLogDbInitInfo {
         jci_JcLogDbInitInfo = true;
-        jt1 = s_JcDbInitInfo_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcLogDbInitInfo[X_JcLogDbInitInfo_f_INITFILE] = jr_s("logdbinitdata.dat");
+        jcb_JcLogDbInitInfo();
+        if jxp {
+            jcf_JcLogDbInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

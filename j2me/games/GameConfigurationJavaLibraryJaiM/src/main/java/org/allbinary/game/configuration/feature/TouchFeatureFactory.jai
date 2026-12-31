@@ -12,6 +12,7 @@ jsd_JcTouchFeatureFactory :: () {
     jsv_JcTouchFeatureFactory[0] = JNULL;
 }
 jci_JcTouchFeatureFactory: bool;
+jcf_JcTouchFeatureFactory: bool;
 jdc_JcTouchFeatureFactory: *JDesc;
 jdesc_JcTouchFeatureFactory :: () -> *JDesc {
     if jdc_JcTouchFeatureFactory return jdc_JcTouchFeatureFactory;
@@ -43,13 +44,26 @@ jdisp_JcTouchFeatureFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchFeatureFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTouchFeatureFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTouchFeatureFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTouchFeatureFactory[X_JcTouchFeatureFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTouchFeatureFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchFeatureFactory {
+        jr_init_failed(jdesc_JcTouchFeatureFactory());
+        return JNULL;
+    }
     if !jci_JcTouchFeatureFactory {
         jci_JcTouchFeatureFactory = true;
-        jt1 = s_JcTouchFeatureFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTouchFeatureFactory[X_JcTouchFeatureFactory_f_instance] = jt1;
+        jcb_JcTouchFeatureFactory();
+        if jxp {
+            jcf_JcTouchFeatureFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

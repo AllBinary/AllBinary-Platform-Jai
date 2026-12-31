@@ -16,6 +16,7 @@ jsv_JcHighScoresCanvasLevelChangeInputProcessor: [1] JV;
 jsd_JcHighScoresCanvasLevelChangeInputProcessor :: () {
 }
 jci_JcHighScoresCanvasLevelChangeInputProcessor: bool;
+jcf_JcHighScoresCanvasLevelChangeInputProcessor: bool;
 jdc_JcHighScoresCanvasLevelChangeInputProcessor: *JDesc;
 jdesc_JcHighScoresCanvasLevelChangeInputProcessor :: () -> *JDesc {
     if jdc_JcHighScoresCanvasLevelChangeInputProcessor return jdc_JcHighScoresCanvasLevelChangeInputProcessor;
@@ -56,12 +57,25 @@ jdisp_JcHighScoresCanvasLevelChangeInputProcessor :: (s: s32, jthis: JV, a: [] J
     }
     return jr_no_method(jthis, s);
 }
-s_JcHighScoresCanvasLevelChangeInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcHighScoresCanvasLevelChangeInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHighScoresCanvasInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHighScoresCanvasLevelChangeInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoresCanvasLevelChangeInputProcessor {
+        jr_init_failed(jdesc_JcHighScoresCanvasLevelChangeInputProcessor());
+        return JNULL;
+    }
     if !jci_JcHighScoresCanvasLevelChangeInputProcessor {
         jci_JcHighScoresCanvasLevelChangeInputProcessor = true;
-        jt1 = s_JcHighScoresCanvasInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHighScoresCanvasLevelChangeInputProcessor();
+        if jxp {
+            jcf_JcHighScoresCanvasLevelChangeInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -142,6 +156,8 @@ i_JcHighScoresCanvasLevelChangeInputProcessor_m_jm__update_0 :: (jthis: JV) -> J
     v_l__key: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
     if jxp return JNULL;
     v_l__list = jt1;

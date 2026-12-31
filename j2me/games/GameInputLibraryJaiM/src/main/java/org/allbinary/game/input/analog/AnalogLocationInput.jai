@@ -21,6 +21,7 @@ jsd_JcAnalogLocationInput :: () {
     jsv_JcAnalogLocationInput[0] = JNULL;
 }
 jci_JcAnalogLocationInput: bool;
+jcf_JcAnalogLocationInput: bool;
 jdc_JcAnalogLocationInput: *JDesc;
 jdesc_JcAnalogLocationInput :: () -> *JDesc {
     if jdc_JcAnalogLocationInput return jdc_JcAnalogLocationInput;
@@ -66,15 +67,28 @@ jdisp_JcAnalogLocationInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAnalogLocationInput_m_jclinit_0 :: () -> JV {
+jcb_JcAnalogLocationInput :: () -> JV {
     jt1, jt2: JV;
+    jt1 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt2 = s_JcAnalogLocationInput_m_jnew_1(jt1);
+    if jxp return JNULL;
+    jsv_JcAnalogLocationInput[X_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT] = jt2;
+    return JNULL;
+}
+s_JcAnalogLocationInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnalogLocationInput {
+        jr_init_failed(jdesc_JcAnalogLocationInput());
+        return JNULL;
+    }
     if !jci_JcAnalogLocationInput {
         jci_JcAnalogLocationInput = true;
-        jt1 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt2 = s_JcAnalogLocationInput_m_jnew_1(jt1);
-        if jxp return JNULL;
-        jsv_JcAnalogLocationInput[X_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT] = jt2;
+        jcb_JcAnalogLocationInput();
+        if jxp {
+            jcf_JcAnalogLocationInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

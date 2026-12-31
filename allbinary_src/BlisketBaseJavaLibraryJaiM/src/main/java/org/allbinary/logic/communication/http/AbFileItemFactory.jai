@@ -6,6 +6,7 @@ jsv_JcAbFileItemFactory: [1] JV;
 jsd_JcAbFileItemFactory :: () {
 }
 jci_JcAbFileItemFactory: bool;
+jcf_JcAbFileItemFactory: bool;
 jdc_JcAbFileItemFactory: *JDesc;
 jdesc_JcAbFileItemFactory :: () -> *JDesc {
     if jdc_JcAbFileItemFactory return jdc_JcAbFileItemFactory;
@@ -33,12 +34,25 @@ jdisp_JcAbFileItemFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbFileItemFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAbFileItemFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDefaultFileItemFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbFileItemFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbFileItemFactory {
+        jr_init_failed(jdesc_JcAbFileItemFactory());
+        return JNULL;
+    }
     if !jci_JcAbFileItemFactory {
         jci_JcAbFileItemFactory = true;
-        jt1 = s_JcDefaultFileItemFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbFileItemFactory();
+        if jxp {
+            jcf_JcAbFileItemFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

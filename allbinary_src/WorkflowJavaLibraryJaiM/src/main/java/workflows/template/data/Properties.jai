@@ -11,6 +11,7 @@ jsv_JcProperties: [1] JV;
 jsd_JcProperties :: () {
 }
 jci_JcProperties: bool;
+jcf_JcProperties: bool;
 jdc_JcProperties: *JDesc;
 jdesc_JcProperties :: () -> *JDesc {
     if jdc_JcProperties return jdc_JcProperties;
@@ -45,9 +46,22 @@ jdisp_JcProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcProperties :: () -> JV {
+    return JNULL;
+}
 s_JcProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcProperties {
+        jr_init_failed(jdesc_JcProperties());
+        return JNULL;
+    }
     if !jci_JcProperties {
         jci_JcProperties = true;
+        jcb_JcProperties();
+        if jxp {
+            jcf_JcProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

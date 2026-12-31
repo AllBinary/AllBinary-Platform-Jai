@@ -8,6 +8,7 @@ jsv_JcXmlOptionItemsHelperFactory: [1] JV;
 jsd_JcXmlOptionItemsHelperFactory :: () {
 }
 jci_JcXmlOptionItemsHelperFactory: bool;
+jcf_JcXmlOptionItemsHelperFactory: bool;
 jdc_JcXmlOptionItemsHelperFactory: *JDesc;
 jdesc_JcXmlOptionItemsHelperFactory :: () -> *JDesc {
     if jdc_JcXmlOptionItemsHelperFactory return jdc_JcXmlOptionItemsHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcXmlOptionItemsHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXmlOptionItemsHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcXmlOptionItemsHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcXmlOptionItemsHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlOptionItemsHelperFactory {
+        jr_init_failed(jdesc_JcXmlOptionItemsHelperFactory());
+        return JNULL;
+    }
     if !jci_JcXmlOptionItemsHelperFactory {
         jci_JcXmlOptionItemsHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcXmlOptionItemsHelperFactory();
+        if jxp {
+            jcf_JcXmlOptionItemsHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

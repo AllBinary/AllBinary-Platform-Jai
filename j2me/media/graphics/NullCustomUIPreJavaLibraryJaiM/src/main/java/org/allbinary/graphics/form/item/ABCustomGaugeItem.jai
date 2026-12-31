@@ -8,6 +8,7 @@ jsd_JcABCustomGaugeItem :: () {
     jsv_JcABCustomGaugeItem[0] = JNULL;
 }
 jci_JcABCustomGaugeItem: bool;
+jcf_JcABCustomGaugeItem: bool;
 jdc_JcABCustomGaugeItem: *JDesc;
 jdesc_JcABCustomGaugeItem :: () -> *JDesc {
     if jdc_JcABCustomGaugeItem return jdc_JcABCustomGaugeItem;
@@ -32,27 +33,40 @@ jdisp_JcABCustomGaugeItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABCustomGaugeItem_m_jclinit_0 :: () -> JV {
+jcb_JcABCustomGaugeItem :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = s_JcABCustomItem_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jt3 = s_JcBasicColorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_getf(jt3, Q_f__BLACK);
+    if jxp return JNULL;
+    jt5 = s_JcBasicColorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt6 = jr_getf(jt5, Q_f__WHITE);
+    if jxp return JNULL;
+    jt7 = s_JcABCustomGaugeItem_m_jnew_5(jt2, jI(1), jI(0), jt4, jt6);
+    if jxp return JNULL;
+    jsv_JcABCustomGaugeItem[X_JcABCustomGaugeItem_f_NULL__GAUGE__ITEM] = jt7;
+    return JNULL;
+}
+s_JcABCustomGaugeItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcABCustomGaugeItem {
+        jr_init_failed(jdesc_JcABCustomGaugeItem());
+        return JNULL;
+    }
     if !jci_JcABCustomGaugeItem {
         jci_JcABCustomGaugeItem = true;
-        jt1 = s_JcABCustomItem_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jt3 = s_JcBasicColorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt4 = jr_getf(jt3, Q_f__BLACK);
-        if jxp return JNULL;
-        jt5 = s_JcBasicColorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt6 = jr_getf(jt5, Q_f__WHITE);
-        if jxp return JNULL;
-        jt7 = s_JcABCustomGaugeItem_m_jnew_5(jt2, jI(1), jI(0), jt4, jt6);
-        if jxp return JNULL;
-        jsv_JcABCustomGaugeItem[X_JcABCustomGaugeItem_f_NULL__GAUGE__ITEM] = jt7;
+        jcb_JcABCustomGaugeItem();
+        if jxp {
+            jcf_JcABCustomGaugeItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

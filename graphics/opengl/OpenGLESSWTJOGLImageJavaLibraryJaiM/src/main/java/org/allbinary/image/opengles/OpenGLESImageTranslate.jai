@@ -10,6 +10,7 @@ jsd_JcOpenGLESImageTranslate :: () {
     jsv_JcOpenGLESImageTranslate[0] = JNULL;
 }
 jci_JcOpenGLESImageTranslate: bool;
+jcf_JcOpenGLESImageTranslate: bool;
 jdc_JcOpenGLESImageTranslate: *JDesc;
 jdesc_JcOpenGLESImageTranslate :: () -> *JDesc {
     if jdc_JcOpenGLESImageTranslate return jdc_JcOpenGLESImageTranslate;
@@ -41,13 +42,26 @@ jdisp_JcOpenGLESImageTranslate :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLESImageTranslate_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLESImageTranslate :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLESImageTranslate_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLESImageTranslate[X_JcOpenGLESImageTranslate_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLESImageTranslate_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESImageTranslate {
+        jr_init_failed(jdesc_JcOpenGLESImageTranslate());
+        return JNULL;
+    }
     if !jci_JcOpenGLESImageTranslate {
         jci_JcOpenGLESImageTranslate = true;
-        jt1 = s_JcOpenGLESImageTranslate_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLESImageTranslate[X_JcOpenGLESImageTranslate_f_instance] = jt1;
+        jcb_JcOpenGLESImageTranslate();
+        if jxp {
+            jcf_JcOpenGLESImageTranslate = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

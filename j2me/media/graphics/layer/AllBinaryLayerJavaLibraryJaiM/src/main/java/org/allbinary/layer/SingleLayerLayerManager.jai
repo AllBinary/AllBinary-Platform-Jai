@@ -6,6 +6,7 @@ jsv_JcSingleLayerLayerManager: [1] JV;
 jsd_JcSingleLayerLayerManager :: () {
 }
 jci_JcSingleLayerLayerManager: bool;
+jcf_JcSingleLayerLayerManager: bool;
 jdc_JcSingleLayerLayerManager: *JDesc;
 jdesc_JcSingleLayerLayerManager :: () -> *JDesc {
     if jdc_JcSingleLayerLayerManager return jdc_JcSingleLayerLayerManager;
@@ -33,12 +34,25 @@ jdisp_JcSingleLayerLayerManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSingleLayerLayerManager_m_jclinit_0 :: () -> JV {
+jcb_JcSingleLayerLayerManager :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerManager_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSingleLayerLayerManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcSingleLayerLayerManager {
+        jr_init_failed(jdesc_JcSingleLayerLayerManager());
+        return JNULL;
+    }
     if !jci_JcSingleLayerLayerManager {
         jci_JcSingleLayerLayerManager = true;
-        jt1 = s_JcLayerManager_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSingleLayerLayerManager();
+        if jxp {
+            jcf_JcSingleLayerLayerManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

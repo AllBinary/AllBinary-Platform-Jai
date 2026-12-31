@@ -12,6 +12,7 @@ jsd_JcPathFindingThreadPool :: () {
     jsv_JcPathFindingThreadPool[0] = JNULL;
 }
 jci_JcPathFindingThreadPool: bool;
+jcf_JcPathFindingThreadPool: bool;
 jdc_JcPathFindingThreadPool: *JDesc;
 jdesc_JcPathFindingThreadPool :: () -> *JDesc {
     if jdc_JcPathFindingThreadPool return jdc_JcPathFindingThreadPool;
@@ -44,15 +45,28 @@ jdisp_JcPathFindingThreadPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPathFindingThreadPool_m_jclinit_0 :: () -> JV {
+jcb_JcPathFindingThreadPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcThreadPool_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcPathFindingThreadPool_m_jnew_3(jr_s("PathFinding"), jI(1), jI(1));
+    if jxp return JNULL;
+    jsv_JcPathFindingThreadPool[X_JcPathFindingThreadPool_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPathFindingThreadPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathFindingThreadPool {
+        jr_init_failed(jdesc_JcPathFindingThreadPool());
+        return JNULL;
+    }
     if !jci_JcPathFindingThreadPool {
         jci_JcPathFindingThreadPool = true;
-        jt1 = s_JcThreadPool_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcPathFindingThreadPool_m_jnew_3(jr_s("PathFinding"), jI(1), jI(1));
-        if jxp return JNULL;
-        jsv_JcPathFindingThreadPool[X_JcPathFindingThreadPool_f_instance] = jt1;
+        jcb_JcPathFindingThreadPool();
+        if jxp {
+            jcf_JcPathFindingThreadPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

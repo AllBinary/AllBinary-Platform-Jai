@@ -15,6 +15,7 @@ jsd_JcPlayerQueue :: () {
     jsv_JcPlayerQueue[0] = JNULL;
 }
 jci_JcPlayerQueue: bool;
+jcf_JcPlayerQueue: bool;
 jdc_JcPlayerQueue: *JDesc;
 jdesc_JcPlayerQueue :: () -> *JDesc {
     if jdc_JcPlayerQueue return jdc_JcPlayerQueue;
@@ -50,10 +51,23 @@ jdisp_JcPlayerQueue :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPlayerQueue :: () -> JV {
+    jsv_JcPlayerQueue[X_JcPlayerQueue_f_TOTAL] = jr_s("Sounds In Queue: ");
+    return JNULL;
+}
 s_JcPlayerQueue_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlayerQueue {
+        jr_init_failed(jdesc_JcPlayerQueue());
+        return JNULL;
+    }
     if !jci_JcPlayerQueue {
         jci_JcPlayerQueue = true;
-        jsv_JcPlayerQueue[X_JcPlayerQueue_f_TOTAL] = jr_s("Sounds In Queue: ");
+        jcb_JcPlayerQueue();
+        if jxp {
+            jcf_JcPlayerQueue = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

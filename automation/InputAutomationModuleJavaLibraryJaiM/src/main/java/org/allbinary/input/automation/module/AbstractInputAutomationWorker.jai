@@ -19,6 +19,7 @@
 //@sel Z_jm__setImageComparisonWorker_1
 //@sel Z_jm__getMotionRectanglesWorker_0
 //@sel Z_jm__setMotionRectanglesWorker_1
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__index
@@ -32,6 +33,7 @@ jsv_JcAbstractInputAutomationWorker: [1] JV;
 jsd_JcAbstractInputAutomationWorker :: () {
 }
 jci_JcAbstractInputAutomationWorker: bool;
+jcf_JcAbstractInputAutomationWorker: bool;
 jdc_JcAbstractInputAutomationWorker: *JDesc;
 jdesc_JcAbstractInputAutomationWorker :: () -> *JDesc {
     if jdc_JcAbstractInputAutomationWorker return jdc_JcAbstractInputAutomationWorker;
@@ -39,6 +41,7 @@ jdesc_JcAbstractInputAutomationWorker :: () -> *JDesc {
     jdc_JcAbstractInputAutomationWorker = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcRunnableInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__index, jI(0));
@@ -100,9 +103,22 @@ jdisp_JcAbstractInputAutomationWorker :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbstractInputAutomationWorker :: () -> JV {
+    return JNULL;
+}
 s_JcAbstractInputAutomationWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbstractInputAutomationWorker {
+        jr_init_failed(jdesc_JcAbstractInputAutomationWorker());
+        return JNULL;
+    }
     if !jci_JcAbstractInputAutomationWorker {
         jci_JcAbstractInputAutomationWorker = true;
+        jcb_JcAbstractInputAutomationWorker();
+        if jxp {
+            jcf_JcAbstractInputAutomationWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -123,6 +139,10 @@ i_JcAbstractInputAutomationWorker_m_jinit__JcAbstractInputAutomationWorker_1 :: 
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
@@ -139,12 +159,17 @@ i_JcAbstractInputAutomationWorker_m_jm__setThread_1 :: (jthis: JV, a1: JV) -> JV
 }
 i_JcAbstractInputAutomationWorker_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     return jt1;
 }
 i_JcAbstractInputAutomationWorker_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, v_l__running);
     if jxp return JNULL;
     return JNULL;
@@ -152,6 +177,8 @@ i_JcAbstractInputAutomationWorker_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> J
 i_JcAbstractInputAutomationWorker_m_jm__isAnyDataWorkerRunning_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9: JV;
     jb1, jb2, jb3, jb4: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__captureThread);
     if jxp return JNULL;
     jb4 = !jr_jeq(jt1, JNULL);
@@ -193,6 +220,8 @@ i_JcAbstractInputAutomationWorker_m_jm__isAnyDataWorkerRunning_0 :: (jthis: JV) 
 }
 i_JcAbstractInputAutomationWorker_m_jm__startDataWorkers_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__isAnyDataWorkerRunning_0, JV.[]);
     if jxp return JNULL;
     if !(jr_tb(jt1)) {
@@ -227,6 +256,8 @@ i_JcAbstractInputAutomationWorker_m_jm__startDataWorkers_0 :: (jthis: JV) -> JV 
 }
 i_JcAbstractInputAutomationWorker_m_jm__waitForDataWorkers_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jl1 := true {
         jt1 = jr_send(jthis, Z_jm__isAnyDataWorkerRunning_0, JV.[]);
         if jxp return JNULL;

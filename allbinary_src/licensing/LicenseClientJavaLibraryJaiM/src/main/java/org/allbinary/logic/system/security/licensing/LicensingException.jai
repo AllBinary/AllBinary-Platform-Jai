@@ -9,6 +9,7 @@ jsd_JcLicensingException :: () {
     jsv_JcLicensingException[0] = jI(0);
 }
 jci_JcLicensingException: bool;
+jcf_JcLicensingException: bool;
 jdc_JcLicensingException: *JDesc;
 jdesc_JcLicensingException :: () -> *JDesc {
     if jdc_JcLicensingException return jdc_JcLicensingException;
@@ -38,13 +39,26 @@ jdisp_JcLicensingException :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLicensingException_m_jclinit_0 :: () -> JV {
+jcb_JcLicensingException :: () -> JV {
     jt1: JV;
+    jt1 = s_JcException_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcLicensingException[X_JcLicensingException_f_serialVersionUID] = jI(1);
+    return JNULL;
+}
+s_JcLicensingException_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicensingException {
+        jr_init_failed(jdesc_JcLicensingException());
+        return JNULL;
+    }
     if !jci_JcLicensingException {
         jci_JcLicensingException = true;
-        jt1 = s_JcException_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcLicensingException[X_JcLicensingException_f_serialVersionUID] = jI(1);
+        jcb_JcLicensingException();
+        if jxp {
+            jcf_JcLicensingException = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

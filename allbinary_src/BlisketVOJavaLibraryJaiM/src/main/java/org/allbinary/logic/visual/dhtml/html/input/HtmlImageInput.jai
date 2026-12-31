@@ -6,6 +6,7 @@ jsv_JcHtmlImageInput: [1] JV;
 jsd_JcHtmlImageInput :: () {
 }
 jci_JcHtmlImageInput: bool;
+jcf_JcHtmlImageInput: bool;
 jdc_JcHtmlImageInput: *JDesc;
 jdesc_JcHtmlImageInput :: () -> *JDesc {
     if jdc_JcHtmlImageInput return jdc_JcHtmlImageInput;
@@ -33,9 +34,22 @@ jdisp_JcHtmlImageInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHtmlImageInput :: () -> JV {
+    return JNULL;
+}
 s_JcHtmlImageInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlImageInput {
+        jr_init_failed(jdesc_JcHtmlImageInput());
+        return JNULL;
+    }
     if !jci_JcHtmlImageInput {
         jci_JcHtmlImageInput = true;
+        jcb_JcHtmlImageInput();
+        if jxp {
+            jcf_JcHtmlImageInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

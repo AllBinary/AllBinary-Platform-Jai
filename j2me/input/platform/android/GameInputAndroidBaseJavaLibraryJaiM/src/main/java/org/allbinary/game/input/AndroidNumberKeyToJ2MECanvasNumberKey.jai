@@ -8,6 +8,7 @@ jsd_JcAndroidNumberKeyToJ2MECanvasNumberKey :: () {
     jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[0] = JNULL;
 }
 jci_JcAndroidNumberKeyToJ2MECanvasNumberKey: bool;
+jcf_JcAndroidNumberKeyToJ2MECanvasNumberKey: bool;
 jdc_JcAndroidNumberKeyToJ2MECanvasNumberKey: *JDesc;
 jdesc_JcAndroidNumberKeyToJ2MECanvasNumberKey :: () -> *JDesc {
     if jdc_JcAndroidNumberKeyToJ2MECanvasNumberKey return jdc_JcAndroidNumberKeyToJ2MECanvasNumberKey;
@@ -35,13 +36,26 @@ jdisp_JcAndroidNumberKeyToJ2MECanvasNumberKey :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidNumberKeyToJ2MECanvasNumberKey :: () -> JV {
     jt1: JV;
+    jt1 = jr_newarr(JV.[jI(17)], jI(0));
+    if jxp return JNULL;
+    jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap] = jt1;
+    return JNULL;
+}
+s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidNumberKeyToJ2MECanvasNumberKey {
+        jr_init_failed(jdesc_JcAndroidNumberKeyToJ2MECanvasNumberKey());
+        return JNULL;
+    }
     if !jci_JcAndroidNumberKeyToJ2MECanvasNumberKey {
         jci_JcAndroidNumberKeyToJ2MECanvasNumberKey = true;
-        jt1 = jr_newarr(JV.[jI(17)], jI(0));
-        if jxp return JNULL;
-        jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap] = jt1;
+        jcb_JcAndroidNumberKeyToJ2MECanvasNumberKey();
+        if jxp {
+            jcf_JcAndroidNumberKeyToJ2MECanvasNumberKey = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

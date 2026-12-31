@@ -16,6 +16,7 @@ jsv_JcPlayerGameInput: [1] JV;
 jsd_JcPlayerGameInput :: () {
 }
 jci_JcPlayerGameInput: bool;
+jcf_JcPlayerGameInput: bool;
 jdc_JcPlayerGameInput: *JDesc;
 jdesc_JcPlayerGameInput :: () -> *JDesc {
     if jdc_JcPlayerGameInput return jdc_JcPlayerGameInput;
@@ -59,12 +60,25 @@ jdisp_JcPlayerGameInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlayerGameInput_m_jclinit_0 :: () -> JV {
+jcb_JcPlayerGameInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPlayerGameInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlayerGameInput {
+        jr_init_failed(jdesc_JcPlayerGameInput());
+        return JNULL;
+    }
     if !jci_JcPlayerGameInput {
         jci_JcPlayerGameInput = true;
-        jt1 = s_JcGameInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPlayerGameInput();
+        if jxp {
+            jcf_JcPlayerGameInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -100,6 +114,8 @@ i_JcPlayerGameInput_m_jinit__JcPlayerGameInput_3 :: (jthis: JV, a1: JV, a2: JV, 
 i_JcPlayerGameInput_m_jm__onPressGameKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__add_1, JV.[v_l__gameKeyEvent]);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__addForRemoval_1, JV.[v_l__gameKeyEvent]);
@@ -109,6 +125,8 @@ i_JcPlayerGameInput_m_jm__onPressGameKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcPlayerGameInput_m_jm__onDownGameKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__add_1, JV.[v_l__gameKeyEvent]);
     if jxp return JNULL;
     return JNULL;
@@ -116,6 +134,8 @@ i_JcPlayerGameInput_m_jm__onDownGameKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcPlayerGameInput_m_jm__onDownKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__add_1, JV.[v_l__gameKeyEvent]);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__addForRemoval_1, JV.[v_l__gameKeyEvent]);
@@ -125,6 +145,8 @@ i_JcPlayerGameInput_m_jm__onDownKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcPlayerGameInput_m_jm__onDownKey_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     jt2 = s_JcCommonLabels_m_jm__getInstance_0();
@@ -150,12 +172,17 @@ i_JcPlayerGameInput_m_jm__onDownKey_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcPlayerGameInput_m_jm__onUpGameKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__addForRemoval_1, JV.[v_l__gameKeyEvent]);
     if jxp return JNULL;
     return JNULL;
 }
 i_JcPlayerGameInput_m_jm__onUpKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 i_JcPlayerGameInput_m_jm__onEvent_1 :: (jthis: JV, a1: JV) -> JV {

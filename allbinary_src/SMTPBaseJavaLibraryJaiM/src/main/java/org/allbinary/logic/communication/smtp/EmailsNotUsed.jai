@@ -10,6 +10,7 @@ jsv_JcEmailsNotUsed: [1] JV;
 jsd_JcEmailsNotUsed :: () {
 }
 jci_JcEmailsNotUsed: bool;
+jcf_JcEmailsNotUsed: bool;
 jdc_JcEmailsNotUsed: *JDesc;
 jdesc_JcEmailsNotUsed :: () -> *JDesc {
     if jdc_JcEmailsNotUsed return jdc_JcEmailsNotUsed;
@@ -43,9 +44,22 @@ jdisp_JcEmailsNotUsed :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEmailsNotUsed :: () -> JV {
+    return JNULL;
+}
 s_JcEmailsNotUsed_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmailsNotUsed {
+        jr_init_failed(jdesc_JcEmailsNotUsed());
+        return JNULL;
+    }
     if !jci_JcEmailsNotUsed {
         jci_JcEmailsNotUsed = true;
+        jcb_JcEmailsNotUsed();
+        if jxp {
+            jcf_JcEmailsNotUsed = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

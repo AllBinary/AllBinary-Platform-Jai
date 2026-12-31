@@ -17,6 +17,7 @@ jsv_JcRaceTrackDropCellPositionGenerator: [1] JV;
 jsd_JcRaceTrackDropCellPositionGenerator :: () {
 }
 jci_JcRaceTrackDropCellPositionGenerator: bool;
+jcf_JcRaceTrackDropCellPositionGenerator: bool;
 jdc_JcRaceTrackDropCellPositionGenerator: *JDesc;
 jdesc_JcRaceTrackDropCellPositionGenerator :: () -> *JDesc {
     if jdc_JcRaceTrackDropCellPositionGenerator return jdc_JcRaceTrackDropCellPositionGenerator;
@@ -60,12 +61,25 @@ jdisp_JcRaceTrackDropCellPositionGenerator :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcRaceTrackDropCellPositionGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcRaceTrackDropCellPositionGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseDropCellPositionGenerator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRaceTrackDropCellPositionGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackDropCellPositionGenerator {
+        jr_init_failed(jdesc_JcRaceTrackDropCellPositionGenerator());
+        return JNULL;
+    }
     if !jci_JcRaceTrackDropCellPositionGenerator {
         jci_JcRaceTrackDropCellPositionGenerator = true;
-        jt1 = s_JcBaseDropCellPositionGenerator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRaceTrackDropCellPositionGenerator();
+        if jxp {
+            jcf_JcRaceTrackDropCellPositionGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

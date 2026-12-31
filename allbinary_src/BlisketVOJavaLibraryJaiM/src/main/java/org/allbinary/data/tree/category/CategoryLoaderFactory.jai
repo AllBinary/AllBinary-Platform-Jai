@@ -6,6 +6,7 @@ jsv_JcCategoryLoaderFactory: [1] JV;
 jsd_JcCategoryLoaderFactory :: () {
 }
 jci_JcCategoryLoaderFactory: bool;
+jcf_JcCategoryLoaderFactory: bool;
 jdc_JcCategoryLoaderFactory: *JDesc;
 jdesc_JcCategoryLoaderFactory :: () -> *JDesc {
     if jdc_JcCategoryLoaderFactory return jdc_JcCategoryLoaderFactory;
@@ -33,9 +34,22 @@ jdisp_JcCategoryLoaderFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryLoaderFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCategoryLoaderFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryLoaderFactory {
+        jr_init_failed(jdesc_JcCategoryLoaderFactory());
+        return JNULL;
+    }
     if !jci_JcCategoryLoaderFactory {
         jci_JcCategoryLoaderFactory = true;
+        jcb_JcCategoryLoaderFactory();
+        if jxp {
+            jcf_JcCategoryLoaderFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

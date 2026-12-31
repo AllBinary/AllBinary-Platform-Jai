@@ -8,6 +8,7 @@ jsv_JcOnDemandResourcesFactory: [1] JV;
 jsd_JcOnDemandResourcesFactory :: () {
 }
 jci_JcOnDemandResourcesFactory: bool;
+jcf_JcOnDemandResourcesFactory: bool;
 jdc_JcOnDemandResourcesFactory: *JDesc;
 jdesc_JcOnDemandResourcesFactory :: () -> *JDesc {
     if jdc_JcOnDemandResourcesFactory return jdc_JcOnDemandResourcesFactory;
@@ -39,9 +40,22 @@ jdisp_JcOnDemandResourcesFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOnDemandResourcesFactory :: () -> JV {
+    return JNULL;
+}
 s_JcOnDemandResourcesFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOnDemandResourcesFactory {
+        jr_init_failed(jdesc_JcOnDemandResourcesFactory());
+        return JNULL;
+    }
     if !jci_JcOnDemandResourcesFactory {
         jci_JcOnDemandResourcesFactory = true;
+        jcb_JcOnDemandResourcesFactory();
+        if jxp {
+            jcf_JcOnDemandResourcesFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

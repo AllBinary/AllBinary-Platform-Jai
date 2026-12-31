@@ -6,6 +6,7 @@ jsv_JcContextTransformer: [1] JV;
 jsd_JcContextTransformer :: () {
 }
 jci_JcContextTransformer: bool;
+jcf_JcContextTransformer: bool;
 jdc_JcContextTransformer: *JDesc;
 jdesc_JcContextTransformer :: () -> *JDesc {
     if jdc_JcContextTransformer return jdc_JcContextTransformer;
@@ -30,12 +31,25 @@ jdisp_JcContextTransformer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcContextTransformer_m_jclinit_0 :: () -> JV {
+jcb_JcContextTransformer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTransformer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcContextTransformer_m_jclinit_0 :: () -> JV {
+    if jcf_JcContextTransformer {
+        jr_init_failed(jdesc_JcContextTransformer());
+        return JNULL;
+    }
     if !jci_JcContextTransformer {
         jci_JcContextTransformer = true;
-        jt1 = s_JcBasicTransformer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcContextTransformer();
+        if jxp {
+            jcf_JcContextTransformer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

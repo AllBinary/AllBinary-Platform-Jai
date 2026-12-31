@@ -10,6 +10,7 @@ jsv_JcPooledImageArrayRotationAnimationFactory: [1] JV;
 jsd_JcPooledImageArrayRotationAnimationFactory :: () {
 }
 jci_JcPooledImageArrayRotationAnimationFactory: bool;
+jcf_JcPooledImageArrayRotationAnimationFactory: bool;
 jdc_JcPooledImageArrayRotationAnimationFactory: *JDesc;
 jdesc_JcPooledImageArrayRotationAnimationFactory :: () -> *JDesc {
     if jdc_JcPooledImageArrayRotationAnimationFactory return jdc_JcPooledImageArrayRotationAnimationFactory;
@@ -41,9 +42,22 @@ jdisp_JcPooledImageArrayRotationAnimationFactory :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPooledImageArrayRotationAnimationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcPooledImageArrayRotationAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPooledImageArrayRotationAnimationFactory {
+        jr_init_failed(jdesc_JcPooledImageArrayRotationAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcPooledImageArrayRotationAnimationFactory {
         jci_JcPooledImageArrayRotationAnimationFactory = true;
+        jcb_JcPooledImageArrayRotationAnimationFactory();
+        if jxp {
+            jcf_JcPooledImageArrayRotationAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

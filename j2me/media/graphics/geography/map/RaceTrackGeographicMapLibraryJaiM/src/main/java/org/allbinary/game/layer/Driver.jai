@@ -17,6 +17,7 @@ jsd_JcDriver :: () {
     jsv_JcDriver[0] = JNULL;
 }
 jci_JcDriver: bool;
+jcf_JcDriver: bool;
 jdc_JcDriver: *JDesc;
 jdesc_JcDriver :: () -> *JDesc {
     if jdc_JcDriver return jdc_JcDriver;
@@ -56,35 +57,48 @@ jdisp_JcDriver :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDriver_m_jclinit_0 :: () -> JV {
+jcb_JcDriver :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12: JV;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(0)]);
+    if jxp return JNULL;
+    jt3 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_send(jt3, Z_jm__getAt_1, JV.[jI(0)]);
+    if jxp return JNULL;
+    jt5 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt6 = jr_send(jt5, Z_jm__getAt_1, JV.[jI(0)]);
+    if jxp return JNULL;
+    jt7 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt8 = jr_send(jt7, Z_jm__getAt_1, JV.[jI(0)]);
+    if jxp return JNULL;
+    jt9 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt10 = jr_send(jt9, Z_jm__getAt_1, JV.[jI(0)]);
+    if jxp return JNULL;
+    jt11 = s_JcAggression_m_jnew_3(jt6, jt8, jt10);
+    if jxp return JNULL;
+    jt12 = s_JcDriver_m_jnew_3(jt2, jt4, jt11);
+    if jxp return JNULL;
+    jsv_JcDriver[X_JcDriver_f_NULL__DRIVER] = jt12;
+    return JNULL;
+}
+s_JcDriver_m_jclinit_0 :: () -> JV {
+    if jcf_JcDriver {
+        jr_init_failed(jdesc_JcDriver());
+        return JNULL;
+    }
     if !jci_JcDriver {
         jci_JcDriver = true;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(0)]);
-        if jxp return JNULL;
-        jt3 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt4 = jr_send(jt3, Z_jm__getAt_1, JV.[jI(0)]);
-        if jxp return JNULL;
-        jt5 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt6 = jr_send(jt5, Z_jm__getAt_1, JV.[jI(0)]);
-        if jxp return JNULL;
-        jt7 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt8 = jr_send(jt7, Z_jm__getAt_1, JV.[jI(0)]);
-        if jxp return JNULL;
-        jt9 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt10 = jr_send(jt9, Z_jm__getAt_1, JV.[jI(0)]);
-        if jxp return JNULL;
-        jt11 = s_JcAggression_m_jnew_3(jt6, jt8, jt10);
-        if jxp return JNULL;
-        jt12 = s_JcDriver_m_jnew_3(jt2, jt4, jt11);
-        if jxp return JNULL;
-        jsv_JcDriver[X_JcDriver_f_NULL__DRIVER] = jt12;
+        jcb_JcDriver();
+        if jxp {
+            jcf_JcDriver = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

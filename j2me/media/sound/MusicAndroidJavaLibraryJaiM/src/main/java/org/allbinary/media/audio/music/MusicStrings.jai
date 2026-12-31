@@ -11,6 +11,7 @@ jsd_JcMusicStrings :: () {
     jsv_JcMusicStrings[0] = JNULL;
 }
 jci_JcMusicStrings: bool;
+jcf_JcMusicStrings: bool;
 jdc_JcMusicStrings: *JDesc;
 jdesc_JcMusicStrings :: () -> *JDesc {
     if jdc_JcMusicStrings return jdc_JcMusicStrings;
@@ -41,13 +42,26 @@ jdisp_JcMusicStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMusicStrings_m_jclinit_0 :: () -> JV {
+jcb_JcMusicStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMusicStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMusicStrings[X_JcMusicStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMusicStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcMusicStrings {
+        jr_init_failed(jdesc_JcMusicStrings());
+        return JNULL;
+    }
     if !jci_JcMusicStrings {
         jci_JcMusicStrings = true;
-        jt1 = s_JcMusicStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMusicStrings[X_JcMusicStrings_f_instance] = jt1;
+        jcb_JcMusicStrings();
+        if jxp {
+            jcf_JcMusicStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

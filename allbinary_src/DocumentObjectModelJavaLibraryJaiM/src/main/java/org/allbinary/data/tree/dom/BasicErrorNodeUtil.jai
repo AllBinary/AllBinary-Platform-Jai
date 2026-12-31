@@ -6,6 +6,7 @@ jsv_JcBasicErrorNodeUtil: [1] JV;
 jsd_JcBasicErrorNodeUtil :: () {
 }
 jci_JcBasicErrorNodeUtil: bool;
+jcf_JcBasicErrorNodeUtil: bool;
 jdc_JcBasicErrorNodeUtil: *JDesc;
 jdesc_JcBasicErrorNodeUtil :: () -> *JDesc {
     if jdc_JcBasicErrorNodeUtil return jdc_JcBasicErrorNodeUtil;
@@ -33,9 +34,22 @@ jdisp_JcBasicErrorNodeUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicErrorNodeUtil :: () -> JV {
+    return JNULL;
+}
 s_JcBasicErrorNodeUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicErrorNodeUtil {
+        jr_init_failed(jdesc_JcBasicErrorNodeUtil());
+        return JNULL;
+    }
     if !jci_JcBasicErrorNodeUtil {
         jci_JcBasicErrorNodeUtil = true;
+        jcb_JcBasicErrorNodeUtil();
+        if jxp {
+            jcf_JcBasicErrorNodeUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

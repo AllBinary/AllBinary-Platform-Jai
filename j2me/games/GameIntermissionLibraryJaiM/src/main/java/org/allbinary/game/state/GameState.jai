@@ -8,6 +8,7 @@ jsv_JcGameState: [1] JV;
 jsd_JcGameState :: () {
 }
 jci_JcGameState: bool;
+jcf_JcGameState: bool;
 jdc_JcGameState: *JDesc;
 jdesc_JcGameState :: () -> *JDesc {
     if jdc_JcGameState return jdc_JcGameState;
@@ -35,9 +36,22 @@ jdisp_JcGameState :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameState :: () -> JV {
+    return JNULL;
+}
 s_JcGameState_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameState {
+        jr_init_failed(jdesc_JcGameState());
+        return JNULL;
+    }
     if !jci_JcGameState {
         jci_JcGameState = true;
+        jcb_JcGameState();
+        if jxp {
+            jcf_JcGameState = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@
 //@sel Z_jm__paint_1
 //@sel Z_jm__onChangeEvent_1
 //@sel Z_jm__paintThreed_1
+//@sel Z_jm__release_0
 //@sel Z_jm__getX2_0
 //@sel Z_jm__getY2_0
 //@sel Z_jm__getZ2_0
@@ -48,6 +49,7 @@ jsd_JcAllBinaryLayer :: () {
     jsv_JcAllBinaryLayer[1] = JNULL;
 }
 jci_JcAllBinaryLayer: bool;
+jcf_JcAllBinaryLayer: bool;
 jdc_JcAllBinaryLayer: *JDesc;
 jdesc_JcAllBinaryLayer :: () -> *JDesc {
     if jdc_JcAllBinaryLayer return jdc_JcAllBinaryLayer;
@@ -81,6 +83,7 @@ jhas_JcAllBinaryLayer :: (s: s32) -> bool {
         case Z_jm__paint_1; return true;
         case Z_jm__onChangeEvent_1; return true;
         case Z_jm__paintThreed_1; return true;
+        case Z_jm__release_0; return true;
         case Z_jm__getX2_0; return true;
         case Z_jm__getY2_0; return true;
         case Z_jm__getZ2_0; return true;
@@ -120,6 +123,7 @@ jdisp_JcAllBinaryLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
         case Z_jm__paint_1; return i_JcAllBinaryLayer_m_jm__paint_1(jthis, a[0]);
         case Z_jm__onChangeEvent_1; return i_JcAllBinaryLayer_m_jm__onChangeEvent_1(jthis, a[0]);
         case Z_jm__paintThreed_1; return i_JcAllBinaryLayer_m_jm__paintThreed_1(jthis, a[0]);
+        case Z_jm__release_0; return i_JcAllBinaryLayer_m_jm__release_0(jthis);
         case Z_jm__getX2_0; return i_JcAllBinaryLayer_m_jm__getX2_0(jthis);
         case Z_jm__getY2_0; return i_JcAllBinaryLayer_m_jm__getY2_0(jthis);
         case Z_jm__getZ2_0; return i_JcAllBinaryLayer_m_jm__getZ2_0(jthis);
@@ -144,26 +148,39 @@ jdisp_JcAllBinaryLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryLayer_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryLayer :: () -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
+    jt1 = s_JcLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jss_JcRectangleFactory();
+    if jxp return JNULL;
+    jt3 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
+    jss_JcViewPositionBase();
+    if jxp return JNULL;
+    jt4 = jsv_JcViewPositionBase[X_JcViewPositionBase_f_NULL__VIEW__POSITION];
+    jt5 = s_JcAllBinaryLayer_m_jnew_3(jt2, jt3, jt4);
+    if jxp return JNULL;
+    jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER] = jt5;
+    jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_TYPE] = jr_s("Type: ");
+    return JNULL;
+}
+s_JcAllBinaryLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryLayer {
+        jr_init_failed(jdesc_JcAllBinaryLayer());
+        return JNULL;
+    }
     if !jci_JcAllBinaryLayer {
         jci_JcAllBinaryLayer = true;
-        jt1 = s_JcLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jss_JcRectangleFactory();
-        if jxp return JNULL;
-        jt3 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
-        jss_JcViewPositionBase();
-        if jxp return JNULL;
-        jt4 = jsv_JcViewPositionBase[X_JcViewPositionBase_f_NULL__VIEW__POSITION];
-        jt5 = s_JcAllBinaryLayer_m_jnew_3(jt2, jt3, jt4);
-        if jxp return JNULL;
-        jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER] = jt5;
-        jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_TYPE] = jr_s("Type: ");
+        jcb_JcAllBinaryLayer();
+        if jxp {
+            jcf_JcAllBinaryLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -337,6 +354,9 @@ i_JcAllBinaryLayer_m_jm__onChangeEvent_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcAllBinaryLayer_m_jm__paintThreed_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__graphics: JV = a1;
+    return JNULL;
+}
+i_JcAllBinaryLayer_m_jm__release_0 :: (jthis: JV) -> JV {
     return JNULL;
 }
 i_JcAllBinaryLayer_m_jm__getX2_0 :: (jthis: JV) -> JV {

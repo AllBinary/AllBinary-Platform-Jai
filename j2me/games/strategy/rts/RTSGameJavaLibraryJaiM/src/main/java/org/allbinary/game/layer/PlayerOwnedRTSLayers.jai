@@ -8,6 +8,7 @@ jsv_JcPlayerOwnedRTSLayers: [1] JV;
 jsd_JcPlayerOwnedRTSLayers :: () {
 }
 jci_JcPlayerOwnedRTSLayers: bool;
+jcf_JcPlayerOwnedRTSLayers: bool;
 jdc_JcPlayerOwnedRTSLayers: *JDesc;
 jdesc_JcPlayerOwnedRTSLayers :: () -> *JDesc {
     if jdc_JcPlayerOwnedRTSLayers return jdc_JcPlayerOwnedRTSLayers;
@@ -38,9 +39,22 @@ jdisp_JcPlayerOwnedRTSLayers :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPlayerOwnedRTSLayers :: () -> JV {
+    return JNULL;
+}
 s_JcPlayerOwnedRTSLayers_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlayerOwnedRTSLayers {
+        jr_init_failed(jdesc_JcPlayerOwnedRTSLayers());
+        return JNULL;
+    }
     if !jci_JcPlayerOwnedRTSLayers {
         jci_JcPlayerOwnedRTSLayers = true;
+        jcb_JcPlayerOwnedRTSLayers();
+        if jxp {
+            jcf_JcPlayerOwnedRTSLayers = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

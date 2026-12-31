@@ -12,6 +12,7 @@ jsd_JcHashtableUtil :: () {
     jsv_JcHashtableUtil[0] = JNULL;
 }
 jci_JcHashtableUtil: bool;
+jcf_JcHashtableUtil: bool;
 jdc_JcHashtableUtil: *JDesc;
 jdesc_JcHashtableUtil :: () -> *JDesc {
     if jdc_JcHashtableUtil return jdc_JcHashtableUtil;
@@ -46,13 +47,26 @@ jdisp_JcHashtableUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHashtableUtil_m_jclinit_0 :: () -> JV {
+jcb_JcHashtableUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHashtableUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHashtableUtil[X_JcHashtableUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHashtableUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcHashtableUtil {
+        jr_init_failed(jdesc_JcHashtableUtil());
+        return JNULL;
+    }
     if !jci_JcHashtableUtil {
         jci_JcHashtableUtil = true;
-        jt1 = s_JcHashtableUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHashtableUtil[X_JcHashtableUtil_f_instance] = jt1;
+        jcb_JcHashtableUtil();
+        if jxp {
+            jcf_JcHashtableUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

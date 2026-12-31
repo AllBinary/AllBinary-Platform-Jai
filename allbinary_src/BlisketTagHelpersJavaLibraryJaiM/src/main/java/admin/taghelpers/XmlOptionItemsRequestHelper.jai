@@ -19,6 +19,7 @@ jsv_JcXmlOptionItemsRequestHelper: [1] JV;
 jsd_JcXmlOptionItemsRequestHelper :: () {
 }
 jci_JcXmlOptionItemsRequestHelper: bool;
+jcf_JcXmlOptionItemsRequestHelper: bool;
 jdc_JcXmlOptionItemsRequestHelper: *JDesc;
 jdesc_JcXmlOptionItemsRequestHelper :: () -> *JDesc {
     if jdc_JcXmlOptionItemsRequestHelper return jdc_JcXmlOptionItemsRequestHelper;
@@ -61,12 +62,25 @@ jdisp_JcXmlOptionItemsRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXmlOptionItemsRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcXmlOptionItemsRequestHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifyTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcXmlOptionItemsRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlOptionItemsRequestHelper {
+        jr_init_failed(jdesc_JcXmlOptionItemsRequestHelper());
+        return JNULL;
+    }
     if !jci_JcXmlOptionItemsRequestHelper {
         jci_JcXmlOptionItemsRequestHelper = true;
-        jt1 = s_JcModifyTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcXmlOptionItemsRequestHelper();
+        if jxp {
+            jcf_JcXmlOptionItemsRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -18,6 +18,7 @@ jsd_JcWaypointCellPositionHistory :: () {
     jsv_JcWaypointCellPositionHistory[0] = JNULL;
 }
 jci_JcWaypointCellPositionHistory: bool;
+jcf_JcWaypointCellPositionHistory: bool;
 jdc_JcWaypointCellPositionHistory: *JDesc;
 jdesc_JcWaypointCellPositionHistory :: () -> *JDesc {
     if jdc_JcWaypointCellPositionHistory return jdc_JcWaypointCellPositionHistory;
@@ -63,13 +64,26 @@ jdisp_JcWaypointCellPositionHistory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypointCellPositionHistory_m_jclinit_0 :: () -> JV {
+jcb_JcWaypointCellPositionHistory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWaypointCellPositionHistory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWaypointCellPositionHistory[X_JcWaypointCellPositionHistory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcWaypointCellPositionHistory_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointCellPositionHistory {
+        jr_init_failed(jdesc_JcWaypointCellPositionHistory());
+        return JNULL;
+    }
     if !jci_JcWaypointCellPositionHistory {
         jci_JcWaypointCellPositionHistory = true;
-        jt1 = s_JcWaypointCellPositionHistory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWaypointCellPositionHistory[X_JcWaypointCellPositionHistory_f_SINGLETON] = jt1;
+        jcb_JcWaypointCellPositionHistory();
+        if jxp {
+            jcf_JcWaypointCellPositionHistory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

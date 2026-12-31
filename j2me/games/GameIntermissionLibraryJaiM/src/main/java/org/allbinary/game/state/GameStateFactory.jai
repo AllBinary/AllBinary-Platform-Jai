@@ -14,6 +14,7 @@ jsd_JcGameStateFactory :: () {
     jsv_JcGameStateFactory[0] = JNULL;
 }
 jci_JcGameStateFactory: bool;
+jcf_JcGameStateFactory: bool;
 jdc_JcGameStateFactory: *JDesc;
 jdesc_JcGameStateFactory :: () -> *JDesc {
     if jdc_JcGameStateFactory return jdc_JcGameStateFactory;
@@ -48,15 +49,28 @@ jdisp_JcGameStateFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameStateFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameStateFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcGameStateFactory[X_JcGameStateFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcGameStateFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameStateFactory {
+        jr_init_failed(jdesc_JcGameStateFactory());
+        return JNULL;
+    }
     if !jci_JcGameStateFactory {
         jci_JcGameStateFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcGameStateFactory[X_JcGameStateFactory_f_instance] = jt2;
+        jcb_JcGameStateFactory();
+        if jxp {
+            jcf_JcGameStateFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

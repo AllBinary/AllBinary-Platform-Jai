@@ -6,6 +6,7 @@ jsv_JcBundleException: [1] JV;
 jsd_JcBundleException :: () {
 }
 jci_JcBundleException: bool;
+jcf_JcBundleException: bool;
 jdc_JcBundleException: *JDesc;
 jdesc_JcBundleException :: () -> *JDesc {
     if jdc_JcBundleException return jdc_JcBundleException;
@@ -33,12 +34,25 @@ jdisp_JcBundleException :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBundleException_m_jclinit_0 :: () -> JV {
+jcb_JcBundleException :: () -> JV {
     jt1: JV;
+    jt1 = s_JcException_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBundleException_m_jclinit_0 :: () -> JV {
+    if jcf_JcBundleException {
+        jr_init_failed(jdesc_JcBundleException());
+        return JNULL;
+    }
     if !jci_JcBundleException {
         jci_JcBundleException = true;
-        jt1 = s_JcException_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBundleException();
+        if jxp {
+            jcf_JcBundleException = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

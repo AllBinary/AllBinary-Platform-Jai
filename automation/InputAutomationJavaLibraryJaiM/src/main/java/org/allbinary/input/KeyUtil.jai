@@ -6,6 +6,7 @@ jsv_JcKeyUtil: [1] JV;
 jsd_JcKeyUtil :: () {
 }
 jci_JcKeyUtil: bool;
+jcf_JcKeyUtil: bool;
 jdc_JcKeyUtil: *JDesc;
 jdesc_JcKeyUtil :: () -> *JDesc {
     if jdc_JcKeyUtil return jdc_JcKeyUtil;
@@ -33,9 +34,22 @@ jdisp_JcKeyUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcKeyUtil :: () -> JV {
+    return JNULL;
+}
 s_JcKeyUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyUtil {
+        jr_init_failed(jdesc_JcKeyUtil());
+        return JNULL;
+    }
     if !jci_JcKeyUtil {
         jci_JcKeyUtil = true;
+        jcb_JcKeyUtil();
+        if jxp {
+            jcf_JcKeyUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

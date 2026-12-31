@@ -38,6 +38,7 @@ jsd_JcNullClip :: () {
     jsv_JcNullClip[0] = JNULL;
 }
 jci_JcNullClip: bool;
+jcf_JcNullClip: bool;
 jdc_JcNullClip: *JDesc;
 jdesc_JcNullClip :: () -> *JDesc {
     if jdc_JcNullClip return jdc_JcNullClip;
@@ -126,18 +127,29 @@ jdisp_JcNullClip :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNullClip :: () -> JV {
+    jt1, jt2: JV;
+    jss_JcBooleanControl__Type();
+    if jxp return JNULL;
+    jt1 = jsv_JcBooleanControl__Type[X_JcBooleanControl__Type_f_MUTE];
+    jt2 = s_JcNullJ2SEControl_m_jnew_1(jt1);
+    if jxp return JNULL;
+    jsv_JcNullClip[X_JcNullClip_f_NULL__CONTROL] = jt2;
+    return JNULL;
+}
 s_JcNullClip_m_jclinit_0 :: () -> JV {
-    jt1, jt2, jt3: JV;
+    if jcf_JcNullClip {
+        jr_init_failed(jdesc_JcNullClip());
+        return JNULL;
+    }
     if !jci_JcNullClip {
         jci_JcNullClip = true;
-        jss_JcBooleanControl();
-        if jxp return JNULL;
-        jt1 = jsv_JcBooleanControl[X_JcBooleanControl_f_Type];
-        jt2 = jr_getf(jt1, Q_f__MUTE);
-        if jxp return JNULL;
-        jt3 = s_JcNullJ2SEControl_m_jnew_1(jt2);
-        if jxp return JNULL;
-        jsv_JcNullClip[X_JcNullClip_f_NULL__CONTROL] = jt3;
+        jcb_JcNullClip();
+        if jxp {
+            jcf_JcNullClip = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -242,7 +254,8 @@ i_JcNullClip_m_jm__getLineInfo_0 :: (jthis: JV) -> JV {
     jss_JcNullAudioFormat();
     if jxp return JNULL;
     jt2 = jsv_JcNullAudioFormat[X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT];
-    jt3 = s_JcInfo_m_jnew_2(jt1, jt2);
+    jr_set_outer(jthis);
+    jt3 = s_JcDataLine__Info_m_jnew_2(jt1, jt2);
     if jxp return JNULL;
     return jt3;
 }

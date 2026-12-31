@@ -10,6 +10,7 @@ jsv_JcResourceLoadingLevel: [1] JV;
 jsd_JcResourceLoadingLevel :: () {
 }
 jci_JcResourceLoadingLevel: bool;
+jcf_JcResourceLoadingLevel: bool;
 jdc_JcResourceLoadingLevel: *JDesc;
 jdesc_JcResourceLoadingLevel :: () -> *JDesc {
     if jdc_JcResourceLoadingLevel return jdc_JcResourceLoadingLevel;
@@ -40,9 +41,22 @@ jdisp_JcResourceLoadingLevel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcResourceLoadingLevel :: () -> JV {
+    return JNULL;
+}
 s_JcResourceLoadingLevel_m_jclinit_0 :: () -> JV {
+    if jcf_JcResourceLoadingLevel {
+        jr_init_failed(jdesc_JcResourceLoadingLevel());
+        return JNULL;
+    }
     if !jci_JcResourceLoadingLevel {
         jci_JcResourceLoadingLevel = true;
+        jcb_JcResourceLoadingLevel();
+        if jxp {
+            jcf_JcResourceLoadingLevel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

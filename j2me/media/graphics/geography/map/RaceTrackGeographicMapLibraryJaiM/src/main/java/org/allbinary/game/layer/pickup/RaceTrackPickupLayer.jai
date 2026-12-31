@@ -11,6 +11,7 @@ jsd_JcRaceTrackPickupLayer :: () {
     jsv_JcRaceTrackPickupLayer[0] = JNULL;
 }
 jci_JcRaceTrackPickupLayer: bool;
+jcf_JcRaceTrackPickupLayer: bool;
 jdc_JcRaceTrackPickupLayer: *JDesc;
 jdesc_JcRaceTrackPickupLayer :: () -> *JDesc {
     if jdc_JcRaceTrackPickupLayer return jdc_JcRaceTrackPickupLayer;
@@ -43,13 +44,26 @@ jdisp_JcRaceTrackPickupLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRaceTrackPickupLayer_m_jclinit_0 :: () -> JV {
+jcb_JcRaceTrackPickupLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPickupLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcRaceTrackPickupLayer[X_JcRaceTrackPickupLayer_f_NAME] = jr_s("RaceTrackPickupLayer");
+    return JNULL;
+}
+s_JcRaceTrackPickupLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackPickupLayer {
+        jr_init_failed(jdesc_JcRaceTrackPickupLayer());
+        return JNULL;
+    }
     if !jci_JcRaceTrackPickupLayer {
         jci_JcRaceTrackPickupLayer = true;
-        jt1 = s_JcPickupLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcRaceTrackPickupLayer[X_JcRaceTrackPickupLayer_f_NAME] = jr_s("RaceTrackPickupLayer");
+        jcb_JcRaceTrackPickupLayer();
+        if jxp {
+            jcf_JcRaceTrackPickupLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

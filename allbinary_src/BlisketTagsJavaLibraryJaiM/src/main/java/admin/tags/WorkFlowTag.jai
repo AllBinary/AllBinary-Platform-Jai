@@ -6,6 +6,7 @@ jsv_JcWorkFlowTag: [1] JV;
 jsd_JcWorkFlowTag :: () {
 }
 jci_JcWorkFlowTag: bool;
+jcf_JcWorkFlowTag: bool;
 jdc_JcWorkFlowTag: *JDesc;
 jdesc_JcWorkFlowTag :: () -> *JDesc {
     if jdc_JcWorkFlowTag return jdc_JcWorkFlowTag;
@@ -33,12 +34,25 @@ jdisp_JcWorkFlowTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkFlowTag_m_jclinit_0 :: () -> JV {
+jcb_JcWorkFlowTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWorkFlowTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowTag {
+        jr_init_failed(jdesc_JcWorkFlowTag());
+        return JNULL;
+    }
     if !jci_JcWorkFlowTag {
         jci_JcWorkFlowTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWorkFlowTag();
+        if jxp {
+            jcf_JcWorkFlowTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

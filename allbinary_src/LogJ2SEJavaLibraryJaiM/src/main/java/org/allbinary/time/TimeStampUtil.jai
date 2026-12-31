@@ -10,6 +10,7 @@ jsd_JcTimeStampUtil :: () {
     jsv_JcTimeStampUtil[0] = JNULL;
 }
 jci_JcTimeStampUtil: bool;
+jcf_JcTimeStampUtil: bool;
 jdc_JcTimeStampUtil: *JDesc;
 jdesc_JcTimeStampUtil :: () -> *JDesc {
     if jdc_JcTimeStampUtil return jdc_JcTimeStampUtil;
@@ -40,13 +41,26 @@ jdisp_JcTimeStampUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTimeStampUtil_m_jclinit_0 :: () -> JV {
+jcb_JcTimeStampUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTimeStampUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTimeStampUtil[X_JcTimeStampUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTimeStampUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeStampUtil {
+        jr_init_failed(jdesc_JcTimeStampUtil());
+        return JNULL;
+    }
     if !jci_JcTimeStampUtil {
         jci_JcTimeStampUtil = true;
-        jt1 = s_JcTimeStampUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTimeStampUtil[X_JcTimeStampUtil_f_instance] = jt1;
+        jcb_JcTimeStampUtil();
+        if jxp {
+            jcf_JcTimeStampUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

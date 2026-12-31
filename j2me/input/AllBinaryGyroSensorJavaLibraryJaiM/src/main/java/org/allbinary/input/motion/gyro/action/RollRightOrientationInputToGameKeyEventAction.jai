@@ -8,6 +8,7 @@ jsd_JcRollRightOrientationInputToGameKeyEventAction :: () {
     jsv_JcRollRightOrientationInputToGameKeyEventAction[0] = JNULL;
 }
 jci_JcRollRightOrientationInputToGameKeyEventAction: bool;
+jcf_JcRollRightOrientationInputToGameKeyEventAction: bool;
 jdc_JcRollRightOrientationInputToGameKeyEventAction: *JDesc;
 jdesc_JcRollRightOrientationInputToGameKeyEventAction :: () -> *JDesc {
     if jdc_JcRollRightOrientationInputToGameKeyEventAction return jdc_JcRollRightOrientationInputToGameKeyEventAction;
@@ -35,17 +36,30 @@ jdisp_JcRollRightOrientationInputToGameKeyEventAction :: (s: s32, jthis: JV, a: 
     }
     return jr_no_method(jthis, s);
 }
-s_JcRollRightOrientationInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+jcb_JcRollRightOrientationInputToGameKeyEventAction :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcRollRightOrientationInputToGameKeyEventAction[X_JcRollRightOrientationInputToGameKeyEventAction_f_instance] = jt2;
+    return JNULL;
+}
+s_JcRollRightOrientationInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcRollRightOrientationInputToGameKeyEventAction {
+        jr_init_failed(jdesc_JcRollRightOrientationInputToGameKeyEventAction());
+        return JNULL;
+    }
     if !jci_JcRollRightOrientationInputToGameKeyEventAction {
         jci_JcRollRightOrientationInputToGameKeyEventAction = true;
-        jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcRollRightOrientationInputToGameKeyEventAction[X_JcRollRightOrientationInputToGameKeyEventAction_f_instance] = jt2;
+        jcb_JcRollRightOrientationInputToGameKeyEventAction();
+        if jxp {
+            jcf_JcRollRightOrientationInputToGameKeyEventAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

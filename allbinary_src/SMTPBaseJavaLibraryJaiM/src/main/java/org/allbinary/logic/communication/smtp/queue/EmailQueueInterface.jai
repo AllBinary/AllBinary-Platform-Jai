@@ -7,6 +7,7 @@ jsv_JcEmailQueueInterface: [1] JV;
 jsd_JcEmailQueueInterface :: () {
 }
 jci_JcEmailQueueInterface: bool;
+jcf_JcEmailQueueInterface: bool;
 jdc_JcEmailQueueInterface: *JDesc;
 jdesc_JcEmailQueueInterface :: () -> *JDesc {
     if jdc_JcEmailQueueInterface return jdc_JcEmailQueueInterface;
@@ -33,9 +34,22 @@ jdisp_JcEmailQueueInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEmailQueueInterface :: () -> JV {
+    return JNULL;
+}
 s_JcEmailQueueInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmailQueueInterface {
+        jr_init_failed(jdesc_JcEmailQueueInterface());
+        return JNULL;
+    }
     if !jci_JcEmailQueueInterface {
         jci_JcEmailQueueInterface = true;
+        jcb_JcEmailQueueInterface();
+        if jxp {
+            jcf_JcEmailQueueInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

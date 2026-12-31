@@ -13,6 +13,7 @@ jsv_JcTransformInfoHttpComposite: [1] JV;
 jsd_JcTransformInfoHttpComposite :: () {
 }
 jci_JcTransformInfoHttpComposite: bool;
+jcf_JcTransformInfoHttpComposite: bool;
 jdc_JcTransformInfoHttpComposite: *JDesc;
 jdesc_JcTransformInfoHttpComposite :: () -> *JDesc {
     if jdc_JcTransformInfoHttpComposite return jdc_JcTransformInfoHttpComposite;
@@ -48,9 +49,22 @@ jdisp_JcTransformInfoHttpComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformInfoHttpComposite :: () -> JV {
+    return JNULL;
+}
 s_JcTransformInfoHttpComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoHttpComposite {
+        jr_init_failed(jdesc_JcTransformInfoHttpComposite());
+        return JNULL;
+    }
     if !jci_JcTransformInfoHttpComposite {
         jci_JcTransformInfoHttpComposite = true;
+        jcb_JcTransformInfoHttpComposite();
+        if jxp {
+            jcf_JcTransformInfoHttpComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcValidation: [1] JV;
 jsd_JcValidation :: () {
 }
 jci_JcValidation: bool;
+jcf_JcValidation: bool;
 jdc_JcValidation: *JDesc;
 jdesc_JcValidation :: () -> *JDesc {
     if jdc_JcValidation return jdc_JcValidation;
@@ -48,9 +49,22 @@ jdisp_JcValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcValidation :: () -> JV {
+    return JNULL;
+}
 s_JcValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcValidation {
+        jr_init_failed(jdesc_JcValidation());
+        return JNULL;
+    }
     if !jci_JcValidation {
         jci_JcValidation = true;
+        jcb_JcValidation();
+        if jxp {
+            jcf_JcValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

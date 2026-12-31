@@ -17,6 +17,7 @@ jsd_JcSimpleFileUtil :: () {
     jsv_JcSimpleFileUtil[0] = JNULL;
 }
 jci_JcSimpleFileUtil: bool;
+jcf_JcSimpleFileUtil: bool;
 jdc_JcSimpleFileUtil: *JDesc;
 jdesc_JcSimpleFileUtil :: () -> *JDesc {
     if jdc_JcSimpleFileUtil return jdc_JcSimpleFileUtil;
@@ -56,13 +57,26 @@ jdisp_JcSimpleFileUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSimpleFileUtil_m_jclinit_0 :: () -> JV {
+jcb_JcSimpleFileUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSimpleFileUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSimpleFileUtil[X_JcSimpleFileUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSimpleFileUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimpleFileUtil {
+        jr_init_failed(jdesc_JcSimpleFileUtil());
+        return JNULL;
+    }
     if !jci_JcSimpleFileUtil {
         jci_JcSimpleFileUtil = true;
-        jt1 = s_JcSimpleFileUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSimpleFileUtil[X_JcSimpleFileUtil_f_instance] = jt1;
+        jcb_JcSimpleFileUtil();
+        if jxp {
+            jcf_JcSimpleFileUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

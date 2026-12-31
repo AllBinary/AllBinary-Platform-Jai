@@ -16,6 +16,7 @@ jsv_JcAndroidDebug: [1] JV;
 jsd_JcAndroidDebug :: () {
 }
 jci_JcAndroidDebug: bool;
+jcf_JcAndroidDebug: bool;
 jdc_JcAndroidDebug: *JDesc;
 jdesc_JcAndroidDebug :: () -> *JDesc {
     if jdc_JcAndroidDebug return jdc_JcAndroidDebug;
@@ -61,9 +62,22 @@ jdisp_JcAndroidDebug :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidDebug :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidDebug_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidDebug {
+        jr_init_failed(jdesc_JcAndroidDebug());
+        return JNULL;
+    }
     if !jci_JcAndroidDebug {
         jci_JcAndroidDebug = true;
+        jcb_JcAndroidDebug();
+        if jxp {
+            jcf_JcAndroidDebug = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

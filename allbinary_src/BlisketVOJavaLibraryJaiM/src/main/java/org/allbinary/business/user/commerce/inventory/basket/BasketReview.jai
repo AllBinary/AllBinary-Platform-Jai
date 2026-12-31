@@ -17,6 +17,7 @@ jsv_JcBasketReview: [1] JV;
 jsd_JcBasketReview :: () {
 }
 jci_JcBasketReview: bool;
+jcf_JcBasketReview: bool;
 jdc_JcBasketReview: *JDesc;
 jdesc_JcBasketReview :: () -> *JDesc {
     if jdc_JcBasketReview return jdc_JcBasketReview;
@@ -65,9 +66,22 @@ jdisp_JcBasketReview :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasketReview :: () -> JV {
+    return JNULL;
+}
 s_JcBasketReview_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasketReview {
+        jr_init_failed(jdesc_JcBasketReview());
+        return JNULL;
+    }
     if !jci_JcBasketReview {
         jci_JcBasketReview = true;
+        jcb_JcBasketReview();
+        if jxp {
+            jcf_JcBasketReview = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

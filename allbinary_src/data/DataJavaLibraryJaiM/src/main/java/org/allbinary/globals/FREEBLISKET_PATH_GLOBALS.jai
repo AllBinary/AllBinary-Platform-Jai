@@ -20,6 +20,7 @@ jsd_JcFREEBLISKET__PATH__GLOBALS :: () {
     jsv_JcFREEBLISKET__PATH__GLOBALS[0] = JNULL;
 }
 jci_JcFREEBLISKET__PATH__GLOBALS: bool;
+jcf_JcFREEBLISKET__PATH__GLOBALS: bool;
 jdc_JcFREEBLISKET__PATH__GLOBALS: *JDesc;
 jdesc_JcFREEBLISKET__PATH__GLOBALS :: () -> *JDesc {
     if jdc_JcFREEBLISKET__PATH__GLOBALS return jdc_JcFREEBLISKET__PATH__GLOBALS;
@@ -59,13 +60,26 @@ jdisp_JcFREEBLISKET__PATH__GLOBALS :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFREEBLISKET__PATH__GLOBALS_m_jclinit_0 :: () -> JV {
+jcb_JcFREEBLISKET__PATH__GLOBALS :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFREEBLISKET__PATH__GLOBALS_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFREEBLISKET__PATH__GLOBALS[X_JcFREEBLISKET__PATH__GLOBALS_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFREEBLISKET__PATH__GLOBALS_m_jclinit_0 :: () -> JV {
+    if jcf_JcFREEBLISKET__PATH__GLOBALS {
+        jr_init_failed(jdesc_JcFREEBLISKET__PATH__GLOBALS());
+        return JNULL;
+    }
     if !jci_JcFREEBLISKET__PATH__GLOBALS {
         jci_JcFREEBLISKET__PATH__GLOBALS = true;
-        jt1 = s_JcFREEBLISKET__PATH__GLOBALS_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFREEBLISKET__PATH__GLOBALS[X_JcFREEBLISKET__PATH__GLOBALS_f_instance] = jt1;
+        jcb_JcFREEBLISKET__PATH__GLOBALS();
+        if jxp {
+            jcf_JcFREEBLISKET__PATH__GLOBALS = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

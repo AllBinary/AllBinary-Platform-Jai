@@ -8,6 +8,7 @@ jsv_JcBuildMenuCompositeInterface: [1] JV;
 jsd_JcBuildMenuCompositeInterface :: () {
 }
 jci_JcBuildMenuCompositeInterface: bool;
+jcf_JcBuildMenuCompositeInterface: bool;
 jdc_JcBuildMenuCompositeInterface: *JDesc;
 jdesc_JcBuildMenuCompositeInterface :: () -> *JDesc {
     if jdc_JcBuildMenuCompositeInterface return jdc_JcBuildMenuCompositeInterface;
@@ -36,9 +37,22 @@ jdisp_JcBuildMenuCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBuildMenuCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBuildMenuCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBuildMenuCompositeInterface {
+        jr_init_failed(jdesc_JcBuildMenuCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcBuildMenuCompositeInterface {
         jci_JcBuildMenuCompositeInterface = true;
+        jcb_JcBuildMenuCompositeInterface();
+        if jxp {
+            jcf_JcBuildMenuCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcNoButtonsTouchInputFactory :: () {
     jsv_JcNoButtonsTouchInputFactory[0] = JNULL;
 }
 jci_JcNoButtonsTouchInputFactory: bool;
+jcf_JcNoButtonsTouchInputFactory: bool;
 jdc_JcNoButtonsTouchInputFactory: *JDesc;
 jdesc_JcNoButtonsTouchInputFactory :: () -> *JDesc {
     if jdc_JcNoButtonsTouchInputFactory return jdc_JcNoButtonsTouchInputFactory;
@@ -35,13 +36,26 @@ jdisp_JcNoButtonsTouchInputFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoButtonsTouchInputFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNoButtonsTouchInputFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseTouchInput_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoButtonsTouchInputFactory[X_JcNoButtonsTouchInputFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNoButtonsTouchInputFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoButtonsTouchInputFactory {
+        jr_init_failed(jdesc_JcNoButtonsTouchInputFactory());
+        return JNULL;
+    }
     if !jci_JcNoButtonsTouchInputFactory {
         jci_JcNoButtonsTouchInputFactory = true;
-        jt1 = s_JcBaseTouchInput_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoButtonsTouchInputFactory[X_JcNoButtonsTouchInputFactory_f_instance] = jt1;
+        jcb_JcNoButtonsTouchInputFactory();
+        if jxp {
+            jcf_JcNoButtonsTouchInputFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

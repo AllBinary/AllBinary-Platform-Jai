@@ -6,6 +6,7 @@ jsv_JcTransformHttpRequestDocumentFactory: [1] JV;
 jsd_JcTransformHttpRequestDocumentFactory :: () {
 }
 jci_JcTransformHttpRequestDocumentFactory: bool;
+jcf_JcTransformHttpRequestDocumentFactory: bool;
 jdc_JcTransformHttpRequestDocumentFactory: *JDesc;
 jdesc_JcTransformHttpRequestDocumentFactory :: () -> *JDesc {
     if jdc_JcTransformHttpRequestDocumentFactory return jdc_JcTransformHttpRequestDocumentFactory;
@@ -33,9 +34,22 @@ jdisp_JcTransformHttpRequestDocumentFactory :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformHttpRequestDocumentFactory :: () -> JV {
+    return JNULL;
+}
 s_JcTransformHttpRequestDocumentFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformHttpRequestDocumentFactory {
+        jr_init_failed(jdesc_JcTransformHttpRequestDocumentFactory());
+        return JNULL;
+    }
     if !jci_JcTransformHttpRequestDocumentFactory {
         jci_JcTransformHttpRequestDocumentFactory = true;
+        jcb_JcTransformHttpRequestDocumentFactory();
+        if jxp {
+            jcf_JcTransformHttpRequestDocumentFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

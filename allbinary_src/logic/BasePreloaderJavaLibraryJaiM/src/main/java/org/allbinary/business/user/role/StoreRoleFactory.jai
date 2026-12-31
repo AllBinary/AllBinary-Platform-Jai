@@ -14,6 +14,7 @@ jsd_JcStoreRoleFactory :: () {
     jsv_JcStoreRoleFactory[0] = JNULL;
 }
 jci_JcStoreRoleFactory: bool;
+jcf_JcStoreRoleFactory: bool;
 jdc_JcStoreRoleFactory: *JDesc;
 jdesc_JcStoreRoleFactory :: () -> *JDesc {
     if jdc_JcStoreRoleFactory return jdc_JcStoreRoleFactory;
@@ -50,13 +51,26 @@ jdisp_JcStoreRoleFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreRoleFactory_m_jclinit_0 :: () -> JV {
+jcb_JcStoreRoleFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreRoleFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStoreRoleFactory[X_JcStoreRoleFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStoreRoleFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreRoleFactory {
+        jr_init_failed(jdesc_JcStoreRoleFactory());
+        return JNULL;
+    }
     if !jci_JcStoreRoleFactory {
         jci_JcStoreRoleFactory = true;
-        jt1 = s_JcStoreRoleFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStoreRoleFactory[X_JcStoreRoleFactory_f_instance] = jt1;
+        jcb_JcStoreRoleFactory();
+        if jxp {
+            jcf_JcStoreRoleFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

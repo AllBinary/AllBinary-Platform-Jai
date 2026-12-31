@@ -29,6 +29,7 @@ jsd_JcVisibleCellPositionsSingleton :: () {
     jsv_JcVisibleCellPositionsSingleton[0] = JNULL;
 }
 jci_JcVisibleCellPositionsSingleton: bool;
+jcf_JcVisibleCellPositionsSingleton: bool;
 jdc_JcVisibleCellPositionsSingleton: *JDesc;
 jdesc_JcVisibleCellPositionsSingleton :: () -> *JDesc {
     if jdc_JcVisibleCellPositionsSingleton return jdc_JcVisibleCellPositionsSingleton;
@@ -93,13 +94,26 @@ jdisp_JcVisibleCellPositionsSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVisibleCellPositionsSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcVisibleCellPositionsSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisibleCellPositionsSingleton_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcVisibleCellPositionsSingleton[X_JcVisibleCellPositionsSingleton_f_instance] = jt1;
+    return JNULL;
+}
+s_JcVisibleCellPositionsSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcVisibleCellPositionsSingleton {
+        jr_init_failed(jdesc_JcVisibleCellPositionsSingleton());
+        return JNULL;
+    }
     if !jci_JcVisibleCellPositionsSingleton {
         jci_JcVisibleCellPositionsSingleton = true;
-        jt1 = s_JcVisibleCellPositionsSingleton_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcVisibleCellPositionsSingleton[X_JcVisibleCellPositionsSingleton_f_instance] = jt1;
+        jcb_JcVisibleCellPositionsSingleton();
+        if jxp {
+            jcf_JcVisibleCellPositionsSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

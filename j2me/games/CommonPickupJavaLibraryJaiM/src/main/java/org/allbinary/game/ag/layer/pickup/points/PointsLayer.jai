@@ -9,6 +9,7 @@ jsv_JcPointsLayer: [1] JV;
 jsd_JcPointsLayer :: () {
 }
 jci_JcPointsLayer: bool;
+jcf_JcPointsLayer: bool;
 jdc_JcPointsLayer: *JDesc;
 jdesc_JcPointsLayer :: () -> *JDesc {
     if jdc_JcPointsLayer return jdc_JcPointsLayer;
@@ -38,12 +39,25 @@ jdisp_JcPointsLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPointsLayer_m_jclinit_0 :: () -> JV {
+jcb_JcPointsLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPointsLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcPointsLayer {
+        jr_init_failed(jdesc_JcPointsLayer());
+        return JNULL;
+    }
     if !jci_JcPointsLayer {
         jci_JcPointsLayer = true;
-        jt1 = s_JcAllBinaryLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPointsLayer();
+        if jxp {
+            jcf_JcPointsLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

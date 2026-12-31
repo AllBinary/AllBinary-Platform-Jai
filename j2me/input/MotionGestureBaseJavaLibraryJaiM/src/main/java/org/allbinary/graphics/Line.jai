@@ -18,6 +18,7 @@ jsv_JcLine: [1] JV;
 jsd_JcLine :: () {
 }
 jci_JcLine: bool;
+jcf_JcLine: bool;
 jdc_JcLine: *JDesc;
 jdesc_JcLine :: () -> *JDesc {
     if jdc_JcLine return jdc_JcLine;
@@ -62,9 +63,22 @@ jdisp_JcLine :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLine :: () -> JV {
+    return JNULL;
+}
 s_JcLine_m_jclinit_0 :: () -> JV {
+    if jcf_JcLine {
+        jr_init_failed(jdesc_JcLine());
+        return JNULL;
+    }
     if !jci_JcLine {
         jci_JcLine = true;
+        jcb_JcLine();
+        if jxp {
+            jcf_JcLine = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

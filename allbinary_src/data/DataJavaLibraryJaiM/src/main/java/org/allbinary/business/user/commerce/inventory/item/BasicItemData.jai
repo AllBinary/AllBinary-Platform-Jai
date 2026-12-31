@@ -37,6 +37,7 @@ jsd_JcBasicItemData :: () {
     jsv_JcBasicItemData[0] = JNULL;
 }
 jci_JcBasicItemData: bool;
+jcf_JcBasicItemData: bool;
 jdc_JcBasicItemData: *JDesc;
 jdesc_JcBasicItemData :: () -> *JDesc {
     if jdc_JcBasicItemData return jdc_JcBasicItemData;
@@ -93,13 +94,26 @@ jdisp_JcBasicItemData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicItemData_m_jclinit_0 :: () -> JV {
+jcb_JcBasicItemData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicItemData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicItemData[X_JcBasicItemData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicItemData_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicItemData {
+        jr_init_failed(jdesc_JcBasicItemData());
+        return JNULL;
+    }
     if !jci_JcBasicItemData {
         jci_JcBasicItemData = true;
-        jt1 = s_JcBasicItemData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicItemData[X_JcBasicItemData_f_instance] = jt1;
+        jcb_JcBasicItemData();
+        if jxp {
+            jcf_JcBasicItemData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -26,6 +26,7 @@ jsv_JcMultipassWaypointPathRunnable: [1] JV;
 jsd_JcMultipassWaypointPathRunnable :: () {
 }
 jci_JcMultipassWaypointPathRunnable: bool;
+jcf_JcMultipassWaypointPathRunnable: bool;
 jdc_JcMultipassWaypointPathRunnable: *JDesc;
 jdesc_JcMultipassWaypointPathRunnable :: () -> *JDesc {
     if jdc_JcMultipassWaypointPathRunnable return jdc_JcMultipassWaypointPathRunnable;
@@ -82,12 +83,25 @@ jdisp_JcMultipassWaypointPathRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultipassWaypointPathRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcMultipassWaypointPathRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWaypointPathRunnableBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultipassWaypointPathRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipassWaypointPathRunnable {
+        jr_init_failed(jdesc_JcMultipassWaypointPathRunnable());
+        return JNULL;
+    }
     if !jci_JcMultipassWaypointPathRunnable {
         jci_JcMultipassWaypointPathRunnable = true;
-        jt1 = s_JcWaypointPathRunnableBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultipassWaypointPathRunnable();
+        if jxp {
+            jcf_JcMultipassWaypointPathRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -494,6 +508,7 @@ jsv_JcMultipassWaypointPathRunnable__FirstRunnable: [1] JV;
 jsd_JcMultipassWaypointPathRunnable__FirstRunnable :: () {
 }
 jci_JcMultipassWaypointPathRunnable__FirstRunnable: bool;
+jcf_JcMultipassWaypointPathRunnable__FirstRunnable: bool;
 jdc_JcMultipassWaypointPathRunnable__FirstRunnable: *JDesc;
 jdesc_JcMultipassWaypointPathRunnable__FirstRunnable :: () -> *JDesc {
     if jdc_JcMultipassWaypointPathRunnable__FirstRunnable return jdc_JcMultipassWaypointPathRunnable__FirstRunnable;
@@ -521,12 +536,25 @@ jdisp_JcMultipassWaypointPathRunnable__FirstRunnable :: (s: s32, jthis: JV, a: [
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultipassWaypointPathRunnable__FirstRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcMultipassWaypointPathRunnable__FirstRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcARunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultipassWaypointPathRunnable__FirstRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipassWaypointPathRunnable__FirstRunnable {
+        jr_init_failed(jdesc_JcMultipassWaypointPathRunnable__FirstRunnable());
+        return JNULL;
+    }
     if !jci_JcMultipassWaypointPathRunnable__FirstRunnable {
         jci_JcMultipassWaypointPathRunnable__FirstRunnable = true;
-        jt1 = s_JcARunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultipassWaypointPathRunnable__FirstRunnable();
+        if jxp {
+            jcf_JcMultipassWaypointPathRunnable__FirstRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -568,6 +596,7 @@ jsv_JcMultipassWaypointPathRunnable__SecondRunnable: [1] JV;
 jsd_JcMultipassWaypointPathRunnable__SecondRunnable :: () {
 }
 jci_JcMultipassWaypointPathRunnable__SecondRunnable: bool;
+jcf_JcMultipassWaypointPathRunnable__SecondRunnable: bool;
 jdc_JcMultipassWaypointPathRunnable__SecondRunnable: *JDesc;
 jdesc_JcMultipassWaypointPathRunnable__SecondRunnable :: () -> *JDesc {
     if jdc_JcMultipassWaypointPathRunnable__SecondRunnable return jdc_JcMultipassWaypointPathRunnable__SecondRunnable;
@@ -595,12 +624,25 @@ jdisp_JcMultipassWaypointPathRunnable__SecondRunnable :: (s: s32, jthis: JV, a: 
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultipassWaypointPathRunnable__SecondRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcMultipassWaypointPathRunnable__SecondRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcARunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultipassWaypointPathRunnable__SecondRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipassWaypointPathRunnable__SecondRunnable {
+        jr_init_failed(jdesc_JcMultipassWaypointPathRunnable__SecondRunnable());
+        return JNULL;
+    }
     if !jci_JcMultipassWaypointPathRunnable__SecondRunnable {
         jci_JcMultipassWaypointPathRunnable__SecondRunnable = true;
-        jt1 = s_JcARunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultipassWaypointPathRunnable__SecondRunnable();
+        if jxp {
+            jcf_JcMultipassWaypointPathRunnable__SecondRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -642,6 +684,7 @@ jsv_JcMultipassWaypointPathRunnable__EndRunnable: [1] JV;
 jsd_JcMultipassWaypointPathRunnable__EndRunnable :: () {
 }
 jci_JcMultipassWaypointPathRunnable__EndRunnable: bool;
+jcf_JcMultipassWaypointPathRunnable__EndRunnable: bool;
 jdc_JcMultipassWaypointPathRunnable__EndRunnable: *JDesc;
 jdesc_JcMultipassWaypointPathRunnable__EndRunnable :: () -> *JDesc {
     if jdc_JcMultipassWaypointPathRunnable__EndRunnable return jdc_JcMultipassWaypointPathRunnable__EndRunnable;
@@ -669,12 +712,25 @@ jdisp_JcMultipassWaypointPathRunnable__EndRunnable :: (s: s32, jthis: JV, a: [] 
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultipassWaypointPathRunnable__EndRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcMultipassWaypointPathRunnable__EndRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcARunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultipassWaypointPathRunnable__EndRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipassWaypointPathRunnable__EndRunnable {
+        jr_init_failed(jdesc_JcMultipassWaypointPathRunnable__EndRunnable());
+        return JNULL;
+    }
     if !jci_JcMultipassWaypointPathRunnable__EndRunnable {
         jci_JcMultipassWaypointPathRunnable__EndRunnable = true;
-        jt1 = s_JcARunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultipassWaypointPathRunnable__EndRunnable();
+        if jxp {
+            jcf_JcMultipassWaypointPathRunnable__EndRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

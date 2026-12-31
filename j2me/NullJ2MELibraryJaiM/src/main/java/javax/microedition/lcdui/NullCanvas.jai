@@ -28,6 +28,7 @@ jsd_JcNullCanvas :: () {
     jsv_JcNullCanvas[0] = JNULL;
 }
 jci_JcNullCanvas: bool;
+jcf_JcNullCanvas: bool;
 jdc_JcNullCanvas: *JDesc;
 jdesc_JcNullCanvas :: () -> *JDesc {
     if jdc_JcNullCanvas return jdc_JcNullCanvas;
@@ -95,15 +96,28 @@ jdisp_JcNullCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcNullCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullCanvas_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullCanvas[X_JcNullCanvas_f_NULL__CANVAS] = jt1;
+    return JNULL;
+}
+s_JcNullCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullCanvas {
+        jr_init_failed(jdesc_JcNullCanvas());
+        return JNULL;
+    }
     if !jci_JcNullCanvas {
         jci_JcNullCanvas = true;
-        jt1 = s_JcCanvas_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullCanvas_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullCanvas[X_JcNullCanvas_f_NULL__CANVAS] = jt1;
+        jcb_JcNullCanvas();
+        if jxp {
+            jcf_JcNullCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -22,6 +22,7 @@ jsd_JcTouchMotionGestureFactory :: () {
     jsv_JcTouchMotionGestureFactory[0] = JNULL;
 }
 jci_JcTouchMotionGestureFactory: bool;
+jcf_JcTouchMotionGestureFactory: bool;
 jdc_JcTouchMotionGestureFactory: *JDesc;
 jdesc_JcTouchMotionGestureFactory :: () -> *JDesc {
     if jdc_JcTouchMotionGestureFactory return jdc_JcTouchMotionGestureFactory;
@@ -63,15 +64,28 @@ jdisp_JcTouchMotionGestureFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchMotionGestureFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTouchMotionGestureFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcTouchMotionGestureFactory[X_JcTouchMotionGestureFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcTouchMotionGestureFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchMotionGestureFactory {
+        jr_init_failed(jdesc_JcTouchMotionGestureFactory());
+        return JNULL;
+    }
     if !jci_JcTouchMotionGestureFactory {
         jci_JcTouchMotionGestureFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcTouchMotionGestureFactory[X_JcTouchMotionGestureFactory_f_instance] = jt2;
+        jcb_JcTouchMotionGestureFactory();
+        if jxp {
+            jcf_JcTouchMotionGestureFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

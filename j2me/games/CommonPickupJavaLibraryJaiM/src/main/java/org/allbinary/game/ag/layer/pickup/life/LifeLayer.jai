@@ -8,6 +8,7 @@ jsv_JcLifeLayer: [1] JV;
 jsd_JcLifeLayer :: () {
 }
 jci_JcLifeLayer: bool;
+jcf_JcLifeLayer: bool;
 jdc_JcLifeLayer: *JDesc;
 jdesc_JcLifeLayer :: () -> *JDesc {
     if jdc_JcLifeLayer return jdc_JcLifeLayer;
@@ -40,12 +41,25 @@ jdisp_JcLifeLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLifeLayer_m_jclinit_0 :: () -> JV {
+jcb_JcLifeLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLifeLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcLifeLayer {
+        jr_init_failed(jdesc_JcLifeLayer());
+        return JNULL;
+    }
     if !jci_JcLifeLayer {
         jci_JcLifeLayer = true;
-        jt1 = s_JcAllBinaryLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLifeLayer();
+        if jxp {
+            jcf_JcLifeLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

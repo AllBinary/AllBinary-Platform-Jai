@@ -7,6 +7,7 @@ jsv_JcLurchRotationAIFactory: [1] JV;
 jsd_JcLurchRotationAIFactory :: () {
 }
 jci_JcLurchRotationAIFactory: bool;
+jcf_JcLurchRotationAIFactory: bool;
 jdc_JcLurchRotationAIFactory: *JDesc;
 jdesc_JcLurchRotationAIFactory :: () -> *JDesc {
     if jdc_JcLurchRotationAIFactory return jdc_JcLurchRotationAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcLurchRotationAIFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLurchRotationAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcLurchRotationAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLurchRotationAIFactory {
+        jr_init_failed(jdesc_JcLurchRotationAIFactory());
+        return JNULL;
+    }
     if !jci_JcLurchRotationAIFactory {
         jci_JcLurchRotationAIFactory = true;
+        jcb_JcLurchRotationAIFactory();
+        if jxp {
+            jcf_JcLurchRotationAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

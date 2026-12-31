@@ -9,6 +9,7 @@ jsv_JcKeyInterface: [1] JV;
 jsd_JcKeyInterface :: () {
 }
 jci_JcKeyInterface: bool;
+jcf_JcKeyInterface: bool;
 jdc_JcKeyInterface: *JDesc;
 jdesc_JcKeyInterface :: () -> *JDesc {
     if jdc_JcKeyInterface return jdc_JcKeyInterface;
@@ -39,9 +40,22 @@ jdisp_JcKeyInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcKeyInterface :: () -> JV {
+    return JNULL;
+}
 s_JcKeyInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyInterface {
+        jr_init_failed(jdesc_JcKeyInterface());
+        return JNULL;
+    }
     if !jci_JcKeyInterface {
         jci_JcKeyInterface = true;
+        jcb_JcKeyInterface();
+        if jxp {
+            jcf_JcKeyInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -20,6 +20,7 @@ jsd_JcInApplicationPurchaseFactory :: () {
     jsv_JcInApplicationPurchaseFactory[0] = JNULL;
 }
 jci_JcInApplicationPurchaseFactory: bool;
+jcf_JcInApplicationPurchaseFactory: bool;
 jdc_JcInApplicationPurchaseFactory: *JDesc;
 jdesc_JcInApplicationPurchaseFactory :: () -> *JDesc {
     if jdc_JcInApplicationPurchaseFactory return jdc_JcInApplicationPurchaseFactory;
@@ -71,13 +72,26 @@ jdisp_JcInApplicationPurchaseFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInApplicationPurchaseFactory_m_jclinit_0 :: () -> JV {
+jcb_JcInApplicationPurchaseFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInApplicationPurchaseFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInApplicationPurchaseFactory[X_JcInApplicationPurchaseFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcInApplicationPurchaseFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInApplicationPurchaseFactory {
+        jr_init_failed(jdesc_JcInApplicationPurchaseFactory());
+        return JNULL;
+    }
     if !jci_JcInApplicationPurchaseFactory {
         jci_JcInApplicationPurchaseFactory = true;
-        jt1 = s_JcInApplicationPurchaseFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInApplicationPurchaseFactory[X_JcInApplicationPurchaseFactory_f_instance] = jt1;
+        jcb_JcInApplicationPurchaseFactory();
+        if jxp {
+            jcf_JcInApplicationPurchaseFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

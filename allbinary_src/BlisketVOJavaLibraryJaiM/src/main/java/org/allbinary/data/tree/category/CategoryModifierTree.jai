@@ -11,6 +11,7 @@ jsv_JcCategoryModifierTree: [1] JV;
 jsd_JcCategoryModifierTree :: () {
 }
 jci_JcCategoryModifierTree: bool;
+jcf_JcCategoryModifierTree: bool;
 jdc_JcCategoryModifierTree: *JDesc;
 jdesc_JcCategoryModifierTree :: () -> *JDesc {
     if jdc_JcCategoryModifierTree return jdc_JcCategoryModifierTree;
@@ -43,12 +44,25 @@ jdisp_JcCategoryModifierTree :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCategoryModifierTree_m_jclinit_0 :: () -> JV {
+jcb_JcCategoryModifierTree :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCategoryPrivateTree_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCategoryModifierTree_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryModifierTree {
+        jr_init_failed(jdesc_JcCategoryModifierTree());
+        return JNULL;
+    }
     if !jci_JcCategoryModifierTree {
         jci_JcCategoryModifierTree = true;
-        jt1 = s_JcCategoryPrivateTree_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCategoryModifierTree();
+        if jxp {
+            jcf_JcCategoryModifierTree = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -109,6 +123,8 @@ i_JcCategoryModifierTree_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jss_JcLogConfigTypes();
         if jxp break jty1;
@@ -221,6 +237,8 @@ i_JcCategoryModifierTree_m_jm__delete_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_send(v_l__parentCategoryInterface, Z_jm__isValid_0, JV.[]);
         if jxp break jty1;

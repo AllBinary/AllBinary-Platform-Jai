@@ -10,6 +10,7 @@ jsd_JcNullInputMappingEventListener :: () {
     jsv_JcNullInputMappingEventListener[0] = JNULL;
 }
 jci_JcNullInputMappingEventListener: bool;
+jcf_JcNullInputMappingEventListener: bool;
 jdc_JcNullInputMappingEventListener: *JDesc;
 jdesc_JcNullInputMappingEventListener :: () -> *JDesc {
     if jdc_JcNullInputMappingEventListener return jdc_JcNullInputMappingEventListener;
@@ -42,13 +43,26 @@ jdisp_JcNullInputMappingEventListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullInputMappingEventListener_m_jclinit_0 :: () -> JV {
+jcb_JcNullInputMappingEventListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullInputMappingEventListener_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullInputMappingEventListener[X_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER] = jt1;
+    return JNULL;
+}
+s_JcNullInputMappingEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullInputMappingEventListener {
+        jr_init_failed(jdesc_JcNullInputMappingEventListener());
+        return JNULL;
+    }
     if !jci_JcNullInputMappingEventListener {
         jci_JcNullInputMappingEventListener = true;
-        jt1 = s_JcNullInputMappingEventListener_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullInputMappingEventListener[X_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER] = jt1;
+        jcb_JcNullInputMappingEventListener();
+        if jxp {
+            jcf_JcNullInputMappingEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

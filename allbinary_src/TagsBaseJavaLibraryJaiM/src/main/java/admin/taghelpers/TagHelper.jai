@@ -7,6 +7,7 @@ jsv_JcTagHelper: [1] JV;
 jsd_JcTagHelper :: () {
 }
 jci_JcTagHelper: bool;
+jcf_JcTagHelper: bool;
 jdc_JcTagHelper: *JDesc;
 jdesc_JcTagHelper :: () -> *JDesc {
     if jdc_JcTagHelper return jdc_JcTagHelper;
@@ -36,9 +37,22 @@ jdisp_JcTagHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTagHelper :: () -> JV {
+    return JNULL;
+}
 s_JcTagHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcTagHelper {
+        jr_init_failed(jdesc_JcTagHelper());
+        return JNULL;
+    }
     if !jci_JcTagHelper {
         jci_JcTagHelper = true;
+        jcb_JcTagHelper();
+        if jxp {
+            jcf_JcTagHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

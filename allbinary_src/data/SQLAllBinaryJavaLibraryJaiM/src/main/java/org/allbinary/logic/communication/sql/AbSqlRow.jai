@@ -33,6 +33,7 @@ jsv_JcAbSqlRow: [1] JV;
 jsd_JcAbSqlRow :: () {
 }
 jci_JcAbSqlRow: bool;
+jcf_JcAbSqlRow: bool;
 jdc_JcAbSqlRow: *JDesc;
 jdesc_JcAbSqlRow :: () -> *JDesc {
     if jdc_JcAbSqlRow return jdc_JcAbSqlRow;
@@ -96,12 +97,25 @@ jdisp_JcAbSqlRow :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbSqlRow_m_jclinit_0 :: () -> JV {
+jcb_JcAbSqlRow :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlColumn_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbSqlRow_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbSqlRow {
+        jr_init_failed(jdesc_JcAbSqlRow());
+        return JNULL;
+    }
     if !jci_JcAbSqlRow {
         jci_JcAbSqlRow = true;
-        jt1 = s_JcAbSqlColumn_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbSqlRow();
+        if jxp {
+            jcf_JcAbSqlRow = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -159,6 +173,8 @@ i_JcAbSqlRow_m_jinit__JcAbSqlRow_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcAbSqlRow_m_jm__getValue_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__value: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcStringValidationUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__isEmpty_1, JV.[v_l__value]);
@@ -189,6 +205,8 @@ i_JcAbSqlRow_m_jm__updateWhere_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
     jb1: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__stringBuffer = jt1;
@@ -394,6 +412,8 @@ i_JcAbSqlRow_m_jm__updateWhere_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
     jb1: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__stringBuffer = jt1;
@@ -651,6 +671,8 @@ i_JcAbSqlRow_m_jm__deleteWhere_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__stringBuffer = jt1;
@@ -777,6 +799,8 @@ i_JcAbSqlRow_m_jm__deleteWhere_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8: JV;
     jb1: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__stringBuffer = jt1;

@@ -6,6 +6,7 @@ jsv_JcPermissionItemsTag: [1] JV;
 jsd_JcPermissionItemsTag :: () {
 }
 jci_JcPermissionItemsTag: bool;
+jcf_JcPermissionItemsTag: bool;
 jdc_JcPermissionItemsTag: *JDesc;
 jdesc_JcPermissionItemsTag :: () -> *JDesc {
     if jdc_JcPermissionItemsTag return jdc_JcPermissionItemsTag;
@@ -33,12 +34,25 @@ jdisp_JcPermissionItemsTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPermissionItemsTag_m_jclinit_0 :: () -> JV {
+jcb_JcPermissionItemsTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPermissionItemsTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcPermissionItemsTag {
+        jr_init_failed(jdesc_JcPermissionItemsTag());
+        return JNULL;
+    }
     if !jci_JcPermissionItemsTag {
         jci_JcPermissionItemsTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPermissionItemsTag();
+        if jxp {
+            jcf_JcPermissionItemsTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

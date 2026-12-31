@@ -7,18 +7,21 @@
 //@sel Z_jm__setWebappPath_1
 //@sel Z_jm__getTestHtmlPath_0
 //@sel Z_jm__getMainPath_0
+//@fld Q_f__lockObject
 //@fld Q_f__path
 //@fld Q_f__isWebappPathSet
 jsv_JcWebAppUrlGlobals: [1] JV;
 jsd_JcWebAppUrlGlobals :: () {
 }
 jci_JcWebAppUrlGlobals: bool;
+jcf_JcWebAppUrlGlobals: bool;
 jdc_JcWebAppUrlGlobals: *JDesc;
 jdesc_JcWebAppUrlGlobals :: () -> *JDesc {
     if jdc_JcWebAppUrlGlobals return jdc_JcWebAppUrlGlobals;
     d := jr_desc_new("JcWebAppUrlGlobals", "org.allbinary.globals", "class", jhas_JcWebAppUrlGlobals, jdisp_JcWebAppUrlGlobals, jnewi_JcWebAppUrlGlobals);
     jdc_JcWebAppUrlGlobals = d;
     jr_set_super(d, jdesc_JcUrlGlobalsInterface());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__path, JNULL);
     jr_add_slot(d, Q_f__isWebappPathSet, jB(false));
     jr_link(d);
@@ -52,12 +55,25 @@ jdisp_JcWebAppUrlGlobals :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWebAppUrlGlobals_m_jclinit_0 :: () -> JV {
+jcb_JcWebAppUrlGlobals :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUrlGlobalsInterface_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWebAppUrlGlobals_m_jclinit_0 :: () -> JV {
+    if jcf_JcWebAppUrlGlobals {
+        jr_init_failed(jdesc_JcWebAppUrlGlobals());
+        return JNULL;
+    }
     if !jci_JcWebAppUrlGlobals {
         jci_JcWebAppUrlGlobals = true;
-        jt1 = s_JcUrlGlobalsInterface_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWebAppUrlGlobals();
+        if jxp {
+            jcf_JcWebAppUrlGlobals = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -75,6 +91,10 @@ s_JcWebAppUrlGlobals_m_jnew_0 :: () -> JV {
 i_JcWebAppUrlGlobals_m_jinit__JcWebAppUrlGlobals_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JcUrlGlobalsInterface_m_jinit__JcUrlGlobalsInterface_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__isWebappPathSet, jB(false));
     if jxp return JNULL;
@@ -96,6 +116,9 @@ i_JcWebAppUrlGlobals_m_jm__getWebappPath_0 :: (jthis: JV) -> JV {
 }
 i_JcWebAppUrlGlobals_m_jm__setWebappPath_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__path: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     v_l__path = v_l__path;
     jr_setf(jthis, Q_f__isWebappPathSet, jB(true));
     if jxp return JNULL;

@@ -11,6 +11,7 @@ jsd_JcStaticPagesRequestHelperFactory :: () {
     jsv_JcStaticPagesRequestHelperFactory[1] = JNULL;
 }
 jci_JcStaticPagesRequestHelperFactory: bool;
+jcf_JcStaticPagesRequestHelperFactory: bool;
 jdc_JcStaticPagesRequestHelperFactory: *JDesc;
 jdesc_JcStaticPagesRequestHelperFactory :: () -> *JDesc {
     if jdc_JcStaticPagesRequestHelperFactory return jdc_JcStaticPagesRequestHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcStaticPagesRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStaticPagesRequestHelperFactory :: () -> JV {
+    jsv_JcStaticPagesRequestHelperFactory[X_JcStaticPagesRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.StaticPagesRequestHelper");
+    jsv_JcStaticPagesRequestHelperFactory[X_JcStaticPagesRequestHelperFactory_f_FACTORYNAME] = jr_s("StaticPagesRequestHelperFactory");
+    return JNULL;
+}
 s_JcStaticPagesRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStaticPagesRequestHelperFactory {
+        jr_init_failed(jdesc_JcStaticPagesRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcStaticPagesRequestHelperFactory {
         jci_JcStaticPagesRequestHelperFactory = true;
-        jsv_JcStaticPagesRequestHelperFactory[X_JcStaticPagesRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.StaticPagesRequestHelper");
-        jsv_JcStaticPagesRequestHelperFactory[X_JcStaticPagesRequestHelperFactory_f_FACTORYNAME] = jr_s("StaticPagesRequestHelperFactory");
+        jcb_JcStaticPagesRequestHelperFactory();
+        if jxp {
+            jcf_JcStaticPagesRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

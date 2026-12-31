@@ -8,6 +8,7 @@ jsv_JcNextUnremoveableProcessor: [1] JV;
 jsd_JcNextUnremoveableProcessor :: () {
 }
 jci_JcNextUnremoveableProcessor: bool;
+jcf_JcNextUnremoveableProcessor: bool;
 jdc_JcNextUnremoveableProcessor: *JDesc;
 jdesc_JcNextUnremoveableProcessor :: () -> *JDesc {
     if jdc_JcNextUnremoveableProcessor return jdc_JcNextUnremoveableProcessor;
@@ -35,12 +36,25 @@ jdisp_JcNextUnremoveableProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNextUnremoveableProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcNextUnremoveableProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNextUnremoveableProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcNextUnremoveableProcessor {
+        jr_init_failed(jdesc_JcNextUnremoveableProcessor());
+        return JNULL;
+    }
     if !jci_JcNextUnremoveableProcessor {
         jci_JcNextUnremoveableProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNextUnremoveableProcessor();
+        if jxp {
+            jcf_JcNextUnremoveableProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

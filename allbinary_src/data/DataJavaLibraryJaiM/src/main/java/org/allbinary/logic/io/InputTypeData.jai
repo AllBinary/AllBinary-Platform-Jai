@@ -9,6 +9,7 @@ jsd_JcInputTypeData :: () {
     jsv_JcInputTypeData[0] = JNULL;
 }
 jci_JcInputTypeData: bool;
+jcf_JcInputTypeData: bool;
 jdc_JcInputTypeData: *JDesc;
 jdesc_JcInputTypeData :: () -> *JDesc {
     if jdc_JcInputTypeData return jdc_JcInputTypeData;
@@ -37,13 +38,26 @@ jdisp_JcInputTypeData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputTypeData_m_jclinit_0 :: () -> JV {
+jcb_JcInputTypeData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInputTypeData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInputTypeData[X_JcInputTypeData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcInputTypeData_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputTypeData {
+        jr_init_failed(jdesc_JcInputTypeData());
+        return JNULL;
+    }
     if !jci_JcInputTypeData {
         jci_JcInputTypeData = true;
-        jt1 = s_JcInputTypeData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInputTypeData[X_JcInputTypeData_f_instance] = jt1;
+        jcb_JcInputTypeData();
+        if jxp {
+            jcf_JcInputTypeData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

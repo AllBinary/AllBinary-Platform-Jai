@@ -7,6 +7,7 @@ jsv_JcImageActionScriptOutputProcessor: [1] JV;
 jsd_JcImageActionScriptOutputProcessor :: () {
 }
 jci_JcImageActionScriptOutputProcessor: bool;
+jcf_JcImageActionScriptOutputProcessor: bool;
 jdc_JcImageActionScriptOutputProcessor: *JDesc;
 jdesc_JcImageActionScriptOutputProcessor :: () -> *JDesc {
     if jdc_JcImageActionScriptOutputProcessor return jdc_JcImageActionScriptOutputProcessor;
@@ -35,9 +36,22 @@ jdisp_JcImageActionScriptOutputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageActionScriptOutputProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcImageActionScriptOutputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageActionScriptOutputProcessor {
+        jr_init_failed(jdesc_JcImageActionScriptOutputProcessor());
+        return JNULL;
+    }
     if !jci_JcImageActionScriptOutputProcessor {
         jci_JcImageActionScriptOutputProcessor = true;
+        jcb_JcImageActionScriptOutputProcessor();
+        if jxp {
+            jcf_JcImageActionScriptOutputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

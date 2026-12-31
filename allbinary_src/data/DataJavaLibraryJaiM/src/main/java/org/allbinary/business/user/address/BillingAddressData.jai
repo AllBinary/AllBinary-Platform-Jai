@@ -40,6 +40,7 @@ jsd_JcBillingAddressData :: () {
     jsv_JcBillingAddressData[16] = JNULL;
 }
 jci_JcBillingAddressData: bool;
+jcf_JcBillingAddressData: bool;
 jdc_JcBillingAddressData: *JDesc;
 jdesc_JcBillingAddressData :: () -> *JDesc {
     if jdc_JcBillingAddressData return jdc_JcBillingAddressData;
@@ -67,26 +68,39 @@ jdisp_JcBillingAddressData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBillingAddressData :: () -> JV {
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_MAX] = jI(255);
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_MIN] = jI(0);
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_MULTIPLE] = jr_s("BILLINGADDRESSES");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_STATES] = jr_s("BILLINGADDRESS_STATES");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_SETTOSHIPPINGADDRESS] = jr_s("Set To Shipping Address");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_SELECT] = jr_s("Select Billing Address");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_SETTOSHIPPINGADDRESSNAME] = jr_s("SETTOSHIPPINGADDRESS");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_BILLINGADDRESSES] = jr_s("BILLINGADDRESSES");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_BILLINGADDRESS] = jr_s("BILLINGADDRESS");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_ID] = jr_s("BILLINGADDRESS_ID");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_ADDRESS] = jr_s("BILLINGADDRESS_ADDRESS");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_NAME] = jr_s("BILLINGADDRESS_NAME");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_STREET] = jr_s("BILLINGADDRESS_STREET");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_CITY] = jr_s("BILLINGADDRESS_CITY");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_STATE] = jr_s("BILLINGADDRESS_STATE");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_CODE] = jr_s("BILLINGADDRESS_CODE");
+    jsv_JcBillingAddressData[X_JcBillingAddressData_f_COUNTRY] = jr_s("BILLINGADDRESS_COUNTRY");
+    return JNULL;
+}
 s_JcBillingAddressData_m_jclinit_0 :: () -> JV {
+    if jcf_JcBillingAddressData {
+        jr_init_failed(jdesc_JcBillingAddressData());
+        return JNULL;
+    }
     if !jci_JcBillingAddressData {
         jci_JcBillingAddressData = true;
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_MAX] = jI(255);
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_MIN] = jI(0);
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_MULTIPLE] = jr_s("BILLINGADDRESSES");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_STATES] = jr_s("BILLINGADDRESS_STATES");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_SETTOSHIPPINGADDRESS] = jr_s("Set To Shipping Address");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_SELECT] = jr_s("Select Billing Address");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_SETTOSHIPPINGADDRESSNAME] = jr_s("SETTOSHIPPINGADDRESS");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_BILLINGADDRESSES] = jr_s("BILLINGADDRESSES");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_BILLINGADDRESS] = jr_s("BILLINGADDRESS");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_ID] = jr_s("BILLINGADDRESS_ID");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_ADDRESS] = jr_s("BILLINGADDRESS_ADDRESS");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_NAME] = jr_s("BILLINGADDRESS_NAME");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_STREET] = jr_s("BILLINGADDRESS_STREET");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_CITY] = jr_s("BILLINGADDRESS_CITY");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_STATE] = jr_s("BILLINGADDRESS_STATE");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_CODE] = jr_s("BILLINGADDRESS_CODE");
-        jsv_JcBillingAddressData[X_JcBillingAddressData_f_COUNTRY] = jr_s("BILLINGADDRESS_COUNTRY");
+        jcb_JcBillingAddressData();
+        if jxp {
+            jcf_JcBillingAddressData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

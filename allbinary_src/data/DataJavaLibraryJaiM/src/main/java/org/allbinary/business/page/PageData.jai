@@ -9,6 +9,7 @@ jsd_JcPageData :: () {
     jsv_JcPageData[0] = JNULL;
 }
 jci_JcPageData: bool;
+jcf_JcPageData: bool;
 jdc_JcPageData: *JDesc;
 jdesc_JcPageData :: () -> *JDesc {
     if jdc_JcPageData return jdc_JcPageData;
@@ -37,13 +38,26 @@ jdisp_JcPageData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPageData_m_jclinit_0 :: () -> JV {
+jcb_JcPageData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPageData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPageData[X_JcPageData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPageData_m_jclinit_0 :: () -> JV {
+    if jcf_JcPageData {
+        jr_init_failed(jdesc_JcPageData());
+        return JNULL;
+    }
     if !jci_JcPageData {
         jci_JcPageData = true;
-        jt1 = s_JcPageData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPageData[X_JcPageData_f_instance] = jt1;
+        jcb_JcPageData();
+        if jxp {
+            jcf_JcPageData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

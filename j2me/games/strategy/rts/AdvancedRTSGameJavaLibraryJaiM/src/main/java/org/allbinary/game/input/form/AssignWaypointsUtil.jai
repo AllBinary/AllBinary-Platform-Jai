@@ -11,6 +11,7 @@ jsd_JcAssignWaypointsUtil :: () {
     jsv_JcAssignWaypointsUtil[0] = JNULL;
 }
 jci_JcAssignWaypointsUtil: bool;
+jcf_JcAssignWaypointsUtil: bool;
 jdc_JcAssignWaypointsUtil: *JDesc;
 jdesc_JcAssignWaypointsUtil :: () -> *JDesc {
     if jdc_JcAssignWaypointsUtil return jdc_JcAssignWaypointsUtil;
@@ -42,13 +43,26 @@ jdisp_JcAssignWaypointsUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAssignWaypointsUtil_m_jclinit_0 :: () -> JV {
+jcb_JcAssignWaypointsUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAssignWaypointsUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAssignWaypointsUtil[X_JcAssignWaypointsUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAssignWaypointsUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAssignWaypointsUtil {
+        jr_init_failed(jdesc_JcAssignWaypointsUtil());
+        return JNULL;
+    }
     if !jci_JcAssignWaypointsUtil {
         jci_JcAssignWaypointsUtil = true;
-        jt1 = s_JcAssignWaypointsUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAssignWaypointsUtil[X_JcAssignWaypointsUtil_f_instance] = jt1;
+        jcb_JcAssignWaypointsUtil();
+        if jxp {
+            jcf_JcAssignWaypointsUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsv_JcMouseActionScriptInputInterface: [1] JV;
 jsd_JcMouseActionScriptInputInterface :: () {
 }
 jci_JcMouseActionScriptInputInterface: bool;
+jcf_JcMouseActionScriptInputInterface: bool;
 jdc_JcMouseActionScriptInputInterface: *JDesc;
 jdesc_JcMouseActionScriptInputInterface :: () -> *JDesc {
     if jdc_JcMouseActionScriptInputInterface return jdc_JcMouseActionScriptInputInterface;
@@ -43,9 +44,22 @@ jdisp_JcMouseActionScriptInputInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMouseActionScriptInputInterface :: () -> JV {
+    return JNULL;
+}
 s_JcMouseActionScriptInputInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcMouseActionScriptInputInterface {
+        jr_init_failed(jdesc_JcMouseActionScriptInputInterface());
+        return JNULL;
+    }
     if !jci_JcMouseActionScriptInputInterface {
         jci_JcMouseActionScriptInputInterface = true;
+        jcb_JcMouseActionScriptInputInterface();
+        if jxp {
+            jcf_JcMouseActionScriptInputInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

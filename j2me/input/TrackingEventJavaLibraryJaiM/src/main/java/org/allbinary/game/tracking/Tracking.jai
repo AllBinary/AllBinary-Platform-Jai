@@ -7,6 +7,7 @@ jsv_JcTracking: [1] JV;
 jsd_JcTracking :: () {
 }
 jci_JcTracking: bool;
+jcf_JcTracking: bool;
 jdc_JcTracking: *JDesc;
 jdesc_JcTracking :: () -> *JDesc {
     if jdc_JcTracking return jdc_JcTracking;
@@ -36,9 +37,22 @@ jdisp_JcTracking :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTracking :: () -> JV {
+    return JNULL;
+}
 s_JcTracking_m_jclinit_0 :: () -> JV {
+    if jcf_JcTracking {
+        jr_init_failed(jdesc_JcTracking());
+        return JNULL;
+    }
     if !jci_JcTracking {
         jci_JcTracking = true;
+        jcb_JcTracking();
+        if jxp {
+            jcf_JcTracking = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

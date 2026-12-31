@@ -92,6 +92,7 @@ jsv_JcUser: [1] JV;
 jsd_JcUser :: () {
 }
 jci_JcUser: bool;
+jcf_JcUser: bool;
 jdc_JcUser: *JDesc;
 jdesc_JcUser :: () -> *JDesc {
     if jdc_JcUser return jdc_JcUser;
@@ -268,9 +269,22 @@ jdisp_JcUser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUser :: () -> JV {
+    return JNULL;
+}
 s_JcUser_m_jclinit_0 :: () -> JV {
+    if jcf_JcUser {
+        jr_init_failed(jdesc_JcUser());
+        return JNULL;
+    }
     if !jci_JcUser {
         jci_JcUser = true;
+        jcb_JcUser();
+        if jxp {
+            jcf_JcUser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

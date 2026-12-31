@@ -7,6 +7,7 @@ jsv_JcRectangleResourceFactoryInterface: [1] JV;
 jsd_JcRectangleResourceFactoryInterface :: () {
 }
 jci_JcRectangleResourceFactoryInterface: bool;
+jcf_JcRectangleResourceFactoryInterface: bool;
 jdc_JcRectangleResourceFactoryInterface: *JDesc;
 jdesc_JcRectangleResourceFactoryInterface :: () -> *JDesc {
     if jdc_JcRectangleResourceFactoryInterface return jdc_JcRectangleResourceFactoryInterface;
@@ -33,9 +34,22 @@ jdisp_JcRectangleResourceFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRectangleResourceFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRectangleResourceFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRectangleResourceFactoryInterface {
+        jr_init_failed(jdesc_JcRectangleResourceFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcRectangleResourceFactoryInterface {
         jci_JcRectangleResourceFactoryInterface = true;
+        jcb_JcRectangleResourceFactoryInterface();
+        if jxp {
+            jcf_JcRectangleResourceFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

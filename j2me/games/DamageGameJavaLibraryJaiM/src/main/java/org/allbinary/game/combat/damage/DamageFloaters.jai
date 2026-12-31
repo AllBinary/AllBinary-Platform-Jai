@@ -9,6 +9,7 @@ jsd_JcDamageFloaters :: () {
     jsv_JcDamageFloaters[0] = JNULL;
 }
 jci_JcDamageFloaters: bool;
+jcf_JcDamageFloaters: bool;
 jdc_JcDamageFloaters: *JDesc;
 jdesc_JcDamageFloaters :: () -> *JDesc {
     if jdc_JcDamageFloaters return jdc_JcDamageFloaters;
@@ -38,15 +39,28 @@ jdisp_JcDamageFloaters :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDamageFloaters_m_jclinit_0 :: () -> JV {
+jcb_JcDamageFloaters :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcDamageFloaters_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDamageFloaters[X_JcDamageFloaters_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcDamageFloaters_m_jclinit_0 :: () -> JV {
+    if jcf_JcDamageFloaters {
+        jr_init_failed(jdesc_JcDamageFloaters());
+        return JNULL;
+    }
     if !jci_JcDamageFloaters {
         jci_JcDamageFloaters = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcDamageFloaters_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDamageFloaters[X_JcDamageFloaters_f_SINGLETON] = jt1;
+        jcb_JcDamageFloaters();
+        if jxp {
+            jcf_JcDamageFloaters = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

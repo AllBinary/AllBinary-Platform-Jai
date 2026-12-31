@@ -8,6 +8,7 @@ jsv_JcPreviewGeneratorStoreFrontContextView: [1] JV;
 jsd_JcPreviewGeneratorStoreFrontContextView :: () {
 }
 jci_JcPreviewGeneratorStoreFrontContextView: bool;
+jcf_JcPreviewGeneratorStoreFrontContextView: bool;
 jdc_JcPreviewGeneratorStoreFrontContextView: *JDesc;
 jdesc_JcPreviewGeneratorStoreFrontContextView :: () -> *JDesc {
     if jdc_JcPreviewGeneratorStoreFrontContextView return jdc_JcPreviewGeneratorStoreFrontContextView;
@@ -35,12 +36,25 @@ jdisp_JcPreviewGeneratorStoreFrontContextView :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
-s_JcPreviewGeneratorStoreFrontContextView_m_jclinit_0 :: () -> JV {
+jcb_JcPreviewGeneratorStoreFrontContextView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGeneratorStoreFrontContextView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPreviewGeneratorStoreFrontContextView_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreviewGeneratorStoreFrontContextView {
+        jr_init_failed(jdesc_JcPreviewGeneratorStoreFrontContextView());
+        return JNULL;
+    }
     if !jci_JcPreviewGeneratorStoreFrontContextView {
         jci_JcPreviewGeneratorStoreFrontContextView = true;
-        jt1 = s_JcGeneratorStoreFrontContextView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPreviewGeneratorStoreFrontContextView();
+        if jxp {
+            jcf_JcPreviewGeneratorStoreFrontContextView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

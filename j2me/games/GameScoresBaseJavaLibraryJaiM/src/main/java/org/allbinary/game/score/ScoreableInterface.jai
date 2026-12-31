@@ -8,6 +8,7 @@ jsv_JcScoreableInterface: [1] JV;
 jsd_JcScoreableInterface :: () {
 }
 jci_JcScoreableInterface: bool;
+jcf_JcScoreableInterface: bool;
 jdc_JcScoreableInterface: *JDesc;
 jdesc_JcScoreableInterface :: () -> *JDesc {
     if jdc_JcScoreableInterface return jdc_JcScoreableInterface;
@@ -36,9 +37,22 @@ jdisp_JcScoreableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcScoreableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcScoreableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcScoreableInterface {
+        jr_init_failed(jdesc_JcScoreableInterface());
+        return JNULL;
+    }
     if !jci_JcScoreableInterface {
         jci_JcScoreableInterface = true;
+        jcb_JcScoreableInterface();
+        if jxp {
+            jcf_JcScoreableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

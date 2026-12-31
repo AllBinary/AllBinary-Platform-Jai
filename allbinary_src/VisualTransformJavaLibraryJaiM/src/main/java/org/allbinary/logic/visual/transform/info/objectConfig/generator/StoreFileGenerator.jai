@@ -12,6 +12,7 @@ jsv_JcStoreFileGenerator: [1] JV;
 jsd_JcStoreFileGenerator :: () {
 }
 jci_JcStoreFileGenerator: bool;
+jcf_JcStoreFileGenerator: bool;
 jdc_JcStoreFileGenerator: *JDesc;
 jdesc_JcStoreFileGenerator :: () -> *JDesc {
     if jdc_JcStoreFileGenerator return jdc_JcStoreFileGenerator;
@@ -43,12 +44,25 @@ jdisp_JcStoreFileGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFileGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFileGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoObjectConfigGenerator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreFileGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFileGenerator {
+        jr_init_failed(jdesc_JcStoreFileGenerator());
+        return JNULL;
+    }
     if !jci_JcStoreFileGenerator {
         jci_JcStoreFileGenerator = true;
-        jt1 = s_JcTransformInfoObjectConfigGenerator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreFileGenerator();
+        if jxp {
+            jcf_JcStoreFileGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

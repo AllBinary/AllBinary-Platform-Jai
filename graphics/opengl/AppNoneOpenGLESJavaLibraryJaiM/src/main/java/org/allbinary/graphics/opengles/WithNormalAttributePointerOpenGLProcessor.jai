@@ -9,6 +9,7 @@ jsd_JcWithNormalAttributePointerOpenGLProcessor :: () {
     jsv_JcWithNormalAttributePointerOpenGLProcessor[0] = JNULL;
 }
 jci_JcWithNormalAttributePointerOpenGLProcessor: bool;
+jcf_JcWithNormalAttributePointerOpenGLProcessor: bool;
 jdc_JcWithNormalAttributePointerOpenGLProcessor: *JDesc;
 jdesc_JcWithNormalAttributePointerOpenGLProcessor :: () -> *JDesc {
     if jdc_JcWithNormalAttributePointerOpenGLProcessor return jdc_JcWithNormalAttributePointerOpenGLProcessor;
@@ -38,15 +39,28 @@ jdisp_JcWithNormalAttributePointerOpenGLProcessor :: (s: s32, jthis: JV, a: [] J
     }
     return jr_no_method(jthis, s);
 }
-s_JcWithNormalAttributePointerOpenGLProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcWithNormalAttributePointerOpenGLProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcObjectThreedOpenGLProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcWithNormalAttributePointerOpenGLProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWithNormalAttributePointerOpenGLProcessor[X_JcWithNormalAttributePointerOpenGLProcessor_f_instance] = jt1;
+    return JNULL;
+}
+s_JcWithNormalAttributePointerOpenGLProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcWithNormalAttributePointerOpenGLProcessor {
+        jr_init_failed(jdesc_JcWithNormalAttributePointerOpenGLProcessor());
+        return JNULL;
+    }
     if !jci_JcWithNormalAttributePointerOpenGLProcessor {
         jci_JcWithNormalAttributePointerOpenGLProcessor = true;
-        jt1 = s_JcObjectThreedOpenGLProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcWithNormalAttributePointerOpenGLProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWithNormalAttributePointerOpenGLProcessor[X_JcWithNormalAttributePointerOpenGLProcessor_f_instance] = jt1;
+        jcb_JcWithNormalAttributePointerOpenGLProcessor();
+        if jxp {
+            jcf_JcWithNormalAttributePointerOpenGLProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

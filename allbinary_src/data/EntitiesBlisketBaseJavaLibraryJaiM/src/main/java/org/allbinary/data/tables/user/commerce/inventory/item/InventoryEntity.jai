@@ -19,6 +19,7 @@ jsv_JcInventoryEntity: [1] JV;
 jsd_JcInventoryEntity :: () {
 }
 jci_JcInventoryEntity: bool;
+jcf_JcInventoryEntity: bool;
 jdc_JcInventoryEntity: *JDesc;
 jdesc_JcInventoryEntity :: () -> *JDesc {
     if jdc_JcInventoryEntity return jdc_JcInventoryEntity;
@@ -70,12 +71,25 @@ jdisp_JcInventoryEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventoryEntity_m_jclinit_0 :: () -> JV {
+jcb_JcInventoryEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInventoryEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryEntity {
+        jr_init_failed(jdesc_JcInventoryEntity());
+        return JNULL;
+    }
     if !jci_JcInventoryEntity {
         jci_JcInventoryEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInventoryEntity();
+        if jxp {
+            jcf_JcInventoryEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

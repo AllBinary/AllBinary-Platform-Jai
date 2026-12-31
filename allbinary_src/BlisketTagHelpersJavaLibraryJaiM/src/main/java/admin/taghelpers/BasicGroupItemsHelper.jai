@@ -12,6 +12,7 @@ jsv_JcBasicGroupItemsHelper: [1] JV;
 jsd_JcBasicGroupItemsHelper :: () {
 }
 jci_JcBasicGroupItemsHelper: bool;
+jcf_JcBasicGroupItemsHelper: bool;
 jdc_JcBasicGroupItemsHelper: *JDesc;
 jdesc_JcBasicGroupItemsHelper :: () -> *JDesc {
     if jdc_JcBasicGroupItemsHelper return jdc_JcBasicGroupItemsHelper;
@@ -46,12 +47,25 @@ jdisp_JcBasicGroupItemsHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicGroupItemsHelper_m_jclinit_0 :: () -> JV {
+jcb_JcBasicGroupItemsHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicGroupItemsHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGroupItemsHelper {
+        jr_init_failed(jdesc_JcBasicGroupItemsHelper());
+        return JNULL;
+    }
     if !jci_JcBasicGroupItemsHelper {
         jci_JcBasicGroupItemsHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicGroupItemsHelper();
+        if jxp {
+            jcf_JcBasicGroupItemsHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

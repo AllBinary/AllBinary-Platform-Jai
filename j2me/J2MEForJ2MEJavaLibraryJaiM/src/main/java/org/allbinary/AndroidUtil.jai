@@ -6,6 +6,7 @@ jsv_JcAndroidUtil: [1] JV;
 jsd_JcAndroidUtil :: () {
 }
 jci_JcAndroidUtil: bool;
+jcf_JcAndroidUtil: bool;
 jdc_JcAndroidUtil: *JDesc;
 jdesc_JcAndroidUtil :: () -> *JDesc {
     if jdc_JcAndroidUtil return jdc_JcAndroidUtil;
@@ -33,9 +34,22 @@ jdisp_JcAndroidUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidUtil :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidUtil {
+        jr_init_failed(jdesc_JcAndroidUtil());
+        return JNULL;
+    }
     if !jci_JcAndroidUtil {
         jci_JcAndroidUtil = true;
+        jcb_JcAndroidUtil();
+        if jxp {
+            jcf_JcAndroidUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

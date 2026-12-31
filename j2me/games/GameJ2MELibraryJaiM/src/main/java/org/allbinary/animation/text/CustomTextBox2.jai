@@ -6,6 +6,7 @@ jsv_JcCustomTextBox2: [1] JV;
 jsd_JcCustomTextBox2 :: () {
 }
 jci_JcCustomTextBox2: bool;
+jcf_JcCustomTextBox2: bool;
 jdc_JcCustomTextBox2: *JDesc;
 jdesc_JcCustomTextBox2 :: () -> *JDesc {
     if jdc_JcCustomTextBox2 return jdc_JcCustomTextBox2;
@@ -30,12 +31,25 @@ jdisp_JcCustomTextBox2 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomTextBox2_m_jclinit_0 :: () -> JV {
+jcb_JcCustomTextBox2 :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomTextBox_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomTextBox2_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomTextBox2 {
+        jr_init_failed(jdesc_JcCustomTextBox2());
+        return JNULL;
+    }
     if !jci_JcCustomTextBox2 {
         jci_JcCustomTextBox2 = true;
-        jt1 = s_JcCustomTextBox_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomTextBox2();
+        if jxp {
+            jcf_JcCustomTextBox2 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

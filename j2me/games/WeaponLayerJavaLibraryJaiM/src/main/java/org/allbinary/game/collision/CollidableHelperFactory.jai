@@ -6,6 +6,7 @@ jsv_JcCollidableHelperFactory: [1] JV;
 jsd_JcCollidableHelperFactory :: () {
 }
 jci_JcCollidableHelperFactory: bool;
+jcf_JcCollidableHelperFactory: bool;
 jdc_JcCollidableHelperFactory: *JDesc;
 jdesc_JcCollidableHelperFactory :: () -> *JDesc {
     if jdc_JcCollidableHelperFactory return jdc_JcCollidableHelperFactory;
@@ -33,9 +34,22 @@ jdisp_JcCollidableHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCollidableHelperFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCollidableHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableHelperFactory {
+        jr_init_failed(jdesc_JcCollidableHelperFactory());
+        return JNULL;
+    }
     if !jci_JcCollidableHelperFactory {
         jci_JcCollidableHelperFactory = true;
+        jcb_JcCollidableHelperFactory();
+        if jxp {
+            jcf_JcCollidableHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

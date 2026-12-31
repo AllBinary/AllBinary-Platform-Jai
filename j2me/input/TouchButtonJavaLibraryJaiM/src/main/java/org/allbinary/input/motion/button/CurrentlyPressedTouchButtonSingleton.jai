@@ -15,6 +15,7 @@ jsd_JcCurrentlyPressedTouchButtonSingleton :: () {
     jsv_JcCurrentlyPressedTouchButtonSingleton[0] = JNULL;
 }
 jci_JcCurrentlyPressedTouchButtonSingleton: bool;
+jcf_JcCurrentlyPressedTouchButtonSingleton: bool;
 jdc_JcCurrentlyPressedTouchButtonSingleton: *JDesc;
 jdesc_JcCurrentlyPressedTouchButtonSingleton :: () -> *JDesc {
     if jdc_JcCurrentlyPressedTouchButtonSingleton return jdc_JcCurrentlyPressedTouchButtonSingleton;
@@ -55,13 +56,26 @@ jdisp_JcCurrentlyPressedTouchButtonSingleton :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcCurrentlyPressedTouchButtonSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcCurrentlyPressedTouchButtonSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCurrentlyPressedTouchButtonSingleton_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCurrentlyPressedTouchButtonSingleton[X_JcCurrentlyPressedTouchButtonSingleton_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCurrentlyPressedTouchButtonSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcCurrentlyPressedTouchButtonSingleton {
+        jr_init_failed(jdesc_JcCurrentlyPressedTouchButtonSingleton());
+        return JNULL;
+    }
     if !jci_JcCurrentlyPressedTouchButtonSingleton {
         jci_JcCurrentlyPressedTouchButtonSingleton = true;
-        jt1 = s_JcCurrentlyPressedTouchButtonSingleton_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCurrentlyPressedTouchButtonSingleton[X_JcCurrentlyPressedTouchButtonSingleton_f_instance] = jt1;
+        jcb_JcCurrentlyPressedTouchButtonSingleton();
+        if jxp {
+            jcf_JcCurrentlyPressedTouchButtonSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcAllBinaryTextFieldItemHelper: [1] JV;
 jsd_JcAllBinaryTextFieldItemHelper :: () {
 }
 jci_JcAllBinaryTextFieldItemHelper: bool;
+jcf_JcAllBinaryTextFieldItemHelper: bool;
 jdc_JcAllBinaryTextFieldItemHelper: *JDesc;
 jdesc_JcAllBinaryTextFieldItemHelper :: () -> *JDesc {
     if jdc_JcAllBinaryTextFieldItemHelper return jdc_JcAllBinaryTextFieldItemHelper;
@@ -33,9 +34,22 @@ jdisp_JcAllBinaryTextFieldItemHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryTextFieldItemHelper :: () -> JV {
+    return JNULL;
+}
 s_JcAllBinaryTextFieldItemHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryTextFieldItemHelper {
+        jr_init_failed(jdesc_JcAllBinaryTextFieldItemHelper());
+        return JNULL;
+    }
     if !jci_JcAllBinaryTextFieldItemHelper {
         jci_JcAllBinaryTextFieldItemHelper = true;
+        jcb_JcAllBinaryTextFieldItemHelper();
+        if jxp {
+            jcf_JcAllBinaryTextFieldItemHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

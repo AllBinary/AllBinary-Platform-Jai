@@ -20,6 +20,7 @@ jsv_JcBasicPersitance: [1] JV;
 jsd_JcBasicPersitance :: () {
 }
 jci_JcBasicPersitance: bool;
+jcf_JcBasicPersitance: bool;
 jdc_JcBasicPersitance: *JDesc;
 jdesc_JcBasicPersitance :: () -> *JDesc {
     if jdc_JcBasicPersitance return jdc_JcBasicPersitance;
@@ -65,9 +66,22 @@ jdisp_JcBasicPersitance :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicPersitance :: () -> JV {
+    return JNULL;
+}
 s_JcBasicPersitance_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicPersitance {
+        jr_init_failed(jdesc_JcBasicPersitance());
+        return JNULL;
+    }
     if !jci_JcBasicPersitance {
         jci_JcBasicPersitance = true;
+        jcb_JcBasicPersitance();
+        if jxp {
+            jcf_JcBasicPersitance = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

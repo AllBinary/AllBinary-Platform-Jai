@@ -6,6 +6,7 @@ jsv_JcItemArraySingletonFactoryInterface: [1] JV;
 jsd_JcItemArraySingletonFactoryInterface :: () {
 }
 jci_JcItemArraySingletonFactoryInterface: bool;
+jcf_JcItemArraySingletonFactoryInterface: bool;
 jdc_JcItemArraySingletonFactoryInterface: *JDesc;
 jdesc_JcItemArraySingletonFactoryInterface :: () -> *JDesc {
     if jdc_JcItemArraySingletonFactoryInterface return jdc_JcItemArraySingletonFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcItemArraySingletonFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcItemArraySingletonFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcItemArraySingletonFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcItemArraySingletonFactoryInterface {
+        jr_init_failed(jdesc_JcItemArraySingletonFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcItemArraySingletonFactoryInterface {
         jci_JcItemArraySingletonFactoryInterface = true;
+        jcb_JcItemArraySingletonFactoryInterface();
+        if jxp {
+            jcf_JcItemArraySingletonFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

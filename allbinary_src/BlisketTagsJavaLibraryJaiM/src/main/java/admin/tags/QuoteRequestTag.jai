@@ -11,6 +11,7 @@ jsv_JcQuoteRequestTag: [1] JV;
 jsd_JcQuoteRequestTag :: () {
 }
 jci_JcQuoteRequestTag: bool;
+jcf_JcQuoteRequestTag: bool;
 jdc_JcQuoteRequestTag: *JDesc;
 jdesc_JcQuoteRequestTag :: () -> *JDesc {
     if jdc_JcQuoteRequestTag return jdc_JcQuoteRequestTag;
@@ -46,12 +47,25 @@ jdisp_JcQuoteRequestTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcQuoteRequestTag_m_jclinit_0 :: () -> JV {
+jcb_JcQuoteRequestTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcQuoteRequestTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcQuoteRequestTag {
+        jr_init_failed(jdesc_JcQuoteRequestTag());
+        return JNULL;
+    }
     if !jci_JcQuoteRequestTag {
         jci_JcQuoteRequestTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcQuoteRequestTag();
+        if jxp {
+            jcf_JcQuoteRequestTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -56,6 +56,7 @@ jsv_JcColorAtActionScriptConditionJPanel: [1] JV;
 jsd_JcColorAtActionScriptConditionJPanel :: () {
 }
 jci_JcColorAtActionScriptConditionJPanel: bool;
+jcf_JcColorAtActionScriptConditionJPanel: bool;
 jdc_JcColorAtActionScriptConditionJPanel: *JDesc;
 jdesc_JcColorAtActionScriptConditionJPanel :: () -> *JDesc {
     if jdc_JcColorAtActionScriptConditionJPanel return jdc_JcColorAtActionScriptConditionJPanel;
@@ -155,12 +156,25 @@ jdisp_JcColorAtActionScriptConditionJPanel :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorAtActionScriptConditionJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcColorAtActionScriptConditionJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcColorAtActionScriptConditionJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorAtActionScriptConditionJPanel {
+        jr_init_failed(jdesc_JcColorAtActionScriptConditionJPanel());
+        return JNULL;
+    }
     if !jci_JcColorAtActionScriptConditionJPanel {
         jci_JcColorAtActionScriptConditionJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcColorAtActionScriptConditionJPanel();
+        if jxp {
+            jcf_JcColorAtActionScriptConditionJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcStaticPagesEntityFactory :: () {
     jsv_JcStaticPagesEntityFactory[0] = JNULL;
 }
 jci_JcStaticPagesEntityFactory: bool;
+jcf_JcStaticPagesEntityFactory: bool;
 jdc_JcStaticPagesEntityFactory: *JDesc;
 jdesc_JcStaticPagesEntityFactory :: () -> *JDesc {
     if jdc_JcStaticPagesEntityFactory return jdc_JcStaticPagesEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcStaticPagesEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStaticPagesEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcStaticPagesEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStaticPagesEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStaticPagesEntityFactory[X_JcStaticPagesEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStaticPagesEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStaticPagesEntityFactory {
+        jr_init_failed(jdesc_JcStaticPagesEntityFactory());
+        return JNULL;
+    }
     if !jci_JcStaticPagesEntityFactory {
         jci_JcStaticPagesEntityFactory = true;
-        jt1 = s_JcStaticPagesEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStaticPagesEntityFactory[X_JcStaticPagesEntityFactory_f_instance] = jt1;
+        jcb_JcStaticPagesEntityFactory();
+        if jxp {
+            jcf_JcStaticPagesEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

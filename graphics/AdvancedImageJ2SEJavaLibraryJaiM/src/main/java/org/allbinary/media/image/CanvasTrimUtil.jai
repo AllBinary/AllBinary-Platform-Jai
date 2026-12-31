@@ -11,6 +11,7 @@ jsd_JcCanvasTrimUtil :: () {
     jsv_JcCanvasTrimUtil[0] = JNULL;
 }
 jci_JcCanvasTrimUtil: bool;
+jcf_JcCanvasTrimUtil: bool;
 jdc_JcCanvasTrimUtil: *JDesc;
 jdesc_JcCanvasTrimUtil :: () -> *JDesc {
     if jdc_JcCanvasTrimUtil return jdc_JcCanvasTrimUtil;
@@ -42,13 +43,26 @@ jdisp_JcCanvasTrimUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCanvasTrimUtil_m_jclinit_0 :: () -> JV {
+jcb_JcCanvasTrimUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCanvasTrimUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCanvasTrimUtil[X_JcCanvasTrimUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCanvasTrimUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcCanvasTrimUtil {
+        jr_init_failed(jdesc_JcCanvasTrimUtil());
+        return JNULL;
+    }
     if !jci_JcCanvasTrimUtil {
         jci_JcCanvasTrimUtil = true;
-        jt1 = s_JcCanvasTrimUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCanvasTrimUtil[X_JcCanvasTrimUtil_f_instance] = jt1;
+        jcb_JcCanvasTrimUtil();
+        if jxp {
+            jcf_JcCanvasTrimUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcBasketHelperFactory: [1] JV;
 jsd_JcBasketHelperFactory :: () {
 }
 jci_JcBasketHelperFactory: bool;
+jcf_JcBasketHelperFactory: bool;
 jdc_JcBasketHelperFactory: *JDesc;
 jdesc_JcBasketHelperFactory :: () -> *JDesc {
     if jdc_JcBasketHelperFactory return jdc_JcBasketHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcBasketHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasketHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasketHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasketHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasketHelperFactory {
+        jr_init_failed(jdesc_JcBasketHelperFactory());
+        return JNULL;
+    }
     if !jci_JcBasketHelperFactory {
         jci_JcBasketHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasketHelperFactory();
+        if jxp {
+            jcf_JcBasketHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

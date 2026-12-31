@@ -11,6 +11,7 @@ jsd_JcWorkFlowHelperFactory :: () {
     jsv_JcWorkFlowHelperFactory[1] = JNULL;
 }
 jci_JcWorkFlowHelperFactory: bool;
+jcf_JcWorkFlowHelperFactory: bool;
 jdc_JcWorkFlowHelperFactory: *JDesc;
 jdesc_JcWorkFlowHelperFactory :: () -> *JDesc {
     if jdc_JcWorkFlowHelperFactory return jdc_JcWorkFlowHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcWorkFlowHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWorkFlowHelperFactory :: () -> JV {
+    jsv_JcWorkFlowHelperFactory[X_JcWorkFlowHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.WorkFlowHelper");
+    jsv_JcWorkFlowHelperFactory[X_JcWorkFlowHelperFactory_f_FACTORYNAME] = jr_s("WorkFlowHelperFactory");
+    return JNULL;
+}
 s_JcWorkFlowHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowHelperFactory {
+        jr_init_failed(jdesc_JcWorkFlowHelperFactory());
+        return JNULL;
+    }
     if !jci_JcWorkFlowHelperFactory {
         jci_JcWorkFlowHelperFactory = true;
-        jsv_JcWorkFlowHelperFactory[X_JcWorkFlowHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.WorkFlowHelper");
-        jsv_JcWorkFlowHelperFactory[X_JcWorkFlowHelperFactory_f_FACTORYNAME] = jr_s("WorkFlowHelperFactory");
+        jcb_JcWorkFlowHelperFactory();
+        if jxp {
+            jcf_JcWorkFlowHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

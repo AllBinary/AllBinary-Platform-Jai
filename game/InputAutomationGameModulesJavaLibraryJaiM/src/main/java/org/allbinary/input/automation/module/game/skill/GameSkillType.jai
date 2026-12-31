@@ -21,6 +21,7 @@ jsd_JcGameSkillType :: () {
     jsv_JcGameSkillType[4] = JNULL;
 }
 jci_JcGameSkillType: bool;
+jcf_JcGameSkillType: bool;
 jdc_JcGameSkillType: *JDesc;
 jdesc_JcGameSkillType :: () -> *JDesc {
     if jdc_JcGameSkillType return jdc_JcGameSkillType;
@@ -53,25 +54,38 @@ jdisp_JcGameSkillType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameSkillType_m_jclinit_0 :: () -> JV {
+jcb_JcGameSkillType :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameSkillType_m_jnew_1(jr_s("Mana"));
+    if jxp return JNULL;
+    jsv_JcGameSkillType[X_JcGameSkillType_f_MANA] = jt1;
+    jt1 = s_JcGameSkillType_m_jnew_1(jr_s("Replenish"));
+    if jxp return JNULL;
+    jsv_JcGameSkillType[X_JcGameSkillType_f_REPLENISH] = jt1;
+    jt1 = s_JcGameSkillType_m_jnew_1(jr_s("Timed"));
+    if jxp return JNULL;
+    jsv_JcGameSkillType[X_JcGameSkillType_f_TIMED] = jt1;
+    jt1 = s_JcGameSkillType_m_jnew_1(jr_s("Attack"));
+    if jxp return JNULL;
+    jsv_JcGameSkillType[X_JcGameSkillType_f_ATTACK] = jt1;
+    jt1 = s_JcGameSkillType_m_jnew_1(jr_s("Transport"));
+    if jxp return JNULL;
+    jsv_JcGameSkillType[X_JcGameSkillType_f_TRANSPORT] = jt1;
+    return JNULL;
+}
+s_JcGameSkillType_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameSkillType {
+        jr_init_failed(jdesc_JcGameSkillType());
+        return JNULL;
+    }
     if !jci_JcGameSkillType {
         jci_JcGameSkillType = true;
-        jt1 = s_JcGameSkillType_m_jnew_1(jr_s("Mana"));
-        if jxp return JNULL;
-        jsv_JcGameSkillType[X_JcGameSkillType_f_MANA] = jt1;
-        jt1 = s_JcGameSkillType_m_jnew_1(jr_s("Replenish"));
-        if jxp return JNULL;
-        jsv_JcGameSkillType[X_JcGameSkillType_f_REPLENISH] = jt1;
-        jt1 = s_JcGameSkillType_m_jnew_1(jr_s("Timed"));
-        if jxp return JNULL;
-        jsv_JcGameSkillType[X_JcGameSkillType_f_TIMED] = jt1;
-        jt1 = s_JcGameSkillType_m_jnew_1(jr_s("Attack"));
-        if jxp return JNULL;
-        jsv_JcGameSkillType[X_JcGameSkillType_f_ATTACK] = jt1;
-        jt1 = s_JcGameSkillType_m_jnew_1(jr_s("Transport"));
-        if jxp return JNULL;
-        jsv_JcGameSkillType[X_JcGameSkillType_f_TRANSPORT] = jt1;
+        jcb_JcGameSkillType();
+        if jxp {
+            jcf_JcGameSkillType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

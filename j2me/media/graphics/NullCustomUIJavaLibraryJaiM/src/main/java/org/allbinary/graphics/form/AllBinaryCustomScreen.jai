@@ -6,6 +6,7 @@ jsv_JcAllBinaryCustomScreen: [1] JV;
 jsd_JcAllBinaryCustomScreen :: () {
 }
 jci_JcAllBinaryCustomScreen: bool;
+jcf_JcAllBinaryCustomScreen: bool;
 jdc_JcAllBinaryCustomScreen: *JDesc;
 jdesc_JcAllBinaryCustomScreen :: () -> *JDesc {
     if jdc_JcAllBinaryCustomScreen return jdc_JcAllBinaryCustomScreen;
@@ -33,12 +34,25 @@ jdisp_JcAllBinaryCustomScreen :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryCustomScreen_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryCustomScreen :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryCustomDisplayable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryCustomScreen_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryCustomScreen {
+        jr_init_failed(jdesc_JcAllBinaryCustomScreen());
+        return JNULL;
+    }
     if !jci_JcAllBinaryCustomScreen {
         jci_JcAllBinaryCustomScreen = true;
-        jt1 = s_JcAllBinaryCustomDisplayable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryCustomScreen();
+        if jxp {
+            jcf_JcAllBinaryCustomScreen = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcUsb: [1] JV;
 jsd_JcUsb :: () {
 }
 jci_JcUsb: bool;
+jcf_JcUsb: bool;
 jdc_JcUsb: *JDesc;
 jdesc_JcUsb :: () -> *JDesc {
     if jdc_JcUsb return jdc_JcUsb;
@@ -40,9 +41,22 @@ jdisp_JcUsb :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUsb :: () -> JV {
+    return JNULL;
+}
 s_JcUsb_m_jclinit_0 :: () -> JV {
+    if jcf_JcUsb {
+        jr_init_failed(jdesc_JcUsb());
+        return JNULL;
+    }
     if !jci_JcUsb {
         jci_JcUsb = true;
+        jcb_JcUsb();
+        if jxp {
+            jcf_JcUsb = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

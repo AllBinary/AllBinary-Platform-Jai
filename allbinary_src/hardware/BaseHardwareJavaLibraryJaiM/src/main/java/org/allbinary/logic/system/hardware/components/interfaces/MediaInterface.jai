@@ -5,6 +5,7 @@ jsv_JcMediaInterface: [1] JV;
 jsd_JcMediaInterface :: () {
 }
 jci_JcMediaInterface: bool;
+jcf_JcMediaInterface: bool;
 jdc_JcMediaInterface: *JDesc;
 jdesc_JcMediaInterface :: () -> *JDesc {
     if jdc_JcMediaInterface return jdc_JcMediaInterface;
@@ -23,9 +24,22 @@ jhas_JcMediaInterface :: (s: s32) -> bool {
 jdisp_JcMediaInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcMediaInterface :: () -> JV {
+    return JNULL;
+}
 s_JcMediaInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcMediaInterface {
+        jr_init_failed(jdesc_JcMediaInterface());
+        return JNULL;
+    }
     if !jci_JcMediaInterface {
         jci_JcMediaInterface = true;
+        jcb_JcMediaInterface();
+        if jxp {
+            jcf_JcMediaInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

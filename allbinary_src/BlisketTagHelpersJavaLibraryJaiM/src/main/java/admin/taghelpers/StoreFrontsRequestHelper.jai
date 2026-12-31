@@ -8,6 +8,7 @@
 //@sel Z_jm__install_0
 //@sel Z_jm__insert_0
 //@sel Z_jm__delete_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__abeClientInformation
 //@fld Q_f__pageContext
@@ -20,12 +21,14 @@ jsv_JcStoreFrontsRequestHelper: [1] JV;
 jsd_JcStoreFrontsRequestHelper :: () {
 }
 jci_JcStoreFrontsRequestHelper: bool;
+jcf_JcStoreFrontsRequestHelper: bool;
 jdc_JcStoreFrontsRequestHelper: *JDesc;
 jdesc_JcStoreFrontsRequestHelper :: () -> *JDesc {
     if jdc_JcStoreFrontsRequestHelper return jdc_JcStoreFrontsRequestHelper;
     d := jr_desc_new("JcStoreFrontsRequestHelper", "admin.taghelpers", "class", jhas_JcStoreFrontsRequestHelper, jdisp_JcStoreFrontsRequestHelper, jr_no_new_instance);
     jdc_JcStoreFrontsRequestHelper = d;
     jr_set_super(d, jdesc_JcModifyTable());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__abeClientInformation, JNULL);
     jr_add_slot(d, Q_f__pageContext, JNULL);
@@ -64,12 +67,25 @@ jdisp_JcStoreFrontsRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontsRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontsRequestHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifyTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreFrontsRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontsRequestHelper {
+        jr_init_failed(jdesc_JcStoreFrontsRequestHelper());
+        return JNULL;
+    }
     if !jci_JcStoreFrontsRequestHelper {
         jci_JcStoreFrontsRequestHelper = true;
-        jt1 = s_JcModifyTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreFrontsRequestHelper();
+        if jxp {
+            jcf_JcStoreFrontsRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -91,6 +107,10 @@ i_JcStoreFrontsRequestHelper_m_jinit__JcStoreFrontsRequestHelper_2 :: (jthis: JV
     v_l__pageContext: JV = a2;
     jt1: JV;
     jt1 = i_JcModifyTable_m_jinit__JcModifyTable_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -345,6 +365,8 @@ i_JcStoreFrontsRequestHelper_m_jm__install_0 :: (jthis: JV) -> JV {
     v_l__error: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = s_JcStringMaker_m_jnew_0();
         if jxp break jty1;
@@ -445,6 +467,8 @@ i_JcStoreFrontsRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
     v_l__error: JV;
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         v_l__success = jr_s("Added Successfully");
         jt1 = jr_getf(jthis, Q_f__modifyingStoreFrontInterface);

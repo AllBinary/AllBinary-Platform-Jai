@@ -10,6 +10,7 @@ jsv_JcBaseDropCellPositionGenerator: [1] JV;
 jsd_JcBaseDropCellPositionGenerator :: () {
 }
 jci_JcBaseDropCellPositionGenerator: bool;
+jcf_JcBaseDropCellPositionGenerator: bool;
 jdc_JcBaseDropCellPositionGenerator: *JDesc;
 jdesc_JcBaseDropCellPositionGenerator :: () -> *JDesc {
     if jdc_JcBaseDropCellPositionGenerator return jdc_JcBaseDropCellPositionGenerator;
@@ -46,9 +47,22 @@ jdisp_JcBaseDropCellPositionGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseDropCellPositionGenerator :: () -> JV {
+    return JNULL;
+}
 s_JcBaseDropCellPositionGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseDropCellPositionGenerator {
+        jr_init_failed(jdesc_JcBaseDropCellPositionGenerator());
+        return JNULL;
+    }
     if !jci_JcBaseDropCellPositionGenerator {
         jci_JcBaseDropCellPositionGenerator = true;
+        jcb_JcBaseDropCellPositionGenerator();
+        if jxp {
+            jcf_JcBaseDropCellPositionGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcViewWrapper: [1] JV;
 jsd_JcViewWrapper :: () {
 }
 jci_JcViewWrapper: bool;
+jcf_JcViewWrapper: bool;
 jdc_JcViewWrapper: *JDesc;
 jdesc_JcViewWrapper :: () -> *JDesc {
     if jdc_JcViewWrapper return jdc_JcViewWrapper;
@@ -38,12 +39,25 @@ jdisp_JcViewWrapper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcViewWrapper_m_jclinit_0 :: () -> JV {
+jcb_JcViewWrapper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseViewWrapper_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcViewWrapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewWrapper {
+        jr_init_failed(jdesc_JcViewWrapper());
+        return JNULL;
+    }
     if !jci_JcViewWrapper {
         jci_JcViewWrapper = true;
-        jt1 = s_JcBaseViewWrapper_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcViewWrapper();
+        if jxp {
+            jcf_JcViewWrapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

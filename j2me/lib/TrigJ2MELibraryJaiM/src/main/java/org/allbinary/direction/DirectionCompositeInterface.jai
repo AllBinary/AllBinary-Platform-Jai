@@ -6,6 +6,7 @@ jsv_JcDirectionCompositeInterface: [1] JV;
 jsd_JcDirectionCompositeInterface :: () {
 }
 jci_JcDirectionCompositeInterface: bool;
+jcf_JcDirectionCompositeInterface: bool;
 jdc_JcDirectionCompositeInterface: *JDesc;
 jdesc_JcDirectionCompositeInterface :: () -> *JDesc {
     if jdc_JcDirectionCompositeInterface return jdc_JcDirectionCompositeInterface;
@@ -30,9 +31,22 @@ jdisp_JcDirectionCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDirectionCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDirectionCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDirectionCompositeInterface {
+        jr_init_failed(jdesc_JcDirectionCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcDirectionCompositeInterface {
         jci_JcDirectionCompositeInterface = true;
+        jcb_JcDirectionCompositeInterface();
+        if jxp {
+            jcf_JcDirectionCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

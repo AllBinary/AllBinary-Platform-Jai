@@ -8,6 +8,7 @@ jsd_JcOpenGLESNullGraphicsFactory :: () {
     jsv_JcOpenGLESNullGraphicsFactory[0] = JNULL;
 }
 jci_JcOpenGLESNullGraphicsFactory: bool;
+jcf_JcOpenGLESNullGraphicsFactory: bool;
 jdc_JcOpenGLESNullGraphicsFactory: *JDesc;
 jdesc_JcOpenGLESNullGraphicsFactory :: () -> *JDesc {
     if jdc_JcOpenGLESNullGraphicsFactory return jdc_JcOpenGLESNullGraphicsFactory;
@@ -35,13 +36,26 @@ jdisp_JcOpenGLESNullGraphicsFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLESNullGraphicsFactory_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLESNullGraphicsFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLESGraphics_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLESNullGraphicsFactory[X_JcOpenGLESNullGraphicsFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLESNullGraphicsFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESNullGraphicsFactory {
+        jr_init_failed(jdesc_JcOpenGLESNullGraphicsFactory());
+        return JNULL;
+    }
     if !jci_JcOpenGLESNullGraphicsFactory {
         jci_JcOpenGLESNullGraphicsFactory = true;
-        jt1 = s_JcOpenGLESGraphics_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLESNullGraphicsFactory[X_JcOpenGLESNullGraphicsFactory_f_instance] = jt1;
+        jcb_JcOpenGLESNullGraphicsFactory();
+        if jxp {
+            jcf_JcOpenGLESNullGraphicsFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

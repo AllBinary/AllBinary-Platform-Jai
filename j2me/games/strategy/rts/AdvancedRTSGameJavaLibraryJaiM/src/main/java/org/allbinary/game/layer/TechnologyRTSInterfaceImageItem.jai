@@ -25,6 +25,7 @@ jsv_JcTechnologyRTSInterfaceImageItem: [1] JV;
 jsd_JcTechnologyRTSInterfaceImageItem :: () {
 }
 jci_JcTechnologyRTSInterfaceImageItem: bool;
+jcf_JcTechnologyRTSInterfaceImageItem: bool;
 jdc_JcTechnologyRTSInterfaceImageItem: *JDesc;
 jdesc_JcTechnologyRTSInterfaceImageItem :: () -> *JDesc {
     if jdc_JcTechnologyRTSInterfaceImageItem return jdc_JcTechnologyRTSInterfaceImageItem;
@@ -73,12 +74,25 @@ jdisp_JcTechnologyRTSInterfaceImageItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTechnologyRTSInterfaceImageItem_m_jclinit_0 :: () -> JV {
+jcb_JcTechnologyRTSInterfaceImageItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABCustomImageItem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTechnologyRTSInterfaceImageItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcTechnologyRTSInterfaceImageItem {
+        jr_init_failed(jdesc_JcTechnologyRTSInterfaceImageItem());
+        return JNULL;
+    }
     if !jci_JcTechnologyRTSInterfaceImageItem {
         jci_JcTechnologyRTSInterfaceImageItem = true;
-        jt1 = s_JcABCustomImageItem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTechnologyRTSInterfaceImageItem();
+        if jxp {
+            jcf_JcTechnologyRTSInterfaceImageItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

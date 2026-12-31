@@ -13,6 +13,7 @@ jsv_JcDestroyedEvent: [1] JV;
 jsd_JcDestroyedEvent :: () {
 }
 jci_JcDestroyedEvent: bool;
+jcf_JcDestroyedEvent: bool;
 jdc_JcDestroyedEvent: *JDesc;
 jdesc_JcDestroyedEvent :: () -> *JDesc {
     if jdc_JcDestroyedEvent return jdc_JcDestroyedEvent;
@@ -49,12 +50,25 @@ jdisp_JcDestroyedEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDestroyedEvent_m_jclinit_0 :: () -> JV {
+jcb_JcDestroyedEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDestroyedEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcDestroyedEvent {
+        jr_init_failed(jdesc_JcDestroyedEvent());
+        return JNULL;
+    }
     if !jci_JcDestroyedEvent {
         jci_JcDestroyedEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDestroyedEvent();
+        if jxp {
+            jcf_JcDestroyedEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

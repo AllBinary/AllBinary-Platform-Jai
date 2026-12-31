@@ -8,6 +8,7 @@ jsv_JcDynamicRaceTracksPathPrinter: [1] JV;
 jsd_JcDynamicRaceTracksPathPrinter :: () {
 }
 jci_JcDynamicRaceTracksPathPrinter: bool;
+jcf_JcDynamicRaceTracksPathPrinter: bool;
 jdc_JcDynamicRaceTracksPathPrinter: *JDesc;
 jdesc_JcDynamicRaceTracksPathPrinter :: () -> *JDesc {
     if jdc_JcDynamicRaceTracksPathPrinter return jdc_JcDynamicRaceTracksPathPrinter;
@@ -38,12 +39,25 @@ jdisp_JcDynamicRaceTracksPathPrinter :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDynamicRaceTracksPathPrinter_m_jclinit_0 :: () -> JV {
+jcb_JcDynamicRaceTracksPathPrinter :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRaceTracksPathPrinter_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDynamicRaceTracksPathPrinter_m_jclinit_0 :: () -> JV {
+    if jcf_JcDynamicRaceTracksPathPrinter {
+        jr_init_failed(jdesc_JcDynamicRaceTracksPathPrinter());
+        return JNULL;
+    }
     if !jci_JcDynamicRaceTracksPathPrinter {
         jci_JcDynamicRaceTracksPathPrinter = true;
-        jt1 = s_JcRaceTracksPathPrinter_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDynamicRaceTracksPathPrinter();
+        if jxp {
+            jcf_JcDynamicRaceTracksPathPrinter = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

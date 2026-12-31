@@ -68,6 +68,7 @@ jsv_JcStoreFrontInterface: [1] JV;
 jsd_JcStoreFrontInterface :: () {
 }
 jci_JcStoreFrontInterface: bool;
+jcf_JcStoreFrontInterface: bool;
 jdc_JcStoreFrontInterface: *JDesc;
 jdesc_JcStoreFrontInterface :: () -> *JDesc {
     if jdc_JcStoreFrontInterface return jdc_JcStoreFrontInterface;
@@ -217,9 +218,22 @@ jdisp_JcStoreFrontInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStoreFrontInterface :: () -> JV {
+    return JNULL;
+}
 s_JcStoreFrontInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontInterface {
+        jr_init_failed(jdesc_JcStoreFrontInterface());
+        return JNULL;
+    }
     if !jci_JcStoreFrontInterface {
         jci_JcStoreFrontInterface = true;
+        jcb_JcStoreFrontInterface();
+        if jxp {
+            jcf_JcStoreFrontInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

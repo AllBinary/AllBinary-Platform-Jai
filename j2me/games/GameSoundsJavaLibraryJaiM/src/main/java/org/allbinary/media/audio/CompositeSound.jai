@@ -7,6 +7,7 @@ jsv_JcCompositeSound: [1] JV;
 jsd_JcCompositeSound :: () {
 }
 jci_JcCompositeSound: bool;
+jcf_JcCompositeSound: bool;
 jdc_JcCompositeSound: *JDesc;
 jdesc_JcCompositeSound :: () -> *JDesc {
     if jdc_JcCompositeSound return jdc_JcCompositeSound;
@@ -33,12 +34,25 @@ jdisp_JcCompositeSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompositeSound_m_jclinit_0 :: () -> JV {
+jcb_JcCompositeSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSound_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCompositeSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompositeSound {
+        jr_init_failed(jdesc_JcCompositeSound());
+        return JNULL;
+    }
     if !jci_JcCompositeSound {
         jci_JcCompositeSound = true;
-        jt1 = s_JcSound_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCompositeSound();
+        if jxp {
+            jcf_JcCompositeSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

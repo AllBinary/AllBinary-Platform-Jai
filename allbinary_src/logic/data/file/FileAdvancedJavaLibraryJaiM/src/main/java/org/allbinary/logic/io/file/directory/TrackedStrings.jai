@@ -19,6 +19,7 @@ jsd_JcTrackedStrings :: () {
     jsv_JcTrackedStrings[0] = JNULL;
 }
 jci_JcTrackedStrings: bool;
+jcf_JcTrackedStrings: bool;
 jdc_JcTrackedStrings: *JDesc;
 jdesc_JcTrackedStrings :: () -> *JDesc {
     if jdc_JcTrackedStrings return jdc_JcTrackedStrings;
@@ -57,13 +58,26 @@ jdisp_JcTrackedStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTrackedStrings_m_jclinit_0 :: () -> JV {
+jcb_JcTrackedStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTrackedStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTrackedStrings[X_JcTrackedStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTrackedStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcTrackedStrings {
+        jr_init_failed(jdesc_JcTrackedStrings());
+        return JNULL;
+    }
     if !jci_JcTrackedStrings {
         jci_JcTrackedStrings = true;
-        jt1 = s_JcTrackedStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTrackedStrings[X_JcTrackedStrings_f_instance] = jt1;
+        jcb_JcTrackedStrings();
+        if jxp {
+            jcf_JcTrackedStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

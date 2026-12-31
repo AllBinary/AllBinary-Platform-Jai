@@ -8,6 +8,7 @@ jsd_JcGenericProfileActionScriptConditionData :: () {
     jsv_JcGenericProfileActionScriptConditionData[0] = JNULL;
 }
 jci_JcGenericProfileActionScriptConditionData: bool;
+jcf_JcGenericProfileActionScriptConditionData: bool;
 jdc_JcGenericProfileActionScriptConditionData: *JDesc;
 jdesc_JcGenericProfileActionScriptConditionData :: () -> *JDesc {
     if jdc_JcGenericProfileActionScriptConditionData return jdc_JcGenericProfileActionScriptConditionData;
@@ -35,10 +36,23 @@ jdisp_JcGenericProfileActionScriptConditionData :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericProfileActionScriptConditionData :: () -> JV {
+    jsv_JcGenericProfileActionScriptConditionData[X_JcGenericProfileActionScriptConditionData_f_NAME] = jr_s("GENERIC_CONFIGURATION_PROFILE_ACTION_IF_NAME");
+    return JNULL;
+}
 s_JcGenericProfileActionScriptConditionData_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfileActionScriptConditionData {
+        jr_init_failed(jdesc_JcGenericProfileActionScriptConditionData());
+        return JNULL;
+    }
     if !jci_JcGenericProfileActionScriptConditionData {
         jci_JcGenericProfileActionScriptConditionData = true;
-        jsv_JcGenericProfileActionScriptConditionData[X_JcGenericProfileActionScriptConditionData_f_NAME] = jr_s("GENERIC_CONFIGURATION_PROFILE_ACTION_IF_NAME");
+        jcb_JcGenericProfileActionScriptConditionData();
+        if jxp {
+            jcf_JcGenericProfileActionScriptConditionData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

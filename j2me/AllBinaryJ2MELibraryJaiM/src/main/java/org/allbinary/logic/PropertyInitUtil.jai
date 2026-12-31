@@ -8,6 +8,7 @@ jsd_JcPropertyInitUtil :: () {
     jsv_JcPropertyInitUtil[0] = JNULL;
 }
 jci_JcPropertyInitUtil: bool;
+jcf_JcPropertyInitUtil: bool;
 jdc_JcPropertyInitUtil: *JDesc;
 jdesc_JcPropertyInitUtil :: () -> *JDesc {
     if jdc_JcPropertyInitUtil return jdc_JcPropertyInitUtil;
@@ -35,13 +36,26 @@ jdisp_JcPropertyInitUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPropertyInitUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPropertyInitUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPropertyInitUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPropertyInitUtil[X_JcPropertyInitUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPropertyInitUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPropertyInitUtil {
+        jr_init_failed(jdesc_JcPropertyInitUtil());
+        return JNULL;
+    }
     if !jci_JcPropertyInitUtil {
         jci_JcPropertyInitUtil = true;
-        jt1 = s_JcPropertyInitUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPropertyInitUtil[X_JcPropertyInitUtil_f_instance] = jt1;
+        jcb_JcPropertyInitUtil();
+        if jxp {
+            jcf_JcPropertyInitUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

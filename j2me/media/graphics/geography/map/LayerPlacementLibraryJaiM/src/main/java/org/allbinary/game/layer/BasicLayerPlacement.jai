@@ -13,6 +13,7 @@ jsv_JcBasicLayerPlacement: [1] JV;
 jsd_JcBasicLayerPlacement :: () {
 }
 jci_JcBasicLayerPlacement: bool;
+jcf_JcBasicLayerPlacement: bool;
 jdc_JcBasicLayerPlacement: *JDesc;
 jdesc_JcBasicLayerPlacement :: () -> *JDesc {
     if jdc_JcBasicLayerPlacement return jdc_JcBasicLayerPlacement;
@@ -48,9 +49,22 @@ jdisp_JcBasicLayerPlacement :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicLayerPlacement :: () -> JV {
+    return JNULL;
+}
 s_JcBasicLayerPlacement_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicLayerPlacement {
+        jr_init_failed(jdesc_JcBasicLayerPlacement());
+        return JNULL;
+    }
     if !jci_JcBasicLayerPlacement {
         jci_JcBasicLayerPlacement = true;
+        jcb_JcBasicLayerPlacement();
+        if jxp {
+            jcf_JcBasicLayerPlacement = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

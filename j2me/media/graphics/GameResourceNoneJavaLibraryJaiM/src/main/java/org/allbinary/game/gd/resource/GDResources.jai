@@ -10,6 +10,7 @@ jsd_JcGDResources :: () {
     jsv_JcGDResources[0] = JNULL;
 }
 jci_JcGDResources: bool;
+jcf_JcGDResources: bool;
 jdc_JcGDResources: *JDesc;
 jdesc_JcGDResources :: () -> *JDesc {
     if jdc_JcGDResources return jdc_JcGDResources;
@@ -39,13 +40,26 @@ jdisp_JcGDResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGDResources_m_jclinit_0 :: () -> JV {
+jcb_JcGDResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGDResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGDResources[X_JcGDResources_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGDResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcGDResources {
+        jr_init_failed(jdesc_JcGDResources());
+        return JNULL;
+    }
     if !jci_JcGDResources {
         jci_JcGDResources = true;
-        jt1 = s_JcGDResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGDResources[X_JcGDResources_f_instance] = jt1;
+        jcb_JcGDResources();
+        if jxp {
+            jcf_JcGDResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

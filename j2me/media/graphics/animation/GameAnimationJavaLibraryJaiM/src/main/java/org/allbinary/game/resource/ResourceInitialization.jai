@@ -6,6 +6,7 @@ jsv_JcResourceInitialization: [1] JV;
 jsd_JcResourceInitialization :: () {
 }
 jci_JcResourceInitialization: bool;
+jcf_JcResourceInitialization: bool;
 jdc_JcResourceInitialization: *JDesc;
 jdesc_JcResourceInitialization :: () -> *JDesc {
     if jdc_JcResourceInitialization return jdc_JcResourceInitialization;
@@ -33,12 +34,25 @@ jdisp_JcResourceInitialization :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcResourceInitialization_m_jclinit_0 :: () -> JV {
+jcb_JcResourceInitialization :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInit_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcResourceInitialization_m_jclinit_0 :: () -> JV {
+    if jcf_JcResourceInitialization {
+        jr_init_failed(jdesc_JcResourceInitialization());
+        return JNULL;
+    }
     if !jci_JcResourceInitialization {
         jci_JcResourceInitialization = true;
-        jt1 = s_JcInit_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcResourceInitialization();
+        if jxp {
+            jcf_JcResourceInitialization = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

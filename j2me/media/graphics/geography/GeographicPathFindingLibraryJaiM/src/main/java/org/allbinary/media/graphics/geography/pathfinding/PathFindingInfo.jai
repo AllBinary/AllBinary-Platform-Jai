@@ -19,6 +19,7 @@ jsd_JcPathFindingInfo :: () {
     jsv_JcPathFindingInfo[0] = JNULL;
 }
 jci_JcPathFindingInfo: bool;
+jcf_JcPathFindingInfo: bool;
 jdc_JcPathFindingInfo: *JDesc;
 jdesc_JcPathFindingInfo :: () -> *JDesc {
     if jdc_JcPathFindingInfo return jdc_JcPathFindingInfo;
@@ -62,24 +63,37 @@ jdisp_JcPathFindingInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPathFindingInfo_m_jclinit_0 :: () -> JV {
+jcb_JcPathFindingInfo :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jss_JcPathFindingNodeCostInfoFactoryBase();
+    if jxp return JNULL;
+    jt1 = jsv_JcPathFindingNodeCostInfoFactoryBase[X_JcPathFindingNodeCostInfoFactoryBase_f_NULL__PATH__FINDING__NODE__COST__INFO__FACTORY__BASE];
+    jt2 = s_JcBasicArrayListUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt3 = jr_send(jt2, Z_jm__getImmutableInstance_0, JV.[]);
+    if jxp return JNULL;
+    jt4 = s_JcBasicArrayListUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt5 = jr_send(jt4, Z_jm__getImmutableInstance_0, JV.[]);
+    if jxp return JNULL;
+    jt6 = s_JcPathFindingInfo_m_jnew_3(jt1, jt3, jt5);
+    if jxp return JNULL;
+    jsv_JcPathFindingInfo[X_JcPathFindingInfo_f_NULL__PATH__FINDING__INFO] = jt6;
+    return JNULL;
+}
+s_JcPathFindingInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathFindingInfo {
+        jr_init_failed(jdesc_JcPathFindingInfo());
+        return JNULL;
+    }
     if !jci_JcPathFindingInfo {
         jci_JcPathFindingInfo = true;
-        jss_JcPathFindingNodeCostInfoFactoryBase();
-        if jxp return JNULL;
-        jt1 = jsv_JcPathFindingNodeCostInfoFactoryBase[X_JcPathFindingNodeCostInfoFactoryBase_f_NULL__PATH__FINDING__NODE__COST__INFO__FACTORY__BASE];
-        jt2 = s_JcBasicArrayListUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt3 = jr_send(jt2, Z_jm__getImmutableInstance_0, JV.[]);
-        if jxp return JNULL;
-        jt4 = s_JcBasicArrayListUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt5 = jr_send(jt4, Z_jm__getImmutableInstance_0, JV.[]);
-        if jxp return JNULL;
-        jt6 = s_JcPathFindingInfo_m_jnew_3(jt1, jt3, jt5);
-        if jxp return JNULL;
-        jsv_JcPathFindingInfo[X_JcPathFindingInfo_f_NULL__PATH__FINDING__INFO] = jt6;
+        jcb_JcPathFindingInfo();
+        if jxp {
+            jcf_JcPathFindingInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

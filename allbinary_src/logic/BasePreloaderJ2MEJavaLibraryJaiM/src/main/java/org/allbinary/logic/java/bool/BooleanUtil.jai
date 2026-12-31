@@ -12,6 +12,7 @@ jsd_JcBooleanUtil :: () {
     jsv_JcBooleanUtil[0] = JNULL;
 }
 jci_JcBooleanUtil: bool;
+jcf_JcBooleanUtil: bool;
 jdc_JcBooleanUtil: *JDesc;
 jdesc_JcBooleanUtil :: () -> *JDesc {
     if jdc_JcBooleanUtil return jdc_JcBooleanUtil;
@@ -46,13 +47,26 @@ jdisp_JcBooleanUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBooleanUtil_m_jclinit_0 :: () -> JV {
+jcb_JcBooleanUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBooleanUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBooleanUtil[X_JcBooleanUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBooleanUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcBooleanUtil {
+        jr_init_failed(jdesc_JcBooleanUtil());
+        return JNULL;
+    }
     if !jci_JcBooleanUtil {
         jci_JcBooleanUtil = true;
-        jt1 = s_JcBooleanUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBooleanUtil[X_JcBooleanUtil_f_instance] = jt1;
+        jcb_JcBooleanUtil();
+        if jxp {
+            jcf_JcBooleanUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

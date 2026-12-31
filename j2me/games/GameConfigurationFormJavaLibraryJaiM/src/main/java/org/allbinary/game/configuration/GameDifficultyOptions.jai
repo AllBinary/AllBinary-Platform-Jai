@@ -18,6 +18,7 @@ jsv_JcGameDifficultyOptions: [1] JV;
 jsd_JcGameDifficultyOptions :: () {
 }
 jci_JcGameDifficultyOptions: bool;
+jcf_JcGameDifficultyOptions: bool;
 jdc_JcGameDifficultyOptions: *JDesc;
 jdesc_JcGameDifficultyOptions :: () -> *JDesc {
     if jdc_JcGameDifficultyOptions return jdc_JcGameDifficultyOptions;
@@ -64,12 +65,25 @@ jdisp_JcGameDifficultyOptions :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameDifficultyOptions_m_jclinit_0 :: () -> JV {
+jcb_JcGameDifficultyOptions :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommandForm_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameDifficultyOptions_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameDifficultyOptions {
+        jr_init_failed(jdesc_JcGameDifficultyOptions());
+        return JNULL;
+    }
     if !jci_JcGameDifficultyOptions {
         jci_JcGameDifficultyOptions = true;
-        jt1 = s_JcCommandForm_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameDifficultyOptions();
+        if jxp {
+            jcf_JcGameDifficultyOptions = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcInputAutomationModuleOSGIServiceVisitor: [1] JV;
 jsd_JcInputAutomationModuleOSGIServiceVisitor :: () {
 }
 jci_JcInputAutomationModuleOSGIServiceVisitor: bool;
+jcf_JcInputAutomationModuleOSGIServiceVisitor: bool;
 jdc_JcInputAutomationModuleOSGIServiceVisitor: *JDesc;
 jdesc_JcInputAutomationModuleOSGIServiceVisitor :: () -> *JDesc {
     if jdc_JcInputAutomationModuleOSGIServiceVisitor return jdc_JcInputAutomationModuleOSGIServiceVisitor;
@@ -47,9 +48,22 @@ jdisp_JcInputAutomationModuleOSGIServiceVisitor :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationModuleOSGIServiceVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcInputAutomationModuleOSGIServiceVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationModuleOSGIServiceVisitor {
+        jr_init_failed(jdesc_JcInputAutomationModuleOSGIServiceVisitor());
+        return JNULL;
+    }
     if !jci_JcInputAutomationModuleOSGIServiceVisitor {
         jci_JcInputAutomationModuleOSGIServiceVisitor = true;
+        jcb_JcInputAutomationModuleOSGIServiceVisitor();
+        if jxp {
+            jcf_JcInputAutomationModuleOSGIServiceVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

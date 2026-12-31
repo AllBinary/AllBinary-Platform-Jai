@@ -7,6 +7,7 @@ jsv_JcFallingPickupLayerFactory: [1] JV;
 jsd_JcFallingPickupLayerFactory :: () {
 }
 jci_JcFallingPickupLayerFactory: bool;
+jcf_JcFallingPickupLayerFactory: bool;
 jdc_JcFallingPickupLayerFactory: *JDesc;
 jdesc_JcFallingPickupLayerFactory :: () -> *JDesc {
     if jdc_JcFallingPickupLayerFactory return jdc_JcFallingPickupLayerFactory;
@@ -37,9 +38,22 @@ jdisp_JcFallingPickupLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFallingPickupLayerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcFallingPickupLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcFallingPickupLayerFactory {
+        jr_init_failed(jdesc_JcFallingPickupLayerFactory());
+        return JNULL;
+    }
     if !jci_JcFallingPickupLayerFactory {
         jci_JcFallingPickupLayerFactory = true;
+        jcb_JcFallingPickupLayerFactory();
+        if jxp {
+            jcf_JcFallingPickupLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

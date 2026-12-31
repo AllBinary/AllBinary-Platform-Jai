@@ -20,6 +20,7 @@ jsv_JcDamageTechnology: [1] JV;
 jsd_JcDamageTechnology :: () {
 }
 jci_JcDamageTechnology: bool;
+jcf_JcDamageTechnology: bool;
 jdc_JcDamageTechnology: *JDesc;
 jdesc_JcDamageTechnology :: () -> *JDesc {
     if jdc_JcDamageTechnology return jdc_JcDamageTechnology;
@@ -71,9 +72,22 @@ jdisp_JcDamageTechnology :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDamageTechnology :: () -> JV {
+    return JNULL;
+}
 s_JcDamageTechnology_m_jclinit_0 :: () -> JV {
+    if jcf_JcDamageTechnology {
+        jr_init_failed(jdesc_JcDamageTechnology());
+        return JNULL;
+    }
     if !jci_JcDamageTechnology {
         jci_JcDamageTechnology = true;
+        jcb_JcDamageTechnology();
+        if jxp {
+            jcf_JcDamageTechnology = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

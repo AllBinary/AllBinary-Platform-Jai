@@ -5,6 +5,7 @@ jsv_JcEthernetInterface: [1] JV;
 jsd_JcEthernetInterface :: () {
 }
 jci_JcEthernetInterface: bool;
+jcf_JcEthernetInterface: bool;
 jdc_JcEthernetInterface: *JDesc;
 jdesc_JcEthernetInterface :: () -> *JDesc {
     if jdc_JcEthernetInterface return jdc_JcEthernetInterface;
@@ -23,9 +24,22 @@ jhas_JcEthernetInterface :: (s: s32) -> bool {
 jdisp_JcEthernetInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcEthernetInterface :: () -> JV {
+    return JNULL;
+}
 s_JcEthernetInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcEthernetInterface {
+        jr_init_failed(jdesc_JcEthernetInterface());
+        return JNULL;
+    }
     if !jci_JcEthernetInterface {
         jci_JcEthernetInterface = true;
+        jcb_JcEthernetInterface();
+        if jxp {
+            jcf_JcEthernetInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

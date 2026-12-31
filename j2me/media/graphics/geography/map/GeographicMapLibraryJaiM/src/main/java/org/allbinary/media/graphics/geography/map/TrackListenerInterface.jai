@@ -6,6 +6,7 @@ jsv_JcTrackListenerInterface: [1] JV;
 jsd_JcTrackListenerInterface :: () {
 }
 jci_JcTrackListenerInterface: bool;
+jcf_JcTrackListenerInterface: bool;
 jdc_JcTrackListenerInterface: *JDesc;
 jdesc_JcTrackListenerInterface :: () -> *JDesc {
     if jdc_JcTrackListenerInterface return jdc_JcTrackListenerInterface;
@@ -30,9 +31,22 @@ jdisp_JcTrackListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTrackListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTrackListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTrackListenerInterface {
+        jr_init_failed(jdesc_JcTrackListenerInterface());
+        return JNULL;
+    }
     if !jci_JcTrackListenerInterface {
         jci_JcTrackListenerInterface = true;
+        jcb_JcTrackListenerInterface();
+        if jxp {
+            jcf_JcTrackListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

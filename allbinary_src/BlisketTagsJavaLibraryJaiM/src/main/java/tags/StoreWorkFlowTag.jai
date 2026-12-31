@@ -12,6 +12,7 @@ jsv_JcStoreWorkFlowTag: [1] JV;
 jsd_JcStoreWorkFlowTag :: () {
 }
 jci_JcStoreWorkFlowTag: bool;
+jcf_JcStoreWorkFlowTag: bool;
 jdc_JcStoreWorkFlowTag: *JDesc;
 jdesc_JcStoreWorkFlowTag :: () -> *JDesc {
     if jdc_JcStoreWorkFlowTag return jdc_JcStoreWorkFlowTag;
@@ -48,12 +49,25 @@ jdisp_JcStoreWorkFlowTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreWorkFlowTag_m_jclinit_0 :: () -> JV {
+jcb_JcStoreWorkFlowTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHelperTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreWorkFlowTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreWorkFlowTag {
+        jr_init_failed(jdesc_JcStoreWorkFlowTag());
+        return JNULL;
+    }
     if !jci_JcStoreWorkFlowTag {
         jci_JcStoreWorkFlowTag = true;
-        jt1 = s_JcHelperTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreWorkFlowTag();
+        if jxp {
+            jcf_JcStoreWorkFlowTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

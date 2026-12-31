@@ -12,6 +12,7 @@ jsd_JcTiledLayerUtil :: () {
     jsv_JcTiledLayerUtil[0] = JNULL;
 }
 jci_JcTiledLayerUtil: bool;
+jcf_JcTiledLayerUtil: bool;
 jdc_JcTiledLayerUtil: *JDesc;
 jdesc_JcTiledLayerUtil :: () -> *JDesc {
     if jdc_JcTiledLayerUtil return jdc_JcTiledLayerUtil;
@@ -47,13 +48,26 @@ jdisp_JcTiledLayerUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTiledLayerUtil_m_jclinit_0 :: () -> JV {
+jcb_JcTiledLayerUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTiledLayerUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTiledLayerUtil[X_JcTiledLayerUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTiledLayerUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTiledLayerUtil {
+        jr_init_failed(jdesc_JcTiledLayerUtil());
+        return JNULL;
+    }
     if !jci_JcTiledLayerUtil {
         jci_JcTiledLayerUtil = true;
-        jt1 = s_JcTiledLayerUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTiledLayerUtil[X_JcTiledLayerUtil_f_instance] = jt1;
+        jcb_JcTiledLayerUtil();
+        if jxp {
+            jcf_JcTiledLayerUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

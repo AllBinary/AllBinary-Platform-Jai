@@ -8,6 +8,7 @@ jsd_JcGlobalsData :: () {
     jsv_JcGlobalsData[0] = JNULL;
 }
 jci_JcGlobalsData: bool;
+jcf_JcGlobalsData: bool;
 jdc_JcGlobalsData: *JDesc;
 jdesc_JcGlobalsData :: () -> *JDesc {
     if jdc_JcGlobalsData return jdc_JcGlobalsData;
@@ -35,10 +36,23 @@ jdisp_JcGlobalsData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGlobalsData :: () -> JV {
+    jsv_JcGlobalsData[X_JcGlobalsData_f_NAME] = jr_s("GLOBALS_NAME");
+    return JNULL;
+}
 s_JcGlobalsData_m_jclinit_0 :: () -> JV {
+    if jcf_JcGlobalsData {
+        jr_init_failed(jdesc_JcGlobalsData());
+        return JNULL;
+    }
     if !jci_JcGlobalsData {
         jci_JcGlobalsData = true;
-        jsv_JcGlobalsData[X_JcGlobalsData_f_NAME] = jr_s("GLOBALS_NAME");
+        jcb_JcGlobalsData();
+        if jxp {
+            jcf_JcGlobalsData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

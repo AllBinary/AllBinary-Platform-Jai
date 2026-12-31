@@ -15,6 +15,7 @@ jsv_JcAllBinaryVisualDebugVibration: [1] JV;
 jsd_JcAllBinaryVisualDebugVibration :: () {
 }
 jci_JcAllBinaryVisualDebugVibration: bool;
+jcf_JcAllBinaryVisualDebugVibration: bool;
 jdc_JcAllBinaryVisualDebugVibration: *JDesc;
 jdesc_JcAllBinaryVisualDebugVibration :: () -> *JDesc {
     if jdc_JcAllBinaryVisualDebugVibration return jdc_JcAllBinaryVisualDebugVibration;
@@ -55,12 +56,25 @@ jdisp_JcAllBinaryVisualDebugVibration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryVisualDebugVibration_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryVisualDebugVibration :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryVibrationME_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryVisualDebugVibration_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryVisualDebugVibration {
+        jr_init_failed(jdesc_JcAllBinaryVisualDebugVibration());
+        return JNULL;
+    }
     if !jci_JcAllBinaryVisualDebugVibration {
         jci_JcAllBinaryVisualDebugVibration = true;
-        jt1 = s_JcAllBinaryVibrationME_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryVisualDebugVibration();
+        if jxp {
+            jcf_JcAllBinaryVisualDebugVibration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

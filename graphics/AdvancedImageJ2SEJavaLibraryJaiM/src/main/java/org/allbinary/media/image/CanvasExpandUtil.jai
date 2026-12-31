@@ -11,6 +11,7 @@ jsd_JcCanvasExpandUtil :: () {
     jsv_JcCanvasExpandUtil[0] = JNULL;
 }
 jci_JcCanvasExpandUtil: bool;
+jcf_JcCanvasExpandUtil: bool;
 jdc_JcCanvasExpandUtil: *JDesc;
 jdesc_JcCanvasExpandUtil :: () -> *JDesc {
     if jdc_JcCanvasExpandUtil return jdc_JcCanvasExpandUtil;
@@ -42,13 +43,26 @@ jdisp_JcCanvasExpandUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCanvasExpandUtil_m_jclinit_0 :: () -> JV {
+jcb_JcCanvasExpandUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCanvasExpandUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCanvasExpandUtil[X_JcCanvasExpandUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCanvasExpandUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcCanvasExpandUtil {
+        jr_init_failed(jdesc_JcCanvasExpandUtil());
+        return JNULL;
+    }
     if !jci_JcCanvasExpandUtil {
         jci_JcCanvasExpandUtil = true;
-        jt1 = s_JcCanvasExpandUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCanvasExpandUtil[X_JcCanvasExpandUtil_f_instance] = jt1;
+        jcb_JcCanvasExpandUtil();
+        if jxp {
+            jcf_JcCanvasExpandUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

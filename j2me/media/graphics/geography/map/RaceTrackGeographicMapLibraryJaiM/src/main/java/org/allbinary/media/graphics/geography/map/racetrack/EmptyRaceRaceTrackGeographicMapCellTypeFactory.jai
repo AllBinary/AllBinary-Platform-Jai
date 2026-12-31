@@ -8,6 +8,7 @@ jsd_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory :: () {
     jsv_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory[0] = JNULL;
 }
 jci_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory: bool;
+jcf_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory: bool;
 jdc_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory: *JDesc;
 jdesc_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory :: () -> *JDesc {
     if jdc_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory return jdc_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory;
@@ -35,15 +36,28 @@ jdisp_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory :: (s: s32, jthis: JV, a:
     }
     return jr_no_method(jthis, s);
 }
-s_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRaceTrackGeographicMapCellTypeFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory[X_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory_f_instanceC] = jt1;
+    return JNULL;
+}
+s_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory {
+        jr_init_failed(jdesc_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory());
+        return JNULL;
+    }
     if !jci_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory {
         jci_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory = true;
-        jt1 = s_JcRaceTrackGeographicMapCellTypeFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory[X_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory_f_instanceC] = jt1;
+        jcb_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory();
+        if jxp {
+            jcf_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

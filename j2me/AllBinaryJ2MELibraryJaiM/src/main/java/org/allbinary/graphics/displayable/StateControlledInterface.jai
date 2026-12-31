@@ -6,6 +6,7 @@ jsv_JcStateControlledInterface: [1] JV;
 jsd_JcStateControlledInterface :: () {
 }
 jci_JcStateControlledInterface: bool;
+jcf_JcStateControlledInterface: bool;
 jdc_JcStateControlledInterface: *JDesc;
 jdesc_JcStateControlledInterface :: () -> *JDesc {
     if jdc_JcStateControlledInterface return jdc_JcStateControlledInterface;
@@ -30,9 +31,22 @@ jdisp_JcStateControlledInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStateControlledInterface :: () -> JV {
+    return JNULL;
+}
 s_JcStateControlledInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcStateControlledInterface {
+        jr_init_failed(jdesc_JcStateControlledInterface());
+        return JNULL;
+    }
     if !jci_JcStateControlledInterface {
         jci_JcStateControlledInterface = true;
+        jcb_JcStateControlledInterface();
+        if jxp {
+            jcf_JcStateControlledInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcBundleContext: [1] JV;
 jsd_JcBundleContext :: () {
 }
 jci_JcBundleContext: bool;
+jcf_JcBundleContext: bool;
 jdc_JcBundleContext: *JDesc;
 jdesc_JcBundleContext :: () -> *JDesc {
     if jdc_JcBundleContext return jdc_JcBundleContext;
@@ -45,9 +46,22 @@ jdisp_JcBundleContext :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBundleContext :: () -> JV {
+    return JNULL;
+}
 s_JcBundleContext_m_jclinit_0 :: () -> JV {
+    if jcf_JcBundleContext {
+        jr_init_failed(jdesc_JcBundleContext());
+        return JNULL;
+    }
     if !jci_JcBundleContext {
         jci_JcBundleContext = true;
+        jcb_JcBundleContext();
+        if jxp {
+            jcf_JcBundleContext = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

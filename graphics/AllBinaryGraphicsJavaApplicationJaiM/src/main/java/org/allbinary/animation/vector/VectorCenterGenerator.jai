@@ -23,6 +23,7 @@ jsv_JcVectorCenterGenerator: [1] JV;
 jsd_JcVectorCenterGenerator :: () {
 }
 jci_JcVectorCenterGenerator: bool;
+jcf_JcVectorCenterGenerator: bool;
 jdc_JcVectorCenterGenerator: *JDesc;
 jdesc_JcVectorCenterGenerator :: () -> *JDesc {
     if jdc_JcVectorCenterGenerator return jdc_JcVectorCenterGenerator;
@@ -74,9 +75,22 @@ jdisp_JcVectorCenterGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVectorCenterGenerator :: () -> JV {
+    return JNULL;
+}
 s_JcVectorCenterGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorCenterGenerator {
+        jr_init_failed(jdesc_JcVectorCenterGenerator());
+        return JNULL;
+    }
     if !jci_JcVectorCenterGenerator {
         jci_JcVectorCenterGenerator = true;
+        jcb_JcVectorCenterGenerator();
+        if jxp {
+            jcf_JcVectorCenterGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

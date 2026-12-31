@@ -13,6 +13,7 @@ jsv_JcTokenizer: [1] JV;
 jsd_JcTokenizer :: () {
 }
 jci_JcTokenizer: bool;
+jcf_JcTokenizer: bool;
 jdc_JcTokenizer: *JDesc;
 jdesc_JcTokenizer :: () -> *JDesc {
     if jdc_JcTokenizer return jdc_JcTokenizer;
@@ -49,9 +50,22 @@ jdisp_JcTokenizer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTokenizer :: () -> JV {
+    return JNULL;
+}
 s_JcTokenizer_m_jclinit_0 :: () -> JV {
+    if jcf_JcTokenizer {
+        jr_init_failed(jdesc_JcTokenizer());
+        return JNULL;
+    }
     if !jci_JcTokenizer {
         jci_JcTokenizer = true;
+        jcb_JcTokenizer();
+        if jxp {
+            jcf_JcTokenizer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

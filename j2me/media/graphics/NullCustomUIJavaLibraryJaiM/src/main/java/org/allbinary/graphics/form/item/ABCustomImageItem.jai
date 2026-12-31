@@ -8,6 +8,7 @@ jsv_JcABCustomImageItem: [1] JV;
 jsd_JcABCustomImageItem :: () {
 }
 jci_JcABCustomImageItem: bool;
+jcf_JcABCustomImageItem: bool;
 jdc_JcABCustomImageItem: *JDesc;
 jdesc_JcABCustomImageItem :: () -> *JDesc {
     if jdc_JcABCustomImageItem return jdc_JcABCustomImageItem;
@@ -35,12 +36,25 @@ jdisp_JcABCustomImageItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABCustomImageItem_m_jclinit_0 :: () -> JV {
+jcb_JcABCustomImageItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABCustomItem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcABCustomImageItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcABCustomImageItem {
+        jr_init_failed(jdesc_JcABCustomImageItem());
+        return JNULL;
+    }
     if !jci_JcABCustomImageItem {
         jci_JcABCustomImageItem = true;
-        jt1 = s_JcABCustomItem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcABCustomImageItem();
+        if jxp {
+            jcf_JcABCustomImageItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

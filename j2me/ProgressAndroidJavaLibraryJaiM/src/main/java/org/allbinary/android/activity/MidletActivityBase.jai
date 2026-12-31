@@ -16,6 +16,7 @@ jsv_JcMidletActivityBase: [1] JV;
 jsd_JcMidletActivityBase :: () {
 }
 jci_JcMidletActivityBase: bool;
+jcf_JcMidletActivityBase: bool;
 jdc_JcMidletActivityBase: *JDesc;
 jdesc_JcMidletActivityBase :: () -> *JDesc {
     if jdc_JcMidletActivityBase return jdc_JcMidletActivityBase;
@@ -68,12 +69,25 @@ jdisp_JcMidletActivityBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMidletActivityBase_m_jclinit_0 :: () -> JV {
+jcb_JcMidletActivityBase :: () -> JV {
     jt1: JV;
+    jt1 = s_JcActivity_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMidletActivityBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcMidletActivityBase {
+        jr_init_failed(jdesc_JcMidletActivityBase());
+        return JNULL;
+    }
     if !jci_JcMidletActivityBase {
         jci_JcMidletActivityBase = true;
-        jt1 = s_JcActivity_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMidletActivityBase();
+        if jxp {
+            jcf_JcMidletActivityBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

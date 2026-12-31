@@ -9,6 +9,7 @@ jsd_JcSetColorProcessor :: () {
     jsv_JcSetColorProcessor[0] = JNULL;
 }
 jci_JcSetColorProcessor: bool;
+jcf_JcSetColorProcessor: bool;
 jdc_JcSetColorProcessor: *JDesc;
 jdesc_JcSetColorProcessor :: () -> *JDesc {
     if jdc_JcSetColorProcessor return jdc_JcSetColorProcessor;
@@ -38,15 +39,28 @@ jdisp_JcSetColorProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSetColorProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSetColorProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifierBaseProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSetColorProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSetColorProcessor[X_JcSetColorProcessor_f_instanceC] = jt1;
+    return JNULL;
+}
+s_JcSetColorProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSetColorProcessor {
+        jr_init_failed(jdesc_JcSetColorProcessor());
+        return JNULL;
+    }
     if !jci_JcSetColorProcessor {
         jci_JcSetColorProcessor = true;
-        jt1 = s_JcModifierBaseProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcSetColorProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSetColorProcessor[X_JcSetColorProcessor_f_instanceC] = jt1;
+        jcb_JcSetColorProcessor();
+        if jxp {
+            jcf_JcSetColorProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

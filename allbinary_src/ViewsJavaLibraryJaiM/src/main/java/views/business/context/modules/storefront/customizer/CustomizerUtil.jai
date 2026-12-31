@@ -16,6 +16,7 @@ jsd_JcCustomizerUtil :: () {
     jsv_JcCustomizerUtil[0] = JNULL;
 }
 jci_JcCustomizerUtil: bool;
+jcf_JcCustomizerUtil: bool;
 jdc_JcCustomizerUtil: *JDesc;
 jdesc_JcCustomizerUtil :: () -> *JDesc {
     if jdc_JcCustomizerUtil return jdc_JcCustomizerUtil;
@@ -58,13 +59,26 @@ jdisp_JcCustomizerUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomizerUtil_m_jclinit_0 :: () -> JV {
+jcb_JcCustomizerUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomizerUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCustomizerUtil[X_JcCustomizerUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCustomizerUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomizerUtil {
+        jr_init_failed(jdesc_JcCustomizerUtil());
+        return JNULL;
+    }
     if !jci_JcCustomizerUtil {
         jci_JcCustomizerUtil = true;
-        jt1 = s_JcCustomizerUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCustomizerUtil[X_JcCustomizerUtil_f_instance] = jt1;
+        jcb_JcCustomizerUtil();
+        if jxp {
+            jcf_JcCustomizerUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

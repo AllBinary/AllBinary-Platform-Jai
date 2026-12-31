@@ -11,6 +11,7 @@ jsd_JcAnimationFactoryImageScaleUtil :: () {
     jsv_JcAnimationFactoryImageScaleUtil[0] = JNULL;
 }
 jci_JcAnimationFactoryImageScaleUtil: bool;
+jcf_JcAnimationFactoryImageScaleUtil: bool;
 jdc_JcAnimationFactoryImageScaleUtil: *JDesc;
 jdesc_JcAnimationFactoryImageScaleUtil :: () -> *JDesc {
     if jdc_JcAnimationFactoryImageScaleUtil return jdc_JcAnimationFactoryImageScaleUtil;
@@ -43,13 +44,26 @@ jdisp_JcAnimationFactoryImageScaleUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAnimationFactoryImageScaleUtil_m_jclinit_0 :: () -> JV {
+jcb_JcAnimationFactoryImageScaleUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimationFactoryImageScaleUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAnimationFactoryImageScaleUtil[X_JcAnimationFactoryImageScaleUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAnimationFactoryImageScaleUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnimationFactoryImageScaleUtil {
+        jr_init_failed(jdesc_JcAnimationFactoryImageScaleUtil());
+        return JNULL;
+    }
     if !jci_JcAnimationFactoryImageScaleUtil {
         jci_JcAnimationFactoryImageScaleUtil = true;
-        jt1 = s_JcAnimationFactoryImageScaleUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAnimationFactoryImageScaleUtil[X_JcAnimationFactoryImageScaleUtil_f_instance] = jt1;
+        jcb_JcAnimationFactoryImageScaleUtil();
+        if jxp {
+            jcf_JcAnimationFactoryImageScaleUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

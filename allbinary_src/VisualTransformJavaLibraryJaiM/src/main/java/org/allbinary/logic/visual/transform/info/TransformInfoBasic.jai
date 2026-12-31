@@ -40,6 +40,7 @@ jsv_JcTransformInfoBasic: [1] JV;
 jsd_JcTransformInfoBasic :: () {
 }
 jci_JcTransformInfoBasic: bool;
+jcf_JcTransformInfoBasic: bool;
 jdc_JcTransformInfoBasic: *JDesc;
 jdesc_JcTransformInfoBasic :: () -> *JDesc {
     if jdc_JcTransformInfoBasic return jdc_JcTransformInfoBasic;
@@ -132,12 +133,25 @@ jdisp_JcTransformInfoBasic :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoBasic_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoBasic :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbContext_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransformInfoBasic_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoBasic {
+        jr_init_failed(jdesc_JcTransformInfoBasic());
+        return JNULL;
+    }
     if !jci_JcTransformInfoBasic {
         jci_JcTransformInfoBasic = true;
-        jt1 = s_JcAbContext_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransformInfoBasic();
+        if jxp {
+            jcf_JcTransformInfoBasic = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

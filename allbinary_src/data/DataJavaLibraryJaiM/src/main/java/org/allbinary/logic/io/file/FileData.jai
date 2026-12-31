@@ -24,6 +24,7 @@ jsd_JcFileData :: () {
     jsv_JcFileData[0] = JNULL;
 }
 jci_JcFileData: bool;
+jcf_JcFileData: bool;
 jdc_JcFileData: *JDesc;
 jdesc_JcFileData :: () -> *JDesc {
     if jdc_JcFileData return jdc_JcFileData;
@@ -67,13 +68,26 @@ jdisp_JcFileData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileData_m_jclinit_0 :: () -> JV {
+jcb_JcFileData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileData[X_JcFileData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFileData_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileData {
+        jr_init_failed(jdesc_JcFileData());
+        return JNULL;
+    }
     if !jci_JcFileData {
         jci_JcFileData = true;
-        jt1 = s_JcFileData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFileData[X_JcFileData_f_instance] = jt1;
+        jcb_JcFileData();
+        if jxp {
+            jcf_JcFileData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

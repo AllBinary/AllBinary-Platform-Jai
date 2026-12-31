@@ -6,6 +6,7 @@ jsv_JcR: [1] JV;
 jsd_JcR :: () {
 }
 jci_JcR: bool;
+jcf_JcR: bool;
 jdc_JcR: *JDesc;
 jdesc_JcR :: () -> *JDesc {
     if jdc_JcR return jdc_JcR;
@@ -33,9 +34,22 @@ jdisp_JcR :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcR :: () -> JV {
+    return JNULL;
+}
 s_JcR_m_jclinit_0 :: () -> JV {
+    if jcf_JcR {
+        jr_init_failed(jdesc_JcR());
+        return JNULL;
+    }
     if !jci_JcR {
         jci_JcR = true;
+        jcb_JcR();
+        if jxp {
+            jcf_JcR = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -63,6 +77,7 @@ jsv_JcR__attr: [1] JV;
 jsd_JcR__attr :: () {
 }
 jci_JcR__attr: bool;
+jcf_JcR__attr: bool;
 jdc_JcR__attr: *JDesc;
 jdesc_JcR__attr :: () -> *JDesc {
     if jdc_JcR__attr return jdc_JcR__attr;
@@ -90,9 +105,22 @@ jdisp_JcR__attr :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcR__attr :: () -> JV {
+    return JNULL;
+}
 s_JcR__attr_m_jclinit_0 :: () -> JV {
+    if jcf_JcR__attr {
+        jr_init_failed(jdesc_JcR__attr());
+        return JNULL;
+    }
     if !jci_JcR__attr {
         jci_JcR__attr = true;
+        jcb_JcR__attr();
+        if jxp {
+            jcf_JcR__attr = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -120,6 +148,7 @@ jsv_JcR__drawable: [1] JV;
 jsd_JcR__drawable :: () {
 }
 jci_JcR__drawable: bool;
+jcf_JcR__drawable: bool;
 jdc_JcR__drawable: *JDesc;
 jdesc_JcR__drawable :: () -> *JDesc {
     if jdc_JcR__drawable return jdc_JcR__drawable;
@@ -147,9 +176,22 @@ jdisp_JcR__drawable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcR__drawable :: () -> JV {
+    return JNULL;
+}
 s_JcR__drawable_m_jclinit_0 :: () -> JV {
+    if jcf_JcR__drawable {
+        jr_init_failed(jdesc_JcR__drawable());
+        return JNULL;
+    }
     if !jci_JcR__drawable {
         jci_JcR__drawable = true;
+        jcb_JcR__drawable();
+        if jxp {
+            jcf_JcR__drawable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -187,6 +229,7 @@ jsd_JcR__id :: () {
     jsv_JcR__id[4] = jI(0);
 }
 jci_JcR__id: bool;
+jcf_JcR__id: bool;
 jdc_JcR__id: *JDesc;
 jdesc_JcR__id :: () -> *JDesc {
     if jdc_JcR__id return jdc_JcR__id;
@@ -214,25 +257,38 @@ jdisp_JcR__id :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcR__id_m_jclinit_0 :: () -> JV {
+jcb_JcR__id :: () -> JV {
     jt1: JV;
+    jt1 = jr_conv(jI(2131034112), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__id[X_JcR__id_f_custom__web__view] = jt1;
+    jt1 = jr_conv(jI(2131099650), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__id[X_JcR__id_f_ad__area__bottom] = jt1;
+    jt1 = jr_conv(jI(2131099651), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__id[X_JcR__id_f_ad__area__left] = jt1;
+    jt1 = jr_conv(jI(2131099652), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__id[X_JcR__id_f_ad__area__right] = jt1;
+    jt1 = jr_conv(jI(2131099649), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__id[X_JcR__id_f_ad__area__top] = jt1;
+    return JNULL;
+}
+s_JcR__id_m_jclinit_0 :: () -> JV {
+    if jcf_JcR__id {
+        jr_init_failed(jdesc_JcR__id());
+        return JNULL;
+    }
     if !jci_JcR__id {
         jci_JcR__id = true;
-        jt1 = jr_conv(jI(2131034112), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__id[X_JcR__id_f_custom__web__view] = jt1;
-        jt1 = jr_conv(jI(2131099650), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__id[X_JcR__id_f_ad__area__bottom] = jt1;
-        jt1 = jr_conv(jI(2131099651), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__id[X_JcR__id_f_ad__area__left] = jt1;
-        jt1 = jr_conv(jI(2131099652), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__id[X_JcR__id_f_ad__area__right] = jt1;
-        jt1 = jr_conv(jI(2131099649), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__id[X_JcR__id_f_ad__area__top] = jt1;
+        jcb_JcR__id();
+        if jxp {
+            jcf_JcR__id = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -262,6 +318,7 @@ jsd_JcR__layout :: () {
     jsv_JcR__layout[0] = jI(0);
 }
 jci_JcR__layout: bool;
+jcf_JcR__layout: bool;
 jdc_JcR__layout: *JDesc;
 jdesc_JcR__layout :: () -> *JDesc {
     if jdc_JcR__layout return jdc_JcR__layout;
@@ -289,13 +346,26 @@ jdisp_JcR__layout :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcR__layout_m_jclinit_0 :: () -> JV {
+jcb_JcR__layout :: () -> JV {
     jt1: JV;
+    jt1 = jr_conv(jI(2130837504), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__layout[X_JcR__layout_f_webview__layout] = jt1;
+    return JNULL;
+}
+s_JcR__layout_m_jclinit_0 :: () -> JV {
+    if jcf_JcR__layout {
+        jr_init_failed(jdesc_JcR__layout());
+        return JNULL;
+    }
     if !jci_JcR__layout {
         jci_JcR__layout = true;
-        jt1 = jr_conv(jI(2130837504), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__layout[X_JcR__layout_f_webview__layout] = jt1;
+        jcb_JcR__layout();
+        if jxp {
+            jcf_JcR__layout = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -387,6 +457,7 @@ jsd_JcR__raw :: () {
     jsv_JcR__raw[31] = jI(0);
 }
 jci_JcR__raw: bool;
+jcf_JcR__raw: bool;
 jdc_JcR__raw: *JDesc;
 jdesc_JcR__raw :: () -> *JDesc {
     if jdc_JcR__raw return jdc_JcR__raw;
@@ -414,106 +485,119 @@ jdisp_JcR__raw :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcR__raw_m_jclinit_0 :: () -> JV {
+jcb_JcR__raw :: () -> JV {
     jt1: JV;
+    jt1 = jr_conv(jI(2130903040), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_about] = jt1;
+    jt1 = jr_conv(jI(2130903041), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_privacy__policy] = jt1;
+    jt1 = jr_conv(jI(2130968576), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_error] = jt1;
+    jt1 = jr_conv(jI(2130968577), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_licenseinitdata] = jt1;
+    jt1 = jr_conv(jI(2130968578), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_partner] = jt1;
+    jt1 = jr_conv(jI(2130968579), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_select] = jt1;
+    jt1 = jr_conv(jI(2130968580), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_test] = jt1;
+    jt1 = jr_conv(jI(2130968581), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_testgamedemo__wait__256__by__256] = jt1;
+    jt1 = jr_conv(jI(2130968614), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__128__by__128] = jt1;
+    jt1 = jr_conv(jI(2130968615), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__64__by__64] = jt1;
+    jt1 = jr_conv(jI(2130968618), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__down__arrow__128__by__128] = jt1;
+    jt1 = jr_conv(jI(2130968619), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__down__arrow__64__by__64] = jt1;
+    jt1 = jr_conv(jI(2130968620), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__generic__action__128__by__128] = jt1;
+    jt1 = jr_conv(jI(2130968621), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__generic__action__64__by__64] = jt1;
+    jt1 = jr_conv(jI(2130968632), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__start__128__by__128] = jt1;
+    jt1 = jr_conv(jI(2130968633), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__start__64__by__64] = jt1;
+    jt1 = jr_conv(jI(2130968634), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__strafe__left__arrow__128__by__128] = jt1;
+    jt1 = jr_conv(jI(2130968635), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__strafe__left__arrow__64__by__64] = jt1;
+    jt1 = jr_conv(jI(2130968636), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__strafe__right__arrow__128__by__128] = jt1;
+    jt1 = jr_conv(jI(2130968637), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__strafe__right__arrow__64__by__64] = jt1;
+    jt1 = jr_conv(jI(2130968638), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__turn__left__arrow__128__by__128] = jt1;
+    jt1 = jr_conv(jI(2130968639), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__turn__left__arrow__64__by__64] = jt1;
+    jt1 = jr_conv(jI(2130968640), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__turn__right__arrow__128__by__128] = jt1;
+    jt1 = jr_conv(jI(2130968641), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__turn__right__arrow__64__by__64] = jt1;
+    jt1 = jr_conv(jI(2130968642), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__up__arrow__128__by__128] = jt1;
+    jt1 = jr_conv(jI(2130968643), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_touch__button__up__arrow__64__by__64] = jt1;
+    jt1 = jr_conv(jI(2130968594), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_ouya__a] = jt1;
+    jt1 = jr_conv(jI(2130968596), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_ouya__o] = jt1;
+    jt1 = jr_conv(jI(2130968597), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_ouya__u] = jt1;
+    jt1 = jr_conv(jI(2130968598), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_ouya__y] = jt1;
+    jt1 = jr_conv(jI(2130968595), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_ouya__key] = jt1;
+    jt1 = jr_conv(jI(2130968595), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__raw[X_JcR__raw_f_google__key] = jt1;
+    return JNULL;
+}
+s_JcR__raw_m_jclinit_0 :: () -> JV {
+    if jcf_JcR__raw {
+        jr_init_failed(jdesc_JcR__raw());
+        return JNULL;
+    }
     if !jci_JcR__raw {
         jci_JcR__raw = true;
-        jt1 = jr_conv(jI(2130903040), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_about] = jt1;
-        jt1 = jr_conv(jI(2130903041), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_privacy__policy] = jt1;
-        jt1 = jr_conv(jI(2130968576), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_error] = jt1;
-        jt1 = jr_conv(jI(2130968577), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_licenseinitdata] = jt1;
-        jt1 = jr_conv(jI(2130968578), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_partner] = jt1;
-        jt1 = jr_conv(jI(2130968579), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_select] = jt1;
-        jt1 = jr_conv(jI(2130968580), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_test] = jt1;
-        jt1 = jr_conv(jI(2130968581), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_testgamedemo__wait__256__by__256] = jt1;
-        jt1 = jr_conv(jI(2130968614), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__128__by__128] = jt1;
-        jt1 = jr_conv(jI(2130968615), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__64__by__64] = jt1;
-        jt1 = jr_conv(jI(2130968618), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__down__arrow__128__by__128] = jt1;
-        jt1 = jr_conv(jI(2130968619), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__down__arrow__64__by__64] = jt1;
-        jt1 = jr_conv(jI(2130968620), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__generic__action__128__by__128] = jt1;
-        jt1 = jr_conv(jI(2130968621), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__generic__action__64__by__64] = jt1;
-        jt1 = jr_conv(jI(2130968632), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__start__128__by__128] = jt1;
-        jt1 = jr_conv(jI(2130968633), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__start__64__by__64] = jt1;
-        jt1 = jr_conv(jI(2130968634), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__strafe__left__arrow__128__by__128] = jt1;
-        jt1 = jr_conv(jI(2130968635), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__strafe__left__arrow__64__by__64] = jt1;
-        jt1 = jr_conv(jI(2130968636), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__strafe__right__arrow__128__by__128] = jt1;
-        jt1 = jr_conv(jI(2130968637), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__strafe__right__arrow__64__by__64] = jt1;
-        jt1 = jr_conv(jI(2130968638), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__turn__left__arrow__128__by__128] = jt1;
-        jt1 = jr_conv(jI(2130968639), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__turn__left__arrow__64__by__64] = jt1;
-        jt1 = jr_conv(jI(2130968640), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__turn__right__arrow__128__by__128] = jt1;
-        jt1 = jr_conv(jI(2130968641), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__turn__right__arrow__64__by__64] = jt1;
-        jt1 = jr_conv(jI(2130968642), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__up__arrow__128__by__128] = jt1;
-        jt1 = jr_conv(jI(2130968643), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_touch__button__up__arrow__64__by__64] = jt1;
-        jt1 = jr_conv(jI(2130968594), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_ouya__a] = jt1;
-        jt1 = jr_conv(jI(2130968596), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_ouya__o] = jt1;
-        jt1 = jr_conv(jI(2130968597), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_ouya__u] = jt1;
-        jt1 = jr_conv(jI(2130968598), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_ouya__y] = jt1;
-        jt1 = jr_conv(jI(2130968595), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_ouya__key] = jt1;
-        jt1 = jr_conv(jI(2130968595), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__raw[X_JcR__raw_f_google__key] = jt1;
+        jcb_JcR__raw();
+        if jxp {
+            jcf_JcR__raw = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -543,6 +627,7 @@ jsd_JcR__string :: () {
     jsv_JcR__string[0] = jI(0);
 }
 jci_JcR__string: bool;
+jcf_JcR__string: bool;
 jdc_JcR__string: *JDesc;
 jdesc_JcR__string :: () -> *JDesc {
     if jdc_JcR__string return jdc_JcR__string;
@@ -570,13 +655,26 @@ jdisp_JcR__string :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcR__string_m_jclinit_0 :: () -> JV {
+jcb_JcR__string :: () -> JV {
     jt1: JV;
+    jt1 = jr_conv(jI(2131034113), #char "i");
+    if jxp return JNULL;
+    jsv_JcR__string[X_JcR__string_f_progressbar__in__title__string] = jt1;
+    return JNULL;
+}
+s_JcR__string_m_jclinit_0 :: () -> JV {
+    if jcf_JcR__string {
+        jr_init_failed(jdesc_JcR__string());
+        return JNULL;
+    }
     if !jci_JcR__string {
         jci_JcR__string = true;
-        jt1 = jr_conv(jI(2131034113), #char "i");
-        if jxp return JNULL;
-        jsv_JcR__string[X_JcR__string_f_progressbar__in__title__string] = jt1;
+        jcb_JcR__string();
+        if jxp {
+            jcf_JcR__string = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

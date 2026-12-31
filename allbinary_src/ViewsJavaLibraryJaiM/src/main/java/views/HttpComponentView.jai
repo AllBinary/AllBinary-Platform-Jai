@@ -19,6 +19,7 @@ jsv_JcHttpComponentView: [1] JV;
 jsd_JcHttpComponentView :: () {
 }
 jci_JcHttpComponentView: bool;
+jcf_JcHttpComponentView: bool;
 jdc_JcHttpComponentView: *JDesc;
 jdesc_JcHttpComponentView :: () -> *JDesc {
     if jdc_JcHttpComponentView return jdc_JcHttpComponentView;
@@ -65,12 +66,25 @@ jdisp_JcHttpComponentView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHttpComponentView_m_jclinit_0 :: () -> JV {
+jcb_JcHttpComponentView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoHttpComposite_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHttpComponentView_m_jclinit_0 :: () -> JV {
+    if jcf_JcHttpComponentView {
+        jr_init_failed(jdesc_JcHttpComponentView());
+        return JNULL;
+    }
     if !jci_JcHttpComponentView {
         jci_JcHttpComponentView = true;
-        jt1 = s_JcTransformInfoHttpComposite_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHttpComponentView();
+        if jxp {
+            jcf_JcHttpComponentView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

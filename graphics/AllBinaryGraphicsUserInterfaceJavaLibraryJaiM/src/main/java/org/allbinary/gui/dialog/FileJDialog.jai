@@ -15,6 +15,7 @@ jsv_JcFileJDialog: [1] JV;
 jsd_JcFileJDialog :: () {
 }
 jci_JcFileJDialog: bool;
+jcf_JcFileJDialog: bool;
 jdc_JcFileJDialog: *JDesc;
 jdesc_JcFileJDialog :: () -> *JDesc {
     if jdc_JcFileJDialog return jdc_JcFileJDialog;
@@ -57,12 +58,25 @@ jdisp_JcFileJDialog :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileJDialog_m_jclinit_0 :: () -> JV {
+jcb_JcFileJDialog :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJDialog_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcFileJDialog_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileJDialog {
+        jr_init_failed(jdesc_JcFileJDialog());
+        return JNULL;
+    }
     if !jci_JcFileJDialog {
         jci_JcFileJDialog = true;
-        jt1 = s_JcJDialog_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcFileJDialog();
+        if jxp {
+            jcf_JcFileJDialog = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

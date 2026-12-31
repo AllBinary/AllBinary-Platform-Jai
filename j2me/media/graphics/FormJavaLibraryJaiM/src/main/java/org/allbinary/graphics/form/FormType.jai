@@ -8,6 +8,7 @@ jsv_JcFormType: [1] JV;
 jsd_JcFormType :: () {
 }
 jci_JcFormType: bool;
+jcf_JcFormType: bool;
 jdc_JcFormType: *JDesc;
 jdesc_JcFormType :: () -> *JDesc {
     if jdc_JcFormType return jdc_JcFormType;
@@ -35,9 +36,22 @@ jdisp_JcFormType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFormType :: () -> JV {
+    return JNULL;
+}
 s_JcFormType_m_jclinit_0 :: () -> JV {
+    if jcf_JcFormType {
+        jr_init_failed(jdesc_JcFormType());
+        return JNULL;
+    }
     if !jci_JcFormType {
         jci_JcFormType = true;
+        jcb_JcFormType();
+        if jxp {
+            jcf_JcFormType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

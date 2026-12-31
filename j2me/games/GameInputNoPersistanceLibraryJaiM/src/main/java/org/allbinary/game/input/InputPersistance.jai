@@ -9,6 +9,7 @@ jsv_JcInputPersistance: [1] JV;
 jsd_JcInputPersistance :: () {
 }
 jci_JcInputPersistance: bool;
+jcf_JcInputPersistance: bool;
 jdc_JcInputPersistance: *JDesc;
 jdesc_JcInputPersistance :: () -> *JDesc {
     if jdc_JcInputPersistance return jdc_JcInputPersistance;
@@ -38,12 +39,25 @@ jdisp_JcInputPersistance :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputPersistance_m_jclinit_0 :: () -> JV {
+jcb_JcInputPersistance :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicPersitance_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInputPersistance_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputPersistance {
+        jr_init_failed(jdesc_JcInputPersistance());
+        return JNULL;
+    }
     if !jci_JcInputPersistance {
         jci_JcInputPersistance = true;
-        jt1 = s_JcBasicPersitance_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInputPersistance();
+        if jxp {
+            jcf_JcInputPersistance = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

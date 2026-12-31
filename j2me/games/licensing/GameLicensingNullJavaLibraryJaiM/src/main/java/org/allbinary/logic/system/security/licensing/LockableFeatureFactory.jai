@@ -10,6 +10,7 @@ jsd_JcLockableFeatureFactory :: () {
     jsv_JcLockableFeatureFactory[0] = JNULL;
 }
 jci_JcLockableFeatureFactory: bool;
+jcf_JcLockableFeatureFactory: bool;
 jdc_JcLockableFeatureFactory: *JDesc;
 jdesc_JcLockableFeatureFactory :: () -> *JDesc {
     if jdc_JcLockableFeatureFactory return jdc_JcLockableFeatureFactory;
@@ -40,13 +41,26 @@ jdisp_JcLockableFeatureFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLockableFeatureFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLockableFeatureFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLockableFeatureFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLockableFeatureFactory[X_JcLockableFeatureFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLockableFeatureFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLockableFeatureFactory {
+        jr_init_failed(jdesc_JcLockableFeatureFactory());
+        return JNULL;
+    }
     if !jci_JcLockableFeatureFactory {
         jci_JcLockableFeatureFactory = true;
-        jt1 = s_JcLockableFeatureFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLockableFeatureFactory[X_JcLockableFeatureFactory_f_instance] = jt1;
+        jcb_JcLockableFeatureFactory();
+        if jxp {
+            jcf_JcLockableFeatureFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

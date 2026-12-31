@@ -11,6 +11,7 @@ jsv_JcMetaView: [1] JV;
 jsd_JcMetaView :: () {
 }
 jci_JcMetaView: bool;
+jcf_JcMetaView: bool;
 jdc_JcMetaView: *JDesc;
 jdesc_JcMetaView :: () -> *JDesc {
     if jdc_JcMetaView return jdc_JcMetaView;
@@ -44,12 +45,25 @@ jdisp_JcMetaView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMetaView_m_jclinit_0 :: () -> JV {
+jcb_JcMetaView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMetaView_m_jclinit_0 :: () -> JV {
+    if jcf_JcMetaView {
+        jr_init_failed(jdesc_JcMetaView());
+        return JNULL;
+    }
     if !jci_JcMetaView {
         jci_JcMetaView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMetaView();
+        if jxp {
+            jcf_JcMetaView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

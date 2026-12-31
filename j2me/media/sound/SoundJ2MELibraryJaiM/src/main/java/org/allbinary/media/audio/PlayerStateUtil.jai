@@ -15,6 +15,7 @@ jsd_JcPlayerStateUtil :: () {
     jsv_JcPlayerStateUtil[0] = JNULL;
 }
 jci_JcPlayerStateUtil: bool;
+jcf_JcPlayerStateUtil: bool;
 jdc_JcPlayerStateUtil: *JDesc;
 jdesc_JcPlayerStateUtil :: () -> *JDesc {
     if jdc_JcPlayerStateUtil return jdc_JcPlayerStateUtil;
@@ -50,13 +51,26 @@ jdisp_JcPlayerStateUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlayerStateUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPlayerStateUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerStateUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPlayerStateUtil[X_JcPlayerStateUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPlayerStateUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlayerStateUtil {
+        jr_init_failed(jdesc_JcPlayerStateUtil());
+        return JNULL;
+    }
     if !jci_JcPlayerStateUtil {
         jci_JcPlayerStateUtil = true;
-        jt1 = s_JcPlayerStateUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPlayerStateUtil[X_JcPlayerStateUtil_f_instance] = jt1;
+        jcb_JcPlayerStateUtil();
+        if jxp {
+            jcf_JcPlayerStateUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

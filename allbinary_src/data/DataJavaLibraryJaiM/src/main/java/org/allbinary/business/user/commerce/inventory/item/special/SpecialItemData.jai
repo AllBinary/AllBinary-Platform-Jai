@@ -10,6 +10,7 @@ jsd_JcSpecialItemData :: () {
     jsv_JcSpecialItemData[1] = JNULL;
 }
 jci_JcSpecialItemData: bool;
+jcf_JcSpecialItemData: bool;
 jdc_JcSpecialItemData: *JDesc;
 jdesc_JcSpecialItemData :: () -> *JDesc {
     if jdc_JcSpecialItemData return jdc_JcSpecialItemData;
@@ -37,11 +38,24 @@ jdisp_JcSpecialItemData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSpecialItemData :: () -> JV {
+    jsv_JcSpecialItemData[X_JcSpecialItemData_f_START__TIME] = jr_s("SPECIALITEM_START_TIME");
+    jsv_JcSpecialItemData[X_JcSpecialItemData_f_END__TIME] = jr_s("SPECIALITEM_END_TIME");
+    return JNULL;
+}
 s_JcSpecialItemData_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialItemData {
+        jr_init_failed(jdesc_JcSpecialItemData());
+        return JNULL;
+    }
     if !jci_JcSpecialItemData {
         jci_JcSpecialItemData = true;
-        jsv_JcSpecialItemData[X_JcSpecialItemData_f_START__TIME] = jr_s("SPECIALITEM_START_TIME");
-        jsv_JcSpecialItemData[X_JcSpecialItemData_f_END__TIME] = jr_s("SPECIALITEM_END_TIME");
+        jcb_JcSpecialItemData();
+        if jxp {
+            jcf_JcSpecialItemData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

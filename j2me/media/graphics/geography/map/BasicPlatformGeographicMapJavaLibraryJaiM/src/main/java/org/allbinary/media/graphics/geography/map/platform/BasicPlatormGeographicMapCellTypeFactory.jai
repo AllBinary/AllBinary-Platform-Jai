@@ -15,6 +15,7 @@ jsv_JcBasicPlatormGeographicMapCellTypeFactory: [1] JV;
 jsd_JcBasicPlatormGeographicMapCellTypeFactory :: () {
 }
 jci_JcBasicPlatormGeographicMapCellTypeFactory: bool;
+jcf_JcBasicPlatormGeographicMapCellTypeFactory: bool;
 jdc_JcBasicPlatormGeographicMapCellTypeFactory: *JDesc;
 jdesc_JcBasicPlatormGeographicMapCellTypeFactory :: () -> *JDesc {
     if jdc_JcBasicPlatormGeographicMapCellTypeFactory return jdc_JcBasicPlatormGeographicMapCellTypeFactory;
@@ -52,12 +53,25 @@ jdisp_JcBasicPlatormGeographicMapCellTypeFactory :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicPlatormGeographicMapCellTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicPlatormGeographicMapCellTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGeographicMapCellTypeFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicPlatormGeographicMapCellTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicPlatormGeographicMapCellTypeFactory {
+        jr_init_failed(jdesc_JcBasicPlatormGeographicMapCellTypeFactory());
+        return JNULL;
+    }
     if !jci_JcBasicPlatormGeographicMapCellTypeFactory {
         jci_JcBasicPlatormGeographicMapCellTypeFactory = true;
-        jt1 = s_JcGeographicMapCellTypeFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicPlatormGeographicMapCellTypeFactory();
+        if jxp {
+            jcf_JcBasicPlatormGeographicMapCellTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -89,6 +103,7 @@ i_JcBasicPlatormGeographicMapCellTypeFactory_m_jinit__JcBasicPlatormGeographicMa
     v_l__key: JV;
     v_l__basicPlatormGeographicMapCellType: JV;
     jt1, jt2, jt3, jt4: JV;
+    jb1: bool;
     jt1 = i_JcGeographicMapCellTypeFactory_m_jinit__JcGeographicMapCellTypeFactory_0(jthis);
     if jxp return JNULL;
     jt1 = s_JcEnumerationUtil_m_jm__getInstance_0();
@@ -108,7 +123,7 @@ i_JcBasicPlatormGeographicMapCellTypeFactory_m_jinit__JcBasicPlatormGeographicMa
     if jxp return JNULL;
     jr_setf(jthis, Q_f__maxTileId, v_l__maxTileId);
     if jxp return JNULL;
-    jt1 = s_JcGeographicMapCellType_m_jnew_2(jI(0), jI(0));
+    jt1 = s_JcGeographicMapCellTypeFactory_m_jm__getOrCreate_1(jI(0));
     if jxp return JNULL;
     jt1 = s_JcBasicPlatormGeographicMapCellType_m_jm__createType_1(jI(1));
     if jxp return JNULL;
@@ -171,16 +186,28 @@ i_JcBasicPlatormGeographicMapCellTypeFactory_m_jinit__JcBasicPlatormGeographicMa
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__maxTileId);
     if jxp return JNULL;
-    jt2 = jr_op_sub_i(jt1, jI(1));
+    jb1 = jr_ge(jt1, jI(1));
     if jxp return JNULL;
-    jt3 = s_JcGeographicMapCellType_m_jnew_2(jt2, jI(0));
-    if jxp return JNULL;
+    if jb1 {
+        jt1 = jr_getf(jthis, Q_f__maxTileId);
+        if jxp return JNULL;
+        jt2 = jr_op_sub_i(jt1, jI(1));
+        if jxp return JNULL;
+        jt3 = s_JcGeographicMapCellTypeFactory_m_jm__getOrCreate_1(jt2);
+        if jxp return JNULL;
+    }
     jt1 = jr_getf(jthis, Q_f__maxTileId);
     if jxp return JNULL;
-    jt2 = jr_op_sub_i(jt1, jI(2));
+    jb1 = jr_ge(jt1, jI(2));
     if jxp return JNULL;
-    jt3 = s_JcGeographicMapCellType_m_jnew_2(jt2, jI(0));
-    if jxp return JNULL;
+    if jb1 {
+        jt1 = jr_getf(jthis, Q_f__maxTileId);
+        if jxp return JNULL;
+        jt2 = jr_op_sub_i(jt1, jI(2));
+        if jxp return JNULL;
+        jt3 = s_JcGeographicMapCellTypeFactory_m_jm__getOrCreate_1(jt2);
+        if jxp return JNULL;
+    }
     return JNULL;
 }
 i_JcBasicPlatormGeographicMapCellTypeFactory_m_jm__getStartType_0 :: (jthis: JV) -> JV {

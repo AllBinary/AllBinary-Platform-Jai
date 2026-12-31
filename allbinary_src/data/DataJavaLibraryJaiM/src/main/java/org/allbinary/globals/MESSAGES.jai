@@ -8,6 +8,7 @@ jsd_JcMESSAGES :: () {
     jsv_JcMESSAGES[0] = JNULL;
 }
 jci_JcMESSAGES: bool;
+jcf_JcMESSAGES: bool;
 jdc_JcMESSAGES: *JDesc;
 jdesc_JcMESSAGES :: () -> *JDesc {
     if jdc_JcMESSAGES return jdc_JcMESSAGES;
@@ -35,10 +36,23 @@ jdisp_JcMESSAGES :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMESSAGES :: () -> JV {
+    jsv_JcMESSAGES[X_JcMESSAGES_f_CONTACTADMIN] = jr_s("Please contact the administrator.");
+    return JNULL;
+}
 s_JcMESSAGES_m_jclinit_0 :: () -> JV {
+    if jcf_JcMESSAGES {
+        jr_init_failed(jdesc_JcMESSAGES());
+        return JNULL;
+    }
     if !jci_JcMESSAGES {
         jci_JcMESSAGES = true;
-        jsv_JcMESSAGES[X_JcMESSAGES_f_CONTACTADMIN] = jr_s("Please contact the administrator.");
+        jcb_JcMESSAGES();
+        if jxp {
+            jcf_JcMESSAGES = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

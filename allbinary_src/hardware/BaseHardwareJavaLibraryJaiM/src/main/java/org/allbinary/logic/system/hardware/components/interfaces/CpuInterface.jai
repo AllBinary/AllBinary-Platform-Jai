@@ -14,6 +14,7 @@ jsv_JcCpuInterface: [1] JV;
 jsd_JcCpuInterface :: () {
 }
 jci_JcCpuInterface: bool;
+jcf_JcCpuInterface: bool;
 jdc_JcCpuInterface: *JDesc;
 jdesc_JcCpuInterface :: () -> *JDesc {
     if jdc_JcCpuInterface return jdc_JcCpuInterface;
@@ -54,9 +55,22 @@ jdisp_JcCpuInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCpuInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCpuInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCpuInterface {
+        jr_init_failed(jdesc_JcCpuInterface());
+        return JNULL;
+    }
     if !jci_JcCpuInterface {
         jci_JcCpuInterface = true;
+        jcb_JcCpuInterface();
+        if jxp {
+            jcf_JcCpuInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

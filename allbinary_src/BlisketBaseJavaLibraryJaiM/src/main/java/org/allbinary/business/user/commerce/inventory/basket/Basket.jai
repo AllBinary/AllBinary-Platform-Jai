@@ -16,6 +16,7 @@ jsv_JcBasket: [1] JV;
 jsd_JcBasket :: () {
 }
 jci_JcBasket: bool;
+jcf_JcBasket: bool;
 jdc_JcBasket: *JDesc;
 jdesc_JcBasket :: () -> *JDesc {
     if jdc_JcBasket return jdc_JcBasket;
@@ -64,9 +65,22 @@ jdisp_JcBasket :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasket :: () -> JV {
+    return JNULL;
+}
 s_JcBasket_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasket {
+        jr_init_failed(jdesc_JcBasket());
+        return JNULL;
+    }
     if !jci_JcBasket {
         jci_JcBasket = true;
+        jcb_JcBasket();
+        if jxp {
+            jcf_JcBasket = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

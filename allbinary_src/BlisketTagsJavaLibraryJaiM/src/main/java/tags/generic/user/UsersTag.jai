@@ -9,6 +9,7 @@ jsv_JcUsersTag: [1] JV;
 jsd_JcUsersTag :: () {
 }
 jci_JcUsersTag: bool;
+jcf_JcUsersTag: bool;
 jdc_JcUsersTag: *JDesc;
 jdesc_JcUsersTag :: () -> *JDesc {
     if jdc_JcUsersTag return jdc_JcUsersTag;
@@ -41,12 +42,25 @@ jdisp_JcUsersTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUsersTag_m_jclinit_0 :: () -> JV {
+jcb_JcUsersTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUsersTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcUsersTag {
+        jr_init_failed(jdesc_JcUsersTag());
+        return JNULL;
+    }
     if !jci_JcUsersTag {
         jci_JcUsersTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUsersTag();
+        if jxp {
+            jcf_JcUsersTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

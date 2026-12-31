@@ -8,6 +8,7 @@ jsd_JcUserEmailEventsConfigurationData :: () {
     jsv_JcUserEmailEventsConfigurationData[0] = JNULL;
 }
 jci_JcUserEmailEventsConfigurationData: bool;
+jcf_JcUserEmailEventsConfigurationData: bool;
 jdc_JcUserEmailEventsConfigurationData: *JDesc;
 jdesc_JcUserEmailEventsConfigurationData :: () -> *JDesc {
     if jdc_JcUserEmailEventsConfigurationData return jdc_JcUserEmailEventsConfigurationData;
@@ -35,10 +36,23 @@ jdisp_JcUserEmailEventsConfigurationData :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserEmailEventsConfigurationData :: () -> JV {
+    jsv_JcUserEmailEventsConfigurationData[X_JcUserEmailEventsConfigurationData_f_NAME] = jr_s("EMAIL_EVENTS_CONFIGURATION_NAME");
+    return JNULL;
+}
 s_JcUserEmailEventsConfigurationData_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserEmailEventsConfigurationData {
+        jr_init_failed(jdesc_JcUserEmailEventsConfigurationData());
+        return JNULL;
+    }
     if !jci_JcUserEmailEventsConfigurationData {
         jci_JcUserEmailEventsConfigurationData = true;
-        jsv_JcUserEmailEventsConfigurationData[X_JcUserEmailEventsConfigurationData_f_NAME] = jr_s("EMAIL_EVENTS_CONFIGURATION_NAME");
+        jcb_JcUserEmailEventsConfigurationData();
+        if jxp {
+            jcf_JcUserEmailEventsConfigurationData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

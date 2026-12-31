@@ -15,6 +15,7 @@ jsd_JcFixedPoint :: () {
     jsv_JcFixedPoint[0] = JNULL;
 }
 jci_JcFixedPoint: bool;
+jcf_JcFixedPoint: bool;
 jdc_JcFixedPoint: *JDesc;
 jdesc_JcFixedPoint :: () -> *JDesc {
     if jdc_JcFixedPoint return jdc_JcFixedPoint;
@@ -55,13 +56,26 @@ jdisp_JcFixedPoint :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFixedPoint_m_jclinit_0 :: () -> JV {
+jcb_JcFixedPoint :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFixedPoint_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFixedPoint[X_JcFixedPoint_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFixedPoint_m_jclinit_0 :: () -> JV {
+    if jcf_JcFixedPoint {
+        jr_init_failed(jdesc_JcFixedPoint());
+        return JNULL;
+    }
     if !jci_JcFixedPoint {
         jci_JcFixedPoint = true;
-        jt1 = s_JcFixedPoint_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFixedPoint[X_JcFixedPoint_f_instance] = jt1;
+        jcb_JcFixedPoint();
+        if jxp {
+            jcf_JcFixedPoint = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

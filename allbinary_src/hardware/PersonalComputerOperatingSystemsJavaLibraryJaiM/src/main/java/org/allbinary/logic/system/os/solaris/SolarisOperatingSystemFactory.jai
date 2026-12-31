@@ -10,6 +10,7 @@ jsd_JcSolarisOperatingSystemFactory :: () {
     jsv_JcSolarisOperatingSystemFactory[0] = JNULL;
 }
 jci_JcSolarisOperatingSystemFactory: bool;
+jcf_JcSolarisOperatingSystemFactory: bool;
 jdc_JcSolarisOperatingSystemFactory: *JDesc;
 jdesc_JcSolarisOperatingSystemFactory :: () -> *JDesc {
     if jdc_JcSolarisOperatingSystemFactory return jdc_JcSolarisOperatingSystemFactory;
@@ -40,13 +41,26 @@ jdisp_JcSolarisOperatingSystemFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSolarisOperatingSystemFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSolarisOperatingSystemFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSolarisOperatingSystemFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSolarisOperatingSystemFactory[X_JcSolarisOperatingSystemFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSolarisOperatingSystemFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSolarisOperatingSystemFactory {
+        jr_init_failed(jdesc_JcSolarisOperatingSystemFactory());
+        return JNULL;
+    }
     if !jci_JcSolarisOperatingSystemFactory {
         jci_JcSolarisOperatingSystemFactory = true;
-        jt1 = s_JcSolarisOperatingSystemFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSolarisOperatingSystemFactory[X_JcSolarisOperatingSystemFactory_f_instance] = jt1;
+        jcb_JcSolarisOperatingSystemFactory();
+        if jxp {
+            jcf_JcSolarisOperatingSystemFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -18,6 +18,7 @@ jsd_JcTransformHttpRequestDocument :: () {
     jsv_JcTransformHttpRequestDocument[1] = JNULL;
 }
 jci_JcTransformHttpRequestDocument: bool;
+jcf_JcTransformHttpRequestDocument: bool;
 jdc_JcTransformHttpRequestDocument: *JDesc;
 jdesc_JcTransformHttpRequestDocument :: () -> *JDesc {
     if jdc_JcTransformHttpRequestDocument return jdc_JcTransformHttpRequestDocument;
@@ -55,11 +56,24 @@ jdisp_JcTransformHttpRequestDocument :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformHttpRequestDocument :: () -> JV {
+    jsv_JcTransformHttpRequestDocument[X_JcTransformHttpRequestDocument_f_language] = jr_s("en");
+    jsv_JcTransformHttpRequestDocument[X_JcTransformHttpRequestDocument_f_local] = jr_s("US");
+    return JNULL;
+}
 s_JcTransformHttpRequestDocument_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformHttpRequestDocument {
+        jr_init_failed(jdesc_JcTransformHttpRequestDocument());
+        return JNULL;
+    }
     if !jci_JcTransformHttpRequestDocument {
         jci_JcTransformHttpRequestDocument = true;
-        jsv_JcTransformHttpRequestDocument[X_JcTransformHttpRequestDocument_f_language] = jr_s("en");
-        jsv_JcTransformHttpRequestDocument[X_JcTransformHttpRequestDocument_f_local] = jr_s("US");
+        jcb_JcTransformHttpRequestDocument();
+        if jxp {
+            jcf_JcTransformHttpRequestDocument = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

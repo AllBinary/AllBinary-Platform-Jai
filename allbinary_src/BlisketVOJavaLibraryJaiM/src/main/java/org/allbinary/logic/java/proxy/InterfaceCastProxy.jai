@@ -8,6 +8,7 @@ jsv_JcInterfaceCastProxy: [1] JV;
 jsd_JcInterfaceCastProxy :: () {
 }
 jci_JcInterfaceCastProxy: bool;
+jcf_JcInterfaceCastProxy: bool;
 jdc_JcInterfaceCastProxy: *JDesc;
 jdesc_JcInterfaceCastProxy :: () -> *JDesc {
     if jdc_JcInterfaceCastProxy return jdc_JcInterfaceCastProxy;
@@ -36,9 +37,22 @@ jdisp_JcInterfaceCastProxy :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInterfaceCastProxy :: () -> JV {
+    return JNULL;
+}
 s_JcInterfaceCastProxy_m_jclinit_0 :: () -> JV {
+    if jcf_JcInterfaceCastProxy {
+        jr_init_failed(jdesc_JcInterfaceCastProxy());
+        return JNULL;
+    }
     if !jci_JcInterfaceCastProxy {
         jci_JcInterfaceCastProxy = true;
+        jcb_JcInterfaceCastProxy();
+        if jxp {
+            jcf_JcInterfaceCastProxy = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcTileLayerPositionIntoViewPosition: [1] JV;
 jsd_JcTileLayerPositionIntoViewPosition :: () {
 }
 jci_JcTileLayerPositionIntoViewPosition: bool;
+jcf_JcTileLayerPositionIntoViewPosition: bool;
 jdc_JcTileLayerPositionIntoViewPosition: *JDesc;
 jdesc_JcTileLayerPositionIntoViewPosition :: () -> *JDesc {
     if jdc_JcTileLayerPositionIntoViewPosition return jdc_JcTileLayerPositionIntoViewPosition;
@@ -47,12 +48,25 @@ jdisp_JcTileLayerPositionIntoViewPosition :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcTileLayerPositionIntoViewPosition_m_jclinit_0 :: () -> JV {
+jcb_JcTileLayerPositionIntoViewPosition :: () -> JV {
     jt1: JV;
+    jt1 = s_JcViewPosition_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTileLayerPositionIntoViewPosition_m_jclinit_0 :: () -> JV {
+    if jcf_JcTileLayerPositionIntoViewPosition {
+        jr_init_failed(jdesc_JcTileLayerPositionIntoViewPosition());
+        return JNULL;
+    }
     if !jci_JcTileLayerPositionIntoViewPosition {
         jci_JcTileLayerPositionIntoViewPosition = true;
-        jt1 = s_JcViewPosition_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTileLayerPositionIntoViewPosition();
+        if jxp {
+            jcf_JcTileLayerPositionIntoViewPosition = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

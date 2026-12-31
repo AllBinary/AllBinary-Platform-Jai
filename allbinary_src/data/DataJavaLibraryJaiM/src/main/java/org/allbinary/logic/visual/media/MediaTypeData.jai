@@ -10,6 +10,7 @@ jsd_JcMediaTypeData :: () {
     jsv_JcMediaTypeData[0] = JNULL;
 }
 jci_JcMediaTypeData: bool;
+jcf_JcMediaTypeData: bool;
 jdc_JcMediaTypeData: *JDesc;
 jdesc_JcMediaTypeData :: () -> *JDesc {
     if jdc_JcMediaTypeData return jdc_JcMediaTypeData;
@@ -39,13 +40,26 @@ jdisp_JcMediaTypeData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMediaTypeData_m_jclinit_0 :: () -> JV {
+jcb_JcMediaTypeData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMediaTypeData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMediaTypeData[X_JcMediaTypeData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMediaTypeData_m_jclinit_0 :: () -> JV {
+    if jcf_JcMediaTypeData {
+        jr_init_failed(jdesc_JcMediaTypeData());
+        return JNULL;
+    }
     if !jci_JcMediaTypeData {
         jci_JcMediaTypeData = true;
-        jt1 = s_JcMediaTypeData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMediaTypeData[X_JcMediaTypeData_f_instance] = jt1;
+        jcb_JcMediaTypeData();
+        if jxp {
+            jcf_JcMediaTypeData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

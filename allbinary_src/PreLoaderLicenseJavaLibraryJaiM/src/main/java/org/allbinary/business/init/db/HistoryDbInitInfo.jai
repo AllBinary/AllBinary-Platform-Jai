@@ -9,6 +9,7 @@ jsd_JcHistoryDbInitInfo :: () {
     jsv_JcHistoryDbInitInfo[0] = JNULL;
 }
 jci_JcHistoryDbInitInfo: bool;
+jcf_JcHistoryDbInitInfo: bool;
 jdc_JcHistoryDbInitInfo: *JDesc;
 jdesc_JcHistoryDbInitInfo :: () -> *JDesc {
     if jdc_JcHistoryDbInitInfo return jdc_JcHistoryDbInitInfo;
@@ -38,13 +39,26 @@ jdisp_JcHistoryDbInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHistoryDbInitInfo_m_jclinit_0 :: () -> JV {
+jcb_JcHistoryDbInitInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDbInitInfo_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcHistoryDbInitInfo[X_JcHistoryDbInitInfo_f_INITFILE] = jr_s("historydbinitdata.dat");
+    return JNULL;
+}
+s_JcHistoryDbInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcHistoryDbInitInfo {
+        jr_init_failed(jdesc_JcHistoryDbInitInfo());
+        return JNULL;
+    }
     if !jci_JcHistoryDbInitInfo {
         jci_JcHistoryDbInitInfo = true;
-        jt1 = s_JcDbInitInfo_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcHistoryDbInitInfo[X_JcHistoryDbInitInfo_f_INITFILE] = jr_s("historydbinitdata.dat");
+        jcb_JcHistoryDbInitInfo();
+        if jxp {
+            jcf_JcHistoryDbInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

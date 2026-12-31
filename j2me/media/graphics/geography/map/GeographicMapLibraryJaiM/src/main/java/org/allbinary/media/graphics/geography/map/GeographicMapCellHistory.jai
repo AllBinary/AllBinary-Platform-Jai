@@ -40,6 +40,7 @@ jsd_JcGeographicMapCellHistory :: () {
     jsv_JcGeographicMapCellHistory[0] = JNULL;
 }
 jci_JcGeographicMapCellHistory: bool;
+jcf_JcGeographicMapCellHistory: bool;
 jdc_JcGeographicMapCellHistory: *JDesc;
 jdesc_JcGeographicMapCellHistory :: () -> *JDesc {
     if jdc_JcGeographicMapCellHistory return jdc_JcGeographicMapCellHistory;
@@ -121,13 +122,26 @@ jdisp_JcGeographicMapCellHistory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGeographicMapCellHistory_m_jclinit_0 :: () -> JV {
+jcb_JcGeographicMapCellHistory :: () -> JV {
     jt1: JV;
+    jt1 = jr_newarr(JV.[jI(0)], JNULL);
+    if jxp return JNULL;
+    jsv_JcGeographicMapCellHistory[X_JcGeographicMapCellHistory_f_NULL__GEOGRPAHIC__MAP__HISTORY__ARRAY] = jt1;
+    return JNULL;
+}
+s_JcGeographicMapCellHistory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapCellHistory {
+        jr_init_failed(jdesc_JcGeographicMapCellHistory());
+        return JNULL;
+    }
     if !jci_JcGeographicMapCellHistory {
         jci_JcGeographicMapCellHistory = true;
-        jt1 = jr_newarr(JV.[jI(0)], JNULL);
-        if jxp return JNULL;
-        jsv_JcGeographicMapCellHistory[X_JcGeographicMapCellHistory_f_NULL__GEOGRPAHIC__MAP__HISTORY__ARRAY] = jt1;
+        jcb_JcGeographicMapCellHistory();
+        if jxp {
+            jcf_JcGeographicMapCellHistory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

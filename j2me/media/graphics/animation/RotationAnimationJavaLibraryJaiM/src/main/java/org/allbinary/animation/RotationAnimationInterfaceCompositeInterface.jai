@@ -7,6 +7,7 @@ jsv_JcRotationAnimationInterfaceCompositeInterface: [1] JV;
 jsd_JcRotationAnimationInterfaceCompositeInterface :: () {
 }
 jci_JcRotationAnimationInterfaceCompositeInterface: bool;
+jcf_JcRotationAnimationInterfaceCompositeInterface: bool;
 jdc_JcRotationAnimationInterfaceCompositeInterface: *JDesc;
 jdesc_JcRotationAnimationInterfaceCompositeInterface :: () -> *JDesc {
     if jdc_JcRotationAnimationInterfaceCompositeInterface return jdc_JcRotationAnimationInterfaceCompositeInterface;
@@ -34,9 +35,22 @@ jdisp_JcRotationAnimationInterfaceCompositeInterface :: (s: s32, jthis: JV, a: [
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRotationAnimationInterfaceCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRotationAnimationInterfaceCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRotationAnimationInterfaceCompositeInterface {
+        jr_init_failed(jdesc_JcRotationAnimationInterfaceCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcRotationAnimationInterfaceCompositeInterface {
         jci_JcRotationAnimationInterfaceCompositeInterface = true;
+        jcb_JcRotationAnimationInterfaceCompositeInterface();
+        if jxp {
+            jcf_JcRotationAnimationInterfaceCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

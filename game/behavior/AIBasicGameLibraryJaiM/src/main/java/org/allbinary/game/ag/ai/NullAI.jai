@@ -7,6 +7,7 @@ jsv_JcNullAI: [1] JV;
 jsd_JcNullAI :: () {
 }
 jci_JcNullAI: bool;
+jcf_JcNullAI: bool;
 jdc_JcNullAI: *JDesc;
 jdesc_JcNullAI :: () -> *JDesc {
     if jdc_JcNullAI return jdc_JcNullAI;
@@ -36,12 +37,25 @@ jdisp_JcNullAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullAI_m_jclinit_0 :: () -> JV {
+jcb_JcNullAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcArtificialIntelligence_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNullAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullAI {
+        jr_init_failed(jdesc_JcNullAI());
+        return JNULL;
+    }
     if !jci_JcNullAI {
         jci_JcNullAI = true;
-        jt1 = s_JcArtificialIntelligence_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNullAI();
+        if jxp {
+            jcf_JcNullAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcBasicMenuInputProcessor: [1] JV;
 jsd_JcBasicMenuInputProcessor :: () {
 }
 jci_JcBasicMenuInputProcessor: bool;
+jcf_JcBasicMenuInputProcessor: bool;
 jdc_JcBasicMenuInputProcessor: *JDesc;
 jdesc_JcBasicMenuInputProcessor :: () -> *JDesc {
     if jdc_JcBasicMenuInputProcessor return jdc_JcBasicMenuInputProcessor;
@@ -50,12 +51,25 @@ jdisp_JcBasicMenuInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicMenuInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcBasicMenuInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerGameInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicMenuInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicMenuInputProcessor {
+        jr_init_failed(jdesc_JcBasicMenuInputProcessor());
+        return JNULL;
+    }
     if !jci_JcBasicMenuInputProcessor {
         jci_JcBasicMenuInputProcessor = true;
-        jt1 = s_JcPlayerGameInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicMenuInputProcessor();
+        if jxp {
+            jcf_JcBasicMenuInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

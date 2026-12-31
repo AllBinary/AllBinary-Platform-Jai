@@ -7,6 +7,7 @@ jsv_JcAndroidGameKey: [1] JV;
 jsd_JcAndroidGameKey :: () {
 }
 jci_JcAndroidGameKey: bool;
+jcf_JcAndroidGameKey: bool;
 jdc_JcAndroidGameKey: *JDesc;
 jdesc_JcAndroidGameKey :: () -> *JDesc {
     if jdc_JcAndroidGameKey return jdc_JcAndroidGameKey;
@@ -33,12 +34,25 @@ jdisp_JcAndroidGameKey :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidGameKey_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidGameKey :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAndroidGameKey_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidGameKey {
+        jr_init_failed(jdesc_JcAndroidGameKey());
+        return JNULL;
+    }
     if !jci_JcAndroidGameKey {
         jci_JcAndroidGameKey = true;
-        jt1 = s_JcInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAndroidGameKey();
+        if jxp {
+            jcf_JcAndroidGameKey = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

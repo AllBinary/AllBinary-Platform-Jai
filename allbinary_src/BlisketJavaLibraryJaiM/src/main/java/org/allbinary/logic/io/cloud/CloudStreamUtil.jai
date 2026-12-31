@@ -12,6 +12,7 @@ jsd_JcCloudStreamUtil :: () {
     jsv_JcCloudStreamUtil[0] = JNULL;
 }
 jci_JcCloudStreamUtil: bool;
+jcf_JcCloudStreamUtil: bool;
 jdc_JcCloudStreamUtil: *JDesc;
 jdesc_JcCloudStreamUtil :: () -> *JDesc {
     if jdc_JcCloudStreamUtil return jdc_JcCloudStreamUtil;
@@ -46,13 +47,26 @@ jdisp_JcCloudStreamUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCloudStreamUtil_m_jclinit_0 :: () -> JV {
+jcb_JcCloudStreamUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCloudStreamUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCloudStreamUtil[X_JcCloudStreamUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCloudStreamUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcCloudStreamUtil {
+        jr_init_failed(jdesc_JcCloudStreamUtil());
+        return JNULL;
+    }
     if !jci_JcCloudStreamUtil {
         jci_JcCloudStreamUtil = true;
-        jt1 = s_JcCloudStreamUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCloudStreamUtil[X_JcCloudStreamUtil_f_instance] = jt1;
+        jcb_JcCloudStreamUtil();
+        if jxp {
+            jcf_JcCloudStreamUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

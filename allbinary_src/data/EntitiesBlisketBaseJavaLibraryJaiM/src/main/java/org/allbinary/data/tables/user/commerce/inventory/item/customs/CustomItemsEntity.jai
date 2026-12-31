@@ -15,6 +15,7 @@ jsv_JcCustomItemsEntity: [1] JV;
 jsd_JcCustomItemsEntity :: () {
 }
 jci_JcCustomItemsEntity: bool;
+jcf_JcCustomItemsEntity: bool;
 jdc_JcCustomItemsEntity: *JDesc;
 jdesc_JcCustomItemsEntity :: () -> *JDesc {
     if jdc_JcCustomItemsEntity return jdc_JcCustomItemsEntity;
@@ -58,12 +59,25 @@ jdisp_JcCustomItemsEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomItemsEntity_m_jclinit_0 :: () -> JV {
+jcb_JcCustomItemsEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomItemsEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomItemsEntity {
+        jr_init_failed(jdesc_JcCustomItemsEntity());
+        return JNULL;
+    }
     if !jci_JcCustomItemsEntity {
         jci_JcCustomItemsEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomItemsEntity();
+        if jxp {
+            jcf_JcCustomItemsEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

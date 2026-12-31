@@ -7,6 +7,7 @@ jsv_JcDownloadItemsTag: [1] JV;
 jsd_JcDownloadItemsTag :: () {
 }
 jci_JcDownloadItemsTag: bool;
+jcf_JcDownloadItemsTag: bool;
 jdc_JcDownloadItemsTag: *JDesc;
 jdesc_JcDownloadItemsTag :: () -> *JDesc {
     if jdc_JcDownloadItemsTag return jdc_JcDownloadItemsTag;
@@ -36,12 +37,25 @@ jdisp_JcDownloadItemsTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDownloadItemsTag_m_jclinit_0 :: () -> JV {
+jcb_JcDownloadItemsTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDownloadItemsTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownloadItemsTag {
+        jr_init_failed(jdesc_JcDownloadItemsTag());
+        return JNULL;
+    }
     if !jci_JcDownloadItemsTag {
         jci_JcDownloadItemsTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDownloadItemsTag();
+        if jxp {
+            jcf_JcDownloadItemsTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

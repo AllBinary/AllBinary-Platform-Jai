@@ -13,6 +13,7 @@ jsv_JcInsertMetaValidationView: [1] JV;
 jsd_JcInsertMetaValidationView :: () {
 }
 jci_JcInsertMetaValidationView: bool;
+jcf_JcInsertMetaValidationView: bool;
 jdc_JcInsertMetaValidationView: *JDesc;
 jdesc_JcInsertMetaValidationView :: () -> *JDesc {
     if jdc_JcInsertMetaValidationView return jdc_JcInsertMetaValidationView;
@@ -51,12 +52,25 @@ jdisp_JcInsertMetaValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInsertMetaValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcInsertMetaValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMetaView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInsertMetaValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcInsertMetaValidationView {
+        jr_init_failed(jdesc_JcInsertMetaValidationView());
+        return JNULL;
+    }
     if !jci_JcInsertMetaValidationView {
         jci_JcInsertMetaValidationView = true;
-        jt1 = s_JcMetaView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInsertMetaValidationView();
+        if jxp {
+            jcf_JcInsertMetaValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

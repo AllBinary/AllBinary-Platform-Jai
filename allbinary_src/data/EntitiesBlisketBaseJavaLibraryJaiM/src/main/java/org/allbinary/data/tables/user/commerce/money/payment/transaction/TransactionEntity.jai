@@ -13,6 +13,7 @@ jsv_JcTransactionEntity: [1] JV;
 jsd_JcTransactionEntity :: () {
 }
 jci_JcTransactionEntity: bool;
+jcf_JcTransactionEntity: bool;
 jdc_JcTransactionEntity: *JDesc;
 jdesc_JcTransactionEntity :: () -> *JDesc {
     if jdc_JcTransactionEntity return jdc_JcTransactionEntity;
@@ -53,12 +54,25 @@ jdisp_JcTransactionEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransactionEntity_m_jclinit_0 :: () -> JV {
+jcb_JcTransactionEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransactionEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransactionEntity {
+        jr_init_failed(jdesc_JcTransactionEntity());
+        return JNULL;
+    }
     if !jci_JcTransactionEntity {
         jci_JcTransactionEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransactionEntity();
+        if jxp {
+            jcf_JcTransactionEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

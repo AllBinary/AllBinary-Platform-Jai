@@ -34,6 +34,7 @@ jsv_JcImageAnalysisResultsJPanel: [1] JV;
 jsd_JcImageAnalysisResultsJPanel :: () {
 }
 jci_JcImageAnalysisResultsJPanel: bool;
+jcf_JcImageAnalysisResultsJPanel: bool;
 jdc_JcImageAnalysisResultsJPanel: *JDesc;
 jdesc_JcImageAnalysisResultsJPanel :: () -> *JDesc {
     if jdc_JcImageAnalysisResultsJPanel return jdc_JcImageAnalysisResultsJPanel;
@@ -88,12 +89,25 @@ jdisp_JcImageAnalysisResultsJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageAnalysisResultsJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcImageAnalysisResultsJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageAnalysisResultsJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageAnalysisResultsJPanel {
+        jr_init_failed(jdesc_JcImageAnalysisResultsJPanel());
+        return JNULL;
+    }
     if !jci_JcImageAnalysisResultsJPanel {
         jci_JcImageAnalysisResultsJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageAnalysisResultsJPanel();
+        if jxp {
+            jcf_JcImageAnalysisResultsJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -18,6 +18,7 @@ jsd_JcGPoint :: () {
     jsv_JcGPoint[0] = JNULL;
 }
 jci_JcGPoint: bool;
+jcf_JcGPoint: bool;
 jdc_JcGPoint: *JDesc;
 jdesc_JcGPoint :: () -> *JDesc {
     if jdc_JcGPoint return jdc_JcGPoint;
@@ -59,10 +60,23 @@ jdisp_JcGPoint :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGPoint :: () -> JV {
+    jsv_JcGPoint[X_JcGPoint_f_POINT__LABEL] = jr_s("Point: ");
+    return JNULL;
+}
 s_JcGPoint_m_jclinit_0 :: () -> JV {
+    if jcf_JcGPoint {
+        jr_init_failed(jdesc_JcGPoint());
+        return JNULL;
+    }
     if !jci_JcGPoint {
         jci_JcGPoint = true;
-        jsv_JcGPoint[X_JcGPoint_f_POINT__LABEL] = jr_s("Point: ");
+        jcb_JcGPoint();
+        if jxp {
+            jcf_JcGPoint = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

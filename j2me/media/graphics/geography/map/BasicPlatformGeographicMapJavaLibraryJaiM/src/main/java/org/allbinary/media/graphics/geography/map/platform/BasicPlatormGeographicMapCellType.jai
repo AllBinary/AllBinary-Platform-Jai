@@ -9,6 +9,7 @@ jsv_JcBasicPlatormGeographicMapCellType: [1] JV;
 jsd_JcBasicPlatormGeographicMapCellType :: () {
 }
 jci_JcBasicPlatormGeographicMapCellType: bool;
+jcf_JcBasicPlatormGeographicMapCellType: bool;
 jdc_JcBasicPlatormGeographicMapCellType: *JDesc;
 jdesc_JcBasicPlatormGeographicMapCellType :: () -> *JDesc {
     if jdc_JcBasicPlatormGeographicMapCellType return jdc_JcBasicPlatormGeographicMapCellType;
@@ -38,9 +39,22 @@ jdisp_JcBasicPlatormGeographicMapCellType :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicPlatormGeographicMapCellType :: () -> JV {
+    return JNULL;
+}
 s_JcBasicPlatormGeographicMapCellType_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicPlatormGeographicMapCellType {
+        jr_init_failed(jdesc_JcBasicPlatormGeographicMapCellType());
+        return JNULL;
+    }
     if !jci_JcBasicPlatormGeographicMapCellType {
         jci_JcBasicPlatormGeographicMapCellType = true;
+        jcb_JcBasicPlatormGeographicMapCellType();
+        if jxp {
+            jcf_JcBasicPlatormGeographicMapCellType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -108,7 +122,7 @@ i_JcBasicPlatormGeographicMapCellType_m_jinit__JcBasicPlatormGeographicMapCellTy
         jt1 = jr_send(v_l__typeAsInteger, Z_jm__intValue_0, JV.[]);
         if jxp return JNULL;
         v_l__type = jt1;
-        jt1 = s_JcGeographicMapCellType_m_jnew_2(v_l__type, jI(0));
+        jt1 = s_JcGeographicMapCellTypeFactory_m_jm__getOrCreate_1(v_l__type);
         if jxp return JNULL;
         jr_aset(v_l__typeArray, v_l__index, v_l__type);
         if jxp return JNULL;

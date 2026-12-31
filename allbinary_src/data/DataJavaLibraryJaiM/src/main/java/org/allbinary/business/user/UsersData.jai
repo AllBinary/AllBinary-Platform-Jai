@@ -8,6 +8,7 @@ jsd_JcUsersData :: () {
     jsv_JcUsersData[0] = JNULL;
 }
 jci_JcUsersData: bool;
+jcf_JcUsersData: bool;
 jdc_JcUsersData: *JDesc;
 jdesc_JcUsersData :: () -> *JDesc {
     if jdc_JcUsersData return jdc_JcUsersData;
@@ -35,10 +36,23 @@ jdisp_JcUsersData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUsersData :: () -> JV {
+    jsv_JcUsersData[X_JcUsersData_f_NAME] = jr_s("USERS_NAME");
+    return JNULL;
+}
 s_JcUsersData_m_jclinit_0 :: () -> JV {
+    if jcf_JcUsersData {
+        jr_init_failed(jdesc_JcUsersData());
+        return JNULL;
+    }
     if !jci_JcUsersData {
         jci_JcUsersData = true;
-        jsv_JcUsersData[X_JcUsersData_f_NAME] = jr_s("USERS_NAME");
+        jcb_JcUsersData();
+        if jxp {
+            jcf_JcUsersData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

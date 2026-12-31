@@ -6,6 +6,7 @@ jsv_JcGraphicsItemInterfaceFactoryInterface: [1] JV;
 jsd_JcGraphicsItemInterfaceFactoryInterface :: () {
 }
 jci_JcGraphicsItemInterfaceFactoryInterface: bool;
+jcf_JcGraphicsItemInterfaceFactoryInterface: bool;
 jdc_JcGraphicsItemInterfaceFactoryInterface: *JDesc;
 jdesc_JcGraphicsItemInterfaceFactoryInterface :: () -> *JDesc {
     if jdc_JcGraphicsItemInterfaceFactoryInterface return jdc_JcGraphicsItemInterfaceFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcGraphicsItemInterfaceFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGraphicsItemInterfaceFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGraphicsItemInterfaceFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGraphicsItemInterfaceFactoryInterface {
+        jr_init_failed(jdesc_JcGraphicsItemInterfaceFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcGraphicsItemInterfaceFactoryInterface {
         jci_JcGraphicsItemInterfaceFactoryInterface = true;
+        jcb_JcGraphicsItemInterfaceFactoryInterface();
+        if jxp {
+            jcf_JcGraphicsItemInterfaceFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

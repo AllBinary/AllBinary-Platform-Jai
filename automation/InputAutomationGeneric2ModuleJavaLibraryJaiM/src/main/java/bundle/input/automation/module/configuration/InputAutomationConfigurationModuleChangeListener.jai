@@ -7,6 +7,7 @@ jsv_JcInputAutomationConfigurationModuleChangeListener: [1] JV;
 jsd_JcInputAutomationConfigurationModuleChangeListener :: () {
 }
 jci_JcInputAutomationConfigurationModuleChangeListener: bool;
+jcf_JcInputAutomationConfigurationModuleChangeListener: bool;
 jdc_JcInputAutomationConfigurationModuleChangeListener: *JDesc;
 jdesc_JcInputAutomationConfigurationModuleChangeListener :: () -> *JDesc {
     if jdc_JcInputAutomationConfigurationModuleChangeListener return jdc_JcInputAutomationConfigurationModuleChangeListener;
@@ -33,9 +34,22 @@ jdisp_JcInputAutomationConfigurationModuleChangeListener :: (s: s32, jthis: JV, 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationConfigurationModuleChangeListener :: () -> JV {
+    return JNULL;
+}
 s_JcInputAutomationConfigurationModuleChangeListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationConfigurationModuleChangeListener {
+        jr_init_failed(jdesc_JcInputAutomationConfigurationModuleChangeListener());
+        return JNULL;
+    }
     if !jci_JcInputAutomationConfigurationModuleChangeListener {
         jci_JcInputAutomationConfigurationModuleChangeListener = true;
+        jcb_JcInputAutomationConfigurationModuleChangeListener();
+        if jxp {
+            jcf_JcInputAutomationConfigurationModuleChangeListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

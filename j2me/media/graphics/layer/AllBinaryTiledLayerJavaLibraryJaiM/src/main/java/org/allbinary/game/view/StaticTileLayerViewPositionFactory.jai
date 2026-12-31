@@ -7,6 +7,7 @@ jsv_JcStaticTileLayerViewPositionFactory: [1] JV;
 jsd_JcStaticTileLayerViewPositionFactory :: () {
 }
 jci_JcStaticTileLayerViewPositionFactory: bool;
+jcf_JcStaticTileLayerViewPositionFactory: bool;
 jdc_JcStaticTileLayerViewPositionFactory: *JDesc;
 jdesc_JcStaticTileLayerViewPositionFactory :: () -> *JDesc {
     if jdc_JcStaticTileLayerViewPositionFactory return jdc_JcStaticTileLayerViewPositionFactory;
@@ -37,9 +38,22 @@ jdisp_JcStaticTileLayerViewPositionFactory :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStaticTileLayerViewPositionFactory :: () -> JV {
+    return JNULL;
+}
 s_JcStaticTileLayerViewPositionFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStaticTileLayerViewPositionFactory {
+        jr_init_failed(jdesc_JcStaticTileLayerViewPositionFactory());
+        return JNULL;
+    }
     if !jci_JcStaticTileLayerViewPositionFactory {
         jci_JcStaticTileLayerViewPositionFactory = true;
+        jcb_JcStaticTileLayerViewPositionFactory();
+        if jxp {
+            jcf_JcStaticTileLayerViewPositionFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

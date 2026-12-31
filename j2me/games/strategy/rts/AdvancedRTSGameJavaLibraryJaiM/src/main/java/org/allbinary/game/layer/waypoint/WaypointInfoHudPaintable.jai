@@ -14,6 +14,7 @@ jsv_JcWaypointInfoHudPaintable: [1] JV;
 jsd_JcWaypointInfoHudPaintable :: () {
 }
 jci_JcWaypointInfoHudPaintable: bool;
+jcf_JcWaypointInfoHudPaintable: bool;
 jdc_JcWaypointInfoHudPaintable: *JDesc;
 jdesc_JcWaypointInfoHudPaintable :: () -> *JDesc {
     if jdc_JcWaypointInfoHudPaintable return jdc_JcWaypointInfoHudPaintable;
@@ -54,12 +55,25 @@ jdisp_JcWaypointInfoHudPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypointInfoHudPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcWaypointInfoHudPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSelectionHudPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWaypointInfoHudPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointInfoHudPaintable {
+        jr_init_failed(jdesc_JcWaypointInfoHudPaintable());
+        return JNULL;
+    }
     if !jci_JcWaypointInfoHudPaintable {
         jci_JcWaypointInfoHudPaintable = true;
-        jt1 = s_JcSelectionHudPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWaypointInfoHudPaintable();
+        if jxp {
+            jcf_JcWaypointInfoHudPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

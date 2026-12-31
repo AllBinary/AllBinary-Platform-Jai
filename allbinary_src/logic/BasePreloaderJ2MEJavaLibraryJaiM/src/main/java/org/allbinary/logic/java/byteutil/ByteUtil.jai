@@ -13,6 +13,7 @@ jsd_JcByteUtil :: () {
     jsv_JcByteUtil[0] = JNULL;
 }
 jci_JcByteUtil: bool;
+jcf_JcByteUtil: bool;
 jdc_JcByteUtil: *JDesc;
 jdesc_JcByteUtil :: () -> *JDesc {
     if jdc_JcByteUtil return jdc_JcByteUtil;
@@ -50,13 +51,26 @@ jdisp_JcByteUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcByteUtil_m_jclinit_0 :: () -> JV {
+jcb_JcByteUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcByteUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcByteUtil[X_JcByteUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcByteUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcByteUtil {
+        jr_init_failed(jdesc_JcByteUtil());
+        return JNULL;
+    }
     if !jci_JcByteUtil {
         jci_JcByteUtil = true;
-        jt1 = s_JcByteUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcByteUtil[X_JcByteUtil_f_instance] = jt1;
+        jcb_JcByteUtil();
+        if jxp {
+            jcf_JcByteUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

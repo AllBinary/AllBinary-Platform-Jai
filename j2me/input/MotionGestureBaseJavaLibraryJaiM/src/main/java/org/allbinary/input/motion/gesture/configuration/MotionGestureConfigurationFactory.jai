@@ -8,6 +8,7 @@ jsd_JcMotionGestureConfigurationFactory :: () {
     jsv_JcMotionGestureConfigurationFactory[0] = JNULL;
 }
 jci_JcMotionGestureConfigurationFactory: bool;
+jcf_JcMotionGestureConfigurationFactory: bool;
 jdc_JcMotionGestureConfigurationFactory: *JDesc;
 jdesc_JcMotionGestureConfigurationFactory :: () -> *JDesc {
     if jdc_JcMotionGestureConfigurationFactory return jdc_JcMotionGestureConfigurationFactory;
@@ -35,13 +36,26 @@ jdisp_JcMotionGestureConfigurationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcMotionGestureConfigurationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcMotionGestureConfigurationFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMotionGestureConfiguration_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMotionGestureConfigurationFactory[X_JcMotionGestureConfigurationFactory_f_config] = jt1;
+    return JNULL;
+}
+s_JcMotionGestureConfigurationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionGestureConfigurationFactory {
+        jr_init_failed(jdesc_JcMotionGestureConfigurationFactory());
+        return JNULL;
+    }
     if !jci_JcMotionGestureConfigurationFactory {
         jci_JcMotionGestureConfigurationFactory = true;
-        jt1 = s_JcMotionGestureConfiguration_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMotionGestureConfigurationFactory[X_JcMotionGestureConfigurationFactory_f_config] = jt1;
+        jcb_JcMotionGestureConfigurationFactory();
+        if jxp {
+            jcf_JcMotionGestureConfigurationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

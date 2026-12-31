@@ -11,6 +11,7 @@ jsv_JcShakeAnimationListener: [1] JV;
 jsd_JcShakeAnimationListener :: () {
 }
 jci_JcShakeAnimationListener: bool;
+jcf_JcShakeAnimationListener: bool;
 jdc_JcShakeAnimationListener: *JDesc;
 jdesc_JcShakeAnimationListener :: () -> *JDesc {
     if jdc_JcShakeAnimationListener return jdc_JcShakeAnimationListener;
@@ -48,9 +49,22 @@ jdisp_JcShakeAnimationListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShakeAnimationListener :: () -> JV {
+    return JNULL;
+}
 s_JcShakeAnimationListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcShakeAnimationListener {
+        jr_init_failed(jdesc_JcShakeAnimationListener());
+        return JNULL;
+    }
     if !jci_JcShakeAnimationListener {
         jci_JcShakeAnimationListener = true;
+        jcb_JcShakeAnimationListener();
+        if jxp {
+            jcf_JcShakeAnimationListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

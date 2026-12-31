@@ -26,6 +26,7 @@ jsd_JcLayerManagerLogging :: () {
     jsv_JcLayerManagerLogging[1] = jB(false);
 }
 jci_JcLayerManagerLogging: bool;
+jcf_JcLayerManagerLogging: bool;
 jdc_JcLayerManagerLogging: *JDesc;
 jdesc_JcLayerManagerLogging :: () -> *JDesc {
     if jdc_JcLayerManagerLogging return jdc_JcLayerManagerLogging;
@@ -75,16 +76,29 @@ jdisp_JcLayerManagerLogging :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerManagerLogging_m_jclinit_0 :: () -> JV {
+jcb_JcLayerManagerLogging :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerManagerLoggingBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcLayerManagerLogging_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLayerManagerLogging[X_JcLayerManagerLogging_f_instance] = jt1;
+    jsv_JcLayerManagerLogging[X_JcLayerManagerLogging_f_removeFailed] = jB(false);
+    return JNULL;
+}
+s_JcLayerManagerLogging_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerManagerLogging {
+        jr_init_failed(jdesc_JcLayerManagerLogging());
+        return JNULL;
+    }
     if !jci_JcLayerManagerLogging {
         jci_JcLayerManagerLogging = true;
-        jt1 = s_JcLayerManagerLoggingBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcLayerManagerLogging_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLayerManagerLogging[X_JcLayerManagerLogging_f_instance] = jt1;
-        jsv_JcLayerManagerLogging[X_JcLayerManagerLogging_f_removeFailed] = jB(false);
+        jcb_JcLayerManagerLogging();
+        if jxp {
+            jcf_JcLayerManagerLogging = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

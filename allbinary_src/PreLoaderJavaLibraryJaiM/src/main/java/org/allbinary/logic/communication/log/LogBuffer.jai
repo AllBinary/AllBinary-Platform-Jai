@@ -10,6 +10,7 @@ jsv_JcLogBuffer: [1] JV;
 jsd_JcLogBuffer :: () {
 }
 jci_JcLogBuffer: bool;
+jcf_JcLogBuffer: bool;
 jdc_JcLogBuffer: *JDesc;
 jdesc_JcLogBuffer :: () -> *JDesc {
     if jdc_JcLogBuffer return jdc_JcLogBuffer;
@@ -43,9 +44,22 @@ jdisp_JcLogBuffer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLogBuffer :: () -> JV {
+    return JNULL;
+}
 s_JcLogBuffer_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogBuffer {
+        jr_init_failed(jdesc_JcLogBuffer());
+        return JNULL;
+    }
     if !jci_JcLogBuffer {
         jci_JcLogBuffer = true;
+        jcb_JcLogBuffer();
+        if jxp {
+            jcf_JcLogBuffer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

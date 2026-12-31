@@ -17,6 +17,7 @@ jsv_JcGenericProfileAction: [1] JV;
 jsd_JcGenericProfileAction :: () {
 }
 jci_JcGenericProfileAction: bool;
+jcf_JcGenericProfileAction: bool;
 jdc_JcGenericProfileAction: *JDesc;
 jdesc_JcGenericProfileAction :: () -> *JDesc {
     if jdc_JcGenericProfileAction return jdc_JcGenericProfileAction;
@@ -60,9 +61,22 @@ jdisp_JcGenericProfileAction :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericProfileAction :: () -> JV {
+    return JNULL;
+}
 s_JcGenericProfileAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfileAction {
+        jr_init_failed(jdesc_JcGenericProfileAction());
+        return JNULL;
+    }
     if !jci_JcGenericProfileAction {
         jci_JcGenericProfileAction = true;
+        jcb_JcGenericProfileAction();
+        if jxp {
+            jcf_JcGenericProfileAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

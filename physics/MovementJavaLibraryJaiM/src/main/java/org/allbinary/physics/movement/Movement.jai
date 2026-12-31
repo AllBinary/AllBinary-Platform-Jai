@@ -9,6 +9,7 @@ jsv_JcMovement: [1] JV;
 jsd_JcMovement :: () {
 }
 jci_JcMovement: bool;
+jcf_JcMovement: bool;
 jdc_JcMovement: *JDesc;
 jdesc_JcMovement :: () -> *JDesc {
     if jdc_JcMovement return jdc_JcMovement;
@@ -43,9 +44,22 @@ jdisp_JcMovement :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMovement :: () -> JV {
+    return JNULL;
+}
 s_JcMovement_m_jclinit_0 :: () -> JV {
+    if jcf_JcMovement {
+        jr_init_failed(jdesc_JcMovement());
+        return JNULL;
+    }
     if !jci_JcMovement {
         jci_JcMovement = true;
+        jcb_JcMovement();
+        if jxp {
+            jcf_JcMovement = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

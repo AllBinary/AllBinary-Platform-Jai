@@ -6,6 +6,7 @@ jsv_JcBasicArrayListD: [1] JV;
 jsd_JcBasicArrayListD :: () {
 }
 jci_JcBasicArrayListD: bool;
+jcf_JcBasicArrayListD: bool;
 jdc_JcBasicArrayListD: *JDesc;
 jdesc_JcBasicArrayListD :: () -> *JDesc {
     if jdc_JcBasicArrayListD return jdc_JcBasicArrayListD;
@@ -33,12 +34,25 @@ jdisp_JcBasicArrayListD :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicArrayListD_m_jclinit_0 :: () -> JV {
+jcb_JcBasicArrayListD :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicArrayListS_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicArrayListD_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicArrayListD {
+        jr_init_failed(jdesc_JcBasicArrayListD());
+        return JNULL;
+    }
     if !jci_JcBasicArrayListD {
         jci_JcBasicArrayListD = true;
-        jt1 = s_JcBasicArrayListS_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicArrayListD();
+        if jxp {
+            jcf_JcBasicArrayListD = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

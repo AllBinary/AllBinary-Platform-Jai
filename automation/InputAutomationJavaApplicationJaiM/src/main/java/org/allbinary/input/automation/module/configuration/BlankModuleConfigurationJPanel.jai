@@ -8,6 +8,7 @@ jsv_JcBlankModuleConfigurationJPanel: [1] JV;
 jsd_JcBlankModuleConfigurationJPanel :: () {
 }
 jci_JcBlankModuleConfigurationJPanel: bool;
+jcf_JcBlankModuleConfigurationJPanel: bool;
 jdc_JcBlankModuleConfigurationJPanel: *JDesc;
 jdesc_JcBlankModuleConfigurationJPanel :: () -> *JDesc {
     if jdc_JcBlankModuleConfigurationJPanel return jdc_JcBlankModuleConfigurationJPanel;
@@ -38,12 +39,25 @@ jdisp_JcBlankModuleConfigurationJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBlankModuleConfigurationJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcBlankModuleConfigurationJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBlankModuleConfigurationJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcBlankModuleConfigurationJPanel {
+        jr_init_failed(jdesc_JcBlankModuleConfigurationJPanel());
+        return JNULL;
+    }
     if !jci_JcBlankModuleConfigurationJPanel {
         jci_JcBlankModuleConfigurationJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBlankModuleConfigurationJPanel();
+        if jxp {
+            jcf_JcBlankModuleConfigurationJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

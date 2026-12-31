@@ -6,6 +6,7 @@ jsv_JcCapturedImageWorkerResultsListener: [1] JV;
 jsd_JcCapturedImageWorkerResultsListener :: () {
 }
 jci_JcCapturedImageWorkerResultsListener: bool;
+jcf_JcCapturedImageWorkerResultsListener: bool;
 jdc_JcCapturedImageWorkerResultsListener: *JDesc;
 jdesc_JcCapturedImageWorkerResultsListener :: () -> *JDesc {
     if jdc_JcCapturedImageWorkerResultsListener return jdc_JcCapturedImageWorkerResultsListener;
@@ -31,9 +32,22 @@ jdisp_JcCapturedImageWorkerResultsListener :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCapturedImageWorkerResultsListener :: () -> JV {
+    return JNULL;
+}
 s_JcCapturedImageWorkerResultsListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcCapturedImageWorkerResultsListener {
+        jr_init_failed(jdesc_JcCapturedImageWorkerResultsListener());
+        return JNULL;
+    }
     if !jci_JcCapturedImageWorkerResultsListener {
         jci_JcCapturedImageWorkerResultsListener = true;
+        jcb_JcCapturedImageWorkerResultsListener();
+        if jxp {
+            jcf_JcCapturedImageWorkerResultsListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcTenderTypeFactory :: () {
     jsv_JcTenderTypeFactory[0] = JNULL;
 }
 jci_JcTenderTypeFactory: bool;
+jcf_JcTenderTypeFactory: bool;
 jdc_JcTenderTypeFactory: *JDesc;
 jdesc_JcTenderTypeFactory :: () -> *JDesc {
     if jdc_JcTenderTypeFactory return jdc_JcTenderTypeFactory;
@@ -41,13 +42,26 @@ jdisp_JcTenderTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTenderTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTenderTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTenderTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTenderTypeFactory[X_JcTenderTypeFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTenderTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTenderTypeFactory {
+        jr_init_failed(jdesc_JcTenderTypeFactory());
+        return JNULL;
+    }
     if !jci_JcTenderTypeFactory {
         jci_JcTenderTypeFactory = true;
-        jt1 = s_JcTenderTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTenderTypeFactory[X_JcTenderTypeFactory_f_instance] = jt1;
+        jcb_JcTenderTypeFactory();
+        if jxp {
+            jcf_JcTenderTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

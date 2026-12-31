@@ -27,6 +27,7 @@ jsd_JcAbPath :: () {
     jsv_JcAbPath[0] = JNULL;
 }
 jci_JcAbPath: bool;
+jcf_JcAbPath: bool;
 jdc_JcAbPath: *JDesc;
 jdesc_JcAbPath :: () -> *JDesc {
     if jdc_JcAbPath return jdc_JcAbPath;
@@ -80,10 +81,23 @@ jdisp_JcAbPath :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbPath :: () -> JV {
+    jsv_JcAbPath[X_JcAbPath_f_NETWORK__SEP] = jr_s(":/");
+    return JNULL;
+}
 s_JcAbPath_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbPath {
+        jr_init_failed(jdesc_JcAbPath());
+        return JNULL;
+    }
     if !jci_JcAbPath {
         jci_JcAbPath = true;
-        jsv_JcAbPath[X_JcAbPath_f_NETWORK__SEP] = jr_s(":/");
+        jcb_JcAbPath();
+        if jxp {
+            jcf_JcAbPath = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

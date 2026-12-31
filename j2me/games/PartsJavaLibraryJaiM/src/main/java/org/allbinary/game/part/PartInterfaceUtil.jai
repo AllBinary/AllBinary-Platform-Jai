@@ -8,6 +8,7 @@ jsd_JcPartInterfaceUtil :: () {
     jsv_JcPartInterfaceUtil[0] = JNULL;
 }
 jci_JcPartInterfaceUtil: bool;
+jcf_JcPartInterfaceUtil: bool;
 jdc_JcPartInterfaceUtil: *JDesc;
 jdesc_JcPartInterfaceUtil :: () -> *JDesc {
     if jdc_JcPartInterfaceUtil return jdc_JcPartInterfaceUtil;
@@ -35,13 +36,26 @@ jdisp_JcPartInterfaceUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPartInterfaceUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPartInterfaceUtil :: () -> JV {
     jt1: JV;
+    jt1 = jr_newarr(JV.[jI(0)], JNULL);
+    if jxp return JNULL;
+    jsv_JcPartInterfaceUtil[X_JcPartInterfaceUtil_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcPartInterfaceUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPartInterfaceUtil {
+        jr_init_failed(jdesc_JcPartInterfaceUtil());
+        return JNULL;
+    }
     if !jci_JcPartInterfaceUtil {
         jci_JcPartInterfaceUtil = true;
-        jt1 = jr_newarr(JV.[jI(0)], JNULL);
-        if jxp return JNULL;
-        jsv_JcPartInterfaceUtil[X_JcPartInterfaceUtil_f_SINGLETON] = jt1;
+        jcb_JcPartInterfaceUtil();
+        if jxp {
+            jcf_JcPartInterfaceUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

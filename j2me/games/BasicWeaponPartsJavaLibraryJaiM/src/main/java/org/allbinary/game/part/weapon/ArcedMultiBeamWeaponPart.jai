@@ -10,6 +10,7 @@ jsv_JcArcedMultiBeamWeaponPart: [1] JV;
 jsd_JcArcedMultiBeamWeaponPart :: () {
 }
 jci_JcArcedMultiBeamWeaponPart: bool;
+jcf_JcArcedMultiBeamWeaponPart: bool;
 jdc_JcArcedMultiBeamWeaponPart: *JDesc;
 jdesc_JcArcedMultiBeamWeaponPart :: () -> *JDesc {
     if jdc_JcArcedMultiBeamWeaponPart return jdc_JcArcedMultiBeamWeaponPart;
@@ -39,12 +40,25 @@ jdisp_JcArcedMultiBeamWeaponPart :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcArcedMultiBeamWeaponPart_m_jclinit_0 :: () -> JV {
+jcb_JcArcedMultiBeamWeaponPart :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicWeaponPart_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcArcedMultiBeamWeaponPart_m_jclinit_0 :: () -> JV {
+    if jcf_JcArcedMultiBeamWeaponPart {
+        jr_init_failed(jdesc_JcArcedMultiBeamWeaponPart());
+        return JNULL;
+    }
     if !jci_JcArcedMultiBeamWeaponPart {
         jci_JcArcedMultiBeamWeaponPart = true;
-        jt1 = s_JcBasicWeaponPart_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcArcedMultiBeamWeaponPart();
+        if jxp {
+            jcf_JcArcedMultiBeamWeaponPart = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

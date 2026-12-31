@@ -11,6 +11,7 @@ jsv_JcKeylessBasicArrayListCache: [1] JV;
 jsd_JcKeylessBasicArrayListCache :: () {
 }
 jci_JcKeylessBasicArrayListCache: bool;
+jcf_JcKeylessBasicArrayListCache: bool;
 jdc_JcKeylessBasicArrayListCache: *JDesc;
 jdesc_JcKeylessBasicArrayListCache :: () -> *JDesc {
     if jdc_JcKeylessBasicArrayListCache return jdc_JcKeylessBasicArrayListCache;
@@ -46,12 +47,25 @@ jdisp_JcKeylessBasicArrayListCache :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcKeylessBasicArrayListCache_m_jclinit_0 :: () -> JV {
+jcb_JcKeylessBasicArrayListCache :: () -> JV {
     jt1: JV;
+    jt1 = s_JcIndexedBasicArrayListCache_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcKeylessBasicArrayListCache_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeylessBasicArrayListCache {
+        jr_init_failed(jdesc_JcKeylessBasicArrayListCache());
+        return JNULL;
+    }
     if !jci_JcKeylessBasicArrayListCache {
         jci_JcKeylessBasicArrayListCache = true;
-        jt1 = s_JcIndexedBasicArrayListCache_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcKeylessBasicArrayListCache();
+        if jxp {
+            jcf_JcKeylessBasicArrayListCache = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsv_JcAdvertisementCampaignInterface: [1] JV;
 jsd_JcAdvertisementCampaignInterface :: () {
 }
 jci_JcAdvertisementCampaignInterface: bool;
+jcf_JcAdvertisementCampaignInterface: bool;
 jdc_JcAdvertisementCampaignInterface: *JDesc;
 jdesc_JcAdvertisementCampaignInterface :: () -> *JDesc {
     if jdc_JcAdvertisementCampaignInterface return jdc_JcAdvertisementCampaignInterface;
@@ -42,9 +43,22 @@ jdisp_JcAdvertisementCampaignInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvertisementCampaignInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAdvertisementCampaignInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementCampaignInterface {
+        jr_init_failed(jdesc_JcAdvertisementCampaignInterface());
+        return JNULL;
+    }
     if !jci_JcAdvertisementCampaignInterface {
         jci_JcAdvertisementCampaignInterface = true;
+        jcb_JcAdvertisementCampaignInterface();
+        if jxp {
+            jcf_JcAdvertisementCampaignInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

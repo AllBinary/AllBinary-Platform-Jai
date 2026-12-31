@@ -2,14 +2,17 @@
 
 //@class JcAllBinaryMediaManager class
 //@sel Z_jinit__JcAllBinaryMediaManager_0
-jsv_JcAllBinaryMediaManager: [2] JV;
-X_JcAllBinaryMediaManager_f_THIS :: 0;
-X_JcAllBinaryMediaManager_f_mostUsedTotal :: 1;
+jsv_JcAllBinaryMediaManager: [3] JV;
+X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT :: 0;
+X_JcAllBinaryMediaManager_f_THIS :: 1;
+X_JcAllBinaryMediaManager_f_mostUsedTotal :: 2;
 jsd_JcAllBinaryMediaManager :: () {
     jsv_JcAllBinaryMediaManager[0] = JNULL;
-    jsv_JcAllBinaryMediaManager[1] = jI(0);
+    jsv_JcAllBinaryMediaManager[1] = JNULL;
+    jsv_JcAllBinaryMediaManager[2] = jI(0);
 }
 jci_JcAllBinaryMediaManager: bool;
+jcf_JcAllBinaryMediaManager: bool;
 jdc_JcAllBinaryMediaManager: *JDesc;
 jdesc_JcAllBinaryMediaManager :: () -> *JDesc {
     if jdc_JcAllBinaryMediaManager return jdc_JcAllBinaryMediaManager;
@@ -37,11 +40,28 @@ jdisp_JcAllBinaryMediaManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryMediaManager :: () -> JV {
+    jt1: JV;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT] = jt1;
+    jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS] = jr_s("AllBinaryMediaManagerAndroid");
+    jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_mostUsedTotal] = jI(0);
+    return JNULL;
+}
 s_JcAllBinaryMediaManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryMediaManager {
+        jr_init_failed(jdesc_JcAllBinaryMediaManager());
+        return JNULL;
+    }
     if !jci_JcAllBinaryMediaManager {
         jci_JcAllBinaryMediaManager = true;
-        jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS] = jr_s("AllBinaryMediaManagerAndroid");
-        jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_mostUsedTotal] = jI(0);
+        jcb_JcAllBinaryMediaManager();
+        if jxp {
+            jcf_JcAllBinaryMediaManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -314,6 +334,7 @@ s_JcAllBinaryMediaManager_m_jm__playTone_3 :: (a1: JV, a2: JV, a3: JV) -> JV {
     jt1: JV;
     s_JcAllBinaryMediaManager_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT];
     jt1 = s_JcMediaException_m_jnew_1(jr_s("No Tone Player"));
     if jxp return JNULL;
     jr_throw(jt1);

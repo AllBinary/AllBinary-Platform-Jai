@@ -11,6 +11,7 @@ jsv_JcGameInputProcessorComposite: [1] JV;
 jsd_JcGameInputProcessorComposite :: () {
 }
 jci_JcGameInputProcessorComposite: bool;
+jcf_JcGameInputProcessorComposite: bool;
 jdc_JcGameInputProcessorComposite: *JDesc;
 jdesc_JcGameInputProcessorComposite :: () -> *JDesc {
     if jdc_JcGameInputProcessorComposite return jdc_JcGameInputProcessorComposite;
@@ -42,12 +43,25 @@ jdisp_JcGameInputProcessorComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameInputProcessorComposite_m_jclinit_0 :: () -> JV {
+jcb_JcGameInputProcessorComposite :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerGameInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameInputProcessorComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInputProcessorComposite {
+        jr_init_failed(jdesc_JcGameInputProcessorComposite());
+        return JNULL;
+    }
     if !jci_JcGameInputProcessorComposite {
         jci_JcGameInputProcessorComposite = true;
-        jt1 = s_JcPlayerGameInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameInputProcessorComposite();
+        if jxp {
+            jcf_JcGameInputProcessorComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -89,6 +103,8 @@ i_JcGameInputProcessorComposite_m_jm__update_0 :: (jthis: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
         if jxp break jty1;

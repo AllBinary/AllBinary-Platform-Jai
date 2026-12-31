@@ -15,6 +15,7 @@ jsd_JcGeographicMapDirectionUtil :: () {
     jsv_JcGeographicMapDirectionUtil[0] = JNULL;
 }
 jci_JcGeographicMapDirectionUtil: bool;
+jcf_JcGeographicMapDirectionUtil: bool;
 jdc_JcGeographicMapDirectionUtil: *JDesc;
 jdesc_JcGeographicMapDirectionUtil :: () -> *JDesc {
     if jdc_JcGeographicMapDirectionUtil return jdc_JcGeographicMapDirectionUtil;
@@ -53,13 +54,26 @@ jdisp_JcGeographicMapDirectionUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGeographicMapDirectionUtil_m_jclinit_0 :: () -> JV {
+jcb_JcGeographicMapDirectionUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGeographicMapDirectionUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGeographicMapDirectionUtil[X_JcGeographicMapDirectionUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGeographicMapDirectionUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapDirectionUtil {
+        jr_init_failed(jdesc_JcGeographicMapDirectionUtil());
+        return JNULL;
+    }
     if !jci_JcGeographicMapDirectionUtil {
         jci_JcGeographicMapDirectionUtil = true;
-        jt1 = s_JcGeographicMapDirectionUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGeographicMapDirectionUtil[X_JcGeographicMapDirectionUtil_f_instance] = jt1;
+        jcb_JcGeographicMapDirectionUtil();
+        if jxp {
+            jcf_JcGeographicMapDirectionUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

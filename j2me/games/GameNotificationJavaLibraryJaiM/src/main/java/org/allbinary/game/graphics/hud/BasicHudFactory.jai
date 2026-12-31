@@ -18,6 +18,7 @@ jsd_JcBasicHudFactory :: () {
     jsv_JcBasicHudFactory[0] = JNULL;
 }
 jci_JcBasicHudFactory: bool;
+jcf_JcBasicHudFactory: bool;
 jdc_JcBasicHudFactory: *JDesc;
 jdesc_JcBasicHudFactory :: () -> *JDesc {
     if jdc_JcBasicHudFactory return jdc_JcBasicHudFactory;
@@ -55,13 +56,26 @@ jdisp_JcBasicHudFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicHudFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicHudFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicHudFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicHudFactory[X_JcBasicHudFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicHudFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicHudFactory {
+        jr_init_failed(jdesc_JcBasicHudFactory());
+        return JNULL;
+    }
     if !jci_JcBasicHudFactory {
         jci_JcBasicHudFactory = true;
-        jt1 = s_JcBasicHudFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicHudFactory[X_JcBasicHudFactory_f_instance] = jt1;
+        jcb_JcBasicHudFactory();
+        if jxp {
+            jcf_JcBasicHudFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

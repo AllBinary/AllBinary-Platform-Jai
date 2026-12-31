@@ -13,6 +13,7 @@ jsd_JcAllMotionRectangles :: () {
     jsv_JcAllMotionRectangles[0] = JNULL;
 }
 jci_JcAllMotionRectangles: bool;
+jcf_JcAllMotionRectangles: bool;
 jdc_JcAllMotionRectangles: *JDesc;
 jdesc_JcAllMotionRectangles :: () -> *JDesc {
     if jdc_JcAllMotionRectangles return jdc_JcAllMotionRectangles;
@@ -47,13 +48,26 @@ jdisp_JcAllMotionRectangles :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllMotionRectangles_m_jclinit_0 :: () -> JV {
+jcb_JcAllMotionRectangles :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMotionRectangles_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcAllMotionRectangles[X_JcAllMotionRectangles_f_NAME] = jr_s("allMotionRectangles_");
+    return JNULL;
+}
+s_JcAllMotionRectangles_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllMotionRectangles {
+        jr_init_failed(jdesc_JcAllMotionRectangles());
+        return JNULL;
+    }
     if !jci_JcAllMotionRectangles {
         jci_JcAllMotionRectangles = true;
-        jt1 = s_JcMotionRectangles_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcAllMotionRectangles[X_JcAllMotionRectangles_f_NAME] = jr_s("allMotionRectangles_");
+        jcb_JcAllMotionRectangles();
+        if jxp {
+            jcf_JcAllMotionRectangles = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

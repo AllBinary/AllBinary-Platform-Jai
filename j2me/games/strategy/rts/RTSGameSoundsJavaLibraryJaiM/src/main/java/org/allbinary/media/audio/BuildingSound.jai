@@ -8,6 +8,7 @@ jsd_JcBuildingSound :: () {
     jsv_JcBuildingSound[0] = JNULL;
 }
 jci_JcBuildingSound: bool;
+jcf_JcBuildingSound: bool;
 jdc_JcBuildingSound: *JDesc;
 jdesc_JcBuildingSound :: () -> *JDesc {
     if jdc_JcBuildingSound return jdc_JcBuildingSound;
@@ -35,15 +36,28 @@ jdisp_JcBuildingSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBuildingSound_m_jclinit_0 :: () -> JV {
+jcb_JcBuildingSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcBuildingSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBuildingSound[X_JcBuildingSound_f_soundInterface] = jt1;
+    return JNULL;
+}
+s_JcBuildingSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcBuildingSound {
+        jr_init_failed(jdesc_JcBuildingSound());
+        return JNULL;
+    }
     if !jci_JcBuildingSound {
         jci_JcBuildingSound = true;
-        jt1 = s_JcCompositeSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBuildingSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBuildingSound[X_JcBuildingSound_f_soundInterface] = jt1;
+        jcb_JcBuildingSound();
+        if jxp {
+            jcf_JcBuildingSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcRaceTrackGeographicMapInterfaceFactoryInterface: [1] JV;
 jsd_JcRaceTrackGeographicMapInterfaceFactoryInterface :: () {
 }
 jci_JcRaceTrackGeographicMapInterfaceFactoryInterface: bool;
+jcf_JcRaceTrackGeographicMapInterfaceFactoryInterface: bool;
 jdc_JcRaceTrackGeographicMapInterfaceFactoryInterface: *JDesc;
 jdesc_JcRaceTrackGeographicMapInterfaceFactoryInterface :: () -> *JDesc {
     if jdc_JcRaceTrackGeographicMapInterfaceFactoryInterface return jdc_JcRaceTrackGeographicMapInterfaceFactoryInterface;
@@ -33,9 +34,22 @@ jdisp_JcRaceTrackGeographicMapInterfaceFactoryInterface :: (s: s32, jthis: JV, a
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRaceTrackGeographicMapInterfaceFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRaceTrackGeographicMapInterfaceFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackGeographicMapInterfaceFactoryInterface {
+        jr_init_failed(jdesc_JcRaceTrackGeographicMapInterfaceFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcRaceTrackGeographicMapInterfaceFactoryInterface {
         jci_JcRaceTrackGeographicMapInterfaceFactoryInterface = true;
+        jcb_JcRaceTrackGeographicMapInterfaceFactoryInterface();
+        if jxp {
+            jcf_JcRaceTrackGeographicMapInterfaceFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcAppletUtil :: () {
     jsv_JcAppletUtil[0] = jB(false);
 }
 jci_JcAppletUtil: bool;
+jcf_JcAppletUtil: bool;
 jdc_JcAppletUtil: *JDesc;
 jdesc_JcAppletUtil :: () -> *JDesc {
     if jdc_JcAppletUtil return jdc_JcAppletUtil;
@@ -35,10 +36,23 @@ jdisp_JcAppletUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAppletUtil :: () -> JV {
+    jsv_JcAppletUtil[X_JcAppletUtil_f_applet] = jB(false);
+    return JNULL;
+}
 s_JcAppletUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAppletUtil {
+        jr_init_failed(jdesc_JcAppletUtil());
+        return JNULL;
+    }
     if !jci_JcAppletUtil {
         jci_JcAppletUtil = true;
-        jsv_JcAppletUtil[X_JcAppletUtil_f_applet] = jB(false);
+        jcb_JcAppletUtil();
+        if jxp {
+            jcf_JcAppletUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

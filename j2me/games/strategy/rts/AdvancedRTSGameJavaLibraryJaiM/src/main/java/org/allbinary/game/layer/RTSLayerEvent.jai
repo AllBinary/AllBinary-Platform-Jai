@@ -10,6 +10,7 @@ jsv_JcRTSLayerEvent: [1] JV;
 jsd_JcRTSLayerEvent :: () {
 }
 jci_JcRTSLayerEvent: bool;
+jcf_JcRTSLayerEvent: bool;
 jdc_JcRTSLayerEvent: *JDesc;
 jdesc_JcRTSLayerEvent :: () -> *JDesc {
     if jdc_JcRTSLayerEvent return jdc_JcRTSLayerEvent;
@@ -41,12 +42,25 @@ jdisp_JcRTSLayerEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRTSLayerEvent_m_jclinit_0 :: () -> JV {
+jcb_JcRTSLayerEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRTSLayerEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSLayerEvent {
+        jr_init_failed(jdesc_JcRTSLayerEvent());
+        return JNULL;
+    }
     if !jci_JcRTSLayerEvent {
         jci_JcRTSLayerEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRTSLayerEvent();
+        if jxp {
+            jcf_JcRTSLayerEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

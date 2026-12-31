@@ -6,6 +6,7 @@ jsv_JcHtmlResetInput: [1] JV;
 jsd_JcHtmlResetInput :: () {
 }
 jci_JcHtmlResetInput: bool;
+jcf_JcHtmlResetInput: bool;
 jdc_JcHtmlResetInput: *JDesc;
 jdesc_JcHtmlResetInput :: () -> *JDesc {
     if jdc_JcHtmlResetInput return jdc_JcHtmlResetInput;
@@ -33,9 +34,22 @@ jdisp_JcHtmlResetInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHtmlResetInput :: () -> JV {
+    return JNULL;
+}
 s_JcHtmlResetInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlResetInput {
+        jr_init_failed(jdesc_JcHtmlResetInput());
+        return JNULL;
+    }
     if !jci_JcHtmlResetInput {
         jci_JcHtmlResetInput = true;
+        jcb_JcHtmlResetInput();
+        if jxp {
+            jcf_JcHtmlResetInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

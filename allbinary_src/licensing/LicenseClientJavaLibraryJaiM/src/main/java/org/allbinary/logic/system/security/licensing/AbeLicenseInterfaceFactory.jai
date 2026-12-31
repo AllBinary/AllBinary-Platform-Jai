@@ -19,6 +19,7 @@ jsd_JcAbeLicenseInterfaceFactory :: () {
     jsv_JcAbeLicenseInterfaceFactory[0] = JNULL;
 }
 jci_JcAbeLicenseInterfaceFactory: bool;
+jcf_JcAbeLicenseInterfaceFactory: bool;
 jdc_JcAbeLicenseInterfaceFactory: *JDesc;
 jdesc_JcAbeLicenseInterfaceFactory :: () -> *JDesc {
     if jdc_JcAbeLicenseInterfaceFactory return jdc_JcAbeLicenseInterfaceFactory;
@@ -62,13 +63,26 @@ jdisp_JcAbeLicenseInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbeLicenseInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAbeLicenseInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbeLicenseInterfaceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbeLicenseInterfaceFactory[X_JcAbeLicenseInterfaceFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcAbeLicenseInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbeLicenseInterfaceFactory {
+        jr_init_failed(jdesc_JcAbeLicenseInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcAbeLicenseInterfaceFactory {
         jci_JcAbeLicenseInterfaceFactory = true;
-        jt1 = s_JcAbeLicenseInterfaceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbeLicenseInterfaceFactory[X_JcAbeLicenseInterfaceFactory_f_SINGLETON] = jt1;
+        jcb_JcAbeLicenseInterfaceFactory();
+        if jxp {
+            jcf_JcAbeLicenseInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

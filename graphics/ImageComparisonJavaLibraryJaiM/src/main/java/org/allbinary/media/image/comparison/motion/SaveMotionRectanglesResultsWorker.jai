@@ -8,6 +8,7 @@
 //@sel Z_jm__isRunning_0
 //@sel Z_jm__setRunning_1
 //@sel Z_jm__run_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__running
@@ -16,6 +17,7 @@ jsv_JcSaveMotionRectanglesResultsWorker: [1] JV;
 jsd_JcSaveMotionRectanglesResultsWorker :: () {
 }
 jci_JcSaveMotionRectanglesResultsWorker: bool;
+jcf_JcSaveMotionRectanglesResultsWorker: bool;
 jdc_JcSaveMotionRectanglesResultsWorker: *JDesc;
 jdesc_JcSaveMotionRectanglesResultsWorker :: () -> *JDesc {
     if jdc_JcSaveMotionRectanglesResultsWorker return jdc_JcSaveMotionRectanglesResultsWorker;
@@ -23,6 +25,7 @@ jdesc_JcSaveMotionRectanglesResultsWorker :: () -> *JDesc {
     jdc_JcSaveMotionRectanglesResultsWorker = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcMotionRectanglesResultsListener");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__running, jB(false));
@@ -60,9 +63,22 @@ jdisp_JcSaveMotionRectanglesResultsWorker :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSaveMotionRectanglesResultsWorker :: () -> JV {
+    return JNULL;
+}
 s_JcSaveMotionRectanglesResultsWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcSaveMotionRectanglesResultsWorker {
+        jr_init_failed(jdesc_JcSaveMotionRectanglesResultsWorker());
+        return JNULL;
+    }
     if !jci_JcSaveMotionRectanglesResultsWorker {
         jci_JcSaveMotionRectanglesResultsWorker = true;
+        jcb_JcSaveMotionRectanglesResultsWorker();
+        if jxp {
+            jcf_JcSaveMotionRectanglesResultsWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -80,6 +96,10 @@ s_JcSaveMotionRectanglesResultsWorker_m_jnew_0 :: () -> JV {
 i_JcSaveMotionRectanglesResultsWorker_m_jinit__JcSaveMotionRectanglesResultsWorker_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -121,12 +141,17 @@ i_JcSaveMotionRectanglesResultsWorker_m_jm__onEvent_1 :: (jthis: JV, a1: JV) -> 
 }
 i_JcSaveMotionRectanglesResultsWorker_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     return jt1;
 }
 i_JcSaveMotionRectanglesResultsWorker_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, v_l__running);
     if jxp return JNULL;
     return JNULL;

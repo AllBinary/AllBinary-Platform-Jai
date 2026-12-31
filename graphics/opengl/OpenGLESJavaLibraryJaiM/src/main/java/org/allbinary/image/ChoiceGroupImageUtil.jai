@@ -12,6 +12,7 @@ jsd_JcChoiceGroupImageUtil :: () {
     jsv_JcChoiceGroupImageUtil[0] = JNULL;
 }
 jci_JcChoiceGroupImageUtil: bool;
+jcf_JcChoiceGroupImageUtil: bool;
 jdc_JcChoiceGroupImageUtil: *JDesc;
 jdesc_JcChoiceGroupImageUtil :: () -> *JDesc {
     if jdc_JcChoiceGroupImageUtil return jdc_JcChoiceGroupImageUtil;
@@ -47,13 +48,26 @@ jdisp_JcChoiceGroupImageUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcChoiceGroupImageUtil_m_jclinit_0 :: () -> JV {
+jcb_JcChoiceGroupImageUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcChoiceGroupImageUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcChoiceGroupImageUtil[X_JcChoiceGroupImageUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcChoiceGroupImageUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcChoiceGroupImageUtil {
+        jr_init_failed(jdesc_JcChoiceGroupImageUtil());
+        return JNULL;
+    }
     if !jci_JcChoiceGroupImageUtil {
         jci_JcChoiceGroupImageUtil = true;
-        jt1 = s_JcChoiceGroupImageUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcChoiceGroupImageUtil[X_JcChoiceGroupImageUtil_f_instance] = jt1;
+        jcb_JcChoiceGroupImageUtil();
+        if jxp {
+            jcf_JcChoiceGroupImageUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

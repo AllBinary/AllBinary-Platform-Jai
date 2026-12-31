@@ -7,6 +7,7 @@ jsv_JcNoMotionRectangleConstraints: [1] JV;
 jsd_JcNoMotionRectangleConstraints :: () {
 }
 jci_JcNoMotionRectangleConstraints: bool;
+jcf_JcNoMotionRectangleConstraints: bool;
 jdc_JcNoMotionRectangleConstraints: *JDesc;
 jdesc_JcNoMotionRectangleConstraints :: () -> *JDesc {
     if jdc_JcNoMotionRectangleConstraints return jdc_JcNoMotionRectangleConstraints;
@@ -36,12 +37,25 @@ jdisp_JcNoMotionRectangleConstraints :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoMotionRectangleConstraints_m_jclinit_0 :: () -> JV {
+jcb_JcNoMotionRectangleConstraints :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMotionRectangleConstraints_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNoMotionRectangleConstraints_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoMotionRectangleConstraints {
+        jr_init_failed(jdesc_JcNoMotionRectangleConstraints());
+        return JNULL;
+    }
     if !jci_JcNoMotionRectangleConstraints {
         jci_JcNoMotionRectangleConstraints = true;
-        jt1 = s_JcMotionRectangleConstraints_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNoMotionRectangleConstraints();
+        if jxp {
+            jcf_JcNoMotionRectangleConstraints = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

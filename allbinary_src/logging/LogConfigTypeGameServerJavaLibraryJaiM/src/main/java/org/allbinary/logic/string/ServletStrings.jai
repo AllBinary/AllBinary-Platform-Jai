@@ -11,6 +11,7 @@ jsd_JcServletStrings :: () {
     jsv_JcServletStrings[0] = JNULL;
 }
 jci_JcServletStrings: bool;
+jcf_JcServletStrings: bool;
 jdc_JcServletStrings: *JDesc;
 jdesc_JcServletStrings :: () -> *JDesc {
     if jdc_JcServletStrings return jdc_JcServletStrings;
@@ -41,13 +42,26 @@ jdisp_JcServletStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcServletStrings_m_jclinit_0 :: () -> JV {
+jcb_JcServletStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcServletStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcServletStrings[X_JcServletStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcServletStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcServletStrings {
+        jr_init_failed(jdesc_JcServletStrings());
+        return JNULL;
+    }
     if !jci_JcServletStrings {
         jci_JcServletStrings = true;
-        jt1 = s_JcServletStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcServletStrings[X_JcServletStrings_f_instance] = jt1;
+        jcb_JcServletStrings();
+        if jxp {
+            jcf_JcServletStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

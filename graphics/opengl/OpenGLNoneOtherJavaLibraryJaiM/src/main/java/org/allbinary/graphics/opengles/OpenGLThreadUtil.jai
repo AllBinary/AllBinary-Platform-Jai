@@ -11,6 +11,7 @@ jsd_JcOpenGLThreadUtil :: () {
     jsv_JcOpenGLThreadUtil[0] = JNULL;
 }
 jci_JcOpenGLThreadUtil: bool;
+jcf_JcOpenGLThreadUtil: bool;
 jdc_JcOpenGLThreadUtil: *JDesc;
 jdesc_JcOpenGLThreadUtil :: () -> *JDesc {
     if jdc_JcOpenGLThreadUtil return jdc_JcOpenGLThreadUtil;
@@ -44,13 +45,26 @@ jdisp_JcOpenGLThreadUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLThreadUtil_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLThreadUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLThreadUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLThreadUtil[X_JcOpenGLThreadUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLThreadUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLThreadUtil {
+        jr_init_failed(jdesc_JcOpenGLThreadUtil());
+        return JNULL;
+    }
     if !jci_JcOpenGLThreadUtil {
         jci_JcOpenGLThreadUtil = true;
-        jt1 = s_JcOpenGLThreadUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLThreadUtil[X_JcOpenGLThreadUtil_f_instance] = jt1;
+        jcb_JcOpenGLThreadUtil();
+        if jxp {
+            jcf_JcOpenGLThreadUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

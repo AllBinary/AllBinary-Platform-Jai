@@ -42,6 +42,7 @@ jsd_JcNullPathFindingLayer :: () {
     jsv_JcNullPathFindingLayer[0] = JNULL;
 }
 jci_JcNullPathFindingLayer: bool;
+jcf_JcNullPathFindingLayer: bool;
 jdc_JcNullPathFindingLayer: *JDesc;
 jdesc_JcNullPathFindingLayer :: () -> *JDesc {
     if jdc_JcNullPathFindingLayer return jdc_JcNullPathFindingLayer;
@@ -138,13 +139,26 @@ jdisp_JcNullPathFindingLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullPathFindingLayer_m_jclinit_0 :: () -> JV {
+jcb_JcNullPathFindingLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullPathFindingLayer_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER] = jt1;
+    return JNULL;
+}
+s_JcNullPathFindingLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullPathFindingLayer {
+        jr_init_failed(jdesc_JcNullPathFindingLayer());
+        return JNULL;
+    }
     if !jci_JcNullPathFindingLayer {
         jci_JcNullPathFindingLayer = true;
-        jt1 = s_JcNullPathFindingLayer_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER] = jt1;
+        jcb_JcNullPathFindingLayer();
+        if jxp {
+            jcf_JcNullPathFindingLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

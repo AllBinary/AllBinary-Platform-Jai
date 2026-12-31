@@ -9,6 +9,7 @@ jsv_JcGameCanvasPaintHelper: [1] JV;
 jsd_JcGameCanvasPaintHelper :: () {
 }
 jci_JcGameCanvasPaintHelper: bool;
+jcf_JcGameCanvasPaintHelper: bool;
 jdc_JcGameCanvasPaintHelper: *JDesc;
 jdesc_JcGameCanvasPaintHelper :: () -> *JDesc {
     if jdc_JcGameCanvasPaintHelper return jdc_JcGameCanvasPaintHelper;
@@ -38,12 +39,25 @@ jdisp_JcGameCanvasPaintHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameCanvasPaintHelper_m_jclinit_0 :: () -> JV {
+jcb_JcGameCanvasPaintHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameCanvasPaintHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameCanvasPaintHelper {
+        jr_init_failed(jdesc_JcGameCanvasPaintHelper());
+        return JNULL;
+    }
     if !jci_JcGameCanvasPaintHelper {
         jci_JcGameCanvasPaintHelper = true;
-        jt1 = s_JcProcessPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameCanvasPaintHelper();
+        if jxp {
+            jcf_JcGameCanvasPaintHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

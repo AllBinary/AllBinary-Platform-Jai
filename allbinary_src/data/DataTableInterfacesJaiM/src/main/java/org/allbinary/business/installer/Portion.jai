@@ -10,6 +10,7 @@ jsv_JcPortion: [1] JV;
 jsd_JcPortion :: () {
 }
 jci_JcPortion: bool;
+jcf_JcPortion: bool;
 jdc_JcPortion: *JDesc;
 jdesc_JcPortion :: () -> *JDesc {
     if jdc_JcPortion return jdc_JcPortion;
@@ -40,9 +41,22 @@ jdisp_JcPortion :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPortion :: () -> JV {
+    return JNULL;
+}
 s_JcPortion_m_jclinit_0 :: () -> JV {
+    if jcf_JcPortion {
+        jr_init_failed(jdesc_JcPortion());
+        return JNULL;
+    }
     if !jci_JcPortion {
         jci_JcPortion = true;
+        jcb_JcPortion();
+        if jxp {
+            jcf_JcPortion = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcAffiliateUserFactory: [1] JV;
 jsd_JcAffiliateUserFactory :: () {
 }
 jci_JcAffiliateUserFactory: bool;
+jcf_JcAffiliateUserFactory: bool;
 jdc_JcAffiliateUserFactory: *JDesc;
 jdesc_JcAffiliateUserFactory :: () -> *JDesc {
     if jdc_JcAffiliateUserFactory return jdc_JcAffiliateUserFactory;
@@ -40,9 +41,22 @@ jdisp_JcAffiliateUserFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAffiliateUserFactory :: () -> JV {
+    return JNULL;
+}
 s_JcAffiliateUserFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAffiliateUserFactory {
+        jr_init_failed(jdesc_JcAffiliateUserFactory());
+        return JNULL;
+    }
     if !jci_JcAffiliateUserFactory {
         jci_JcAffiliateUserFactory = true;
+        jcb_JcAffiliateUserFactory();
+        if jxp {
+            jcf_JcAffiliateUserFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcPaymentTransactionInterface: [1] JV;
 jsd_JcPaymentTransactionInterface :: () {
 }
 jci_JcPaymentTransactionInterface: bool;
+jcf_JcPaymentTransactionInterface: bool;
 jdc_JcPaymentTransactionInterface: *JDesc;
 jdesc_JcPaymentTransactionInterface :: () -> *JDesc {
     if jdc_JcPaymentTransactionInterface return jdc_JcPaymentTransactionInterface;
@@ -32,9 +33,22 @@ jdisp_JcPaymentTransactionInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentTransactionInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPaymentTransactionInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentTransactionInterface {
+        jr_init_failed(jdesc_JcPaymentTransactionInterface());
+        return JNULL;
+    }
     if !jci_JcPaymentTransactionInterface {
         jci_JcPaymentTransactionInterface = true;
+        jcb_JcPaymentTransactionInterface();
+        if jxp {
+            jcf_JcPaymentTransactionInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

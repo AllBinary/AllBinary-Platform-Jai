@@ -12,6 +12,7 @@ jsv_JcBillingAddressTag: [1] JV;
 jsd_JcBillingAddressTag :: () {
 }
 jci_JcBillingAddressTag: bool;
+jcf_JcBillingAddressTag: bool;
 jdc_JcBillingAddressTag: *JDesc;
 jdesc_JcBillingAddressTag :: () -> *JDesc {
     if jdc_JcBillingAddressTag return jdc_JcBillingAddressTag;
@@ -49,12 +50,25 @@ jdisp_JcBillingAddressTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBillingAddressTag_m_jclinit_0 :: () -> JV {
+jcb_JcBillingAddressTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBillingAddressTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcBillingAddressTag {
+        jr_init_failed(jdesc_JcBillingAddressTag());
+        return JNULL;
+    }
     if !jci_JcBillingAddressTag {
         jci_JcBillingAddressTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBillingAddressTag();
+        if jxp {
+            jcf_JcBillingAddressTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

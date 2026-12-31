@@ -10,6 +10,7 @@ jsd_JcSensorActionFactory :: () {
     jsv_JcSensorActionFactory[0] = JNULL;
 }
 jci_JcSensorActionFactory: bool;
+jcf_JcSensorActionFactory: bool;
 jdc_JcSensorActionFactory: *JDesc;
 jdesc_JcSensorActionFactory :: () -> *JDesc {
     if jdc_JcSensorActionFactory return jdc_JcSensorActionFactory;
@@ -39,13 +40,26 @@ jdisp_JcSensorActionFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSensorActionFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSensorActionFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSensorActionFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSensorActionFactory[X_JcSensorActionFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSensorActionFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSensorActionFactory {
+        jr_init_failed(jdesc_JcSensorActionFactory());
+        return JNULL;
+    }
     if !jci_JcSensorActionFactory {
         jci_JcSensorActionFactory = true;
-        jt1 = s_JcSensorActionFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSensorActionFactory[X_JcSensorActionFactory_f_instance] = jt1;
+        jcb_JcSensorActionFactory();
+        if jxp {
+            jcf_JcSensorActionFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

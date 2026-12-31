@@ -11,6 +11,7 @@ jsd_JcMineWeaponResources :: () {
     jsv_JcMineWeaponResources[0] = JNULL;
 }
 jci_JcMineWeaponResources: bool;
+jcf_JcMineWeaponResources: bool;
 jdc_JcMineWeaponResources: *JDesc;
 jdesc_JcMineWeaponResources :: () -> *JDesc {
     if jdc_JcMineWeaponResources return jdc_JcMineWeaponResources;
@@ -41,17 +42,30 @@ jdisp_JcMineWeaponResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMineWeaponResources_m_jclinit_0 :: () -> JV {
+jcb_JcMineWeaponResources :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcBasicGameResources_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcMineWeaponResources[X_JcMineWeaponResources_f_instance] = jt2;
+    return JNULL;
+}
+s_JcMineWeaponResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcMineWeaponResources {
+        jr_init_failed(jdesc_JcMineWeaponResources());
+        return JNULL;
+    }
     if !jci_JcMineWeaponResources {
         jci_JcMineWeaponResources = true;
-        jt1 = s_JcBasicGameResources_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcMineWeaponResources[X_JcMineWeaponResources_f_instance] = jt2;
+        jcb_JcMineWeaponResources();
+        if jxp {
+            jcf_JcMineWeaponResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -34,6 +34,7 @@ jsv_JcGenericProfileActionsJPanel: [1] JV;
 jsd_JcGenericProfileActionsJPanel :: () {
 }
 jci_JcGenericProfileActionsJPanel: bool;
+jcf_JcGenericProfileActionsJPanel: bool;
 jdc_JcGenericProfileActionsJPanel: *JDesc;
 jdesc_JcGenericProfileActionsJPanel :: () -> *JDesc {
     if jdc_JcGenericProfileActionsJPanel return jdc_JcGenericProfileActionsJPanel;
@@ -102,12 +103,25 @@ jdisp_JcGenericProfileActionsJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGenericProfileActionsJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcGenericProfileActionsJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGenericProfileActionsJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfileActionsJPanel {
+        jr_init_failed(jdesc_JcGenericProfileActionsJPanel());
+        return JNULL;
+    }
     if !jci_JcGenericProfileActionsJPanel {
         jci_JcGenericProfileActionsJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGenericProfileActionsJPanel();
+        if jxp {
+            jcf_JcGenericProfileActionsJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

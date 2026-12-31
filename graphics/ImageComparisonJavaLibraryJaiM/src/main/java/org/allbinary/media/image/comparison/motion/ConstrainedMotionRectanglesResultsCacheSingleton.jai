@@ -9,6 +9,7 @@ jsd_JcConstrainedMotionRectanglesResultsCacheSingleton :: () {
     jsv_JcConstrainedMotionRectanglesResultsCacheSingleton[0] = JNULL;
 }
 jci_JcConstrainedMotionRectanglesResultsCacheSingleton: bool;
+jcf_JcConstrainedMotionRectanglesResultsCacheSingleton: bool;
 jdc_JcConstrainedMotionRectanglesResultsCacheSingleton: *JDesc;
 jdesc_JcConstrainedMotionRectanglesResultsCacheSingleton :: () -> *JDesc {
     if jdc_JcConstrainedMotionRectanglesResultsCacheSingleton return jdc_JcConstrainedMotionRectanglesResultsCacheSingleton;
@@ -37,13 +38,26 @@ jdisp_JcConstrainedMotionRectanglesResultsCacheSingleton :: (s: s32, jthis: JV, 
     }
     return jr_no_method(jthis, s);
 }
-s_JcConstrainedMotionRectanglesResultsCacheSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcConstrainedMotionRectanglesResultsCacheSingleton :: () -> JV {
     jt1: JV;
+    jsv_JcConstrainedMotionRectanglesResultsCacheSingleton[X_JcConstrainedMotionRectanglesResultsCacheSingleton_f_cacheInterface] = JNULL;
+    jt1 = s_JcConstrainedMotionRectanglesResultsCacheSingleton_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcConstrainedMotionRectanglesResultsCacheSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcConstrainedMotionRectanglesResultsCacheSingleton {
+        jr_init_failed(jdesc_JcConstrainedMotionRectanglesResultsCacheSingleton());
+        return JNULL;
+    }
     if !jci_JcConstrainedMotionRectanglesResultsCacheSingleton {
         jci_JcConstrainedMotionRectanglesResultsCacheSingleton = true;
-        jsv_JcConstrainedMotionRectanglesResultsCacheSingleton[X_JcConstrainedMotionRectanglesResultsCacheSingleton_f_cacheInterface] = JNULL;
-        jt1 = s_JcConstrainedMotionRectanglesResultsCacheSingleton_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcConstrainedMotionRectanglesResultsCacheSingleton();
+        if jxp {
+            jcf_JcConstrainedMotionRectanglesResultsCacheSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

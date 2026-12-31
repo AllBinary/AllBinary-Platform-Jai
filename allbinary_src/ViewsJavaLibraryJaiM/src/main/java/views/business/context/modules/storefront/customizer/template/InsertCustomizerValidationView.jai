@@ -14,6 +14,7 @@ jsv_JcInsertCustomizerValidationView: [1] JV;
 jsd_JcInsertCustomizerValidationView :: () {
 }
 jci_JcInsertCustomizerValidationView: bool;
+jcf_JcInsertCustomizerValidationView: bool;
 jdc_JcInsertCustomizerValidationView: *JDesc;
 jdesc_JcInsertCustomizerValidationView :: () -> *JDesc {
     if jdc_JcInsertCustomizerValidationView return jdc_JcInsertCustomizerValidationView;
@@ -53,12 +54,25 @@ jdisp_JcInsertCustomizerValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInsertCustomizerValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcInsertCustomizerValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInsertCustomizerValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcInsertCustomizerValidationView {
+        jr_init_failed(jdesc_JcInsertCustomizerValidationView());
+        return JNULL;
+    }
     if !jci_JcInsertCustomizerValidationView {
         jci_JcInsertCustomizerValidationView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInsertCustomizerValidationView();
+        if jxp {
+            jcf_JcInsertCustomizerValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

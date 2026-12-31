@@ -20,6 +20,7 @@ jsv_JcSimultaneousCompoundIndexAnimation: [1] JV;
 jsd_JcSimultaneousCompoundIndexAnimation :: () {
 }
 jci_JcSimultaneousCompoundIndexAnimation: bool;
+jcf_JcSimultaneousCompoundIndexAnimation: bool;
 jdc_JcSimultaneousCompoundIndexAnimation: *JDesc;
 jdesc_JcSimultaneousCompoundIndexAnimation :: () -> *JDesc {
     if jdc_JcSimultaneousCompoundIndexAnimation return jdc_JcSimultaneousCompoundIndexAnimation;
@@ -71,12 +72,25 @@ jdisp_JcSimultaneousCompoundIndexAnimation :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcSimultaneousCompoundIndexAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcSimultaneousCompoundIndexAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcIndexedAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSimultaneousCompoundIndexAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimultaneousCompoundIndexAnimation {
+        jr_init_failed(jdesc_JcSimultaneousCompoundIndexAnimation());
+        return JNULL;
+    }
     if !jci_JcSimultaneousCompoundIndexAnimation {
         jci_JcSimultaneousCompoundIndexAnimation = true;
-        jt1 = s_JcIndexedAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSimultaneousCompoundIndexAnimation();
+        if jxp {
+            jcf_JcSimultaneousCompoundIndexAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

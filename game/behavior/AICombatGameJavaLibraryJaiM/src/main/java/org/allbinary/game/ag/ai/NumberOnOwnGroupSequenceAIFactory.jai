@@ -8,6 +8,7 @@ jsv_JcNumberOnOwnGroupSequenceAIFactory: [1] JV;
 jsd_JcNumberOnOwnGroupSequenceAIFactory :: () {
 }
 jci_JcNumberOnOwnGroupSequenceAIFactory: bool;
+jcf_JcNumberOnOwnGroupSequenceAIFactory: bool;
 jdc_JcNumberOnOwnGroupSequenceAIFactory: *JDesc;
 jdesc_JcNumberOnOwnGroupSequenceAIFactory :: () -> *JDesc {
     if jdc_JcNumberOnOwnGroupSequenceAIFactory return jdc_JcNumberOnOwnGroupSequenceAIFactory;
@@ -38,9 +39,22 @@ jdisp_JcNumberOnOwnGroupSequenceAIFactory :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNumberOnOwnGroupSequenceAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcNumberOnOwnGroupSequenceAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNumberOnOwnGroupSequenceAIFactory {
+        jr_init_failed(jdesc_JcNumberOnOwnGroupSequenceAIFactory());
+        return JNULL;
+    }
     if !jci_JcNumberOnOwnGroupSequenceAIFactory {
         jci_JcNumberOnOwnGroupSequenceAIFactory = true;
+        jcb_JcNumberOnOwnGroupSequenceAIFactory();
+        if jxp {
+            jcf_JcNumberOnOwnGroupSequenceAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

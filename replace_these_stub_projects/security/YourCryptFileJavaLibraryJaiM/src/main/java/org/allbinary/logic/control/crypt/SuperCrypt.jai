@@ -10,6 +10,7 @@ jsd_JcSuperCrypt :: () {
     jsv_JcSuperCrypt[0] = jI(0);
 }
 jci_JcSuperCrypt: bool;
+jcf_JcSuperCrypt: bool;
 jdc_JcSuperCrypt: *JDesc;
 jdesc_JcSuperCrypt :: () -> *JDesc {
     if jdc_JcSuperCrypt return jdc_JcSuperCrypt;
@@ -38,10 +39,23 @@ jdisp_JcSuperCrypt :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSuperCrypt :: () -> JV {
+    jsv_JcSuperCrypt[X_JcSuperCrypt_f_KEYMAX] = jI(0);
+    return JNULL;
+}
 s_JcSuperCrypt_m_jclinit_0 :: () -> JV {
+    if jcf_JcSuperCrypt {
+        jr_init_failed(jdesc_JcSuperCrypt());
+        return JNULL;
+    }
     if !jci_JcSuperCrypt {
         jci_JcSuperCrypt = true;
-        jsv_JcSuperCrypt[X_JcSuperCrypt_f_KEYMAX] = jI(0);
+        jcb_JcSuperCrypt();
+        if jxp {
+            jcf_JcSuperCrypt = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -16,6 +16,7 @@ jsv_JcGamePerformanceInitUpdatePaintable: [1] JV;
 jsd_JcGamePerformanceInitUpdatePaintable :: () {
 }
 jci_JcGamePerformanceInitUpdatePaintable: bool;
+jcf_JcGamePerformanceInitUpdatePaintable: bool;
 jdc_JcGamePerformanceInitUpdatePaintable: *JDesc;
 jdesc_JcGamePerformanceInitUpdatePaintable :: () -> *JDesc {
     if jdc_JcGamePerformanceInitUpdatePaintable return jdc_JcGamePerformanceInitUpdatePaintable;
@@ -58,12 +59,25 @@ jdisp_JcGamePerformanceInitUpdatePaintable :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcGamePerformanceInitUpdatePaintable_m_jclinit_0 :: () -> JV {
+jcb_JcGamePerformanceInitUpdatePaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGamePerformanceInitUpdatePaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcGamePerformanceInitUpdatePaintable {
+        jr_init_failed(jdesc_JcGamePerformanceInitUpdatePaintable());
+        return JNULL;
+    }
     if !jci_JcGamePerformanceInitUpdatePaintable {
         jci_JcGamePerformanceInitUpdatePaintable = true;
-        jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGamePerformanceInitUpdatePaintable();
+        if jxp {
+            jcf_JcGamePerformanceInitUpdatePaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

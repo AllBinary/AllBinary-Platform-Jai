@@ -9,6 +9,7 @@ jsd_JcInputAutomationGenericModuleServiceFactory :: () {
     jsv_JcInputAutomationGenericModuleServiceFactory[0] = JNULL;
 }
 jci_JcInputAutomationGenericModuleServiceFactory: bool;
+jcf_JcInputAutomationGenericModuleServiceFactory: bool;
 jdc_JcInputAutomationGenericModuleServiceFactory: *JDesc;
 jdesc_JcInputAutomationGenericModuleServiceFactory :: () -> *JDesc {
     if jdc_JcInputAutomationGenericModuleServiceFactory return jdc_JcInputAutomationGenericModuleServiceFactory;
@@ -37,15 +38,28 @@ jdisp_JcInputAutomationGenericModuleServiceFactory :: (s: s32, jthis: JV, a: [] 
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputAutomationGenericModuleServiceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcInputAutomationGenericModuleServiceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInputAutomationModuleServiceFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcInputAutomationGenericModuleServiceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInputAutomationGenericModuleServiceFactory[X_JcInputAutomationGenericModuleServiceFactory_f_inputAutomationGenericModuleServiceFactory] = jt1;
+    return JNULL;
+}
+s_JcInputAutomationGenericModuleServiceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationGenericModuleServiceFactory {
+        jr_init_failed(jdesc_JcInputAutomationGenericModuleServiceFactory());
+        return JNULL;
+    }
     if !jci_JcInputAutomationGenericModuleServiceFactory {
         jci_JcInputAutomationGenericModuleServiceFactory = true;
-        jt1 = s_JcInputAutomationModuleServiceFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcInputAutomationGenericModuleServiceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInputAutomationGenericModuleServiceFactory[X_JcInputAutomationGenericModuleServiceFactory_f_inputAutomationGenericModuleServiceFactory] = jt1;
+        jcb_JcInputAutomationGenericModuleServiceFactory();
+        if jxp {
+            jcf_JcInputAutomationGenericModuleServiceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

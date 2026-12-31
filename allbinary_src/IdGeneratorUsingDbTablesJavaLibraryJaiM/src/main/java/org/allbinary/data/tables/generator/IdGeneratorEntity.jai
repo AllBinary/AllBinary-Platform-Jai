@@ -19,6 +19,7 @@ jsv_JcIdGeneratorEntity: [1] JV;
 jsd_JcIdGeneratorEntity :: () {
 }
 jci_JcIdGeneratorEntity: bool;
+jcf_JcIdGeneratorEntity: bool;
 jdc_JcIdGeneratorEntity: *JDesc;
 jdesc_JcIdGeneratorEntity :: () -> *JDesc {
     if jdc_JcIdGeneratorEntity return jdc_JcIdGeneratorEntity;
@@ -68,12 +69,25 @@ jdisp_JcIdGeneratorEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcIdGeneratorEntity_m_jclinit_0 :: () -> JV {
+jcb_JcIdGeneratorEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcIdGeneratorEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcIdGeneratorEntity {
+        jr_init_failed(jdesc_JcIdGeneratorEntity());
+        return JNULL;
+    }
     if !jci_JcIdGeneratorEntity {
         jci_JcIdGeneratorEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcIdGeneratorEntity();
+        if jxp {
+            jcf_JcIdGeneratorEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

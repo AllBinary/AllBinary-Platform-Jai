@@ -9,6 +9,7 @@ jsd_JcPGUtil :: () {
     jsv_JcPGUtil[0] = JNULL;
 }
 jci_JcPGUtil: bool;
+jcf_JcPGUtil: bool;
 jdc_JcPGUtil: *JDesc;
 jdesc_JcPGUtil :: () -> *JDesc {
     if jdc_JcPGUtil return jdc_JcPGUtil;
@@ -38,13 +39,26 @@ jdisp_JcPGUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPGUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPGUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPGUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPGUtil[X_JcPGUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPGUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPGUtil {
+        jr_init_failed(jdesc_JcPGUtil());
+        return JNULL;
+    }
     if !jci_JcPGUtil {
         jci_JcPGUtil = true;
-        jt1 = s_JcPGUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPGUtil[X_JcPGUtil_f_instance] = jt1;
+        jcb_JcPGUtil();
+        if jxp {
+            jcf_JcPGUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

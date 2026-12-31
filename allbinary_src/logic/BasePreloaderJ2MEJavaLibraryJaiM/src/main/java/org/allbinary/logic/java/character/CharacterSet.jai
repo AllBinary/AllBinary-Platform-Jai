@@ -7,6 +7,7 @@ jsv_JcCharacterSet: [1] JV;
 jsd_JcCharacterSet :: () {
 }
 jci_JcCharacterSet: bool;
+jcf_JcCharacterSet: bool;
 jdc_JcCharacterSet: *JDesc;
 jdesc_JcCharacterSet :: () -> *JDesc {
     if jdc_JcCharacterSet return jdc_JcCharacterSet;
@@ -36,9 +37,22 @@ jdisp_JcCharacterSet :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCharacterSet :: () -> JV {
+    return JNULL;
+}
 s_JcCharacterSet_m_jclinit_0 :: () -> JV {
+    if jcf_JcCharacterSet {
+        jr_init_failed(jdesc_JcCharacterSet());
+        return JNULL;
+    }
     if !jci_JcCharacterSet {
         jci_JcCharacterSet = true;
+        jcb_JcCharacterSet();
+        if jxp {
+            jcf_JcCharacterSet = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

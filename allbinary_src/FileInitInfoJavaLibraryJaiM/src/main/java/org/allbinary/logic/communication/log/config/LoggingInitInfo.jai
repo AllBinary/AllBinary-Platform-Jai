@@ -5,18 +5,21 @@
 //@sel Z_jm__isValid_0
 //@sel Z_jm__getNumberOfLogConfigs_0
 //@sel Z_jm__toString_0
-jsv_JcLoggingInitInfo: [4] JV;
-X_JcLoggingInitInfo_f_INITFILENAME :: 0;
-X_JcLoggingInitInfo_f_PACKAGE :: 1;
-X_JcLoggingInitInfo_f_logConfigInfoList :: 2;
-X_JcLoggingInitInfo_f_hasRead :: 3;
+jsv_JcLoggingInitInfo: [5] JV;
+X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT :: 0;
+X_JcLoggingInitInfo_f_INITFILENAME :: 1;
+X_JcLoggingInitInfo_f_PACKAGE :: 2;
+X_JcLoggingInitInfo_f_logConfigInfoList :: 3;
+X_JcLoggingInitInfo_f_hasRead :: 4;
 jsd_JcLoggingInitInfo :: () {
     jsv_JcLoggingInitInfo[0] = JNULL;
     jsv_JcLoggingInitInfo[1] = JNULL;
     jsv_JcLoggingInitInfo[2] = JNULL;
-    jsv_JcLoggingInitInfo[3] = jB(false);
+    jsv_JcLoggingInitInfo[3] = JNULL;
+    jsv_JcLoggingInitInfo[4] = jB(false);
 }
 jci_JcLoggingInitInfo: bool;
+jcf_JcLoggingInitInfo: bool;
 jdc_JcLoggingInitInfo: *JDesc;
 jdesc_JcLoggingInitInfo :: () -> *JDesc {
     if jdc_JcLoggingInitInfo return jdc_JcLoggingInitInfo;
@@ -50,18 +53,34 @@ jdisp_JcLoggingInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLoggingInitInfo_m_jclinit_0 :: () -> JV {
+jcb_JcLoggingInitInfo :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT] = jt1;
+    jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_INITFILENAME] = jr_s("logConfig.xml");
+    jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__INIT__PATH);
+    if jxp return JNULL;
+    jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_PACKAGE] = jt2;
+    jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_logConfigInfoList] = JNULL;
+    jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_hasRead] = jB(false);
+    return JNULL;
+}
+s_JcLoggingInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcLoggingInitInfo {
+        jr_init_failed(jdesc_JcLoggingInitInfo());
+        return JNULL;
+    }
     if !jci_JcLoggingInitInfo {
         jci_JcLoggingInitInfo = true;
-        jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_INITFILENAME] = jr_s("logConfig.xml");
-        jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__INIT__PATH);
-        if jxp return JNULL;
-        jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_PACKAGE] = jt2;
-        jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_logConfigInfoList] = JNULL;
-        jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_hasRead] = jB(false);
+        jcb_JcLoggingInitInfo();
+        if jxp {
+            jcf_JcLoggingInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -90,6 +109,7 @@ s_JcLoggingInitInfo_m_jm__getDoc_0 :: () -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     s_JcLoggingInitInfo_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT];
     jt1 = s_JcURLGLOBALS_m_jm__getWebappPath_0();
     if jxp return JNULL;
     jt2 = jr_str(jt1);
@@ -116,9 +136,11 @@ s_JcLoggingInitInfo_m_jm__getDoc_0 :: () -> JV {
 }
 s_JcLoggingInitInfo_m_jm__write_0 :: () -> JV {
     v_l__e: JV;
+    jt1: JV;
     jex1: JV;
     s_JcLoggingInitInfo_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT];
     while jty1 := true {
         jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_hasRead] = jB(false);
         break jty1;
@@ -151,6 +173,7 @@ s_JcLoggingInitInfo_m_jm__read_0 :: () -> JV {
     jex1: JV;
     s_JcLoggingInitInfo_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT];
     while jty1 := true {
         jt1 = s_JcLoggingInitInfo_m_jm__getDoc_0();
         if jxp break jty1;
@@ -215,8 +238,10 @@ s_JcLoggingInitInfo_m_jm__read_0 :: () -> JV {
 }
 s_JcLoggingInitInfo_m_jm__setHasRead_1 :: (a1: JV) -> JV {
     v_l__value: JV = a1;
+    jt1: JV;
     s_JcLoggingInitInfo_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT];
     jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_hasRead] = v_l__value;
     return JNULL;
 }
@@ -224,6 +249,7 @@ s_JcLoggingInitInfo_m_jm__updateIfNeeded_0 :: () -> JV {
     jt1: JV;
     s_JcLoggingInitInfo_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_hasRead];
     if !(jr_tb(jt1)) {
         jt1 = s_JcLoggingInitInfo_m_jm__read_0();
@@ -260,8 +286,10 @@ i_JcLoggingInitInfo_m_jm__isValid_0 :: (jthis: JV) -> JV {
 }
 s_JcLoggingInitInfo_m_jm__set_1 :: (a1: JV) -> JV {
     v_l__logConfigInfoVector: JV = a1;
+    jt1: JV;
     s_JcLoggingInitInfo_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT];
     jsv_JcLoggingInitInfo[X_JcLoggingInitInfo_f_logConfigInfoList] = v_l__logConfigInfoVector;
     return JNULL;
 }

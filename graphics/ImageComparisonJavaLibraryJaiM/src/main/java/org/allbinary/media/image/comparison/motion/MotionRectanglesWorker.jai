@@ -17,6 +17,7 @@ jsv_JcMotionRectanglesWorker: [1] JV;
 jsd_JcMotionRectanglesWorker :: () {
 }
 jci_JcMotionRectanglesWorker: bool;
+jcf_JcMotionRectanglesWorker: bool;
 jdc_JcMotionRectanglesWorker: *JDesc;
 jdesc_JcMotionRectanglesWorker :: () -> *JDesc {
     if jdc_JcMotionRectanglesWorker return jdc_JcMotionRectanglesWorker;
@@ -58,12 +59,25 @@ jdisp_JcMotionRectanglesWorker :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMotionRectanglesWorker_m_jclinit_0 :: () -> JV {
+jcb_JcMotionRectanglesWorker :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMotionRectanglesWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionRectanglesWorker {
+        jr_init_failed(jdesc_JcMotionRectanglesWorker());
+        return JNULL;
+    }
     if !jci_JcMotionRectanglesWorker {
         jci_JcMotionRectanglesWorker = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMotionRectanglesWorker();
+        if jxp {
+            jcf_JcMotionRectanglesWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -120,12 +134,17 @@ i_JcMotionRectanglesWorker_m_jm__onEvent_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcMotionRectanglesWorker_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     return jt1;
 }
 i_JcMotionRectanglesWorker_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, v_l__running);
     if jxp return JNULL;
     return JNULL;

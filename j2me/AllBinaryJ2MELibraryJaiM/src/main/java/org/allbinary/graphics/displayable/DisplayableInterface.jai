@@ -10,6 +10,7 @@ jsv_JcDisplayableInterface: [1] JV;
 jsd_JcDisplayableInterface :: () {
 }
 jci_JcDisplayableInterface: bool;
+jcf_JcDisplayableInterface: bool;
 jdc_JcDisplayableInterface: *JDesc;
 jdesc_JcDisplayableInterface :: () -> *JDesc {
     if jdc_JcDisplayableInterface return jdc_JcDisplayableInterface;
@@ -42,9 +43,22 @@ jdisp_JcDisplayableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDisplayableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDisplayableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDisplayableInterface {
+        jr_init_failed(jdesc_JcDisplayableInterface());
+        return JNULL;
+    }
     if !jci_JcDisplayableInterface {
         jci_JcDisplayableInterface = true;
+        jcb_JcDisplayableInterface();
+        if jxp {
+            jcf_JcDisplayableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

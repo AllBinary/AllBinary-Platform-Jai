@@ -3,9 +3,12 @@
 //@class JcLicenseRegistrationUtil class
 //@sel Z_jinit__JcLicenseRegistrationUtil_0
 jsv_JcLicenseRegistrationUtil: [1] JV;
+X_JcLicenseRegistrationUtil_f_CLASS__LOCK__OBJECT :: 0;
 jsd_JcLicenseRegistrationUtil :: () {
+    jsv_JcLicenseRegistrationUtil[0] = JNULL;
 }
 jci_JcLicenseRegistrationUtil: bool;
+jcf_JcLicenseRegistrationUtil: bool;
 jdc_JcLicenseRegistrationUtil: *JDesc;
 jdesc_JcLicenseRegistrationUtil :: () -> *JDesc {
     if jdc_JcLicenseRegistrationUtil return jdc_JcLicenseRegistrationUtil;
@@ -33,9 +36,26 @@ jdisp_JcLicenseRegistrationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLicenseRegistrationUtil :: () -> JV {
+    jt1: JV;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLicenseRegistrationUtil[X_JcLicenseRegistrationUtil_f_CLASS__LOCK__OBJECT] = jt1;
+    return JNULL;
+}
 s_JcLicenseRegistrationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseRegistrationUtil {
+        jr_init_failed(jdesc_JcLicenseRegistrationUtil());
+        return JNULL;
+    }
     if !jci_JcLicenseRegistrationUtil {
         jci_JcLicenseRegistrationUtil = true;
+        jcb_JcLicenseRegistrationUtil();
+        if jxp {
+            jcf_JcLicenseRegistrationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -67,6 +87,7 @@ s_JcLicenseRegistrationUtil_m_jm__process_2 :: (a1: JV, a2: JV) -> JV {
     jex1: JV;
     s_JcLicenseRegistrationUtil_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcLicenseRegistrationUtil[X_JcLicenseRegistrationUtil_f_CLASS__LOCK__OBJECT];
     while jty1 := true {
         jt1 = s_JcCommonStrings_m_jm__getInstance_0();
         if jxp break jty1;

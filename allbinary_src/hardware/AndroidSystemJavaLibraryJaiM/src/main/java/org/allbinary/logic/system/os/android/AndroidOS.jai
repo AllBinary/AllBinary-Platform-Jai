@@ -15,6 +15,7 @@ jsv_JcAndroidOS: [1] JV;
 jsd_JcAndroidOS :: () {
 }
 jci_JcAndroidOS: bool;
+jcf_JcAndroidOS: bool;
 jdc_JcAndroidOS: *JDesc;
 jdesc_JcAndroidOS :: () -> *JDesc {
     if jdc_JcAndroidOS return jdc_JcAndroidOS;
@@ -55,12 +56,25 @@ jdisp_JcAndroidOS :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidOS_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidOS :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGenericOperatingSystem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAndroidOS_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidOS {
+        jr_init_failed(jdesc_JcAndroidOS());
+        return JNULL;
+    }
     if !jci_JcAndroidOS {
         jci_JcAndroidOS = true;
-        jt1 = s_JcGenericOperatingSystem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAndroidOS();
+        if jxp {
+            jcf_JcAndroidOS = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

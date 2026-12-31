@@ -11,6 +11,7 @@ jsd_JcBasicTerrainInfo :: () {
     jsv_JcBasicTerrainInfo[0] = JNULL;
 }
 jci_JcBasicTerrainInfo: bool;
+jcf_JcBasicTerrainInfo: bool;
 jdc_JcBasicTerrainInfo: *JDesc;
 jdesc_JcBasicTerrainInfo :: () -> *JDesc {
     if jdc_JcBasicTerrainInfo return jdc_JcBasicTerrainInfo;
@@ -40,17 +41,30 @@ jdisp_JcBasicTerrainInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicTerrainInfo_m_jclinit_0 :: () -> JV {
+jcb_JcBasicTerrainInfo :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcAngleFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NOT__ANGLE);
+    if jxp return JNULL;
+    jt3 = s_JcBasicTerrainInfo_m_jnew_1(jt2);
+    if jxp return JNULL;
+    jsv_JcBasicTerrainInfo[X_JcBasicTerrainInfo_f_NULL__BASIC__TERRAIN__INFO] = jt3;
+    return JNULL;
+}
+s_JcBasicTerrainInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTerrainInfo {
+        jr_init_failed(jdesc_JcBasicTerrainInfo());
+        return JNULL;
+    }
     if !jci_JcBasicTerrainInfo {
         jci_JcBasicTerrainInfo = true;
-        jt1 = s_JcAngleFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NOT__ANGLE);
-        if jxp return JNULL;
-        jt3 = s_JcBasicTerrainInfo_m_jnew_1(jt2);
-        if jxp return JNULL;
-        jsv_JcBasicTerrainInfo[X_JcBasicTerrainInfo_f_NULL__BASIC__TERRAIN__INFO] = jt3;
+        jcb_JcBasicTerrainInfo();
+        if jxp {
+            jcf_JcBasicTerrainInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

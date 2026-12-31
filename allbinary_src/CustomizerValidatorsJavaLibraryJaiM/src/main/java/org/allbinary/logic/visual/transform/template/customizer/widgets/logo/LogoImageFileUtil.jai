@@ -10,6 +10,7 @@ jsv_JcLogoImageFileUtil: [1] JV;
 jsd_JcLogoImageFileUtil :: () {
 }
 jci_JcLogoImageFileUtil: bool;
+jcf_JcLogoImageFileUtil: bool;
 jdc_JcLogoImageFileUtil: *JDesc;
 jdesc_JcLogoImageFileUtil :: () -> *JDesc {
     if jdc_JcLogoImageFileUtil return jdc_JcLogoImageFileUtil;
@@ -39,9 +40,22 @@ jdisp_JcLogoImageFileUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLogoImageFileUtil :: () -> JV {
+    return JNULL;
+}
 s_JcLogoImageFileUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogoImageFileUtil {
+        jr_init_failed(jdesc_JcLogoImageFileUtil());
+        return JNULL;
+    }
     if !jci_JcLogoImageFileUtil {
         jci_JcLogoImageFileUtil = true;
+        jcb_JcLogoImageFileUtil();
+        if jxp {
+            jcf_JcLogoImageFileUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

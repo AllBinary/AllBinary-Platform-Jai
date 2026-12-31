@@ -7,6 +7,7 @@ jsv_JcUserDbInitInfo: [1] JV;
 jsd_JcUserDbInitInfo :: () {
 }
 jci_JcUserDbInitInfo: bool;
+jcf_JcUserDbInitInfo: bool;
 jdc_JcUserDbInitInfo: *JDesc;
 jdesc_JcUserDbInitInfo :: () -> *JDesc {
     if jdc_JcUserDbInitInfo return jdc_JcUserDbInitInfo;
@@ -36,12 +37,25 @@ jdisp_JcUserDbInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUserDbInitInfo_m_jclinit_0 :: () -> JV {
+jcb_JcUserDbInitInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDbInitInfo_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUserDbInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserDbInitInfo {
+        jr_init_failed(jdesc_JcUserDbInitInfo());
+        return JNULL;
+    }
     if !jci_JcUserDbInitInfo {
         jci_JcUserDbInitInfo = true;
-        jt1 = s_JcDbInitInfo_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUserDbInitInfo();
+        if jxp {
+            jcf_JcUserDbInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

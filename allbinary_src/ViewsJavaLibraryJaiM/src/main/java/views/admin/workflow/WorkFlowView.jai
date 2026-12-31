@@ -11,6 +11,7 @@ jsv_JcWorkFlowView: [1] JV;
 jsd_JcWorkFlowView :: () {
 }
 jci_JcWorkFlowView: bool;
+jcf_JcWorkFlowView: bool;
 jdc_JcWorkFlowView: *JDesc;
 jdesc_JcWorkFlowView :: () -> *JDesc {
     if jdc_JcWorkFlowView return jdc_JcWorkFlowView;
@@ -44,12 +45,25 @@ jdisp_JcWorkFlowView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkFlowView_m_jclinit_0 :: () -> JV {
+jcb_JcWorkFlowView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWorkFlowView_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowView {
+        jr_init_failed(jdesc_JcWorkFlowView());
+        return JNULL;
+    }
     if !jci_JcWorkFlowView {
         jci_JcWorkFlowView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWorkFlowView();
+        if jxp {
+            jcf_JcWorkFlowView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

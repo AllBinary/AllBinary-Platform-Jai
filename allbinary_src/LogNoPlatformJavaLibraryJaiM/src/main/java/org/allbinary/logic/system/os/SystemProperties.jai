@@ -12,6 +12,7 @@ jsd_JcSystemProperties :: () {
     jsv_JcSystemProperties[0] = JNULL;
 }
 jci_JcSystemProperties: bool;
+jcf_JcSystemProperties: bool;
 jdc_JcSystemProperties: *JDesc;
 jdesc_JcSystemProperties :: () -> *JDesc {
     if jdc_JcSystemProperties return jdc_JcSystemProperties;
@@ -47,13 +48,26 @@ jdisp_JcSystemProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSystemProperties_m_jclinit_0 :: () -> JV {
+jcb_JcSystemProperties :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSystemProperties_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSystemProperties[X_JcSystemProperties_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSystemProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcSystemProperties {
+        jr_init_failed(jdesc_JcSystemProperties());
+        return JNULL;
+    }
     if !jci_JcSystemProperties {
         jci_JcSystemProperties = true;
-        jt1 = s_JcSystemProperties_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSystemProperties[X_JcSystemProperties_f_instance] = jt1;
+        jcb_JcSystemProperties();
+        if jxp {
+            jcf_JcSystemProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -18,6 +18,7 @@ jsv_JcRectangle: [1] JV;
 jsd_JcRectangle :: () {
 }
 jci_JcRectangle: bool;
+jcf_JcRectangle: bool;
 jdc_JcRectangle: *JDesc;
 jdesc_JcRectangle :: () -> *JDesc {
     if jdc_JcRectangle return jdc_JcRectangle;
@@ -63,9 +64,22 @@ jdisp_JcRectangle :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRectangle :: () -> JV {
+    return JNULL;
+}
 s_JcRectangle_m_jclinit_0 :: () -> JV {
+    if jcf_JcRectangle {
+        jr_init_failed(jdesc_JcRectangle());
+        return JNULL;
+    }
     if !jci_JcRectangle {
         jci_JcRectangle = true;
+        jcb_JcRectangle();
+        if jxp {
+            jcf_JcRectangle = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

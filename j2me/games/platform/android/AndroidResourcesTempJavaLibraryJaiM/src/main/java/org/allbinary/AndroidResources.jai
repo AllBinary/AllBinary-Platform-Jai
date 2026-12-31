@@ -13,6 +13,7 @@ jsd_JcAndroidResources :: () {
     jsv_JcAndroidResources[0] = JNULL;
 }
 jci_JcAndroidResources: bool;
+jcf_JcAndroidResources: bool;
 jdc_JcAndroidResources: *JDesc;
 jdesc_JcAndroidResources :: () -> *JDesc {
     if jdc_JcAndroidResources return jdc_JcAndroidResources;
@@ -45,13 +46,26 @@ jdisp_JcAndroidResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidResources_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAndroidResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAndroidResources[X_JcAndroidResources_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAndroidResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidResources {
+        jr_init_failed(jdesc_JcAndroidResources());
+        return JNULL;
+    }
     if !jci_JcAndroidResources {
         jci_JcAndroidResources = true;
-        jt1 = s_JcAndroidResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAndroidResources[X_JcAndroidResources_f_instance] = jt1;
+        jcb_JcAndroidResources();
+        if jxp {
+            jcf_JcAndroidResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

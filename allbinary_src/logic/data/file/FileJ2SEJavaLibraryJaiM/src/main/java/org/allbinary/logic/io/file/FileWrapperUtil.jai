@@ -6,6 +6,7 @@ jsv_JcFileWrapperUtil: [1] JV;
 jsd_JcFileWrapperUtil :: () {
 }
 jci_JcFileWrapperUtil: bool;
+jcf_JcFileWrapperUtil: bool;
 jdc_JcFileWrapperUtil: *JDesc;
 jdesc_JcFileWrapperUtil :: () -> *JDesc {
     if jdc_JcFileWrapperUtil return jdc_JcFileWrapperUtil;
@@ -33,9 +34,22 @@ jdisp_JcFileWrapperUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFileWrapperUtil :: () -> JV {
+    return JNULL;
+}
 s_JcFileWrapperUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileWrapperUtil {
+        jr_init_failed(jdesc_JcFileWrapperUtil());
+        return JNULL;
+    }
     if !jci_JcFileWrapperUtil {
         jci_JcFileWrapperUtil = true;
+        jcb_JcFileWrapperUtil();
+        if jxp {
+            jcf_JcFileWrapperUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

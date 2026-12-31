@@ -11,6 +11,7 @@ jsd_JcQuoteRequestHelperFactory :: () {
     jsv_JcQuoteRequestHelperFactory[1] = JNULL;
 }
 jci_JcQuoteRequestHelperFactory: bool;
+jcf_JcQuoteRequestHelperFactory: bool;
 jdc_JcQuoteRequestHelperFactory: *JDesc;
 jdesc_JcQuoteRequestHelperFactory :: () -> *JDesc {
     if jdc_JcQuoteRequestHelperFactory return jdc_JcQuoteRequestHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcQuoteRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcQuoteRequestHelperFactory :: () -> JV {
+    jsv_JcQuoteRequestHelperFactory[X_JcQuoteRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.QuoteRequestHelper");
+    jsv_JcQuoteRequestHelperFactory[X_JcQuoteRequestHelperFactory_f_FACTORYNAME] = jr_s("QuodeRequestHelperFactory");
+    return JNULL;
+}
 s_JcQuoteRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcQuoteRequestHelperFactory {
+        jr_init_failed(jdesc_JcQuoteRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcQuoteRequestHelperFactory {
         jci_JcQuoteRequestHelperFactory = true;
-        jsv_JcQuoteRequestHelperFactory[X_JcQuoteRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.QuoteRequestHelper");
-        jsv_JcQuoteRequestHelperFactory[X_JcQuoteRequestHelperFactory_f_FACTORYNAME] = jr_s("QuodeRequestHelperFactory");
+        jcb_JcQuoteRequestHelperFactory();
+        if jxp {
+            jcf_JcQuoteRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

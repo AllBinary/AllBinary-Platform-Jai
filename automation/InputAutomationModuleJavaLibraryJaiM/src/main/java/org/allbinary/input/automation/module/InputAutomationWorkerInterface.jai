@@ -5,6 +5,7 @@ jsv_JcInputAutomationWorkerInterface: [1] JV;
 jsd_JcInputAutomationWorkerInterface :: () {
 }
 jci_JcInputAutomationWorkerInterface: bool;
+jcf_JcInputAutomationWorkerInterface: bool;
 jdc_JcInputAutomationWorkerInterface: *JDesc;
 jdesc_JcInputAutomationWorkerInterface :: () -> *JDesc {
     if jdc_JcInputAutomationWorkerInterface return jdc_JcInputAutomationWorkerInterface;
@@ -23,9 +24,22 @@ jhas_JcInputAutomationWorkerInterface :: (s: s32) -> bool {
 jdisp_JcInputAutomationWorkerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationWorkerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcInputAutomationWorkerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationWorkerInterface {
+        jr_init_failed(jdesc_JcInputAutomationWorkerInterface());
+        return JNULL;
+    }
     if !jci_JcInputAutomationWorkerInterface {
         jci_JcInputAutomationWorkerInterface = true;
+        jcb_JcInputAutomationWorkerInterface();
+        if jxp {
+            jcf_JcInputAutomationWorkerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

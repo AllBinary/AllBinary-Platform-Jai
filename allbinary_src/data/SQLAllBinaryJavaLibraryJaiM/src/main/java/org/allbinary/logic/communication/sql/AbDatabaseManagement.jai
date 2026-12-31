@@ -32,6 +32,7 @@ jsv_JcAbDatabaseManagement: [1] JV;
 jsd_JcAbDatabaseManagement :: () {
 }
 jci_JcAbDatabaseManagement: bool;
+jcf_JcAbDatabaseManagement: bool;
 jdc_JcAbDatabaseManagement: *JDesc;
 jdesc_JcAbDatabaseManagement :: () -> *JDesc {
     if jdc_JcAbDatabaseManagement return jdc_JcAbDatabaseManagement;
@@ -88,12 +89,25 @@ jdisp_JcAbDatabaseManagement :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbDatabaseManagement_m_jclinit_0 :: () -> JV {
+jcb_JcAbDatabaseManagement :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbDatabaseManagement_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbDatabaseManagement {
+        jr_init_failed(jdesc_JcAbDatabaseManagement());
+        return JNULL;
+    }
     if !jci_JcAbDatabaseManagement {
         jci_JcAbDatabaseManagement = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbDatabaseManagement();
+        if jxp {
+            jcf_JcAbDatabaseManagement = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

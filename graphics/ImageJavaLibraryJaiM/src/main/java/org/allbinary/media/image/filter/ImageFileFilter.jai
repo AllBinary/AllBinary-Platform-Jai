@@ -8,6 +8,7 @@ jsv_JcImageFileFilter: [1] JV;
 jsd_JcImageFileFilter :: () {
 }
 jci_JcImageFileFilter: bool;
+jcf_JcImageFileFilter: bool;
 jdc_JcImageFileFilter: *JDesc;
 jdesc_JcImageFileFilter :: () -> *JDesc {
     if jdc_JcImageFileFilter return jdc_JcImageFileFilter;
@@ -39,12 +40,25 @@ jdisp_JcImageFileFilter :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageFileFilter_m_jclinit_0 :: () -> JV {
+jcb_JcImageFileFilter :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileFilter_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageFileFilter_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageFileFilter {
+        jr_init_failed(jdesc_JcImageFileFilter());
+        return JNULL;
+    }
     if !jci_JcImageFileFilter {
         jci_JcImageFileFilter = true;
-        jt1 = s_JcFileFilter_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageFileFilter();
+        if jxp {
+            jcf_JcImageFileFilter = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

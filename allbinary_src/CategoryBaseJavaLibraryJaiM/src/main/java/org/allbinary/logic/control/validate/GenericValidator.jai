@@ -8,6 +8,7 @@ jsv_JcGenericValidator: [1] JV;
 jsd_JcGenericValidator :: () {
 }
 jci_JcGenericValidator: bool;
+jcf_JcGenericValidator: bool;
 jdc_JcGenericValidator: *JDesc;
 jdesc_JcGenericValidator :: () -> *JDesc {
     if jdc_JcGenericValidator return jdc_JcGenericValidator;
@@ -39,12 +40,25 @@ jdisp_JcGenericValidator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGenericValidator_m_jclinit_0 :: () -> JV {
+jcb_JcGenericValidator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidatorBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGenericValidator_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericValidator {
+        jr_init_failed(jdesc_JcGenericValidator());
+        return JNULL;
+    }
     if !jci_JcGenericValidator {
         jci_JcGenericValidator = true;
-        jt1 = s_JcValidatorBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGenericValidator();
+        if jxp {
+            jcf_JcGenericValidator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

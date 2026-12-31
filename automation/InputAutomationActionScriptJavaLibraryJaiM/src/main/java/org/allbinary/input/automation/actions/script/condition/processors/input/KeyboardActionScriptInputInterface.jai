@@ -16,6 +16,7 @@ jsv_JcKeyboardActionScriptInputInterface: [1] JV;
 jsd_JcKeyboardActionScriptInputInterface :: () {
 }
 jci_JcKeyboardActionScriptInputInterface: bool;
+jcf_JcKeyboardActionScriptInputInterface: bool;
 jdc_JcKeyboardActionScriptInputInterface: *JDesc;
 jdesc_JcKeyboardActionScriptInputInterface :: () -> *JDesc {
     if jdc_JcKeyboardActionScriptInputInterface return jdc_JcKeyboardActionScriptInputInterface;
@@ -61,9 +62,22 @@ jdisp_JcKeyboardActionScriptInputInterface :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcKeyboardActionScriptInputInterface :: () -> JV {
+    return JNULL;
+}
 s_JcKeyboardActionScriptInputInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyboardActionScriptInputInterface {
+        jr_init_failed(jdesc_JcKeyboardActionScriptInputInterface());
+        return JNULL;
+    }
     if !jci_JcKeyboardActionScriptInputInterface {
         jci_JcKeyboardActionScriptInputInterface = true;
+        jcb_JcKeyboardActionScriptInputInterface();
+        if jxp {
+            jcf_JcKeyboardActionScriptInputInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

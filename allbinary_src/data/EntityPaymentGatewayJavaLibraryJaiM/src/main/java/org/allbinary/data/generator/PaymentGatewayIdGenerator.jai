@@ -7,6 +7,7 @@ jsv_JcPaymentGatewayIdGenerator: [1] JV;
 jsd_JcPaymentGatewayIdGenerator :: () {
 }
 jci_JcPaymentGatewayIdGenerator: bool;
+jcf_JcPaymentGatewayIdGenerator: bool;
 jdc_JcPaymentGatewayIdGenerator: *JDesc;
 jdesc_JcPaymentGatewayIdGenerator :: () -> *JDesc {
     if jdc_JcPaymentGatewayIdGenerator return jdc_JcPaymentGatewayIdGenerator;
@@ -35,12 +36,25 @@ jdisp_JcPaymentGatewayIdGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentGatewayIdGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentGatewayIdGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentGatewayIdGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayIdGenerator {
+        jr_init_failed(jdesc_JcPaymentGatewayIdGenerator());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayIdGenerator {
         jci_JcPaymentGatewayIdGenerator = true;
-        jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentGatewayIdGenerator();
+        if jxp {
+            jcf_JcPaymentGatewayIdGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

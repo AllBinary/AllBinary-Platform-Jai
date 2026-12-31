@@ -24,6 +24,7 @@ jsd_JcUnitTechnologySingletonFactory :: () {
     jsv_JcUnitTechnologySingletonFactory[0] = JNULL;
 }
 jci_JcUnitTechnologySingletonFactory: bool;
+jcf_JcUnitTechnologySingletonFactory: bool;
 jdc_JcUnitTechnologySingletonFactory: *JDesc;
 jdesc_JcUnitTechnologySingletonFactory :: () -> *JDesc {
     if jdc_JcUnitTechnologySingletonFactory return jdc_JcUnitTechnologySingletonFactory;
@@ -78,13 +79,26 @@ jdisp_JcUnitTechnologySingletonFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUnitTechnologySingletonFactory_m_jclinit_0 :: () -> JV {
+jcb_JcUnitTechnologySingletonFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUnitTechnologySingletonFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUnitTechnologySingletonFactory[X_JcUnitTechnologySingletonFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcUnitTechnologySingletonFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnitTechnologySingletonFactory {
+        jr_init_failed(jdesc_JcUnitTechnologySingletonFactory());
+        return JNULL;
+    }
     if !jci_JcUnitTechnologySingletonFactory {
         jci_JcUnitTechnologySingletonFactory = true;
-        jt1 = s_JcUnitTechnologySingletonFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcUnitTechnologySingletonFactory[X_JcUnitTechnologySingletonFactory_f_instance] = jt1;
+        jcb_JcUnitTechnologySingletonFactory();
+        if jxp {
+            jcf_JcUnitTechnologySingletonFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

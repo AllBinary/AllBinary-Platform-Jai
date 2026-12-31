@@ -19,6 +19,7 @@ jsd_JcSmallLongFactory :: () {
     jsv_JcSmallLongFactory[0] = JNULL;
 }
 jci_JcSmallLongFactory: bool;
+jcf_JcSmallLongFactory: bool;
 jdc_JcSmallLongFactory: *JDesc;
 jdesc_JcSmallLongFactory :: () -> *JDesc {
     if jdc_JcSmallLongFactory return jdc_JcSmallLongFactory;
@@ -61,13 +62,26 @@ jdisp_JcSmallLongFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSmallLongFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSmallLongFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSmallLongFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSmallLongFactory[X_JcSmallLongFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSmallLongFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSmallLongFactory {
+        jr_init_failed(jdesc_JcSmallLongFactory());
+        return JNULL;
+    }
     if !jci_JcSmallLongFactory {
         jci_JcSmallLongFactory = true;
-        jt1 = s_JcSmallLongFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSmallLongFactory[X_JcSmallLongFactory_f_instance] = jt1;
+        jcb_JcSmallLongFactory();
+        if jxp {
+            jcf_JcSmallLongFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

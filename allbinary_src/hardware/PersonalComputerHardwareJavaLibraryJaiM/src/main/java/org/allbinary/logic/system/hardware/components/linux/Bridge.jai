@@ -9,6 +9,7 @@ jsv_JcBridge: [1] JV;
 jsd_JcBridge :: () {
 }
 jci_JcBridge: bool;
+jcf_JcBridge: bool;
 jdc_JcBridge: *JDesc;
 jdesc_JcBridge :: () -> *JDesc {
     if jdc_JcBridge return jdc_JcBridge;
@@ -40,9 +41,22 @@ jdisp_JcBridge :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBridge :: () -> JV {
+    return JNULL;
+}
 s_JcBridge_m_jclinit_0 :: () -> JV {
+    if jcf_JcBridge {
+        jr_init_failed(jdesc_JcBridge());
+        return JNULL;
+    }
     if !jci_JcBridge {
         jci_JcBridge = true;
+        jcb_JcBridge();
+        if jxp {
+            jcf_JcBridge = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

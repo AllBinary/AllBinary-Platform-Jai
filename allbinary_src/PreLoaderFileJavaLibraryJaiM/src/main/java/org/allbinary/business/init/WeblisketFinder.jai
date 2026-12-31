@@ -15,6 +15,7 @@ jsd_JcWeblisketFinder :: () {
     jsv_JcWeblisketFinder[1] = JNULL;
 }
 jci_JcWeblisketFinder: bool;
+jcf_JcWeblisketFinder: bool;
 jdc_JcWeblisketFinder: *JDesc;
 jdesc_JcWeblisketFinder :: () -> *JDesc {
     if jdc_JcWeblisketFinder return jdc_JcWeblisketFinder;
@@ -49,14 +50,27 @@ jdisp_JcWeblisketFinder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWeblisketFinder_m_jclinit_0 :: () -> JV {
+jcb_JcWeblisketFinder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWeblisketFinder_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWeblisketFinder[X_JcWeblisketFinder_f_instance] = jt1;
+    jsv_JcWeblisketFinder[X_JcWeblisketFinder_f_KEY] = jr_s("installerdata.dat");
+    return JNULL;
+}
+s_JcWeblisketFinder_m_jclinit_0 :: () -> JV {
+    if jcf_JcWeblisketFinder {
+        jr_init_failed(jdesc_JcWeblisketFinder());
+        return JNULL;
+    }
     if !jci_JcWeblisketFinder {
         jci_JcWeblisketFinder = true;
-        jt1 = s_JcWeblisketFinder_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWeblisketFinder[X_JcWeblisketFinder_f_instance] = jt1;
-        jsv_JcWeblisketFinder[X_JcWeblisketFinder_f_KEY] = jr_s("installerdata.dat");
+        jcb_JcWeblisketFinder();
+        if jxp {
+            jcf_JcWeblisketFinder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

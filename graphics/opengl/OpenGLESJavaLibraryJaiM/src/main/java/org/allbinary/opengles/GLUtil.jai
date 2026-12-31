@@ -15,6 +15,7 @@ jsd_JcGLUtil :: () {
     jsv_JcGLUtil[0] = JNULL;
 }
 jci_JcGLUtil: bool;
+jcf_JcGLUtil: bool;
 jdc_JcGLUtil: *JDesc;
 jdesc_JcGLUtil :: () -> *JDesc {
     if jdc_JcGLUtil return jdc_JcGLUtil;
@@ -54,13 +55,26 @@ jdisp_JcGLUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGLUtil_m_jclinit_0 :: () -> JV {
+jcb_JcGLUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGLUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGLUtil[X_JcGLUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGLUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcGLUtil {
+        jr_init_failed(jdesc_JcGLUtil());
+        return JNULL;
+    }
     if !jci_JcGLUtil {
         jci_JcGLUtil = true;
-        jt1 = s_JcGLUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGLUtil[X_JcGLUtil_f_instance] = jt1;
+        jcb_JcGLUtil();
+        if jxp {
+            jcf_JcGLUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

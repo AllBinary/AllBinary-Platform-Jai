@@ -8,6 +8,7 @@ jsv_JcCompoundIndexedAnimationInterfaceFactory: [1] JV;
 jsd_JcCompoundIndexedAnimationInterfaceFactory :: () {
 }
 jci_JcCompoundIndexedAnimationInterfaceFactory: bool;
+jcf_JcCompoundIndexedAnimationInterfaceFactory: bool;
 jdc_JcCompoundIndexedAnimationInterfaceFactory: *JDesc;
 jdesc_JcCompoundIndexedAnimationInterfaceFactory :: () -> *JDesc {
     if jdc_JcCompoundIndexedAnimationInterfaceFactory return jdc_JcCompoundIndexedAnimationInterfaceFactory;
@@ -36,12 +37,25 @@ jdisp_JcCompoundIndexedAnimationInterfaceFactory :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompoundIndexedAnimationInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCompoundIndexedAnimationInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompoundAnimationInterfaceFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCompoundIndexedAnimationInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompoundIndexedAnimationInterfaceFactory {
+        jr_init_failed(jdesc_JcCompoundIndexedAnimationInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcCompoundIndexedAnimationInterfaceFactory {
         jci_JcCompoundIndexedAnimationInterfaceFactory = true;
-        jt1 = s_JcCompoundAnimationInterfaceFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCompoundIndexedAnimationInterfaceFactory();
+        if jxp {
+            jcf_JcCompoundIndexedAnimationInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

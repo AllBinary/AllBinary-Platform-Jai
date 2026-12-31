@@ -11,6 +11,7 @@
 //@sel Z_jm__remove_1
 //@sel Z_jm__process_0
 //@sel Z_jm__cleanup_0
+//@fld Q_f__lockObject
 //@fld Q_f__layerManagerEventHandler
 //@fld Q_f__createLayerManagerEvent
 //@fld Q_f__deleteLayerManagerEvent
@@ -19,12 +20,14 @@ jsv_JcAllBinaryLayerManager: [1] JV;
 jsd_JcAllBinaryLayerManager :: () {
 }
 jci_JcAllBinaryLayerManager: bool;
+jcf_JcAllBinaryLayerManager: bool;
 jdc_JcAllBinaryLayerManager: *JDesc;
 jdesc_JcAllBinaryLayerManager :: () -> *JDesc {
     if jdc_JcAllBinaryLayerManager return jdc_JcAllBinaryLayerManager;
     d := jr_desc_new("JcAllBinaryLayerManager", "org.allbinary.layer", "class", jhas_JcAllBinaryLayerManager, jdisp_JcAllBinaryLayerManager, jnewi_JcAllBinaryLayerManager);
     jdc_JcAllBinaryLayerManager = d;
     jr_set_super(d, jdesc_JcLayerManager());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__layerManagerEventHandler, JNULL);
     jr_add_slot(d, Q_f__createLayerManagerEvent, JNULL);
     jr_add_slot(d, Q_f__deleteLayerManagerEvent, JNULL);
@@ -68,12 +71,25 @@ jdisp_JcAllBinaryLayerManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryLayerManager_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryLayerManager :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerManager_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryLayerManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryLayerManager {
+        jr_init_failed(jdesc_JcAllBinaryLayerManager());
+        return JNULL;
+    }
     if !jci_JcAllBinaryLayerManager {
         jci_JcAllBinaryLayerManager = true;
-        jt1 = s_JcLayerManager_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryLayerManager();
+        if jxp {
+            jcf_JcAllBinaryLayerManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -93,6 +109,10 @@ i_JcAllBinaryLayerManager_m_jinit__JcAllBinaryLayerManager_0 :: (jthis: JV) -> J
     jt1 = s_JcLayerManagerNoDebug_m_jm__getInstance_0();
     if jxp return JNULL;
     jt2 = i_JcLayerManager_m_jinit__JcLayerManager_1(jthis, jt1);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLayerManagerEventHandler_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -252,6 +272,8 @@ i_JcAllBinaryLayerManager_m_jm__remove_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         return jt1;
     }
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__deleteLayerManagerEvent);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__setLayerInterface_1, JV.[v_l__layerInterface]);

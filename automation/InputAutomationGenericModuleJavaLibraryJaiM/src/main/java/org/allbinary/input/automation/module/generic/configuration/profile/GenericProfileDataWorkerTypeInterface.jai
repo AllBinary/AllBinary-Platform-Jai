@@ -9,6 +9,7 @@ jsv_JcGenericProfileDataWorkerTypeInterface: [1] JV;
 jsd_JcGenericProfileDataWorkerTypeInterface :: () {
 }
 jci_JcGenericProfileDataWorkerTypeInterface: bool;
+jcf_JcGenericProfileDataWorkerTypeInterface: bool;
 jdc_JcGenericProfileDataWorkerTypeInterface: *JDesc;
 jdesc_JcGenericProfileDataWorkerTypeInterface :: () -> *JDesc {
     if jdc_JcGenericProfileDataWorkerTypeInterface return jdc_JcGenericProfileDataWorkerTypeInterface;
@@ -39,9 +40,22 @@ jdisp_JcGenericProfileDataWorkerTypeInterface :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericProfileDataWorkerTypeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGenericProfileDataWorkerTypeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfileDataWorkerTypeInterface {
+        jr_init_failed(jdesc_JcGenericProfileDataWorkerTypeInterface());
+        return JNULL;
+    }
     if !jci_JcGenericProfileDataWorkerTypeInterface {
         jci_JcGenericProfileDataWorkerTypeInterface = true;
+        jcb_JcGenericProfileDataWorkerTypeInterface();
+        if jxp {
+            jcf_JcGenericProfileDataWorkerTypeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

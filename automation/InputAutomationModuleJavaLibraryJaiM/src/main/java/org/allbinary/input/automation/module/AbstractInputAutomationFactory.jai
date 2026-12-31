@@ -13,6 +13,7 @@ jsv_JcAbstractInputAutomationFactory: [1] JV;
 jsd_JcAbstractInputAutomationFactory :: () {
 }
 jci_JcAbstractInputAutomationFactory: bool;
+jcf_JcAbstractInputAutomationFactory: bool;
 jdc_JcAbstractInputAutomationFactory: *JDesc;
 jdesc_JcAbstractInputAutomationFactory :: () -> *JDesc {
     if jdc_JcAbstractInputAutomationFactory return jdc_JcAbstractInputAutomationFactory;
@@ -48,12 +49,25 @@ jdisp_JcAbstractInputAutomationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbstractInputAutomationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAbstractInputAutomationFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInputAutomationModuleFactoryInterface_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbstractInputAutomationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbstractInputAutomationFactory {
+        jr_init_failed(jdesc_JcAbstractInputAutomationFactory());
+        return JNULL;
+    }
     if !jci_JcAbstractInputAutomationFactory {
         jci_JcAbstractInputAutomationFactory = true;
-        jt1 = s_JcInputAutomationModuleFactoryInterface_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbstractInputAutomationFactory();
+        if jxp {
+            jcf_JcAbstractInputAutomationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

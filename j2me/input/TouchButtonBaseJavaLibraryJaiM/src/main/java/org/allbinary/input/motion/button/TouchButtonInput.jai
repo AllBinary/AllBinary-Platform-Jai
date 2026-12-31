@@ -13,6 +13,7 @@ jsv_JcTouchButtonInput: [1] JV;
 jsd_JcTouchButtonInput :: () {
 }
 jci_JcTouchButtonInput: bool;
+jcf_JcTouchButtonInput: bool;
 jdc_JcTouchButtonInput: *JDesc;
 jdesc_JcTouchButtonInput :: () -> *JDesc {
     if jdc_JcTouchButtonInput return jdc_JcTouchButtonInput;
@@ -48,12 +49,25 @@ jdisp_JcTouchButtonInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonInput_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTouchButtonInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonInput {
+        jr_init_failed(jdesc_JcTouchButtonInput());
+        return JNULL;
+    }
     if !jci_JcTouchButtonInput {
         jci_JcTouchButtonInput = true;
-        jt1 = s_JcInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTouchButtonInput();
+        if jxp {
+            jcf_JcTouchButtonInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsd_JcRaceTrackAdjacentDropLayerFactory :: () {
     jsv_JcRaceTrackAdjacentDropLayerFactory[0] = JNULL;
 }
 jci_JcRaceTrackAdjacentDropLayerFactory: bool;
+jcf_JcRaceTrackAdjacentDropLayerFactory: bool;
 jdc_JcRaceTrackAdjacentDropLayerFactory: *JDesc;
 jdesc_JcRaceTrackAdjacentDropLayerFactory :: () -> *JDesc {
     if jdc_JcRaceTrackAdjacentDropLayerFactory return jdc_JcRaceTrackAdjacentDropLayerFactory;
@@ -51,13 +52,26 @@ jdisp_JcRaceTrackAdjacentDropLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcRaceTrackAdjacentDropLayerFactory_m_jclinit_0 :: () -> JV {
+jcb_JcRaceTrackAdjacentDropLayerFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRaceTrackAdjacentDropLayerFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRaceTrackAdjacentDropLayerFactory[X_JcRaceTrackAdjacentDropLayerFactory_f_DROP__LAYER__FACTORY] = jt1;
+    return JNULL;
+}
+s_JcRaceTrackAdjacentDropLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackAdjacentDropLayerFactory {
+        jr_init_failed(jdesc_JcRaceTrackAdjacentDropLayerFactory());
+        return JNULL;
+    }
     if !jci_JcRaceTrackAdjacentDropLayerFactory {
         jci_JcRaceTrackAdjacentDropLayerFactory = true;
-        jt1 = s_JcRaceTrackAdjacentDropLayerFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRaceTrackAdjacentDropLayerFactory[X_JcRaceTrackAdjacentDropLayerFactory_f_DROP__LAYER__FACTORY] = jt1;
+        jcb_JcRaceTrackAdjacentDropLayerFactory();
+        if jxp {
+            jcf_JcRaceTrackAdjacentDropLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

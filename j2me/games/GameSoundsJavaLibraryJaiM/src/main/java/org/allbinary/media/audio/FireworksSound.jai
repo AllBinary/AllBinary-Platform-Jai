@@ -8,6 +8,7 @@ jsd_JcFireworksSound :: () {
     jsv_JcFireworksSound[0] = JNULL;
 }
 jci_JcFireworksSound: bool;
+jcf_JcFireworksSound: bool;
 jdc_JcFireworksSound: *JDesc;
 jdesc_JcFireworksSound :: () -> *JDesc {
     if jdc_JcFireworksSound return jdc_JcFireworksSound;
@@ -35,15 +36,28 @@ jdisp_JcFireworksSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFireworksSound_m_jclinit_0 :: () -> JV {
+jcb_JcFireworksSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcFireworksSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFireworksSound[X_JcFireworksSound_f_soundInterface] = jt1;
+    return JNULL;
+}
+s_JcFireworksSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcFireworksSound {
+        jr_init_failed(jdesc_JcFireworksSound());
+        return JNULL;
+    }
     if !jci_JcFireworksSound {
         jci_JcFireworksSound = true;
-        jt1 = s_JcCompositeSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcFireworksSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFireworksSound[X_JcFireworksSound_f_soundInterface] = jt1;
+        jcb_JcFireworksSound();
+        if jxp {
+            jcf_JcFireworksSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

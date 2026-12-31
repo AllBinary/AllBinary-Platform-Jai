@@ -21,6 +21,7 @@ jsv_JcPreGameSelectionGameInputProcessor: [1] JV;
 jsd_JcPreGameSelectionGameInputProcessor :: () {
 }
 jci_JcPreGameSelectionGameInputProcessor: bool;
+jcf_JcPreGameSelectionGameInputProcessor: bool;
 jdc_JcPreGameSelectionGameInputProcessor: *JDesc;
 jdesc_JcPreGameSelectionGameInputProcessor :: () -> *JDesc {
     if jdc_JcPreGameSelectionGameInputProcessor return jdc_JcPreGameSelectionGameInputProcessor;
@@ -69,12 +70,25 @@ jdisp_JcPreGameSelectionGameInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcPreGameSelectionGameInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcPreGameSelectionGameInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPreGameSelectionGameInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreGameSelectionGameInputProcessor {
+        jr_init_failed(jdesc_JcPreGameSelectionGameInputProcessor());
+        return JNULL;
+    }
     if !jci_JcPreGameSelectionGameInputProcessor {
         jci_JcPreGameSelectionGameInputProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPreGameSelectionGameInputProcessor();
+        if jxp {
+            jcf_JcPreGameSelectionGameInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -295,6 +309,7 @@ jsv_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable: [1] JV;
 jsd_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable :: () {
 }
 jci_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable: bool;
+jcf_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable: bool;
 jdc_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable: *JDesc;
 jdesc_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable :: () -> *JDesc {
     if jdc_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable return jdc_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable;
@@ -322,12 +337,25 @@ jdisp_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable :: (s: s32,
     }
     return jr_no_method(jthis, s);
 }
-s_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable {
+        jr_init_failed(jdesc_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable());
+        return JNULL;
+    }
     if !jci_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable {
         jci_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable = true;
-        jt1 = s_JcABRunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable();
+        if jxp {
+            jcf_JcPreGameSelectionGameInputProcessor__PreGameSelectionRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcTransformInfoObjectConfigAndManipulatorFactoryBase: [1] JV;
 jsd_JcTransformInfoObjectConfigAndManipulatorFactoryBase :: () {
 }
 jci_JcTransformInfoObjectConfigAndManipulatorFactoryBase: bool;
+jcf_JcTransformInfoObjectConfigAndManipulatorFactoryBase: bool;
 jdc_JcTransformInfoObjectConfigAndManipulatorFactoryBase: *JDesc;
 jdesc_JcTransformInfoObjectConfigAndManipulatorFactoryBase :: () -> *JDesc {
     if jdc_JcTransformInfoObjectConfigAndManipulatorFactoryBase return jdc_JcTransformInfoObjectConfigAndManipulatorFactoryBase;
@@ -48,9 +49,22 @@ jdisp_JcTransformInfoObjectConfigAndManipulatorFactoryBase :: (s: s32, jthis: JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformInfoObjectConfigAndManipulatorFactoryBase :: () -> JV {
+    return JNULL;
+}
 s_JcTransformInfoObjectConfigAndManipulatorFactoryBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoObjectConfigAndManipulatorFactoryBase {
+        jr_init_failed(jdesc_JcTransformInfoObjectConfigAndManipulatorFactoryBase());
+        return JNULL;
+    }
     if !jci_JcTransformInfoObjectConfigAndManipulatorFactoryBase {
         jci_JcTransformInfoObjectConfigAndManipulatorFactoryBase = true;
+        jcb_JcTransformInfoObjectConfigAndManipulatorFactoryBase();
+        if jxp {
+            jcf_JcTransformInfoObjectConfigAndManipulatorFactoryBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

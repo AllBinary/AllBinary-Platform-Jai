@@ -10,6 +10,7 @@ jsd_JcAngleIncrementInfoFactory :: () {
     jsv_JcAngleIncrementInfoFactory[0] = JNULL;
 }
 jci_JcAngleIncrementInfoFactory: bool;
+jcf_JcAngleIncrementInfoFactory: bool;
 jdc_JcAngleIncrementInfoFactory: *JDesc;
 jdesc_JcAngleIncrementInfoFactory :: () -> *JDesc {
     if jdc_JcAngleIncrementInfoFactory return jdc_JcAngleIncrementInfoFactory;
@@ -40,13 +41,26 @@ jdisp_JcAngleIncrementInfoFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAngleIncrementInfoFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAngleIncrementInfoFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAngleIncrementInfoFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAngleIncrementInfoFactory[X_JcAngleIncrementInfoFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAngleIncrementInfoFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAngleIncrementInfoFactory {
+        jr_init_failed(jdesc_JcAngleIncrementInfoFactory());
+        return JNULL;
+    }
     if !jci_JcAngleIncrementInfoFactory {
         jci_JcAngleIncrementInfoFactory = true;
-        jt1 = s_JcAngleIncrementInfoFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAngleIncrementInfoFactory[X_JcAngleIncrementInfoFactory_f_instance] = jt1;
+        jcb_JcAngleIncrementInfoFactory();
+        if jxp {
+            jcf_JcAngleIncrementInfoFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

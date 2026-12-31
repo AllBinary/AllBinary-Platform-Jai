@@ -30,6 +30,7 @@ jsd_JcCurrentlyPressedTouchButtonSingletonDebug :: () {
     jsv_JcCurrentlyPressedTouchButtonSingletonDebug[0] = JNULL;
 }
 jci_JcCurrentlyPressedTouchButtonSingletonDebug: bool;
+jcf_JcCurrentlyPressedTouchButtonSingletonDebug: bool;
 jdc_JcCurrentlyPressedTouchButtonSingletonDebug: *JDesc;
 jdesc_JcCurrentlyPressedTouchButtonSingletonDebug :: () -> *JDesc {
     if jdc_JcCurrentlyPressedTouchButtonSingletonDebug return jdc_JcCurrentlyPressedTouchButtonSingletonDebug;
@@ -92,15 +93,28 @@ jdisp_JcCurrentlyPressedTouchButtonSingletonDebug :: (s: s32, jthis: JV, a: [] J
     }
     return jr_no_method(jthis, s);
 }
-s_JcCurrentlyPressedTouchButtonSingletonDebug_m_jclinit_0 :: () -> JV {
+jcb_JcCurrentlyPressedTouchButtonSingletonDebug :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCurrentlyPressedTouchButtonSingleton_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcCurrentlyPressedTouchButtonSingletonDebug_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCurrentlyPressedTouchButtonSingletonDebug[X_JcCurrentlyPressedTouchButtonSingletonDebug_f_instanceC] = jt1;
+    return JNULL;
+}
+s_JcCurrentlyPressedTouchButtonSingletonDebug_m_jclinit_0 :: () -> JV {
+    if jcf_JcCurrentlyPressedTouchButtonSingletonDebug {
+        jr_init_failed(jdesc_JcCurrentlyPressedTouchButtonSingletonDebug());
+        return JNULL;
+    }
     if !jci_JcCurrentlyPressedTouchButtonSingletonDebug {
         jci_JcCurrentlyPressedTouchButtonSingletonDebug = true;
-        jt1 = s_JcCurrentlyPressedTouchButtonSingleton_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcCurrentlyPressedTouchButtonSingletonDebug_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCurrentlyPressedTouchButtonSingletonDebug[X_JcCurrentlyPressedTouchButtonSingletonDebug_f_instanceC] = jt1;
+        jcb_JcCurrentlyPressedTouchButtonSingletonDebug();
+        if jxp {
+            jcf_JcCurrentlyPressedTouchButtonSingletonDebug = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

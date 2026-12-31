@@ -14,6 +14,7 @@ jsd_JcCharacterSetData :: () {
     jsv_JcCharacterSetData[0] = JNULL;
 }
 jci_JcCharacterSetData: bool;
+jcf_JcCharacterSetData: bool;
 jdc_JcCharacterSetData: *JDesc;
 jdesc_JcCharacterSetData :: () -> *JDesc {
     if jdc_JcCharacterSetData return jdc_JcCharacterSetData;
@@ -47,13 +48,26 @@ jdisp_JcCharacterSetData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCharacterSetData_m_jclinit_0 :: () -> JV {
+jcb_JcCharacterSetData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCharacterSetData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCharacterSetData[X_JcCharacterSetData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCharacterSetData_m_jclinit_0 :: () -> JV {
+    if jcf_JcCharacterSetData {
+        jr_init_failed(jdesc_JcCharacterSetData());
+        return JNULL;
+    }
     if !jci_JcCharacterSetData {
         jci_JcCharacterSetData = true;
-        jt1 = s_JcCharacterSetData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCharacterSetData[X_JcCharacterSetData_f_instance] = jt1;
+        jcb_JcCharacterSetData();
+        if jxp {
+            jcf_JcCharacterSetData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

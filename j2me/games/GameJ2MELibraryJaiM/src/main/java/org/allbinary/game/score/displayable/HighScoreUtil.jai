@@ -21,6 +21,7 @@ jsd_JcHighScoreUtil :: () {
     jsv_JcHighScoreUtil[0] = JNULL;
 }
 jci_JcHighScoreUtil: bool;
+jcf_JcHighScoreUtil: bool;
 jdc_JcHighScoreUtil: *JDesc;
 jdesc_JcHighScoreUtil :: () -> *JDesc {
     if jdc_JcHighScoreUtil return jdc_JcHighScoreUtil;
@@ -63,20 +64,33 @@ jdisp_JcHighScoreUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHighScoreUtil_m_jclinit_0 :: () -> JV {
+jcb_JcHighScoreUtil :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jss_JcCommand();
+    if jxp return JNULL;
+    jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
+    jt4 = s_JcCommand_m_jnew_4(jr_s("Submit"), jt2, jt3, jI(1));
+    if jxp return JNULL;
+    jsv_JcHighScoreUtil[X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND] = jt4;
+    return JNULL;
+}
+s_JcHighScoreUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoreUtil {
+        jr_init_failed(jdesc_JcHighScoreUtil());
+        return JNULL;
+    }
     if !jci_JcHighScoreUtil {
         jci_JcHighScoreUtil = true;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jss_JcCommand();
-        if jxp return JNULL;
-        jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
-        jt4 = s_JcCommand_m_jnew_4(jr_s("Submit"), jt2, jt3, jI(1));
-        if jxp return JNULL;
-        jsv_JcHighScoreUtil[X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND] = jt4;
+        jcb_JcHighScoreUtil();
+        if jxp {
+            jcf_JcHighScoreUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

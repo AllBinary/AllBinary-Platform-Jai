@@ -17,6 +17,7 @@ jsv_JcPathFindingNodeCostInfo: [1] JV;
 jsd_JcPathFindingNodeCostInfo :: () {
 }
 jci_JcPathFindingNodeCostInfo: bool;
+jcf_JcPathFindingNodeCostInfo: bool;
 jdc_JcPathFindingNodeCostInfo: *JDesc;
 jdesc_JcPathFindingNodeCostInfo :: () -> *JDesc {
     if jdc_JcPathFindingNodeCostInfo return jdc_JcPathFindingNodeCostInfo;
@@ -60,9 +61,22 @@ jdisp_JcPathFindingNodeCostInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPathFindingNodeCostInfo :: () -> JV {
+    return JNULL;
+}
 s_JcPathFindingNodeCostInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathFindingNodeCostInfo {
+        jr_init_failed(jdesc_JcPathFindingNodeCostInfo());
+        return JNULL;
+    }
     if !jci_JcPathFindingNodeCostInfo {
         jci_JcPathFindingNodeCostInfo = true;
+        jcb_JcPathFindingNodeCostInfo();
+        if jxp {
+            jcf_JcPathFindingNodeCostInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

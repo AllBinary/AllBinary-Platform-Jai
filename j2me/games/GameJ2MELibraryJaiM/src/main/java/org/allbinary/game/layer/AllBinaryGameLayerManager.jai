@@ -25,6 +25,7 @@ jsd_JcAllBinaryGameLayerManager :: () {
     jsv_JcAllBinaryGameLayerManager[1] = JNULL;
 }
 jci_JcAllBinaryGameLayerManager: bool;
+jcf_JcAllBinaryGameLayerManager: bool;
 jdc_JcAllBinaryGameLayerManager: *JDesc;
 jdesc_JcAllBinaryGameLayerManager :: () -> *JDesc {
     if jdc_JcAllBinaryGameLayerManager return jdc_JcAllBinaryGameLayerManager;
@@ -75,22 +76,35 @@ jdisp_JcAllBinaryGameLayerManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryGameLayerManager_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryGameLayerManager :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcAllBinaryLayerManager_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcAllBinaryGameLayerManager[X_JcAllBinaryGameLayerManager_f_NULL__ALLBINARY__LAYER__MANAGER] = jt2;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(22)]);
+    if jxp return JNULL;
+    jsv_JcAllBinaryGameLayerManager[X_JcAllBinaryGameLayerManager_f_ID] = jt2;
+    return JNULL;
+}
+s_JcAllBinaryGameLayerManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryGameLayerManager {
+        jr_init_failed(jdesc_JcAllBinaryGameLayerManager());
+        return JNULL;
+    }
     if !jci_JcAllBinaryGameLayerManager {
         jci_JcAllBinaryGameLayerManager = true;
-        jt1 = s_JcAllBinaryLayerManager_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcAllBinaryGameLayerManager[X_JcAllBinaryGameLayerManager_f_NULL__ALLBINARY__LAYER__MANAGER] = jt2;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(22)]);
-        if jxp return JNULL;
-        jsv_JcAllBinaryGameLayerManager[X_JcAllBinaryGameLayerManager_f_ID] = jt2;
+        jcb_JcAllBinaryGameLayerManager();
+        if jxp {
+            jcf_JcAllBinaryGameLayerManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcTestClientInformation: [1] JV;
 jsd_JcTestClientInformation :: () {
 }
 jci_JcTestClientInformation: bool;
+jcf_JcTestClientInformation: bool;
 jdc_JcTestClientInformation: *JDesc;
 jdesc_JcTestClientInformation :: () -> *JDesc {
     if jdc_JcTestClientInformation return jdc_JcTestClientInformation;
@@ -33,12 +34,25 @@ jdisp_JcTestClientInformation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTestClientInformation_m_jclinit_0 :: () -> JV {
+jcb_JcTestClientInformation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbeClientInformation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTestClientInformation_m_jclinit_0 :: () -> JV {
+    if jcf_JcTestClientInformation {
+        jr_init_failed(jdesc_JcTestClientInformation());
+        return JNULL;
+    }
     if !jci_JcTestClientInformation {
         jci_JcTestClientInformation = true;
-        jt1 = s_JcAbeClientInformation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTestClientInformation();
+        if jxp {
+            jcf_JcTestClientInformation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

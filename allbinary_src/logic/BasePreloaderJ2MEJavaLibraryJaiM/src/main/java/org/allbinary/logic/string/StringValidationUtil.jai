@@ -18,6 +18,7 @@ jsd_JcStringValidationUtil :: () {
     jsv_JcStringValidationUtil[0] = JNULL;
 }
 jci_JcStringValidationUtil: bool;
+jcf_JcStringValidationUtil: bool;
 jdc_JcStringValidationUtil: *JDesc;
 jdesc_JcStringValidationUtil :: () -> *JDesc {
     if jdc_JcStringValidationUtil return jdc_JcStringValidationUtil;
@@ -63,13 +64,26 @@ jdisp_JcStringValidationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStringValidationUtil_m_jclinit_0 :: () -> JV {
+jcb_JcStringValidationUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStringValidationUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStringValidationUtil[X_JcStringValidationUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStringValidationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcStringValidationUtil {
+        jr_init_failed(jdesc_JcStringValidationUtil());
+        return JNULL;
+    }
     if !jci_JcStringValidationUtil {
         jci_JcStringValidationUtil = true;
-        jt1 = s_JcStringValidationUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStringValidationUtil[X_JcStringValidationUtil_f_instance] = jt1;
+        jcb_JcStringValidationUtil();
+        if jxp {
+            jcf_JcStringValidationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -22,6 +22,7 @@ jsv_JcInitDb: [1] JV;
 jsd_JcInitDb :: () {
 }
 jci_JcInitDb: bool;
+jcf_JcInitDb: bool;
 jdc_JcInitDb: *JDesc;
 jdesc_JcInitDb :: () -> *JDesc {
     if jdc_JcInitDb return jdc_JcInitDb;
@@ -74,9 +75,22 @@ jdisp_JcInitDb :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInitDb :: () -> JV {
+    return JNULL;
+}
 s_JcInitDb_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitDb {
+        jr_init_failed(jdesc_JcInitDb());
+        return JNULL;
+    }
     if !jci_JcInitDb {
         jci_JcInitDb = true;
+        jcb_JcInitDb();
+        if jxp {
+            jcf_JcInitDb = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

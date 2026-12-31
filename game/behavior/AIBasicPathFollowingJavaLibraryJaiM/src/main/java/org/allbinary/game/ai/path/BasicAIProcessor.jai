@@ -23,6 +23,7 @@ jsv_JcBasicAIProcessor: [1] JV;
 jsd_JcBasicAIProcessor :: () {
 }
 jci_JcBasicAIProcessor: bool;
+jcf_JcBasicAIProcessor: bool;
 jdc_JcBasicAIProcessor: *JDesc;
 jdesc_JcBasicAIProcessor :: () -> *JDesc {
     if jdc_JcBasicAIProcessor return jdc_JcBasicAIProcessor;
@@ -75,9 +76,22 @@ jdisp_JcBasicAIProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicAIProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcBasicAIProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicAIProcessor {
+        jr_init_failed(jdesc_JcBasicAIProcessor());
+        return JNULL;
+    }
     if !jci_JcBasicAIProcessor {
         jci_JcBasicAIProcessor = true;
+        jcb_JcBasicAIProcessor();
+        if jxp {
+            jcf_JcBasicAIProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

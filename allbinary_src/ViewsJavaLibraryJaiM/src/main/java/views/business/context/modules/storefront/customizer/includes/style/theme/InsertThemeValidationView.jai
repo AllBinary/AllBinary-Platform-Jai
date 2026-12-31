@@ -15,6 +15,7 @@ jsv_JcInsertThemeValidationView: [1] JV;
 jsd_JcInsertThemeValidationView :: () {
 }
 jci_JcInsertThemeValidationView: bool;
+jcf_JcInsertThemeValidationView: bool;
 jdc_JcInsertThemeValidationView: *JDesc;
 jdesc_JcInsertThemeValidationView :: () -> *JDesc {
     if jdc_JcInsertThemeValidationView return jdc_JcInsertThemeValidationView;
@@ -56,12 +57,25 @@ jdisp_JcInsertThemeValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInsertThemeValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcInsertThemeValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcThemeCustomizerView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInsertThemeValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcInsertThemeValidationView {
+        jr_init_failed(jdesc_JcInsertThemeValidationView());
+        return JNULL;
+    }
     if !jci_JcInsertThemeValidationView {
         jci_JcInsertThemeValidationView = true;
-        jt1 = s_JcThemeCustomizerView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInsertThemeValidationView();
+        if jxp {
+            jcf_JcInsertThemeValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

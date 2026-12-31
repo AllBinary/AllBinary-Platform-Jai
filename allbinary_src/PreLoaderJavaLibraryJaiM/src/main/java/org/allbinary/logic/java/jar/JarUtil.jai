@@ -8,6 +8,7 @@ jsv_JcJarUtil: [1] JV;
 jsd_JcJarUtil :: () {
 }
 jci_JcJarUtil: bool;
+jcf_JcJarUtil: bool;
 jdc_JcJarUtil: *JDesc;
 jdesc_JcJarUtil :: () -> *JDesc {
     if jdc_JcJarUtil return jdc_JcJarUtil;
@@ -35,9 +36,22 @@ jdisp_JcJarUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcJarUtil :: () -> JV {
+    return JNULL;
+}
 s_JcJarUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcJarUtil {
+        jr_init_failed(jdesc_JcJarUtil());
+        return JNULL;
+    }
     if !jci_JcJarUtil {
         jci_JcJarUtil = true;
+        jcb_JcJarUtil();
+        if jxp {
+            jcf_JcJarUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

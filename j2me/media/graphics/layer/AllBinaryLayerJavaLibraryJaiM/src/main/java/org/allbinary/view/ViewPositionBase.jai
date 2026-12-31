@@ -12,6 +12,7 @@ jsd_JcViewPositionBase :: () {
     jsv_JcViewPositionBase[0] = JNULL;
 }
 jci_JcViewPositionBase: bool;
+jcf_JcViewPositionBase: bool;
 jdc_JcViewPositionBase: *JDesc;
 jdesc_JcViewPositionBase :: () -> *JDesc {
     if jdc_JcViewPositionBase return jdc_JcViewPositionBase;
@@ -44,15 +45,28 @@ jdisp_JcViewPositionBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcViewPositionBase_m_jclinit_0 :: () -> JV {
+jcb_JcViewPositionBase :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGPoint_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcViewPositionBase_m_jnew_3(jI(0), jI(0), jI(0));
+    if jxp return JNULL;
+    jsv_JcViewPositionBase[X_JcViewPositionBase_f_NULL__VIEW__POSITION] = jt1;
+    return JNULL;
+}
+s_JcViewPositionBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewPositionBase {
+        jr_init_failed(jdesc_JcViewPositionBase());
+        return JNULL;
+    }
     if !jci_JcViewPositionBase {
         jci_JcViewPositionBase = true;
-        jt1 = s_JcGPoint_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcViewPositionBase_m_jnew_3(jI(0), jI(0), jI(0));
-        if jxp return JNULL;
-        jsv_JcViewPositionBase[X_JcViewPositionBase_f_NULL__VIEW__POSITION] = jt1;
+        jcb_JcViewPositionBase();
+        if jxp {
+            jcf_JcViewPositionBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

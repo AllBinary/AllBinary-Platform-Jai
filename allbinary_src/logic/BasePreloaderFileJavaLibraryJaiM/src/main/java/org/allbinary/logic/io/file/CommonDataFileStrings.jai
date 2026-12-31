@@ -197,6 +197,7 @@ jsd_JcCommonDataFileStrings :: () {
     jsv_JcCommonDataFileStrings[0] = JNULL;
 }
 jci_JcCommonDataFileStrings: bool;
+jcf_JcCommonDataFileStrings: bool;
 jdc_JcCommonDataFileStrings: *JDesc;
 jdesc_JcCommonDataFileStrings :: () -> *JDesc {
     if jdc_JcCommonDataFileStrings return jdc_JcCommonDataFileStrings;
@@ -413,13 +414,26 @@ jdisp_JcCommonDataFileStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommonDataFileStrings_m_jclinit_0 :: () -> JV {
+jcb_JcCommonDataFileStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommonDataFileStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCommonDataFileStrings[X_JcCommonDataFileStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCommonDataFileStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommonDataFileStrings {
+        jr_init_failed(jdesc_JcCommonDataFileStrings());
+        return JNULL;
+    }
     if !jci_JcCommonDataFileStrings {
         jci_JcCommonDataFileStrings = true;
-        jt1 = s_JcCommonDataFileStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCommonDataFileStrings[X_JcCommonDataFileStrings_f_instance] = jt1;
+        jcb_JcCommonDataFileStrings();
+        if jxp {
+            jcf_JcCommonDataFileStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

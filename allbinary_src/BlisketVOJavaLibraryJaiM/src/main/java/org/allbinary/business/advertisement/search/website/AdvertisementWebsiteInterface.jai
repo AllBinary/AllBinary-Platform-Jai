@@ -6,6 +6,7 @@ jsv_JcAdvertisementWebsiteInterface: [1] JV;
 jsd_JcAdvertisementWebsiteInterface :: () {
 }
 jci_JcAdvertisementWebsiteInterface: bool;
+jcf_JcAdvertisementWebsiteInterface: bool;
 jdc_JcAdvertisementWebsiteInterface: *JDesc;
 jdesc_JcAdvertisementWebsiteInterface :: () -> *JDesc {
     if jdc_JcAdvertisementWebsiteInterface return jdc_JcAdvertisementWebsiteInterface;
@@ -30,9 +31,22 @@ jdisp_JcAdvertisementWebsiteInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvertisementWebsiteInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAdvertisementWebsiteInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementWebsiteInterface {
+        jr_init_failed(jdesc_JcAdvertisementWebsiteInterface());
+        return JNULL;
+    }
     if !jci_JcAdvertisementWebsiteInterface {
         jci_JcAdvertisementWebsiteInterface = true;
+        jcb_JcAdvertisementWebsiteInterface();
+        if jxp {
+            jcf_JcAdvertisementWebsiteInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcBasicArrayListCacheableInterfaceFactory: [1] JV;
 jsd_JcBasicArrayListCacheableInterfaceFactory :: () {
 }
 jci_JcBasicArrayListCacheableInterfaceFactory: bool;
+jcf_JcBasicArrayListCacheableInterfaceFactory: bool;
 jdc_JcBasicArrayListCacheableInterfaceFactory: *JDesc;
 jdesc_JcBasicArrayListCacheableInterfaceFactory :: () -> *JDesc {
     if jdc_JcBasicArrayListCacheableInterfaceFactory return jdc_JcBasicArrayListCacheableInterfaceFactory;
@@ -37,9 +38,22 @@ jdisp_JcBasicArrayListCacheableInterfaceFactory :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicArrayListCacheableInterfaceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcBasicArrayListCacheableInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicArrayListCacheableInterfaceFactory {
+        jr_init_failed(jdesc_JcBasicArrayListCacheableInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcBasicArrayListCacheableInterfaceFactory {
         jci_JcBasicArrayListCacheableInterfaceFactory = true;
+        jcb_JcBasicArrayListCacheableInterfaceFactory();
+        if jxp {
+            jcf_JcBasicArrayListCacheableInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

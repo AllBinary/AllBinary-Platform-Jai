@@ -6,6 +6,7 @@ jsv_JcKeyboardInputAutomationProcessor: [1] JV;
 jsd_JcKeyboardInputAutomationProcessor :: () {
 }
 jci_JcKeyboardInputAutomationProcessor: bool;
+jcf_JcKeyboardInputAutomationProcessor: bool;
 jdc_JcKeyboardInputAutomationProcessor: *JDesc;
 jdesc_JcKeyboardInputAutomationProcessor :: () -> *JDesc {
     if jdc_JcKeyboardInputAutomationProcessor return jdc_JcKeyboardInputAutomationProcessor;
@@ -33,9 +34,22 @@ jdisp_JcKeyboardInputAutomationProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcKeyboardInputAutomationProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcKeyboardInputAutomationProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyboardInputAutomationProcessor {
+        jr_init_failed(jdesc_JcKeyboardInputAutomationProcessor());
+        return JNULL;
+    }
     if !jci_JcKeyboardInputAutomationProcessor {
         jci_JcKeyboardInputAutomationProcessor = true;
+        jcb_JcKeyboardInputAutomationProcessor();
+        if jxp {
+            jcf_JcKeyboardInputAutomationProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

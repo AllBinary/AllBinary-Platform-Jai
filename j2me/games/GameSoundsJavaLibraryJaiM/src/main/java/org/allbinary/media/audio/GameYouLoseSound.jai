@@ -8,6 +8,7 @@ jsd_JcGameYouLoseSound :: () {
     jsv_JcGameYouLoseSound[0] = JNULL;
 }
 jci_JcGameYouLoseSound: bool;
+jcf_JcGameYouLoseSound: bool;
 jdc_JcGameYouLoseSound: *JDesc;
 jdesc_JcGameYouLoseSound :: () -> *JDesc {
     if jdc_JcGameYouLoseSound return jdc_JcGameYouLoseSound;
@@ -35,15 +36,28 @@ jdisp_JcGameYouLoseSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameYouLoseSound_m_jclinit_0 :: () -> JV {
+jcb_JcGameYouLoseSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcGameYouLoseSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameYouLoseSound[X_JcGameYouLoseSound_f_soundInterface] = jt1;
+    return JNULL;
+}
+s_JcGameYouLoseSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameYouLoseSound {
+        jr_init_failed(jdesc_JcGameYouLoseSound());
+        return JNULL;
+    }
     if !jci_JcGameYouLoseSound {
         jci_JcGameYouLoseSound = true;
-        jt1 = s_JcCompositeSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcGameYouLoseSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameYouLoseSound[X_JcGameYouLoseSound_f_soundInterface] = jt1;
+        jcb_JcGameYouLoseSound();
+        if jxp {
+            jcf_JcGameYouLoseSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

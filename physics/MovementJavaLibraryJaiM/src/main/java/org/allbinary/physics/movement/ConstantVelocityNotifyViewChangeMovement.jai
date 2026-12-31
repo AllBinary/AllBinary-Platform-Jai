@@ -13,6 +13,7 @@ jsv_JcConstantVelocityNotifyViewChangeMovement: [1] JV;
 jsd_JcConstantVelocityNotifyViewChangeMovement :: () {
 }
 jci_JcConstantVelocityNotifyViewChangeMovement: bool;
+jcf_JcConstantVelocityNotifyViewChangeMovement: bool;
 jdc_JcConstantVelocityNotifyViewChangeMovement: *JDesc;
 jdesc_JcConstantVelocityNotifyViewChangeMovement :: () -> *JDesc {
     if jdc_JcConstantVelocityNotifyViewChangeMovement return jdc_JcConstantVelocityNotifyViewChangeMovement;
@@ -51,12 +52,25 @@ jdisp_JcConstantVelocityNotifyViewChangeMovement :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcConstantVelocityNotifyViewChangeMovement_m_jclinit_0 :: () -> JV {
+jcb_JcConstantVelocityNotifyViewChangeMovement :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMovement_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcConstantVelocityNotifyViewChangeMovement_m_jclinit_0 :: () -> JV {
+    if jcf_JcConstantVelocityNotifyViewChangeMovement {
+        jr_init_failed(jdesc_JcConstantVelocityNotifyViewChangeMovement());
+        return JNULL;
+    }
     if !jci_JcConstantVelocityNotifyViewChangeMovement {
         jci_JcConstantVelocityNotifyViewChangeMovement = true;
-        jt1 = s_JcMovement_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcConstantVelocityNotifyViewChangeMovement();
+        if jxp {
+            jcf_JcConstantVelocityNotifyViewChangeMovement = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -5,6 +5,7 @@ jsv_JcGameKeyEventListenerInterface: [1] JV;
 jsd_JcGameKeyEventListenerInterface :: () {
 }
 jci_JcGameKeyEventListenerInterface: bool;
+jcf_JcGameKeyEventListenerInterface: bool;
 jdc_JcGameKeyEventListenerInterface: *JDesc;
 jdesc_JcGameKeyEventListenerInterface :: () -> *JDesc {
     if jdc_JcGameKeyEventListenerInterface return jdc_JcGameKeyEventListenerInterface;
@@ -26,9 +27,22 @@ jhas_JcGameKeyEventListenerInterface :: (s: s32) -> bool {
 jdisp_JcGameKeyEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcGameKeyEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGameKeyEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameKeyEventListenerInterface {
+        jr_init_failed(jdesc_JcGameKeyEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcGameKeyEventListenerInterface {
         jci_JcGameKeyEventListenerInterface = true;
+        jcb_JcGameKeyEventListenerInterface();
+        if jxp {
+            jcf_JcGameKeyEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -16,6 +16,7 @@ jsv_JcDirectoryDataModel: [1] JV;
 jsd_JcDirectoryDataModel :: () {
 }
 jci_JcDirectoryDataModel: bool;
+jcf_JcDirectoryDataModel: bool;
 jdc_JcDirectoryDataModel: *JDesc;
 jdesc_JcDirectoryDataModel :: () -> *JDesc {
     if jdc_JcDirectoryDataModel return jdc_JcDirectoryDataModel;
@@ -59,9 +60,22 @@ jdisp_JcDirectoryDataModel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDirectoryDataModel :: () -> JV {
+    return JNULL;
+}
 s_JcDirectoryDataModel_m_jclinit_0 :: () -> JV {
+    if jcf_JcDirectoryDataModel {
+        jr_init_failed(jdesc_JcDirectoryDataModel());
+        return JNULL;
+    }
     if !jci_JcDirectoryDataModel {
         jci_JcDirectoryDataModel = true;
+        jcb_JcDirectoryDataModel();
+        if jxp {
+            jcf_JcDirectoryDataModel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

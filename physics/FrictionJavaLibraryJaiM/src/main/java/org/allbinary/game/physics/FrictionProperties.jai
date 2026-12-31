@@ -7,6 +7,7 @@ jsv_JcFrictionProperties: [1] JV;
 jsd_JcFrictionProperties :: () {
 }
 jci_JcFrictionProperties: bool;
+jcf_JcFrictionProperties: bool;
 jdc_JcFrictionProperties: *JDesc;
 jdesc_JcFrictionProperties :: () -> *JDesc {
     if jdc_JcFrictionProperties return jdc_JcFrictionProperties;
@@ -36,9 +37,22 @@ jdisp_JcFrictionProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFrictionProperties :: () -> JV {
+    return JNULL;
+}
 s_JcFrictionProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcFrictionProperties {
+        jr_init_failed(jdesc_JcFrictionProperties());
+        return JNULL;
+    }
     if !jci_JcFrictionProperties {
         jci_JcFrictionProperties = true;
+        jcb_JcFrictionProperties();
+        if jxp {
+            jcf_JcFrictionProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

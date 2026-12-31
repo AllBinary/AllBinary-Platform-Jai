@@ -8,6 +8,7 @@ jsv_JcCustomItemsEntityInterface: [1] JV;
 jsd_JcCustomItemsEntityInterface :: () {
 }
 jci_JcCustomItemsEntityInterface: bool;
+jcf_JcCustomItemsEntityInterface: bool;
 jdc_JcCustomItemsEntityInterface: *JDesc;
 jdesc_JcCustomItemsEntityInterface :: () -> *JDesc {
     if jdc_JcCustomItemsEntityInterface return jdc_JcCustomItemsEntityInterface;
@@ -37,9 +38,22 @@ jdisp_JcCustomItemsEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomItemsEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCustomItemsEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomItemsEntityInterface {
+        jr_init_failed(jdesc_JcCustomItemsEntityInterface());
+        return JNULL;
+    }
     if !jci_JcCustomItemsEntityInterface {
         jci_JcCustomItemsEntityInterface = true;
+        jcb_JcCustomItemsEntityInterface();
+        if jxp {
+            jcf_JcCustomItemsEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

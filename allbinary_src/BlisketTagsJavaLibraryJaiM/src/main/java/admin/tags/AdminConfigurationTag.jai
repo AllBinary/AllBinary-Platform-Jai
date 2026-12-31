@@ -6,6 +6,7 @@ jsv_JcAdminConfigurationTag: [1] JV;
 jsd_JcAdminConfigurationTag :: () {
 }
 jci_JcAdminConfigurationTag: bool;
+jcf_JcAdminConfigurationTag: bool;
 jdc_JcAdminConfigurationTag: *JDesc;
 jdesc_JcAdminConfigurationTag :: () -> *JDesc {
     if jdc_JcAdminConfigurationTag return jdc_JcAdminConfigurationTag;
@@ -33,12 +34,25 @@ jdisp_JcAdminConfigurationTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdminConfigurationTag_m_jclinit_0 :: () -> JV {
+jcb_JcAdminConfigurationTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdminConfigurationTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdminConfigurationTag {
+        jr_init_failed(jdesc_JcAdminConfigurationTag());
+        return JNULL;
+    }
     if !jci_JcAdminConfigurationTag {
         jci_JcAdminConfigurationTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdminConfigurationTag();
+        if jxp {
+            jcf_JcAdminConfigurationTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

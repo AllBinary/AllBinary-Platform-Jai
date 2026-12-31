@@ -7,6 +7,7 @@ jsv_JcStatePaintable: [1] JV;
 jsd_JcStatePaintable :: () {
 }
 jci_JcStatePaintable: bool;
+jcf_JcStatePaintable: bool;
 jdc_JcStatePaintable: *JDesc;
 jdesc_JcStatePaintable :: () -> *JDesc {
     if jdc_JcStatePaintable return jdc_JcStatePaintable;
@@ -37,12 +38,25 @@ jdisp_JcStatePaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStatePaintable_m_jclinit_0 :: () -> JV {
+jcb_JcStatePaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStatePaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcStatePaintable {
+        jr_init_failed(jdesc_JcStatePaintable());
+        return JNULL;
+    }
     if !jci_JcStatePaintable {
         jci_JcStatePaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStatePaintable();
+        if jxp {
+            jcf_JcStatePaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

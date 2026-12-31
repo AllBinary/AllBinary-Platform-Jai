@@ -18,6 +18,7 @@ jsv_JcOwnershipPaintable: [1] JV;
 jsd_JcOwnershipPaintable :: () {
 }
 jci_JcOwnershipPaintable: bool;
+jcf_JcOwnershipPaintable: bool;
 jdc_JcOwnershipPaintable: *JDesc;
 jdesc_JcOwnershipPaintable :: () -> *JDesc {
     if jdc_JcOwnershipPaintable return jdc_JcOwnershipPaintable;
@@ -62,12 +63,25 @@ jdisp_JcOwnershipPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOwnershipPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcOwnershipPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOwnershipPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcOwnershipPaintable {
+        jr_init_failed(jdesc_JcOwnershipPaintable());
+        return JNULL;
+    }
     if !jci_JcOwnershipPaintable {
         jci_JcOwnershipPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOwnershipPaintable();
+        if jxp {
+            jcf_JcOwnershipPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

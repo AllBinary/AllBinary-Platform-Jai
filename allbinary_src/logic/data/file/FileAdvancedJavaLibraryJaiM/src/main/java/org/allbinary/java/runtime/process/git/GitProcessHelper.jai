@@ -12,6 +12,7 @@ jsd_JcGitProcessHelper :: () {
     jsv_JcGitProcessHelper[0] = JNULL;
 }
 jci_JcGitProcessHelper: bool;
+jcf_JcGitProcessHelper: bool;
 jdc_JcGitProcessHelper: *JDesc;
 jdesc_JcGitProcessHelper :: () -> *JDesc {
     if jdc_JcGitProcessHelper return jdc_JcGitProcessHelper;
@@ -46,13 +47,26 @@ jdisp_JcGitProcessHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGitProcessHelper_m_jclinit_0 :: () -> JV {
+jcb_JcGitProcessHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGitProcessHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGitProcessHelper[X_JcGitProcessHelper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGitProcessHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcGitProcessHelper {
+        jr_init_failed(jdesc_JcGitProcessHelper());
+        return JNULL;
+    }
     if !jci_JcGitProcessHelper {
         jci_JcGitProcessHelper = true;
-        jt1 = s_JcGitProcessHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGitProcessHelper[X_JcGitProcessHelper_f_instance] = jt1;
+        jcb_JcGitProcessHelper();
+        if jxp {
+            jcf_JcGitProcessHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

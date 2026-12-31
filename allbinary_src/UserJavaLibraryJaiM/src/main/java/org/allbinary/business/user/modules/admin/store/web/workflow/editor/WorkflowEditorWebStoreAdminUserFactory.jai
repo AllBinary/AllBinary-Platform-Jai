@@ -8,6 +8,7 @@ jsv_JcWorkflowEditorWebStoreAdminUserFactory: [1] JV;
 jsd_JcWorkflowEditorWebStoreAdminUserFactory :: () {
 }
 jci_JcWorkflowEditorWebStoreAdminUserFactory: bool;
+jcf_JcWorkflowEditorWebStoreAdminUserFactory: bool;
 jdc_JcWorkflowEditorWebStoreAdminUserFactory: *JDesc;
 jdesc_JcWorkflowEditorWebStoreAdminUserFactory :: () -> *JDesc {
     if jdc_JcWorkflowEditorWebStoreAdminUserFactory return jdc_JcWorkflowEditorWebStoreAdminUserFactory;
@@ -40,9 +41,22 @@ jdisp_JcWorkflowEditorWebStoreAdminUserFactory :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWorkflowEditorWebStoreAdminUserFactory :: () -> JV {
+    return JNULL;
+}
 s_JcWorkflowEditorWebStoreAdminUserFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkflowEditorWebStoreAdminUserFactory {
+        jr_init_failed(jdesc_JcWorkflowEditorWebStoreAdminUserFactory());
+        return JNULL;
+    }
     if !jci_JcWorkflowEditorWebStoreAdminUserFactory {
         jci_JcWorkflowEditorWebStoreAdminUserFactory = true;
+        jcb_JcWorkflowEditorWebStoreAdminUserFactory();
+        if jxp {
+            jcf_JcWorkflowEditorWebStoreAdminUserFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

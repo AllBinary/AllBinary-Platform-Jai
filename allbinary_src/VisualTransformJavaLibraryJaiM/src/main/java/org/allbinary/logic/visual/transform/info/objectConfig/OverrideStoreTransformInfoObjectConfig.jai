@@ -9,6 +9,7 @@ jsv_JcOverrideStoreTransformInfoObjectConfig: [1] JV;
 jsd_JcOverrideStoreTransformInfoObjectConfig :: () {
 }
 jci_JcOverrideStoreTransformInfoObjectConfig: bool;
+jcf_JcOverrideStoreTransformInfoObjectConfig: bool;
 jdc_JcOverrideStoreTransformInfoObjectConfig: *JDesc;
 jdesc_JcOverrideStoreTransformInfoObjectConfig :: () -> *JDesc {
     if jdc_JcOverrideStoreTransformInfoObjectConfig return jdc_JcOverrideStoreTransformInfoObjectConfig;
@@ -39,12 +40,25 @@ jdisp_JcOverrideStoreTransformInfoObjectConfig :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
-s_JcOverrideStoreTransformInfoObjectConfig_m_jclinit_0 :: () -> JV {
+jcb_JcOverrideStoreTransformInfoObjectConfig :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGenericStoreTransformInfoObjectConfig_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOverrideStoreTransformInfoObjectConfig_m_jclinit_0 :: () -> JV {
+    if jcf_JcOverrideStoreTransformInfoObjectConfig {
+        jr_init_failed(jdesc_JcOverrideStoreTransformInfoObjectConfig());
+        return JNULL;
+    }
     if !jci_JcOverrideStoreTransformInfoObjectConfig {
         jci_JcOverrideStoreTransformInfoObjectConfig = true;
-        jt1 = s_JcGenericStoreTransformInfoObjectConfig_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOverrideStoreTransformInfoObjectConfig();
+        if jxp {
+            jcf_JcOverrideStoreTransformInfoObjectConfig = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

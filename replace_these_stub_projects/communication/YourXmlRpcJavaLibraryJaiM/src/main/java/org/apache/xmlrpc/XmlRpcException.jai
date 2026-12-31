@@ -6,6 +6,7 @@ jsv_JcXmlRpcException: [1] JV;
 jsd_JcXmlRpcException :: () {
 }
 jci_JcXmlRpcException: bool;
+jcf_JcXmlRpcException: bool;
 jdc_JcXmlRpcException: *JDesc;
 jdesc_JcXmlRpcException :: () -> *JDesc {
     if jdc_JcXmlRpcException return jdc_JcXmlRpcException;
@@ -30,12 +31,25 @@ jdisp_JcXmlRpcException :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXmlRpcException_m_jclinit_0 :: () -> JV {
+jcb_JcXmlRpcException :: () -> JV {
     jt1: JV;
+    jt1 = s_JcException_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcXmlRpcException_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlRpcException {
+        jr_init_failed(jdesc_JcXmlRpcException());
+        return JNULL;
+    }
     if !jci_JcXmlRpcException {
         jci_JcXmlRpcException = true;
-        jt1 = s_JcException_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcXmlRpcException();
+        if jxp {
+            jcf_JcXmlRpcException = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

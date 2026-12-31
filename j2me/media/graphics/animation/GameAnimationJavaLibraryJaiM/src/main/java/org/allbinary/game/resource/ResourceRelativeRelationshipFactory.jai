@@ -16,6 +16,7 @@ jsv_JcResourceRelativeRelationshipFactory: [1] JV;
 jsd_JcResourceRelativeRelationshipFactory :: () {
 }
 jci_JcResourceRelativeRelationshipFactory: bool;
+jcf_JcResourceRelativeRelationshipFactory: bool;
 jdc_JcResourceRelativeRelationshipFactory: *JDesc;
 jdesc_JcResourceRelativeRelationshipFactory :: () -> *JDesc {
     if jdc_JcResourceRelativeRelationshipFactory return jdc_JcResourceRelativeRelationshipFactory;
@@ -61,9 +62,22 @@ jdisp_JcResourceRelativeRelationshipFactory :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcResourceRelativeRelationshipFactory :: () -> JV {
+    return JNULL;
+}
 s_JcResourceRelativeRelationshipFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcResourceRelativeRelationshipFactory {
+        jr_init_failed(jdesc_JcResourceRelativeRelationshipFactory());
+        return JNULL;
+    }
     if !jci_JcResourceRelativeRelationshipFactory {
         jci_JcResourceRelativeRelationshipFactory = true;
+        jcb_JcResourceRelativeRelationshipFactory();
+        if jxp {
+            jcf_JcResourceRelativeRelationshipFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

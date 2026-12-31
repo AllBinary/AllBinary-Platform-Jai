@@ -197,6 +197,7 @@ jsd_JcABKeyEventWrapper :: () {
     jsv_JcABKeyEventWrapper[0] = JNULL;
 }
 jci_JcABKeyEventWrapper: bool;
+jcf_JcABKeyEventWrapper: bool;
 jdc_JcABKeyEventWrapper: *JDesc;
 jdesc_JcABKeyEventWrapper :: () -> *JDesc {
     if jdc_JcABKeyEventWrapper return jdc_JcABKeyEventWrapper;
@@ -413,13 +414,26 @@ jdisp_JcABKeyEventWrapper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABKeyEventWrapper_m_jclinit_0 :: () -> JV {
+jcb_JcABKeyEventWrapper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABKeyEventWrapper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcABKeyEventWrapper[X_JcABKeyEventWrapper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcABKeyEventWrapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcABKeyEventWrapper {
+        jr_init_failed(jdesc_JcABKeyEventWrapper());
+        return JNULL;
+    }
     if !jci_JcABKeyEventWrapper {
         jci_JcABKeyEventWrapper = true;
-        jt1 = s_JcABKeyEventWrapper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcABKeyEventWrapper[X_JcABKeyEventWrapper_f_instance] = jt1;
+        jcb_JcABKeyEventWrapper();
+        if jxp {
+            jcf_JcABKeyEventWrapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

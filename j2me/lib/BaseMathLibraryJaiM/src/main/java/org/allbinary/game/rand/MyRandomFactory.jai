@@ -18,6 +18,7 @@ jsd_JcMyRandomFactory :: () {
     jsv_JcMyRandomFactory[0] = JNULL;
 }
 jci_JcMyRandomFactory: bool;
+jcf_JcMyRandomFactory: bool;
 jdc_JcMyRandomFactory: *JDesc;
 jdesc_JcMyRandomFactory :: () -> *JDesc {
     if jdc_JcMyRandomFactory return jdc_JcMyRandomFactory;
@@ -63,13 +64,26 @@ jdisp_JcMyRandomFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMyRandomFactory_m_jclinit_0 :: () -> JV {
+jcb_JcMyRandomFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMyRandomFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMyRandomFactory[X_JcMyRandomFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMyRandomFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyRandomFactory {
+        jr_init_failed(jdesc_JcMyRandomFactory());
+        return JNULL;
+    }
     if !jci_JcMyRandomFactory {
         jci_JcMyRandomFactory = true;
-        jt1 = s_JcMyRandomFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMyRandomFactory[X_JcMyRandomFactory_f_instance] = jt1;
+        jcb_JcMyRandomFactory();
+        if jxp {
+            jcf_JcMyRandomFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

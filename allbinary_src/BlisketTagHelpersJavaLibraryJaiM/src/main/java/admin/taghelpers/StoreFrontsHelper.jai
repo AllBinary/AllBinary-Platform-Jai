@@ -18,6 +18,7 @@ jsd_JcStoreFrontsHelper :: () {
     jsv_JcStoreFrontsHelper[1] = JNULL;
 }
 jci_JcStoreFrontsHelper: bool;
+jcf_JcStoreFrontsHelper: bool;
 jdc_JcStoreFrontsHelper: *JDesc;
 jdesc_JcStoreFrontsHelper :: () -> *JDesc {
     if jdc_JcStoreFrontsHelper return jdc_JcStoreFrontsHelper;
@@ -55,14 +56,27 @@ jdisp_JcStoreFrontsHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontsHelper_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontsHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcStoreFrontsHelper[X_JcStoreFrontsHelper_f_CLASS] = jr_s("class");
+    jsv_JcStoreFrontsHelper[X_JcStoreFrontsHelper_f_TEXT] = jr_s("text");
+    return JNULL;
+}
+s_JcStoreFrontsHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontsHelper {
+        jr_init_failed(jdesc_JcStoreFrontsHelper());
+        return JNULL;
+    }
     if !jci_JcStoreFrontsHelper {
         jci_JcStoreFrontsHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcStoreFrontsHelper[X_JcStoreFrontsHelper_f_CLASS] = jr_s("class");
-        jsv_JcStoreFrontsHelper[X_JcStoreFrontsHelper_f_TEXT] = jr_s("text");
+        jcb_JcStoreFrontsHelper();
+        if jxp {
+            jcf_JcStoreFrontsHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

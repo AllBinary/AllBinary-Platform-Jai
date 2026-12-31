@@ -13,6 +13,7 @@ jsd_JcGeographicMapEventHandler :: () {
     jsv_JcGeographicMapEventHandler[0] = JNULL;
 }
 jci_JcGeographicMapEventHandler: bool;
+jcf_JcGeographicMapEventHandler: bool;
 jdc_JcGeographicMapEventHandler: *JDesc;
 jdesc_JcGeographicMapEventHandler :: () -> *JDesc {
     if jdc_JcGeographicMapEventHandler return jdc_JcGeographicMapEventHandler;
@@ -49,15 +50,28 @@ jdisp_JcGeographicMapEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGeographicMapEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcGeographicMapEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcGeographicMapEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGeographicMapEventHandler[X_JcGeographicMapEventHandler_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGeographicMapEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapEventHandler {
+        jr_init_failed(jdesc_JcGeographicMapEventHandler());
+        return JNULL;
+    }
     if !jci_JcGeographicMapEventHandler {
         jci_JcGeographicMapEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcGeographicMapEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGeographicMapEventHandler[X_JcGeographicMapEventHandler_f_instance] = jt1;
+        jcb_JcGeographicMapEventHandler();
+        if jxp {
+            jcf_JcGeographicMapEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

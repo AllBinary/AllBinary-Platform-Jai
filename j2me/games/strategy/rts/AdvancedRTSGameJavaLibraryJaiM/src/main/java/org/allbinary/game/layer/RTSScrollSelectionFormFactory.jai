@@ -6,6 +6,7 @@ jsv_JcRTSScrollSelectionFormFactory: [1] JV;
 jsd_JcRTSScrollSelectionFormFactory :: () {
 }
 jci_JcRTSScrollSelectionFormFactory: bool;
+jcf_JcRTSScrollSelectionFormFactory: bool;
 jdc_JcRTSScrollSelectionFormFactory: *JDesc;
 jdesc_JcRTSScrollSelectionFormFactory :: () -> *JDesc {
     if jdc_JcRTSScrollSelectionFormFactory return jdc_JcRTSScrollSelectionFormFactory;
@@ -33,9 +34,22 @@ jdisp_JcRTSScrollSelectionFormFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRTSScrollSelectionFormFactory :: () -> JV {
+    return JNULL;
+}
 s_JcRTSScrollSelectionFormFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSScrollSelectionFormFactory {
+        jr_init_failed(jdesc_JcRTSScrollSelectionFormFactory());
+        return JNULL;
+    }
     if !jci_JcRTSScrollSelectionFormFactory {
         jci_JcRTSScrollSelectionFormFactory = true;
+        jcb_JcRTSScrollSelectionFormFactory();
+        if jxp {
+            jcf_JcRTSScrollSelectionFormFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

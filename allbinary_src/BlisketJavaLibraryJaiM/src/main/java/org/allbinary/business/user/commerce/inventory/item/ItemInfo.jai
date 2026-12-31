@@ -11,6 +11,7 @@ jsv_JcItemInfo: [1] JV;
 jsd_JcItemInfo :: () {
 }
 jci_JcItemInfo: bool;
+jcf_JcItemInfo: bool;
 jdc_JcItemInfo: *JDesc;
 jdesc_JcItemInfo :: () -> *JDesc {
     if jdc_JcItemInfo return jdc_JcItemInfo;
@@ -43,9 +44,22 @@ jdisp_JcItemInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcItemInfo :: () -> JV {
+    return JNULL;
+}
 s_JcItemInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcItemInfo {
+        jr_init_failed(jdesc_JcItemInfo());
+        return JNULL;
+    }
     if !jci_JcItemInfo {
         jci_JcItemInfo = true;
+        jcb_JcItemInfo();
+        if jxp {
+            jcf_JcItemInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

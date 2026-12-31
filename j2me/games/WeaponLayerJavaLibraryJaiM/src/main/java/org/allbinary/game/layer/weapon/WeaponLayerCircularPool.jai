@@ -7,6 +7,7 @@ jsv_JcWeaponLayerCircularPool: [1] JV;
 jsd_JcWeaponLayerCircularPool :: () {
 }
 jci_JcWeaponLayerCircularPool: bool;
+jcf_JcWeaponLayerCircularPool: bool;
 jdc_JcWeaponLayerCircularPool: *JDesc;
 jdesc_JcWeaponLayerCircularPool :: () -> *JDesc {
     if jdc_JcWeaponLayerCircularPool return jdc_JcWeaponLayerCircularPool;
@@ -36,12 +37,25 @@ jdisp_JcWeaponLayerCircularPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWeaponLayerCircularPool_m_jclinit_0 :: () -> JV {
+jcb_JcWeaponLayerCircularPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWeaponLayerCircularPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcWeaponLayerCircularPool {
+        jr_init_failed(jdesc_JcWeaponLayerCircularPool());
+        return JNULL;
+    }
     if !jci_JcWeaponLayerCircularPool {
         jci_JcWeaponLayerCircularPool = true;
-        jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWeaponLayerCircularPool();
+        if jxp {
+            jcf_JcWeaponLayerCircularPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

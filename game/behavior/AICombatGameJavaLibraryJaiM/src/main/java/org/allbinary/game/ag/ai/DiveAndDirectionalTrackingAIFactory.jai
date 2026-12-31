@@ -7,6 +7,7 @@ jsv_JcDiveAndDirectionalTrackingAIFactory: [1] JV;
 jsd_JcDiveAndDirectionalTrackingAIFactory :: () {
 }
 jci_JcDiveAndDirectionalTrackingAIFactory: bool;
+jcf_JcDiveAndDirectionalTrackingAIFactory: bool;
 jdc_JcDiveAndDirectionalTrackingAIFactory: *JDesc;
 jdesc_JcDiveAndDirectionalTrackingAIFactory :: () -> *JDesc {
     if jdc_JcDiveAndDirectionalTrackingAIFactory return jdc_JcDiveAndDirectionalTrackingAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcDiveAndDirectionalTrackingAIFactory :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDiveAndDirectionalTrackingAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcDiveAndDirectionalTrackingAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcDiveAndDirectionalTrackingAIFactory {
+        jr_init_failed(jdesc_JcDiveAndDirectionalTrackingAIFactory());
+        return JNULL;
+    }
     if !jci_JcDiveAndDirectionalTrackingAIFactory {
         jci_JcDiveAndDirectionalTrackingAIFactory = true;
+        jcb_JcDiveAndDirectionalTrackingAIFactory();
+        if jxp {
+            jcf_JcDiveAndDirectionalTrackingAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

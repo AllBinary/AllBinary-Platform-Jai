@@ -5,6 +5,7 @@ jsv_JcVideoInterface: [1] JV;
 jsd_JcVideoInterface :: () {
 }
 jci_JcVideoInterface: bool;
+jcf_JcVideoInterface: bool;
 jdc_JcVideoInterface: *JDesc;
 jdesc_JcVideoInterface :: () -> *JDesc {
     if jdc_JcVideoInterface return jdc_JcVideoInterface;
@@ -23,9 +24,22 @@ jhas_JcVideoInterface :: (s: s32) -> bool {
 jdisp_JcVideoInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcVideoInterface :: () -> JV {
+    return JNULL;
+}
 s_JcVideoInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcVideoInterface {
+        jr_init_failed(jdesc_JcVideoInterface());
+        return JNULL;
+    }
     if !jci_JcVideoInterface {
         jci_JcVideoInterface = true;
+        jcb_JcVideoInterface();
+        if jxp {
+            jcf_JcVideoInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

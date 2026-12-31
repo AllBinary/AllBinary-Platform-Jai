@@ -12,6 +12,7 @@ jsv_JcBufferedLineReader: [1] JV;
 jsd_JcBufferedLineReader :: () {
 }
 jci_JcBufferedLineReader: bool;
+jcf_JcBufferedLineReader: bool;
 jdc_JcBufferedLineReader: *JDesc;
 jdesc_JcBufferedLineReader :: () -> *JDesc {
     if jdc_JcBufferedLineReader return jdc_JcBufferedLineReader;
@@ -47,9 +48,22 @@ jdisp_JcBufferedLineReader :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBufferedLineReader :: () -> JV {
+    return JNULL;
+}
 s_JcBufferedLineReader_m_jclinit_0 :: () -> JV {
+    if jcf_JcBufferedLineReader {
+        jr_init_failed(jdesc_JcBufferedLineReader());
+        return JNULL;
+    }
     if !jci_JcBufferedLineReader {
         jci_JcBufferedLineReader = true;
+        jcb_JcBufferedLineReader();
+        if jxp {
+            jcf_JcBufferedLineReader = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

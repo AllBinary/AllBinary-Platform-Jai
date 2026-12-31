@@ -9,6 +9,7 @@ jsv_JcImageIconUnique: [1] JV;
 jsd_JcImageIconUnique :: () {
 }
 jci_JcImageIconUnique: bool;
+jcf_JcImageIconUnique: bool;
 jdc_JcImageIconUnique: *JDesc;
 jdesc_JcImageIconUnique :: () -> *JDesc {
     if jdc_JcImageIconUnique return jdc_JcImageIconUnique;
@@ -38,12 +39,25 @@ jdisp_JcImageIconUnique :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageIconUnique_m_jclinit_0 :: () -> JV {
+jcb_JcImageIconUnique :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageIcon_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageIconUnique_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageIconUnique {
+        jr_init_failed(jdesc_JcImageIconUnique());
+        return JNULL;
+    }
     if !jci_JcImageIconUnique {
         jci_JcImageIconUnique = true;
-        jt1 = s_JcImageIcon_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageIconUnique();
+        if jxp {
+            jcf_JcImageIconUnique = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

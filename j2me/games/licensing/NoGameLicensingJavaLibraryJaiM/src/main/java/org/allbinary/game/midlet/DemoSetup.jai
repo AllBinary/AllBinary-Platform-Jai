@@ -7,6 +7,7 @@ jsv_JcDemoSetup: [1] JV;
 jsd_JcDemoSetup :: () {
 }
 jci_JcDemoSetup: bool;
+jcf_JcDemoSetup: bool;
 jdc_JcDemoSetup: *JDesc;
 jdesc_JcDemoSetup :: () -> *JDesc {
     if jdc_JcDemoSetup return jdc_JcDemoSetup;
@@ -36,9 +37,22 @@ jdisp_JcDemoSetup :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDemoSetup :: () -> JV {
+    return JNULL;
+}
 s_JcDemoSetup_m_jclinit_0 :: () -> JV {
+    if jcf_JcDemoSetup {
+        jr_init_failed(jdesc_JcDemoSetup());
+        return JNULL;
+    }
     if !jci_JcDemoSetup {
         jci_JcDemoSetup = true;
+        jcb_JcDemoSetup();
+        if jxp {
+            jcf_JcDemoSetup = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcEmailInterface: [1] JV;
 jsd_JcEmailInterface :: () {
 }
 jci_JcEmailInterface: bool;
+jcf_JcEmailInterface: bool;
 jdc_JcEmailInterface: *JDesc;
 jdesc_JcEmailInterface :: () -> *JDesc {
     if jdc_JcEmailInterface return jdc_JcEmailInterface;
@@ -38,9 +39,22 @@ jdisp_JcEmailInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEmailInterface :: () -> JV {
+    return JNULL;
+}
 s_JcEmailInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmailInterface {
+        jr_init_failed(jdesc_JcEmailInterface());
+        return JNULL;
+    }
     if !jci_JcEmailInterface {
         jci_JcEmailInterface = true;
+        jcb_JcEmailInterface();
+        if jxp {
+            jcf_JcEmailInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

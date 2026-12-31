@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcSqlConnectionPool_0
 //@sel Z_jm__get_1
 //@sel Z_jm__add_2
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__stdUtil
 //@fld Q_f__connectionHashMap
@@ -23,12 +24,14 @@ jsd_JcSqlConnectionPool :: () {
     jsv_JcSqlConnectionPool[0] = JNULL;
 }
 jci_JcSqlConnectionPool: bool;
+jcf_JcSqlConnectionPool: bool;
 jdc_JcSqlConnectionPool: *JDesc;
 jdesc_JcSqlConnectionPool :: () -> *JDesc {
     if jdc_JcSqlConnectionPool return jdc_JcSqlConnectionPool;
     d := jr_desc_new("JcSqlConnectionPool", "org.allbinary.logic.communication.sql.connection.pool", "class", jhas_JcSqlConnectionPool, jdisp_JcSqlConnectionPool, jnewi_JcSqlConnectionPool);
     jdc_JcSqlConnectionPool = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__stdUtil, JNULL);
     jr_add_slot(d, Q_f__connectionHashMap, JNULL);
@@ -67,13 +70,26 @@ jdisp_JcSqlConnectionPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSqlConnectionPool_m_jclinit_0 :: () -> JV {
+jcb_JcSqlConnectionPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSqlConnectionPool_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSqlConnectionPool[X_JcSqlConnectionPool_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSqlConnectionPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcSqlConnectionPool {
+        jr_init_failed(jdesc_JcSqlConnectionPool());
+        return JNULL;
+    }
     if !jci_JcSqlConnectionPool {
         jci_JcSqlConnectionPool = true;
-        jt1 = s_JcSqlConnectionPool_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSqlConnectionPool[X_JcSqlConnectionPool_f_instance] = jt1;
+        jcb_JcSqlConnectionPool();
+        if jxp {
+            jcf_JcSqlConnectionPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -98,6 +114,10 @@ s_JcSqlConnectionPool_m_jnew_0 :: () -> JV {
 i_JcSqlConnectionPool_m_jinit__JcSqlConnectionPool_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -140,6 +160,8 @@ i_JcSqlConnectionPool_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__sqlConnection: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__connectionHashMap);
     if jxp return JNULL;
     if jr_jeq(jt1, JNULL) {
@@ -394,6 +416,8 @@ i_JcSqlConnectionPool_m_jm__add_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__connectionVector: JV;
     v_l__stringBuffer: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(v_l__sqlConnection, Z_jm__isClosed_0, JV.[]);
     if jxp return JNULL;
     if !(jr_tb(jt1)) {

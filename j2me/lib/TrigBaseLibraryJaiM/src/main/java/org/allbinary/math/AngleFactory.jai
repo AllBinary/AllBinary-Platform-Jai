@@ -22,6 +22,7 @@ jsd_JcAngleFactory :: () {
     jsv_JcAngleFactory[0] = JNULL;
 }
 jci_JcAngleFactory: bool;
+jcf_JcAngleFactory: bool;
 jdc_JcAngleFactory: *JDesc;
 jdesc_JcAngleFactory :: () -> *JDesc {
     if jdc_JcAngleFactory return jdc_JcAngleFactory;
@@ -66,13 +67,26 @@ jdisp_JcAngleFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAngleFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAngleFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAngleFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAngleFactory[X_JcAngleFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAngleFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAngleFactory {
+        jr_init_failed(jdesc_JcAngleFactory());
+        return JNULL;
+    }
     if !jci_JcAngleFactory {
         jci_JcAngleFactory = true;
-        jt1 = s_JcAngleFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAngleFactory[X_JcAngleFactory_f_instance] = jt1;
+        jcb_JcAngleFactory();
+        if jxp {
+            jcf_JcAngleFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

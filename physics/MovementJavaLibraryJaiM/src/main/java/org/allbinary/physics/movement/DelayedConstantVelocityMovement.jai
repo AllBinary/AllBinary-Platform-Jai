@@ -9,6 +9,7 @@ jsv_JcDelayedConstantVelocityMovement: [1] JV;
 jsd_JcDelayedConstantVelocityMovement :: () {
 }
 jci_JcDelayedConstantVelocityMovement: bool;
+jcf_JcDelayedConstantVelocityMovement: bool;
 jdc_JcDelayedConstantVelocityMovement: *JDesc;
 jdesc_JcDelayedConstantVelocityMovement :: () -> *JDesc {
     if jdc_JcDelayedConstantVelocityMovement return jdc_JcDelayedConstantVelocityMovement;
@@ -38,12 +39,25 @@ jdisp_JcDelayedConstantVelocityMovement :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDelayedConstantVelocityMovement_m_jclinit_0 :: () -> JV {
+jcb_JcDelayedConstantVelocityMovement :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicConstantVelocityMovement_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDelayedConstantVelocityMovement_m_jclinit_0 :: () -> JV {
+    if jcf_JcDelayedConstantVelocityMovement {
+        jr_init_failed(jdesc_JcDelayedConstantVelocityMovement());
+        return JNULL;
+    }
     if !jci_JcDelayedConstantVelocityMovement {
         jci_JcDelayedConstantVelocityMovement = true;
-        jt1 = s_JcBasicConstantVelocityMovement_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDelayedConstantVelocityMovement();
+        if jxp {
+            jcf_JcDelayedConstantVelocityMovement = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

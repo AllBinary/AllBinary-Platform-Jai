@@ -18,6 +18,7 @@ jsd_JcFileListFetcher :: () {
     jsv_JcFileListFetcher[0] = JNULL;
 }
 jci_JcFileListFetcher: bool;
+jcf_JcFileListFetcher: bool;
 jdc_JcFileListFetcher: *JDesc;
 jdesc_JcFileListFetcher :: () -> *JDesc {
     if jdc_JcFileListFetcher return jdc_JcFileListFetcher;
@@ -64,13 +65,26 @@ jdisp_JcFileListFetcher :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileListFetcher_m_jclinit_0 :: () -> JV {
+jcb_JcFileListFetcher :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileListFetcher_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileListFetcher[X_JcFileListFetcher_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFileListFetcher_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileListFetcher {
+        jr_init_failed(jdesc_JcFileListFetcher());
+        return JNULL;
+    }
     if !jci_JcFileListFetcher {
         jci_JcFileListFetcher = true;
-        jt1 = s_JcFileListFetcher_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFileListFetcher[X_JcFileListFetcher_f_instance] = jt1;
+        jcb_JcFileListFetcher();
+        if jxp {
+            jcf_JcFileListFetcher = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcCustomItemsHelper: [1] JV;
 jsd_JcCustomItemsHelper :: () {
 }
 jci_JcCustomItemsHelper: bool;
+jcf_JcCustomItemsHelper: bool;
 jdc_JcCustomItemsHelper: *JDesc;
 jdesc_JcCustomItemsHelper :: () -> *JDesc {
     if jdc_JcCustomItemsHelper return jdc_JcCustomItemsHelper;
@@ -46,12 +47,25 @@ jdisp_JcCustomItemsHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomItemsHelper_m_jclinit_0 :: () -> JV {
+jcb_JcCustomItemsHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomItemsHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomItemsHelper {
+        jr_init_failed(jdesc_JcCustomItemsHelper());
+        return JNULL;
+    }
     if !jci_JcCustomItemsHelper {
         jci_JcCustomItemsHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomItemsHelper();
+        if jxp {
+            jcf_JcCustomItemsHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

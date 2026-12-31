@@ -14,6 +14,7 @@ jsv_JcInventorySearchLoopInfo: [1] JV;
 jsd_JcInventorySearchLoopInfo :: () {
 }
 jci_JcInventorySearchLoopInfo: bool;
+jcf_JcInventorySearchLoopInfo: bool;
 jdc_JcInventorySearchLoopInfo: *JDesc;
 jdesc_JcInventorySearchLoopInfo :: () -> *JDesc {
     if jdc_JcInventorySearchLoopInfo return jdc_JcInventorySearchLoopInfo;
@@ -50,9 +51,22 @@ jdisp_JcInventorySearchLoopInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInventorySearchLoopInfo :: () -> JV {
+    return JNULL;
+}
 s_JcInventorySearchLoopInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventorySearchLoopInfo {
+        jr_init_failed(jdesc_JcInventorySearchLoopInfo());
+        return JNULL;
+    }
     if !jci_JcInventorySearchLoopInfo {
         jci_JcInventorySearchLoopInfo = true;
+        jcb_JcInventorySearchLoopInfo();
+        if jxp {
+            jcf_JcInventorySearchLoopInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

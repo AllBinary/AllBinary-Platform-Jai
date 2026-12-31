@@ -9,6 +9,7 @@ jsd_JcLocalPlayerBuildingEventHandler :: () {
     jsv_JcLocalPlayerBuildingEventHandler[0] = JNULL;
 }
 jci_JcLocalPlayerBuildingEventHandler: bool;
+jcf_JcLocalPlayerBuildingEventHandler: bool;
 jdc_JcLocalPlayerBuildingEventHandler: *JDesc;
 jdesc_JcLocalPlayerBuildingEventHandler :: () -> *JDesc {
     if jdc_JcLocalPlayerBuildingEventHandler return jdc_JcLocalPlayerBuildingEventHandler;
@@ -38,15 +39,28 @@ jdisp_JcLocalPlayerBuildingEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLocalPlayerBuildingEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcLocalPlayerBuildingEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcLocalPlayerBuildingEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLocalPlayerBuildingEventHandler[X_JcLocalPlayerBuildingEventHandler_f_eventHandler] = jt1;
+    return JNULL;
+}
+s_JcLocalPlayerBuildingEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcLocalPlayerBuildingEventHandler {
+        jr_init_failed(jdesc_JcLocalPlayerBuildingEventHandler());
+        return JNULL;
+    }
     if !jci_JcLocalPlayerBuildingEventHandler {
         jci_JcLocalPlayerBuildingEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcLocalPlayerBuildingEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLocalPlayerBuildingEventHandler[X_JcLocalPlayerBuildingEventHandler_f_eventHandler] = jt1;
+        jcb_JcLocalPlayerBuildingEventHandler();
+        if jxp {
+            jcf_JcLocalPlayerBuildingEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

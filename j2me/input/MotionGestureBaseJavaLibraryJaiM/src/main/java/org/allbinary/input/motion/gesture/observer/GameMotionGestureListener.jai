@@ -24,6 +24,7 @@ jsv_JcGameMotionGestureListener: [1] JV;
 jsd_JcGameMotionGestureListener :: () {
 }
 jci_JcGameMotionGestureListener: bool;
+jcf_JcGameMotionGestureListener: bool;
 jdc_JcGameMotionGestureListener: *JDesc;
 jdesc_JcGameMotionGestureListener :: () -> *JDesc {
     if jdc_JcGameMotionGestureListener return jdc_JcGameMotionGestureListener;
@@ -80,9 +81,22 @@ jdisp_JcGameMotionGestureListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameMotionGestureListener :: () -> JV {
+    return JNULL;
+}
 s_JcGameMotionGestureListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameMotionGestureListener {
+        jr_init_failed(jdesc_JcGameMotionGestureListener());
+        return JNULL;
+    }
     if !jci_JcGameMotionGestureListener {
         jci_JcGameMotionGestureListener = true;
+        jcb_JcGameMotionGestureListener();
+        if jxp {
+            jcf_JcGameMotionGestureListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

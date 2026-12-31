@@ -16,6 +16,7 @@ jsd_JcAngleInfo :: () {
     jsv_JcAngleInfo[0] = JNULL;
 }
 jci_JcAngleInfo: bool;
+jcf_JcAngleInfo: bool;
 jdc_JcAngleInfo: *JDesc;
 jdesc_JcAngleInfo :: () -> *JDesc {
     if jdc_JcAngleInfo return jdc_JcAngleInfo;
@@ -53,10 +54,23 @@ jdisp_JcAngleInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAngleInfo :: () -> JV {
+    jsv_JcAngleInfo[X_JcAngleInfo_f_ANGLE] = jr_s("Angle: ");
+    return JNULL;
+}
 s_JcAngleInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcAngleInfo {
+        jr_init_failed(jdesc_JcAngleInfo());
+        return JNULL;
+    }
     if !jci_JcAngleInfo {
         jci_JcAngleInfo = true;
-        jsv_JcAngleInfo[X_JcAngleInfo_f_ANGLE] = jr_s("Angle: ");
+        jcb_JcAngleInfo();
+        if jxp {
+            jcf_JcAngleInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

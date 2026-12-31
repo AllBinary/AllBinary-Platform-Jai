@@ -18,6 +18,7 @@ jsv_JcReplace: [1] JV;
 jsd_JcReplace :: () {
 }
 jci_JcReplace: bool;
+jcf_JcReplace: bool;
 jdc_JcReplace: *JDesc;
 jdesc_JcReplace :: () -> *JDesc {
     if jdc_JcReplace return jdc_JcReplace;
@@ -60,9 +61,22 @@ jdisp_JcReplace :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcReplace :: () -> JV {
+    return JNULL;
+}
 s_JcReplace_m_jclinit_0 :: () -> JV {
+    if jcf_JcReplace {
+        jr_init_failed(jdesc_JcReplace());
+        return JNULL;
+    }
     if !jci_JcReplace {
         jci_JcReplace = true;
+        jcb_JcReplace();
+        if jxp {
+            jcf_JcReplace = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

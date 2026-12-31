@@ -6,6 +6,7 @@
 //@sel Z_jm__toggle_2
 //@sel Z_jm__setList_1
 //@sel Z_jm__getList_0
+//@fld Q_f__lockObject
 //@fld Q_f__LIST
 //@fld Q_f__list
 //@fld Q_f__savedList
@@ -16,12 +17,14 @@ jsd_JcTouchButtonFactory :: () {
     jsv_JcTouchButtonFactory[0] = JNULL;
 }
 jci_JcTouchButtonFactory: bool;
+jcf_JcTouchButtonFactory: bool;
 jdc_JcTouchButtonFactory: *JDesc;
 jdesc_JcTouchButtonFactory :: () -> *JDesc {
     if jdc_JcTouchButtonFactory return jdc_JcTouchButtonFactory;
     d := jr_desc_new("JcTouchButtonFactory", "org.allbinary.input.motion.button", "class", jhas_JcTouchButtonFactory, jdisp_JcTouchButtonFactory, jnewi_JcTouchButtonFactory);
     jdc_JcTouchButtonFactory = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__LIST, JNULL);
     jr_add_slot(d, Q_f__list, JNULL);
     jr_add_slot(d, Q_f__savedList, JNULL);
@@ -55,13 +58,26 @@ jdisp_JcTouchButtonFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTouchButtonFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTouchButtonFactory[X_JcTouchButtonFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcTouchButtonFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonFactory {
+        jr_init_failed(jdesc_JcTouchButtonFactory());
+        return JNULL;
+    }
     if !jci_JcTouchButtonFactory {
         jci_JcTouchButtonFactory = true;
-        jt1 = s_JcTouchButtonFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTouchButtonFactory[X_JcTouchButtonFactory_f_SINGLETON] = jt1;
+        jcb_JcTouchButtonFactory();
+        if jxp {
+            jcf_JcTouchButtonFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -86,6 +102,10 @@ s_JcTouchButtonFactory_m_jnew_0 :: () -> JV {
 i_JcTouchButtonFactory_m_jinit__JcTouchButtonFactory_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcBasicArrayListUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -121,6 +141,8 @@ i_JcTouchButtonFactory_m_jm__toggle_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__save: JV = a1;
     v_l__list: JV = a2;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcBasicArrayListUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__getImmutableInstance_0, JV.[]);

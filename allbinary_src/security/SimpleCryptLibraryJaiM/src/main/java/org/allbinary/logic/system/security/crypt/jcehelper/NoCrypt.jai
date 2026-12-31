@@ -8,6 +8,7 @@ jsv_JcNoCrypt: [1] JV;
 jsd_JcNoCrypt :: () {
 }
 jci_JcNoCrypt: bool;
+jcf_JcNoCrypt: bool;
 jdc_JcNoCrypt: *JDesc;
 jdesc_JcNoCrypt :: () -> *JDesc {
     if jdc_JcNoCrypt return jdc_JcNoCrypt;
@@ -40,9 +41,22 @@ jdisp_JcNoCrypt :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNoCrypt :: () -> JV {
+    return JNULL;
+}
 s_JcNoCrypt_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoCrypt {
+        jr_init_failed(jdesc_JcNoCrypt());
+        return JNULL;
+    }
     if !jci_JcNoCrypt {
         jci_JcNoCrypt = true;
+        jcb_JcNoCrypt();
+        if jxp {
+            jcf_JcNoCrypt = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

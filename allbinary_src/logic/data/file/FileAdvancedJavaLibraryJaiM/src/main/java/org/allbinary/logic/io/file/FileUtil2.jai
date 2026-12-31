@@ -12,6 +12,7 @@ jsd_JcFileUtil2 :: () {
     jsv_JcFileUtil2[0] = JNULL;
 }
 jci_JcFileUtil2: bool;
+jcf_JcFileUtil2: bool;
 jdc_JcFileUtil2: *JDesc;
 jdesc_JcFileUtil2 :: () -> *JDesc {
     if jdc_JcFileUtil2 return jdc_JcFileUtil2;
@@ -44,13 +45,26 @@ jdisp_JcFileUtil2 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileUtil2_m_jclinit_0 :: () -> JV {
+jcb_JcFileUtil2 :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileUtil2_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileUtil2[X_JcFileUtil2_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFileUtil2_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileUtil2 {
+        jr_init_failed(jdesc_JcFileUtil2());
+        return JNULL;
+    }
     if !jci_JcFileUtil2 {
         jci_JcFileUtil2 = true;
-        jt1 = s_JcFileUtil2_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFileUtil2[X_JcFileUtil2_f_instance] = jt1;
+        jcb_JcFileUtil2();
+        if jxp {
+            jcf_JcFileUtil2 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcCompositeGroup: [1] JV;
 jsd_JcCompositeGroup :: () {
 }
 jci_JcCompositeGroup: bool;
+jcf_JcCompositeGroup: bool;
 jdc_JcCompositeGroup: *JDesc;
 jdesc_JcCompositeGroup :: () -> *JDesc {
     if jdc_JcCompositeGroup return jdc_JcCompositeGroup;
@@ -48,9 +49,22 @@ jdisp_JcCompositeGroup :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCompositeGroup :: () -> JV {
+    return JNULL;
+}
 s_JcCompositeGroup_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompositeGroup {
+        jr_init_failed(jdesc_JcCompositeGroup());
+        return JNULL;
+    }
     if !jci_JcCompositeGroup {
         jci_JcCompositeGroup = true;
+        jcb_JcCompositeGroup();
+        if jxp {
+            jcf_JcCompositeGroup = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

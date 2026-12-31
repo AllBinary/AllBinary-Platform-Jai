@@ -12,6 +12,7 @@ jsv_JcMathVector: [1] JV;
 jsd_JcMathVector :: () {
 }
 jci_JcMathVector: bool;
+jcf_JcMathVector: bool;
 jdc_JcMathVector: *JDesc;
 jdesc_JcMathVector :: () -> *JDesc {
     if jdc_JcMathVector return jdc_JcMathVector;
@@ -46,9 +47,22 @@ jdisp_JcMathVector :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMathVector :: () -> JV {
+    return JNULL;
+}
 s_JcMathVector_m_jclinit_0 :: () -> JV {
+    if jcf_JcMathVector {
+        jr_init_failed(jdesc_JcMathVector());
+        return JNULL;
+    }
     if !jci_JcMathVector {
         jci_JcMathVector = true;
+        jcb_JcMathVector();
+        if jxp {
+            jcf_JcMathVector = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

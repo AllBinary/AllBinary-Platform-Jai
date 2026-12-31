@@ -10,6 +10,7 @@ jsv_JcHealthBarAnimationInterfaceFactory: [1] JV;
 jsd_JcHealthBarAnimationInterfaceFactory :: () {
 }
 jci_JcHealthBarAnimationInterfaceFactory: bool;
+jcf_JcHealthBarAnimationInterfaceFactory: bool;
 jdc_JcHealthBarAnimationInterfaceFactory: *JDesc;
 jdesc_JcHealthBarAnimationInterfaceFactory :: () -> *JDesc {
     if jdc_JcHealthBarAnimationInterfaceFactory return jdc_JcHealthBarAnimationInterfaceFactory;
@@ -47,9 +48,22 @@ jdisp_JcHealthBarAnimationInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHealthBarAnimationInterfaceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcHealthBarAnimationInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealthBarAnimationInterfaceFactory {
+        jr_init_failed(jdesc_JcHealthBarAnimationInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcHealthBarAnimationInterfaceFactory {
         jci_JcHealthBarAnimationInterfaceFactory = true;
+        jcb_JcHealthBarAnimationInterfaceFactory();
+        if jxp {
+            jcf_JcHealthBarAnimationInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

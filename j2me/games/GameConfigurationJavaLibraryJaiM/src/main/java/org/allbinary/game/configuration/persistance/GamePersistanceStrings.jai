@@ -12,6 +12,7 @@ jsd_JcGamePersistanceStrings :: () {
     jsv_JcGamePersistanceStrings[0] = JNULL;
 }
 jci_JcGamePersistanceStrings: bool;
+jcf_JcGamePersistanceStrings: bool;
 jdc_JcGamePersistanceStrings: *JDesc;
 jdesc_JcGamePersistanceStrings :: () -> *JDesc {
     if jdc_JcGamePersistanceStrings return jdc_JcGamePersistanceStrings;
@@ -43,13 +44,26 @@ jdisp_JcGamePersistanceStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGamePersistanceStrings_m_jclinit_0 :: () -> JV {
+jcb_JcGamePersistanceStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGamePersistanceStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGamePersistanceStrings[X_JcGamePersistanceStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGamePersistanceStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcGamePersistanceStrings {
+        jr_init_failed(jdesc_JcGamePersistanceStrings());
+        return JNULL;
+    }
     if !jci_JcGamePersistanceStrings {
         jci_JcGamePersistanceStrings = true;
-        jt1 = s_JcGamePersistanceStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGamePersistanceStrings[X_JcGamePersistanceStrings_f_instance] = jt1;
+        jcb_JcGamePersistanceStrings();
+        if jxp {
+            jcf_JcGamePersistanceStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

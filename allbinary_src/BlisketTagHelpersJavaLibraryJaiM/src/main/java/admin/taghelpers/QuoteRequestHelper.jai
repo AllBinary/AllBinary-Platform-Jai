@@ -15,6 +15,7 @@ jsv_JcQuoteRequestHelper: [1] JV;
 jsd_JcQuoteRequestHelper :: () {
 }
 jci_JcQuoteRequestHelper: bool;
+jcf_JcQuoteRequestHelper: bool;
 jdc_JcQuoteRequestHelper: *JDesc;
 jdesc_JcQuoteRequestHelper :: () -> *JDesc {
     if jdc_JcQuoteRequestHelper return jdc_JcQuoteRequestHelper;
@@ -53,12 +54,25 @@ jdisp_JcQuoteRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcQuoteRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcQuoteRequestHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifyTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcQuoteRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcQuoteRequestHelper {
+        jr_init_failed(jdesc_JcQuoteRequestHelper());
+        return JNULL;
+    }
     if !jci_JcQuoteRequestHelper {
         jci_JcQuoteRequestHelper = true;
-        jt1 = s_JcModifyTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcQuoteRequestHelper();
+        if jxp {
+            jcf_JcQuoteRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

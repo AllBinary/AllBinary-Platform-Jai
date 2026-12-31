@@ -18,6 +18,7 @@ jsv_JcAndroidHardware: [1] JV;
 jsd_JcAndroidHardware :: () {
 }
 jci_JcAndroidHardware: bool;
+jcf_JcAndroidHardware: bool;
 jdc_JcAndroidHardware: *JDesc;
 jdesc_JcAndroidHardware :: () -> *JDesc {
     if jdc_JcAndroidHardware return jdc_JcAndroidHardware;
@@ -64,9 +65,22 @@ jdisp_JcAndroidHardware :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAndroidHardware :: () -> JV {
+    return JNULL;
+}
 s_JcAndroidHardware_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidHardware {
+        jr_init_failed(jdesc_JcAndroidHardware());
+        return JNULL;
+    }
     if !jci_JcAndroidHardware {
         jci_JcAndroidHardware = true;
+        jcb_JcAndroidHardware();
+        if jxp {
+            jcf_JcAndroidHardware = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -231,12 +245,14 @@ i_JcAndroidHardware_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = jr_send(v_l__lineNumberReader, Z_jm__readLine_0, JV.[]);
         if jxp return JNULL;
         v_l__nextLine = jt1;
-        jt1 = jr_getf(jthis, Q_f__componentInterfaceVector);
-        if jxp return JNULL;
-        jt2 = s_JcUnknownHardware_m_jnew_1(v_l__nextLine);
-        if jxp return JNULL;
-        jt3 = jr_send(jt1, Z_jm__add_1, JV.[jt2]);
-        if jxp return JNULL;
+        if !jr_jeq(v_l__nextLine, JNULL) {
+            jt1 = jr_getf(jthis, Q_f__componentInterfaceVector);
+            if jxp return JNULL;
+            jt2 = s_JcUnknownHardware_m_jnew_1(v_l__nextLine);
+            if jxp return JNULL;
+            jt3 = jr_send(jt1, Z_jm__add_1, JV.[jt2]);
+            if jxp return JNULL;
+        }
     }
     return v_l__lineNumberReader;
 }

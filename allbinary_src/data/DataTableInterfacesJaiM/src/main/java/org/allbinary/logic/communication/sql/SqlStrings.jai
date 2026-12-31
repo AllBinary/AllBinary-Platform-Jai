@@ -43,6 +43,7 @@ jsd_JcSqlStrings :: () {
     jsv_JcSqlStrings[0] = JNULL;
 }
 jci_JcSqlStrings: bool;
+jcf_JcSqlStrings: bool;
 jdc_JcSqlStrings: *JDesc;
 jdesc_JcSqlStrings :: () -> *JDesc {
     if jdc_JcSqlStrings return jdc_JcSqlStrings;
@@ -105,13 +106,26 @@ jdisp_JcSqlStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSqlStrings_m_jclinit_0 :: () -> JV {
+jcb_JcSqlStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSqlStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSqlStrings[X_JcSqlStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSqlStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcSqlStrings {
+        jr_init_failed(jdesc_JcSqlStrings());
+        return JNULL;
+    }
     if !jci_JcSqlStrings {
         jci_JcSqlStrings = true;
-        jt1 = s_JcSqlStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSqlStrings[X_JcSqlStrings_f_instance] = jt1;
+        jcb_JcSqlStrings();
+        if jxp {
+            jcf_JcSqlStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

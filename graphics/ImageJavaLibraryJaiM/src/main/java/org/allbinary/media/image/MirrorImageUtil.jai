@@ -12,6 +12,7 @@ jsd_JcMirrorImageUtil :: () {
     jsv_JcMirrorImageUtil[0] = JNULL;
 }
 jci_JcMirrorImageUtil: bool;
+jcf_JcMirrorImageUtil: bool;
 jdc_JcMirrorImageUtil: *JDesc;
 jdesc_JcMirrorImageUtil :: () -> *JDesc {
     if jdc_JcMirrorImageUtil return jdc_JcMirrorImageUtil;
@@ -45,13 +46,26 @@ jdisp_JcMirrorImageUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMirrorImageUtil_m_jclinit_0 :: () -> JV {
+jcb_JcMirrorImageUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMirrorImageUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMirrorImageUtil[X_JcMirrorImageUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMirrorImageUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcMirrorImageUtil {
+        jr_init_failed(jdesc_JcMirrorImageUtil());
+        return JNULL;
+    }
     if !jci_JcMirrorImageUtil {
         jci_JcMirrorImageUtil = true;
-        jt1 = s_JcMirrorImageUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMirrorImageUtil[X_JcMirrorImageUtil_f_instance] = jt1;
+        jcb_JcMirrorImageUtil();
+        if jxp {
+            jcf_JcMirrorImageUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

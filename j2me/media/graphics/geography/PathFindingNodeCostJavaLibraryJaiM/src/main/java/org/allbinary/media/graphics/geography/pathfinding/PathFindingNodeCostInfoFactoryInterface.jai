@@ -8,6 +8,7 @@ jsv_JcPathFindingNodeCostInfoFactoryInterface: [1] JV;
 jsd_JcPathFindingNodeCostInfoFactoryInterface :: () {
 }
 jci_JcPathFindingNodeCostInfoFactoryInterface: bool;
+jcf_JcPathFindingNodeCostInfoFactoryInterface: bool;
 jdc_JcPathFindingNodeCostInfoFactoryInterface: *JDesc;
 jdesc_JcPathFindingNodeCostInfoFactoryInterface :: () -> *JDesc {
     if jdc_JcPathFindingNodeCostInfoFactoryInterface return jdc_JcPathFindingNodeCostInfoFactoryInterface;
@@ -37,9 +38,22 @@ jdisp_JcPathFindingNodeCostInfoFactoryInterface :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPathFindingNodeCostInfoFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPathFindingNodeCostInfoFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathFindingNodeCostInfoFactoryInterface {
+        jr_init_failed(jdesc_JcPathFindingNodeCostInfoFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcPathFindingNodeCostInfoFactoryInterface {
         jci_JcPathFindingNodeCostInfoFactoryInterface = true;
+        jcb_JcPathFindingNodeCostInfoFactoryInterface();
+        if jxp {
+            jcf_JcPathFindingNodeCostInfoFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

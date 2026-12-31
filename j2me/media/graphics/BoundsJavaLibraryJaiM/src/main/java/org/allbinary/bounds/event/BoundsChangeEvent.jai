@@ -7,6 +7,7 @@ jsv_JcBoundsChangeEvent: [1] JV;
 jsd_JcBoundsChangeEvent :: () {
 }
 jci_JcBoundsChangeEvent: bool;
+jcf_JcBoundsChangeEvent: bool;
 jdc_JcBoundsChangeEvent: *JDesc;
 jdesc_JcBoundsChangeEvent :: () -> *JDesc {
     if jdc_JcBoundsChangeEvent return jdc_JcBoundsChangeEvent;
@@ -33,12 +34,25 @@ jdisp_JcBoundsChangeEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBoundsChangeEvent_m_jclinit_0 :: () -> JV {
+jcb_JcBoundsChangeEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBoundsChangeEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcBoundsChangeEvent {
+        jr_init_failed(jdesc_JcBoundsChangeEvent());
+        return JNULL;
+    }
     if !jci_JcBoundsChangeEvent {
         jci_JcBoundsChangeEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBoundsChangeEvent();
+        if jxp {
+            jcf_JcBoundsChangeEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcCreateUserFactory: [1] JV;
 jsd_JcCreateUserFactory :: () {
 }
 jci_JcCreateUserFactory: bool;
+jcf_JcCreateUserFactory: bool;
 jdc_JcCreateUserFactory: *JDesc;
 jdesc_JcCreateUserFactory :: () -> *JDesc {
     if jdc_JcCreateUserFactory return jdc_JcCreateUserFactory;
@@ -33,9 +34,22 @@ jdisp_JcCreateUserFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCreateUserFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCreateUserFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCreateUserFactory {
+        jr_init_failed(jdesc_JcCreateUserFactory());
+        return JNULL;
+    }
     if !jci_JcCreateUserFactory {
         jci_JcCreateUserFactory = true;
+        jcb_JcCreateUserFactory();
+        if jxp {
+            jcf_JcCreateUserFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcDebugFactory: [1] JV;
 jsd_JcDebugFactory :: () {
 }
 jci_JcDebugFactory: bool;
+jcf_JcDebugFactory: bool;
 jdc_JcDebugFactory: *JDesc;
 jdesc_JcDebugFactory :: () -> *JDesc {
     if jdc_JcDebugFactory return jdc_JcDebugFactory;
@@ -33,9 +34,22 @@ jdisp_JcDebugFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDebugFactory :: () -> JV {
+    return JNULL;
+}
 s_JcDebugFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcDebugFactory {
+        jr_init_failed(jdesc_JcDebugFactory());
+        return JNULL;
+    }
     if !jci_JcDebugFactory {
         jci_JcDebugFactory = true;
+        jcb_JcDebugFactory();
+        if jxp {
+            jcf_JcDebugFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

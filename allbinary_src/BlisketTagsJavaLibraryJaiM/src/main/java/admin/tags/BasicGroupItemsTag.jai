@@ -7,6 +7,7 @@ jsv_JcBasicGroupItemsTag: [1] JV;
 jsd_JcBasicGroupItemsTag :: () {
 }
 jci_JcBasicGroupItemsTag: bool;
+jcf_JcBasicGroupItemsTag: bool;
 jdc_JcBasicGroupItemsTag: *JDesc;
 jdesc_JcBasicGroupItemsTag :: () -> *JDesc {
     if jdc_JcBasicGroupItemsTag return jdc_JcBasicGroupItemsTag;
@@ -35,12 +36,25 @@ jdisp_JcBasicGroupItemsTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicGroupItemsTag_m_jclinit_0 :: () -> JV {
+jcb_JcBasicGroupItemsTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicGroupItemsTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGroupItemsTag {
+        jr_init_failed(jdesc_JcBasicGroupItemsTag());
+        return JNULL;
+    }
     if !jci_JcBasicGroupItemsTag {
         jci_JcBasicGroupItemsTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicGroupItemsTag();
+        if jxp {
+            jcf_JcBasicGroupItemsTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

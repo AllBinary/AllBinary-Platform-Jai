@@ -12,6 +12,7 @@ jsv_JcLayerPlacer: [1] JV;
 jsd_JcLayerPlacer :: () {
 }
 jci_JcLayerPlacer: bool;
+jcf_JcLayerPlacer: bool;
 jdc_JcLayerPlacer: *JDesc;
 jdesc_JcLayerPlacer :: () -> *JDesc {
     if jdc_JcLayerPlacer return jdc_JcLayerPlacer;
@@ -45,9 +46,22 @@ jdisp_JcLayerPlacer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerPlacer :: () -> JV {
+    return JNULL;
+}
 s_JcLayerPlacer_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerPlacer {
+        jr_init_failed(jdesc_JcLayerPlacer());
+        return JNULL;
+    }
     if !jci_JcLayerPlacer {
         jci_JcLayerPlacer = true;
+        jcb_JcLayerPlacer();
+        if jxp {
+            jcf_JcLayerPlacer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

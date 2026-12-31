@@ -7,6 +7,7 @@ jsv_JcPreGameScrollSelectionForm: [1] JV;
 jsd_JcPreGameScrollSelectionForm :: () {
 }
 jci_JcPreGameScrollSelectionForm: bool;
+jcf_JcPreGameScrollSelectionForm: bool;
 jdc_JcPreGameScrollSelectionForm: *JDesc;
 jdesc_JcPreGameScrollSelectionForm :: () -> *JDesc {
     if jdc_JcPreGameScrollSelectionForm return jdc_JcPreGameScrollSelectionForm;
@@ -33,12 +34,25 @@ jdisp_JcPreGameScrollSelectionForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPreGameScrollSelectionForm_m_jclinit_0 :: () -> JV {
+jcb_JcPreGameScrollSelectionForm :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScrollCurrentSelectionForm_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPreGameScrollSelectionForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreGameScrollSelectionForm {
+        jr_init_failed(jdesc_JcPreGameScrollSelectionForm());
+        return JNULL;
+    }
     if !jci_JcPreGameScrollSelectionForm {
         jci_JcPreGameScrollSelectionForm = true;
-        jt1 = s_JcScrollCurrentSelectionForm_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPreGameScrollSelectionForm();
+        if jxp {
+            jcf_JcPreGameScrollSelectionForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcDragVelocityBehavior :: () {
     jsv_JcDragVelocityBehavior[0] = JNULL;
 }
 jci_JcDragVelocityBehavior: bool;
+jcf_JcDragVelocityBehavior: bool;
 jdc_JcDragVelocityBehavior: *JDesc;
 jdesc_JcDragVelocityBehavior :: () -> *JDesc {
     if jdc_JcDragVelocityBehavior return jdc_JcDragVelocityBehavior;
@@ -44,15 +45,28 @@ jdisp_JcDragVelocityBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDragVelocityBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcDragVelocityBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVelocityBehaviorBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcDragVelocityBehavior_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDragVelocityBehavior[X_JcDragVelocityBehavior_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDragVelocityBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcDragVelocityBehavior {
+        jr_init_failed(jdesc_JcDragVelocityBehavior());
+        return JNULL;
+    }
     if !jci_JcDragVelocityBehavior {
         jci_JcDragVelocityBehavior = true;
-        jt1 = s_JcVelocityBehaviorBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcDragVelocityBehavior_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDragVelocityBehavior[X_JcDragVelocityBehavior_f_instance] = jt1;
+        jcb_JcDragVelocityBehavior();
+        if jxp {
+            jcf_JcDragVelocityBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

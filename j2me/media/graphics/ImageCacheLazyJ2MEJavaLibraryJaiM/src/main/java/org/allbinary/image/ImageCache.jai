@@ -51,6 +51,7 @@ jsd_JcImageCache :: () {
     jsv_JcImageCache[0] = JNULL;
 }
 jci_JcImageCache: bool;
+jcf_JcImageCache: bool;
 jdc_JcImageCache: *JDesc;
 jdesc_JcImageCache :: () -> *JDesc {
     if jdc_JcImageCache return jdc_JcImageCache;
@@ -145,15 +146,28 @@ jdisp_JcImageCache :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageCache_m_jclinit_0 :: () -> JV {
+jcb_JcImageCache :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageCacheBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcImageCache_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageCache[X_JcImageCache_f_NULL__IMAGE__CACHE] = jt1;
+    return JNULL;
+}
+s_JcImageCache_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCache {
+        jr_init_failed(jdesc_JcImageCache());
+        return JNULL;
+    }
     if !jci_JcImageCache {
         jci_JcImageCache = true;
-        jt1 = s_JcImageCacheBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcImageCache_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageCache[X_JcImageCache_f_NULL__IMAGE__CACHE] = jt1;
+        jcb_JcImageCache();
+        if jxp {
+            jcf_JcImageCache = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -1143,6 +1157,7 @@ jsv_JcImageCache__NotHTMLProcessor: [1] JV;
 jsd_JcImageCache__NotHTMLProcessor :: () {
 }
 jci_JcImageCache__NotHTMLProcessor: bool;
+jcf_JcImageCache__NotHTMLProcessor: bool;
 jdc_JcImageCache__NotHTMLProcessor: *JDesc;
 jdesc_JcImageCache__NotHTMLProcessor :: () -> *JDesc {
     if jdc_JcImageCache__NotHTMLProcessor return jdc_JcImageCache__NotHTMLProcessor;
@@ -1172,12 +1187,25 @@ jdisp_JcImageCache__NotHTMLProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageCache__NotHTMLProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcImageCache__NotHTMLProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageCache__NotHTMLProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCache__NotHTMLProcessor {
+        jr_init_failed(jdesc_JcImageCache__NotHTMLProcessor());
+        return JNULL;
+    }
     if !jci_JcImageCache__NotHTMLProcessor {
         jci_JcImageCache__NotHTMLProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageCache__NotHTMLProcessor();
+        if jxp {
+            jcf_JcImageCache__NotHTMLProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -1214,6 +1242,7 @@ jsv_JcImageCache__NotHTMLEndProcessor: [1] JV;
 jsd_JcImageCache__NotHTMLEndProcessor :: () {
 }
 jci_JcImageCache__NotHTMLEndProcessor: bool;
+jcf_JcImageCache__NotHTMLEndProcessor: bool;
 jdc_JcImageCache__NotHTMLEndProcessor: *JDesc;
 jdesc_JcImageCache__NotHTMLEndProcessor :: () -> *JDesc {
     if jdc_JcImageCache__NotHTMLEndProcessor return jdc_JcImageCache__NotHTMLEndProcessor;
@@ -1243,12 +1272,25 @@ jdisp_JcImageCache__NotHTMLEndProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageCache__NotHTMLEndProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcImageCache__NotHTMLEndProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageCache__NotHTMLEndProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCache__NotHTMLEndProcessor {
+        jr_init_failed(jdesc_JcImageCache__NotHTMLEndProcessor());
+        return JNULL;
+    }
     if !jci_JcImageCache__NotHTMLEndProcessor {
         jci_JcImageCache__NotHTMLEndProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageCache__NotHTMLEndProcessor();
+        if jxp {
+            jcf_JcImageCache__NotHTMLEndProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -1287,6 +1329,7 @@ jsv_JcImageCache__HTMLEndProcessor: [1] JV;
 jsd_JcImageCache__HTMLEndProcessor :: () {
 }
 jci_JcImageCache__HTMLEndProcessor: bool;
+jcf_JcImageCache__HTMLEndProcessor: bool;
 jdc_JcImageCache__HTMLEndProcessor: *JDesc;
 jdesc_JcImageCache__HTMLEndProcessor :: () -> *JDesc {
     if jdc_JcImageCache__HTMLEndProcessor return jdc_JcImageCache__HTMLEndProcessor;
@@ -1316,12 +1359,25 @@ jdisp_JcImageCache__HTMLEndProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageCache__HTMLEndProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcImageCache__HTMLEndProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageCache__HTMLEndProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCache__HTMLEndProcessor {
+        jr_init_failed(jdesc_JcImageCache__HTMLEndProcessor());
+        return JNULL;
+    }
     if !jci_JcImageCache__HTMLEndProcessor {
         jci_JcImageCache__HTMLEndProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageCache__HTMLEndProcessor();
+        if jxp {
+            jcf_JcImageCache__HTMLEndProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -1388,6 +1444,7 @@ jsv_JcImageCache__FirstProcessor: [1] JV;
 jsd_JcImageCache__FirstProcessor :: () {
 }
 jci_JcImageCache__FirstProcessor: bool;
+jcf_JcImageCache__FirstProcessor: bool;
 jdc_JcImageCache__FirstProcessor: *JDesc;
 jdesc_JcImageCache__FirstProcessor :: () -> *JDesc {
     if jdc_JcImageCache__FirstProcessor return jdc_JcImageCache__FirstProcessor;
@@ -1417,12 +1474,25 @@ jdisp_JcImageCache__FirstProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageCache__FirstProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcImageCache__FirstProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageCache__FirstProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCache__FirstProcessor {
+        jr_init_failed(jdesc_JcImageCache__FirstProcessor());
+        return JNULL;
+    }
     if !jci_JcImageCache__FirstProcessor {
         jci_JcImageCache__FirstProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageCache__FirstProcessor();
+        if jxp {
+            jcf_JcImageCache__FirstProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

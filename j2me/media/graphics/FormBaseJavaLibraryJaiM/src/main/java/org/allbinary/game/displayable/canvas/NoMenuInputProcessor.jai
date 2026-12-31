@@ -11,6 +11,7 @@ jsd_JcNoMenuInputProcessor :: () {
     jsv_JcNoMenuInputProcessor[0] = JNULL;
 }
 jci_JcNoMenuInputProcessor: bool;
+jcf_JcNoMenuInputProcessor: bool;
 jdc_JcNoMenuInputProcessor: *JDesc;
 jdesc_JcNoMenuInputProcessor :: () -> *JDesc {
     if jdc_JcNoMenuInputProcessor return jdc_JcNoMenuInputProcessor;
@@ -44,15 +45,28 @@ jdisp_JcNoMenuInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoMenuInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcNoMenuInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicMenuInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNoMenuInputProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoMenuInputProcessor[X_JcNoMenuInputProcessor_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcNoMenuInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoMenuInputProcessor {
+        jr_init_failed(jdesc_JcNoMenuInputProcessor());
+        return JNULL;
+    }
     if !jci_JcNoMenuInputProcessor {
         jci_JcNoMenuInputProcessor = true;
-        jt1 = s_JcBasicMenuInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNoMenuInputProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoMenuInputProcessor[X_JcNoMenuInputProcessor_f_SINGLETON] = jt1;
+        jcb_JcNoMenuInputProcessor();
+        if jxp {
+            jcf_JcNoMenuInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -91,10 +105,16 @@ i_JcNoMenuInputProcessor_m_jinit__JcNoMenuInputProcessor_0 :: (jthis: JV) -> JV 
 }
 i_JcNoMenuInputProcessor_m_jm__onDownGameKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 i_JcNoMenuInputProcessor_m_jm__onUpGameKeyEvent_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameKeyEvent: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 i_JcNoMenuInputProcessor_m_jm__onMotionGestureEvent_1 :: (jthis: JV, a1: JV) -> JV {

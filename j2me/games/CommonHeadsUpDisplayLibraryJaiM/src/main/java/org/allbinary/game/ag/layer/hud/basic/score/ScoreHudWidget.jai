@@ -7,6 +7,7 @@ jsv_JcScoreHudWidget: [1] JV;
 jsd_JcScoreHudWidget :: () {
 }
 jci_JcScoreHudWidget: bool;
+jcf_JcScoreHudWidget: bool;
 jdc_JcScoreHudWidget: *JDesc;
 jdesc_JcScoreHudWidget :: () -> *JDesc {
     if jdc_JcScoreHudWidget return jdc_JcScoreHudWidget;
@@ -33,12 +34,25 @@ jdisp_JcScoreHudWidget :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScoreHudWidget_m_jclinit_0 :: () -> JV {
+jcb_JcScoreHudWidget :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNumberStringHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScoreHudWidget_m_jclinit_0 :: () -> JV {
+    if jcf_JcScoreHudWidget {
+        jr_init_failed(jdesc_JcScoreHudWidget());
+        return JNULL;
+    }
     if !jci_JcScoreHudWidget {
         jci_JcScoreHudWidget = true;
-        jt1 = s_JcNumberStringHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScoreHudWidget();
+        if jxp {
+            jcf_JcScoreHudWidget = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

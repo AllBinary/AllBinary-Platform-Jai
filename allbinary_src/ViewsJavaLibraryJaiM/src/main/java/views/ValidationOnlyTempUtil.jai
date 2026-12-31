@@ -10,6 +10,7 @@ jsd_JcValidationOnlyTempUtil :: () {
     jsv_JcValidationOnlyTempUtil[0] = JNULL;
 }
 jci_JcValidationOnlyTempUtil: bool;
+jcf_JcValidationOnlyTempUtil: bool;
 jdc_JcValidationOnlyTempUtil: *JDesc;
 jdesc_JcValidationOnlyTempUtil :: () -> *JDesc {
     if jdc_JcValidationOnlyTempUtil return jdc_JcValidationOnlyTempUtil;
@@ -40,13 +41,26 @@ jdisp_JcValidationOnlyTempUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcValidationOnlyTempUtil_m_jclinit_0 :: () -> JV {
+jcb_JcValidationOnlyTempUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidationOnlyTempUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcValidationOnlyTempUtil[X_JcValidationOnlyTempUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcValidationOnlyTempUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcValidationOnlyTempUtil {
+        jr_init_failed(jdesc_JcValidationOnlyTempUtil());
+        return JNULL;
+    }
     if !jci_JcValidationOnlyTempUtil {
         jci_JcValidationOnlyTempUtil = true;
-        jt1 = s_JcValidationOnlyTempUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcValidationOnlyTempUtil[X_JcValidationOnlyTempUtil_f_instance] = jt1;
+        jcb_JcValidationOnlyTempUtil();
+        if jxp {
+            jcf_JcValidationOnlyTempUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

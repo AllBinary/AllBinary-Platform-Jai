@@ -8,6 +8,7 @@ jsv_JcWholesaleUserFactory: [1] JV;
 jsd_JcWholesaleUserFactory :: () {
 }
 jci_JcWholesaleUserFactory: bool;
+jcf_JcWholesaleUserFactory: bool;
 jdc_JcWholesaleUserFactory: *JDesc;
 jdesc_JcWholesaleUserFactory :: () -> *JDesc {
     if jdc_JcWholesaleUserFactory return jdc_JcWholesaleUserFactory;
@@ -40,9 +41,22 @@ jdisp_JcWholesaleUserFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWholesaleUserFactory :: () -> JV {
+    return JNULL;
+}
 s_JcWholesaleUserFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcWholesaleUserFactory {
+        jr_init_failed(jdesc_JcWholesaleUserFactory());
+        return JNULL;
+    }
     if !jci_JcWholesaleUserFactory {
         jci_JcWholesaleUserFactory = true;
+        jcb_JcWholesaleUserFactory();
+        if jxp {
+            jcf_JcWholesaleUserFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

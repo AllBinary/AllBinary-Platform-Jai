@@ -8,6 +8,7 @@ jsv_JcScreenEmptyListener: [1] JV;
 jsd_JcScreenEmptyListener :: () {
 }
 jci_JcScreenEmptyListener: bool;
+jcf_JcScreenEmptyListener: bool;
 jdc_JcScreenEmptyListener: *JDesc;
 jdesc_JcScreenEmptyListener :: () -> *JDesc {
     if jdc_JcScreenEmptyListener return jdc_JcScreenEmptyListener;
@@ -40,9 +41,22 @@ jdisp_JcScreenEmptyListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcScreenEmptyListener :: () -> JV {
+    return JNULL;
+}
 s_JcScreenEmptyListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcScreenEmptyListener {
+        jr_init_failed(jdesc_JcScreenEmptyListener());
+        return JNULL;
+    }
     if !jci_JcScreenEmptyListener {
         jci_JcScreenEmptyListener = true;
+        jcb_JcScreenEmptyListener();
+        if jxp {
+            jcf_JcScreenEmptyListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

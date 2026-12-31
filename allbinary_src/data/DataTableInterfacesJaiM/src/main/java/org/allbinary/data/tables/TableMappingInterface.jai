@@ -8,6 +8,7 @@ jsv_JcTableMappingInterface: [1] JV;
 jsd_JcTableMappingInterface :: () {
 }
 jci_JcTableMappingInterface: bool;
+jcf_JcTableMappingInterface: bool;
 jdc_JcTableMappingInterface: *JDesc;
 jdesc_JcTableMappingInterface :: () -> *JDesc {
     if jdc_JcTableMappingInterface return jdc_JcTableMappingInterface;
@@ -36,9 +37,22 @@ jdisp_JcTableMappingInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTableMappingInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTableMappingInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTableMappingInterface {
+        jr_init_failed(jdesc_JcTableMappingInterface());
+        return JNULL;
+    }
     if !jci_JcTableMappingInterface {
         jci_JcTableMappingInterface = true;
+        jcb_JcTableMappingInterface();
+        if jxp {
+            jcf_JcTableMappingInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

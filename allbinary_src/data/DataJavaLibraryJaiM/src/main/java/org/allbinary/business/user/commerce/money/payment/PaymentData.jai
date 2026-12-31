@@ -52,6 +52,7 @@ jsd_JcPaymentData :: () {
     jsv_JcPaymentData[22] = JNULL;
 }
 jci_JcPaymentData: bool;
+jcf_JcPaymentData: bool;
 jdc_JcPaymentData: *JDesc;
 jdesc_JcPaymentData :: () -> *JDesc {
     if jdc_JcPaymentData return jdc_JcPaymentData;
@@ -79,32 +80,45 @@ jdisp_JcPaymentData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentData :: () -> JV {
+    jsv_JcPaymentData[X_JcPaymentData_f_MIN] = jI(4);
+    jsv_JcPaymentData[X_JcPaymentData_f_MAX] = jI(19);
+    jsv_JcPaymentData[X_JcPaymentData_f_ADDNEW] = jr_s("Add New Payment");
+    jsv_JcPaymentData[X_JcPaymentData_f_VIEW] = jr_s("View Payment");
+    jsv_JcPaymentData[X_JcPaymentData_f_SELECT] = jr_s("Select Payment");
+    jsv_JcPaymentData[X_JcPaymentData_f_CHANGE] = jr_s("Change Payment");
+    jsv_JcPaymentData[X_JcPaymentData_f_PAYMENT] = jr_s("PAYMENT");
+    jsv_JcPaymentData[X_JcPaymentData_f_METHOD] = jr_s("PAYMENT_METHOD");
+    jsv_JcPaymentData[X_JcPaymentData_f_ID] = jr_s("PAYMENT_ID");
+    jsv_JcPaymentData[X_JcPaymentData_f_NUMBER] = jr_s("PAYMENT_NUMBER");
+    jsv_JcPaymentData[X_JcPaymentData_f_NAME] = jr_s("PAYMENT_NAME");
+    jsv_JcPaymentData[X_JcPaymentData_f_TYPE] = jr_s("PAYMENT_TYPE");
+    jsv_JcPaymentData[X_JcPaymentData_f_EXPIRATION] = jr_s("PAYMENT_EXPIRATION");
+    jsv_JcPaymentData[X_JcPaymentData_f_TENDERTYPE] = jr_s("PAYMENT_TENDERTYPE");
+    jsv_JcPaymentData[X_JcPaymentData_f_TRANSACTIONTYPE] = jr_s("PAYMENT_TRANSACTIONTYPE");
+    jsv_JcPaymentData[X_JcPaymentData_f_ABA] = jr_s("PAYMENT_ABA");
+    jsv_JcPaymentData[X_JcPaymentData_f_ACCOUNT] = jr_s("PAYMENT_ACCOUNT");
+    jsv_JcPaymentData[X_JcPaymentData_f_ACCOUNTTYPE] = jr_s("PAYMENT_ACCOUNTTYPE");
+    jsv_JcPaymentData[X_JcPaymentData_f_AUTHORIZATIONCODE] = jr_s("PAYMENT_AUTHORIZATIONCODE");
+    jsv_JcPaymentData[X_JcPaymentData_f_CHECKNUMBER] = jr_s("PAYMENT_CHECKNUMBER");
+    jsv_JcPaymentData[X_JcPaymentData_f_CHECKTYPE] = jr_s("PAYMENT_CHECKTYPE");
+    jsv_JcPaymentData[X_JcPaymentData_f_DRIVERSLICENSE] = jr_s("PAYMENT_DRIVERSLICENSE");
+    jsv_JcPaymentData[X_JcPaymentData_f_MAGNETICINKCHECKREADER] = jr_s("PAYMENT_MAGNETICINKCHECKREADER");
+    return JNULL;
+}
 s_JcPaymentData_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentData {
+        jr_init_failed(jdesc_JcPaymentData());
+        return JNULL;
+    }
     if !jci_JcPaymentData {
         jci_JcPaymentData = true;
-        jsv_JcPaymentData[X_JcPaymentData_f_MIN] = jI(4);
-        jsv_JcPaymentData[X_JcPaymentData_f_MAX] = jI(19);
-        jsv_JcPaymentData[X_JcPaymentData_f_ADDNEW] = jr_s("Add New Payment");
-        jsv_JcPaymentData[X_JcPaymentData_f_VIEW] = jr_s("View Payment");
-        jsv_JcPaymentData[X_JcPaymentData_f_SELECT] = jr_s("Select Payment");
-        jsv_JcPaymentData[X_JcPaymentData_f_CHANGE] = jr_s("Change Payment");
-        jsv_JcPaymentData[X_JcPaymentData_f_PAYMENT] = jr_s("PAYMENT");
-        jsv_JcPaymentData[X_JcPaymentData_f_METHOD] = jr_s("PAYMENT_METHOD");
-        jsv_JcPaymentData[X_JcPaymentData_f_ID] = jr_s("PAYMENT_ID");
-        jsv_JcPaymentData[X_JcPaymentData_f_NUMBER] = jr_s("PAYMENT_NUMBER");
-        jsv_JcPaymentData[X_JcPaymentData_f_NAME] = jr_s("PAYMENT_NAME");
-        jsv_JcPaymentData[X_JcPaymentData_f_TYPE] = jr_s("PAYMENT_TYPE");
-        jsv_JcPaymentData[X_JcPaymentData_f_EXPIRATION] = jr_s("PAYMENT_EXPIRATION");
-        jsv_JcPaymentData[X_JcPaymentData_f_TENDERTYPE] = jr_s("PAYMENT_TENDERTYPE");
-        jsv_JcPaymentData[X_JcPaymentData_f_TRANSACTIONTYPE] = jr_s("PAYMENT_TRANSACTIONTYPE");
-        jsv_JcPaymentData[X_JcPaymentData_f_ABA] = jr_s("PAYMENT_ABA");
-        jsv_JcPaymentData[X_JcPaymentData_f_ACCOUNT] = jr_s("PAYMENT_ACCOUNT");
-        jsv_JcPaymentData[X_JcPaymentData_f_ACCOUNTTYPE] = jr_s("PAYMENT_ACCOUNTTYPE");
-        jsv_JcPaymentData[X_JcPaymentData_f_AUTHORIZATIONCODE] = jr_s("PAYMENT_AUTHORIZATIONCODE");
-        jsv_JcPaymentData[X_JcPaymentData_f_CHECKNUMBER] = jr_s("PAYMENT_CHECKNUMBER");
-        jsv_JcPaymentData[X_JcPaymentData_f_CHECKTYPE] = jr_s("PAYMENT_CHECKTYPE");
-        jsv_JcPaymentData[X_JcPaymentData_f_DRIVERSLICENSE] = jr_s("PAYMENT_DRIVERSLICENSE");
-        jsv_JcPaymentData[X_JcPaymentData_f_MAGNETICINKCHECKREADER] = jr_s("PAYMENT_MAGNETICINKCHECKREADER");
+        jcb_JcPaymentData();
+        if jxp {
+            jcf_JcPaymentData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcCustomItemsEntityFactory :: () {
     jsv_JcCustomItemsEntityFactory[0] = JNULL;
 }
 jci_JcCustomItemsEntityFactory: bool;
+jcf_JcCustomItemsEntityFactory: bool;
 jdc_JcCustomItemsEntityFactory: *JDesc;
 jdesc_JcCustomItemsEntityFactory :: () -> *JDesc {
     if jdc_JcCustomItemsEntityFactory return jdc_JcCustomItemsEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcCustomItemsEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomItemsEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCustomItemsEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomItemsEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCustomItemsEntityFactory[X_JcCustomItemsEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCustomItemsEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomItemsEntityFactory {
+        jr_init_failed(jdesc_JcCustomItemsEntityFactory());
+        return JNULL;
+    }
     if !jci_JcCustomItemsEntityFactory {
         jci_JcCustomItemsEntityFactory = true;
-        jt1 = s_JcCustomItemsEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCustomItemsEntityFactory[X_JcCustomItemsEntityFactory_f_instance] = jt1;
+        jcb_JcCustomItemsEntityFactory();
+        if jxp {
+            jcf_JcCustomItemsEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

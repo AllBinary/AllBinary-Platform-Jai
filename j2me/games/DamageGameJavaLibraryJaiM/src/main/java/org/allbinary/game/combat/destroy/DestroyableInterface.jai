@@ -6,6 +6,7 @@ jsv_JcDestroyableInterface: [1] JV;
 jsd_JcDestroyableInterface :: () {
 }
 jci_JcDestroyableInterface: bool;
+jcf_JcDestroyableInterface: bool;
 jdc_JcDestroyableInterface: *JDesc;
 jdesc_JcDestroyableInterface :: () -> *JDesc {
     if jdc_JcDestroyableInterface return jdc_JcDestroyableInterface;
@@ -31,9 +32,22 @@ jdisp_JcDestroyableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDestroyableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDestroyableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDestroyableInterface {
+        jr_init_failed(jdesc_JcDestroyableInterface());
+        return JNULL;
+    }
     if !jci_JcDestroyableInterface {
         jci_JcDestroyableInterface = true;
+        jcb_JcDestroyableInterface();
+        if jxp {
+            jcf_JcDestroyableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

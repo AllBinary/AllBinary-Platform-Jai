@@ -25,6 +25,7 @@ jsv_JcMoney: [1] JV;
 jsd_JcMoney :: () {
 }
 jci_JcMoney: bool;
+jcf_JcMoney: bool;
 jdc_JcMoney: *JDesc;
 jdesc_JcMoney :: () -> *JDesc {
     if jdc_JcMoney return jdc_JcMoney;
@@ -88,9 +89,22 @@ jdisp_JcMoney :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMoney :: () -> JV {
+    return JNULL;
+}
 s_JcMoney_m_jclinit_0 :: () -> JV {
+    if jcf_JcMoney {
+        jr_init_failed(jdesc_JcMoney());
+        return JNULL;
+    }
     if !jci_JcMoney {
         jci_JcMoney = true;
+        jcb_JcMoney();
+        if jxp {
+            jcf_JcMoney = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

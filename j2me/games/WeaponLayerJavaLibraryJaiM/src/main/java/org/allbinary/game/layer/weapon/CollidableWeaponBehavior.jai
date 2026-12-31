@@ -18,6 +18,7 @@ jsd_JcCollidableWeaponBehavior :: () {
     jsv_JcCollidableWeaponBehavior[0] = JNULL;
 }
 jci_JcCollidableWeaponBehavior: bool;
+jcf_JcCollidableWeaponBehavior: bool;
 jdc_JcCollidableWeaponBehavior: *JDesc;
 jdesc_JcCollidableWeaponBehavior :: () -> *JDesc {
     if jdc_JcCollidableWeaponBehavior return jdc_JcCollidableWeaponBehavior;
@@ -60,17 +61,30 @@ jdisp_JcCollidableWeaponBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableWeaponBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableWeaponBehavior :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcCollidableWeaponBehavior[X_JcCollidableWeaponBehavior_f_NULL__COLLIDABLE__WEAPON__BEHAVIOR] = jt2;
+    return JNULL;
+}
+s_JcCollidableWeaponBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableWeaponBehavior {
+        jr_init_failed(jdesc_JcCollidableWeaponBehavior());
+        return JNULL;
+    }
     if !jci_JcCollidableWeaponBehavior {
         jci_JcCollidableWeaponBehavior = true;
-        jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcCollidableWeaponBehavior[X_JcCollidableWeaponBehavior_f_NULL__COLLIDABLE__WEAPON__BEHAVIOR] = jt2;
+        jcb_JcCollidableWeaponBehavior();
+        if jxp {
+            jcf_JcCollidableWeaponBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

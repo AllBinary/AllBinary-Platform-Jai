@@ -11,6 +11,7 @@ jsd_JcShippingHelperFactory :: () {
     jsv_JcShippingHelperFactory[1] = JNULL;
 }
 jci_JcShippingHelperFactory: bool;
+jcf_JcShippingHelperFactory: bool;
 jdc_JcShippingHelperFactory: *JDesc;
 jdesc_JcShippingHelperFactory :: () -> *JDesc {
     if jdc_JcShippingHelperFactory return jdc_JcShippingHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcShippingHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShippingHelperFactory :: () -> JV {
+    jsv_JcShippingHelperFactory[X_JcShippingHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.ShippingHelper");
+    jsv_JcShippingHelperFactory[X_JcShippingHelperFactory_f_FACTORYNAME] = jr_s("ShippingHelperFactory");
+    return JNULL;
+}
 s_JcShippingHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingHelperFactory {
+        jr_init_failed(jdesc_JcShippingHelperFactory());
+        return JNULL;
+    }
     if !jci_JcShippingHelperFactory {
         jci_JcShippingHelperFactory = true;
-        jsv_JcShippingHelperFactory[X_JcShippingHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.ShippingHelper");
-        jsv_JcShippingHelperFactory[X_JcShippingHelperFactory_f_FACTORYNAME] = jr_s("ShippingHelperFactory");
+        jcb_JcShippingHelperFactory();
+        if jxp {
+            jcf_JcShippingHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

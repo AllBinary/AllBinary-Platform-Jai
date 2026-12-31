@@ -8,6 +8,7 @@ jsd_JcGamePersistanceSingleton :: () {
     jsv_JcGamePersistanceSingleton[0] = JNULL;
 }
 jci_JcGamePersistanceSingleton: bool;
+jcf_JcGamePersistanceSingleton: bool;
 jdc_JcGamePersistanceSingleton: *JDesc;
 jdesc_JcGamePersistanceSingleton :: () -> *JDesc {
     if jdc_JcGamePersistanceSingleton return jdc_JcGamePersistanceSingleton;
@@ -35,15 +36,28 @@ jdisp_JcGamePersistanceSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGamePersistanceSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcGamePersistanceSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcKeyValuePersistance_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcGamePersistanceSingleton_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGamePersistanceSingleton[X_JcGamePersistanceSingleton_f_GAME__PERSISTANCE] = jt1;
+    return JNULL;
+}
+s_JcGamePersistanceSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcGamePersistanceSingleton {
+        jr_init_failed(jdesc_JcGamePersistanceSingleton());
+        return JNULL;
+    }
     if !jci_JcGamePersistanceSingleton {
         jci_JcGamePersistanceSingleton = true;
-        jt1 = s_JcKeyValuePersistance_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcGamePersistanceSingleton_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGamePersistanceSingleton[X_JcGamePersistanceSingleton_f_GAME__PERSISTANCE] = jt1;
+        jcb_JcGamePersistanceSingleton();
+        if jxp {
+            jcf_JcGamePersistanceSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

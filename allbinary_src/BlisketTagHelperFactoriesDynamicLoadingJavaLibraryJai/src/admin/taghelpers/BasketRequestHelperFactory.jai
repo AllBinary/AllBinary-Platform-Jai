@@ -11,6 +11,7 @@ jsd_JcBasketRequestHelperFactory :: () {
     jsv_JcBasketRequestHelperFactory[1] = JNULL;
 }
 jci_JcBasketRequestHelperFactory: bool;
+jcf_JcBasketRequestHelperFactory: bool;
 jdc_JcBasketRequestHelperFactory: *JDesc;
 jdesc_JcBasketRequestHelperFactory :: () -> *JDesc {
     if jdc_JcBasketRequestHelperFactory return jdc_JcBasketRequestHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcBasketRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasketRequestHelperFactory :: () -> JV {
+    jsv_JcBasketRequestHelperFactory[X_JcBasketRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasketRequestHelper");
+    jsv_JcBasketRequestHelperFactory[X_JcBasketRequestHelperFactory_f_FACTORYNAME] = jr_s("BasketRequestHelperFactory");
+    return JNULL;
+}
 s_JcBasketRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasketRequestHelperFactory {
+        jr_init_failed(jdesc_JcBasketRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcBasketRequestHelperFactory {
         jci_JcBasketRequestHelperFactory = true;
-        jsv_JcBasketRequestHelperFactory[X_JcBasketRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasketRequestHelper");
-        jsv_JcBasketRequestHelperFactory[X_JcBasketRequestHelperFactory_f_FACTORYNAME] = jr_s("BasketRequestHelperFactory");
+        jcb_JcBasketRequestHelperFactory();
+        if jxp {
+            jcf_JcBasketRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

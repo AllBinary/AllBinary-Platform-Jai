@@ -10,6 +10,7 @@ jsv_JcPaymentView: [1] JV;
 jsd_JcPaymentView :: () {
 }
 jci_JcPaymentView: bool;
+jcf_JcPaymentView: bool;
 jdc_JcPaymentView: *JDesc;
 jdesc_JcPaymentView :: () -> *JDesc {
     if jdc_JcPaymentView return jdc_JcPaymentView;
@@ -42,12 +43,25 @@ jdisp_JcPaymentView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentView_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentView_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentView {
+        jr_init_failed(jdesc_JcPaymentView());
+        return JNULL;
+    }
     if !jci_JcPaymentView {
         jci_JcPaymentView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentView();
+        if jxp {
+            jcf_JcPaymentView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

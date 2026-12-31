@@ -17,6 +17,7 @@ jsv_JcHitPointGameObject: [1] JV;
 jsd_JcHitPointGameObject :: () {
 }
 jci_JcHitPointGameObject: bool;
+jcf_JcHitPointGameObject: bool;
 jdc_JcHitPointGameObject: *JDesc;
 jdesc_JcHitPointGameObject :: () -> *JDesc {
     if jdc_JcHitPointGameObject return jdc_JcHitPointGameObject;
@@ -59,12 +60,25 @@ jdisp_JcHitPointGameObject :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHitPointGameObject_m_jclinit_0 :: () -> JV {
+jcb_JcHitPointGameObject :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMeteredGameObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHitPointGameObject_m_jclinit_0 :: () -> JV {
+    if jcf_JcHitPointGameObject {
+        jr_init_failed(jdesc_JcHitPointGameObject());
+        return JNULL;
+    }
     if !jci_JcHitPointGameObject {
         jci_JcHitPointGameObject = true;
-        jt1 = s_JcMeteredGameObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHitPointGameObject();
+        if jxp {
+            jcf_JcHitPointGameObject = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

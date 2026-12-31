@@ -7,6 +7,7 @@ jsv_JcTopULayerBounds: [1] JV;
 jsd_JcTopULayerBounds :: () {
 }
 jci_JcTopULayerBounds: bool;
+jcf_JcTopULayerBounds: bool;
 jdc_JcTopULayerBounds: *JDesc;
 jdesc_JcTopULayerBounds :: () -> *JDesc {
     if jdc_JcTopULayerBounds return jdc_JcTopULayerBounds;
@@ -33,12 +34,25 @@ jdisp_JcTopULayerBounds :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTopULayerBounds_m_jclinit_0 :: () -> JV {
+jcb_JcTopULayerBounds :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerBounds_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTopULayerBounds_m_jclinit_0 :: () -> JV {
+    if jcf_JcTopULayerBounds {
+        jr_init_failed(jdesc_JcTopULayerBounds());
+        return JNULL;
+    }
     if !jci_JcTopULayerBounds {
         jci_JcTopULayerBounds = true;
-        jt1 = s_JcLayerBounds_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTopULayerBounds();
+        if jxp {
+            jcf_JcTopULayerBounds = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

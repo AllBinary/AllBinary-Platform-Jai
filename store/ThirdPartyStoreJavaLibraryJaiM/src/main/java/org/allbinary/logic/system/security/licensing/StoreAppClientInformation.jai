@@ -8,6 +8,7 @@ jsv_JcStoreAppClientInformation: [1] JV;
 jsd_JcStoreAppClientInformation :: () {
 }
 jci_JcStoreAppClientInformation: bool;
+jcf_JcStoreAppClientInformation: bool;
 jdc_JcStoreAppClientInformation: *JDesc;
 jdesc_JcStoreAppClientInformation :: () -> *JDesc {
     if jdc_JcStoreAppClientInformation return jdc_JcStoreAppClientInformation;
@@ -36,12 +37,25 @@ jdisp_JcStoreAppClientInformation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreAppClientInformation_m_jclinit_0 :: () -> JV {
+jcb_JcStoreAppClientInformation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbeClientInformation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreAppClientInformation_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreAppClientInformation {
+        jr_init_failed(jdesc_JcStoreAppClientInformation());
+        return JNULL;
+    }
     if !jci_JcStoreAppClientInformation {
         jci_JcStoreAppClientInformation = true;
-        jt1 = s_JcAbeClientInformation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreAppClientInformation();
+        if jxp {
+            jcf_JcStoreAppClientInformation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

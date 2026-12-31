@@ -23,6 +23,7 @@ jsv_JcPathFinder: [1] JV;
 jsd_JcPathFinder :: () {
 }
 jci_JcPathFinder: bool;
+jcf_JcPathFinder: bool;
 jdc_JcPathFinder: *JDesc;
 jdesc_JcPathFinder :: () -> *JDesc {
     if jdc_JcPathFinder return jdc_JcPathFinder;
@@ -77,12 +78,25 @@ jdisp_JcPathFinder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPathFinder_m_jclinit_0 :: () -> JV {
+jcb_JcPathFinder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGeographicPathFinderBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPathFinder_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathFinder {
+        jr_init_failed(jdesc_JcPathFinder());
+        return JNULL;
+    }
     if !jci_JcPathFinder {
         jci_JcPathFinder = true;
-        jt1 = s_JcGeographicPathFinderBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPathFinder();
+        if jxp {
+            jcf_JcPathFinder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

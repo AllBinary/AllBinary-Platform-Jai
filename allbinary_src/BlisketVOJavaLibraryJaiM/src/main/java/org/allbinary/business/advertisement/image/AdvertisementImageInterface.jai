@@ -8,6 +8,7 @@ jsv_JcAdvertisementImageInterface: [1] JV;
 jsd_JcAdvertisementImageInterface :: () {
 }
 jci_JcAdvertisementImageInterface: bool;
+jcf_JcAdvertisementImageInterface: bool;
 jdc_JcAdvertisementImageInterface: *JDesc;
 jdesc_JcAdvertisementImageInterface :: () -> *JDesc {
     if jdc_JcAdvertisementImageInterface return jdc_JcAdvertisementImageInterface;
@@ -36,9 +37,22 @@ jdisp_JcAdvertisementImageInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvertisementImageInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAdvertisementImageInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementImageInterface {
+        jr_init_failed(jdesc_JcAdvertisementImageInterface());
+        return JNULL;
+    }
     if !jci_JcAdvertisementImageInterface {
         jci_JcAdvertisementImageInterface = true;
+        jcb_JcAdvertisementImageInterface();
+        if jxp {
+            jcf_JcAdvertisementImageInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

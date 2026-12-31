@@ -14,6 +14,7 @@ jsd_JcInGameMenuBehavior :: () {
     jsv_JcInGameMenuBehavior[0] = JNULL;
 }
 jci_JcInGameMenuBehavior: bool;
+jcf_JcInGameMenuBehavior: bool;
 jdc_JcInGameMenuBehavior: *JDesc;
 jdesc_JcInGameMenuBehavior :: () -> *JDesc {
     if jdc_JcInGameMenuBehavior return jdc_JcInGameMenuBehavior;
@@ -53,15 +54,28 @@ jdisp_JcInGameMenuBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInGameMenuBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcInGameMenuBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseMenuBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcInGameMenuBehavior_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInGameMenuBehavior[X_JcInGameMenuBehavior_f_instanceC] = jt1;
+    return JNULL;
+}
+s_JcInGameMenuBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcInGameMenuBehavior {
+        jr_init_failed(jdesc_JcInGameMenuBehavior());
+        return JNULL;
+    }
     if !jci_JcInGameMenuBehavior {
         jci_JcInGameMenuBehavior = true;
-        jt1 = s_JcBaseMenuBehavior_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcInGameMenuBehavior_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInGameMenuBehavior[X_JcInGameMenuBehavior_f_instanceC] = jt1;
+        jcb_JcInGameMenuBehavior();
+        if jxp {
+            jcf_JcInGameMenuBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

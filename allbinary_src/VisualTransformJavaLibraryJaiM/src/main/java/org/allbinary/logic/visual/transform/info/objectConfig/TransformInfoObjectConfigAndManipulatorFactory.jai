@@ -13,6 +13,7 @@ jsd_JcTransformInfoObjectConfigAndManipulatorFactory :: () {
     jsv_JcTransformInfoObjectConfigAndManipulatorFactory[0] = JNULL;
 }
 jci_JcTransformInfoObjectConfigAndManipulatorFactory: bool;
+jcf_JcTransformInfoObjectConfigAndManipulatorFactory: bool;
 jdc_JcTransformInfoObjectConfigAndManipulatorFactory: *JDesc;
 jdesc_JcTransformInfoObjectConfigAndManipulatorFactory :: () -> *JDesc {
     if jdc_JcTransformInfoObjectConfigAndManipulatorFactory return jdc_JcTransformInfoObjectConfigAndManipulatorFactory;
@@ -49,15 +50,28 @@ jdisp_JcTransformInfoObjectConfigAndManipulatorFactory :: (s: s32, jthis: JV, a:
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoObjectConfigAndManipulatorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoObjectConfigAndManipulatorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoObjectConfigAndManipulatorFactoryBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTransformInfoObjectConfigAndManipulatorFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTransformInfoObjectConfigAndManipulatorFactory[X_JcTransformInfoObjectConfigAndManipulatorFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTransformInfoObjectConfigAndManipulatorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoObjectConfigAndManipulatorFactory {
+        jr_init_failed(jdesc_JcTransformInfoObjectConfigAndManipulatorFactory());
+        return JNULL;
+    }
     if !jci_JcTransformInfoObjectConfigAndManipulatorFactory {
         jci_JcTransformInfoObjectConfigAndManipulatorFactory = true;
-        jt1 = s_JcTransformInfoObjectConfigAndManipulatorFactoryBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTransformInfoObjectConfigAndManipulatorFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTransformInfoObjectConfigAndManipulatorFactory[X_JcTransformInfoObjectConfigAndManipulatorFactory_f_instance] = jt1;
+        jcb_JcTransformInfoObjectConfigAndManipulatorFactory();
+        if jxp {
+            jcf_JcTransformInfoObjectConfigAndManipulatorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

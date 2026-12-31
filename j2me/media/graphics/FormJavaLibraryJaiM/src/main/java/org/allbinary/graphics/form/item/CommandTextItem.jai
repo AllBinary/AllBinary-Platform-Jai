@@ -9,6 +9,7 @@ jsv_JcCommandTextItem: [1] JV;
 jsd_JcCommandTextItem :: () {
 }
 jci_JcCommandTextItem: bool;
+jcf_JcCommandTextItem: bool;
 jdc_JcCommandTextItem: *JDesc;
 jdesc_JcCommandTextItem :: () -> *JDesc {
     if jdc_JcCommandTextItem return jdc_JcCommandTextItem;
@@ -38,12 +39,25 @@ jdisp_JcCommandTextItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommandTextItem_m_jclinit_0 :: () -> JV {
+jcb_JcCommandTextItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABTextItem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCommandTextItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommandTextItem {
+        jr_init_failed(jdesc_JcCommandTextItem());
+        return JNULL;
+    }
     if !jci_JcCommandTextItem {
         jci_JcCommandTextItem = true;
-        jt1 = s_JcABTextItem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCommandTextItem();
+        if jxp {
+            jcf_JcCommandTextItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

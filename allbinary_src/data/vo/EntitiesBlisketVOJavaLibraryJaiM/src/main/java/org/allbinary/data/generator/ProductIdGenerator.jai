@@ -7,6 +7,7 @@ jsv_JcProductIdGenerator: [1] JV;
 jsd_JcProductIdGenerator :: () {
 }
 jci_JcProductIdGenerator: bool;
+jcf_JcProductIdGenerator: bool;
 jdc_JcProductIdGenerator: *JDesc;
 jdesc_JcProductIdGenerator :: () -> *JDesc {
     if jdc_JcProductIdGenerator return jdc_JcProductIdGenerator;
@@ -35,12 +36,25 @@ jdisp_JcProductIdGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcProductIdGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcProductIdGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcProductIdGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcProductIdGenerator {
+        jr_init_failed(jdesc_JcProductIdGenerator());
+        return JNULL;
+    }
     if !jci_JcProductIdGenerator {
         jci_JcProductIdGenerator = true;
-        jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcProductIdGenerator();
+        if jxp {
+            jcf_JcProductIdGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

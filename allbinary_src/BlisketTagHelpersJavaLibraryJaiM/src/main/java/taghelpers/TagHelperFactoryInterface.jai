@@ -6,6 +6,7 @@ jsv_JcTagHelperFactoryInterface: [1] JV;
 jsd_JcTagHelperFactoryInterface :: () {
 }
 jci_JcTagHelperFactoryInterface: bool;
+jcf_JcTagHelperFactoryInterface: bool;
 jdc_JcTagHelperFactoryInterface: *JDesc;
 jdesc_JcTagHelperFactoryInterface :: () -> *JDesc {
     if jdc_JcTagHelperFactoryInterface return jdc_JcTagHelperFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcTagHelperFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTagHelperFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTagHelperFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTagHelperFactoryInterface {
+        jr_init_failed(jdesc_JcTagHelperFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcTagHelperFactoryInterface {
         jci_JcTagHelperFactoryInterface = true;
+        jcb_JcTagHelperFactoryInterface();
+        if jxp {
+            jcf_JcTagHelperFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsv_JcDownloadFileServlet: [1] JV;
 jsd_JcDownloadFileServlet :: () {
 }
 jci_JcDownloadFileServlet: bool;
+jcf_JcDownloadFileServlet: bool;
 jdc_JcDownloadFileServlet: *JDesc;
 jdesc_JcDownloadFileServlet :: () -> *JDesc {
     if jdc_JcDownloadFileServlet return jdc_JcDownloadFileServlet;
@@ -53,12 +54,25 @@ jdisp_JcDownloadFileServlet :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDownloadFileServlet_m_jclinit_0 :: () -> JV {
+jcb_JcDownloadFileServlet :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpServlet_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDownloadFileServlet_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownloadFileServlet {
+        jr_init_failed(jdesc_JcDownloadFileServlet());
+        return JNULL;
+    }
     if !jci_JcDownloadFileServlet {
         jci_JcDownloadFileServlet = true;
-        jt1 = s_JcHttpServlet_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDownloadFileServlet();
+        if jxp {
+            jcf_JcDownloadFileServlet = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -132,6 +132,7 @@ jsv_JcAndroidKeyFactory: [1] JV;
 jsd_JcAndroidKeyFactory :: () {
 }
 jci_JcAndroidKeyFactory: bool;
+jcf_JcAndroidKeyFactory: bool;
 jdc_JcAndroidKeyFactory: *JDesc;
 jdesc_JcAndroidKeyFactory :: () -> *JDesc {
     if jdc_JcAndroidKeyFactory return jdc_JcAndroidKeyFactory;
@@ -294,12 +295,25 @@ jdisp_JcAndroidKeyFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidKeyFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidKeyFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcActivityFractureUtil_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAndroidKeyFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidKeyFactory {
+        jr_init_failed(jdesc_JcAndroidKeyFactory());
+        return JNULL;
+    }
     if !jci_JcAndroidKeyFactory {
         jci_JcAndroidKeyFactory = true;
-        jt1 = s_JcActivityFractureUtil_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAndroidKeyFactory();
+        if jxp {
+            jcf_JcAndroidKeyFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

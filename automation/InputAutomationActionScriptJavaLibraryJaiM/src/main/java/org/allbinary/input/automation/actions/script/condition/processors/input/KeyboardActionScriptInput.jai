@@ -34,6 +34,7 @@ jsd_JcKeyboardActionScriptInput :: () {
     jsv_JcKeyboardActionScriptInput[0] = JNULL;
 }
 jci_JcKeyboardActionScriptInput: bool;
+jcf_JcKeyboardActionScriptInput: bool;
 jdc_JcKeyboardActionScriptInput: *JDesc;
 jdesc_JcKeyboardActionScriptInput :: () -> *JDesc {
     if jdc_JcKeyboardActionScriptInput return jdc_JcKeyboardActionScriptInput;
@@ -108,13 +109,26 @@ jdisp_JcKeyboardActionScriptInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcKeyboardActionScriptInput_m_jclinit_0 :: () -> JV {
+jcb_JcKeyboardActionScriptInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicProfileActionScriptInput_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcKeyboardActionScriptInput[X_JcKeyboardActionScriptInput_f_NAME] = jr_s("Keyboard");
+    return JNULL;
+}
+s_JcKeyboardActionScriptInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyboardActionScriptInput {
+        jr_init_failed(jdesc_JcKeyboardActionScriptInput());
+        return JNULL;
+    }
     if !jci_JcKeyboardActionScriptInput {
         jci_JcKeyboardActionScriptInput = true;
-        jt1 = s_JcBasicProfileActionScriptInput_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcKeyboardActionScriptInput[X_JcKeyboardActionScriptInput_f_NAME] = jr_s("Keyboard");
+        jcb_JcKeyboardActionScriptInput();
+        if jxp {
+            jcf_JcKeyboardActionScriptInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

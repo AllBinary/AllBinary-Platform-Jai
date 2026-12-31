@@ -7,6 +7,7 @@ jsv_JcBasicStoreWorkFlow: [1] JV;
 jsd_JcBasicStoreWorkFlow :: () {
 }
 jci_JcBasicStoreWorkFlow: bool;
+jcf_JcBasicStoreWorkFlow: bool;
 jdc_JcBasicStoreWorkFlow: *JDesc;
 jdesc_JcBasicStoreWorkFlow :: () -> *JDesc {
     if jdc_JcBasicStoreWorkFlow return jdc_JcBasicStoreWorkFlow;
@@ -34,12 +35,25 @@ jdisp_JcBasicStoreWorkFlow :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicStoreWorkFlow_m_jclinit_0 :: () -> JV {
+jcb_JcBasicStoreWorkFlow :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicWorkFlow_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicStoreWorkFlow_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicStoreWorkFlow {
+        jr_init_failed(jdesc_JcBasicStoreWorkFlow());
+        return JNULL;
+    }
     if !jci_JcBasicStoreWorkFlow {
         jci_JcBasicStoreWorkFlow = true;
-        jt1 = s_JcBasicWorkFlow_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicStoreWorkFlow();
+        if jxp {
+            jcf_JcBasicStoreWorkFlow = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

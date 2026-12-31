@@ -21,6 +21,7 @@ jsv_JcHealthHudWidget: [1] JV;
 jsd_JcHealthHudWidget :: () {
 }
 jci_JcHealthHudWidget: bool;
+jcf_JcHealthHudWidget: bool;
 jdc_JcHealthHudWidget: *JDesc;
 jdesc_JcHealthHudWidget :: () -> *JDesc {
     if jdc_JcHealthHudWidget return jdc_JcHealthHudWidget;
@@ -67,12 +68,25 @@ jdisp_JcHealthHudWidget :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHealthHudWidget_m_jclinit_0 :: () -> JV {
+jcb_JcHealthHudWidget :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHealthHudWidget_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealthHudWidget {
+        jr_init_failed(jdesc_JcHealthHudWidget());
+        return JNULL;
+    }
     if !jci_JcHealthHudWidget {
         jci_JcHealthHudWidget = true;
-        jt1 = s_JcBasicHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHealthHudWidget();
+        if jxp {
+            jcf_JcHealthHudWidget = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

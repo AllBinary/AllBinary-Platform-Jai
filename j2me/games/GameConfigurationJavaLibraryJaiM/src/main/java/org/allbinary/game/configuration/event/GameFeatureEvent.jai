@@ -9,6 +9,7 @@ jsv_JcGameFeatureEvent: [1] JV;
 jsd_JcGameFeatureEvent :: () {
 }
 jci_JcGameFeatureEvent: bool;
+jcf_JcGameFeatureEvent: bool;
 jdc_JcGameFeatureEvent: *JDesc;
 jdesc_JcGameFeatureEvent :: () -> *JDesc {
     if jdc_JcGameFeatureEvent return jdc_JcGameFeatureEvent;
@@ -38,12 +39,25 @@ jdisp_JcGameFeatureEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameFeatureEvent_m_jclinit_0 :: () -> JV {
+jcb_JcGameFeatureEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameFeatureEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameFeatureEvent {
+        jr_init_failed(jdesc_JcGameFeatureEvent());
+        return JNULL;
+    }
     if !jci_JcGameFeatureEvent {
         jci_JcGameFeatureEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameFeatureEvent();
+        if jxp {
+            jcf_JcGameFeatureEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

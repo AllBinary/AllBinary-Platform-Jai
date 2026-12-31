@@ -6,6 +6,7 @@ jsv_JcDomDocumentFileHelper: [1] JV;
 jsd_JcDomDocumentFileHelper :: () {
 }
 jci_JcDomDocumentFileHelper: bool;
+jcf_JcDomDocumentFileHelper: bool;
 jdc_JcDomDocumentFileHelper: *JDesc;
 jdesc_JcDomDocumentFileHelper :: () -> *JDesc {
     if jdc_JcDomDocumentFileHelper return jdc_JcDomDocumentFileHelper;
@@ -33,9 +34,22 @@ jdisp_JcDomDocumentFileHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDomDocumentFileHelper :: () -> JV {
+    return JNULL;
+}
 s_JcDomDocumentFileHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcDomDocumentFileHelper {
+        jr_init_failed(jdesc_JcDomDocumentFileHelper());
+        return JNULL;
+    }
     if !jci_JcDomDocumentFileHelper {
         jci_JcDomDocumentFileHelper = true;
+        jcb_JcDomDocumentFileHelper();
+        if jxp {
+            jcf_JcDomDocumentFileHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

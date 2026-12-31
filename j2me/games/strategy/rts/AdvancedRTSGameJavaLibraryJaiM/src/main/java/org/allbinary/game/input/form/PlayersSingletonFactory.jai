@@ -8,6 +8,7 @@ jsd_JcPlayersSingletonFactory :: () {
     jsv_JcPlayersSingletonFactory[0] = jI(0);
 }
 jci_JcPlayersSingletonFactory: bool;
+jcf_JcPlayersSingletonFactory: bool;
 jdc_JcPlayersSingletonFactory: *JDesc;
 jdesc_JcPlayersSingletonFactory :: () -> *JDesc {
     if jdc_JcPlayersSingletonFactory return jdc_JcPlayersSingletonFactory;
@@ -35,9 +36,22 @@ jdisp_JcPlayersSingletonFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPlayersSingletonFactory :: () -> JV {
+    return JNULL;
+}
 s_JcPlayersSingletonFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlayersSingletonFactory {
+        jr_init_failed(jdesc_JcPlayersSingletonFactory());
+        return JNULL;
+    }
     if !jci_JcPlayersSingletonFactory {
         jci_JcPlayersSingletonFactory = true;
+        jcb_JcPlayersSingletonFactory();
+        if jxp {
+            jcf_JcPlayersSingletonFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

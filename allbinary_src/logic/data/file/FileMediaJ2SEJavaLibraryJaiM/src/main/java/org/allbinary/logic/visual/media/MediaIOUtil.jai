@@ -10,6 +10,7 @@ jsd_JcMediaIOUtil :: () {
     jsv_JcMediaIOUtil[0] = JNULL;
 }
 jci_JcMediaIOUtil: bool;
+jcf_JcMediaIOUtil: bool;
 jdc_JcMediaIOUtil: *JDesc;
 jdesc_JcMediaIOUtil :: () -> *JDesc {
     if jdc_JcMediaIOUtil return jdc_JcMediaIOUtil;
@@ -41,13 +42,26 @@ jdisp_JcMediaIOUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMediaIOUtil_m_jclinit_0 :: () -> JV {
+jcb_JcMediaIOUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMediaIOUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMediaIOUtil[X_JcMediaIOUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMediaIOUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcMediaIOUtil {
+        jr_init_failed(jdesc_JcMediaIOUtil());
+        return JNULL;
+    }
     if !jci_JcMediaIOUtil {
         jci_JcMediaIOUtil = true;
-        jt1 = s_JcMediaIOUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMediaIOUtil[X_JcMediaIOUtil_f_instance] = jt1;
+        jcb_JcMediaIOUtil();
+        if jxp {
+            jcf_JcMediaIOUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

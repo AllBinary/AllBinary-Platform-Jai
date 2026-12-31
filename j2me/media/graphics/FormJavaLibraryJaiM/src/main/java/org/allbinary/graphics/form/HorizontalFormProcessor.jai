@@ -8,6 +8,7 @@ jsv_JcHorizontalFormProcessor: [1] JV;
 jsd_JcHorizontalFormProcessor :: () {
 }
 jci_JcHorizontalFormProcessor: bool;
+jcf_JcHorizontalFormProcessor: bool;
 jdc_JcHorizontalFormProcessor: *JDesc;
 jdesc_JcHorizontalFormProcessor :: () -> *JDesc {
     if jdc_JcHorizontalFormProcessor return jdc_JcHorizontalFormProcessor;
@@ -35,12 +36,25 @@ jdisp_JcHorizontalFormProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHorizontalFormProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcHorizontalFormProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHorizontalFormProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcHorizontalFormProcessor {
+        jr_init_failed(jdesc_JcHorizontalFormProcessor());
+        return JNULL;
+    }
     if !jci_JcHorizontalFormProcessor {
         jci_JcHorizontalFormProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHorizontalFormProcessor();
+        if jxp {
+            jcf_JcHorizontalFormProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

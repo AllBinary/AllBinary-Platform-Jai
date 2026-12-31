@@ -14,6 +14,7 @@ jsd_JcPathFindingNodeCost :: () {
     jsv_JcPathFindingNodeCost[0] = JNULL;
 }
 jci_JcPathFindingNodeCost: bool;
+jcf_JcPathFindingNodeCost: bool;
 jdc_JcPathFindingNodeCost: *JDesc;
 jdesc_JcPathFindingNodeCost :: () -> *JDesc {
     if jdc_JcPathFindingNodeCost return jdc_JcPathFindingNodeCost;
@@ -49,15 +50,28 @@ jdisp_JcPathFindingNodeCost :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPathFindingNodeCost_m_jclinit_0 :: () -> JV {
+jcb_JcPathFindingNodeCost :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPathFindingNode_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_newarr(JV.[jI(0), jI(0)], JNULL);
+    if jxp return JNULL;
+    jsv_JcPathFindingNodeCost[X_JcPathFindingNodeCost_f_NULL__PATH__FINDING__NODE__COST__ARRAY__ARRAY] = jt1;
+    return JNULL;
+}
+s_JcPathFindingNodeCost_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathFindingNodeCost {
+        jr_init_failed(jdesc_JcPathFindingNodeCost());
+        return JNULL;
+    }
     if !jci_JcPathFindingNodeCost {
         jci_JcPathFindingNodeCost = true;
-        jt1 = s_JcPathFindingNode_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = jr_newarr(JV.[jI(0), jI(0)], JNULL);
-        if jxp return JNULL;
-        jsv_JcPathFindingNodeCost[X_JcPathFindingNodeCost_f_NULL__PATH__FINDING__NODE__COST__ARRAY__ARRAY] = jt1;
+        jcb_JcPathFindingNodeCost();
+        if jxp {
+            jcf_JcPathFindingNodeCost = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

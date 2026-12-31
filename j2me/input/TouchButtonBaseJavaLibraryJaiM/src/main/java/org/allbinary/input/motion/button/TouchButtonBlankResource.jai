@@ -8,6 +8,7 @@ jsd_JcTouchButtonBlankResource :: () {
     jsv_JcTouchButtonBlankResource[0] = JNULL;
 }
 jci_JcTouchButtonBlankResource: bool;
+jcf_JcTouchButtonBlankResource: bool;
 jdc_JcTouchButtonBlankResource: *JDesc;
 jdesc_JcTouchButtonBlankResource :: () -> *JDesc {
     if jdc_JcTouchButtonBlankResource return jdc_JcTouchButtonBlankResource;
@@ -35,15 +36,28 @@ jdisp_JcTouchButtonBlankResource :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonBlankResource_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonBlankResource :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTouchButtonResource_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTouchButtonBlankResource_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTouchButtonBlankResource[X_JcTouchButtonBlankResource_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTouchButtonBlankResource_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonBlankResource {
+        jr_init_failed(jdesc_JcTouchButtonBlankResource());
+        return JNULL;
+    }
     if !jci_JcTouchButtonBlankResource {
         jci_JcTouchButtonBlankResource = true;
-        jt1 = s_JcTouchButtonResource_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTouchButtonBlankResource_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTouchButtonBlankResource[X_JcTouchButtonBlankResource_f_instance] = jt1;
+        jcb_JcTouchButtonBlankResource();
+        if jxp {
+            jcf_JcTouchButtonBlankResource = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

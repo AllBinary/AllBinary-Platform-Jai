@@ -17,6 +17,7 @@ jsv_JcDirectionalAnalogLocationInputProcessor: [1] JV;
 jsd_JcDirectionalAnalogLocationInputProcessor :: () {
 }
 jci_JcDirectionalAnalogLocationInputProcessor: bool;
+jcf_JcDirectionalAnalogLocationInputProcessor: bool;
 jdc_JcDirectionalAnalogLocationInputProcessor: *JDesc;
 jdesc_JcDirectionalAnalogLocationInputProcessor :: () -> *JDesc {
     if jdc_JcDirectionalAnalogLocationInputProcessor return jdc_JcDirectionalAnalogLocationInputProcessor;
@@ -55,12 +56,25 @@ jdisp_JcDirectionalAnalogLocationInputProcessor :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
-s_JcDirectionalAnalogLocationInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcDirectionalAnalogLocationInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnalogLocationInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDirectionalAnalogLocationInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcDirectionalAnalogLocationInputProcessor {
+        jr_init_failed(jdesc_JcDirectionalAnalogLocationInputProcessor());
+        return JNULL;
+    }
     if !jci_JcDirectionalAnalogLocationInputProcessor {
         jci_JcDirectionalAnalogLocationInputProcessor = true;
-        jt1 = s_JcAnalogLocationInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDirectionalAnalogLocationInputProcessor();
+        if jxp {
+            jcf_JcDirectionalAnalogLocationInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

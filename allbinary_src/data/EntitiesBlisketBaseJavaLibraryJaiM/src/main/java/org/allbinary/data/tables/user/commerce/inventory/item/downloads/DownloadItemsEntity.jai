@@ -17,6 +17,7 @@ jsv_JcDownloadItemsEntity: [1] JV;
 jsd_JcDownloadItemsEntity :: () {
 }
 jci_JcDownloadItemsEntity: bool;
+jcf_JcDownloadItemsEntity: bool;
 jdc_JcDownloadItemsEntity: *JDesc;
 jdesc_JcDownloadItemsEntity :: () -> *JDesc {
     if jdc_JcDownloadItemsEntity return jdc_JcDownloadItemsEntity;
@@ -64,12 +65,25 @@ jdisp_JcDownloadItemsEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDownloadItemsEntity_m_jclinit_0 :: () -> JV {
+jcb_JcDownloadItemsEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDownloadItemsEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownloadItemsEntity {
+        jr_init_failed(jdesc_JcDownloadItemsEntity());
+        return JNULL;
+    }
     if !jci_JcDownloadItemsEntity {
         jci_JcDownloadItemsEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDownloadItemsEntity();
+        if jxp {
+            jcf_JcDownloadItemsEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcEchoResponseTypeThreeData :: () {
     jsv_JcEchoResponseTypeThreeData[0] = JNULL;
 }
 jci_JcEchoResponseTypeThreeData: bool;
+jcf_JcEchoResponseTypeThreeData: bool;
 jdc_JcEchoResponseTypeThreeData: *JDesc;
 jdesc_JcEchoResponseTypeThreeData :: () -> *JDesc {
     if jdc_JcEchoResponseTypeThreeData return jdc_JcEchoResponseTypeThreeData;
@@ -35,10 +36,23 @@ jdisp_JcEchoResponseTypeThreeData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEchoResponseTypeThreeData :: () -> JV {
+    jsv_JcEchoResponseTypeThreeData[X_JcEchoResponseTypeThreeData_f_NAME] = jr_s("ECHOTYPE3");
+    return JNULL;
+}
 s_JcEchoResponseTypeThreeData_m_jclinit_0 :: () -> JV {
+    if jcf_JcEchoResponseTypeThreeData {
+        jr_init_failed(jdesc_JcEchoResponseTypeThreeData());
+        return JNULL;
+    }
     if !jci_JcEchoResponseTypeThreeData {
         jci_JcEchoResponseTypeThreeData = true;
-        jsv_JcEchoResponseTypeThreeData[X_JcEchoResponseTypeThreeData_f_NAME] = jr_s("ECHOTYPE3");
+        jcb_JcEchoResponseTypeThreeData();
+        if jxp {
+            jcf_JcEchoResponseTypeThreeData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcTransformDocument: [1] JV;
 jsd_JcTransformDocument :: () {
 }
 jci_JcTransformDocument: bool;
+jcf_JcTransformDocument: bool;
 jdc_JcTransformDocument: *JDesc;
 jdesc_JcTransformDocument :: () -> *JDesc {
     if jdc_JcTransformDocument return jdc_JcTransformDocument;
@@ -51,9 +52,22 @@ jdisp_JcTransformDocument :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformDocument :: () -> JV {
+    return JNULL;
+}
 s_JcTransformDocument_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformDocument {
+        jr_init_failed(jdesc_JcTransformDocument());
+        return JNULL;
+    }
     if !jci_JcTransformDocument {
         jci_JcTransformDocument = true;
+        jcb_JcTransformDocument();
+        if jxp {
+            jcf_JcTransformDocument = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

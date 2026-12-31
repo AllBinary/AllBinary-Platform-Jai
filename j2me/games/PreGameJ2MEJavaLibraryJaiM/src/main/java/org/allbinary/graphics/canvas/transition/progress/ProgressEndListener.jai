@@ -9,6 +9,7 @@ jsd_JcProgressEndListener :: () {
     jsv_JcProgressEndListener[0] = JNULL;
 }
 jci_JcProgressEndListener: bool;
+jcf_JcProgressEndListener: bool;
 jdc_JcProgressEndListener: *JDesc;
 jdesc_JcProgressEndListener :: () -> *JDesc {
     if jdc_JcProgressEndListener return jdc_JcProgressEndListener;
@@ -38,13 +39,26 @@ jdisp_JcProgressEndListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcProgressEndListener_m_jclinit_0 :: () -> JV {
+jcb_JcProgressEndListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProgressEndListener_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcProgressEndListener[X_JcProgressEndListener_f_instance] = jt1;
+    return JNULL;
+}
+s_JcProgressEndListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcProgressEndListener {
+        jr_init_failed(jdesc_JcProgressEndListener());
+        return JNULL;
+    }
     if !jci_JcProgressEndListener {
         jci_JcProgressEndListener = true;
-        jt1 = s_JcProgressEndListener_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcProgressEndListener[X_JcProgressEndListener_f_instance] = jt1;
+        jcb_JcProgressEndListener();
+        if jxp {
+            jcf_JcProgressEndListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

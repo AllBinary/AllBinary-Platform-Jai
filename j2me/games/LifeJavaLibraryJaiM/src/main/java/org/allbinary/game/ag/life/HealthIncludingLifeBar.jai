@@ -13,6 +13,7 @@ jsv_JcHealthIncludingLifeBar: [1] JV;
 jsd_JcHealthIncludingLifeBar :: () {
 }
 jci_JcHealthIncludingLifeBar: bool;
+jcf_JcHealthIncludingLifeBar: bool;
 jdc_JcHealthIncludingLifeBar: *JDesc;
 jdesc_JcHealthIncludingLifeBar :: () -> *JDesc {
     if jdc_JcHealthIncludingLifeBar return jdc_JcHealthIncludingLifeBar;
@@ -48,12 +49,25 @@ jdisp_JcHealthIncludingLifeBar :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHealthIncludingLifeBar_m_jclinit_0 :: () -> JV {
+jcb_JcHealthIncludingLifeBar :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHealthIncludingLifeBar_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealthIncludingLifeBar {
+        jr_init_failed(jdesc_JcHealthIncludingLifeBar());
+        return JNULL;
+    }
     if !jci_JcHealthIncludingLifeBar {
         jci_JcHealthIncludingLifeBar = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHealthIncludingLifeBar();
+        if jxp {
+            jcf_JcHealthIncludingLifeBar = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

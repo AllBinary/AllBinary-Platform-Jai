@@ -13,6 +13,7 @@ jsv_JcSmallInsert: [1] JV;
 jsd_JcSmallInsert :: () {
 }
 jci_JcSmallInsert: bool;
+jcf_JcSmallInsert: bool;
 jdc_JcSmallInsert: *JDesc;
 jdesc_JcSmallInsert :: () -> *JDesc {
     if jdc_JcSmallInsert return jdc_JcSmallInsert;
@@ -47,9 +48,22 @@ jdisp_JcSmallInsert :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSmallInsert :: () -> JV {
+    return JNULL;
+}
 s_JcSmallInsert_m_jclinit_0 :: () -> JV {
+    if jcf_JcSmallInsert {
+        jr_init_failed(jdesc_JcSmallInsert());
+        return JNULL;
+    }
     if !jci_JcSmallInsert {
         jci_JcSmallInsert = true;
+        jcb_JcSmallInsert();
+        if jxp {
+            jcf_JcSmallInsert = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

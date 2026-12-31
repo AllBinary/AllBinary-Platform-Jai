@@ -14,6 +14,7 @@ jsv_JcTitleValidation: [1] JV;
 jsd_JcTitleValidation :: () {
 }
 jci_JcTitleValidation: bool;
+jcf_JcTitleValidation: bool;
 jdc_JcTitleValidation: *JDesc;
 jdesc_JcTitleValidation :: () -> *JDesc {
     if jdc_JcTitleValidation return jdc_JcTitleValidation;
@@ -57,12 +58,25 @@ jdisp_JcTitleValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTitleValidation_m_jclinit_0 :: () -> JV {
+jcb_JcTitleValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTitleView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTitleValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcTitleValidation {
+        jr_init_failed(jdesc_JcTitleValidation());
+        return JNULL;
+    }
     if !jci_JcTitleValidation {
         jci_JcTitleValidation = true;
-        jt1 = s_JcTitleView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTitleValidation();
+        if jxp {
+            jcf_JcTitleValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -16,6 +16,7 @@ jsv_JcColorAverage: [1] JV;
 jsd_JcColorAverage :: () {
 }
 jci_JcColorAverage: bool;
+jcf_JcColorAverage: bool;
 jdc_JcColorAverage: *JDesc;
 jdesc_JcColorAverage :: () -> *JDesc {
     if jdc_JcColorAverage return jdc_JcColorAverage;
@@ -60,9 +61,22 @@ jdisp_JcColorAverage :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcColorAverage :: () -> JV {
+    return JNULL;
+}
 s_JcColorAverage_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorAverage {
+        jr_init_failed(jdesc_JcColorAverage());
+        return JNULL;
+    }
     if !jci_JcColorAverage {
         jci_JcColorAverage = true;
+        jcb_JcColorAverage();
+        if jxp {
+            jcf_JcColorAverage = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -16,6 +16,7 @@ jsv_JcAnalogControllerHelper: [1] JV;
 jsd_JcAnalogControllerHelper :: () {
 }
 jci_JcAnalogControllerHelper: bool;
+jcf_JcAnalogControllerHelper: bool;
 jdc_JcAnalogControllerHelper: *JDesc;
 jdesc_JcAnalogControllerHelper :: () -> *JDesc {
     if jdc_JcAnalogControllerHelper return jdc_JcAnalogControllerHelper;
@@ -54,9 +55,22 @@ jdisp_JcAnalogControllerHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAnalogControllerHelper :: () -> JV {
+    return JNULL;
+}
 s_JcAnalogControllerHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnalogControllerHelper {
+        jr_init_failed(jdesc_JcAnalogControllerHelper());
+        return JNULL;
+    }
     if !jci_JcAnalogControllerHelper {
         jci_JcAnalogControllerHelper = true;
+        jcb_JcAnalogControllerHelper();
+        if jxp {
+            jcf_JcAnalogControllerHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

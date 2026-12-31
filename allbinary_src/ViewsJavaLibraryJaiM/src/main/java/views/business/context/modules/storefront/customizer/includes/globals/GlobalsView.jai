@@ -11,6 +11,7 @@ jsv_JcGlobalsView: [1] JV;
 jsd_JcGlobalsView :: () {
 }
 jci_JcGlobalsView: bool;
+jcf_JcGlobalsView: bool;
 jdc_JcGlobalsView: *JDesc;
 jdesc_JcGlobalsView :: () -> *JDesc {
     if jdc_JcGlobalsView return jdc_JcGlobalsView;
@@ -44,12 +45,25 @@ jdisp_JcGlobalsView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGlobalsView_m_jclinit_0 :: () -> JV {
+jcb_JcGlobalsView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGlobalsView_m_jclinit_0 :: () -> JV {
+    if jcf_JcGlobalsView {
+        jr_init_failed(jdesc_JcGlobalsView());
+        return JNULL;
+    }
     if !jci_JcGlobalsView {
         jci_JcGlobalsView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGlobalsView();
+        if jxp {
+            jcf_JcGlobalsView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

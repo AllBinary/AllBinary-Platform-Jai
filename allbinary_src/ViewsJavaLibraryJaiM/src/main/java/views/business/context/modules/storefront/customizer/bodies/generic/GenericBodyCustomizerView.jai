@@ -13,6 +13,7 @@ jsd_JcGenericBodyCustomizerView :: () {
     jsv_JcGenericBodyCustomizerView[0] = JNULL;
 }
 jci_JcGenericBodyCustomizerView: bool;
+jcf_JcGenericBodyCustomizerView: bool;
 jdc_JcGenericBodyCustomizerView: *JDesc;
 jdesc_JcGenericBodyCustomizerView :: () -> *JDesc {
     if jdc_JcGenericBodyCustomizerView return jdc_JcGenericBodyCustomizerView;
@@ -46,13 +47,26 @@ jdisp_JcGenericBodyCustomizerView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGenericBodyCustomizerView_m_jclinit_0 :: () -> JV {
+jcb_JcGenericBodyCustomizerView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcGenericBodyCustomizerView[X_JcGenericBodyCustomizerView_f_NAME] = jr_s("None");
+    return JNULL;
+}
+s_JcGenericBodyCustomizerView_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericBodyCustomizerView {
+        jr_init_failed(jdesc_JcGenericBodyCustomizerView());
+        return JNULL;
+    }
     if !jci_JcGenericBodyCustomizerView {
         jci_JcGenericBodyCustomizerView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcGenericBodyCustomizerView[X_JcGenericBodyCustomizerView_f_NAME] = jr_s("None");
+        jcb_JcGenericBodyCustomizerView();
+        if jxp {
+            jcf_JcGenericBodyCustomizerView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

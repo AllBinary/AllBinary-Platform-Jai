@@ -14,6 +14,7 @@ jsv_JcInsertHeaderValidationView: [1] JV;
 jsd_JcInsertHeaderValidationView :: () {
 }
 jci_JcInsertHeaderValidationView: bool;
+jcf_JcInsertHeaderValidationView: bool;
 jdc_JcInsertHeaderValidationView: *JDesc;
 jdesc_JcInsertHeaderValidationView :: () -> *JDesc {
     if jdc_JcInsertHeaderValidationView return jdc_JcInsertHeaderValidationView;
@@ -53,12 +54,25 @@ jdisp_JcInsertHeaderValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInsertHeaderValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcInsertHeaderValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTopBarView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInsertHeaderValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcInsertHeaderValidationView {
+        jr_init_failed(jdesc_JcInsertHeaderValidationView());
+        return JNULL;
+    }
     if !jci_JcInsertHeaderValidationView {
         jci_JcInsertHeaderValidationView = true;
-        jt1 = s_JcTopBarView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInsertHeaderValidationView();
+        if jxp {
+            jcf_JcInsertHeaderValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

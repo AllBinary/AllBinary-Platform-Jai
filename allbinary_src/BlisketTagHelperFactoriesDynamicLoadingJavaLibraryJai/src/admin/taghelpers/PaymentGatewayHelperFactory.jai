@@ -11,6 +11,7 @@ jsd_JcPaymentGatewayHelperFactory :: () {
     jsv_JcPaymentGatewayHelperFactory[1] = JNULL;
 }
 jci_JcPaymentGatewayHelperFactory: bool;
+jcf_JcPaymentGatewayHelperFactory: bool;
 jdc_JcPaymentGatewayHelperFactory: *JDesc;
 jdesc_JcPaymentGatewayHelperFactory :: () -> *JDesc {
     if jdc_JcPaymentGatewayHelperFactory return jdc_JcPaymentGatewayHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcPaymentGatewayHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentGatewayHelperFactory :: () -> JV {
+    jsv_JcPaymentGatewayHelperFactory[X_JcPaymentGatewayHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.PaymentGatewayHelper");
+    jsv_JcPaymentGatewayHelperFactory[X_JcPaymentGatewayHelperFactory_f_FACTORYNAME] = jr_s("PaymentGatewayFactory");
+    return JNULL;
+}
 s_JcPaymentGatewayHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayHelperFactory {
+        jr_init_failed(jdesc_JcPaymentGatewayHelperFactory());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayHelperFactory {
         jci_JcPaymentGatewayHelperFactory = true;
-        jsv_JcPaymentGatewayHelperFactory[X_JcPaymentGatewayHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.PaymentGatewayHelper");
-        jsv_JcPaymentGatewayHelperFactory[X_JcPaymentGatewayHelperFactory_f_FACTORYNAME] = jr_s("PaymentGatewayFactory");
+        jcb_JcPaymentGatewayHelperFactory();
+        if jxp {
+            jcf_JcPaymentGatewayHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

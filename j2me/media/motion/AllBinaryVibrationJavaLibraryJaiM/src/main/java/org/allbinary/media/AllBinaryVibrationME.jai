@@ -7,6 +7,7 @@ jsv_JcAllBinaryVibrationME: [1] JV;
 jsd_JcAllBinaryVibrationME :: () {
 }
 jci_JcAllBinaryVibrationME: bool;
+jcf_JcAllBinaryVibrationME: bool;
 jdc_JcAllBinaryVibrationME: *JDesc;
 jdesc_JcAllBinaryVibrationME :: () -> *JDesc {
     if jdc_JcAllBinaryVibrationME return jdc_JcAllBinaryVibrationME;
@@ -36,9 +37,22 @@ jdisp_JcAllBinaryVibrationME :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryVibrationME :: () -> JV {
+    return JNULL;
+}
 s_JcAllBinaryVibrationME_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryVibrationME {
+        jr_init_failed(jdesc_JcAllBinaryVibrationME());
+        return JNULL;
+    }
     if !jci_JcAllBinaryVibrationME {
         jci_JcAllBinaryVibrationME = true;
+        jcb_JcAllBinaryVibrationME();
+        if jxp {
+            jcf_JcAllBinaryVibrationME = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

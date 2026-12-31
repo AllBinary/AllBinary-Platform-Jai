@@ -11,6 +11,7 @@ jsv_JcKeyValuePersistance: [1] JV;
 jsd_JcKeyValuePersistance :: () {
 }
 jci_JcKeyValuePersistance: bool;
+jcf_JcKeyValuePersistance: bool;
 jdc_JcKeyValuePersistance: *JDesc;
 jdesc_JcKeyValuePersistance :: () -> *JDesc {
     if jdc_JcKeyValuePersistance return jdc_JcKeyValuePersistance;
@@ -44,12 +45,25 @@ jdisp_JcKeyValuePersistance :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcKeyValuePersistance_m_jclinit_0 :: () -> JV {
+jcb_JcKeyValuePersistance :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicPersitance_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcKeyValuePersistance_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyValuePersistance {
+        jr_init_failed(jdesc_JcKeyValuePersistance());
+        return JNULL;
+    }
     if !jci_JcKeyValuePersistance {
         jci_JcKeyValuePersistance = true;
-        jt1 = s_JcBasicPersitance_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcKeyValuePersistance();
+        if jxp {
+            jcf_JcKeyValuePersistance = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

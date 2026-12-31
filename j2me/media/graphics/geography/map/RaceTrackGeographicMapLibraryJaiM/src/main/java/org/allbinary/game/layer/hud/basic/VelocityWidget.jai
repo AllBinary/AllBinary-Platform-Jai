@@ -22,6 +22,7 @@ jsv_JcVelocityWidget: [1] JV;
 jsd_JcVelocityWidget :: () {
 }
 jci_JcVelocityWidget: bool;
+jcf_JcVelocityWidget: bool;
 jdc_JcVelocityWidget: *JDesc;
 jdesc_JcVelocityWidget :: () -> *JDesc {
     if jdc_JcVelocityWidget return jdc_JcVelocityWidget;
@@ -68,12 +69,25 @@ jdisp_JcVelocityWidget :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVelocityWidget_m_jclinit_0 :: () -> JV {
+jcb_JcVelocityWidget :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcVelocityWidget_m_jclinit_0 :: () -> JV {
+    if jcf_JcVelocityWidget {
+        jr_init_failed(jdesc_JcVelocityWidget());
+        return JNULL;
+    }
     if !jci_JcVelocityWidget {
         jci_JcVelocityWidget = true;
-        jt1 = s_JcBasicHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcVelocityWidget();
+        if jxp {
+            jcf_JcVelocityWidget = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

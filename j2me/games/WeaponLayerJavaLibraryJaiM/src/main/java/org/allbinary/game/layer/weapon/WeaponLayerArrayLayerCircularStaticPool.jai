@@ -16,6 +16,7 @@ jsd_JcWeaponLayerArrayLayerCircularStaticPool :: () {
     jsv_JcWeaponLayerArrayLayerCircularStaticPool[0] = JNULL;
 }
 jci_JcWeaponLayerArrayLayerCircularStaticPool: bool;
+jcf_JcWeaponLayerArrayLayerCircularStaticPool: bool;
 jdc_JcWeaponLayerArrayLayerCircularStaticPool: *JDesc;
 jdesc_JcWeaponLayerArrayLayerCircularStaticPool :: () -> *JDesc {
     if jdc_JcWeaponLayerArrayLayerCircularStaticPool return jdc_JcWeaponLayerArrayLayerCircularStaticPool;
@@ -54,13 +55,26 @@ jdisp_JcWeaponLayerArrayLayerCircularStaticPool :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
-s_JcWeaponLayerArrayLayerCircularStaticPool_m_jclinit_0 :: () -> JV {
+jcb_JcWeaponLayerArrayLayerCircularStaticPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWeaponLayerArrayLayerCircularStaticPool_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWeaponLayerArrayLayerCircularStaticPool[X_JcWeaponLayerArrayLayerCircularStaticPool_f_instance] = jt1;
+    return JNULL;
+}
+s_JcWeaponLayerArrayLayerCircularStaticPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcWeaponLayerArrayLayerCircularStaticPool {
+        jr_init_failed(jdesc_JcWeaponLayerArrayLayerCircularStaticPool());
+        return JNULL;
+    }
     if !jci_JcWeaponLayerArrayLayerCircularStaticPool {
         jci_JcWeaponLayerArrayLayerCircularStaticPool = true;
-        jt1 = s_JcWeaponLayerArrayLayerCircularStaticPool_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWeaponLayerArrayLayerCircularStaticPool[X_JcWeaponLayerArrayLayerCircularStaticPool_f_instance] = jt1;
+        jcb_JcWeaponLayerArrayLayerCircularStaticPool();
+        if jxp {
+            jcf_JcWeaponLayerArrayLayerCircularStaticPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsd_JcLicenseLoadingTypeFactory :: () {
     jsv_JcLicenseLoadingTypeFactory[0] = JNULL;
 }
 jci_JcLicenseLoadingTypeFactory: bool;
+jcf_JcLicenseLoadingTypeFactory: bool;
 jdc_JcLicenseLoadingTypeFactory: *JDesc;
 jdesc_JcLicenseLoadingTypeFactory :: () -> *JDesc {
     if jdc_JcLicenseLoadingTypeFactory return jdc_JcLicenseLoadingTypeFactory;
@@ -43,13 +44,26 @@ jdisp_JcLicenseLoadingTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLicenseLoadingTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLicenseLoadingTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLicenseLoadingTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLicenseLoadingTypeFactory[X_JcLicenseLoadingTypeFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLicenseLoadingTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseLoadingTypeFactory {
+        jr_init_failed(jdesc_JcLicenseLoadingTypeFactory());
+        return JNULL;
+    }
     if !jci_JcLicenseLoadingTypeFactory {
         jci_JcLicenseLoadingTypeFactory = true;
-        jt1 = s_JcLicenseLoadingTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLicenseLoadingTypeFactory[X_JcLicenseLoadingTypeFactory_f_instance] = jt1;
+        jcb_JcLicenseLoadingTypeFactory();
+        if jxp {
+            jcf_JcLicenseLoadingTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

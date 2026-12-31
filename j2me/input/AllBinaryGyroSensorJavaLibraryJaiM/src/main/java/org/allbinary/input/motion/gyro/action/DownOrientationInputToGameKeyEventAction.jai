@@ -8,6 +8,7 @@ jsd_JcDownOrientationInputToGameKeyEventAction :: () {
     jsv_JcDownOrientationInputToGameKeyEventAction[0] = JNULL;
 }
 jci_JcDownOrientationInputToGameKeyEventAction: bool;
+jcf_JcDownOrientationInputToGameKeyEventAction: bool;
 jdc_JcDownOrientationInputToGameKeyEventAction: *JDesc;
 jdesc_JcDownOrientationInputToGameKeyEventAction :: () -> *JDesc {
     if jdc_JcDownOrientationInputToGameKeyEventAction return jdc_JcDownOrientationInputToGameKeyEventAction;
@@ -35,17 +36,30 @@ jdisp_JcDownOrientationInputToGameKeyEventAction :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcDownOrientationInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+jcb_JcDownOrientationInputToGameKeyEventAction :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcDownOrientationInputToGameKeyEventAction[X_JcDownOrientationInputToGameKeyEventAction_f_instance] = jt2;
+    return JNULL;
+}
+s_JcDownOrientationInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownOrientationInputToGameKeyEventAction {
+        jr_init_failed(jdesc_JcDownOrientationInputToGameKeyEventAction());
+        return JNULL;
+    }
     if !jci_JcDownOrientationInputToGameKeyEventAction {
         jci_JcDownOrientationInputToGameKeyEventAction = true;
-        jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcDownOrientationInputToGameKeyEventAction[X_JcDownOrientationInputToGameKeyEventAction_f_instance] = jt2;
+        jcb_JcDownOrientationInputToGameKeyEventAction();
+        if jxp {
+            jcf_JcDownOrientationInputToGameKeyEventAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

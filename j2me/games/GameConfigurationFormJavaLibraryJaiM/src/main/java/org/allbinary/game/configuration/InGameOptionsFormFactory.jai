@@ -12,6 +12,7 @@ jsd_JcInGameOptionsFormFactory :: () {
     jsv_JcInGameOptionsFormFactory[0] = JNULL;
 }
 jci_JcInGameOptionsFormFactory: bool;
+jcf_JcInGameOptionsFormFactory: bool;
 jdc_JcInGameOptionsFormFactory: *JDesc;
 jdesc_JcInGameOptionsFormFactory :: () -> *JDesc {
     if jdc_JcInGameOptionsFormFactory return jdc_JcInGameOptionsFormFactory;
@@ -45,15 +46,28 @@ jdisp_JcInGameOptionsFormFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInGameOptionsFormFactory_m_jclinit_0 :: () -> JV {
+jcb_JcInGameOptionsFormFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcInGameOptionsFormFactory[X_JcInGameOptionsFormFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcInGameOptionsFormFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInGameOptionsFormFactory {
+        jr_init_failed(jdesc_JcInGameOptionsFormFactory());
+        return JNULL;
+    }
     if !jci_JcInGameOptionsFormFactory {
         jci_JcInGameOptionsFormFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcInGameOptionsFormFactory[X_JcInGameOptionsFormFactory_f_instance] = jt2;
+        jcb_JcInGameOptionsFormFactory();
+        if jxp {
+            jcf_JcInGameOptionsFormFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

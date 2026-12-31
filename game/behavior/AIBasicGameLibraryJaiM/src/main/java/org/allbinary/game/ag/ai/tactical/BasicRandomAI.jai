@@ -12,6 +12,7 @@ jsv_JcBasicRandomAI: [1] JV;
 jsd_JcBasicRandomAI :: () {
 }
 jci_JcBasicRandomAI: bool;
+jcf_JcBasicRandomAI: bool;
 jdc_JcBasicRandomAI: *JDesc;
 jdesc_JcBasicRandomAI :: () -> *JDesc {
     if jdc_JcBasicRandomAI return jdc_JcBasicRandomAI;
@@ -43,12 +44,25 @@ jdisp_JcBasicRandomAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicRandomAI_m_jclinit_0 :: () -> JV {
+jcb_JcBasicRandomAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicRandomAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicRandomAI {
+        jr_init_failed(jdesc_JcBasicRandomAI());
+        return JNULL;
+    }
     if !jci_JcBasicRandomAI {
         jci_JcBasicRandomAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicRandomAI();
+        if jxp {
+            jcf_JcBasicRandomAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

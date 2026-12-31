@@ -9,6 +9,7 @@ jsd_JcImageArrayRotationAnimationPool :: () {
     jsv_JcImageArrayRotationAnimationPool[0] = JNULL;
 }
 jci_JcImageArrayRotationAnimationPool: bool;
+jcf_JcImageArrayRotationAnimationPool: bool;
 jdc_JcImageArrayRotationAnimationPool: *JDesc;
 jdesc_JcImageArrayRotationAnimationPool :: () -> *JDesc {
     if jdc_JcImageArrayRotationAnimationPool return jdc_JcImageArrayRotationAnimationPool;
@@ -35,17 +36,30 @@ jdisp_JcImageArrayRotationAnimationPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageArrayRotationAnimationPool_m_jclinit_0 :: () -> JV {
+jcb_JcImageArrayRotationAnimationPool :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcBasicArrayListResetablePool_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcImageArrayRotationAnimationCacheableInterfaceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jt2 = s_JcImageArrayRotationAnimationPool_m_jnew_1(jt1);
+    if jxp return JNULL;
+    jsv_JcImageArrayRotationAnimationPool[X_JcImageArrayRotationAnimationPool_f_IMAGE__ROTATION__ANIMATION__POOL] = jt2;
+    return JNULL;
+}
+s_JcImageArrayRotationAnimationPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageArrayRotationAnimationPool {
+        jr_init_failed(jdesc_JcImageArrayRotationAnimationPool());
+        return JNULL;
+    }
     if !jci_JcImageArrayRotationAnimationPool {
         jci_JcImageArrayRotationAnimationPool = true;
-        jt1 = s_JcBasicArrayListResetablePool_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcImageArrayRotationAnimationCacheableInterfaceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jt2 = s_JcImageArrayRotationAnimationPool_m_jnew_1(jt1);
-        if jxp return JNULL;
-        jsv_JcImageArrayRotationAnimationPool[X_JcImageArrayRotationAnimationPool_f_IMAGE__ROTATION__ANIMATION__POOL] = jt2;
+        jcb_JcImageArrayRotationAnimationPool();
+        if jxp {
+            jcf_JcImageArrayRotationAnimationPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -20,6 +20,7 @@ jsv_JcTransformInfoHttp: [1] JV;
 jsd_JcTransformInfoHttp :: () {
 }
 jci_JcTransformInfoHttp: bool;
+jcf_JcTransformInfoHttp: bool;
 jdc_JcTransformInfoHttp: *JDesc;
 jdesc_JcTransformInfoHttp :: () -> *JDesc {
     if jdc_JcTransformInfoHttp return jdc_JcTransformInfoHttp;
@@ -71,12 +72,25 @@ jdisp_JcTransformInfoHttp :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoHttp_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoHttp :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfo_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransformInfoHttp_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoHttp {
+        jr_init_failed(jdesc_JcTransformInfoHttp());
+        return JNULL;
+    }
     if !jci_JcTransformInfoHttp {
         jci_JcTransformInfoHttp = true;
-        jt1 = s_JcTransformInfo_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransformInfoHttp();
+        if jxp {
+            jcf_JcTransformInfoHttp = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

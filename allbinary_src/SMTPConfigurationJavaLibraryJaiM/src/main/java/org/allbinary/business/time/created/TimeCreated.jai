@@ -8,6 +8,7 @@ jsv_JcTimeCreated: [1] JV;
 jsd_JcTimeCreated :: () {
 }
 jci_JcTimeCreated: bool;
+jcf_JcTimeCreated: bool;
 jdc_JcTimeCreated: *JDesc;
 jdesc_JcTimeCreated :: () -> *JDesc {
     if jdc_JcTimeCreated return jdc_JcTimeCreated;
@@ -36,12 +37,25 @@ jdisp_JcTimeCreated :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTimeCreated_m_jclinit_0 :: () -> JV {
+jcb_JcTimeCreated :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTime_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTimeCreated_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeCreated {
+        jr_init_failed(jdesc_JcTimeCreated());
+        return JNULL;
+    }
     if !jci_JcTimeCreated {
         jci_JcTimeCreated = true;
-        jt1 = s_JcTime_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTimeCreated();
+        if jxp {
+            jcf_JcTimeCreated = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

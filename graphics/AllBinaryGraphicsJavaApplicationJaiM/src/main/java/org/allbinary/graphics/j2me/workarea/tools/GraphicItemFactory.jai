@@ -13,6 +13,7 @@ jsd_JcGraphicItemFactory :: () {
     jsv_JcGraphicItemFactory[0] = JNULL;
 }
 jci_JcGraphicItemFactory: bool;
+jcf_JcGraphicItemFactory: bool;
 jdc_JcGraphicItemFactory: *JDesc;
 jdesc_JcGraphicItemFactory :: () -> *JDesc {
     if jdc_JcGraphicItemFactory return jdc_JcGraphicItemFactory;
@@ -48,13 +49,26 @@ jdisp_JcGraphicItemFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGraphicItemFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGraphicItemFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGraphicItemFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGraphicItemFactory[X_JcGraphicItemFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGraphicItemFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGraphicItemFactory {
+        jr_init_failed(jdesc_JcGraphicItemFactory());
+        return JNULL;
+    }
     if !jci_JcGraphicItemFactory {
         jci_JcGraphicItemFactory = true;
-        jt1 = s_JcGraphicItemFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGraphicItemFactory[X_JcGraphicItemFactory_f_instance] = jt1;
+        jcb_JcGraphicItemFactory();
+        if jxp {
+            jcf_JcGraphicItemFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

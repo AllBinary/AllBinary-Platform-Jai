@@ -22,6 +22,7 @@ jsd_JcWaypointBase :: () {
     jsv_JcWaypointBase[0] = JNULL;
 }
 jci_JcWaypointBase: bool;
+jcf_JcWaypointBase: bool;
 jdc_JcWaypointBase: *JDesc;
 jdesc_JcWaypointBase :: () -> *JDesc {
     if jdc_JcWaypointBase return jdc_JcWaypointBase;
@@ -72,15 +73,28 @@ jdisp_JcWaypointBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypointBase_m_jclinit_0 :: () -> JV {
+jcb_JcWaypointBase :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNoSound_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = s_JcWaypointBase_m_jnew_1(jt1);
+    if jxp return JNULL;
+    jsv_JcWaypointBase[X_JcWaypointBase_f_NULL__WAYPOINT__BASE] = jt2;
+    return JNULL;
+}
+s_JcWaypointBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointBase {
+        jr_init_failed(jdesc_JcWaypointBase());
+        return JNULL;
+    }
     if !jci_JcWaypointBase {
         jci_JcWaypointBase = true;
-        jt1 = s_JcNoSound_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = s_JcWaypointBase_m_jnew_1(jt1);
-        if jxp return JNULL;
-        jsv_JcWaypointBase[X_JcWaypointBase_f_NULL__WAYPOINT__BASE] = jt2;
+        jcb_JcWaypointBase();
+        if jxp {
+            jcf_JcWaypointBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

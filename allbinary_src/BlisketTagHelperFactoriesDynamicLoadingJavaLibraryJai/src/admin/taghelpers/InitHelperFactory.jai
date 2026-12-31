@@ -11,6 +11,7 @@ jsd_JcInitHelperFactory :: () {
     jsv_JcInitHelperFactory[1] = JNULL;
 }
 jci_JcInitHelperFactory: bool;
+jcf_JcInitHelperFactory: bool;
 jdc_JcInitHelperFactory: *JDesc;
 jdesc_JcInitHelperFactory :: () -> *JDesc {
     if jdc_JcInitHelperFactory return jdc_JcInitHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcInitHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInitHelperFactory :: () -> JV {
+    jsv_JcInitHelperFactory[X_JcInitHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.InitHelper");
+    jsv_JcInitHelperFactory[X_JcInitHelperFactory_f_FACTORYNAME] = jr_s("InitHelperFactory");
+    return JNULL;
+}
 s_JcInitHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitHelperFactory {
+        jr_init_failed(jdesc_JcInitHelperFactory());
+        return JNULL;
+    }
     if !jci_JcInitHelperFactory {
         jci_JcInitHelperFactory = true;
-        jsv_JcInitHelperFactory[X_JcInitHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.InitHelper");
-        jsv_JcInitHelperFactory[X_JcInitHelperFactory_f_FACTORYNAME] = jr_s("InitHelperFactory");
+        jcb_JcInitHelperFactory();
+        if jxp {
+            jcf_JcInitHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -17,6 +17,7 @@ jsd_JcJavaHelpUtil :: () {
     jsv_JcJavaHelpUtil[0] = JNULL;
 }
 jci_JcJavaHelpUtil: bool;
+jcf_JcJavaHelpUtil: bool;
 jdc_JcJavaHelpUtil: *JDesc;
 jdesc_JcJavaHelpUtil :: () -> *JDesc {
     if jdc_JcJavaHelpUtil return jdc_JcJavaHelpUtil;
@@ -57,13 +58,26 @@ jdisp_JcJavaHelpUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcJavaHelpUtil_m_jclinit_0 :: () -> JV {
+jcb_JcJavaHelpUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJavaHelpUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcJavaHelpUtil[X_JcJavaHelpUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcJavaHelpUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcJavaHelpUtil {
+        jr_init_failed(jdesc_JcJavaHelpUtil());
+        return JNULL;
+    }
     if !jci_JcJavaHelpUtil {
         jci_JcJavaHelpUtil = true;
-        jt1 = s_JcJavaHelpUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcJavaHelpUtil[X_JcJavaHelpUtil_f_instance] = jt1;
+        jcb_JcJavaHelpUtil();
+        if jxp {
+            jcf_JcJavaHelpUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

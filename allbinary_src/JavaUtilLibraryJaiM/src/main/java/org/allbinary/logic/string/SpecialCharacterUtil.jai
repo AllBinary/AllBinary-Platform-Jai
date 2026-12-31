@@ -6,6 +6,7 @@ jsv_JcSpecialCharacterUtil: [1] JV;
 jsd_JcSpecialCharacterUtil :: () {
 }
 jci_JcSpecialCharacterUtil: bool;
+jcf_JcSpecialCharacterUtil: bool;
 jdc_JcSpecialCharacterUtil: *JDesc;
 jdesc_JcSpecialCharacterUtil :: () -> *JDesc {
     if jdc_JcSpecialCharacterUtil return jdc_JcSpecialCharacterUtil;
@@ -33,9 +34,22 @@ jdisp_JcSpecialCharacterUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSpecialCharacterUtil :: () -> JV {
+    return JNULL;
+}
 s_JcSpecialCharacterUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialCharacterUtil {
+        jr_init_failed(jdesc_JcSpecialCharacterUtil());
+        return JNULL;
+    }
     if !jci_JcSpecialCharacterUtil {
         jci_JcSpecialCharacterUtil = true;
+        jcb_JcSpecialCharacterUtil();
+        if jxp {
+            jcf_JcSpecialCharacterUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

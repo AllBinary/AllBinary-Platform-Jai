@@ -2,12 +2,15 @@
 
 //@class JcUserRoleB class
 //@sel Z_jinit__JcUserRoleB_2
-jsv_JcUserRoleB: [1] JV;
-X_JcUserRoleB_f_roleVector :: 0;
+jsv_JcUserRoleB: [2] JV;
+X_JcUserRoleB_f_CLASS__LOCK__OBJECT :: 0;
+X_JcUserRoleB_f_roleVector :: 1;
 jsd_JcUserRoleB :: () {
     jsv_JcUserRoleB[0] = JNULL;
+    jsv_JcUserRoleB[1] = JNULL;
 }
 jci_JcUserRoleB: bool;
+jcf_JcUserRoleB: bool;
 jdc_JcUserRoleB: *JDesc;
 jdesc_JcUserRoleB :: () -> *JDesc {
     if jdc_JcUserRoleB return jdc_JcUserRoleB;
@@ -32,15 +35,31 @@ jdisp_JcUserRoleB :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUserRoleB_m_jclinit_0 :: () -> JV {
+jcb_JcUserRoleB :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUserRole_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUserRoleB[X_JcUserRoleB_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcBasicArrayListD_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUserRoleB[X_JcUserRoleB_f_roleVector] = jt1;
+    return JNULL;
+}
+s_JcUserRoleB_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserRoleB {
+        jr_init_failed(jdesc_JcUserRoleB());
+        return JNULL;
+    }
     if !jci_JcUserRoleB {
         jci_JcUserRoleB = true;
-        jt1 = s_JcUserRole_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBasicArrayListD_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcUserRoleB[X_JcUserRoleB_f_roleVector] = jt1;
+        jcb_JcUserRoleB();
+        if jxp {
+            jcf_JcUserRoleB = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -78,6 +97,7 @@ s_JcUserRoleB_m_jm__getRole_1 :: (a1: JV) -> JV {
     jb1: bool;
     s_JcUserRoleB_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcUserRoleB[X_JcUserRoleB_f_CLASS__LOCK__OBJECT];
     jt1 = s_JcUserRoleFactory_m_jm__getInstance_0();
     if jxp return JNULL;
     jt1 = s_JcStringValidationUtil_m_jm__getInstance_0();

@@ -6,6 +6,7 @@ jsv_JcSpecialItemsTag: [1] JV;
 jsd_JcSpecialItemsTag :: () {
 }
 jci_JcSpecialItemsTag: bool;
+jcf_JcSpecialItemsTag: bool;
 jdc_JcSpecialItemsTag: *JDesc;
 jdesc_JcSpecialItemsTag :: () -> *JDesc {
     if jdc_JcSpecialItemsTag return jdc_JcSpecialItemsTag;
@@ -33,12 +34,25 @@ jdisp_JcSpecialItemsTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialItemsTag_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialItemsTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialItemsTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialItemsTag {
+        jr_init_failed(jdesc_JcSpecialItemsTag());
+        return JNULL;
+    }
     if !jci_JcSpecialItemsTag {
         jci_JcSpecialItemsTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpecialItemsTag();
+        if jxp {
+            jcf_JcSpecialItemsTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcCategoryModifierTreeInterface: [1] JV;
 jsd_JcCategoryModifierTreeInterface :: () {
 }
 jci_JcCategoryModifierTreeInterface: bool;
+jcf_JcCategoryModifierTreeInterface: bool;
 jdc_JcCategoryModifierTreeInterface: *JDesc;
 jdesc_JcCategoryModifierTreeInterface :: () -> *JDesc {
     if jdc_JcCategoryModifierTreeInterface return jdc_JcCategoryModifierTreeInterface;
@@ -33,9 +34,22 @@ jdisp_JcCategoryModifierTreeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryModifierTreeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCategoryModifierTreeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryModifierTreeInterface {
+        jr_init_failed(jdesc_JcCategoryModifierTreeInterface());
+        return JNULL;
+    }
     if !jci_JcCategoryModifierTreeInterface {
         jci_JcCategoryModifierTreeInterface = true;
+        jcb_JcCategoryModifierTreeInterface();
+        if jxp {
+            jcf_JcCategoryModifierTreeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

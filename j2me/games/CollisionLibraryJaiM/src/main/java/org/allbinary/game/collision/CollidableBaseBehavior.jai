@@ -20,6 +20,7 @@ jsv_JcCollidableBaseBehavior: [1] JV;
 jsd_JcCollidableBaseBehavior :: () {
 }
 jci_JcCollidableBaseBehavior: bool;
+jcf_JcCollidableBaseBehavior: bool;
 jdc_JcCollidableBaseBehavior: *JDesc;
 jdesc_JcCollidableBaseBehavior :: () -> *JDesc {
     if jdc_JcCollidableBaseBehavior return jdc_JcCollidableBaseBehavior;
@@ -69,9 +70,22 @@ jdisp_JcCollidableBaseBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCollidableBaseBehavior :: () -> JV {
+    return JNULL;
+}
 s_JcCollidableBaseBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableBaseBehavior {
+        jr_init_failed(jdesc_JcCollidableBaseBehavior());
+        return JNULL;
+    }
     if !jci_JcCollidableBaseBehavior {
         jci_JcCollidableBaseBehavior = true;
+        jcb_JcCollidableBaseBehavior();
+        if jxp {
+            jcf_JcCollidableBaseBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

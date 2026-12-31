@@ -16,6 +16,7 @@ jsv_JcCategoryLoader: [1] JV;
 jsd_JcCategoryLoader :: () {
 }
 jci_JcCategoryLoader: bool;
+jcf_JcCategoryLoader: bool;
 jdc_JcCategoryLoader: *JDesc;
 jdesc_JcCategoryLoader :: () -> *JDesc {
     if jdc_JcCategoryLoader return jdc_JcCategoryLoader;
@@ -60,12 +61,25 @@ jdisp_JcCategoryLoader :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCategoryLoader_m_jclinit_0 :: () -> JV {
+jcb_JcCategoryLoader :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCategoryModifierTree_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCategoryLoader_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryLoader {
+        jr_init_failed(jdesc_JcCategoryLoader());
+        return JNULL;
+    }
     if !jci_JcCategoryLoader {
         jci_JcCategoryLoader = true;
-        jt1 = s_JcCategoryModifierTree_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCategoryLoader();
+        if jxp {
+            jcf_JcCategoryLoader = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -122,6 +136,8 @@ i_JcCategoryLoader_m_jm__getDoc_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     jex1: JV;
     jex2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_send(v_l__categoryInterface, Z_jm__getProperties_0, JV.[]);
         if jxp break jty1;
@@ -248,6 +264,8 @@ i_JcCategoryLoader_m_jm__get____1_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_send(jthis, Z_jm__getDoc_1, JV.[v_l__categoryInterface]);
         if jxp break jty1;
@@ -310,6 +328,8 @@ i_JcCategoryLoader_m_jm__get____2_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = s_JcCategoryData_m_jm__getInstance_0();
         if jxp break jty1;
@@ -380,6 +400,8 @@ i_JcCategoryLoader_m_jm__getAll____1_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_send(jthis, Z_jm__getDoc_1, JV.[v_l__categoryInterface]);
         if jxp break jty1;
@@ -431,6 +453,8 @@ i_JcCategoryLoader_m_jm__getAll____2_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = s_JcCategoryData_m_jm__getInstance_0();
         if jxp break jty1;
@@ -498,6 +522,8 @@ i_JcCategoryLoader_m_jm__getAll_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jb1: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         if !jr_jeq(v_l__categoryNodeList, JNULL) {
             v_l__index = jI(0);
@@ -588,6 +614,8 @@ i_JcCategoryLoader_m_jm__addProperties_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jb1: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         if !jr_jeq(v_l__categoryNodeList, JNULL) {
             v_l__index = jI(0);

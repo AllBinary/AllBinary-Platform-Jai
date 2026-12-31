@@ -8,6 +8,7 @@ jsv_JcQueueInterface: [1] JV;
 jsd_JcQueueInterface :: () {
 }
 jci_JcQueueInterface: bool;
+jcf_JcQueueInterface: bool;
 jdc_JcQueueInterface: *JDesc;
 jdesc_JcQueueInterface :: () -> *JDesc {
     if jdc_JcQueueInterface return jdc_JcQueueInterface;
@@ -36,9 +37,22 @@ jdisp_JcQueueInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcQueueInterface :: () -> JV {
+    return JNULL;
+}
 s_JcQueueInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcQueueInterface {
+        jr_init_failed(jdesc_JcQueueInterface());
+        return JNULL;
+    }
     if !jci_JcQueueInterface {
         jci_JcQueueInterface = true;
+        jcb_JcQueueInterface();
+        if jxp {
+            jcf_JcQueueInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

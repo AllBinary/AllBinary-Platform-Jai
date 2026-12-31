@@ -11,6 +11,7 @@ jsd_JcHtmlMetaAttributeDataFactory :: () {
     jsv_JcHtmlMetaAttributeDataFactory[0] = JNULL;
 }
 jci_JcHtmlMetaAttributeDataFactory: bool;
+jcf_JcHtmlMetaAttributeDataFactory: bool;
 jdc_JcHtmlMetaAttributeDataFactory: *JDesc;
 jdesc_JcHtmlMetaAttributeDataFactory :: () -> *JDesc {
     if jdc_JcHtmlMetaAttributeDataFactory return jdc_JcHtmlMetaAttributeDataFactory;
@@ -41,13 +42,26 @@ jdisp_JcHtmlMetaAttributeDataFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlMetaAttributeDataFactory_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlMetaAttributeDataFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlMetaAttributeDataFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHtmlMetaAttributeDataFactory[X_JcHtmlMetaAttributeDataFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHtmlMetaAttributeDataFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlMetaAttributeDataFactory {
+        jr_init_failed(jdesc_JcHtmlMetaAttributeDataFactory());
+        return JNULL;
+    }
     if !jci_JcHtmlMetaAttributeDataFactory {
         jci_JcHtmlMetaAttributeDataFactory = true;
-        jt1 = s_JcHtmlMetaAttributeDataFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHtmlMetaAttributeDataFactory[X_JcHtmlMetaAttributeDataFactory_f_instance] = jt1;
+        jcb_JcHtmlMetaAttributeDataFactory();
+        if jxp {
+            jcf_JcHtmlMetaAttributeDataFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

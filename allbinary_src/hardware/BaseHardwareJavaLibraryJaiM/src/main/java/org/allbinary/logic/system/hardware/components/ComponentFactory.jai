@@ -21,6 +21,7 @@ jsd_JcComponentFactory :: () {
     jsv_JcComponentFactory[0] = JNULL;
 }
 jci_JcComponentFactory: bool;
+jcf_JcComponentFactory: bool;
 jdc_JcComponentFactory: *JDesc;
 jdesc_JcComponentFactory :: () -> *JDesc {
     if jdc_JcComponentFactory return jdc_JcComponentFactory;
@@ -61,13 +62,26 @@ jdisp_JcComponentFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcComponentFactory_m_jclinit_0 :: () -> JV {
+jcb_JcComponentFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcComponentFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcComponentFactory[X_JcComponentFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcComponentFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcComponentFactory {
+        jr_init_failed(jdesc_JcComponentFactory());
+        return JNULL;
+    }
     if !jci_JcComponentFactory {
         jci_JcComponentFactory = true;
-        jt1 = s_JcComponentFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcComponentFactory[X_JcComponentFactory_f_instance] = jt1;
+        jcb_JcComponentFactory();
+        if jxp {
+            jcf_JcComponentFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

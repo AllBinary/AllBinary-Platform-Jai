@@ -10,6 +10,7 @@ jsv_JcCapitalEvent: [1] JV;
 jsd_JcCapitalEvent :: () {
 }
 jci_JcCapitalEvent: bool;
+jcf_JcCapitalEvent: bool;
 jdc_JcCapitalEvent: *JDesc;
 jdesc_JcCapitalEvent :: () -> *JDesc {
     if jdc_JcCapitalEvent return jdc_JcCapitalEvent;
@@ -41,12 +42,25 @@ jdisp_JcCapitalEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCapitalEvent_m_jclinit_0 :: () -> JV {
+jcb_JcCapitalEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCapitalEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcCapitalEvent {
+        jr_init_failed(jdesc_JcCapitalEvent());
+        return JNULL;
+    }
     if !jci_JcCapitalEvent {
         jci_JcCapitalEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCapitalEvent();
+        if jxp {
+            jcf_JcCapitalEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

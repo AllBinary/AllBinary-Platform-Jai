@@ -12,6 +12,7 @@ jsv_JcGameTickTimeDelayHelper: [1] JV;
 jsd_JcGameTickTimeDelayHelper :: () {
 }
 jci_JcGameTickTimeDelayHelper: bool;
+jcf_JcGameTickTimeDelayHelper: bool;
 jdc_JcGameTickTimeDelayHelper: *JDesc;
 jdesc_JcGameTickTimeDelayHelper :: () -> *JDesc {
     if jdc_JcGameTickTimeDelayHelper return jdc_JcGameTickTimeDelayHelper;
@@ -45,9 +46,22 @@ jdisp_JcGameTickTimeDelayHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameTickTimeDelayHelper :: () -> JV {
+    return JNULL;
+}
 s_JcGameTickTimeDelayHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameTickTimeDelayHelper {
+        jr_init_failed(jdesc_JcGameTickTimeDelayHelper());
+        return JNULL;
+    }
     if !jci_JcGameTickTimeDelayHelper {
         jci_JcGameTickTimeDelayHelper = true;
+        jcb_JcGameTickTimeDelayHelper();
+        if jxp {
+            jcf_JcGameTickTimeDelayHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

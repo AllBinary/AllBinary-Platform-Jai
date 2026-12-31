@@ -14,6 +14,7 @@ jsv_JcHighScoresCanvasInputProcessor: [1] JV;
 jsd_JcHighScoresCanvasInputProcessor :: () {
 }
 jci_JcHighScoresCanvasInputProcessor: bool;
+jcf_JcHighScoresCanvasInputProcessor: bool;
 jdc_JcHighScoresCanvasInputProcessor: *JDesc;
 jdesc_JcHighScoresCanvasInputProcessor :: () -> *JDesc {
     if jdc_JcHighScoresCanvasInputProcessor return jdc_JcHighScoresCanvasInputProcessor;
@@ -53,12 +54,25 @@ jdisp_JcHighScoresCanvasInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHighScoresCanvasInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcHighScoresCanvasInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerGameInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHighScoresCanvasInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoresCanvasInputProcessor {
+        jr_init_failed(jdesc_JcHighScoresCanvasInputProcessor());
+        return JNULL;
+    }
     if !jci_JcHighScoresCanvasInputProcessor {
         jci_JcHighScoresCanvasInputProcessor = true;
-        jt1 = s_JcPlayerGameInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHighScoresCanvasInputProcessor();
+        if jxp {
+            jcf_JcHighScoresCanvasInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -103,6 +117,8 @@ i_JcHighScoresCanvasInputProcessor_m_jm__onPressGameKeyEvent_1 :: (jthis: JV, a1
         if jxp return JNULL;
         return jt1;
     }
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcPlayerGameInput(), Z_jm__onPressGameKeyEvent_1, JV.[v_l__gameKeyEvent]);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__update_0, JV.[]);
@@ -117,6 +133,8 @@ i_JcHighScoresCanvasInputProcessor_m_jm__onDownGameKeyEvent_1 :: (jthis: JV, a1:
         if jxp return JNULL;
         return jt1;
     }
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcPlayerGameInput(), Z_jm__onDownGameKeyEvent_1, JV.[v_l__gameKeyEvent]);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__update_0, JV.[]);
@@ -131,6 +149,8 @@ i_JcHighScoresCanvasInputProcessor_m_jm__onUpGameKeyEvent_1 :: (jthis: JV, a1: J
         if jxp return JNULL;
         return jt1;
     }
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcPlayerGameInput(), Z_jm__onUpGameKeyEvent_1, JV.[v_l__gameKeyEvent]);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__update_0, JV.[]);

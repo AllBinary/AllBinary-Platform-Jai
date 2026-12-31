@@ -8,6 +8,7 @@ jsd_JcAttackSound :: () {
     jsv_JcAttackSound[0] = JNULL;
 }
 jci_JcAttackSound: bool;
+jcf_JcAttackSound: bool;
 jdc_JcAttackSound: *JDesc;
 jdesc_JcAttackSound :: () -> *JDesc {
     if jdc_JcAttackSound return jdc_JcAttackSound;
@@ -35,15 +36,28 @@ jdisp_JcAttackSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAttackSound_m_jclinit_0 :: () -> JV {
+jcb_JcAttackSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcAttackSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAttackSound[X_JcAttackSound_f_soundInterface] = jt1;
+    return JNULL;
+}
+s_JcAttackSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcAttackSound {
+        jr_init_failed(jdesc_JcAttackSound());
+        return JNULL;
+    }
     if !jci_JcAttackSound {
         jci_JcAttackSound = true;
-        jt1 = s_JcCompositeSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcAttackSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAttackSound[X_JcAttackSound_f_soundInterface] = jt1;
+        jcb_JcAttackSound();
+        if jxp {
+            jcf_JcAttackSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

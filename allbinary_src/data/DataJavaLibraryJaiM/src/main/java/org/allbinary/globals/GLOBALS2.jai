@@ -136,6 +136,7 @@ jsd_JcGLOBALS2 :: () {
     jsv_JcGLOBALS2[64] = JNULL;
 }
 jci_JcGLOBALS2: bool;
+jcf_JcGLOBALS2: bool;
 jdc_JcGLOBALS2: *JDesc;
 jdesc_JcGLOBALS2 :: () -> *JDesc {
     if jdc_JcGLOBALS2 return jdc_JcGLOBALS2;
@@ -163,74 +164,87 @@ jdisp_JcGLOBALS2 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGLOBALS2 :: () -> JV {
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_GETCURRENTLOCATION] = jr_s("Get Current Location");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_GETCURRENTHOMELOCATION] = jr_s("Get Current Home Location");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_GENERATEALLSTORES] = jr_s("Generate All Stores");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_LICENSEAGREEMENT] = jr_s("License Agreement");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_CREATEDATABASES] = jr_s("Create Databases");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_VIEWNAME] = jr_s("VIEW_NAME");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_SETSHIPPINGTYPE] = jr_s("Set Shipping Type");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_VIEWSUMMARY] = jr_s("View Summary");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_SET] = jr_s("Set");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_SELECT] = jr_s("Select");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_SELECTNEW] = jr_s("Select New");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_SELECTEXISTING] = jr_s("Select Existing");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESS] = jr_s("Process");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINSUCCESS] = jr_s("Login Successful");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINFAILED] = jr_s("Login Failed");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_NONE] = jr_s("None");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_TOP] = jr_s("Top");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_LEFT] = jr_s("Left");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_RIGHT] = jr_s("Right");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_BACK] = jr_s("Back");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_BOTTOM] = jr_s("Bottom");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_FRONT] = jr_s("Front");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZE] = jr_s("Authorize");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEANDEVALBODY] = jr_s("Authorize AND EVAL BODY");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEANDEVALBODYONERROR] = jr_s("Authorize AND EVAL BODY On Error");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEORDEREVALBODYONERROR] = jr_s("Authorize Order Eval On Error");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEFORMEVALBODYONERROR] = jr_s("Authorize Form Eval On Error");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEORDERANDSKIPBODY] = jr_s("Authorize Order Skip");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEORDERANDEVALBODY] = jr_s("Authorize Order Eval");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_EDITPRICING] = jr_s("Edit Pricing");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_UPDATEPRICING] = jr_s("Update Pricing");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_SETPAYMENTMETHOD] = jr_s("Set Payment Method");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_BACKUP] = jr_s("Backup");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_RESTORE] = jr_s("Restore");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_SUMMARY] = jr_s("Summary");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_DESCRIPTION] = jr_s("Description");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_IMG] = jr_s("img");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_HREF] = jr_s("href");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_KEYWORD] = jr_s("keyword");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_TYPE] = jr_s("TYPE");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_DATA] = jr_s("DATA");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_NUM] = jr_s("NUM");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_PRICE] = jr_s("PRICE");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_REGISTER] = jr_s("Register");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_CHECKOUT] = jr_s("Checkout");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_ADMINCOMMAND] = jr_s("AdminCommand");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSBODYIFNOTAUTHENTICATED] = jr_s("Not Authenticated");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED] = jr_s("Authenticated");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSTRANSACTION] = jr_s("Process Transaction");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_NEWPASSWORD] = jr_s("New Password");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_CHANGEPASSWORD] = jr_s("Change Password");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_JDBCDRIVER] = jr_s("Jdbc Driver");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_WEBAPPPATH] = jr_s("Webapp Path");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_AMOUNTVALUE] = jr_s("Amount Value");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_GETORDERIDFROMSESSION] = jr_s("Get Order Id From Session");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_SETUPPAYMENTMETHODS] = jr_s("Setup Payment Methods");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_CANCELSTOREFRONT] = jr_s("Cancel Store Front");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_ADJUST] = jr_s("Adjust");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_ISASUBSET] = jr_s("Is a Subset");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_NOTASUBSET] = jr_s("Not a Subset");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_GENERATE] = jr_s("Generate");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_VIEW] = jr_s("View");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_EDIT] = jr_s("Edit");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_NEW] = jr_s("New");
+    jsv_JcGLOBALS2[X_JcGLOBALS2_f_SEARCH] = jr_s("Search");
+    return JNULL;
+}
 s_JcGLOBALS2_m_jclinit_0 :: () -> JV {
+    if jcf_JcGLOBALS2 {
+        jr_init_failed(jdesc_JcGLOBALS2());
+        return JNULL;
+    }
     if !jci_JcGLOBALS2 {
         jci_JcGLOBALS2 = true;
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_GETCURRENTLOCATION] = jr_s("Get Current Location");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_GETCURRENTHOMELOCATION] = jr_s("Get Current Home Location");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_GENERATEALLSTORES] = jr_s("Generate All Stores");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_LICENSEAGREEMENT] = jr_s("License Agreement");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_CREATEDATABASES] = jr_s("Create Databases");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_VIEWNAME] = jr_s("VIEW_NAME");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_SETSHIPPINGTYPE] = jr_s("Set Shipping Type");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_VIEWSUMMARY] = jr_s("View Summary");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_SET] = jr_s("Set");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_SELECT] = jr_s("Select");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_SELECTNEW] = jr_s("Select New");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_SELECTEXISTING] = jr_s("Select Existing");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESS] = jr_s("Process");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINSUCCESS] = jr_s("Login Successful");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINFAILED] = jr_s("Login Failed");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_NONE] = jr_s("None");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_TOP] = jr_s("Top");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_LEFT] = jr_s("Left");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_RIGHT] = jr_s("Right");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_BACK] = jr_s("Back");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_BOTTOM] = jr_s("Bottom");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_FRONT] = jr_s("Front");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZE] = jr_s("Authorize");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEANDEVALBODY] = jr_s("Authorize AND EVAL BODY");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEANDEVALBODYONERROR] = jr_s("Authorize AND EVAL BODY On Error");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEORDEREVALBODYONERROR] = jr_s("Authorize Order Eval On Error");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEFORMEVALBODYONERROR] = jr_s("Authorize Form Eval On Error");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEORDERANDSKIPBODY] = jr_s("Authorize Order Skip");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEORDERANDEVALBODY] = jr_s("Authorize Order Eval");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_EDITPRICING] = jr_s("Edit Pricing");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_UPDATEPRICING] = jr_s("Update Pricing");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_SETPAYMENTMETHOD] = jr_s("Set Payment Method");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_BACKUP] = jr_s("Backup");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_RESTORE] = jr_s("Restore");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_SUMMARY] = jr_s("Summary");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_DESCRIPTION] = jr_s("Description");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_IMG] = jr_s("img");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_HREF] = jr_s("href");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_KEYWORD] = jr_s("keyword");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_TYPE] = jr_s("TYPE");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_DATA] = jr_s("DATA");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_NUM] = jr_s("NUM");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_PRICE] = jr_s("PRICE");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_REGISTER] = jr_s("Register");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_CHECKOUT] = jr_s("Checkout");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_ADMINCOMMAND] = jr_s("AdminCommand");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSBODYIFNOTAUTHENTICATED] = jr_s("Not Authenticated");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED] = jr_s("Authenticated");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSTRANSACTION] = jr_s("Process Transaction");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_NEWPASSWORD] = jr_s("New Password");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_CHANGEPASSWORD] = jr_s("Change Password");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_JDBCDRIVER] = jr_s("Jdbc Driver");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_WEBAPPPATH] = jr_s("Webapp Path");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_AMOUNTVALUE] = jr_s("Amount Value");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_GETORDERIDFROMSESSION] = jr_s("Get Order Id From Session");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_SETUPPAYMENTMETHODS] = jr_s("Setup Payment Methods");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_CANCELSTOREFRONT] = jr_s("Cancel Store Front");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_ADJUST] = jr_s("Adjust");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_ISASUBSET] = jr_s("Is a Subset");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_NOTASUBSET] = jr_s("Not a Subset");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_GENERATE] = jr_s("Generate");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_VIEW] = jr_s("View");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_EDIT] = jr_s("Edit");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_NEW] = jr_s("New");
-        jsv_JcGLOBALS2[X_JcGLOBALS2_f_SEARCH] = jr_s("Search");
+        jcb_JcGLOBALS2();
+        if jxp {
+            jcf_JcGLOBALS2 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcLayerCoveringCellPositionsUtil :: () {
     jsv_JcLayerCoveringCellPositionsUtil[0] = JNULL;
 }
 jci_JcLayerCoveringCellPositionsUtil: bool;
+jcf_JcLayerCoveringCellPositionsUtil: bool;
 jdc_JcLayerCoveringCellPositionsUtil: *JDesc;
 jdesc_JcLayerCoveringCellPositionsUtil :: () -> *JDesc {
     if jdc_JcLayerCoveringCellPositionsUtil return jdc_JcLayerCoveringCellPositionsUtil;
@@ -43,13 +44,26 @@ jdisp_JcLayerCoveringCellPositionsUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerCoveringCellPositionsUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLayerCoveringCellPositionsUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerCoveringCellPositionsUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLayerCoveringCellPositionsUtil[X_JcLayerCoveringCellPositionsUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLayerCoveringCellPositionsUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerCoveringCellPositionsUtil {
+        jr_init_failed(jdesc_JcLayerCoveringCellPositionsUtil());
+        return JNULL;
+    }
     if !jci_JcLayerCoveringCellPositionsUtil {
         jci_JcLayerCoveringCellPositionsUtil = true;
-        jt1 = s_JcLayerCoveringCellPositionsUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLayerCoveringCellPositionsUtil[X_JcLayerCoveringCellPositionsUtil_f_instance] = jt1;
+        jcb_JcLayerCoveringCellPositionsUtil();
+        if jxp {
+            jcf_JcLayerCoveringCellPositionsUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

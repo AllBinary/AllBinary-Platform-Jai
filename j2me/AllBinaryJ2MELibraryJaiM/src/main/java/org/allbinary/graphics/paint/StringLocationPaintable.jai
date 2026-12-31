@@ -8,6 +8,7 @@ jsv_JcStringLocationPaintable: [1] JV;
 jsd_JcStringLocationPaintable :: () {
 }
 jci_JcStringLocationPaintable: bool;
+jcf_JcStringLocationPaintable: bool;
 jdc_JcStringLocationPaintable: *JDesc;
 jdesc_JcStringLocationPaintable :: () -> *JDesc {
     if jdc_JcStringLocationPaintable return jdc_JcStringLocationPaintable;
@@ -35,12 +36,25 @@ jdisp_JcStringLocationPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStringLocationPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcStringLocationPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLocationPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStringLocationPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcStringLocationPaintable {
+        jr_init_failed(jdesc_JcStringLocationPaintable());
+        return JNULL;
+    }
     if !jci_JcStringLocationPaintable {
         jci_JcStringLocationPaintable = true;
-        jt1 = s_JcLocationPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStringLocationPaintable();
+        if jxp {
+            jcf_JcStringLocationPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

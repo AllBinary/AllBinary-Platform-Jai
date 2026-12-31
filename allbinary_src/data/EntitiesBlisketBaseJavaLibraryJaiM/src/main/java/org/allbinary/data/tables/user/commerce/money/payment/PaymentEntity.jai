@@ -19,6 +19,7 @@ jsv_JcPaymentEntity: [1] JV;
 jsd_JcPaymentEntity :: () {
 }
 jci_JcPaymentEntity: bool;
+jcf_JcPaymentEntity: bool;
 jdc_JcPaymentEntity: *JDesc;
 jdesc_JcPaymentEntity :: () -> *JDesc {
     if jdc_JcPaymentEntity return jdc_JcPaymentEntity;
@@ -71,12 +72,25 @@ jdisp_JcPaymentEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentEntity_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentEntity {
+        jr_init_failed(jdesc_JcPaymentEntity());
+        return JNULL;
+    }
     if !jci_JcPaymentEntity {
         jci_JcPaymentEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentEntity();
+        if jxp {
+            jcf_JcPaymentEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

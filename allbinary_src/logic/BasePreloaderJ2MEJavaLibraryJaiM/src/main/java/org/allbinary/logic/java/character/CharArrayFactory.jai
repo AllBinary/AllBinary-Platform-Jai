@@ -10,6 +10,7 @@ jsd_JcCharArrayFactory :: () {
     jsv_JcCharArrayFactory[0] = JNULL;
 }
 jci_JcCharArrayFactory: bool;
+jcf_JcCharArrayFactory: bool;
 jdc_JcCharArrayFactory: *JDesc;
 jdesc_JcCharArrayFactory :: () -> *JDesc {
     if jdc_JcCharArrayFactory return jdc_JcCharArrayFactory;
@@ -40,13 +41,26 @@ jdisp_JcCharArrayFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCharArrayFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCharArrayFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCharArrayFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCharArrayFactory[X_JcCharArrayFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCharArrayFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCharArrayFactory {
+        jr_init_failed(jdesc_JcCharArrayFactory());
+        return JNULL;
+    }
     if !jci_JcCharArrayFactory {
         jci_JcCharArrayFactory = true;
-        jt1 = s_JcCharArrayFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCharArrayFactory[X_JcCharArrayFactory_f_instance] = jt1;
+        jcb_JcCharArrayFactory();
+        if jxp {
+            jcf_JcCharArrayFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

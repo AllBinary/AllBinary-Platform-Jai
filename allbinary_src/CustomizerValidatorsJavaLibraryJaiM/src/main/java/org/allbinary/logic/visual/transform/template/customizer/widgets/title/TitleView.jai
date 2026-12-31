@@ -18,6 +18,7 @@ jsd_JcTitleView :: () {
     jsv_JcTitleView[0] = JNULL;
 }
 jci_JcTitleView: bool;
+jcf_JcTitleView: bool;
 jdc_JcTitleView: *JDesc;
 jdesc_JcTitleView :: () -> *JDesc {
     if jdc_JcTitleView return jdc_JcTitleView;
@@ -63,10 +64,23 @@ jdisp_JcTitleView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTitleView :: () -> JV {
+    jsv_JcTitleView[X_JcTitleView_f_NAME] = jr_s("None");
+    return JNULL;
+}
 s_JcTitleView_m_jclinit_0 :: () -> JV {
+    if jcf_JcTitleView {
+        jr_init_failed(jdesc_JcTitleView());
+        return JNULL;
+    }
     if !jci_JcTitleView {
         jci_JcTitleView = true;
-        jsv_JcTitleView[X_JcTitleView_f_NAME] = jr_s("None");
+        jcb_JcTitleView();
+        if jxp {
+            jcf_JcTitleView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

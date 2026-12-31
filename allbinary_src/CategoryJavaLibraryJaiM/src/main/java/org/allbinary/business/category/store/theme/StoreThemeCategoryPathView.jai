@@ -7,6 +7,7 @@ jsv_JcStoreThemeCategoryPathView: [1] JV;
 jsd_JcStoreThemeCategoryPathView :: () {
 }
 jci_JcStoreThemeCategoryPathView: bool;
+jcf_JcStoreThemeCategoryPathView: bool;
 jdc_JcStoreThemeCategoryPathView: *JDesc;
 jdesc_JcStoreThemeCategoryPathView :: () -> *JDesc {
     if jdc_JcStoreThemeCategoryPathView return jdc_JcStoreThemeCategoryPathView;
@@ -34,12 +35,25 @@ jdisp_JcStoreThemeCategoryPathView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreThemeCategoryPathView_m_jclinit_0 :: () -> JV {
+jcb_JcStoreThemeCategoryPathView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCategoryView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreThemeCategoryPathView_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreThemeCategoryPathView {
+        jr_init_failed(jdesc_JcStoreThemeCategoryPathView());
+        return JNULL;
+    }
     if !jci_JcStoreThemeCategoryPathView {
         jci_JcStoreThemeCategoryPathView = true;
-        jt1 = s_JcCategoryView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreThemeCategoryPathView();
+        if jxp {
+            jcf_JcStoreThemeCategoryPathView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

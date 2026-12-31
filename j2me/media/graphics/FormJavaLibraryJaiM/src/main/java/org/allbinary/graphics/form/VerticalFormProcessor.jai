@@ -8,6 +8,7 @@ jsv_JcVerticalFormProcessor: [1] JV;
 jsd_JcVerticalFormProcessor :: () {
 }
 jci_JcVerticalFormProcessor: bool;
+jcf_JcVerticalFormProcessor: bool;
 jdc_JcVerticalFormProcessor: *JDesc;
 jdesc_JcVerticalFormProcessor :: () -> *JDesc {
     if jdc_JcVerticalFormProcessor return jdc_JcVerticalFormProcessor;
@@ -35,12 +36,25 @@ jdisp_JcVerticalFormProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVerticalFormProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcVerticalFormProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcVerticalFormProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcVerticalFormProcessor {
+        jr_init_failed(jdesc_JcVerticalFormProcessor());
+        return JNULL;
+    }
     if !jci_JcVerticalFormProcessor {
         jci_JcVerticalFormProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcVerticalFormProcessor();
+        if jxp {
+            jcf_JcVerticalFormProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

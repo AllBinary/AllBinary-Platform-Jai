@@ -9,6 +9,7 @@ jsd_JcAboutCommandProcessor :: () {
     jsv_JcAboutCommandProcessor[0] = JNULL;
 }
 jci_JcAboutCommandProcessor: bool;
+jcf_JcAboutCommandProcessor: bool;
 jdc_JcAboutCommandProcessor: *JDesc;
 jdesc_JcAboutCommandProcessor :: () -> *JDesc {
     if jdc_JcAboutCommandProcessor return jdc_JcAboutCommandProcessor;
@@ -38,13 +39,26 @@ jdisp_JcAboutCommandProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAboutCommandProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcAboutCommandProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAboutCommandProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAboutCommandProcessor[X_JcAboutCommandProcessor_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAboutCommandProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcAboutCommandProcessor {
+        jr_init_failed(jdesc_JcAboutCommandProcessor());
+        return JNULL;
+    }
     if !jci_JcAboutCommandProcessor {
         jci_JcAboutCommandProcessor = true;
-        jt1 = s_JcAboutCommandProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAboutCommandProcessor[X_JcAboutCommandProcessor_f_instance] = jt1;
+        jcb_JcAboutCommandProcessor();
+        if jxp {
+            jcf_JcAboutCommandProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -21,6 +21,7 @@ jsv_JcImageModifierUtil: [1] JV;
 jsd_JcImageModifierUtil :: () {
 }
 jci_JcImageModifierUtil: bool;
+jcf_JcImageModifierUtil: bool;
 jdc_JcImageModifierUtil: *JDesc;
 jdesc_JcImageModifierUtil :: () -> *JDesc {
     if jdc_JcImageModifierUtil return jdc_JcImageModifierUtil;
@@ -73,9 +74,22 @@ jdisp_JcImageModifierUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageModifierUtil :: () -> JV {
+    return JNULL;
+}
 s_JcImageModifierUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageModifierUtil {
+        jr_init_failed(jdesc_JcImageModifierUtil());
+        return JNULL;
+    }
     if !jci_JcImageModifierUtil {
         jci_JcImageModifierUtil = true;
+        jcb_JcImageModifierUtil();
+        if jxp {
+            jcf_JcImageModifierUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -441,6 +455,7 @@ jsv_JcImageModifierUtil__ImageCopyCallback: [1] JV;
 jsd_JcImageModifierUtil__ImageCopyCallback :: () {
 }
 jci_JcImageModifierUtil__ImageCopyCallback: bool;
+jcf_JcImageModifierUtil__ImageCopyCallback: bool;
 jdc_JcImageModifierUtil__ImageCopyCallback: *JDesc;
 jdesc_JcImageModifierUtil__ImageCopyCallback :: () -> *JDesc {
     if jdc_JcImageModifierUtil__ImageCopyCallback return jdc_JcImageModifierUtil__ImageCopyCallback;
@@ -475,9 +490,22 @@ jdisp_JcImageModifierUtil__ImageCopyCallback :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageModifierUtil__ImageCopyCallback :: () -> JV {
+    return JNULL;
+}
 s_JcImageModifierUtil__ImageCopyCallback_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageModifierUtil__ImageCopyCallback {
+        jr_init_failed(jdesc_JcImageModifierUtil__ImageCopyCallback());
+        return JNULL;
+    }
     if !jci_JcImageModifierUtil__ImageCopyCallback {
         jci_JcImageModifierUtil__ImageCopyCallback = true;
+        jcb_JcImageModifierUtil__ImageCopyCallback();
+        if jxp {
+            jcf_JcImageModifierUtil__ImageCopyCallback = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

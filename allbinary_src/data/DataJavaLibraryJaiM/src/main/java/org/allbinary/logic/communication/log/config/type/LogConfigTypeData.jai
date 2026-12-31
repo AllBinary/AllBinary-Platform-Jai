@@ -10,6 +10,7 @@ jsd_JcLogConfigTypeData :: () {
     jsv_JcLogConfigTypeData[0] = JNULL;
 }
 jci_JcLogConfigTypeData: bool;
+jcf_JcLogConfigTypeData: bool;
 jdc_JcLogConfigTypeData: *JDesc;
 jdesc_JcLogConfigTypeData :: () -> *JDesc {
     if jdc_JcLogConfigTypeData return jdc_JcLogConfigTypeData;
@@ -39,13 +40,26 @@ jdisp_JcLogConfigTypeData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogConfigTypeData_m_jclinit_0 :: () -> JV {
+jcb_JcLogConfigTypeData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLogConfigTypeData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLogConfigTypeData[X_JcLogConfigTypeData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLogConfigTypeData_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogConfigTypeData {
+        jr_init_failed(jdesc_JcLogConfigTypeData());
+        return JNULL;
+    }
     if !jci_JcLogConfigTypeData {
         jci_JcLogConfigTypeData = true;
-        jt1 = s_JcLogConfigTypeData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLogConfigTypeData[X_JcLogConfigTypeData_f_instance] = jt1;
+        jcb_JcLogConfigTypeData();
+        if jxp {
+            jcf_JcLogConfigTypeData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

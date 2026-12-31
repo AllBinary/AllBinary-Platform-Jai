@@ -6,6 +6,7 @@ jsv_JcSelectRTSLayerVisitor: [1] JV;
 jsd_JcSelectRTSLayerVisitor :: () {
 }
 jci_JcSelectRTSLayerVisitor: bool;
+jcf_JcSelectRTSLayerVisitor: bool;
 jdc_JcSelectRTSLayerVisitor: *JDesc;
 jdesc_JcSelectRTSLayerVisitor :: () -> *JDesc {
     if jdc_JcSelectRTSLayerVisitor return jdc_JcSelectRTSLayerVisitor;
@@ -33,12 +34,25 @@ jdisp_JcSelectRTSLayerVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSelectRTSLayerVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcSelectRTSLayerVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSelectRTSLayerVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSelectRTSLayerVisitor {
+        jr_init_failed(jdesc_JcSelectRTSLayerVisitor());
+        return JNULL;
+    }
     if !jci_JcSelectRTSLayerVisitor {
         jci_JcSelectRTSLayerVisitor = true;
-        jt1 = s_JcVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSelectRTSLayerVisitor();
+        if jxp {
+            jcf_JcSelectRTSLayerVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

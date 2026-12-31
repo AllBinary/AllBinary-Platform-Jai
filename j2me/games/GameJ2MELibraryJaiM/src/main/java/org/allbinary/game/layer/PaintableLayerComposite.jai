@@ -9,6 +9,7 @@ jsv_JcPaintableLayerComposite: [1] JV;
 jsd_JcPaintableLayerComposite :: () {
 }
 jci_JcPaintableLayerComposite: bool;
+jcf_JcPaintableLayerComposite: bool;
 jdc_JcPaintableLayerComposite: *JDesc;
 jdesc_JcPaintableLayerComposite :: () -> *JDesc {
     if jdc_JcPaintableLayerComposite return jdc_JcPaintableLayerComposite;
@@ -38,12 +39,25 @@ jdisp_JcPaintableLayerComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaintableLayerComposite_m_jclinit_0 :: () -> JV {
+jcb_JcPaintableLayerComposite :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaintableLayerComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaintableLayerComposite {
+        jr_init_failed(jdesc_JcPaintableLayerComposite());
+        return JNULL;
+    }
     if !jci_JcPaintableLayerComposite {
         jci_JcPaintableLayerComposite = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaintableLayerComposite();
+        if jxp {
+            jcf_JcPaintableLayerComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

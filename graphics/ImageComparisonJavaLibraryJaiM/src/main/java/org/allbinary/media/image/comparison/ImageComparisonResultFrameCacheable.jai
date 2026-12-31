@@ -14,6 +14,7 @@ jsv_JcImageComparisonResultFrameCacheable: [1] JV;
 jsd_JcImageComparisonResultFrameCacheable :: () {
 }
 jci_JcImageComparisonResultFrameCacheable: bool;
+jcf_JcImageComparisonResultFrameCacheable: bool;
 jdc_JcImageComparisonResultFrameCacheable: *JDesc;
 jdesc_JcImageComparisonResultFrameCacheable :: () -> *JDesc {
     if jdc_JcImageComparisonResultFrameCacheable return jdc_JcImageComparisonResultFrameCacheable;
@@ -53,9 +54,22 @@ jdisp_JcImageComparisonResultFrameCacheable :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageComparisonResultFrameCacheable :: () -> JV {
+    return JNULL;
+}
 s_JcImageComparisonResultFrameCacheable_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageComparisonResultFrameCacheable {
+        jr_init_failed(jdesc_JcImageComparisonResultFrameCacheable());
+        return JNULL;
+    }
     if !jci_JcImageComparisonResultFrameCacheable {
         jci_JcImageComparisonResultFrameCacheable = true;
+        jcb_JcImageComparisonResultFrameCacheable();
+        if jxp {
+            jcf_JcImageComparisonResultFrameCacheable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

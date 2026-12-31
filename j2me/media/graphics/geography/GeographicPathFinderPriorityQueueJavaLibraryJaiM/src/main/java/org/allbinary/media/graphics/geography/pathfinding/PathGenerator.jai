@@ -14,6 +14,7 @@ jsd_JcPathGenerator :: () {
     jsv_JcPathGenerator[0] = JNULL;
 }
 jci_JcPathGenerator: bool;
+jcf_JcPathGenerator: bool;
 jdc_JcPathGenerator: *JDesc;
 jdesc_JcPathGenerator :: () -> *JDesc {
     if jdc_JcPathGenerator return jdc_JcPathGenerator;
@@ -54,13 +55,26 @@ jdisp_JcPathGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPathGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcPathGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPathGenerator_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPathGenerator[X_JcPathGenerator_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcPathGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathGenerator {
+        jr_init_failed(jdesc_JcPathGenerator());
+        return JNULL;
+    }
     if !jci_JcPathGenerator {
         jci_JcPathGenerator = true;
-        jt1 = s_JcPathGenerator_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPathGenerator[X_JcPathGenerator_f_SINGLETON] = jt1;
+        jcb_JcPathGenerator();
+        if jxp {
+            jcf_JcPathGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

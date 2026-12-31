@@ -9,6 +9,7 @@ jsd_JcThreedResources :: () {
     jsv_JcThreedResources[0] = JNULL;
 }
 jci_JcThreedResources: bool;
+jcf_JcThreedResources: bool;
 jdc_JcThreedResources: *JDesc;
 jdesc_JcThreedResources :: () -> *JDesc {
     if jdc_JcThreedResources return jdc_JcThreedResources;
@@ -38,13 +39,26 @@ jdisp_JcThreedResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcThreedResources_m_jclinit_0 :: () -> JV {
+jcb_JcThreedResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcThreedResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcThreedResources[X_JcThreedResources_f_threedResources] = jt1;
+    return JNULL;
+}
+s_JcThreedResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcThreedResources {
+        jr_init_failed(jdesc_JcThreedResources());
+        return JNULL;
+    }
     if !jci_JcThreedResources {
         jci_JcThreedResources = true;
-        jt1 = s_JcThreedResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcThreedResources[X_JcThreedResources_f_threedResources] = jt1;
+        jcb_JcThreedResources();
+        if jxp {
+            jcf_JcThreedResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcRaceTracksPathPrinter: [1] JV;
 jsd_JcRaceTracksPathPrinter :: () {
 }
 jci_JcRaceTracksPathPrinter: bool;
+jcf_JcRaceTracksPathPrinter: bool;
 jdc_JcRaceTracksPathPrinter: *JDesc;
 jdesc_JcRaceTracksPathPrinter :: () -> *JDesc {
     if jdc_JcRaceTracksPathPrinter return jdc_JcRaceTracksPathPrinter;
@@ -39,9 +40,22 @@ jdisp_JcRaceTracksPathPrinter :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRaceTracksPathPrinter :: () -> JV {
+    return JNULL;
+}
 s_JcRaceTracksPathPrinter_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTracksPathPrinter {
+        jr_init_failed(jdesc_JcRaceTracksPathPrinter());
+        return JNULL;
+    }
     if !jci_JcRaceTracksPathPrinter {
         jci_JcRaceTracksPathPrinter = true;
+        jcb_JcRaceTracksPathPrinter();
+        if jxp {
+            jcf_JcRaceTracksPathPrinter = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

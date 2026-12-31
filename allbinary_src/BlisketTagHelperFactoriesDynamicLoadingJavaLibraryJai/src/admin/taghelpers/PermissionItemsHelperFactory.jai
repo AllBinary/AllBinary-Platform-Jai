@@ -11,6 +11,7 @@ jsd_JcPermissionItemsHelperFactory :: () {
     jsv_JcPermissionItemsHelperFactory[1] = JNULL;
 }
 jci_JcPermissionItemsHelperFactory: bool;
+jcf_JcPermissionItemsHelperFactory: bool;
 jdc_JcPermissionItemsHelperFactory: *JDesc;
 jdesc_JcPermissionItemsHelperFactory :: () -> *JDesc {
     if jdc_JcPermissionItemsHelperFactory return jdc_JcPermissionItemsHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcPermissionItemsHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPermissionItemsHelperFactory :: () -> JV {
+    jsv_JcPermissionItemsHelperFactory[X_JcPermissionItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.PermissionItemsHelper");
+    jsv_JcPermissionItemsHelperFactory[X_JcPermissionItemsHelperFactory_f_FACTORYNAME] = jr_s("PermissionItemsHelperFactory");
+    return JNULL;
+}
 s_JcPermissionItemsHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPermissionItemsHelperFactory {
+        jr_init_failed(jdesc_JcPermissionItemsHelperFactory());
+        return JNULL;
+    }
     if !jci_JcPermissionItemsHelperFactory {
         jci_JcPermissionItemsHelperFactory = true;
-        jsv_JcPermissionItemsHelperFactory[X_JcPermissionItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.PermissionItemsHelper");
-        jsv_JcPermissionItemsHelperFactory[X_JcPermissionItemsHelperFactory_f_FACTORYNAME] = jr_s("PermissionItemsHelperFactory");
+        jcb_JcPermissionItemsHelperFactory();
+        if jxp {
+            jcf_JcPermissionItemsHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcLongUtil: [1] JV;
 jsd_JcLongUtil :: () {
 }
 jci_JcLongUtil: bool;
+jcf_JcLongUtil: bool;
 jdc_JcLongUtil: *JDesc;
 jdesc_JcLongUtil :: () -> *JDesc {
     if jdc_JcLongUtil return jdc_JcLongUtil;
@@ -33,9 +34,22 @@ jdisp_JcLongUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLongUtil :: () -> JV {
+    return JNULL;
+}
 s_JcLongUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLongUtil {
+        jr_init_failed(jdesc_JcLongUtil());
+        return JNULL;
+    }
     if !jci_JcLongUtil {
         jci_JcLongUtil = true;
+        jcb_JcLongUtil();
+        if jxp {
+            jcf_JcLongUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

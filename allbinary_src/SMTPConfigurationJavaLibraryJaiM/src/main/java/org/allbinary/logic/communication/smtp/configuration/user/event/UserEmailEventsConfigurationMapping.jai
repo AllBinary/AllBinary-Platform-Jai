@@ -10,6 +10,7 @@ jsv_JcUserEmailEventsConfigurationMapping: [1] JV;
 jsd_JcUserEmailEventsConfigurationMapping :: () {
 }
 jci_JcUserEmailEventsConfigurationMapping: bool;
+jcf_JcUserEmailEventsConfigurationMapping: bool;
 jdc_JcUserEmailEventsConfigurationMapping: *JDesc;
 jdesc_JcUserEmailEventsConfigurationMapping :: () -> *JDesc {
     if jdc_JcUserEmailEventsConfigurationMapping return jdc_JcUserEmailEventsConfigurationMapping;
@@ -42,9 +43,22 @@ jdisp_JcUserEmailEventsConfigurationMapping :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserEmailEventsConfigurationMapping :: () -> JV {
+    return JNULL;
+}
 s_JcUserEmailEventsConfigurationMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserEmailEventsConfigurationMapping {
+        jr_init_failed(jdesc_JcUserEmailEventsConfigurationMapping());
+        return JNULL;
+    }
     if !jci_JcUserEmailEventsConfigurationMapping {
         jci_JcUserEmailEventsConfigurationMapping = true;
+        jcb_JcUserEmailEventsConfigurationMapping();
+        if jxp {
+            jcf_JcUserEmailEventsConfigurationMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

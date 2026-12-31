@@ -34,6 +34,7 @@ jsv_JcAdvancedPlayerOwnedRTSLayers: [1] JV;
 jsd_JcAdvancedPlayerOwnedRTSLayers :: () {
 }
 jci_JcAdvancedPlayerOwnedRTSLayers: bool;
+jcf_JcAdvancedPlayerOwnedRTSLayers: bool;
 jdc_JcAdvancedPlayerOwnedRTSLayers: *JDesc;
 jdesc_JcAdvancedPlayerOwnedRTSLayers :: () -> *JDesc {
     if jdc_JcAdvancedPlayerOwnedRTSLayers return jdc_JcAdvancedPlayerOwnedRTSLayers;
@@ -109,12 +110,25 @@ jdisp_JcAdvancedPlayerOwnedRTSLayers :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdvancedPlayerOwnedRTSLayers_m_jclinit_0 :: () -> JV {
+jcb_JcAdvancedPlayerOwnedRTSLayers :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerOwnedRTSLayers_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdvancedPlayerOwnedRTSLayers_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvancedPlayerOwnedRTSLayers {
+        jr_init_failed(jdesc_JcAdvancedPlayerOwnedRTSLayers());
+        return JNULL;
+    }
     if !jci_JcAdvancedPlayerOwnedRTSLayers {
         jci_JcAdvancedPlayerOwnedRTSLayers = true;
-        jt1 = s_JcPlayerOwnedRTSLayers_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdvancedPlayerOwnedRTSLayers();
+        if jxp {
+            jcf_JcAdvancedPlayerOwnedRTSLayers = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

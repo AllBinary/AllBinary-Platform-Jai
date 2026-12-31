@@ -6,6 +6,7 @@ jsv_JcInputAutomationTypeDefaultComboBoxModelFactory: [1] JV;
 jsd_JcInputAutomationTypeDefaultComboBoxModelFactory :: () {
 }
 jci_JcInputAutomationTypeDefaultComboBoxModelFactory: bool;
+jcf_JcInputAutomationTypeDefaultComboBoxModelFactory: bool;
 jdc_JcInputAutomationTypeDefaultComboBoxModelFactory: *JDesc;
 jdesc_JcInputAutomationTypeDefaultComboBoxModelFactory :: () -> *JDesc {
     if jdc_JcInputAutomationTypeDefaultComboBoxModelFactory return jdc_JcInputAutomationTypeDefaultComboBoxModelFactory;
@@ -33,9 +34,22 @@ jdisp_JcInputAutomationTypeDefaultComboBoxModelFactory :: (s: s32, jthis: JV, a:
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationTypeDefaultComboBoxModelFactory :: () -> JV {
+    return JNULL;
+}
 s_JcInputAutomationTypeDefaultComboBoxModelFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationTypeDefaultComboBoxModelFactory {
+        jr_init_failed(jdesc_JcInputAutomationTypeDefaultComboBoxModelFactory());
+        return JNULL;
+    }
     if !jci_JcInputAutomationTypeDefaultComboBoxModelFactory {
         jci_JcInputAutomationTypeDefaultComboBoxModelFactory = true;
+        jcb_JcInputAutomationTypeDefaultComboBoxModelFactory();
+        if jxp {
+            jcf_JcInputAutomationTypeDefaultComboBoxModelFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

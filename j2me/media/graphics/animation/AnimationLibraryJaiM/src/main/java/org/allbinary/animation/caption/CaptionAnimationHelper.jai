@@ -14,6 +14,7 @@ jsv_JcCaptionAnimationHelper: [1] JV;
 jsd_JcCaptionAnimationHelper :: () {
 }
 jci_JcCaptionAnimationHelper: bool;
+jcf_JcCaptionAnimationHelper: bool;
 jdc_JcCaptionAnimationHelper: *JDesc;
 jdesc_JcCaptionAnimationHelper :: () -> *JDesc {
     if jdc_JcCaptionAnimationHelper return jdc_JcCaptionAnimationHelper;
@@ -50,12 +51,25 @@ jdisp_JcCaptionAnimationHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCaptionAnimationHelper_m_jclinit_0 :: () -> JV {
+jcb_JcCaptionAnimationHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCaptionAnimationHelperBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCaptionAnimationHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcCaptionAnimationHelper {
+        jr_init_failed(jdesc_JcCaptionAnimationHelper());
+        return JNULL;
+    }
     if !jci_JcCaptionAnimationHelper {
         jci_JcCaptionAnimationHelper = true;
-        jt1 = s_JcCaptionAnimationHelperBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCaptionAnimationHelper();
+        if jxp {
+            jcf_JcCaptionAnimationHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

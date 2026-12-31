@@ -11,6 +11,7 @@ jsv_JcHighScoresHelper: [1] JV;
 jsd_JcHighScoresHelper :: () {
 }
 jci_JcHighScoresHelper: bool;
+jcf_JcHighScoresHelper: bool;
 jdc_JcHighScoresHelper: *JDesc;
 jdesc_JcHighScoresHelper :: () -> *JDesc {
     if jdc_JcHighScoresHelper return jdc_JcHighScoresHelper;
@@ -46,12 +47,25 @@ jdisp_JcHighScoresHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHighScoresHelper_m_jclinit_0 :: () -> JV {
+jcb_JcHighScoresHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHighScoresHelperBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHighScoresHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoresHelper {
+        jr_init_failed(jdesc_JcHighScoresHelper());
+        return JNULL;
+    }
     if !jci_JcHighScoresHelper {
         jci_JcHighScoresHelper = true;
-        jt1 = s_JcHighScoresHelperBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHighScoresHelper();
+        if jxp {
+            jcf_JcHighScoresHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

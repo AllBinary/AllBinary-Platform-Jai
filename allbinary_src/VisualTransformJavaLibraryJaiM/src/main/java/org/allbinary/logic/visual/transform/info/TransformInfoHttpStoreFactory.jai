@@ -9,6 +9,7 @@ jsd_JcTransformInfoHttpStoreFactory :: () {
     jsv_JcTransformInfoHttpStoreFactory[0] = JNULL;
 }
 jci_JcTransformInfoHttpStoreFactory: bool;
+jcf_JcTransformInfoHttpStoreFactory: bool;
 jdc_JcTransformInfoHttpStoreFactory: *JDesc;
 jdesc_JcTransformInfoHttpStoreFactory :: () -> *JDesc {
     if jdc_JcTransformInfoHttpStoreFactory return jdc_JcTransformInfoHttpStoreFactory;
@@ -39,13 +40,26 @@ jdisp_JcTransformInfoHttpStoreFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoHttpStoreFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoHttpStoreFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoHttpStoreFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTransformInfoHttpStoreFactory[X_JcTransformInfoHttpStoreFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTransformInfoHttpStoreFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoHttpStoreFactory {
+        jr_init_failed(jdesc_JcTransformInfoHttpStoreFactory());
+        return JNULL;
+    }
     if !jci_JcTransformInfoHttpStoreFactory {
         jci_JcTransformInfoHttpStoreFactory = true;
-        jt1 = s_JcTransformInfoHttpStoreFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTransformInfoHttpStoreFactory[X_JcTransformInfoHttpStoreFactory_f_instance] = jt1;
+        jcb_JcTransformInfoHttpStoreFactory();
+        if jxp {
+            jcf_JcTransformInfoHttpStoreFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

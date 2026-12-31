@@ -34,6 +34,7 @@ jsv_JcCanvasImageJPanel: [1] JV;
 jsd_JcCanvasImageJPanel :: () {
 }
 jci_JcCanvasImageJPanel: bool;
+jcf_JcCanvasImageJPanel: bool;
 jdc_JcCanvasImageJPanel: *JDesc;
 jdesc_JcCanvasImageJPanel :: () -> *JDesc {
     if jdc_JcCanvasImageJPanel return jdc_JcCanvasImageJPanel;
@@ -96,12 +97,25 @@ jdisp_JcCanvasImageJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCanvasImageJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcCanvasImageJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCanvasImageJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcCanvasImageJPanel {
+        jr_init_failed(jdesc_JcCanvasImageJPanel());
+        return JNULL;
+    }
     if !jci_JcCanvasImageJPanel {
         jci_JcCanvasImageJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCanvasImageJPanel();
+        if jxp {
+            jcf_JcCanvasImageJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

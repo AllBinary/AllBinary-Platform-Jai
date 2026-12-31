@@ -21,6 +21,7 @@ jsv_JcGeographicMapCellPathHistoryInfo: [1] JV;
 jsd_JcGeographicMapCellPathHistoryInfo :: () {
 }
 jci_JcGeographicMapCellPathHistoryInfo: bool;
+jcf_JcGeographicMapCellPathHistoryInfo: bool;
 jdc_JcGeographicMapCellPathHistoryInfo: *JDesc;
 jdesc_JcGeographicMapCellPathHistoryInfo :: () -> *JDesc {
     if jdc_JcGeographicMapCellPathHistoryInfo return jdc_JcGeographicMapCellPathHistoryInfo;
@@ -73,9 +74,22 @@ jdisp_JcGeographicMapCellPathHistoryInfo :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGeographicMapCellPathHistoryInfo :: () -> JV {
+    return JNULL;
+}
 s_JcGeographicMapCellPathHistoryInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapCellPathHistoryInfo {
+        jr_init_failed(jdesc_JcGeographicMapCellPathHistoryInfo());
+        return JNULL;
+    }
     if !jci_JcGeographicMapCellPathHistoryInfo {
         jci_JcGeographicMapCellPathHistoryInfo = true;
+        jcb_JcGeographicMapCellPathHistoryInfo();
+        if jxp {
+            jcf_JcGeographicMapCellPathHistoryInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

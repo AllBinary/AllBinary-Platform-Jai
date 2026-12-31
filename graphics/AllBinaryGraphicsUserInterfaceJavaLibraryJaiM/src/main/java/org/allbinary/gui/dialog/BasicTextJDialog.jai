@@ -14,6 +14,7 @@ jsv_JcBasicTextJDialog: [1] JV;
 jsd_JcBasicTextJDialog :: () {
 }
 jci_JcBasicTextJDialog: bool;
+jcf_JcBasicTextJDialog: bool;
 jdc_JcBasicTextJDialog: *JDesc;
 jdesc_JcBasicTextJDialog :: () -> *JDesc {
     if jdc_JcBasicTextJDialog return jdc_JcBasicTextJDialog;
@@ -51,12 +52,25 @@ jdisp_JcBasicTextJDialog :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicTextJDialog_m_jclinit_0 :: () -> JV {
+jcb_JcBasicTextJDialog :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJDialog_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicTextJDialog_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTextJDialog {
+        jr_init_failed(jdesc_JcBasicTextJDialog());
+        return JNULL;
+    }
     if !jci_JcBasicTextJDialog {
         jci_JcBasicTextJDialog = true;
-        jt1 = s_JcJDialog_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicTextJDialog();
+        if jxp {
+            jcf_JcBasicTextJDialog = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

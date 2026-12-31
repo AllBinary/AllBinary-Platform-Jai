@@ -6,6 +6,7 @@ jsv_JcHtmlCheckBoxInput: [1] JV;
 jsd_JcHtmlCheckBoxInput :: () {
 }
 jci_JcHtmlCheckBoxInput: bool;
+jcf_JcHtmlCheckBoxInput: bool;
 jdc_JcHtmlCheckBoxInput: *JDesc;
 jdesc_JcHtmlCheckBoxInput :: () -> *JDesc {
     if jdc_JcHtmlCheckBoxInput return jdc_JcHtmlCheckBoxInput;
@@ -33,9 +34,22 @@ jdisp_JcHtmlCheckBoxInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHtmlCheckBoxInput :: () -> JV {
+    return JNULL;
+}
 s_JcHtmlCheckBoxInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlCheckBoxInput {
+        jr_init_failed(jdesc_JcHtmlCheckBoxInput());
+        return JNULL;
+    }
     if !jci_JcHtmlCheckBoxInput {
         jci_JcHtmlCheckBoxInput = true;
+        jcb_JcHtmlCheckBoxInput();
+        if jxp {
+            jcf_JcHtmlCheckBoxInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

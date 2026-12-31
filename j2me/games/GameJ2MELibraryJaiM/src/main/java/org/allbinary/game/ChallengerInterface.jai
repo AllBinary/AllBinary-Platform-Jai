@@ -6,6 +6,7 @@ jsv_JcChallengerInterface: [1] JV;
 jsd_JcChallengerInterface :: () {
 }
 jci_JcChallengerInterface: bool;
+jcf_JcChallengerInterface: bool;
 jdc_JcChallengerInterface: *JDesc;
 jdesc_JcChallengerInterface :: () -> *JDesc {
     if jdc_JcChallengerInterface return jdc_JcChallengerInterface;
@@ -30,9 +31,22 @@ jdisp_JcChallengerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcChallengerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcChallengerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcChallengerInterface {
+        jr_init_failed(jdesc_JcChallengerInterface());
+        return JNULL;
+    }
     if !jci_JcChallengerInterface {
         jci_JcChallengerInterface = true;
+        jcb_JcChallengerInterface();
+        if jxp {
+            jcf_JcChallengerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

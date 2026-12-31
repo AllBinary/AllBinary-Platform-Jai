@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAbSqlTableUtil_0
 //@sel Z_jm__backupTable_1
 //@sel Z_jm__restoreTable_2
+//@fld Q_f__lockObject
 //@fld Q_f__TABLE__LABEL
 //@fld Q_f__stringUtil
 //@fld Q_f__commonStrings
@@ -15,12 +16,14 @@ jsd_JcAbSqlTableUtil :: () {
     jsv_JcAbSqlTableUtil[0] = JNULL;
 }
 jci_JcAbSqlTableUtil: bool;
+jcf_JcAbSqlTableUtil: bool;
 jdc_JcAbSqlTableUtil: *JDesc;
 jdesc_JcAbSqlTableUtil :: () -> *JDesc {
     if jdc_JcAbSqlTableUtil return jdc_JcAbSqlTableUtil;
     d := jr_desc_new("JcAbSqlTableUtil", "org.allbinary.logic.communication.sql", "class", jhas_JcAbSqlTableUtil, jdisp_JcAbSqlTableUtil, jnewi_JcAbSqlTableUtil);
     jdc_JcAbSqlTableUtil = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__TABLE__LABEL, JNULL);
     jr_add_slot(d, Q_f__stringUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
@@ -51,13 +54,26 @@ jdisp_JcAbSqlTableUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbSqlTableUtil_m_jclinit_0 :: () -> JV {
+jcb_JcAbSqlTableUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlTableUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbSqlTableUtil[X_JcAbSqlTableUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAbSqlTableUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbSqlTableUtil {
+        jr_init_failed(jdesc_JcAbSqlTableUtil());
+        return JNULL;
+    }
     if !jci_JcAbSqlTableUtil {
         jci_JcAbSqlTableUtil = true;
-        jt1 = s_JcAbSqlTableUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbSqlTableUtil[X_JcAbSqlTableUtil_f_instance] = jt1;
+        jcb_JcAbSqlTableUtil();
+        if jxp {
+            jcf_JcAbSqlTableUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -75,6 +91,10 @@ s_JcAbSqlTableUtil_m_jnew_0 :: () -> JV {
 i_JcAbSqlTableUtil_m_jinit__JcAbSqlTableUtil_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__TABLE__LABEL, jr_s("Table: "));
     if jxp return JNULL;
@@ -107,6 +127,8 @@ i_JcAbSqlTableUtil_m_jm__backupTable_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__abSqlTable: JV = a1;
     v_l__tableName: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(v_l__abSqlTable, Z_jm__getTableName_0, JV.[]);
     if jxp return JNULL;
     v_l__tableName = jt1;
@@ -132,6 +154,8 @@ i_JcAbSqlTableUtil_m_jm__restoreTable_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__tableName: JV;
     v_l__stringBuffer: JV;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(v_l__abSqlTable, Z_jm__getTableName_0, JV.[]);
     if jxp return JNULL;
     v_l__tableName = jt1;

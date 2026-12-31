@@ -10,6 +10,7 @@ jsd_JcInventoryEntityFactory :: () {
     jsv_JcInventoryEntityFactory[0] = JNULL;
 }
 jci_JcInventoryEntityFactory: bool;
+jcf_JcInventoryEntityFactory: bool;
 jdc_JcInventoryEntityFactory: *JDesc;
 jdesc_JcInventoryEntityFactory :: () -> *JDesc {
     if jdc_JcInventoryEntityFactory return jdc_JcInventoryEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcInventoryEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventoryEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcInventoryEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInventoryEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInventoryEntityFactory[X_JcInventoryEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcInventoryEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryEntityFactory {
+        jr_init_failed(jdesc_JcInventoryEntityFactory());
+        return JNULL;
+    }
     if !jci_JcInventoryEntityFactory {
         jci_JcInventoryEntityFactory = true;
-        jt1 = s_JcInventoryEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInventoryEntityFactory[X_JcInventoryEntityFactory_f_instance] = jt1;
+        jcb_JcInventoryEntityFactory();
+        if jxp {
+            jcf_JcInventoryEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

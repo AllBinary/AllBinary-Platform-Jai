@@ -44,6 +44,7 @@ jsd_JcNullVehicleLayer :: () {
     jsv_JcNullVehicleLayer[0] = JNULL;
 }
 jci_JcNullVehicleLayer: bool;
+jcf_JcNullVehicleLayer: bool;
 jdc_JcNullVehicleLayer: *JDesc;
 jdesc_JcNullVehicleLayer :: () -> *JDesc {
     if jdc_JcNullVehicleLayer return jdc_JcNullVehicleLayer;
@@ -144,13 +145,26 @@ jdisp_JcNullVehicleLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullVehicleLayer_m_jclinit_0 :: () -> JV {
+jcb_JcNullVehicleLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullVehicleLayer_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullVehicleLayer[X_JcNullVehicleLayer_f_NULL__VEHICLE__LAYER] = jt1;
+    return JNULL;
+}
+s_JcNullVehicleLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullVehicleLayer {
+        jr_init_failed(jdesc_JcNullVehicleLayer());
+        return JNULL;
+    }
     if !jci_JcNullVehicleLayer {
         jci_JcNullVehicleLayer = true;
-        jt1 = s_JcNullVehicleLayer_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullVehicleLayer[X_JcNullVehicleLayer_f_NULL__VEHICLE__LAYER] = jt1;
+        jcb_JcNullVehicleLayer();
+        if jxp {
+            jcf_JcNullVehicleLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

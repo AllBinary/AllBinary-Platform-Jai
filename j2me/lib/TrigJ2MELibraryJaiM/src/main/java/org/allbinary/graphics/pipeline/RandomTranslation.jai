@@ -6,6 +6,7 @@ jsv_JcRandomTranslation: [1] JV;
 jsd_JcRandomTranslation :: () {
 }
 jci_JcRandomTranslation: bool;
+jcf_JcRandomTranslation: bool;
 jdc_JcRandomTranslation: *JDesc;
 jdesc_JcRandomTranslation :: () -> *JDesc {
     if jdc_JcRandomTranslation return jdc_JcRandomTranslation;
@@ -33,9 +34,22 @@ jdisp_JcRandomTranslation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRandomTranslation :: () -> JV {
+    return JNULL;
+}
 s_JcRandomTranslation_m_jclinit_0 :: () -> JV {
+    if jcf_JcRandomTranslation {
+        jr_init_failed(jdesc_JcRandomTranslation());
+        return JNULL;
+    }
     if !jci_JcRandomTranslation {
         jci_JcRandomTranslation = true;
+        jcb_JcRandomTranslation();
+        if jxp {
+            jcf_JcRandomTranslation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

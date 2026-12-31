@@ -21,6 +21,7 @@ jsv_JcLevelHudWidget: [1] JV;
 jsd_JcLevelHudWidget :: () {
 }
 jci_JcLevelHudWidget: bool;
+jcf_JcLevelHudWidget: bool;
 jdc_JcLevelHudWidget: *JDesc;
 jdesc_JcLevelHudWidget :: () -> *JDesc {
     if jdc_JcLevelHudWidget return jdc_JcLevelHudWidget;
@@ -69,12 +70,25 @@ jdisp_JcLevelHudWidget :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLevelHudWidget_m_jclinit_0 :: () -> JV {
+jcb_JcLevelHudWidget :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLevelHudWidget_m_jclinit_0 :: () -> JV {
+    if jcf_JcLevelHudWidget {
+        jr_init_failed(jdesc_JcLevelHudWidget());
+        return JNULL;
+    }
     if !jci_JcLevelHudWidget {
         jci_JcLevelHudWidget = true;
-        jt1 = s_JcBasicHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLevelHudWidget();
+        if jxp {
+            jcf_JcLevelHudWidget = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -152,12 +166,6 @@ i_JcLevelHudWidget_m_jm__updateMeasurement_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_send(v_l__graphics, Z_jm__getFont_0, JV.[]);
     if jxp return JNULL;
     v_l__font = jt1;
-    jt1 = jr_send(v_l__font, Z_jm__getSize_0, JV.[]);
-    if jxp return JNULL;
-    jt2 = jr_op_mul_i(jt1, jI(4));
-    if jxp return JNULL;
-    jr_setf(jthis, Q_f__updateMaxWidth, jt2);
-    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__levelString);
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__levelString);
@@ -171,6 +179,20 @@ i_JcLevelHudWidget_m_jm__updateMeasurement_1 :: (jthis: JV, a1: JV) -> JV {
     jt6 = jr_op_add_i(jt4, jt5);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__offset, jt6);
+    if jxp return JNULL;
+    jt1 = jr_send(v_l__font, Z_jm__getSize_0, JV.[]);
+    if jxp return JNULL;
+    jt2 = jr_op_mul_i(jt1, jI(4));
+    if jxp return JNULL;
+    jt3 = jr_getf(jthis, Q_f__offset);
+    if jxp return JNULL;
+    jt4 = s_JcMyFontProcessor_m_jm__defaultStringWidth_2(v_l__font, jI(2));
+    if jxp return JNULL;
+    jt5 = jr_op_add_i(jt3, jt4);
+    if jxp return JNULL;
+    jt6 = jr_rt_math__max_2(jt2, jt5);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__updateMaxWidth, jt6);
     if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcBasicHud(), Z_jm__updateMeasurement_1, JV.[v_l__graphics]);
     if jxp return JNULL;

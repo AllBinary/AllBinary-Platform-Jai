@@ -8,6 +8,7 @@ jsv_JcCanvasTreeLabel: [1] JV;
 jsd_JcCanvasTreeLabel :: () {
 }
 jci_JcCanvasTreeLabel: bool;
+jcf_JcCanvasTreeLabel: bool;
 jdc_JcCanvasTreeLabel: *JDesc;
 jdesc_JcCanvasTreeLabel :: () -> *JDesc {
     if jdc_JcCanvasTreeLabel return jdc_JcCanvasTreeLabel;
@@ -35,9 +36,22 @@ jdisp_JcCanvasTreeLabel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCanvasTreeLabel :: () -> JV {
+    return JNULL;
+}
 s_JcCanvasTreeLabel_m_jclinit_0 :: () -> JV {
+    if jcf_JcCanvasTreeLabel {
+        jr_init_failed(jdesc_JcCanvasTreeLabel());
+        return JNULL;
+    }
     if !jci_JcCanvasTreeLabel {
         jci_JcCanvasTreeLabel = true;
+        jcb_JcCanvasTreeLabel();
+        if jxp {
+            jcf_JcCanvasTreeLabel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

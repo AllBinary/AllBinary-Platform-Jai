@@ -28,6 +28,7 @@ jsv_JcStartIntermissionPaintable: [1] JV;
 jsd_JcStartIntermissionPaintable :: () {
 }
 jci_JcStartIntermissionPaintable: bool;
+jcf_JcStartIntermissionPaintable: bool;
 jdc_JcStartIntermissionPaintable: *JDesc;
 jdesc_JcStartIntermissionPaintable :: () -> *JDesc {
     if jdc_JcStartIntermissionPaintable return jdc_JcStartIntermissionPaintable;
@@ -80,12 +81,25 @@ jdisp_JcStartIntermissionPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStartIntermissionPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcStartIntermissionPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStartIntermissionPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcStartIntermissionPaintable {
+        jr_init_failed(jdesc_JcStartIntermissionPaintable());
+        return JNULL;
+    }
     if !jci_JcStartIntermissionPaintable {
         jci_JcStartIntermissionPaintable = true;
-        jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStartIntermissionPaintable();
+        if jxp {
+            jcf_JcStartIntermissionPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

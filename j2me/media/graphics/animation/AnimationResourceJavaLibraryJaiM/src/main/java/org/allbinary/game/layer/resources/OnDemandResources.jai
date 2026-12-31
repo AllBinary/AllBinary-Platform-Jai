@@ -12,6 +12,7 @@ jsd_JcOnDemandResources :: () {
     jsv_JcOnDemandResources[0] = JNULL;
 }
 jci_JcOnDemandResources: bool;
+jcf_JcOnDemandResources: bool;
 jdc_JcOnDemandResources: *JDesc;
 jdesc_JcOnDemandResources :: () -> *JDesc {
     if jdc_JcOnDemandResources return jdc_JcOnDemandResources;
@@ -46,13 +47,26 @@ jdisp_JcOnDemandResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOnDemandResources_m_jclinit_0 :: () -> JV {
+jcb_JcOnDemandResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOnDemandResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOnDemandResources[X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES] = jt1;
+    return JNULL;
+}
+s_JcOnDemandResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcOnDemandResources {
+        jr_init_failed(jdesc_JcOnDemandResources());
+        return JNULL;
+    }
     if !jci_JcOnDemandResources {
         jci_JcOnDemandResources = true;
-        jt1 = s_JcOnDemandResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOnDemandResources[X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES] = jt1;
+        jcb_JcOnDemandResources();
+        if jxp {
+            jcf_JcOnDemandResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

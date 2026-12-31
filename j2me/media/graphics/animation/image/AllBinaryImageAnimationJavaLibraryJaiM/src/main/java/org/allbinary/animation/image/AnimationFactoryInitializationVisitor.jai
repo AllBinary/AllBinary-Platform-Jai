@@ -14,6 +14,7 @@ jsv_JcAnimationFactoryInitializationVisitor: [1] JV;
 jsd_JcAnimationFactoryInitializationVisitor :: () {
 }
 jci_JcAnimationFactoryInitializationVisitor: bool;
+jcf_JcAnimationFactoryInitializationVisitor: bool;
 jdc_JcAnimationFactoryInitializationVisitor: *JDesc;
 jdesc_JcAnimationFactoryInitializationVisitor :: () -> *JDesc {
     if jdc_JcAnimationFactoryInitializationVisitor return jdc_JcAnimationFactoryInitializationVisitor;
@@ -51,9 +52,22 @@ jdisp_JcAnimationFactoryInitializationVisitor :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAnimationFactoryInitializationVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcAnimationFactoryInitializationVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnimationFactoryInitializationVisitor {
+        jr_init_failed(jdesc_JcAnimationFactoryInitializationVisitor());
+        return JNULL;
+    }
     if !jci_JcAnimationFactoryInitializationVisitor {
         jci_JcAnimationFactoryInitializationVisitor = true;
+        jcb_JcAnimationFactoryInitializationVisitor();
+        if jxp {
+            jcf_JcAnimationFactoryInitializationVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

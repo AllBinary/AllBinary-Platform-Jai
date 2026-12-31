@@ -10,6 +10,7 @@ jsd_JcImageCreationUtil :: () {
     jsv_JcImageCreationUtil[0] = JNULL;
 }
 jci_JcImageCreationUtil: bool;
+jcf_JcImageCreationUtil: bool;
 jdc_JcImageCreationUtil: *JDesc;
 jdesc_JcImageCreationUtil :: () -> *JDesc {
     if jdc_JcImageCreationUtil return jdc_JcImageCreationUtil;
@@ -41,13 +42,26 @@ jdisp_JcImageCreationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageCreationUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImageCreationUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageCreationUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageCreationUtil[X_JcImageCreationUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImageCreationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCreationUtil {
+        jr_init_failed(jdesc_JcImageCreationUtil());
+        return JNULL;
+    }
     if !jci_JcImageCreationUtil {
         jci_JcImageCreationUtil = true;
-        jt1 = s_JcImageCreationUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageCreationUtil[X_JcImageCreationUtil_f_instance] = jt1;
+        jcb_JcImageCreationUtil();
+        if jxp {
+            jcf_JcImageCreationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsd_JcMyFormUtil :: () {
     jsv_JcMyFormUtil[0] = JNULL;
 }
 jci_JcMyFormUtil: bool;
+jcf_JcMyFormUtil: bool;
 jdc_JcMyFormUtil: *JDesc;
 jdesc_JcMyFormUtil :: () -> *JDesc {
     if jdc_JcMyFormUtil return jdc_JcMyFormUtil;
@@ -47,13 +48,26 @@ jdisp_JcMyFormUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMyFormUtil_m_jclinit_0 :: () -> JV {
+jcb_JcMyFormUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMyFormUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMyFormUtil[X_JcMyFormUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMyFormUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyFormUtil {
+        jr_init_failed(jdesc_JcMyFormUtil());
+        return JNULL;
+    }
     if !jci_JcMyFormUtil {
         jci_JcMyFormUtil = true;
-        jt1 = s_JcMyFormUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMyFormUtil[X_JcMyFormUtil_f_instance] = jt1;
+        jcb_JcMyFormUtil();
+        if jxp {
+            jcf_JcMyFormUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -125,12 +139,20 @@ i_JcMyFormUtil_m_jm__updateMeasurement_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__isJOGL_0, JV.[]);
     if jxp return JNULL;
-    if (jr_tb(jt2) && jr_tb(v_l__isOpenGL)) {
-        jt3 = jI(2);
-    } else {
-        jt3 = jI(3);
+    jb1 = (jr_tb(jt2) && jr_tb(v_l__isOpenGL));
+    if !jb1 {
+        jt3 = s_JcMyFontProcessor_m_jm__getInstance_0();
+        if jxp return JNULL;
+        jt4 = jr_send(jt3, Z_jm__isFontLoaded_0, JV.[]);
+        if jxp return JNULL;
+        jb1 = jr_tb(jt4);
     }
-    v_l__TOTAL__CHAR__WIDTH = jt3;
+    if jb1 {
+        jt5 = jI(2);
+    } else {
+        jt5 = jI(3);
+    }
+    v_l__TOTAL__CHAR__WIDTH = jt5;
     jt1 = s_JcMyFontProcessor_m_jm__defaultStringWidth_2(v_l__font, v_l__TOTAL__CHAR__WIDTH);
     if jxp return JNULL;
     v_l__width = jt1;

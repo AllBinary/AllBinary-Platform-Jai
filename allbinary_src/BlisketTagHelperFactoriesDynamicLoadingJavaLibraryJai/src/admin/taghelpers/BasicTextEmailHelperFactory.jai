@@ -11,6 +11,7 @@ jsd_JcBasicTextEmailHelperFactory :: () {
     jsv_JcBasicTextEmailHelperFactory[1] = JNULL;
 }
 jci_JcBasicTextEmailHelperFactory: bool;
+jcf_JcBasicTextEmailHelperFactory: bool;
 jdc_JcBasicTextEmailHelperFactory: *JDesc;
 jdesc_JcBasicTextEmailHelperFactory :: () -> *JDesc {
     if jdc_JcBasicTextEmailHelperFactory return jdc_JcBasicTextEmailHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcBasicTextEmailHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicTextEmailHelperFactory :: () -> JV {
+    jsv_JcBasicTextEmailHelperFactory[X_JcBasicTextEmailHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasicTextEmailHelper");
+    jsv_JcBasicTextEmailHelperFactory[X_JcBasicTextEmailHelperFactory_f_FACTORYNAME] = jr_s("BasicTextEmailHelperFactory");
+    return JNULL;
+}
 s_JcBasicTextEmailHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTextEmailHelperFactory {
+        jr_init_failed(jdesc_JcBasicTextEmailHelperFactory());
+        return JNULL;
+    }
     if !jci_JcBasicTextEmailHelperFactory {
         jci_JcBasicTextEmailHelperFactory = true;
-        jsv_JcBasicTextEmailHelperFactory[X_JcBasicTextEmailHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasicTextEmailHelper");
-        jsv_JcBasicTextEmailHelperFactory[X_JcBasicTextEmailHelperFactory_f_FACTORYNAME] = jr_s("BasicTextEmailHelperFactory");
+        jcb_JcBasicTextEmailHelperFactory();
+        if jxp {
+            jcf_JcBasicTextEmailHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

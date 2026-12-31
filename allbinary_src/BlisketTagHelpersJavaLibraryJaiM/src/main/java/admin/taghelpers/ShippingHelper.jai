@@ -15,6 +15,7 @@ jsv_JcShippingHelper: [1] JV;
 jsd_JcShippingHelper :: () {
 }
 jci_JcShippingHelper: bool;
+jcf_JcShippingHelper: bool;
 jdc_JcShippingHelper: *JDesc;
 jdesc_JcShippingHelper :: () -> *JDesc {
     if jdc_JcShippingHelper return jdc_JcShippingHelper;
@@ -50,12 +51,25 @@ jdisp_JcShippingHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShippingHelper_m_jclinit_0 :: () -> JV {
+jcb_JcShippingHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelper_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcShippingHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingHelper {
+        jr_init_failed(jdesc_JcShippingHelper());
+        return JNULL;
+    }
     if !jci_JcShippingHelper {
         jci_JcShippingHelper = true;
-        jt1 = s_JcTagHelper_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcShippingHelper();
+        if jxp {
+            jcf_JcShippingHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcGenericProfilesData :: () {
     jsv_JcGenericProfilesData[0] = JNULL;
 }
 jci_JcGenericProfilesData: bool;
+jcf_JcGenericProfilesData: bool;
 jdc_JcGenericProfilesData: *JDesc;
 jdesc_JcGenericProfilesData :: () -> *JDesc {
     if jdc_JcGenericProfilesData return jdc_JcGenericProfilesData;
@@ -35,10 +36,23 @@ jdisp_JcGenericProfilesData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericProfilesData :: () -> JV {
+    jsv_JcGenericProfilesData[X_JcGenericProfilesData_f_NAME] = jr_s("GENERIC_PROFILES_NAME");
+    return JNULL;
+}
 s_JcGenericProfilesData_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfilesData {
+        jr_init_failed(jdesc_JcGenericProfilesData());
+        return JNULL;
+    }
     if !jci_JcGenericProfilesData {
         jci_JcGenericProfilesData = true;
-        jsv_JcGenericProfilesData[X_JcGenericProfilesData_f_NAME] = jr_s("GENERIC_PROFILES_NAME");
+        jcb_JcGenericProfilesData();
+        if jxp {
+            jcf_JcGenericProfilesData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

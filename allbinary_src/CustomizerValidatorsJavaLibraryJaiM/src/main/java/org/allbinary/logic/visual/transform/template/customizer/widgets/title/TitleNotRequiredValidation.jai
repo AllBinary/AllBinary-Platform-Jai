@@ -14,6 +14,7 @@ jsv_JcTitleNotRequiredValidation: [1] JV;
 jsd_JcTitleNotRequiredValidation :: () {
 }
 jci_JcTitleNotRequiredValidation: bool;
+jcf_JcTitleNotRequiredValidation: bool;
 jdc_JcTitleNotRequiredValidation: *JDesc;
 jdesc_JcTitleNotRequiredValidation :: () -> *JDesc {
     if jdc_JcTitleNotRequiredValidation return jdc_JcTitleNotRequiredValidation;
@@ -57,12 +58,25 @@ jdisp_JcTitleNotRequiredValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTitleNotRequiredValidation_m_jclinit_0 :: () -> JV {
+jcb_JcTitleNotRequiredValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTitleView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTitleNotRequiredValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcTitleNotRequiredValidation {
+        jr_init_failed(jdesc_JcTitleNotRequiredValidation());
+        return JNULL;
+    }
     if !jci_JcTitleNotRequiredValidation {
         jci_JcTitleNotRequiredValidation = true;
-        jt1 = s_JcTitleView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTitleNotRequiredValidation();
+        if jxp {
+            jcf_JcTitleNotRequiredValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

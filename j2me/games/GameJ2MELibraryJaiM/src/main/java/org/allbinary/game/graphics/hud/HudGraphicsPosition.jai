@@ -14,6 +14,7 @@ jsd_JcHudGraphicsPosition :: () {
     jsv_JcHudGraphicsPosition[0] = JNULL;
 }
 jci_JcHudGraphicsPosition: bool;
+jcf_JcHudGraphicsPosition: bool;
 jdc_JcHudGraphicsPosition: *JDesc;
 jdesc_JcHudGraphicsPosition :: () -> *JDesc {
     if jdc_JcHudGraphicsPosition return jdc_JcHudGraphicsPosition;
@@ -48,17 +49,30 @@ jdisp_JcHudGraphicsPosition :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHudGraphicsPosition_m_jclinit_0 :: () -> JV {
+jcb_JcHudGraphicsPosition :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcPointFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__ZERO__ZERO);
+    if jxp return JNULL;
+    jt3 = s_JcHudGraphicsPosition_m_jnew_2(jt2, jI(9));
+    if jxp return JNULL;
+    jsv_JcHudGraphicsPosition[X_JcHudGraphicsPosition_f_NULL__HUD__GRAPHICS__POSITION] = jt3;
+    return JNULL;
+}
+s_JcHudGraphicsPosition_m_jclinit_0 :: () -> JV {
+    if jcf_JcHudGraphicsPosition {
+        jr_init_failed(jdesc_JcHudGraphicsPosition());
+        return JNULL;
+    }
     if !jci_JcHudGraphicsPosition {
         jci_JcHudGraphicsPosition = true;
-        jt1 = s_JcPointFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__ZERO__ZERO);
-        if jxp return JNULL;
-        jt3 = s_JcHudGraphicsPosition_m_jnew_2(jt2, jI(9));
-        if jxp return JNULL;
-        jsv_JcHudGraphicsPosition[X_JcHudGraphicsPosition_f_NULL__HUD__GRAPHICS__POSITION] = jt3;
+        jcb_JcHudGraphicsPosition();
+        if jxp {
+            jcf_JcHudGraphicsPosition = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

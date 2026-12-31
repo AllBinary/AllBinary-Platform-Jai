@@ -7,6 +7,7 @@ jsv_JcSensorAction: [1] JV;
 jsd_JcSensorAction :: () {
 }
 jci_JcSensorAction: bool;
+jcf_JcSensorAction: bool;
 jdc_JcSensorAction: *JDesc;
 jdesc_JcSensorAction :: () -> *JDesc {
     if jdc_JcSensorAction return jdc_JcSensorAction;
@@ -32,9 +33,22 @@ jdisp_JcSensorAction :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSensorAction :: () -> JV {
+    return JNULL;
+}
 s_JcSensorAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcSensorAction {
+        jr_init_failed(jdesc_JcSensorAction());
+        return JNULL;
+    }
     if !jci_JcSensorAction {
         jci_JcSensorAction = true;
+        jcb_JcSensorAction();
+        if jxp {
+            jcf_JcSensorAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

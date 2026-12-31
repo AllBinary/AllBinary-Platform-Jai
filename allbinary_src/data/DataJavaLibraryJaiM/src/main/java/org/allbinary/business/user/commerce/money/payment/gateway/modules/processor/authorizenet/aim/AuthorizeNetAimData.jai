@@ -22,6 +22,7 @@ jsd_JcAuthorizeNetAimData :: () {
     jsv_JcAuthorizeNetAimData[7] = JNULL;
 }
 jci_JcAuthorizeNetAimData: bool;
+jcf_JcAuthorizeNetAimData: bool;
 jdc_JcAuthorizeNetAimData: *JDesc;
 jdesc_JcAuthorizeNetAimData :: () -> *JDesc {
     if jdc_JcAuthorizeNetAimData return jdc_JcAuthorizeNetAimData;
@@ -49,17 +50,30 @@ jdisp_JcAuthorizeNetAimData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAuthorizeNetAimData :: () -> JV {
+    jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__DELIM__DATA] = jr_s("x_delim_data");
+    jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__DELIM__CHAR] = jr_s("x_delim_char");
+    jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__ENCAP__CHAR] = jr_s("x_encap_char");
+    jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__AUTHENTICATION__INDICATOR] = jr_s("x_authentication_indicator");
+    jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__CARDHOLDER__AUTHENTICATION__VALUE] = jr_s("x_cardholder_authentication_value");
+    jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__NUM] = jr_s("x_drivers_license_num");
+    jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__STATE] = jr_s("x_drivers_license_state");
+    jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__DOB] = jr_s("x_drivers_license_dob");
+    return JNULL;
+}
 s_JcAuthorizeNetAimData_m_jclinit_0 :: () -> JV {
+    if jcf_JcAuthorizeNetAimData {
+        jr_init_failed(jdesc_JcAuthorizeNetAimData());
+        return JNULL;
+    }
     if !jci_JcAuthorizeNetAimData {
         jci_JcAuthorizeNetAimData = true;
-        jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__DELIM__DATA] = jr_s("x_delim_data");
-        jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__DELIM__CHAR] = jr_s("x_delim_char");
-        jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__ENCAP__CHAR] = jr_s("x_encap_char");
-        jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__AUTHENTICATION__INDICATOR] = jr_s("x_authentication_indicator");
-        jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__CARDHOLDER__AUTHENTICATION__VALUE] = jr_s("x_cardholder_authentication_value");
-        jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__NUM] = jr_s("x_drivers_license_num");
-        jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__STATE] = jr_s("x_drivers_license_state");
-        jsv_JcAuthorizeNetAimData[X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__DOB] = jr_s("x_drivers_license_dob");
+        jcb_JcAuthorizeNetAimData();
+        if jxp {
+            jcf_JcAuthorizeNetAimData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

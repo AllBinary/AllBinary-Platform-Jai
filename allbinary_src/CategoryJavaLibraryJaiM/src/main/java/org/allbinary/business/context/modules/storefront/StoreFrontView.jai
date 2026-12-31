@@ -9,6 +9,7 @@ jsv_JcStoreFrontView: [1] JV;
 jsd_JcStoreFrontView :: () {
 }
 jci_JcStoreFrontView: bool;
+jcf_JcStoreFrontView: bool;
 jdc_JcStoreFrontView: *JDesc;
 jdesc_JcStoreFrontView :: () -> *JDesc {
     if jdc_JcStoreFrontView return jdc_JcStoreFrontView;
@@ -38,9 +39,22 @@ jdisp_JcStoreFrontView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStoreFrontView :: () -> JV {
+    return JNULL;
+}
 s_JcStoreFrontView_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontView {
+        jr_init_failed(jdesc_JcStoreFrontView());
+        return JNULL;
+    }
     if !jci_JcStoreFrontView {
         jci_JcStoreFrontView = true;
+        jcb_JcStoreFrontView();
+        if jxp {
+            jcf_JcStoreFrontView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

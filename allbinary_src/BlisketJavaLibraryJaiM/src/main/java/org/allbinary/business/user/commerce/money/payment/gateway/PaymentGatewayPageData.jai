@@ -25,6 +25,7 @@ jsd_JcPaymentGatewayPageData :: () {
     jsv_JcPaymentGatewayPageData[4] = JNULL;
 }
 jci_JcPaymentGatewayPageData: bool;
+jcf_JcPaymentGatewayPageData: bool;
 jdc_JcPaymentGatewayPageData: *JDesc;
 jdesc_JcPaymentGatewayPageData :: () -> *JDesc {
     if jdc_JcPaymentGatewayPageData return jdc_JcPaymentGatewayPageData;
@@ -58,33 +59,46 @@ jdisp_JcPaymentGatewayPageData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentGatewayPageData_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentGatewayPageData :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_EXTENSION] = jr_s(".jsp");
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_NAME] = jt2;
+    jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_FORWARDMAKEPAYMENT] = jr_s("MakePayment.jsp");
+    jt1 = jr_str(jr_s("PaymentOptions"));
+    if jxp return JNULL;
+    jt2 = jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_EXTENSION];
+    jt3 = jr_str(jt2);
+    if jxp return JNULL;
+    jt4 = jr_cat(jt1, jt3);
+    if jxp return JNULL;
+    jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_PAYMENTOPTIONS] = jt4;
+    jt1 = jr_str(jr_s("StartCheckout"));
+    if jxp return JNULL;
+    jt2 = jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_EXTENSION];
+    jt3 = jr_str(jt2);
+    if jxp return JNULL;
+    jt4 = jr_cat(jt1, jt3);
+    if jxp return JNULL;
+    jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_STARTCHECKOUT] = jt4;
+    return JNULL;
+}
+s_JcPaymentGatewayPageData_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayPageData {
+        jr_init_failed(jdesc_JcPaymentGatewayPageData());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayPageData {
         jci_JcPaymentGatewayPageData = true;
-        jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_EXTENSION] = jr_s(".jsp");
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_NAME] = jt2;
-        jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_FORWARDMAKEPAYMENT] = jr_s("MakePayment.jsp");
-        jt1 = jr_str(jr_s("PaymentOptions"));
-        if jxp return JNULL;
-        jt2 = jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_EXTENSION];
-        jt3 = jr_str(jt2);
-        if jxp return JNULL;
-        jt4 = jr_cat(jt1, jt3);
-        if jxp return JNULL;
-        jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_PAYMENTOPTIONS] = jt4;
-        jt1 = jr_str(jr_s("StartCheckout"));
-        if jxp return JNULL;
-        jt2 = jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_EXTENSION];
-        jt3 = jr_str(jt2);
-        if jxp return JNULL;
-        jt4 = jr_cat(jt1, jt3);
-        if jxp return JNULL;
-        jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_STARTCHECKOUT] = jt4;
+        jcb_JcPaymentGatewayPageData();
+        if jxp {
+            jcf_JcPaymentGatewayPageData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

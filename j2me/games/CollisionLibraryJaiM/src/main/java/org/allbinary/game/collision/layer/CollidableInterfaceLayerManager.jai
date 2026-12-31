@@ -6,6 +6,7 @@ jsv_JcCollidableInterfaceLayerManager: [1] JV;
 jsd_JcCollidableInterfaceLayerManager :: () {
 }
 jci_JcCollidableInterfaceLayerManager: bool;
+jcf_JcCollidableInterfaceLayerManager: bool;
 jdc_JcCollidableInterfaceLayerManager: *JDesc;
 jdesc_JcCollidableInterfaceLayerManager :: () -> *JDesc {
     if jdc_JcCollidableInterfaceLayerManager return jdc_JcCollidableInterfaceLayerManager;
@@ -33,12 +34,25 @@ jdisp_JcCollidableInterfaceLayerManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableInterfaceLayerManager_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableInterfaceLayerManager :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerManager_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableInterfaceLayerManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableInterfaceLayerManager {
+        jr_init_failed(jdesc_JcCollidableInterfaceLayerManager());
+        return JNULL;
+    }
     if !jci_JcCollidableInterfaceLayerManager {
         jci_JcCollidableInterfaceLayerManager = true;
-        jt1 = s_JcLayerManager_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableInterfaceLayerManager();
+        if jxp {
+            jcf_JcCollidableInterfaceLayerManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

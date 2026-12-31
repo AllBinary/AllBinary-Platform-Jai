@@ -8,6 +8,7 @@ jsd_JcEmailQueueFactory :: () {
     jsv_JcEmailQueueFactory[0] = JNULL;
 }
 jci_JcEmailQueueFactory: bool;
+jcf_JcEmailQueueFactory: bool;
 jdc_JcEmailQueueFactory: *JDesc;
 jdesc_JcEmailQueueFactory :: () -> *JDesc {
     if jdc_JcEmailQueueFactory return jdc_JcEmailQueueFactory;
@@ -35,13 +36,26 @@ jdisp_JcEmailQueueFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEmailQueueFactory_m_jclinit_0 :: () -> JV {
+jcb_JcEmailQueueFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEmailQueue_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jsv_JcEmailQueueFactory[X_JcEmailQueueFactory_f_emailQueueInterface] = jt1;
+    return JNULL;
+}
+s_JcEmailQueueFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmailQueueFactory {
+        jr_init_failed(jdesc_JcEmailQueueFactory());
+        return JNULL;
+    }
     if !jci_JcEmailQueueFactory {
         jci_JcEmailQueueFactory = true;
-        jt1 = s_JcBasicEmailQueue_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jsv_JcEmailQueueFactory[X_JcEmailQueueFactory_f_emailQueueInterface] = jt1;
+        jcb_JcEmailQueueFactory();
+        if jxp {
+            jcf_JcEmailQueueFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

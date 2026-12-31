@@ -9,6 +9,7 @@ jsd_JcTextChangeListener :: () {
     jsv_JcTextChangeListener[0] = JNULL;
 }
 jci_JcTextChangeListener: bool;
+jcf_JcTextChangeListener: bool;
 jdc_JcTextChangeListener: *JDesc;
 jdesc_JcTextChangeListener :: () -> *JDesc {
     if jdc_JcTextChangeListener return jdc_JcTextChangeListener;
@@ -38,13 +39,26 @@ jdisp_JcTextChangeListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTextChangeListener_m_jclinit_0 :: () -> JV {
+jcb_JcTextChangeListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTextChangeListener_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTextChangeListener[X_JcTextChangeListener_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTextChangeListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcTextChangeListener {
+        jr_init_failed(jdesc_JcTextChangeListener());
+        return JNULL;
+    }
     if !jci_JcTextChangeListener {
         jci_JcTextChangeListener = true;
-        jt1 = s_JcTextChangeListener_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTextChangeListener[X_JcTextChangeListener_f_instance] = jt1;
+        jcb_JcTextChangeListener();
+        if jxp {
+            jcf_JcTextChangeListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

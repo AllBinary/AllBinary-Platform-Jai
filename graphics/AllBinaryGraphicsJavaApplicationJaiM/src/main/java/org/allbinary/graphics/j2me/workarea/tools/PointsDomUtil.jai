@@ -16,6 +16,7 @@ jsd_JcPointsDomUtil :: () {
     jsv_JcPointsDomUtil[0] = JNULL;
 }
 jci_JcPointsDomUtil: bool;
+jcf_JcPointsDomUtil: bool;
 jdc_JcPointsDomUtil: *JDesc;
 jdesc_JcPointsDomUtil :: () -> *JDesc {
     if jdc_JcPointsDomUtil return jdc_JcPointsDomUtil;
@@ -53,13 +54,26 @@ jdisp_JcPointsDomUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPointsDomUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPointsDomUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPointsDomUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPointsDomUtil[X_JcPointsDomUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPointsDomUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPointsDomUtil {
+        jr_init_failed(jdesc_JcPointsDomUtil());
+        return JNULL;
+    }
     if !jci_JcPointsDomUtil {
         jci_JcPointsDomUtil = true;
-        jt1 = s_JcPointsDomUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPointsDomUtil[X_JcPointsDomUtil_f_instance] = jt1;
+        jcb_JcPointsDomUtil();
+        if jxp {
+            jcf_JcPointsDomUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

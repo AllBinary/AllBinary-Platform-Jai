@@ -15,6 +15,7 @@ jsd_JcProfilingRefreshHelper :: () {
     jsv_JcProfilingRefreshHelper[0] = JNULL;
 }
 jci_JcProfilingRefreshHelper: bool;
+jcf_JcProfilingRefreshHelper: bool;
 jdc_JcProfilingRefreshHelper: *JDesc;
 jdesc_JcProfilingRefreshHelper :: () -> *JDesc {
     if jdc_JcProfilingRefreshHelper return jdc_JcProfilingRefreshHelper;
@@ -52,15 +53,28 @@ jdisp_JcProfilingRefreshHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcProfilingRefreshHelper_m_jclinit_0 :: () -> JV {
+jcb_JcProfilingRefreshHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAndroidGameStatistics_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcProfilingRefreshHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcProfilingRefreshHelper[X_JcProfilingRefreshHelper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcProfilingRefreshHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcProfilingRefreshHelper {
+        jr_init_failed(jdesc_JcProfilingRefreshHelper());
+        return JNULL;
+    }
     if !jci_JcProfilingRefreshHelper {
         jci_JcProfilingRefreshHelper = true;
-        jt1 = s_JcAndroidGameStatistics_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcProfilingRefreshHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcProfilingRefreshHelper[X_JcProfilingRefreshHelper_f_instance] = jt1;
+        jcb_JcProfilingRefreshHelper();
+        if jxp {
+            jcf_JcProfilingRefreshHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

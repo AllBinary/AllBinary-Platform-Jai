@@ -11,6 +11,7 @@ jsd_JcJ2SEMath :: () {
     jsv_JcJ2SEMath[0] = JNULL;
 }
 jci_JcJ2SEMath: bool;
+jcf_JcJ2SEMath: bool;
 jdc_JcJ2SEMath: *JDesc;
 jdesc_JcJ2SEMath :: () -> *JDesc {
     if jdc_JcJ2SEMath return jdc_JcJ2SEMath;
@@ -44,13 +45,26 @@ jdisp_JcJ2SEMath :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcJ2SEMath_m_jclinit_0 :: () -> JV {
+jcb_JcJ2SEMath :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJ2SEMath_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcJ2SEMath[X_JcJ2SEMath_f_instance] = jt1;
+    return JNULL;
+}
+s_JcJ2SEMath_m_jclinit_0 :: () -> JV {
+    if jcf_JcJ2SEMath {
+        jr_init_failed(jdesc_JcJ2SEMath());
+        return JNULL;
+    }
     if !jci_JcJ2SEMath {
         jci_JcJ2SEMath = true;
-        jt1 = s_JcJ2SEMath_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcJ2SEMath[X_JcJ2SEMath_f_instance] = jt1;
+        jcb_JcJ2SEMath();
+        if jxp {
+            jcf_JcJ2SEMath = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcVirtualKeyboardEventListenerInterface: [1] JV;
 jsd_JcVirtualKeyboardEventListenerInterface :: () {
 }
 jci_JcVirtualKeyboardEventListenerInterface: bool;
+jcf_JcVirtualKeyboardEventListenerInterface: bool;
 jdc_JcVirtualKeyboardEventListenerInterface: *JDesc;
 jdesc_JcVirtualKeyboardEventListenerInterface :: () -> *JDesc {
     if jdc_JcVirtualKeyboardEventListenerInterface return jdc_JcVirtualKeyboardEventListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcVirtualKeyboardEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVirtualKeyboardEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcVirtualKeyboardEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcVirtualKeyboardEventListenerInterface {
+        jr_init_failed(jdesc_JcVirtualKeyboardEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcVirtualKeyboardEventListenerInterface {
         jci_JcVirtualKeyboardEventListenerInterface = true;
+        jcb_JcVirtualKeyboardEventListenerInterface();
+        if jxp {
+            jcf_JcVirtualKeyboardEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

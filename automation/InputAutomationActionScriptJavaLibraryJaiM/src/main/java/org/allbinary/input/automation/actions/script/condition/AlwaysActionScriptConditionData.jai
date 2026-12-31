@@ -10,6 +10,7 @@ jsd_JcAlwaysActionScriptConditionData :: () {
     jsv_JcAlwaysActionScriptConditionData[1] = JNULL;
 }
 jci_JcAlwaysActionScriptConditionData: bool;
+jcf_JcAlwaysActionScriptConditionData: bool;
 jdc_JcAlwaysActionScriptConditionData: *JDesc;
 jdesc_JcAlwaysActionScriptConditionData :: () -> *JDesc {
     if jdc_JcAlwaysActionScriptConditionData return jdc_JcAlwaysActionScriptConditionData;
@@ -37,11 +38,24 @@ jdisp_JcAlwaysActionScriptConditionData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAlwaysActionScriptConditionData :: () -> JV {
+    jsv_JcAlwaysActionScriptConditionData[X_JcAlwaysActionScriptConditionData_f_NAME] = jr_s("ALWAYS_ACTION_CONDITION_NAME");
+    jsv_JcAlwaysActionScriptConditionData[X_JcAlwaysActionScriptConditionData_f_IS__ON] = jr_s("ALWAYS_ACTION_CONDITION_IS_ON");
+    return JNULL;
+}
 s_JcAlwaysActionScriptConditionData_m_jclinit_0 :: () -> JV {
+    if jcf_JcAlwaysActionScriptConditionData {
+        jr_init_failed(jdesc_JcAlwaysActionScriptConditionData());
+        return JNULL;
+    }
     if !jci_JcAlwaysActionScriptConditionData {
         jci_JcAlwaysActionScriptConditionData = true;
-        jsv_JcAlwaysActionScriptConditionData[X_JcAlwaysActionScriptConditionData_f_NAME] = jr_s("ALWAYS_ACTION_CONDITION_NAME");
-        jsv_JcAlwaysActionScriptConditionData[X_JcAlwaysActionScriptConditionData_f_IS__ON] = jr_s("ALWAYS_ACTION_CONDITION_IS_ON");
+        jcb_JcAlwaysActionScriptConditionData();
+        if jxp {
+            jcf_JcAlwaysActionScriptConditionData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

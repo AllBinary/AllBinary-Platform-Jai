@@ -12,6 +12,7 @@ jsv_JcMotionRectanglesResultsFrameCacheable: [1] JV;
 jsd_JcMotionRectanglesResultsFrameCacheable :: () {
 }
 jci_JcMotionRectanglesResultsFrameCacheable: bool;
+jcf_JcMotionRectanglesResultsFrameCacheable: bool;
 jdc_JcMotionRectanglesResultsFrameCacheable: *JDesc;
 jdesc_JcMotionRectanglesResultsFrameCacheable :: () -> *JDesc {
     if jdc_JcMotionRectanglesResultsFrameCacheable return jdc_JcMotionRectanglesResultsFrameCacheable;
@@ -47,9 +48,22 @@ jdisp_JcMotionRectanglesResultsFrameCacheable :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionRectanglesResultsFrameCacheable :: () -> JV {
+    return JNULL;
+}
 s_JcMotionRectanglesResultsFrameCacheable_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionRectanglesResultsFrameCacheable {
+        jr_init_failed(jdesc_JcMotionRectanglesResultsFrameCacheable());
+        return JNULL;
+    }
     if !jci_JcMotionRectanglesResultsFrameCacheable {
         jci_JcMotionRectanglesResultsFrameCacheable = true;
+        jcb_JcMotionRectanglesResultsFrameCacheable();
+        if jxp {
+            jcf_JcMotionRectanglesResultsFrameCacheable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

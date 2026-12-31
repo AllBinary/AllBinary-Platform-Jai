@@ -6,6 +6,7 @@ jsv_JcBasicLayerProcessorInterface: [1] JV;
 jsd_JcBasicLayerProcessorInterface :: () {
 }
 jci_JcBasicLayerProcessorInterface: bool;
+jcf_JcBasicLayerProcessorInterface: bool;
 jdc_JcBasicLayerProcessorInterface: *JDesc;
 jdesc_JcBasicLayerProcessorInterface :: () -> *JDesc {
     if jdc_JcBasicLayerProcessorInterface return jdc_JcBasicLayerProcessorInterface;
@@ -30,9 +31,22 @@ jdisp_JcBasicLayerProcessorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicLayerProcessorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBasicLayerProcessorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicLayerProcessorInterface {
+        jr_init_failed(jdesc_JcBasicLayerProcessorInterface());
+        return JNULL;
+    }
     if !jci_JcBasicLayerProcessorInterface {
         jci_JcBasicLayerProcessorInterface = true;
+        jcb_JcBasicLayerProcessorInterface();
+        if jxp {
+            jcf_JcBasicLayerProcessorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

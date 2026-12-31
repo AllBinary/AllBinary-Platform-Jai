@@ -10,6 +10,7 @@ jsv_JcPathFinderGraphVisitorBase: [1] JV;
 jsd_JcPathFinderGraphVisitorBase :: () {
 }
 jci_JcPathFinderGraphVisitorBase: bool;
+jcf_JcPathFinderGraphVisitorBase: bool;
 jdc_JcPathFinderGraphVisitorBase: *JDesc;
 jdesc_JcPathFinderGraphVisitorBase :: () -> *JDesc {
     if jdc_JcPathFinderGraphVisitorBase return jdc_JcPathFinderGraphVisitorBase;
@@ -45,9 +46,22 @@ jdisp_JcPathFinderGraphVisitorBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPathFinderGraphVisitorBase :: () -> JV {
+    return JNULL;
+}
 s_JcPathFinderGraphVisitorBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathFinderGraphVisitorBase {
+        jr_init_failed(jdesc_JcPathFinderGraphVisitorBase());
+        return JNULL;
+    }
     if !jci_JcPathFinderGraphVisitorBase {
         jci_JcPathFinderGraphVisitorBase = true;
+        jcb_JcPathFinderGraphVisitorBase();
+        if jxp {
+            jcf_JcPathFinderGraphVisitorBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

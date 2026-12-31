@@ -9,6 +9,7 @@ jsd_JcNullAIFactory :: () {
     jsv_JcNullAIFactory[0] = JNULL;
 }
 jci_JcNullAIFactory: bool;
+jcf_JcNullAIFactory: bool;
 jdc_JcNullAIFactory: *JDesc;
 jdesc_JcNullAIFactory :: () -> *JDesc {
     if jdc_JcNullAIFactory return jdc_JcNullAIFactory;
@@ -39,13 +40,26 @@ jdisp_JcNullAIFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullAIFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNullAIFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullAI_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullAIFactory[X_JcNullAIFactory_f_NULL__AI] = jt1;
+    return JNULL;
+}
+s_JcNullAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullAIFactory {
+        jr_init_failed(jdesc_JcNullAIFactory());
+        return JNULL;
+    }
     if !jci_JcNullAIFactory {
         jci_JcNullAIFactory = true;
-        jt1 = s_JcNullAI_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullAIFactory[X_JcNullAIFactory_f_NULL__AI] = jt1;
+        jcb_JcNullAIFactory();
+        if jxp {
+            jcf_JcNullAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

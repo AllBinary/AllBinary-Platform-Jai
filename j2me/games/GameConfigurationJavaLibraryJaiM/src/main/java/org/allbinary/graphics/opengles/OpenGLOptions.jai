@@ -7,6 +7,7 @@ jsv_JcOpenGLOptions: [1] JV;
 jsd_JcOpenGLOptions :: () {
 }
 jci_JcOpenGLOptions: bool;
+jcf_JcOpenGLOptions: bool;
 jdc_JcOpenGLOptions: *JDesc;
 jdesc_JcOpenGLOptions :: () -> *JDesc {
     if jdc_JcOpenGLOptions return jdc_JcOpenGLOptions;
@@ -36,9 +37,22 @@ jdisp_JcOpenGLOptions :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOpenGLOptions :: () -> JV {
+    return JNULL;
+}
 s_JcOpenGLOptions_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLOptions {
+        jr_init_failed(jdesc_JcOpenGLOptions());
+        return JNULL;
+    }
     if !jci_JcOpenGLOptions {
         jci_JcOpenGLOptions = true;
+        jcb_JcOpenGLOptions();
+        if jxp {
+            jcf_JcOpenGLOptions = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

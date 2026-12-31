@@ -8,6 +8,7 @@ jsd_JcPostLoadPlatformImage :: () {
     jsv_JcPostLoadPlatformImage[0] = JNULL;
 }
 jci_JcPostLoadPlatformImage: bool;
+jcf_JcPostLoadPlatformImage: bool;
 jdc_JcPostLoadPlatformImage: *JDesc;
 jdesc_JcPostLoadPlatformImage :: () -> *JDesc {
     if jdc_JcPostLoadPlatformImage return jdc_JcPostLoadPlatformImage;
@@ -35,15 +36,28 @@ jdisp_JcPostLoadPlatformImage :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPostLoadPlatformImage_m_jclinit_0 :: () -> JV {
+jcb_JcPostLoadPlatformImage :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlatformImage_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcPostLoadPlatformImage_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPostLoadPlatformImage[X_JcPostLoadPlatformImage_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPostLoadPlatformImage_m_jclinit_0 :: () -> JV {
+    if jcf_JcPostLoadPlatformImage {
+        jr_init_failed(jdesc_JcPostLoadPlatformImage());
+        return JNULL;
+    }
     if !jci_JcPostLoadPlatformImage {
         jci_JcPostLoadPlatformImage = true;
-        jt1 = s_JcPlatformImage_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcPostLoadPlatformImage_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPostLoadPlatformImage[X_JcPostLoadPlatformImage_f_instance] = jt1;
+        jcb_JcPostLoadPlatformImage();
+        if jxp {
+            jcf_JcPostLoadPlatformImage = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

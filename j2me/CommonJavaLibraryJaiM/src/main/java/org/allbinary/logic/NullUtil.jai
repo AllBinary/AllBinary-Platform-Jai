@@ -18,6 +18,7 @@ jsd_JcNullUtil :: () {
     jsv_JcNullUtil[0] = JNULL;
 }
 jci_JcNullUtil: bool;
+jcf_JcNullUtil: bool;
 jdc_JcNullUtil: *JDesc;
 jdesc_JcNullUtil :: () -> *JDesc {
     if jdc_JcNullUtil return jdc_JcNullUtil;
@@ -55,13 +56,26 @@ jdisp_JcNullUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullUtil_m_jclinit_0 :: () -> JV {
+jcb_JcNullUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullUtil[X_JcNullUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNullUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullUtil {
+        jr_init_failed(jdesc_JcNullUtil());
+        return JNULL;
+    }
     if !jci_JcNullUtil {
         jci_JcNullUtil = true;
-        jt1 = s_JcNullUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullUtil[X_JcNullUtil_f_instance] = jt1;
+        jcb_JcNullUtil();
+        if jxp {
+            jcf_JcNullUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -17,6 +17,7 @@ jsv_JcOpenGLESStrings: [1] JV;
 jsd_JcOpenGLESStrings :: () {
 }
 jci_JcOpenGLESStrings: bool;
+jcf_JcOpenGLESStrings: bool;
 jdc_JcOpenGLESStrings: *JDesc;
 jdesc_JcOpenGLESStrings :: () -> *JDesc {
     if jdc_JcOpenGLESStrings return jdc_JcOpenGLESStrings;
@@ -66,9 +67,22 @@ jdisp_JcOpenGLESStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOpenGLESStrings :: () -> JV {
+    return JNULL;
+}
 s_JcOpenGLESStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESStrings {
+        jr_init_failed(jdesc_JcOpenGLESStrings());
+        return JNULL;
+    }
     if !jci_JcOpenGLESStrings {
         jci_JcOpenGLESStrings = true;
+        jcb_JcOpenGLESStrings();
+        if jxp {
+            jcf_JcOpenGLESStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

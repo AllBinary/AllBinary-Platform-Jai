@@ -7,6 +7,7 @@ jsv_JcComboSequenceAI: [1] JV;
 jsd_JcComboSequenceAI :: () {
 }
 jci_JcComboSequenceAI: bool;
+jcf_JcComboSequenceAI: bool;
 jdc_JcComboSequenceAI: *JDesc;
 jdesc_JcComboSequenceAI :: () -> *JDesc {
     if jdc_JcComboSequenceAI return jdc_JcComboSequenceAI;
@@ -33,12 +34,25 @@ jdisp_JcComboSequenceAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcComboSequenceAI_m_jclinit_0 :: () -> JV {
+jcb_JcComboSequenceAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSequenceAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcComboSequenceAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcComboSequenceAI {
+        jr_init_failed(jdesc_JcComboSequenceAI());
+        return JNULL;
+    }
     if !jci_JcComboSequenceAI {
         jci_JcComboSequenceAI = true;
-        jt1 = s_JcSequenceAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcComboSequenceAI();
+        if jxp {
+            jcf_JcComboSequenceAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

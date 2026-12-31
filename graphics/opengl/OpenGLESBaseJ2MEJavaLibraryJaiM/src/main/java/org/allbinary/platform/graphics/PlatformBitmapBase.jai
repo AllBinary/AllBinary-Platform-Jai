@@ -7,6 +7,7 @@ jsv_JcPlatformBitmapBase: [1] JV;
 jsd_JcPlatformBitmapBase :: () {
 }
 jci_JcPlatformBitmapBase: bool;
+jcf_JcPlatformBitmapBase: bool;
 jdc_JcPlatformBitmapBase: *JDesc;
 jdesc_JcPlatformBitmapBase :: () -> *JDesc {
     if jdc_JcPlatformBitmapBase return jdc_JcPlatformBitmapBase;
@@ -36,9 +37,22 @@ jdisp_JcPlatformBitmapBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPlatformBitmapBase :: () -> JV {
+    return JNULL;
+}
 s_JcPlatformBitmapBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlatformBitmapBase {
+        jr_init_failed(jdesc_JcPlatformBitmapBase());
+        return JNULL;
+    }
     if !jci_JcPlatformBitmapBase {
         jci_JcPlatformBitmapBase = true;
+        jcb_JcPlatformBitmapBase();
+        if jxp {
+            jcf_JcPlatformBitmapBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

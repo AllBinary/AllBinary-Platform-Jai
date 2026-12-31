@@ -11,6 +11,7 @@ jsd_JcHtmlMetaData :: () {
     jsv_JcHtmlMetaData[0] = JNULL;
 }
 jci_JcHtmlMetaData: bool;
+jcf_JcHtmlMetaData: bool;
 jdc_JcHtmlMetaData: *JDesc;
 jdesc_JcHtmlMetaData :: () -> *JDesc {
     if jdc_JcHtmlMetaData return jdc_JcHtmlMetaData;
@@ -41,13 +42,26 @@ jdisp_JcHtmlMetaData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlMetaData_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlMetaData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlMetaData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHtmlMetaData[X_JcHtmlMetaData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHtmlMetaData_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlMetaData {
+        jr_init_failed(jdesc_JcHtmlMetaData());
+        return JNULL;
+    }
     if !jci_JcHtmlMetaData {
         jci_JcHtmlMetaData = true;
-        jt1 = s_JcHtmlMetaData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHtmlMetaData[X_JcHtmlMetaData_f_instance] = jt1;
+        jcb_JcHtmlMetaData();
+        if jxp {
+            jcf_JcHtmlMetaData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

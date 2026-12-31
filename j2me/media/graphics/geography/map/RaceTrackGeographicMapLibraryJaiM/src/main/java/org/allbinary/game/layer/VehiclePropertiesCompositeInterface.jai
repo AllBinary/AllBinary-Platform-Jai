@@ -6,6 +6,7 @@ jsv_JcVehiclePropertiesCompositeInterface: [1] JV;
 jsd_JcVehiclePropertiesCompositeInterface :: () {
 }
 jci_JcVehiclePropertiesCompositeInterface: bool;
+jcf_JcVehiclePropertiesCompositeInterface: bool;
 jdc_JcVehiclePropertiesCompositeInterface: *JDesc;
 jdesc_JcVehiclePropertiesCompositeInterface :: () -> *JDesc {
     if jdc_JcVehiclePropertiesCompositeInterface return jdc_JcVehiclePropertiesCompositeInterface;
@@ -30,9 +31,22 @@ jdisp_JcVehiclePropertiesCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVehiclePropertiesCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcVehiclePropertiesCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcVehiclePropertiesCompositeInterface {
+        jr_init_failed(jdesc_JcVehiclePropertiesCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcVehiclePropertiesCompositeInterface {
         jci_JcVehiclePropertiesCompositeInterface = true;
+        jcb_JcVehiclePropertiesCompositeInterface();
+        if jxp {
+            jcf_JcVehiclePropertiesCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

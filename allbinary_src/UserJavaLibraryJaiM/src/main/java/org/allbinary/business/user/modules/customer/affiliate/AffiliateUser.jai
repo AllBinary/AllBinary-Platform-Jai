@@ -11,6 +11,7 @@ jsv_JcAffiliateUser: [1] JV;
 jsd_JcAffiliateUser :: () {
 }
 jci_JcAffiliateUser: bool;
+jcf_JcAffiliateUser: bool;
 jdc_JcAffiliateUser: *JDesc;
 jdesc_JcAffiliateUser :: () -> *JDesc {
     if jdc_JcAffiliateUser return jdc_JcAffiliateUser;
@@ -47,12 +48,25 @@ jdisp_JcAffiliateUser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAffiliateUser_m_jclinit_0 :: () -> JV {
+jcb_JcAffiliateUser :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUser_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAffiliateUser_m_jclinit_0 :: () -> JV {
+    if jcf_JcAffiliateUser {
+        jr_init_failed(jdesc_JcAffiliateUser());
+        return JNULL;
+    }
     if !jci_JcAffiliateUser {
         jci_JcAffiliateUser = true;
-        jt1 = s_JcUser_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAffiliateUser();
+        if jxp {
+            jcf_JcAffiliateUser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

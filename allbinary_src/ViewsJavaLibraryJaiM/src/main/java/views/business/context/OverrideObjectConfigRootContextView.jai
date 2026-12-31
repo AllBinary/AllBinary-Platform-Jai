@@ -8,6 +8,7 @@ jsv_JcOverrideObjectConfigRootContextView: [1] JV;
 jsd_JcOverrideObjectConfigRootContextView :: () {
 }
 jci_JcOverrideObjectConfigRootContextView: bool;
+jcf_JcOverrideObjectConfigRootContextView: bool;
 jdc_JcOverrideObjectConfigRootContextView: *JDesc;
 jdesc_JcOverrideObjectConfigRootContextView :: () -> *JDesc {
     if jdc_JcOverrideObjectConfigRootContextView return jdc_JcOverrideObjectConfigRootContextView;
@@ -35,12 +36,25 @@ jdisp_JcOverrideObjectConfigRootContextView :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
-s_JcOverrideObjectConfigRootContextView_m_jclinit_0 :: () -> JV {
+jcb_JcOverrideObjectConfigRootContextView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOverrideObjectConfigRootContextView_m_jclinit_0 :: () -> JV {
+    if jcf_JcOverrideObjectConfigRootContextView {
+        jr_init_failed(jdesc_JcOverrideObjectConfigRootContextView());
+        return JNULL;
+    }
     if !jci_JcOverrideObjectConfigRootContextView {
         jci_JcOverrideObjectConfigRootContextView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOverrideObjectConfigRootContextView();
+        if jxp {
+            jcf_JcOverrideObjectConfigRootContextView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

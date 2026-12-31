@@ -10,6 +10,7 @@ jsd_JcFileExtensionData :: () {
     jsv_JcFileExtensionData[0] = JNULL;
 }
 jci_JcFileExtensionData: bool;
+jcf_JcFileExtensionData: bool;
 jdc_JcFileExtensionData: *JDesc;
 jdesc_JcFileExtensionData :: () -> *JDesc {
     if jdc_JcFileExtensionData return jdc_JcFileExtensionData;
@@ -39,13 +40,26 @@ jdisp_JcFileExtensionData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileExtensionData_m_jclinit_0 :: () -> JV {
+jcb_JcFileExtensionData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileExtensionData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileExtensionData[X_JcFileExtensionData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFileExtensionData_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileExtensionData {
+        jr_init_failed(jdesc_JcFileExtensionData());
+        return JNULL;
+    }
     if !jci_JcFileExtensionData {
         jci_JcFileExtensionData = true;
-        jt1 = s_JcFileExtensionData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFileExtensionData[X_JcFileExtensionData_f_instance] = jt1;
+        jcb_JcFileExtensionData();
+        if jxp {
+            jcf_JcFileExtensionData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

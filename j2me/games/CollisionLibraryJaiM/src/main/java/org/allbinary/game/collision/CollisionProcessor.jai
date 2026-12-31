@@ -7,6 +7,7 @@ jsv_JcCollisionProcessor: [1] JV;
 jsd_JcCollisionProcessor :: () {
 }
 jci_JcCollisionProcessor: bool;
+jcf_JcCollisionProcessor: bool;
 jdc_JcCollisionProcessor: *JDesc;
 jdesc_JcCollisionProcessor :: () -> *JDesc {
     if jdc_JcCollisionProcessor return jdc_JcCollisionProcessor;
@@ -36,9 +37,22 @@ jdisp_JcCollisionProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCollisionProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcCollisionProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollisionProcessor {
+        jr_init_failed(jdesc_JcCollisionProcessor());
+        return JNULL;
+    }
     if !jci_JcCollisionProcessor {
         jci_JcCollisionProcessor = true;
+        jcb_JcCollisionProcessor();
+        if jxp {
+            jcf_JcCollisionProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

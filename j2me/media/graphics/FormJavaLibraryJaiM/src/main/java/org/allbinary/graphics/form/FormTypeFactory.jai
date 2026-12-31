@@ -14,6 +14,7 @@ jsd_JcFormTypeFactory :: () {
     jsv_JcFormTypeFactory[0] = JNULL;
 }
 jci_JcFormTypeFactory: bool;
+jcf_JcFormTypeFactory: bool;
 jdc_JcFormTypeFactory: *JDesc;
 jdesc_JcFormTypeFactory :: () -> *JDesc {
     if jdc_JcFormTypeFactory return jdc_JcFormTypeFactory;
@@ -48,13 +49,26 @@ jdisp_JcFormTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFormTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcFormTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFormTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFormTypeFactory[X_JcFormTypeFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFormTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcFormTypeFactory {
+        jr_init_failed(jdesc_JcFormTypeFactory());
+        return JNULL;
+    }
     if !jci_JcFormTypeFactory {
         jci_JcFormTypeFactory = true;
-        jt1 = s_JcFormTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFormTypeFactory[X_JcFormTypeFactory_f_instance] = jt1;
+        jcb_JcFormTypeFactory();
+        if jxp {
+            jcf_JcFormTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

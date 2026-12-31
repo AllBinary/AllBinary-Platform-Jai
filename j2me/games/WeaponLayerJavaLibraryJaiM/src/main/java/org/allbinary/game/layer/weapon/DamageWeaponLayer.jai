@@ -6,6 +6,7 @@ jsv_JcDamageWeaponLayer: [1] JV;
 jsd_JcDamageWeaponLayer :: () {
 }
 jci_JcDamageWeaponLayer: bool;
+jcf_JcDamageWeaponLayer: bool;
 jdc_JcDamageWeaponLayer: *JDesc;
 jdesc_JcDamageWeaponLayer :: () -> *JDesc {
     if jdc_JcDamageWeaponLayer return jdc_JcDamageWeaponLayer;
@@ -30,12 +31,25 @@ jdisp_JcDamageWeaponLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDamageWeaponLayer_m_jclinit_0 :: () -> JV {
+jcb_JcDamageWeaponLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWeaponLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDamageWeaponLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcDamageWeaponLayer {
+        jr_init_failed(jdesc_JcDamageWeaponLayer());
+        return JNULL;
+    }
     if !jci_JcDamageWeaponLayer {
         jci_JcDamageWeaponLayer = true;
-        jt1 = s_JcWeaponLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDamageWeaponLayer();
+        if jxp {
+            jcf_JcDamageWeaponLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

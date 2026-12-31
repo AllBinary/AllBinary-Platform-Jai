@@ -53,6 +53,7 @@ jsd_JcOpenGLCapabilities :: () {
     jsv_JcOpenGLCapabilities[0] = JNULL;
 }
 jci_JcOpenGLCapabilities: bool;
+jcf_JcOpenGLCapabilities: bool;
 jdc_JcOpenGLCapabilities: *JDesc;
 jdesc_JcOpenGLCapabilities :: () -> *JDesc {
     if jdc_JcOpenGLCapabilities return jdc_JcOpenGLCapabilities;
@@ -140,13 +141,26 @@ jdisp_JcOpenGLCapabilities :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLCapabilities_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLCapabilities :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLCapabilities_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLCapabilities[X_JcOpenGLCapabilities_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLCapabilities_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLCapabilities {
+        jr_init_failed(jdesc_JcOpenGLCapabilities());
+        return JNULL;
+    }
     if !jci_JcOpenGLCapabilities {
         jci_JcOpenGLCapabilities = true;
-        jt1 = s_JcOpenGLCapabilities_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLCapabilities[X_JcOpenGLCapabilities_f_instance] = jt1;
+        jcb_JcOpenGLCapabilities();
+        if jxp {
+            jcf_JcOpenGLCapabilities = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -271,13 +285,14 @@ i_JcOpenGLCapabilities_m_jm__initCapabilities_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__openGLImageSpecificFactory: JV;
     v_l__stringBuffer: JV;
     v_l__GL__SHADING__LANGUAGE__VERSION: JV;
+    v_l__fixedES: JV;
     v_l__startIndex: JV;
     v_l__e: JV;
     v_l__commonStrings: JV;
     v_l__stringUtil: JV;
     v_l__maxTextureSizeArray: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11: JV;
-    jb1, jb2: bool;
+    jb1, jb2, jb3: bool;
     jex1: JV;
     jex2: JV;
     v_l__METHOD__NAME = jr_s("initGLCapabilities");
@@ -302,8 +317,40 @@ i_JcOpenGLCapabilities_m_jm__initCapabilities_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__glVersionString, jt2);
         if jxp break jty1;
         v_l__GL__SHADING__LANGUAGE__VERSION = jI(35724);
-        jt1 = jr_send(v_l__gl, Z_jm__glGetString_1, JV.[v_l__GL__SHADING__LANGUAGE__VERSION]);
+        jt1 = jr_getf(jthis, Q_f__glVersionString);
         if jxp break jty1;
+        jb3 = !jr_jeq(jt1, JNULL);
+        if jb3 {
+            jt2 = jr_getf(jthis, Q_f__glVersionString);
+            if jxp break jty1;
+            jt3 = jr_send(jt2, Z_jm__startsWith_1, JV.[jr_s("OpenGL ES-CM 1.")]);
+            if jxp break jty1;
+            jb1 = jr_tb(jt3);
+            if !jb1 {
+                jt4 = jr_getf(jthis, Q_f__glVersionString);
+                if jxp break jty1;
+                jt5 = jr_send(jt4, Z_jm__startsWith_1, JV.[jr_s("OpenGL ES-CL 1.")]);
+                if jxp break jty1;
+                jb1 = jr_tb(jt5);
+            }
+            jb2 = jb1;
+            if !jb2 {
+                jt6 = jr_getf(jthis, Q_f__glVersionString);
+                if jxp break jty1;
+                jt7 = jr_send(jt6, Z_jm__startsWith_1, JV.[jr_s("OpenGL ES 1.")]);
+                if jxp break jty1;
+                jb2 = jr_tb(jt7);
+            }
+            jb3 = jb2;
+        }
+        v_l__fixedES = jB(jb3);
+        if jr_tb(v_l__fixedES) {
+            jt1 = JNULL;
+        } else {
+            jt2 = jr_send(v_l__gl, Z_jm__glGetString_1, JV.[v_l__GL__SHADING__LANGUAGE__VERSION]);
+            if jxp break jty1;
+            jt1 = jt2;
+        }
         jr_setf(jthis, Q_f__glShaderVersionString, jt1);
         if jxp break jty1;
         jt1 = jr_getf(jthis, Q_f__glShaderVersionString);
@@ -520,10 +567,54 @@ i_JcOpenGLCapabilities_m_jm__initCapabilities_1 :: (jthis: JV, a1: JV) -> JV {
                     jr_setf(jthis, Q_f__glVersion, jt1);
                     if jxp break jty1;
                 } else {
-                    jt1 = jr_getf(jthis, Q_f__VERSION__UNK);
+                    jt1 = jr_getf(jthis, Q_f__glVersionString);
                     if jxp break jty1;
-                    jr_setf(jthis, Q_f__glVersion, jt1);
+                    jt2 = jr_send(jt1, Z_jm__startsWith_1, JV.[jr_s("OpenGL ES 2.0")]);
                     if jxp break jty1;
+                    if jr_tb(jt2) {
+                        jt1 = jr_getf(jthis, Q_f__VERSION__2__0);
+                        if jxp break jty1;
+                        jr_setf(jthis, Q_f__glVersion, jt1);
+                        if jxp break jty1;
+                    } else {
+                        jt1 = jr_getf(jthis, Q_f__glVersionString);
+                        if jxp break jty1;
+                        jt2 = jr_send(jt1, Z_jm__startsWith_1, JV.[jr_s("OpenGL ES 3.0")]);
+                        if jxp break jty1;
+                        if jr_tb(jt2) {
+                            jt1 = jr_getf(jthis, Q_f__VERSION__3__0);
+                            if jxp break jty1;
+                            jr_setf(jthis, Q_f__glVersion, jt1);
+                            if jxp break jty1;
+                        } else {
+                            jt1 = jr_getf(jthis, Q_f__glVersionString);
+                            if jxp break jty1;
+                            jt2 = jr_send(jt1, Z_jm__startsWith_1, JV.[jr_s("OpenGL ES 3.1")]);
+                            if jxp break jty1;
+                            if jr_tb(jt2) {
+                                jt1 = jr_getf(jthis, Q_f__VERSION__3__1);
+                                if jxp break jty1;
+                                jr_setf(jthis, Q_f__glVersion, jt1);
+                                if jxp break jty1;
+                            } else {
+                                jt1 = jr_getf(jthis, Q_f__glVersionString);
+                                if jxp break jty1;
+                                jt2 = jr_send(jt1, Z_jm__startsWith_1, JV.[jr_s("OpenGL ES 3.2")]);
+                                if jxp break jty1;
+                                if jr_tb(jt2) {
+                                    jt1 = jr_getf(jthis, Q_f__VERSION__3__2);
+                                    if jxp break jty1;
+                                    jr_setf(jthis, Q_f__glVersion, jt1);
+                                    if jxp break jty1;
+                                } else {
+                                    jt1 = jr_getf(jthis, Q_f__VERSION__UNK);
+                                    if jxp break jty1;
+                                    jr_setf(jthis, Q_f__glVersion, jt1);
+                                    if jxp break jty1;
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }

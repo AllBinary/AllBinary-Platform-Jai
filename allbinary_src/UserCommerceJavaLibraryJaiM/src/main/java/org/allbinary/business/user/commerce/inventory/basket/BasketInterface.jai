@@ -14,6 +14,7 @@ jsv_JcBasketInterface: [1] JV;
 jsd_JcBasketInterface :: () {
 }
 jci_JcBasketInterface: bool;
+jcf_JcBasketInterface: bool;
 jdc_JcBasketInterface: *JDesc;
 jdesc_JcBasketInterface :: () -> *JDesc {
     if jdc_JcBasketInterface return jdc_JcBasketInterface;
@@ -54,9 +55,22 @@ jdisp_JcBasketInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasketInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBasketInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasketInterface {
+        jr_init_failed(jdesc_JcBasketInterface());
+        return JNULL;
+    }
     if !jci_JcBasketInterface {
         jci_JcBasketInterface = true;
+        jcb_JcBasketInterface();
+        if jxp {
+            jcf_JcBasketInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -41,6 +41,7 @@ jsv_JcToolJPanel: [1] JV;
 jsd_JcToolJPanel :: () {
 }
 jci_JcToolJPanel: bool;
+jcf_JcToolJPanel: bool;
 jdc_JcToolJPanel: *JDesc;
 jdesc_JcToolJPanel :: () -> *JDesc {
     if jdc_JcToolJPanel return jdc_JcToolJPanel;
@@ -120,12 +121,25 @@ jdisp_JcToolJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcToolJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcToolJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcToolJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcToolJPanel {
+        jr_init_failed(jdesc_JcToolJPanel());
+        return JNULL;
+    }
     if !jci_JcToolJPanel {
         jci_JcToolJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcToolJPanel();
+        if jxp {
+            jcf_JcToolJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

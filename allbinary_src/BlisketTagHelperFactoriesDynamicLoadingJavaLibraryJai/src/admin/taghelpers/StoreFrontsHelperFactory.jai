@@ -11,6 +11,7 @@ jsd_JcStoreFrontsHelperFactory :: () {
     jsv_JcStoreFrontsHelperFactory[1] = JNULL;
 }
 jci_JcStoreFrontsHelperFactory: bool;
+jcf_JcStoreFrontsHelperFactory: bool;
 jdc_JcStoreFrontsHelperFactory: *JDesc;
 jdesc_JcStoreFrontsHelperFactory :: () -> *JDesc {
     if jdc_JcStoreFrontsHelperFactory return jdc_JcStoreFrontsHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcStoreFrontsHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStoreFrontsHelperFactory :: () -> JV {
+    jsv_JcStoreFrontsHelperFactory[X_JcStoreFrontsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.StoreFrontsHelper");
+    jsv_JcStoreFrontsHelperFactory[X_JcStoreFrontsHelperFactory_f_FACTORYNAME] = jr_s("StoreFrontsHelperFactory");
+    return JNULL;
+}
 s_JcStoreFrontsHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontsHelperFactory {
+        jr_init_failed(jdesc_JcStoreFrontsHelperFactory());
+        return JNULL;
+    }
     if !jci_JcStoreFrontsHelperFactory {
         jci_JcStoreFrontsHelperFactory = true;
-        jsv_JcStoreFrontsHelperFactory[X_JcStoreFrontsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.StoreFrontsHelper");
-        jsv_JcStoreFrontsHelperFactory[X_JcStoreFrontsHelperFactory_f_FACTORYNAME] = jr_s("StoreFrontsHelperFactory");
+        jcb_JcStoreFrontsHelperFactory();
+        if jxp {
+            jcf_JcStoreFrontsHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

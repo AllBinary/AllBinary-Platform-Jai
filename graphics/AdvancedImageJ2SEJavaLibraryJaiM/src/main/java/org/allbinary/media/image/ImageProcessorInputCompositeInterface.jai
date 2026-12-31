@@ -7,6 +7,7 @@ jsv_JcImageProcessorInputCompositeInterface: [1] JV;
 jsd_JcImageProcessorInputCompositeInterface :: () {
 }
 jci_JcImageProcessorInputCompositeInterface: bool;
+jcf_JcImageProcessorInputCompositeInterface: bool;
 jdc_JcImageProcessorInputCompositeInterface: *JDesc;
 jdesc_JcImageProcessorInputCompositeInterface :: () -> *JDesc {
     if jdc_JcImageProcessorInputCompositeInterface return jdc_JcImageProcessorInputCompositeInterface;
@@ -33,9 +34,22 @@ jdisp_JcImageProcessorInputCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageProcessorInputCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcImageProcessorInputCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageProcessorInputCompositeInterface {
+        jr_init_failed(jdesc_JcImageProcessorInputCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcImageProcessorInputCompositeInterface {
         jci_JcImageProcessorInputCompositeInterface = true;
+        jcb_JcImageProcessorInputCompositeInterface();
+        if jxp {
+            jcf_JcImageProcessorInputCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

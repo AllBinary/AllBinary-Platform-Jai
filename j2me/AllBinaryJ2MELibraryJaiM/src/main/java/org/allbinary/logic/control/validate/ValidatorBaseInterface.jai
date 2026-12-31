@@ -9,6 +9,7 @@ jsv_JcValidatorBaseInterface: [1] JV;
 jsd_JcValidatorBaseInterface :: () {
 }
 jci_JcValidatorBaseInterface: bool;
+jcf_JcValidatorBaseInterface: bool;
 jdc_JcValidatorBaseInterface: *JDesc;
 jdesc_JcValidatorBaseInterface :: () -> *JDesc {
     if jdc_JcValidatorBaseInterface return jdc_JcValidatorBaseInterface;
@@ -39,9 +40,22 @@ jdisp_JcValidatorBaseInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcValidatorBaseInterface :: () -> JV {
+    return JNULL;
+}
 s_JcValidatorBaseInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcValidatorBaseInterface {
+        jr_init_failed(jdesc_JcValidatorBaseInterface());
+        return JNULL;
+    }
     if !jci_JcValidatorBaseInterface {
         jci_JcValidatorBaseInterface = true;
+        jcb_JcValidatorBaseInterface();
+        if jxp {
+            jcf_JcValidatorBaseInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcUpsShippingModule: [1] JV;
 jsd_JcUpsShippingModule :: () {
 }
 jci_JcUpsShippingModule: bool;
+jcf_JcUpsShippingModule: bool;
 jdc_JcUpsShippingModule: *JDesc;
 jdesc_JcUpsShippingModule :: () -> *JDesc {
     if jdc_JcUpsShippingModule return jdc_JcUpsShippingModule;
@@ -47,9 +48,22 @@ jdisp_JcUpsShippingModule :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUpsShippingModule :: () -> JV {
+    return JNULL;
+}
 s_JcUpsShippingModule_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpsShippingModule {
+        jr_init_failed(jdesc_JcUpsShippingModule());
+        return JNULL;
+    }
     if !jci_JcUpsShippingModule {
         jci_JcUpsShippingModule = true;
+        jcb_JcUpsShippingModule();
+        if jxp {
+            jcf_JcUpsShippingModule = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

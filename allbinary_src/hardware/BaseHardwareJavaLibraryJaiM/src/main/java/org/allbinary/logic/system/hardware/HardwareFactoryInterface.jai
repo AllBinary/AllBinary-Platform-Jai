@@ -5,6 +5,7 @@ jsv_JcHardwareFactoryInterface: [1] JV;
 jsd_JcHardwareFactoryInterface :: () {
 }
 jci_JcHardwareFactoryInterface: bool;
+jcf_JcHardwareFactoryInterface: bool;
 jdc_JcHardwareFactoryInterface: *JDesc;
 jdesc_JcHardwareFactoryInterface :: () -> *JDesc {
     if jdc_JcHardwareFactoryInterface return jdc_JcHardwareFactoryInterface;
@@ -23,9 +24,22 @@ jhas_JcHardwareFactoryInterface :: (s: s32) -> bool {
 jdisp_JcHardwareFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcHardwareFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcHardwareFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcHardwareFactoryInterface {
+        jr_init_failed(jdesc_JcHardwareFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcHardwareFactoryInterface {
         jci_JcHardwareFactoryInterface = true;
+        jcb_JcHardwareFactoryInterface();
+        if jxp {
+            jcf_JcHardwareFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

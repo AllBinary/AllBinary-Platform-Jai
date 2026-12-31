@@ -18,6 +18,7 @@ jsd_JcNoDecimalTrigTable :: () {
     jsv_JcNoDecimalTrigTable[0] = JNULL;
 }
 jci_JcNoDecimalTrigTable: bool;
+jcf_JcNoDecimalTrigTable: bool;
 jdc_JcNoDecimalTrigTable: *JDesc;
 jdesc_JcNoDecimalTrigTable :: () -> *JDesc {
     if jdc_JcNoDecimalTrigTable return jdc_JcNoDecimalTrigTable;
@@ -60,13 +61,26 @@ jdisp_JcNoDecimalTrigTable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoDecimalTrigTable_m_jclinit_0 :: () -> JV {
+jcb_JcNoDecimalTrigTable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNoDecimalTrigTable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoDecimalTrigTable[X_JcNoDecimalTrigTable_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNoDecimalTrigTable_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoDecimalTrigTable {
+        jr_init_failed(jdesc_JcNoDecimalTrigTable());
+        return JNULL;
+    }
     if !jci_JcNoDecimalTrigTable {
         jci_JcNoDecimalTrigTable = true;
-        jt1 = s_JcNoDecimalTrigTable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoDecimalTrigTable[X_JcNoDecimalTrigTable_f_instance] = jt1;
+        jcb_JcNoDecimalTrigTable();
+        if jxp {
+            jcf_JcNoDecimalTrigTable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

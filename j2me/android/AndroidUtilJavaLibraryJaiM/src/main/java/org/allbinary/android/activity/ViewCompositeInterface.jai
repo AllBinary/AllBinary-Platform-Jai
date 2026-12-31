@@ -8,6 +8,7 @@ jsv_JcViewCompositeInterface: [1] JV;
 jsd_JcViewCompositeInterface :: () {
 }
 jci_JcViewCompositeInterface: bool;
+jcf_JcViewCompositeInterface: bool;
 jdc_JcViewCompositeInterface: *JDesc;
 jdesc_JcViewCompositeInterface :: () -> *JDesc {
     if jdc_JcViewCompositeInterface return jdc_JcViewCompositeInterface;
@@ -36,9 +37,22 @@ jdisp_JcViewCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcViewCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcViewCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewCompositeInterface {
+        jr_init_failed(jdesc_JcViewCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcViewCompositeInterface {
         jci_JcViewCompositeInterface = true;
+        jcb_JcViewCompositeInterface();
+        if jxp {
+            jcf_JcViewCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

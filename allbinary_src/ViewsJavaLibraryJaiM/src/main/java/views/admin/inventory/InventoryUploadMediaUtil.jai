@@ -21,6 +21,7 @@ jsv_JcInventoryUploadMediaUtil: [1] JV;
 jsd_JcInventoryUploadMediaUtil :: () {
 }
 jci_JcInventoryUploadMediaUtil: bool;
+jcf_JcInventoryUploadMediaUtil: bool;
 jdc_JcInventoryUploadMediaUtil: *JDesc;
 jdesc_JcInventoryUploadMediaUtil :: () -> *JDesc {
     if jdc_JcInventoryUploadMediaUtil return jdc_JcInventoryUploadMediaUtil;
@@ -62,9 +63,22 @@ jdisp_JcInventoryUploadMediaUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInventoryUploadMediaUtil :: () -> JV {
+    return JNULL;
+}
 s_JcInventoryUploadMediaUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryUploadMediaUtil {
+        jr_init_failed(jdesc_JcInventoryUploadMediaUtil());
+        return JNULL;
+    }
     if !jci_JcInventoryUploadMediaUtil {
         jci_JcInventoryUploadMediaUtil = true;
+        jcb_JcInventoryUploadMediaUtil();
+        if jxp {
+            jcf_JcInventoryUploadMediaUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

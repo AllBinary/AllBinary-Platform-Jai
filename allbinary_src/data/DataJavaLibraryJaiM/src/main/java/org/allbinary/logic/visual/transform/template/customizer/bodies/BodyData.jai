@@ -11,6 +11,7 @@ jsd_JcBodyData :: () {
     jsv_JcBodyData[0] = JNULL;
 }
 jci_JcBodyData: bool;
+jcf_JcBodyData: bool;
 jdc_JcBodyData: *JDesc;
 jdesc_JcBodyData :: () -> *JDesc {
     if jdc_JcBodyData return jdc_JcBodyData;
@@ -41,13 +42,26 @@ jdisp_JcBodyData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBodyData_m_jclinit_0 :: () -> JV {
+jcb_JcBodyData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBodyData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBodyData[X_JcBodyData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBodyData_m_jclinit_0 :: () -> JV {
+    if jcf_JcBodyData {
+        jr_init_failed(jdesc_JcBodyData());
+        return JNULL;
+    }
     if !jci_JcBodyData {
         jci_JcBodyData = true;
-        jt1 = s_JcBodyData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBodyData[X_JcBodyData_f_instance] = jt1;
+        jcb_JcBodyData();
+        if jxp {
+            jcf_JcBodyData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

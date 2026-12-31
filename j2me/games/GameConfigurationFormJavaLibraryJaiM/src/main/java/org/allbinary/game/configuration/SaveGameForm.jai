@@ -10,6 +10,7 @@ jsd_JcSaveGameForm :: () {
     jsv_JcSaveGameForm[0] = JNULL;
 }
 jci_JcSaveGameForm: bool;
+jcf_JcSaveGameForm: bool;
 jdc_JcSaveGameForm: *JDesc;
 jdesc_JcSaveGameForm :: () -> *JDesc {
     if jdc_JcSaveGameForm return jdc_JcSaveGameForm;
@@ -37,15 +38,28 @@ jdisp_JcSaveGameForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSaveGameForm_m_jclinit_0 :: () -> JV {
+jcb_JcSaveGameForm :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommandForm_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcCommandForm_m_jm__getNullCommandForm_0();
+    if jxp return JNULL;
+    jsv_JcSaveGameForm[X_JcSaveGameForm_f_FORM] = jt1;
+    return JNULL;
+}
+s_JcSaveGameForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcSaveGameForm {
+        jr_init_failed(jdesc_JcSaveGameForm());
+        return JNULL;
+    }
     if !jci_JcSaveGameForm {
         jci_JcSaveGameForm = true;
-        jt1 = s_JcCommandForm_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcCommandForm_m_jm__getNullCommandForm_0();
-        if jxp return JNULL;
-        jsv_JcSaveGameForm[X_JcSaveGameForm_f_FORM] = jt1;
+        jcb_JcSaveGameForm();
+        if jxp {
+            jcf_JcSaveGameForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

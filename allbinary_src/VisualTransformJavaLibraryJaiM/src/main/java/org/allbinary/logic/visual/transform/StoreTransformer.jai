@@ -6,6 +6,7 @@ jsv_JcStoreTransformer: [1] JV;
 jsd_JcStoreTransformer :: () {
 }
 jci_JcStoreTransformer: bool;
+jcf_JcStoreTransformer: bool;
 jdc_JcStoreTransformer: *JDesc;
 jdesc_JcStoreTransformer :: () -> *JDesc {
     if jdc_JcStoreTransformer return jdc_JcStoreTransformer;
@@ -30,12 +31,25 @@ jdisp_JcStoreTransformer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreTransformer_m_jclinit_0 :: () -> JV {
+jcb_JcStoreTransformer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTransformer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreTransformer_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreTransformer {
+        jr_init_failed(jdesc_JcStoreTransformer());
+        return JNULL;
+    }
     if !jci_JcStoreTransformer {
         jci_JcStoreTransformer = true;
-        jt1 = s_JcBasicTransformer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreTransformer();
+        if jxp {
+            jcf_JcStoreTransformer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

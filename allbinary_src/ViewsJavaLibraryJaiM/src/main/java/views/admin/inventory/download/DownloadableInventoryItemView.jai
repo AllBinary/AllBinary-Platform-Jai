@@ -26,6 +26,7 @@ jsd_JcDownloadableInventoryItemView :: () {
     jsv_JcDownloadableInventoryItemView[0] = jI(0);
 }
 jci_JcDownloadableInventoryItemView: bool;
+jcf_JcDownloadableInventoryItemView: bool;
 jdc_JcDownloadableInventoryItemView: *JDesc;
 jdesc_JcDownloadableInventoryItemView :: () -> *JDesc {
     if jdc_JcDownloadableInventoryItemView return jdc_JcDownloadableInventoryItemView;
@@ -80,13 +81,26 @@ jdisp_JcDownloadableInventoryItemView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDownloadableInventoryItemView_m_jclinit_0 :: () -> JV {
+jcb_JcDownloadableInventoryItemView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcDownloadableInventoryItemView[X_JcDownloadableInventoryItemView_f_TYPE__ID] = jI(11);
+    return JNULL;
+}
+s_JcDownloadableInventoryItemView_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownloadableInventoryItemView {
+        jr_init_failed(jdesc_JcDownloadableInventoryItemView());
+        return JNULL;
+    }
     if !jci_JcDownloadableInventoryItemView {
         jci_JcDownloadableInventoryItemView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcDownloadableInventoryItemView[X_JcDownloadableInventoryItemView_f_TYPE__ID] = jI(11);
+        jcb_JcDownloadableInventoryItemView();
+        if jxp {
+            jcf_JcDownloadableInventoryItemView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcImageJ2MEScaleUtil :: () {
     jsv_JcImageJ2MEScaleUtil[0] = JNULL;
 }
 jci_JcImageJ2MEScaleUtil: bool;
+jcf_JcImageJ2MEScaleUtil: bool;
 jdc_JcImageJ2MEScaleUtil: *JDesc;
 jdesc_JcImageJ2MEScaleUtil :: () -> *JDesc {
     if jdc_JcImageJ2MEScaleUtil return jdc_JcImageJ2MEScaleUtil;
@@ -43,13 +44,26 @@ jdisp_JcImageJ2MEScaleUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageJ2MEScaleUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImageJ2MEScaleUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageJ2MEScaleUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageJ2MEScaleUtil[X_JcImageJ2MEScaleUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImageJ2MEScaleUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageJ2MEScaleUtil {
+        jr_init_failed(jdesc_JcImageJ2MEScaleUtil());
+        return JNULL;
+    }
     if !jci_JcImageJ2MEScaleUtil {
         jci_JcImageJ2MEScaleUtil = true;
-        jt1 = s_JcImageJ2MEScaleUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageJ2MEScaleUtil[X_JcImageJ2MEScaleUtil_f_instance] = jt1;
+        jcb_JcImageJ2MEScaleUtil();
+        if jxp {
+            jcf_JcImageJ2MEScaleUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

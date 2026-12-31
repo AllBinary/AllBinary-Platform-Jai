@@ -11,6 +11,7 @@ jsv_JcCacheType: [1] JV;
 jsd_JcCacheType :: () {
 }
 jci_JcCacheType: bool;
+jcf_JcCacheType: bool;
 jdc_JcCacheType: *JDesc;
 jdesc_JcCacheType :: () -> *JDesc {
     if jdc_JcCacheType return jdc_JcCacheType;
@@ -43,9 +44,22 @@ jdisp_JcCacheType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCacheType :: () -> JV {
+    return JNULL;
+}
 s_JcCacheType_m_jclinit_0 :: () -> JV {
+    if jcf_JcCacheType {
+        jr_init_failed(jdesc_JcCacheType());
+        return JNULL;
+    }
     if !jci_JcCacheType {
         jci_JcCacheType = true;
+        jcb_JcCacheType();
+        if jxp {
+            jcf_JcCacheType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

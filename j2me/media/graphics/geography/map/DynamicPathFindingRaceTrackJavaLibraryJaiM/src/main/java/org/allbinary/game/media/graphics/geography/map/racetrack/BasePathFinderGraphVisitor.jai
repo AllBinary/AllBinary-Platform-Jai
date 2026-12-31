@@ -14,6 +14,7 @@ jsv_JcBasePathFinderGraphVisitor: [1] JV;
 jsd_JcBasePathFinderGraphVisitor :: () {
 }
 jci_JcBasePathFinderGraphVisitor: bool;
+jcf_JcBasePathFinderGraphVisitor: bool;
 jdc_JcBasePathFinderGraphVisitor: *JDesc;
 jdesc_JcBasePathFinderGraphVisitor :: () -> *JDesc {
     if jdc_JcBasePathFinderGraphVisitor return jdc_JcBasePathFinderGraphVisitor;
@@ -50,12 +51,25 @@ jdisp_JcBasePathFinderGraphVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasePathFinderGraphVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcBasePathFinderGraphVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPathFinderGraphVisitorBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasePathFinderGraphVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasePathFinderGraphVisitor {
+        jr_init_failed(jdesc_JcBasePathFinderGraphVisitor());
+        return JNULL;
+    }
     if !jci_JcBasePathFinderGraphVisitor {
         jci_JcBasePathFinderGraphVisitor = true;
-        jt1 = s_JcPathFinderGraphVisitorBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasePathFinderGraphVisitor();
+        if jxp {
+            jcf_JcBasePathFinderGraphVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

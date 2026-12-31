@@ -17,6 +17,7 @@ jsv_JcBasicProfileActionScriptInput: [1] JV;
 jsd_JcBasicProfileActionScriptInput :: () {
 }
 jci_JcBasicProfileActionScriptInput: bool;
+jcf_JcBasicProfileActionScriptInput: bool;
 jdc_JcBasicProfileActionScriptInput: *JDesc;
 jdesc_JcBasicProfileActionScriptInput :: () -> *JDesc {
     if jdc_JcBasicProfileActionScriptInput return jdc_JcBasicProfileActionScriptInput;
@@ -61,12 +62,25 @@ jdisp_JcBasicProfileActionScriptInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicProfileActionScriptInput_m_jclinit_0 :: () -> JV {
+jcb_JcBasicProfileActionScriptInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicProfileActionScriptProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicProfileActionScriptInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicProfileActionScriptInput {
+        jr_init_failed(jdesc_JcBasicProfileActionScriptInput());
+        return JNULL;
+    }
     if !jci_JcBasicProfileActionScriptInput {
         jci_JcBasicProfileActionScriptInput = true;
-        jt1 = s_JcBasicProfileActionScriptProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicProfileActionScriptInput();
+        if jxp {
+            jcf_JcBasicProfileActionScriptInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

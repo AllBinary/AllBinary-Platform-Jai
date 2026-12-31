@@ -8,6 +8,7 @@ jsv_JcTrueTypeFontUtilBase: [1] JV;
 jsd_JcTrueTypeFontUtilBase :: () {
 }
 jci_JcTrueTypeFontUtilBase: bool;
+jcf_JcTrueTypeFontUtilBase: bool;
 jdc_JcTrueTypeFontUtilBase: *JDesc;
 jdesc_JcTrueTypeFontUtilBase :: () -> *JDesc {
     if jdc_JcTrueTypeFontUtilBase return jdc_JcTrueTypeFontUtilBase;
@@ -36,9 +37,22 @@ jdisp_JcTrueTypeFontUtilBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTrueTypeFontUtilBase :: () -> JV {
+    return JNULL;
+}
 s_JcTrueTypeFontUtilBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcTrueTypeFontUtilBase {
+        jr_init_failed(jdesc_JcTrueTypeFontUtilBase());
+        return JNULL;
+    }
     if !jci_JcTrueTypeFontUtilBase {
         jci_JcTrueTypeFontUtilBase = true;
+        jcb_JcTrueTypeFontUtilBase();
+        if jxp {
+            jcf_JcTrueTypeFontUtilBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

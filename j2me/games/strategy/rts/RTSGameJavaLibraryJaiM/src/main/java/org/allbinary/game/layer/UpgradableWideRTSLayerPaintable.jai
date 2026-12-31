@@ -11,6 +11,7 @@ jsv_JcUpgradableWideRTSLayerPaintable: [1] JV;
 jsd_JcUpgradableWideRTSLayerPaintable :: () {
 }
 jci_JcUpgradableWideRTSLayerPaintable: bool;
+jcf_JcUpgradableWideRTSLayerPaintable: bool;
 jdc_JcUpgradableWideRTSLayerPaintable: *JDesc;
 jdesc_JcUpgradableWideRTSLayerPaintable :: () -> *JDesc {
     if jdc_JcUpgradableWideRTSLayerPaintable return jdc_JcUpgradableWideRTSLayerPaintable;
@@ -44,12 +45,25 @@ jdisp_JcUpgradableWideRTSLayerPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpgradableWideRTSLayerPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcUpgradableWideRTSLayerPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRTSLayerCompositePaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUpgradableWideRTSLayerPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpgradableWideRTSLayerPaintable {
+        jr_init_failed(jdesc_JcUpgradableWideRTSLayerPaintable());
+        return JNULL;
+    }
     if !jci_JcUpgradableWideRTSLayerPaintable {
         jci_JcUpgradableWideRTSLayerPaintable = true;
-        jt1 = s_JcRTSLayerCompositePaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUpgradableWideRTSLayerPaintable();
+        if jxp {
+            jcf_JcUpgradableWideRTSLayerPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

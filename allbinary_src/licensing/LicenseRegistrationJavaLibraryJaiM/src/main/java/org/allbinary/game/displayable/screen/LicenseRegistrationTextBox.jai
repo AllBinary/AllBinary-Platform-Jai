@@ -18,6 +18,7 @@ jsd_JcLicenseRegistrationTextBox :: () {
     jsv_JcLicenseRegistrationTextBox[1] = JNULL;
 }
 jci_JcLicenseRegistrationTextBox: bool;
+jcf_JcLicenseRegistrationTextBox: bool;
 jdc_JcLicenseRegistrationTextBox: *JDesc;
 jdesc_JcLicenseRegistrationTextBox :: () -> *JDesc {
     if jdc_JcLicenseRegistrationTextBox return jdc_JcLicenseRegistrationTextBox;
@@ -55,32 +56,45 @@ jdisp_JcLicenseRegistrationTextBox :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLicenseRegistrationTextBox_m_jclinit_0 :: () -> JV {
+jcb_JcLicenseRegistrationTextBox :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcCustomTextBox_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jss_JcCommand();
+    if jxp return JNULL;
+    jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
+    jt4 = s_JcCommand_m_jnew_4(jr_s("Register"), jt2, jt3, jI(3));
+    if jxp return JNULL;
+    jsv_JcLicenseRegistrationTextBox[X_JcLicenseRegistrationTextBox_f_DISPLAY__COMMAND] = jt4;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jss_JcCommand();
+    if jxp return JNULL;
+    jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
+    jt4 = s_JcCommand_m_jnew_4(jr_s("Submit"), jt2, jt3, jI(3));
+    if jxp return JNULL;
+    jsv_JcLicenseRegistrationTextBox[X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND] = jt4;
+    return JNULL;
+}
+s_JcLicenseRegistrationTextBox_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseRegistrationTextBox {
+        jr_init_failed(jdesc_JcLicenseRegistrationTextBox());
+        return JNULL;
+    }
     if !jci_JcLicenseRegistrationTextBox {
         jci_JcLicenseRegistrationTextBox = true;
-        jt1 = s_JcCustomTextBox_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jss_JcCommand();
-        if jxp return JNULL;
-        jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
-        jt4 = s_JcCommand_m_jnew_4(jr_s("Register"), jt2, jt3, jI(3));
-        if jxp return JNULL;
-        jsv_JcLicenseRegistrationTextBox[X_JcLicenseRegistrationTextBox_f_DISPLAY__COMMAND] = jt4;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jss_JcCommand();
-        if jxp return JNULL;
-        jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
-        jt4 = s_JcCommand_m_jnew_4(jr_s("Submit"), jt2, jt3, jI(3));
-        if jxp return JNULL;
-        jsv_JcLicenseRegistrationTextBox[X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND] = jt4;
+        jcb_JcLicenseRegistrationTextBox();
+        if jxp {
+            jcf_JcLicenseRegistrationTextBox = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

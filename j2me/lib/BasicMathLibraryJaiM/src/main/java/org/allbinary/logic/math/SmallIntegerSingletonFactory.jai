@@ -23,6 +23,7 @@ jsd_JcSmallIntegerSingletonFactory :: () {
     jsv_JcSmallIntegerSingletonFactory[0] = JNULL;
 }
 jci_JcSmallIntegerSingletonFactory: bool;
+jcf_JcSmallIntegerSingletonFactory: bool;
 jdc_JcSmallIntegerSingletonFactory: *JDesc;
 jdesc_JcSmallIntegerSingletonFactory :: () -> *JDesc {
     if jdc_JcSmallIntegerSingletonFactory return jdc_JcSmallIntegerSingletonFactory;
@@ -73,13 +74,26 @@ jdisp_JcSmallIntegerSingletonFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSmallIntegerSingletonFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSmallIntegerSingletonFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSmallIntegerSingletonFactory[X_JcSmallIntegerSingletonFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSmallIntegerSingletonFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSmallIntegerSingletonFactory {
+        jr_init_failed(jdesc_JcSmallIntegerSingletonFactory());
+        return JNULL;
+    }
     if !jci_JcSmallIntegerSingletonFactory {
         jci_JcSmallIntegerSingletonFactory = true;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSmallIntegerSingletonFactory[X_JcSmallIntegerSingletonFactory_f_instance] = jt1;
+        jcb_JcSmallIntegerSingletonFactory();
+        if jxp {
+            jcf_JcSmallIntegerSingletonFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

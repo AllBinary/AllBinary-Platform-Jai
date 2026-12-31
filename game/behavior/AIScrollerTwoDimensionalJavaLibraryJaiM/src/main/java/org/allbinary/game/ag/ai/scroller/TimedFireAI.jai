@@ -11,6 +11,7 @@ jsd_JcTimedFireAI :: () {
     jsv_JcTimedFireAI[0] = JNULL;
 }
 jci_JcTimedFireAI: bool;
+jcf_JcTimedFireAI: bool;
 jdc_JcTimedFireAI: *JDesc;
 jdesc_JcTimedFireAI :: () -> *JDesc {
     if jdc_JcTimedFireAI return jdc_JcTimedFireAI;
@@ -39,17 +40,30 @@ jdisp_JcTimedFireAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTimedFireAI_m_jclinit_0 :: () -> JV {
+jcb_JcTimedFireAI :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(1)]);
+    if jxp return JNULL;
+    jsv_JcTimedFireAI[X_JcTimedFireAI_f_TIME] = jt2;
+    return JNULL;
+}
+s_JcTimedFireAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimedFireAI {
+        jr_init_failed(jdesc_JcTimedFireAI());
+        return JNULL;
+    }
     if !jci_JcTimedFireAI {
         jci_JcTimedFireAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(1)]);
-        if jxp return JNULL;
-        jsv_JcTimedFireAI[X_JcTimedFireAI_f_TIME] = jt2;
+        jcb_JcTimedFireAI();
+        if jxp {
+            jcf_JcTimedFireAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

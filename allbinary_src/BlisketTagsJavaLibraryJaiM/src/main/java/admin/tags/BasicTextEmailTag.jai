@@ -13,6 +13,7 @@ jsv_JcBasicTextEmailTag: [1] JV;
 jsd_JcBasicTextEmailTag :: () {
 }
 jci_JcBasicTextEmailTag: bool;
+jcf_JcBasicTextEmailTag: bool;
 jdc_JcBasicTextEmailTag: *JDesc;
 jdesc_JcBasicTextEmailTag :: () -> *JDesc {
     if jdc_JcBasicTextEmailTag return jdc_JcBasicTextEmailTag;
@@ -51,12 +52,25 @@ jdisp_JcBasicTextEmailTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicTextEmailTag_m_jclinit_0 :: () -> JV {
+jcb_JcBasicTextEmailTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomTagSupport_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicTextEmailTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTextEmailTag {
+        jr_init_failed(jdesc_JcBasicTextEmailTag());
+        return JNULL;
+    }
     if !jci_JcBasicTextEmailTag {
         jci_JcBasicTextEmailTag = true;
-        jt1 = s_JcCustomTagSupport_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicTextEmailTag();
+        if jxp {
+            jcf_JcBasicTextEmailTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

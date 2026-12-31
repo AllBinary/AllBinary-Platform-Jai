@@ -12,6 +12,7 @@ jsv_JcHttpFilePermissions: [1] JV;
 jsd_JcHttpFilePermissions :: () {
 }
 jci_JcHttpFilePermissions: bool;
+jcf_JcHttpFilePermissions: bool;
 jdc_JcHttpFilePermissions: *JDesc;
 jdesc_JcHttpFilePermissions :: () -> *JDesc {
     if jdc_JcHttpFilePermissions return jdc_JcHttpFilePermissions;
@@ -44,9 +45,22 @@ jdisp_JcHttpFilePermissions :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHttpFilePermissions :: () -> JV {
+    return JNULL;
+}
 s_JcHttpFilePermissions_m_jclinit_0 :: () -> JV {
+    if jcf_JcHttpFilePermissions {
+        jr_init_failed(jdesc_JcHttpFilePermissions());
+        return JNULL;
+    }
     if !jci_JcHttpFilePermissions {
         jci_JcHttpFilePermissions = true;
+        jcb_JcHttpFilePermissions();
+        if jxp {
+            jcf_JcHttpFilePermissions = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

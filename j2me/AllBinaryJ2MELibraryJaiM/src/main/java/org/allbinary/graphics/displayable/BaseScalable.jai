@@ -10,6 +10,7 @@ jsv_JcBaseScalable: [1] JV;
 jsd_JcBaseScalable :: () {
 }
 jci_JcBaseScalable: bool;
+jcf_JcBaseScalable: bool;
 jdc_JcBaseScalable: *JDesc;
 jdesc_JcBaseScalable :: () -> *JDesc {
     if jdc_JcBaseScalable return jdc_JcBaseScalable;
@@ -46,9 +47,22 @@ jdisp_JcBaseScalable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseScalable :: () -> JV {
+    return JNULL;
+}
 s_JcBaseScalable_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseScalable {
+        jr_init_failed(jdesc_JcBaseScalable());
+        return JNULL;
+    }
     if !jci_JcBaseScalable {
         jci_JcBaseScalable = true;
+        jcb_JcBaseScalable();
+        if jxp {
+            jcf_JcBaseScalable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

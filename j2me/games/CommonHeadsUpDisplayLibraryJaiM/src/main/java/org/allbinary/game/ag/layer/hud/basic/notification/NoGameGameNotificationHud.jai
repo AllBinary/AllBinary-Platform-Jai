@@ -6,6 +6,7 @@ jsv_JcNoGameGameNotificationHud: [1] JV;
 jsd_JcNoGameGameNotificationHud :: () {
 }
 jci_JcNoGameGameNotificationHud: bool;
+jcf_JcNoGameGameNotificationHud: bool;
 jdc_JcNoGameGameNotificationHud: *JDesc;
 jdesc_JcNoGameGameNotificationHud :: () -> *JDesc {
     if jdc_JcNoGameGameNotificationHud return jdc_JcNoGameGameNotificationHud;
@@ -33,12 +34,25 @@ jdisp_JcNoGameGameNotificationHud :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoGameGameNotificationHud_m_jclinit_0 :: () -> JV {
+jcb_JcNoGameGameNotificationHud :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameNotificationHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNoGameGameNotificationHud_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoGameGameNotificationHud {
+        jr_init_failed(jdesc_JcNoGameGameNotificationHud());
+        return JNULL;
+    }
     if !jci_JcNoGameGameNotificationHud {
         jci_JcNoGameGameNotificationHud = true;
-        jt1 = s_JcGameNotificationHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNoGameGameNotificationHud();
+        if jxp {
+            jcf_JcNoGameGameNotificationHud = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

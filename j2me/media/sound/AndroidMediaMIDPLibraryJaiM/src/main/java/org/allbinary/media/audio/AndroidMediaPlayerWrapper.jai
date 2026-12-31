@@ -22,6 +22,7 @@ jsd_JcAndroidMediaPlayerWrapper :: () {
     jsv_JcAndroidMediaPlayerWrapper[0] = JNULL;
 }
 jci_JcAndroidMediaPlayerWrapper: bool;
+jcf_JcAndroidMediaPlayerWrapper: bool;
 jdc_JcAndroidMediaPlayerWrapper: *JDesc;
 jdesc_JcAndroidMediaPlayerWrapper :: () -> *JDesc {
     if jdc_JcAndroidMediaPlayerWrapper return jdc_JcAndroidMediaPlayerWrapper;
@@ -72,15 +73,28 @@ jdisp_JcAndroidMediaPlayerWrapper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidMediaPlayerWrapper_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidMediaPlayerWrapper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicPlayer_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcAndroidMediaPlayerWrapper_m_jm__createPlayerWrapper_0();
+    if jxp return JNULL;
+    jsv_JcAndroidMediaPlayerWrapper[X_JcAndroidMediaPlayerWrapper_f_NULL__ANDROID__MEDIA__PLAYER__WRAPPER] = jt1;
+    return JNULL;
+}
+s_JcAndroidMediaPlayerWrapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidMediaPlayerWrapper {
+        jr_init_failed(jdesc_JcAndroidMediaPlayerWrapper());
+        return JNULL;
+    }
     if !jci_JcAndroidMediaPlayerWrapper {
         jci_JcAndroidMediaPlayerWrapper = true;
-        jt1 = s_JcBasicPlayer_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcAndroidMediaPlayerWrapper_m_jm__createPlayerWrapper_0();
-        if jxp return JNULL;
-        jsv_JcAndroidMediaPlayerWrapper[X_JcAndroidMediaPlayerWrapper_f_NULL__ANDROID__MEDIA__PLAYER__WRAPPER] = jt1;
+        jcb_JcAndroidMediaPlayerWrapper();
+        if jxp {
+            jcf_JcAndroidMediaPlayerWrapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -256,6 +270,8 @@ i_JcAndroidMediaPlayerWrapper_m_jm__setLoopCount_1 :: (jthis: JV, a1: JV) -> JV 
 i_JcAndroidMediaPlayerWrapper_m_jm__addPlayerListener_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__playerListener: JV = a1;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcBasicPlayer(), Z_jm__addPlayerListener_1, JV.[v_l__playerListener]);
     if jxp return JNULL;
     return JNULL;
@@ -329,6 +345,8 @@ i_JcAndroidMediaPlayerWrapper_m_jm__start_0 :: (jthis: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__mediaPlayer);
         if jxp break jty1;
@@ -379,6 +397,8 @@ i_JcAndroidMediaPlayerWrapper_m_jm__stop_0 :: (jthis: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__mediaPlayer);
         if jxp break jty1;

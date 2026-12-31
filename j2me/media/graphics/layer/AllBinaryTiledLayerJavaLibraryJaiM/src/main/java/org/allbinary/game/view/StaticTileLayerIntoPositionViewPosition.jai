@@ -13,6 +13,7 @@ jsd_JcStaticTileLayerIntoPositionViewPosition :: () {
     jsv_JcStaticTileLayerIntoPositionViewPosition[1] = JNULL;
 }
 jci_JcStaticTileLayerIntoPositionViewPosition: bool;
+jcf_JcStaticTileLayerIntoPositionViewPosition: bool;
 jdc_JcStaticTileLayerIntoPositionViewPosition: *JDesc;
 jdesc_JcStaticTileLayerIntoPositionViewPosition :: () -> *JDesc {
     if jdc_JcStaticTileLayerIntoPositionViewPosition return jdc_JcStaticTileLayerIntoPositionViewPosition;
@@ -46,19 +47,32 @@ jdisp_JcStaticTileLayerIntoPositionViewPosition :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
-s_JcStaticTileLayerIntoPositionViewPosition_m_jclinit_0 :: () -> JV {
+jcb_JcStaticTileLayerIntoPositionViewPosition :: () -> JV {
     jt1: JV;
+    jt1 = s_JcViewPosition_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullLayer_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jsv_JcStaticTileLayerIntoPositionViewPosition[X_JcStaticTileLayerIntoPositionViewPosition_f_tiledLayer] = jt1;
+    jss_JcAllBinaryLayer();
+    if jxp return JNULL;
+    jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
+    jsv_JcStaticTileLayerIntoPositionViewPosition[X_JcStaticTileLayerIntoPositionViewPosition_f_layer] = jt1;
+    return JNULL;
+}
+s_JcStaticTileLayerIntoPositionViewPosition_m_jclinit_0 :: () -> JV {
+    if jcf_JcStaticTileLayerIntoPositionViewPosition {
+        jr_init_failed(jdesc_JcStaticTileLayerIntoPositionViewPosition());
+        return JNULL;
+    }
     if !jci_JcStaticTileLayerIntoPositionViewPosition {
         jci_JcStaticTileLayerIntoPositionViewPosition = true;
-        jt1 = s_JcViewPosition_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullLayer_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jsv_JcStaticTileLayerIntoPositionViewPosition[X_JcStaticTileLayerIntoPositionViewPosition_f_tiledLayer] = jt1;
-        jss_JcAllBinaryLayer();
-        if jxp return JNULL;
-        jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
-        jsv_JcStaticTileLayerIntoPositionViewPosition[X_JcStaticTileLayerIntoPositionViewPosition_f_layer] = jt1;
+        jcb_JcStaticTileLayerIntoPositionViewPosition();
+        if jxp {
+            jcf_JcStaticTileLayerIntoPositionViewPosition = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

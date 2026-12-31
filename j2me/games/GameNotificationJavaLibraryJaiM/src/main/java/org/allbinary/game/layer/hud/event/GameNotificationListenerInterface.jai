@@ -6,6 +6,7 @@ jsv_JcGameNotificationListenerInterface: [1] JV;
 jsd_JcGameNotificationListenerInterface :: () {
 }
 jci_JcGameNotificationListenerInterface: bool;
+jcf_JcGameNotificationListenerInterface: bool;
 jdc_JcGameNotificationListenerInterface: *JDesc;
 jdesc_JcGameNotificationListenerInterface :: () -> *JDesc {
     if jdc_JcGameNotificationListenerInterface return jdc_JcGameNotificationListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcGameNotificationListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameNotificationListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGameNotificationListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameNotificationListenerInterface {
+        jr_init_failed(jdesc_JcGameNotificationListenerInterface());
+        return JNULL;
+    }
     if !jci_JcGameNotificationListenerInterface {
         jci_JcGameNotificationListenerInterface = true;
+        jcb_JcGameNotificationListenerInterface();
+        if jxp {
+            jcf_JcGameNotificationListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

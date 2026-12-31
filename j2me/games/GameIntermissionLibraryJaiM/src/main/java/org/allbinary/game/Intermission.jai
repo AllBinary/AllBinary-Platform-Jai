@@ -13,6 +13,7 @@ jsv_JcIntermission: [1] JV;
 jsd_JcIntermission :: () {
 }
 jci_JcIntermission: bool;
+jcf_JcIntermission: bool;
 jdc_JcIntermission: *JDesc;
 jdesc_JcIntermission :: () -> *JDesc {
     if jdc_JcIntermission return jdc_JcIntermission;
@@ -52,9 +53,22 @@ jdisp_JcIntermission :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcIntermission :: () -> JV {
+    return JNULL;
+}
 s_JcIntermission_m_jclinit_0 :: () -> JV {
+    if jcf_JcIntermission {
+        jr_init_failed(jdesc_JcIntermission());
+        return JNULL;
+    }
     if !jci_JcIntermission {
         jci_JcIntermission = true;
+        jcb_JcIntermission();
+        if jxp {
+            jcf_JcIntermission = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

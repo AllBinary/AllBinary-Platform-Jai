@@ -8,6 +8,7 @@ jsd_JcLicenseInterfaceSingleton :: () {
     jsv_JcLicenseInterfaceSingleton[0] = JNULL;
 }
 jci_JcLicenseInterfaceSingleton: bool;
+jcf_JcLicenseInterfaceSingleton: bool;
 jdc_JcLicenseInterfaceSingleton: *JDesc;
 jdesc_JcLicenseInterfaceSingleton :: () -> *JDesc {
     if jdc_JcLicenseInterfaceSingleton return jdc_JcLicenseInterfaceSingleton;
@@ -35,13 +36,26 @@ jdisp_JcLicenseInterfaceSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLicenseInterfaceSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcLicenseInterfaceSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbeNoLicense_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jsv_JcLicenseInterfaceSingleton[X_JcLicenseInterfaceSingleton_f_licenseInterface] = jt1;
+    return JNULL;
+}
+s_JcLicenseInterfaceSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseInterfaceSingleton {
+        jr_init_failed(jdesc_JcLicenseInterfaceSingleton());
+        return JNULL;
+    }
     if !jci_JcLicenseInterfaceSingleton {
         jci_JcLicenseInterfaceSingleton = true;
-        jt1 = s_JcAbeNoLicense_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jsv_JcLicenseInterfaceSingleton[X_JcLicenseInterfaceSingleton_f_licenseInterface] = jt1;
+        jcb_JcLicenseInterfaceSingleton();
+        if jxp {
+            jcf_JcLicenseInterfaceSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

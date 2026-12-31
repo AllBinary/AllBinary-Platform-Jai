@@ -11,6 +11,7 @@ jsv_JcStoreFrontStatisticsComponent: [1] JV;
 jsd_JcStoreFrontStatisticsComponent :: () {
 }
 jci_JcStoreFrontStatisticsComponent: bool;
+jcf_JcStoreFrontStatisticsComponent: bool;
 jdc_JcStoreFrontStatisticsComponent: *JDesc;
 jdesc_JcStoreFrontStatisticsComponent :: () -> *JDesc {
     if jdc_JcStoreFrontStatisticsComponent return jdc_JcStoreFrontStatisticsComponent;
@@ -42,12 +43,25 @@ jdisp_JcStoreFrontStatisticsComponent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontStatisticsComponent_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontStatisticsComponent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreFrontStatisticsComponent_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontStatisticsComponent {
+        jr_init_failed(jdesc_JcStoreFrontStatisticsComponent());
+        return JNULL;
+    }
     if !jci_JcStoreFrontStatisticsComponent {
         jci_JcStoreFrontStatisticsComponent = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreFrontStatisticsComponent();
+        if jxp {
+            jcf_JcStoreFrontStatisticsComponent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

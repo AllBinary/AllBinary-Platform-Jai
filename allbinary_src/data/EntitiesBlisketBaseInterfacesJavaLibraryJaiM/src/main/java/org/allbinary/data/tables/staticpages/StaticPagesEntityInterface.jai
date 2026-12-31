@@ -9,6 +9,7 @@ jsv_JcStaticPagesEntityInterface: [1] JV;
 jsd_JcStaticPagesEntityInterface :: () {
 }
 jci_JcStaticPagesEntityInterface: bool;
+jcf_JcStaticPagesEntityInterface: bool;
 jdc_JcStaticPagesEntityInterface: *JDesc;
 jdesc_JcStaticPagesEntityInterface :: () -> *JDesc {
     if jdc_JcStaticPagesEntityInterface return jdc_JcStaticPagesEntityInterface;
@@ -40,9 +41,22 @@ jdisp_JcStaticPagesEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStaticPagesEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcStaticPagesEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcStaticPagesEntityInterface {
+        jr_init_failed(jdesc_JcStaticPagesEntityInterface());
+        return JNULL;
+    }
     if !jci_JcStaticPagesEntityInterface {
         jci_JcStaticPagesEntityInterface = true;
+        jcb_JcStaticPagesEntityInterface();
+        if jxp {
+            jcf_JcStaticPagesEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

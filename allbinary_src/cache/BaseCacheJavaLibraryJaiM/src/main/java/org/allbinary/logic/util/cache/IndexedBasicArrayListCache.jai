@@ -16,6 +16,7 @@ jsv_JcIndexedBasicArrayListCache: [1] JV;
 jsd_JcIndexedBasicArrayListCache :: () {
 }
 jci_JcIndexedBasicArrayListCache: bool;
+jcf_JcIndexedBasicArrayListCache: bool;
 jdc_JcIndexedBasicArrayListCache: *JDesc;
 jdesc_JcIndexedBasicArrayListCache :: () -> *JDesc {
     if jdc_JcIndexedBasicArrayListCache return jdc_JcIndexedBasicArrayListCache;
@@ -61,12 +62,25 @@ jdisp_JcIndexedBasicArrayListCache :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcIndexedBasicArrayListCache_m_jclinit_0 :: () -> JV {
+jcb_JcIndexedBasicArrayListCache :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseBasicArrayListCache_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcIndexedBasicArrayListCache_m_jclinit_0 :: () -> JV {
+    if jcf_JcIndexedBasicArrayListCache {
+        jr_init_failed(jdesc_JcIndexedBasicArrayListCache());
+        return JNULL;
+    }
     if !jci_JcIndexedBasicArrayListCache {
         jci_JcIndexedBasicArrayListCache = true;
-        jt1 = s_JcBaseBasicArrayListCache_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcIndexedBasicArrayListCache();
+        if jxp {
+            jcf_JcIndexedBasicArrayListCache = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

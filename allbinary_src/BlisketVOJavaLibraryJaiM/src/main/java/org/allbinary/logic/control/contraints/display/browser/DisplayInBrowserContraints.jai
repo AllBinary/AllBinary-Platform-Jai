@@ -18,6 +18,7 @@ jsv_JcDisplayInBrowserContraints: [1] JV;
 jsd_JcDisplayInBrowserContraints :: () {
 }
 jci_JcDisplayInBrowserContraints: bool;
+jcf_JcDisplayInBrowserContraints: bool;
 jdc_JcDisplayInBrowserContraints: *JDesc;
 jdesc_JcDisplayInBrowserContraints :: () -> *JDesc {
     if jdc_JcDisplayInBrowserContraints return jdc_JcDisplayInBrowserContraints;
@@ -63,9 +64,22 @@ jdisp_JcDisplayInBrowserContraints :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDisplayInBrowserContraints :: () -> JV {
+    return JNULL;
+}
 s_JcDisplayInBrowserContraints_m_jclinit_0 :: () -> JV {
+    if jcf_JcDisplayInBrowserContraints {
+        jr_init_failed(jdesc_JcDisplayInBrowserContraints());
+        return JNULL;
+    }
     if !jci_JcDisplayInBrowserContraints {
         jci_JcDisplayInBrowserContraints = true;
+        jcb_JcDisplayInBrowserContraints();
+        if jxp {
+            jcf_JcDisplayInBrowserContraints = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

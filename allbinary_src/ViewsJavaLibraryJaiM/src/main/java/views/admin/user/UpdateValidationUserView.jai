@@ -14,6 +14,7 @@ jsv_JcUpdateValidationUserView: [1] JV;
 jsd_JcUpdateValidationUserView :: () {
 }
 jci_JcUpdateValidationUserView: bool;
+jcf_JcUpdateValidationUserView: bool;
 jdc_JcUpdateValidationUserView: *JDesc;
 jdesc_JcUpdateValidationUserView :: () -> *JDesc {
     if jdc_JcUpdateValidationUserView return jdc_JcUpdateValidationUserView;
@@ -53,12 +54,25 @@ jdisp_JcUpdateValidationUserView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpdateValidationUserView_m_jclinit_0 :: () -> JV {
+jcb_JcUpdateValidationUserView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpContextView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUpdateValidationUserView_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateValidationUserView {
+        jr_init_failed(jdesc_JcUpdateValidationUserView());
+        return JNULL;
+    }
     if !jci_JcUpdateValidationUserView {
         jci_JcUpdateValidationUserView = true;
-        jt1 = s_JcHttpContextView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUpdateValidationUserView();
+        if jxp {
+            jcf_JcUpdateValidationUserView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

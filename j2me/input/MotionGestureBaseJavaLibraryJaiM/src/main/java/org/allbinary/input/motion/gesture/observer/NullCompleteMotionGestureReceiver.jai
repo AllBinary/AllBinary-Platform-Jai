@@ -8,6 +8,7 @@ jsv_JcNullCompleteMotionGestureReceiver: [1] JV;
 jsd_JcNullCompleteMotionGestureReceiver :: () {
 }
 jci_JcNullCompleteMotionGestureReceiver: bool;
+jcf_JcNullCompleteMotionGestureReceiver: bool;
 jdc_JcNullCompleteMotionGestureReceiver: *JDesc;
 jdesc_JcNullCompleteMotionGestureReceiver :: () -> *JDesc {
     if jdc_JcNullCompleteMotionGestureReceiver return jdc_JcNullCompleteMotionGestureReceiver;
@@ -39,9 +40,22 @@ jdisp_JcNullCompleteMotionGestureReceiver :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNullCompleteMotionGestureReceiver :: () -> JV {
+    return JNULL;
+}
 s_JcNullCompleteMotionGestureReceiver_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullCompleteMotionGestureReceiver {
+        jr_init_failed(jdesc_JcNullCompleteMotionGestureReceiver());
+        return JNULL;
+    }
     if !jci_JcNullCompleteMotionGestureReceiver {
         jci_JcNullCompleteMotionGestureReceiver = true;
+        jcb_JcNullCompleteMotionGestureReceiver();
+        if jxp {
+            jcf_JcNullCompleteMotionGestureReceiver = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

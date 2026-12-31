@@ -8,6 +8,7 @@ jsd_JcRemoteErrorHighScoresSingletonFactory :: () {
     jsv_JcRemoteErrorHighScoresSingletonFactory[0] = JNULL;
 }
 jci_JcRemoteErrorHighScoresSingletonFactory: bool;
+jcf_JcRemoteErrorHighScoresSingletonFactory: bool;
 jdc_JcRemoteErrorHighScoresSingletonFactory: *JDesc;
 jdesc_JcRemoteErrorHighScoresSingletonFactory :: () -> *JDesc {
     if jdc_JcRemoteErrorHighScoresSingletonFactory return jdc_JcRemoteErrorHighScoresSingletonFactory;
@@ -35,21 +36,34 @@ jdisp_JcRemoteErrorHighScoresSingletonFactory :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
-s_JcRemoteErrorHighScoresSingletonFactory_m_jclinit_0 :: () -> JV {
+jcb_JcRemoteErrorHighScoresSingletonFactory :: () -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__LOADING);
+    if jxp return JNULL;
+    jt3 = s_JcCommonStrings_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_getf(jt3, Q_f__PERIODS);
+    if jxp return JNULL;
+    jt5 = s_JcHighScores_m_jnew_3(jt2, jr_s("Remote High Scores Did Not Load"), jt4);
+    if jxp return JNULL;
+    jsv_JcRemoteErrorHighScoresSingletonFactory[X_JcRemoteErrorHighScoresSingletonFactory_f_SINGLETON] = jt5;
+    return JNULL;
+}
+s_JcRemoteErrorHighScoresSingletonFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRemoteErrorHighScoresSingletonFactory {
+        jr_init_failed(jdesc_JcRemoteErrorHighScoresSingletonFactory());
+        return JNULL;
+    }
     if !jci_JcRemoteErrorHighScoresSingletonFactory {
         jci_JcRemoteErrorHighScoresSingletonFactory = true;
-        jt1 = s_JcCommonStrings_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__LOADING);
-        if jxp return JNULL;
-        jt3 = s_JcCommonStrings_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt4 = jr_getf(jt3, Q_f__PERIODS);
-        if jxp return JNULL;
-        jt5 = s_JcHighScores_m_jnew_3(jt2, jr_s("Remote High Scores Did Not Load"), jt4);
-        if jxp return JNULL;
-        jsv_JcRemoteErrorHighScoresSingletonFactory[X_JcRemoteErrorHighScoresSingletonFactory_f_SINGLETON] = jt5;
+        jcb_JcRemoteErrorHighScoresSingletonFactory();
+        if jxp {
+            jcf_JcRemoteErrorHighScoresSingletonFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

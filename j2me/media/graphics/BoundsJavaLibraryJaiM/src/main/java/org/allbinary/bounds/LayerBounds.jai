@@ -12,6 +12,7 @@ jsv_JcLayerBounds: [1] JV;
 jsd_JcLayerBounds :: () {
 }
 jci_JcLayerBounds: bool;
+jcf_JcLayerBounds: bool;
 jdc_JcLayerBounds: *JDesc;
 jdesc_JcLayerBounds :: () -> *JDesc {
     if jdc_JcLayerBounds return jdc_JcLayerBounds;
@@ -47,9 +48,22 @@ jdisp_JcLayerBounds :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerBounds :: () -> JV {
+    return JNULL;
+}
 s_JcLayerBounds_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerBounds {
+        jr_init_failed(jdesc_JcLayerBounds());
+        return JNULL;
+    }
     if !jci_JcLayerBounds {
         jci_JcLayerBounds = true;
+        jcb_JcLayerBounds();
+        if jxp {
+            jcf_JcLayerBounds = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

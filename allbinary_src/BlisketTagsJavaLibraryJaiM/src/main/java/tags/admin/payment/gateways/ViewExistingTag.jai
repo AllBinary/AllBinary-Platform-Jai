@@ -7,6 +7,7 @@ jsv_JcViewExistingTag: [1] JV;
 jsd_JcViewExistingTag :: () {
 }
 jci_JcViewExistingTag: bool;
+jcf_JcViewExistingTag: bool;
 jdc_JcViewExistingTag: *JDesc;
 jdesc_JcViewExistingTag :: () -> *JDesc {
     if jdc_JcViewExistingTag return jdc_JcViewExistingTag;
@@ -36,12 +37,25 @@ jdisp_JcViewExistingTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcViewExistingTag_m_jclinit_0 :: () -> JV {
+jcb_JcViewExistingTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcViewExistingTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewExistingTag {
+        jr_init_failed(jdesc_JcViewExistingTag());
+        return JNULL;
+    }
     if !jci_JcViewExistingTag {
         jci_JcViewExistingTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcViewExistingTag();
+        if jxp {
+            jcf_JcViewExistingTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

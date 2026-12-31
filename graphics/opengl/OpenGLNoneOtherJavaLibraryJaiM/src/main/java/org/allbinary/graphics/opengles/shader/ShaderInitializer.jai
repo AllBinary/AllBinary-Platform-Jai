@@ -10,6 +10,7 @@ jsd_JcShaderInitializer :: () {
     jsv_JcShaderInitializer[0] = JNULL;
 }
 jci_JcShaderInitializer: bool;
+jcf_JcShaderInitializer: bool;
 jdc_JcShaderInitializer: *JDesc;
 jdesc_JcShaderInitializer :: () -> *JDesc {
     if jdc_JcShaderInitializer return jdc_JcShaderInitializer;
@@ -40,13 +41,26 @@ jdisp_JcShaderInitializer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShaderInitializer_m_jclinit_0 :: () -> JV {
+jcb_JcShaderInitializer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShaderInitializer_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcShaderInitializer[X_JcShaderInitializer_f_instance] = jt1;
+    return JNULL;
+}
+s_JcShaderInitializer_m_jclinit_0 :: () -> JV {
+    if jcf_JcShaderInitializer {
+        jr_init_failed(jdesc_JcShaderInitializer());
+        return JNULL;
+    }
     if !jci_JcShaderInitializer {
         jci_JcShaderInitializer = true;
-        jt1 = s_JcShaderInitializer_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcShaderInitializer[X_JcShaderInitializer_f_instance] = jt1;
+        jcb_JcShaderInitializer();
+        if jxp {
+            jcf_JcShaderInitializer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

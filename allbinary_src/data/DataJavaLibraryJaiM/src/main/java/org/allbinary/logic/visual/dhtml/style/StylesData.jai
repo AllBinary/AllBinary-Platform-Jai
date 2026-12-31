@@ -9,6 +9,7 @@ jsd_JcStylesData :: () {
     jsv_JcStylesData[0] = JNULL;
 }
 jci_JcStylesData: bool;
+jcf_JcStylesData: bool;
 jdc_JcStylesData: *JDesc;
 jdesc_JcStylesData :: () -> *JDesc {
     if jdc_JcStylesData return jdc_JcStylesData;
@@ -37,13 +38,26 @@ jdisp_JcStylesData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStylesData_m_jclinit_0 :: () -> JV {
+jcb_JcStylesData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStylesData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStylesData[X_JcStylesData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStylesData_m_jclinit_0 :: () -> JV {
+    if jcf_JcStylesData {
+        jr_init_failed(jdesc_JcStylesData());
+        return JNULL;
+    }
     if !jci_JcStylesData {
         jci_JcStylesData = true;
-        jt1 = s_JcStylesData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStylesData[X_JcStylesData_f_instance] = jt1;
+        jcb_JcStylesData();
+        if jxp {
+            jcf_JcStylesData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

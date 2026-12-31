@@ -9,6 +9,7 @@ jsv_JcBasicPaintablesCanvas: [1] JV;
 jsd_JcBasicPaintablesCanvas :: () {
 }
 jci_JcBasicPaintablesCanvas: bool;
+jcf_JcBasicPaintablesCanvas: bool;
 jdc_JcBasicPaintablesCanvas: *JDesc;
 jdesc_JcBasicPaintablesCanvas :: () -> *JDesc {
     if jdc_JcBasicPaintablesCanvas return jdc_JcBasicPaintablesCanvas;
@@ -37,12 +38,25 @@ jdisp_JcBasicPaintablesCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicPaintablesCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcBasicPaintablesCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameCommandCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicPaintablesCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicPaintablesCanvas {
+        jr_init_failed(jdesc_JcBasicPaintablesCanvas());
+        return JNULL;
+    }
     if !jci_JcBasicPaintablesCanvas {
         jci_JcBasicPaintablesCanvas = true;
-        jt1 = s_JcGameCommandCanvas_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicPaintablesCanvas();
+        if jxp {
+            jcf_JcBasicPaintablesCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

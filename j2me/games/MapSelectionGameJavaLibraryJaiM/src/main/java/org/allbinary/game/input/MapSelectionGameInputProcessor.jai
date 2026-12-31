@@ -20,6 +20,7 @@ jsv_JcMapSelectionGameInputProcessor: [1] JV;
 jsd_JcMapSelectionGameInputProcessor :: () {
 }
 jci_JcMapSelectionGameInputProcessor: bool;
+jcf_JcMapSelectionGameInputProcessor: bool;
 jdc_JcMapSelectionGameInputProcessor: *JDesc;
 jdesc_JcMapSelectionGameInputProcessor :: () -> *JDesc {
     if jdc_JcMapSelectionGameInputProcessor return jdc_JcMapSelectionGameInputProcessor;
@@ -66,12 +67,25 @@ jdisp_JcMapSelectionGameInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMapSelectionGameInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcMapSelectionGameInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMapSelectionGameInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcMapSelectionGameInputProcessor {
+        jr_init_failed(jdesc_JcMapSelectionGameInputProcessor());
+        return JNULL;
+    }
     if !jci_JcMapSelectionGameInputProcessor {
         jci_JcMapSelectionGameInputProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMapSelectionGameInputProcessor();
+        if jxp {
+            jcf_JcMapSelectionGameInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -286,6 +300,7 @@ jsv_JcMapSelectionGameInputProcessor__MapSelectionRunnable: [1] JV;
 jsd_JcMapSelectionGameInputProcessor__MapSelectionRunnable :: () {
 }
 jci_JcMapSelectionGameInputProcessor__MapSelectionRunnable: bool;
+jcf_JcMapSelectionGameInputProcessor__MapSelectionRunnable: bool;
 jdc_JcMapSelectionGameInputProcessor__MapSelectionRunnable: *JDesc;
 jdesc_JcMapSelectionGameInputProcessor__MapSelectionRunnable :: () -> *JDesc {
     if jdc_JcMapSelectionGameInputProcessor__MapSelectionRunnable return jdc_JcMapSelectionGameInputProcessor__MapSelectionRunnable;
@@ -313,12 +328,25 @@ jdisp_JcMapSelectionGameInputProcessor__MapSelectionRunnable :: (s: s32, jthis: 
     }
     return jr_no_method(jthis, s);
 }
-s_JcMapSelectionGameInputProcessor__MapSelectionRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcMapSelectionGameInputProcessor__MapSelectionRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMapSelectionGameInputProcessor__MapSelectionRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcMapSelectionGameInputProcessor__MapSelectionRunnable {
+        jr_init_failed(jdesc_JcMapSelectionGameInputProcessor__MapSelectionRunnable());
+        return JNULL;
+    }
     if !jci_JcMapSelectionGameInputProcessor__MapSelectionRunnable {
         jci_JcMapSelectionGameInputProcessor__MapSelectionRunnable = true;
-        jt1 = s_JcABRunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMapSelectionGameInputProcessor__MapSelectionRunnable();
+        if jxp {
+            jcf_JcMapSelectionGameInputProcessor__MapSelectionRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,18 +6,21 @@
 //@sel Z_jm__isRunning_0
 //@sel Z_jm__setRunning_1
 //@sel Z_jm__shouldWait_1
+//@fld Q_f__lockObject
 jsv_JcLicenseUtil: [1] JV;
 X_JcLicenseUtil_f_instance :: 0;
 jsd_JcLicenseUtil :: () {
     jsv_JcLicenseUtil[0] = JNULL;
 }
 jci_JcLicenseUtil: bool;
+jcf_JcLicenseUtil: bool;
 jdc_JcLicenseUtil: *JDesc;
 jdesc_JcLicenseUtil :: () -> *JDesc {
     if jdc_JcLicenseUtil return jdc_JcLicenseUtil;
     d := jr_desc_new("JcLicenseUtil", "org.allbinary.logic.system.security.licensing", "class", jhas_JcLicenseUtil, jdisp_JcLicenseUtil, jnewi_JcLicenseUtil);
     jdc_JcLicenseUtil = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_link(d);
     return d;
 }
@@ -47,13 +50,26 @@ jdisp_JcLicenseUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLicenseUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLicenseUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLicenseUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLicenseUtil[X_JcLicenseUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLicenseUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseUtil {
+        jr_init_failed(jdesc_JcLicenseUtil());
+        return JNULL;
+    }
     if !jci_JcLicenseUtil {
         jci_JcLicenseUtil = true;
-        jt1 = s_JcLicenseUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLicenseUtil[X_JcLicenseUtil_f_instance] = jt1;
+        jcb_JcLicenseUtil();
+        if jxp {
+            jcf_JcLicenseUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -72,6 +88,10 @@ i_JcLicenseUtil_m_jinit__JcLicenseUtil_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     return JNULL;
 }
 s_JcLicenseUtil_m_jm__getInstance_0 :: () -> JV {
@@ -85,10 +105,16 @@ i_JcLicenseUtil_m_jm__init_0 :: (jthis: JV) -> JV {
     return JNULL;
 }
 i_JcLicenseUtil_m_jm__isRunning_0 :: (jthis: JV) -> JV {
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return jB(false);
 }
 i_JcLicenseUtil_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 i_JcLicenseUtil_m_jm__shouldWait_1 :: (jthis: JV, a1: JV) -> JV {

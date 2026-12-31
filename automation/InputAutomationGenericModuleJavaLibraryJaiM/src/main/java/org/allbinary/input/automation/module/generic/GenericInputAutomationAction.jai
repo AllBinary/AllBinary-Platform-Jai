@@ -8,6 +8,7 @@ jsv_JcGenericInputAutomationAction: [1] JV;
 jsd_JcGenericInputAutomationAction :: () {
 }
 jci_JcGenericInputAutomationAction: bool;
+jcf_JcGenericInputAutomationAction: bool;
 jdc_JcGenericInputAutomationAction: *JDesc;
 jdesc_JcGenericInputAutomationAction :: () -> *JDesc {
     if jdc_JcGenericInputAutomationAction return jdc_JcGenericInputAutomationAction;
@@ -40,9 +41,22 @@ jdisp_JcGenericInputAutomationAction :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericInputAutomationAction :: () -> JV {
+    return JNULL;
+}
 s_JcGenericInputAutomationAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericInputAutomationAction {
+        jr_init_failed(jdesc_JcGenericInputAutomationAction());
+        return JNULL;
+    }
     if !jci_JcGenericInputAutomationAction {
         jci_JcGenericInputAutomationAction = true;
+        jcb_JcGenericInputAutomationAction();
+        if jxp {
+            jcf_JcGenericInputAutomationAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

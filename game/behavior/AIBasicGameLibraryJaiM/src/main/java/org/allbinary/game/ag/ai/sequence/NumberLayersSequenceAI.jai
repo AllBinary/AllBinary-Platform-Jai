@@ -8,6 +8,7 @@ jsv_JcNumberLayersSequenceAI: [1] JV;
 jsd_JcNumberLayersSequenceAI :: () {
 }
 jci_JcNumberLayersSequenceAI: bool;
+jcf_JcNumberLayersSequenceAI: bool;
 jdc_JcNumberLayersSequenceAI: *JDesc;
 jdesc_JcNumberLayersSequenceAI :: () -> *JDesc {
     if jdc_JcNumberLayersSequenceAI return jdc_JcNumberLayersSequenceAI;
@@ -35,12 +36,25 @@ jdisp_JcNumberLayersSequenceAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNumberLayersSequenceAI_m_jclinit_0 :: () -> JV {
+jcb_JcNumberLayersSequenceAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSequenceAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNumberLayersSequenceAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcNumberLayersSequenceAI {
+        jr_init_failed(jdesc_JcNumberLayersSequenceAI());
+        return JNULL;
+    }
     if !jci_JcNumberLayersSequenceAI {
         jci_JcNumberLayersSequenceAI = true;
-        jt1 = s_JcSequenceAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNumberLayersSequenceAI();
+        if jxp {
+            jcf_JcNumberLayersSequenceAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcOpenGLVUtil :: () {
     jsv_JcOpenGLVUtil[0] = JNULL;
 }
 jci_JcOpenGLVUtil: bool;
+jcf_JcOpenGLVUtil: bool;
 jdc_JcOpenGLVUtil: *JDesc;
 jdesc_JcOpenGLVUtil :: () -> *JDesc {
     if jdc_JcOpenGLVUtil return jdc_JcOpenGLVUtil;
@@ -35,15 +36,28 @@ jdisp_JcOpenGLVUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLVUtil_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLVUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLVUtilBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcOpenGLVUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLVUtil[X_JcOpenGLVUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLVUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLVUtil {
+        jr_init_failed(jdesc_JcOpenGLVUtil());
+        return JNULL;
+    }
     if !jci_JcOpenGLVUtil {
         jci_JcOpenGLVUtil = true;
-        jt1 = s_JcOpenGLVUtilBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcOpenGLVUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLVUtil[X_JcOpenGLVUtil_f_instance] = jt1;
+        jcb_JcOpenGLVUtil();
+        if jxp {
+            jcf_JcOpenGLVUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

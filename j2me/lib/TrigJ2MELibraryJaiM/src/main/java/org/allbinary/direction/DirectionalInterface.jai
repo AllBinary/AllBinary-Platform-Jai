@@ -9,6 +9,7 @@ jsv_JcDirectionalInterface: [1] JV;
 jsd_JcDirectionalInterface :: () {
 }
 jci_JcDirectionalInterface: bool;
+jcf_JcDirectionalInterface: bool;
 jdc_JcDirectionalInterface: *JDesc;
 jdesc_JcDirectionalInterface :: () -> *JDesc {
     if jdc_JcDirectionalInterface return jdc_JcDirectionalInterface;
@@ -39,9 +40,22 @@ jdisp_JcDirectionalInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDirectionalInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDirectionalInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDirectionalInterface {
+        jr_init_failed(jdesc_JcDirectionalInterface());
+        return JNULL;
+    }
     if !jci_JcDirectionalInterface {
         jci_JcDirectionalInterface = true;
+        jcb_JcDirectionalInterface();
+        if jxp {
+            jcf_JcDirectionalInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

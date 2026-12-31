@@ -16,6 +16,7 @@ jsd_JcPositionStrings :: () {
     jsv_JcPositionStrings[0] = JNULL;
 }
 jci_JcPositionStrings: bool;
+jcf_JcPositionStrings: bool;
 jdc_JcPositionStrings: *JDesc;
 jdesc_JcPositionStrings :: () -> *JDesc {
     if jdc_JcPositionStrings return jdc_JcPositionStrings;
@@ -51,13 +52,26 @@ jdisp_JcPositionStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPositionStrings_m_jclinit_0 :: () -> JV {
+jcb_JcPositionStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPositionStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPositionStrings[X_JcPositionStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPositionStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcPositionStrings {
+        jr_init_failed(jdesc_JcPositionStrings());
+        return JNULL;
+    }
     if !jci_JcPositionStrings {
         jci_JcPositionStrings = true;
-        jt1 = s_JcPositionStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPositionStrings[X_JcPositionStrings_f_instance] = jt1;
+        jcb_JcPositionStrings();
+        if jxp {
+            jcf_JcPositionStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

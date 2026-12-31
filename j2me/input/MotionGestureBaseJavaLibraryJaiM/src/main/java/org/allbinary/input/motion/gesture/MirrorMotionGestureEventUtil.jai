@@ -11,6 +11,7 @@ jsd_JcMirrorMotionGestureEventUtil :: () {
     jsv_JcMirrorMotionGestureEventUtil[0] = JNULL;
 }
 jci_JcMirrorMotionGestureEventUtil: bool;
+jcf_JcMirrorMotionGestureEventUtil: bool;
 jdc_JcMirrorMotionGestureEventUtil: *JDesc;
 jdesc_JcMirrorMotionGestureEventUtil :: () -> *JDesc {
     if jdc_JcMirrorMotionGestureEventUtil return jdc_JcMirrorMotionGestureEventUtil;
@@ -43,13 +44,26 @@ jdisp_JcMirrorMotionGestureEventUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMirrorMotionGestureEventUtil_m_jclinit_0 :: () -> JV {
+jcb_JcMirrorMotionGestureEventUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMirrorMotionGestureEventUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMirrorMotionGestureEventUtil[X_JcMirrorMotionGestureEventUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMirrorMotionGestureEventUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcMirrorMotionGestureEventUtil {
+        jr_init_failed(jdesc_JcMirrorMotionGestureEventUtil());
+        return JNULL;
+    }
     if !jci_JcMirrorMotionGestureEventUtil {
         jci_JcMirrorMotionGestureEventUtil = true;
-        jt1 = s_JcMirrorMotionGestureEventUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMirrorMotionGestureEventUtil[X_JcMirrorMotionGestureEventUtil_f_instance] = jt1;
+        jcb_JcMirrorMotionGestureEventUtil();
+        if jxp {
+            jcf_JcMirrorMotionGestureEventUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcEnableFacesShaderOpenGLProcessor :: () {
     jsv_JcEnableFacesShaderOpenGLProcessor[0] = JNULL;
 }
 jci_JcEnableFacesShaderOpenGLProcessor: bool;
+jcf_JcEnableFacesShaderOpenGLProcessor: bool;
 jdc_JcEnableFacesShaderOpenGLProcessor: *JDesc;
 jdesc_JcEnableFacesShaderOpenGLProcessor :: () -> *JDesc {
     if jdc_JcEnableFacesShaderOpenGLProcessor return jdc_JcEnableFacesShaderOpenGLProcessor;
@@ -38,15 +39,28 @@ jdisp_JcEnableFacesShaderOpenGLProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcEnableFacesShaderOpenGLProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcEnableFacesShaderOpenGLProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcObjectThreedOpenGLProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcEnableFacesShaderOpenGLProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcEnableFacesShaderOpenGLProcessor[X_JcEnableFacesShaderOpenGLProcessor_f_instance] = jt1;
+    return JNULL;
+}
+s_JcEnableFacesShaderOpenGLProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcEnableFacesShaderOpenGLProcessor {
+        jr_init_failed(jdesc_JcEnableFacesShaderOpenGLProcessor());
+        return JNULL;
+    }
     if !jci_JcEnableFacesShaderOpenGLProcessor {
         jci_JcEnableFacesShaderOpenGLProcessor = true;
-        jt1 = s_JcObjectThreedOpenGLProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcEnableFacesShaderOpenGLProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcEnableFacesShaderOpenGLProcessor[X_JcEnableFacesShaderOpenGLProcessor_f_instance] = jt1;
+        jcb_JcEnableFacesShaderOpenGLProcessor();
+        if jxp {
+            jcf_JcEnableFacesShaderOpenGLProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

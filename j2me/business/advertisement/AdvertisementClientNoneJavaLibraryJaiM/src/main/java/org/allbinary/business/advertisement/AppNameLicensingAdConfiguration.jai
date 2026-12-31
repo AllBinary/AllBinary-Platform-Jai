@@ -6,6 +6,7 @@ jsv_JcAppNameLicensingAdConfiguration: [1] JV;
 jsd_JcAppNameLicensingAdConfiguration :: () {
 }
 jci_JcAppNameLicensingAdConfiguration: bool;
+jcf_JcAppNameLicensingAdConfiguration: bool;
 jdc_JcAppNameLicensingAdConfiguration: *JDesc;
 jdesc_JcAppNameLicensingAdConfiguration :: () -> *JDesc {
     if jdc_JcAppNameLicensingAdConfiguration return jdc_JcAppNameLicensingAdConfiguration;
@@ -33,12 +34,25 @@ jdisp_JcAppNameLicensingAdConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAppNameLicensingAdConfiguration_m_jclinit_0 :: () -> JV {
+jcb_JcAppNameLicensingAdConfiguration :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAdConfiguration_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAppNameLicensingAdConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcAppNameLicensingAdConfiguration {
+        jr_init_failed(jdesc_JcAppNameLicensingAdConfiguration());
+        return JNULL;
+    }
     if !jci_JcAppNameLicensingAdConfiguration {
         jci_JcAppNameLicensingAdConfiguration = true;
-        jt1 = s_JcAdConfiguration_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAppNameLicensingAdConfiguration();
+        if jxp {
+            jcf_JcAppNameLicensingAdConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

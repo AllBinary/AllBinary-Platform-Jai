@@ -8,6 +8,7 @@ jsv_JcStoreWorkFlowWrapper: [1] JV;
 jsd_JcStoreWorkFlowWrapper :: () {
 }
 jci_JcStoreWorkFlowWrapper: bool;
+jcf_JcStoreWorkFlowWrapper: bool;
 jdc_JcStoreWorkFlowWrapper: *JDesc;
 jdesc_JcStoreWorkFlowWrapper :: () -> *JDesc {
     if jdc_JcStoreWorkFlowWrapper return jdc_JcStoreWorkFlowWrapper;
@@ -35,12 +36,25 @@ jdisp_JcStoreWorkFlowWrapper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreWorkFlowWrapper_m_jclinit_0 :: () -> JV {
+jcb_JcStoreWorkFlowWrapper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWorkFlowWrapper_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreWorkFlowWrapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreWorkFlowWrapper {
+        jr_init_failed(jdesc_JcStoreWorkFlowWrapper());
+        return JNULL;
+    }
     if !jci_JcStoreWorkFlowWrapper {
         jci_JcStoreWorkFlowWrapper = true;
-        jt1 = s_JcWorkFlowWrapper_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreWorkFlowWrapper();
+        if jxp {
+            jcf_JcStoreWorkFlowWrapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

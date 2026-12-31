@@ -13,6 +13,7 @@ jsv_JcCssPropertyView: [1] JV;
 jsd_JcCssPropertyView :: () {
 }
 jci_JcCssPropertyView: bool;
+jcf_JcCssPropertyView: bool;
 jdc_JcCssPropertyView: *JDesc;
 jdesc_JcCssPropertyView :: () -> *JDesc {
     if jdc_JcCssPropertyView return jdc_JcCssPropertyView;
@@ -50,9 +51,22 @@ jdisp_JcCssPropertyView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCssPropertyView :: () -> JV {
+    return JNULL;
+}
 s_JcCssPropertyView_m_jclinit_0 :: () -> JV {
+    if jcf_JcCssPropertyView {
+        jr_init_failed(jdesc_JcCssPropertyView());
+        return JNULL;
+    }
     if !jci_JcCssPropertyView {
         jci_JcCssPropertyView = true;
+        jcb_JcCssPropertyView();
+        if jxp {
+            jcf_JcCssPropertyView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

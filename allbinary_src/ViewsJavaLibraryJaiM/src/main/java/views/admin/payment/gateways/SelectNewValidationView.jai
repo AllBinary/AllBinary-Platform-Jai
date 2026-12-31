@@ -14,6 +14,7 @@ jsv_JcSelectNewValidationView: [1] JV;
 jsd_JcSelectNewValidationView :: () {
 }
 jci_JcSelectNewValidationView: bool;
+jcf_JcSelectNewValidationView: bool;
 jdc_JcSelectNewValidationView: *JDesc;
 jdesc_JcSelectNewValidationView :: () -> *JDesc {
     if jdc_JcSelectNewValidationView return jdc_JcSelectNewValidationView;
@@ -55,12 +56,25 @@ jdisp_JcSelectNewValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSelectNewValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcSelectNewValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSelectNewValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcSelectNewValidationView {
+        jr_init_failed(jdesc_JcSelectNewValidationView());
+        return JNULL;
+    }
     if !jci_JcSelectNewValidationView {
         jci_JcSelectNewValidationView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSelectNewValidationView();
+        if jxp {
+            jcf_JcSelectNewValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcLifeLayerFactory: [1] JV;
 jsd_JcLifeLayerFactory :: () {
 }
 jci_JcLifeLayerFactory: bool;
+jcf_JcLifeLayerFactory: bool;
 jdc_JcLifeLayerFactory: *JDesc;
 jdesc_JcLifeLayerFactory :: () -> *JDesc {
     if jdc_JcLifeLayerFactory return jdc_JcLifeLayerFactory;
@@ -37,9 +38,22 @@ jdisp_JcLifeLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLifeLayerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcLifeLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLifeLayerFactory {
+        jr_init_failed(jdesc_JcLifeLayerFactory());
+        return JNULL;
+    }
     if !jci_JcLifeLayerFactory {
         jci_JcLifeLayerFactory = true;
+        jcb_JcLifeLayerFactory();
+        if jxp {
+            jcf_JcLifeLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

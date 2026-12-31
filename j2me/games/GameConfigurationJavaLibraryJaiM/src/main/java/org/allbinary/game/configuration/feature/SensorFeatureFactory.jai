@@ -16,6 +16,7 @@ jsd_JcSensorFeatureFactory :: () {
     jsv_JcSensorFeatureFactory[0] = JNULL;
 }
 jci_JcSensorFeatureFactory: bool;
+jcf_JcSensorFeatureFactory: bool;
 jdc_JcSensorFeatureFactory: *JDesc;
 jdesc_JcSensorFeatureFactory :: () -> *JDesc {
     if jdc_JcSensorFeatureFactory return jdc_JcSensorFeatureFactory;
@@ -51,13 +52,26 @@ jdisp_JcSensorFeatureFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSensorFeatureFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSensorFeatureFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSensorFeatureFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSensorFeatureFactory[X_JcSensorFeatureFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSensorFeatureFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSensorFeatureFactory {
+        jr_init_failed(jdesc_JcSensorFeatureFactory());
+        return JNULL;
+    }
     if !jci_JcSensorFeatureFactory {
         jci_JcSensorFeatureFactory = true;
-        jt1 = s_JcSensorFeatureFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSensorFeatureFactory[X_JcSensorFeatureFactory_f_instance] = jt1;
+        jcb_JcSensorFeatureFactory();
+        if jxp {
+            jcf_JcSensorFeatureFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

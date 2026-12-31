@@ -6,6 +6,7 @@ jsv_JcGameEventHandlerUtil: [1] JV;
 jsd_JcGameEventHandlerUtil :: () {
 }
 jci_JcGameEventHandlerUtil: bool;
+jcf_JcGameEventHandlerUtil: bool;
 jdc_JcGameEventHandlerUtil: *JDesc;
 jdesc_JcGameEventHandlerUtil :: () -> *JDesc {
     if jdc_JcGameEventHandlerUtil return jdc_JcGameEventHandlerUtil;
@@ -33,9 +34,22 @@ jdisp_JcGameEventHandlerUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameEventHandlerUtil :: () -> JV {
+    return JNULL;
+}
 s_JcGameEventHandlerUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameEventHandlerUtil {
+        jr_init_failed(jdesc_JcGameEventHandlerUtil());
+        return JNULL;
+    }
     if !jci_JcGameEventHandlerUtil {
         jci_JcGameEventHandlerUtil = true;
+        jcb_JcGameEventHandlerUtil();
+        if jxp {
+            jcf_JcGameEventHandlerUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

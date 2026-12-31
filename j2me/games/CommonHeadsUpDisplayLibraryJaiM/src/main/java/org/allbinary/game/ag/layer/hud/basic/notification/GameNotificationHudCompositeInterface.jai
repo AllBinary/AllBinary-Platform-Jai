@@ -6,6 +6,7 @@ jsv_JcGameNotificationHudCompositeInterface: [1] JV;
 jsd_JcGameNotificationHudCompositeInterface :: () {
 }
 jci_JcGameNotificationHudCompositeInterface: bool;
+jcf_JcGameNotificationHudCompositeInterface: bool;
 jdc_JcGameNotificationHudCompositeInterface: *JDesc;
 jdesc_JcGameNotificationHudCompositeInterface :: () -> *JDesc {
     if jdc_JcGameNotificationHudCompositeInterface return jdc_JcGameNotificationHudCompositeInterface;
@@ -30,9 +31,22 @@ jdisp_JcGameNotificationHudCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameNotificationHudCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGameNotificationHudCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameNotificationHudCompositeInterface {
+        jr_init_failed(jdesc_JcGameNotificationHudCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcGameNotificationHudCompositeInterface {
         jci_JcGameNotificationHudCompositeInterface = true;
+        jcb_JcGameNotificationHudCompositeInterface();
+        if jxp {
+            jcf_JcGameNotificationHudCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

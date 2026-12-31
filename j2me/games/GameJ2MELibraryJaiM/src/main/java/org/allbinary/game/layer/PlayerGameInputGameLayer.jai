@@ -11,6 +11,7 @@ jsv_JcPlayerGameInputGameLayer: [1] JV;
 jsd_JcPlayerGameInputGameLayer :: () {
 }
 jci_JcPlayerGameInputGameLayer: bool;
+jcf_JcPlayerGameInputGameLayer: bool;
 jdc_JcPlayerGameInputGameLayer: *JDesc;
 jdesc_JcPlayerGameInputGameLayer :: () -> *JDesc {
     if jdc_JcPlayerGameInputGameLayer return jdc_JcPlayerGameInputGameLayer;
@@ -45,12 +46,25 @@ jdisp_JcPlayerGameInputGameLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlayerGameInputGameLayer_m_jclinit_0 :: () -> JV {
+jcb_JcPlayerGameInputGameLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryGameLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPlayerGameInputGameLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlayerGameInputGameLayer {
+        jr_init_failed(jdesc_JcPlayerGameInputGameLayer());
+        return JNULL;
+    }
     if !jci_JcPlayerGameInputGameLayer {
         jci_JcPlayerGameInputGameLayer = true;
-        jt1 = s_JcAllBinaryGameLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPlayerGameInputGameLayer();
+        if jxp {
+            jcf_JcPlayerGameInputGameLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

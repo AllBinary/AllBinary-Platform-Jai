@@ -13,6 +13,7 @@ jsv_JcValidationStoreFrontStatisticsView: [1] JV;
 jsd_JcValidationStoreFrontStatisticsView :: () {
 }
 jci_JcValidationStoreFrontStatisticsView: bool;
+jcf_JcValidationStoreFrontStatisticsView: bool;
 jdc_JcValidationStoreFrontStatisticsView: *JDesc;
 jdesc_JcValidationStoreFrontStatisticsView :: () -> *JDesc {
     if jdc_JcValidationStoreFrontStatisticsView return jdc_JcValidationStoreFrontStatisticsView;
@@ -50,12 +51,25 @@ jdisp_JcValidationStoreFrontStatisticsView :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcValidationStoreFrontStatisticsView_m_jclinit_0 :: () -> JV {
+jcb_JcValidationStoreFrontStatisticsView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreFrontStatisticsComponent_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcValidationStoreFrontStatisticsView_m_jclinit_0 :: () -> JV {
+    if jcf_JcValidationStoreFrontStatisticsView {
+        jr_init_failed(jdesc_JcValidationStoreFrontStatisticsView());
+        return JNULL;
+    }
     if !jci_JcValidationStoreFrontStatisticsView {
         jci_JcValidationStoreFrontStatisticsView = true;
-        jt1 = s_JcStoreFrontStatisticsComponent_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcValidationStoreFrontStatisticsView();
+        if jxp {
+            jcf_JcValidationStoreFrontStatisticsView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

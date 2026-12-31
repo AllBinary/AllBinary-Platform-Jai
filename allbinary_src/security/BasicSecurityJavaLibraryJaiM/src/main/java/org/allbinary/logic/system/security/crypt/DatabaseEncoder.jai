@@ -6,6 +6,7 @@ jsv_JcDatabaseEncoder: [1] JV;
 jsd_JcDatabaseEncoder :: () {
 }
 jci_JcDatabaseEncoder: bool;
+jcf_JcDatabaseEncoder: bool;
 jdc_JcDatabaseEncoder: *JDesc;
 jdesc_JcDatabaseEncoder :: () -> *JDesc {
     if jdc_JcDatabaseEncoder return jdc_JcDatabaseEncoder;
@@ -33,9 +34,22 @@ jdisp_JcDatabaseEncoder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDatabaseEncoder :: () -> JV {
+    return JNULL;
+}
 s_JcDatabaseEncoder_m_jclinit_0 :: () -> JV {
+    if jcf_JcDatabaseEncoder {
+        jr_init_failed(jdesc_JcDatabaseEncoder());
+        return JNULL;
+    }
     if !jci_JcDatabaseEncoder {
         jci_JcDatabaseEncoder = true;
+        jcb_JcDatabaseEncoder();
+        if jxp {
+            jcf_JcDatabaseEncoder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcHealPickedUpLayerInterfaceFactory :: () {
     jsv_JcHealPickedUpLayerInterfaceFactory[0] = JNULL;
 }
 jci_JcHealPickedUpLayerInterfaceFactory: bool;
+jcf_JcHealPickedUpLayerInterfaceFactory: bool;
 jdc_JcHealPickedUpLayerInterfaceFactory: *JDesc;
 jdesc_JcHealPickedUpLayerInterfaceFactory :: () -> *JDesc {
     if jdc_JcHealPickedUpLayerInterfaceFactory return jdc_JcHealPickedUpLayerInterfaceFactory;
@@ -44,16 +45,29 @@ jdisp_JcHealPickedUpLayerInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcHealPickedUpLayerInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcHealPickedUpLayerInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPickedUpLayerInterfaceFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jss_JcCountedPickedUpLayerInterfaceFactory();
+    if jxp return JNULL;
+    jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
+    jsv_JcHealPickedUpLayerInterfaceFactory[X_JcHealPickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface] = jt1;
+    return JNULL;
+}
+s_JcHealPickedUpLayerInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealPickedUpLayerInterfaceFactory {
+        jr_init_failed(jdesc_JcHealPickedUpLayerInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcHealPickedUpLayerInterfaceFactory {
         jci_JcHealPickedUpLayerInterfaceFactory = true;
-        jt1 = s_JcPickedUpLayerInterfaceFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jss_JcCountedPickedUpLayerInterfaceFactory();
-        if jxp return JNULL;
-        jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
-        jsv_JcHealPickedUpLayerInterfaceFactory[X_JcHealPickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface] = jt1;
+        jcb_JcHealPickedUpLayerInterfaceFactory();
+        if jxp {
+            jcf_JcHealPickedUpLayerInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

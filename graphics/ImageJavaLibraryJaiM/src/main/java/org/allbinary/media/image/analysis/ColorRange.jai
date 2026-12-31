@@ -26,6 +26,7 @@ jsv_JcColorRange: [1] JV;
 jsd_JcColorRange :: () {
 }
 jci_JcColorRange: bool;
+jcf_JcColorRange: bool;
 jdc_JcColorRange: *JDesc;
 jdesc_JcColorRange :: () -> *JDesc {
     if jdc_JcColorRange return jdc_JcColorRange;
@@ -88,9 +89,22 @@ jdisp_JcColorRange :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcColorRange :: () -> JV {
+    return JNULL;
+}
 s_JcColorRange_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorRange {
+        jr_init_failed(jdesc_JcColorRange());
+        return JNULL;
+    }
     if !jci_JcColorRange {
         jci_JcColorRange = true;
+        jcb_JcColorRange();
+        if jxp {
+            jcf_JcColorRange = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

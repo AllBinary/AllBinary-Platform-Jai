@@ -6,6 +6,7 @@ jsv_JcAllBinaryObjectFactoryInterface: [1] JV;
 jsd_JcAllBinaryObjectFactoryInterface :: () {
 }
 jci_JcAllBinaryObjectFactoryInterface: bool;
+jcf_JcAllBinaryObjectFactoryInterface: bool;
 jdc_JcAllBinaryObjectFactoryInterface: *JDesc;
 jdesc_JcAllBinaryObjectFactoryInterface :: () -> *JDesc {
     if jdc_JcAllBinaryObjectFactoryInterface return jdc_JcAllBinaryObjectFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcAllBinaryObjectFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryObjectFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAllBinaryObjectFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryObjectFactoryInterface {
+        jr_init_failed(jdesc_JcAllBinaryObjectFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcAllBinaryObjectFactoryInterface {
         jci_JcAllBinaryObjectFactoryInterface = true;
+        jcb_JcAllBinaryObjectFactoryInterface();
+        if jxp {
+            jcf_JcAllBinaryObjectFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

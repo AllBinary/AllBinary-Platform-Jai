@@ -8,6 +8,7 @@ jsv_JcCompoundComponentView: [1] JV;
 jsd_JcCompoundComponentView :: () {
 }
 jci_JcCompoundComponentView: bool;
+jcf_JcCompoundComponentView: bool;
 jdc_JcCompoundComponentView: *JDesc;
 jdesc_JcCompoundComponentView :: () -> *JDesc {
     if jdc_JcCompoundComponentView return jdc_JcCompoundComponentView;
@@ -35,12 +36,25 @@ jdisp_JcCompoundComponentView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompoundComponentView_m_jclinit_0 :: () -> JV {
+jcb_JcCompoundComponentView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCompoundComponentView_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompoundComponentView {
+        jr_init_failed(jdesc_JcCompoundComponentView());
+        return JNULL;
+    }
     if !jci_JcCompoundComponentView {
         jci_JcCompoundComponentView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCompoundComponentView();
+        if jxp {
+            jcf_JcCompoundComponentView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

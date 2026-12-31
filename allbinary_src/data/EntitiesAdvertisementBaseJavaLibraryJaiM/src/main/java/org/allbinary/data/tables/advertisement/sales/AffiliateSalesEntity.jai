@@ -14,6 +14,7 @@ jsv_JcAffiliateSalesEntity: [1] JV;
 jsd_JcAffiliateSalesEntity :: () {
 }
 jci_JcAffiliateSalesEntity: bool;
+jcf_JcAffiliateSalesEntity: bool;
 jdc_JcAffiliateSalesEntity: *JDesc;
 jdesc_JcAffiliateSalesEntity :: () -> *JDesc {
     if jdc_JcAffiliateSalesEntity return jdc_JcAffiliateSalesEntity;
@@ -56,12 +57,25 @@ jdisp_JcAffiliateSalesEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAffiliateSalesEntity_m_jclinit_0 :: () -> JV {
+jcb_JcAffiliateSalesEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAffiliateSalesEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcAffiliateSalesEntity {
+        jr_init_failed(jdesc_JcAffiliateSalesEntity());
+        return JNULL;
+    }
     if !jci_JcAffiliateSalesEntity {
         jci_JcAffiliateSalesEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAffiliateSalesEntity();
+        if jxp {
+            jcf_JcAffiliateSalesEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

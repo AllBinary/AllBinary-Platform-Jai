@@ -8,6 +8,7 @@ jsv_JcAffiliateSalesEntityInterface: [1] JV;
 jsd_JcAffiliateSalesEntityInterface :: () {
 }
 jci_JcAffiliateSalesEntityInterface: bool;
+jcf_JcAffiliateSalesEntityInterface: bool;
 jdc_JcAffiliateSalesEntityInterface: *JDesc;
 jdesc_JcAffiliateSalesEntityInterface :: () -> *JDesc {
     if jdc_JcAffiliateSalesEntityInterface return jdc_JcAffiliateSalesEntityInterface;
@@ -37,9 +38,22 @@ jdisp_JcAffiliateSalesEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAffiliateSalesEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAffiliateSalesEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAffiliateSalesEntityInterface {
+        jr_init_failed(jdesc_JcAffiliateSalesEntityInterface());
+        return JNULL;
+    }
     if !jci_JcAffiliateSalesEntityInterface {
         jci_JcAffiliateSalesEntityInterface = true;
+        jcb_JcAffiliateSalesEntityInterface();
+        if jxp {
+            jcf_JcAffiliateSalesEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

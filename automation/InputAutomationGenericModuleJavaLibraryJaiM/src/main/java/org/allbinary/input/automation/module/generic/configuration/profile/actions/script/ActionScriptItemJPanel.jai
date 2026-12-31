@@ -22,6 +22,7 @@ jsv_JcActionScriptItemJPanel: [1] JV;
 jsd_JcActionScriptItemJPanel :: () {
 }
 jci_JcActionScriptItemJPanel: bool;
+jcf_JcActionScriptItemJPanel: bool;
 jdc_JcActionScriptItemJPanel: *JDesc;
 jdesc_JcActionScriptItemJPanel :: () -> *JDesc {
     if jdc_JcActionScriptItemJPanel return jdc_JcActionScriptItemJPanel;
@@ -76,12 +77,25 @@ jdisp_JcActionScriptItemJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcActionScriptItemJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcActionScriptItemJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcActionScriptItemJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcActionScriptItemJPanel {
+        jr_init_failed(jdesc_JcActionScriptItemJPanel());
+        return JNULL;
+    }
     if !jci_JcActionScriptItemJPanel {
         jci_JcActionScriptItemJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcActionScriptItemJPanel();
+        if jxp {
+            jcf_JcActionScriptItemJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

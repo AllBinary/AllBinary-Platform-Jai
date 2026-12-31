@@ -12,6 +12,7 @@ jsd_JcImageThreadPool :: () {
     jsv_JcImageThreadPool[0] = JNULL;
 }
 jci_JcImageThreadPool: bool;
+jcf_JcImageThreadPool: bool;
 jdc_JcImageThreadPool: *JDesc;
 jdesc_JcImageThreadPool :: () -> *JDesc {
     if jdc_JcImageThreadPool return jdc_JcImageThreadPool;
@@ -43,18 +44,31 @@ jdisp_JcImageThreadPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageThreadPool_m_jclinit_0 :: () -> JV {
+jcb_JcImageThreadPool :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcThreadPool_m_jclinit_0();
+    if jxp return JNULL;
+    jss_JcThreadPool();
+    if jxp return JNULL;
+    jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
+    jt2 = s_JcImageThreadPool_m_jnew_3(jr_s("ImageLoader"), jI(1), jt1);
+    if jxp return JNULL;
+    jsv_JcImageThreadPool[X_JcImageThreadPool_f_instance] = jt2;
+    return JNULL;
+}
+s_JcImageThreadPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageThreadPool {
+        jr_init_failed(jdesc_JcImageThreadPool());
+        return JNULL;
+    }
     if !jci_JcImageThreadPool {
         jci_JcImageThreadPool = true;
-        jt1 = s_JcThreadPool_m_jclinit_0();
-        if jxp return JNULL;
-        jss_JcThreadPool();
-        if jxp return JNULL;
-        jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
-        jt2 = s_JcImageThreadPool_m_jnew_3(jr_s("ImageLoader"), jI(1), jt1);
-        if jxp return JNULL;
-        jsv_JcImageThreadPool[X_JcImageThreadPool_f_instance] = jt2;
+        jcb_JcImageThreadPool();
+        if jxp {
+            jcf_JcImageThreadPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -95,6 +109,8 @@ i_JcImageThreadPool_m_jinit__JcImageThreadPool_3 :: (jthis: JV, a1: JV, a2: JV, 
 i_JcImageThreadPool_m_jm__runTask_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__task: JV = a1;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcThreadPool(), Z_jm__runTask_1, JV.[v_l__task]);
     if jxp return JNULL;
     return JNULL;

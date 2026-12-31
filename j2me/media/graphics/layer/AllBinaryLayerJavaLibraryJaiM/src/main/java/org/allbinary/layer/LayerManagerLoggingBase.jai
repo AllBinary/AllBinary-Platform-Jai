@@ -11,6 +11,7 @@ jsv_JcLayerManagerLoggingBase: [1] JV;
 jsd_JcLayerManagerLoggingBase :: () {
 }
 jci_JcLayerManagerLoggingBase: bool;
+jcf_JcLayerManagerLoggingBase: bool;
 jdc_JcLayerManagerLoggingBase: *JDesc;
 jdesc_JcLayerManagerLoggingBase :: () -> *JDesc {
     if jdc_JcLayerManagerLoggingBase return jdc_JcLayerManagerLoggingBase;
@@ -48,9 +49,22 @@ jdisp_JcLayerManagerLoggingBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerManagerLoggingBase :: () -> JV {
+    return JNULL;
+}
 s_JcLayerManagerLoggingBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerManagerLoggingBase {
+        jr_init_failed(jdesc_JcLayerManagerLoggingBase());
+        return JNULL;
+    }
     if !jci_JcLayerManagerLoggingBase {
         jci_JcLayerManagerLoggingBase = true;
+        jcb_JcLayerManagerLoggingBase();
+        if jxp {
+            jcf_JcLayerManagerLoggingBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

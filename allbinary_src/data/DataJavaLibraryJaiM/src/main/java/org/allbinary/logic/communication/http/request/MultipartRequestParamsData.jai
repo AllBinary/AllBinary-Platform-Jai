@@ -8,6 +8,7 @@ jsd_JcMultipartRequestParamsData :: () {
     jsv_JcMultipartRequestParamsData[0] = JNULL;
 }
 jci_JcMultipartRequestParamsData: bool;
+jcf_JcMultipartRequestParamsData: bool;
 jdc_JcMultipartRequestParamsData: *JDesc;
 jdesc_JcMultipartRequestParamsData :: () -> *JDesc {
     if jdc_JcMultipartRequestParamsData return jdc_JcMultipartRequestParamsData;
@@ -35,10 +36,23 @@ jdisp_JcMultipartRequestParamsData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMultipartRequestParamsData :: () -> JV {
+    jsv_JcMultipartRequestParamsData[X_JcMultipartRequestParamsData_f_HASHMAP] = jr_s("MULTIPART_REQUEST_HASHMAP");
+    return JNULL;
+}
 s_JcMultipartRequestParamsData_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipartRequestParamsData {
+        jr_init_failed(jdesc_JcMultipartRequestParamsData());
+        return JNULL;
+    }
     if !jci_JcMultipartRequestParamsData {
         jci_JcMultipartRequestParamsData = true;
-        jsv_JcMultipartRequestParamsData[X_JcMultipartRequestParamsData_f_HASHMAP] = jr_s("MULTIPART_REQUEST_HASHMAP");
+        jcb_JcMultipartRequestParamsData();
+        if jxp {
+            jcf_JcMultipartRequestParamsData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

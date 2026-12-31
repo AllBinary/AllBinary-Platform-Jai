@@ -6,6 +6,7 @@ jsv_JcRawKeyEventListener: [1] JV;
 jsd_JcRawKeyEventListener :: () {
 }
 jci_JcRawKeyEventListener: bool;
+jcf_JcRawKeyEventListener: bool;
 jdc_JcRawKeyEventListener: *JDesc;
 jdesc_JcRawKeyEventListener :: () -> *JDesc {
     if jdc_JcRawKeyEventListener return jdc_JcRawKeyEventListener;
@@ -30,9 +31,22 @@ jdisp_JcRawKeyEventListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRawKeyEventListener :: () -> JV {
+    return JNULL;
+}
 s_JcRawKeyEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcRawKeyEventListener {
+        jr_init_failed(jdesc_JcRawKeyEventListener());
+        return JNULL;
+    }
     if !jci_JcRawKeyEventListener {
         jci_JcRawKeyEventListener = true;
+        jcb_JcRawKeyEventListener();
+        if jxp {
+            jcf_JcRawKeyEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

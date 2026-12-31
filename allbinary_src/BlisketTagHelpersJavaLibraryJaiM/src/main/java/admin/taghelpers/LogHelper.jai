@@ -12,6 +12,7 @@ jsv_JcLogHelper: [1] JV;
 jsd_JcLogHelper :: () {
 }
 jci_JcLogHelper: bool;
+jcf_JcLogHelper: bool;
 jdc_JcLogHelper: *JDesc;
 jdesc_JcLogHelper :: () -> *JDesc {
     if jdc_JcLogHelper return jdc_JcLogHelper;
@@ -46,12 +47,25 @@ jdisp_JcLogHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogHelper_m_jclinit_0 :: () -> JV {
+jcb_JcLogHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLogHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogHelper {
+        jr_init_failed(jdesc_JcLogHelper());
+        return JNULL;
+    }
     if !jci_JcLogHelper {
         jci_JcLogHelper = true;
-        jt1 = s_JcBasicTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLogHelper();
+        if jxp {
+            jcf_JcLogHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

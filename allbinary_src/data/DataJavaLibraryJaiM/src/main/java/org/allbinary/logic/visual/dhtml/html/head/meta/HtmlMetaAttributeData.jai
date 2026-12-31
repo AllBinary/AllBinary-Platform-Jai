@@ -10,6 +10,7 @@ jsv_JcHtmlMetaAttributeData: [1] JV;
 jsd_JcHtmlMetaAttributeData :: () {
 }
 jci_JcHtmlMetaAttributeData: bool;
+jcf_JcHtmlMetaAttributeData: bool;
 jdc_JcHtmlMetaAttributeData: *JDesc;
 jdesc_JcHtmlMetaAttributeData :: () -> *JDesc {
     if jdc_JcHtmlMetaAttributeData return jdc_JcHtmlMetaAttributeData;
@@ -40,9 +41,22 @@ jdisp_JcHtmlMetaAttributeData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHtmlMetaAttributeData :: () -> JV {
+    return JNULL;
+}
 s_JcHtmlMetaAttributeData_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlMetaAttributeData {
+        jr_init_failed(jdesc_JcHtmlMetaAttributeData());
+        return JNULL;
+    }
     if !jci_JcHtmlMetaAttributeData {
         jci_JcHtmlMetaAttributeData = true;
+        jcb_JcHtmlMetaAttributeData();
+        if jxp {
+            jcf_JcHtmlMetaAttributeData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

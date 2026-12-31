@@ -8,6 +8,7 @@ jsv_JcCacheInterface: [1] JV;
 jsd_JcCacheInterface :: () {
 }
 jci_JcCacheInterface: bool;
+jcf_JcCacheInterface: bool;
 jdc_JcCacheInterface: *JDesc;
 jdesc_JcCacheInterface :: () -> *JDesc {
     if jdc_JcCacheInterface return jdc_JcCacheInterface;
@@ -36,9 +37,22 @@ jdisp_JcCacheInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCacheInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCacheInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCacheInterface {
+        jr_init_failed(jdesc_JcCacheInterface());
+        return JNULL;
+    }
     if !jci_JcCacheInterface {
         jci_JcCacheInterface = true;
+        jcb_JcCacheInterface();
+        if jxp {
+            jcf_JcCacheInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

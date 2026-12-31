@@ -6,6 +6,7 @@ jsv_JcDisplayChangeEventListener: [1] JV;
 jsd_JcDisplayChangeEventListener :: () {
 }
 jci_JcDisplayChangeEventListener: bool;
+jcf_JcDisplayChangeEventListener: bool;
 jdc_JcDisplayChangeEventListener: *JDesc;
 jdesc_JcDisplayChangeEventListener :: () -> *JDesc {
     if jdc_JcDisplayChangeEventListener return jdc_JcDisplayChangeEventListener;
@@ -31,9 +32,22 @@ jdisp_JcDisplayChangeEventListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDisplayChangeEventListener :: () -> JV {
+    return JNULL;
+}
 s_JcDisplayChangeEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcDisplayChangeEventListener {
+        jr_init_failed(jdesc_JcDisplayChangeEventListener());
+        return JNULL;
+    }
     if !jci_JcDisplayChangeEventListener {
         jci_JcDisplayChangeEventListener = true;
+        jcb_JcDisplayChangeEventListener();
+        if jxp {
+            jcf_JcDisplayChangeEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

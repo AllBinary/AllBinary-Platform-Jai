@@ -14,6 +14,7 @@ jsd_JcLayerInterfaceFactory :: () {
     jsv_JcLayerInterfaceFactory[0] = JNULL;
 }
 jci_JcLayerInterfaceFactory: bool;
+jcf_JcLayerInterfaceFactory: bool;
 jdc_JcLayerInterfaceFactory: *JDesc;
 jdesc_JcLayerInterfaceFactory :: () -> *JDesc {
     if jdc_JcLayerInterfaceFactory return jdc_JcLayerInterfaceFactory;
@@ -50,13 +51,26 @@ jdisp_JcLayerInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLayerInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerInterfaceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLayerInterfaceFactory[X_JcLayerInterfaceFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcLayerInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerInterfaceFactory {
+        jr_init_failed(jdesc_JcLayerInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcLayerInterfaceFactory {
         jci_JcLayerInterfaceFactory = true;
-        jt1 = s_JcLayerInterfaceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLayerInterfaceFactory[X_JcLayerInterfaceFactory_f_SINGLETON] = jt1;
+        jcb_JcLayerInterfaceFactory();
+        if jxp {
+            jcf_JcLayerInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

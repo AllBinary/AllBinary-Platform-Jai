@@ -14,6 +14,7 @@ jsd_JcBaseMenuBehavior :: () {
     jsv_JcBaseMenuBehavior[0] = JNULL;
 }
 jci_JcBaseMenuBehavior: bool;
+jcf_JcBaseMenuBehavior: bool;
 jdc_JcBaseMenuBehavior: *JDesc;
 jdesc_JcBaseMenuBehavior :: () -> *JDesc {
     if jdc_JcBaseMenuBehavior return jdc_JcBaseMenuBehavior;
@@ -53,13 +54,26 @@ jdisp_JcBaseMenuBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBaseMenuBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcBaseMenuBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseMenuBehavior_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBaseMenuBehavior[X_JcBaseMenuBehavior_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBaseMenuBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseMenuBehavior {
+        jr_init_failed(jdesc_JcBaseMenuBehavior());
+        return JNULL;
+    }
     if !jci_JcBaseMenuBehavior {
         jci_JcBaseMenuBehavior = true;
-        jt1 = s_JcBaseMenuBehavior_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBaseMenuBehavior[X_JcBaseMenuBehavior_f_instance] = jt1;
+        jcb_JcBaseMenuBehavior();
+        if jxp {
+            jcf_JcBaseMenuBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

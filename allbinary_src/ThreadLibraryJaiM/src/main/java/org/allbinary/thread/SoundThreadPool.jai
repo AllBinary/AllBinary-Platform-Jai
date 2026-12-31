@@ -8,6 +8,7 @@ jsd_JcSoundThreadPool :: () {
     jsv_JcSoundThreadPool[0] = JNULL;
 }
 jci_JcSoundThreadPool: bool;
+jcf_JcSoundThreadPool: bool;
 jdc_JcSoundThreadPool: *JDesc;
 jdesc_JcSoundThreadPool :: () -> *JDesc {
     if jdc_JcSoundThreadPool return jdc_JcSoundThreadPool;
@@ -35,16 +36,29 @@ jdisp_JcSoundThreadPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSoundThreadPool_m_jclinit_0 :: () -> JV {
+jcb_JcSoundThreadPool :: () -> JV {
     jt1, jt2: JV;
+    jss_JcThreadPool();
+    if jxp return JNULL;
+    jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
+    jt2 = s_JcThreadPool_m_jnew_3(jr_s("Sound"), jI(1), jt1);
+    if jxp return JNULL;
+    jsv_JcSoundThreadPool[X_JcSoundThreadPool_f_instance] = jt2;
+    return JNULL;
+}
+s_JcSoundThreadPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcSoundThreadPool {
+        jr_init_failed(jdesc_JcSoundThreadPool());
+        return JNULL;
+    }
     if !jci_JcSoundThreadPool {
         jci_JcSoundThreadPool = true;
-        jss_JcThreadPool();
-        if jxp return JNULL;
-        jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
-        jt2 = s_JcThreadPool_m_jnew_3(jr_s("Sound"), jI(1), jt1);
-        if jxp return JNULL;
-        jsv_JcSoundThreadPool[X_JcSoundThreadPool_f_instance] = jt2;
+        jcb_JcSoundThreadPool();
+        if jxp {
+            jcf_JcSoundThreadPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

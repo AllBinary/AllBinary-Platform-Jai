@@ -19,6 +19,7 @@ jsd_JcPersistanceStrings :: () {
     jsv_JcPersistanceStrings[0] = JNULL;
 }
 jci_JcPersistanceStrings: bool;
+jcf_JcPersistanceStrings: bool;
 jdc_JcPersistanceStrings: *JDesc;
 jdesc_JcPersistanceStrings :: () -> *JDesc {
     if jdc_JcPersistanceStrings return jdc_JcPersistanceStrings;
@@ -57,13 +58,26 @@ jdisp_JcPersistanceStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPersistanceStrings_m_jclinit_0 :: () -> JV {
+jcb_JcPersistanceStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPersistanceStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPersistanceStrings[X_JcPersistanceStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPersistanceStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcPersistanceStrings {
+        jr_init_failed(jdesc_JcPersistanceStrings());
+        return JNULL;
+    }
     if !jci_JcPersistanceStrings {
         jci_JcPersistanceStrings = true;
-        jt1 = s_JcPersistanceStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPersistanceStrings[X_JcPersistanceStrings_f_instance] = jt1;
+        jcb_JcPersistanceStrings();
+        if jxp {
+            jcf_JcPersistanceStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

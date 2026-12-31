@@ -13,6 +13,7 @@ jsv_JcIIOImageCacheable: [1] JV;
 jsd_JcIIOImageCacheable :: () {
 }
 jci_JcIIOImageCacheable: bool;
+jcf_JcIIOImageCacheable: bool;
 jdc_JcIIOImageCacheable: *JDesc;
 jdesc_JcIIOImageCacheable :: () -> *JDesc {
     if jdc_JcIIOImageCacheable return jdc_JcIIOImageCacheable;
@@ -50,9 +51,22 @@ jdisp_JcIIOImageCacheable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcIIOImageCacheable :: () -> JV {
+    return JNULL;
+}
 s_JcIIOImageCacheable_m_jclinit_0 :: () -> JV {
+    if jcf_JcIIOImageCacheable {
+        jr_init_failed(jdesc_JcIIOImageCacheable());
+        return JNULL;
+    }
     if !jci_JcIIOImageCacheable {
         jci_JcIIOImageCacheable = true;
+        jcb_JcIIOImageCacheable();
+        if jxp {
+            jcf_JcIIOImageCacheable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

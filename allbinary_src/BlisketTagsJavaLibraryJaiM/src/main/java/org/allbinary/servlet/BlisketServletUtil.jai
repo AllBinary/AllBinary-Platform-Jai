@@ -9,6 +9,7 @@ jsd_JcBlisketServletUtil :: () {
     jsv_JcBlisketServletUtil[0] = JNULL;
 }
 jci_JcBlisketServletUtil: bool;
+jcf_JcBlisketServletUtil: bool;
 jdc_JcBlisketServletUtil: *JDesc;
 jdesc_JcBlisketServletUtil :: () -> *JDesc {
     if jdc_JcBlisketServletUtil return jdc_JcBlisketServletUtil;
@@ -38,13 +39,26 @@ jdisp_JcBlisketServletUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBlisketServletUtil_m_jclinit_0 :: () -> JV {
+jcb_JcBlisketServletUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBlisketServletUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBlisketServletUtil[X_JcBlisketServletUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBlisketServletUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcBlisketServletUtil {
+        jr_init_failed(jdesc_JcBlisketServletUtil());
+        return JNULL;
+    }
     if !jci_JcBlisketServletUtil {
         jci_JcBlisketServletUtil = true;
-        jt1 = s_JcBlisketServletUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBlisketServletUtil[X_JcBlisketServletUtil_f_instance] = jt1;
+        jcb_JcBlisketServletUtil();
+        if jxp {
+            jcf_JcBlisketServletUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

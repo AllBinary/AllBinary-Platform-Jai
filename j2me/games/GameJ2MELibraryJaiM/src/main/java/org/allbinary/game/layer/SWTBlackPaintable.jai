@@ -9,6 +9,7 @@ jsv_JcSWTBlackPaintable: [1] JV;
 jsd_JcSWTBlackPaintable :: () {
 }
 jci_JcSWTBlackPaintable: bool;
+jcf_JcSWTBlackPaintable: bool;
 jdc_JcSWTBlackPaintable: *JDesc;
 jdesc_JcSWTBlackPaintable :: () -> *JDesc {
     if jdc_JcSWTBlackPaintable return jdc_JcSWTBlackPaintable;
@@ -40,12 +41,25 @@ jdisp_JcSWTBlackPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSWTBlackPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcSWTBlackPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSWTBlackPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcSWTBlackPaintable {
+        jr_init_failed(jdesc_JcSWTBlackPaintable());
+        return JNULL;
+    }
     if !jci_JcSWTBlackPaintable {
         jci_JcSWTBlackPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSWTBlackPaintable();
+        if jxp {
+            jcf_JcSWTBlackPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

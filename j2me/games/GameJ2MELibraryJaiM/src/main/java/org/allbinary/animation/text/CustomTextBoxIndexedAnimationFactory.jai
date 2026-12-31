@@ -11,6 +11,7 @@ jsv_JcCustomTextBoxIndexedAnimationFactory: [1] JV;
 jsd_JcCustomTextBoxIndexedAnimationFactory :: () {
 }
 jci_JcCustomTextBoxIndexedAnimationFactory: bool;
+jcf_JcCustomTextBoxIndexedAnimationFactory: bool;
 jdc_JcCustomTextBoxIndexedAnimationFactory: *JDesc;
 jdesc_JcCustomTextBoxIndexedAnimationFactory :: () -> *JDesc {
     if jdc_JcCustomTextBoxIndexedAnimationFactory return jdc_JcCustomTextBoxIndexedAnimationFactory;
@@ -43,9 +44,22 @@ jdisp_JcCustomTextBoxIndexedAnimationFactory :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomTextBoxIndexedAnimationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCustomTextBoxIndexedAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomTextBoxIndexedAnimationFactory {
+        jr_init_failed(jdesc_JcCustomTextBoxIndexedAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcCustomTextBoxIndexedAnimationFactory {
         jci_JcCustomTextBoxIndexedAnimationFactory = true;
+        jcb_JcCustomTextBoxIndexedAnimationFactory();
+        if jxp {
+            jcf_JcCustomTextBoxIndexedAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

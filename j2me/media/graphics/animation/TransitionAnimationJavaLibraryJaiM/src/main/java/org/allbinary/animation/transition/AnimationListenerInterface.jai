@@ -8,6 +8,7 @@ jsv_JcAnimationListenerInterface: [1] JV;
 jsd_JcAnimationListenerInterface :: () {
 }
 jci_JcAnimationListenerInterface: bool;
+jcf_JcAnimationListenerInterface: bool;
 jdc_JcAnimationListenerInterface: *JDesc;
 jdesc_JcAnimationListenerInterface :: () -> *JDesc {
     if jdc_JcAnimationListenerInterface return jdc_JcAnimationListenerInterface;
@@ -36,9 +37,22 @@ jdisp_JcAnimationListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAnimationListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAnimationListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnimationListenerInterface {
+        jr_init_failed(jdesc_JcAnimationListenerInterface());
+        return JNULL;
+    }
     if !jci_JcAnimationListenerInterface {
         jci_JcAnimationListenerInterface = true;
+        jcb_JcAnimationListenerInterface();
+        if jxp {
+            jcf_JcAnimationListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

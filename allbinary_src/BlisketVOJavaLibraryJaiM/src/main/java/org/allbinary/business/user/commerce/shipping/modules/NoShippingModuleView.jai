@@ -14,6 +14,7 @@ jsv_JcNoShippingModuleView: [1] JV;
 jsd_JcNoShippingModuleView :: () {
 }
 jci_JcNoShippingModuleView: bool;
+jcf_JcNoShippingModuleView: bool;
 jdc_JcNoShippingModuleView: *JDesc;
 jdesc_JcNoShippingModuleView :: () -> *JDesc {
     if jdc_JcNoShippingModuleView return jdc_JcNoShippingModuleView;
@@ -57,12 +58,25 @@ jdisp_JcNoShippingModuleView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoShippingModuleView_m_jclinit_0 :: () -> JV {
+jcb_JcNoShippingModuleView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNoShippingModule_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNoShippingModuleView_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoShippingModuleView {
+        jr_init_failed(jdesc_JcNoShippingModuleView());
+        return JNULL;
+    }
     if !jci_JcNoShippingModuleView {
         jci_JcNoShippingModuleView = true;
-        jt1 = s_JcNoShippingModule_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNoShippingModuleView();
+        if jxp {
+            jcf_JcNoShippingModuleView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

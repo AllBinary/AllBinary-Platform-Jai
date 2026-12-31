@@ -12,6 +12,7 @@ jsv_JcWorkflowsValidationView: [1] JV;
 jsd_JcWorkflowsValidationView :: () {
 }
 jci_JcWorkflowsValidationView: bool;
+jcf_JcWorkflowsValidationView: bool;
 jdc_JcWorkflowsValidationView: *JDesc;
 jdesc_JcWorkflowsValidationView :: () -> *JDesc {
     if jdc_JcWorkflowsValidationView return jdc_JcWorkflowsValidationView;
@@ -48,12 +49,25 @@ jdisp_JcWorkflowsValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkflowsValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcWorkflowsValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWorkFlowsView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWorkflowsValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkflowsValidationView {
+        jr_init_failed(jdesc_JcWorkflowsValidationView());
+        return JNULL;
+    }
     if !jci_JcWorkflowsValidationView {
         jci_JcWorkflowsValidationView = true;
-        jt1 = s_JcWorkFlowsView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWorkflowsValidationView();
+        if jxp {
+            jcf_JcWorkflowsValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

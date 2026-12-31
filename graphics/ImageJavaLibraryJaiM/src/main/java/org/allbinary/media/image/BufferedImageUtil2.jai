@@ -10,6 +10,7 @@ jsd_JcBufferedImageUtil2 :: () {
     jsv_JcBufferedImageUtil2[0] = JNULL;
 }
 jci_JcBufferedImageUtil2: bool;
+jcf_JcBufferedImageUtil2: bool;
 jdc_JcBufferedImageUtil2: *JDesc;
 jdesc_JcBufferedImageUtil2 :: () -> *JDesc {
     if jdc_JcBufferedImageUtil2 return jdc_JcBufferedImageUtil2;
@@ -40,13 +41,26 @@ jdisp_JcBufferedImageUtil2 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBufferedImageUtil2_m_jclinit_0 :: () -> JV {
+jcb_JcBufferedImageUtil2 :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBufferedImageUtil2_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBufferedImageUtil2[X_JcBufferedImageUtil2_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBufferedImageUtil2_m_jclinit_0 :: () -> JV {
+    if jcf_JcBufferedImageUtil2 {
+        jr_init_failed(jdesc_JcBufferedImageUtil2());
+        return JNULL;
+    }
     if !jci_JcBufferedImageUtil2 {
         jci_JcBufferedImageUtil2 = true;
-        jt1 = s_JcBufferedImageUtil2_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBufferedImageUtil2[X_JcBufferedImageUtil2_f_instance] = jt1;
+        jcb_JcBufferedImageUtil2();
+        if jxp {
+            jcf_JcBufferedImageUtil2 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

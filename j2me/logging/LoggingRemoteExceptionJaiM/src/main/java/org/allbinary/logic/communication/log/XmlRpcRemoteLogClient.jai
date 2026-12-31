@@ -8,6 +8,7 @@ jsv_JcXmlRpcRemoteLogClient: [1] JV;
 jsd_JcXmlRpcRemoteLogClient :: () {
 }
 jci_JcXmlRpcRemoteLogClient: bool;
+jcf_JcXmlRpcRemoteLogClient: bool;
 jdc_JcXmlRpcRemoteLogClient: *JDesc;
 jdesc_JcXmlRpcRemoteLogClient :: () -> *JDesc {
     if jdc_JcXmlRpcRemoteLogClient return jdc_JcXmlRpcRemoteLogClient;
@@ -35,12 +36,25 @@ jdisp_JcXmlRpcRemoteLogClient :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXmlRpcRemoteLogClient_m_jclinit_0 :: () -> JV {
+jcb_JcXmlRpcRemoteLogClient :: () -> JV {
     jt1: JV;
+    jt1 = s_JcXmlRpcAbeClient_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcXmlRpcRemoteLogClient_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlRpcRemoteLogClient {
+        jr_init_failed(jdesc_JcXmlRpcRemoteLogClient());
+        return JNULL;
+    }
     if !jci_JcXmlRpcRemoteLogClient {
         jci_JcXmlRpcRemoteLogClient = true;
-        jt1 = s_JcXmlRpcAbeClient_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcXmlRpcRemoteLogClient();
+        if jxp {
+            jcf_JcXmlRpcRemoteLogClient = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

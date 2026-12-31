@@ -8,6 +8,7 @@ jsv_JcCollidableInterfaceLayerProcessor: [1] JV;
 jsd_JcCollidableInterfaceLayerProcessor :: () {
 }
 jci_JcCollidableInterfaceLayerProcessor: bool;
+jcf_JcCollidableInterfaceLayerProcessor: bool;
 jdc_JcCollidableInterfaceLayerProcessor: *JDesc;
 jdesc_JcCollidableInterfaceLayerProcessor :: () -> *JDesc {
     if jdc_JcCollidableInterfaceLayerProcessor return jdc_JcCollidableInterfaceLayerProcessor;
@@ -39,12 +40,25 @@ jdisp_JcCollidableInterfaceLayerProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableInterfaceLayerProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableInterfaceLayerProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableInterfaceLayerProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableInterfaceLayerProcessor {
+        jr_init_failed(jdesc_JcCollidableInterfaceLayerProcessor());
+        return JNULL;
+    }
     if !jci_JcCollidableInterfaceLayerProcessor {
         jci_JcCollidableInterfaceLayerProcessor = true;
-        jt1 = s_JcLayerProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableInterfaceLayerProcessor();
+        if jxp {
+            jcf_JcCollidableInterfaceLayerProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcNumberLayersSequenceAIFactory: [1] JV;
 jsd_JcNumberLayersSequenceAIFactory :: () {
 }
 jci_JcNumberLayersSequenceAIFactory: bool;
+jcf_JcNumberLayersSequenceAIFactory: bool;
 jdc_JcNumberLayersSequenceAIFactory: *JDesc;
 jdesc_JcNumberLayersSequenceAIFactory :: () -> *JDesc {
     if jdc_JcNumberLayersSequenceAIFactory return jdc_JcNumberLayersSequenceAIFactory;
@@ -36,9 +37,22 @@ jdisp_JcNumberLayersSequenceAIFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNumberLayersSequenceAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcNumberLayersSequenceAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNumberLayersSequenceAIFactory {
+        jr_init_failed(jdesc_JcNumberLayersSequenceAIFactory());
+        return JNULL;
+    }
     if !jci_JcNumberLayersSequenceAIFactory {
         jci_JcNumberLayersSequenceAIFactory = true;
+        jcb_JcNumberLayersSequenceAIFactory();
+        if jxp {
+            jcf_JcNumberLayersSequenceAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

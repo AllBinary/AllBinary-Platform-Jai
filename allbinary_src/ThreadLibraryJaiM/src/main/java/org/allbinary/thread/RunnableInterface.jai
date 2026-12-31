@@ -8,6 +8,7 @@ jsv_JcRunnableInterface: [1] JV;
 jsd_JcRunnableInterface :: () {
 }
 jci_JcRunnableInterface: bool;
+jcf_JcRunnableInterface: bool;
 jdc_JcRunnableInterface: *JDesc;
 jdesc_JcRunnableInterface :: () -> *JDesc {
     if jdc_JcRunnableInterface return jdc_JcRunnableInterface;
@@ -37,9 +38,22 @@ jdisp_JcRunnableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRunnableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRunnableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRunnableInterface {
+        jr_init_failed(jdesc_JcRunnableInterface());
+        return JNULL;
+    }
     if !jci_JcRunnableInterface {
         jci_JcRunnableInterface = true;
+        jcb_JcRunnableInterface();
+        if jxp {
+            jcf_JcRunnableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

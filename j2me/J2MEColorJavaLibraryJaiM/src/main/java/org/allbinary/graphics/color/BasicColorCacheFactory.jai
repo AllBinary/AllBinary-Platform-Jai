@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcBasicColorCacheFactory_0
 //@sel Z_jm__add_1
 //@sel Z_jm__getAndOrCreate_1
+//@fld Q_f__lockObject
 //@fld Q_f__hashtable
 jsv_JcBasicColorCacheFactory: [1] JV;
 X_JcBasicColorCacheFactory_f_instance :: 0;
@@ -11,12 +12,14 @@ jsd_JcBasicColorCacheFactory :: () {
     jsv_JcBasicColorCacheFactory[0] = JNULL;
 }
 jci_JcBasicColorCacheFactory: bool;
+jcf_JcBasicColorCacheFactory: bool;
 jdc_JcBasicColorCacheFactory: *JDesc;
 jdesc_JcBasicColorCacheFactory :: () -> *JDesc {
     if jdc_JcBasicColorCacheFactory return jdc_JcBasicColorCacheFactory;
     d := jr_desc_new("JcBasicColorCacheFactory", "org.allbinary.graphics.color", "class", jhas_JcBasicColorCacheFactory, jdisp_JcBasicColorCacheFactory, jnewi_JcBasicColorCacheFactory);
     jdc_JcBasicColorCacheFactory = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__hashtable, JNULL);
     jr_link(d);
     return d;
@@ -43,13 +46,26 @@ jdisp_JcBasicColorCacheFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicColorCacheFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicColorCacheFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicColorCacheFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicColorCacheFactory[X_JcBasicColorCacheFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicColorCacheFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicColorCacheFactory {
+        jr_init_failed(jdesc_JcBasicColorCacheFactory());
+        return JNULL;
+    }
     if !jci_JcBasicColorCacheFactory {
         jci_JcBasicColorCacheFactory = true;
-        jt1 = s_JcBasicColorCacheFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicColorCacheFactory[X_JcBasicColorCacheFactory_f_instance] = jt1;
+        jcb_JcBasicColorCacheFactory();
+        if jxp {
+            jcf_JcBasicColorCacheFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -75,6 +91,10 @@ i_JcBasicColorCacheFactory_m_jinit__JcBasicColorCacheFactory_0 :: (jthis: JV) ->
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jt1 = s_JcStdUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
@@ -98,6 +118,8 @@ i_JcBasicColorCacheFactory_m_jm__getAndOrCreate_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__integer: JV = a1;
     v_l__basicColor: JV;
     jt1, jt2, jt3: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__hashtable);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__get_1, JV.[v_l__integer]);

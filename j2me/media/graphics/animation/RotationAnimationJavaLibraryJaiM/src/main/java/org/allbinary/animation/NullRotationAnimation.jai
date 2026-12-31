@@ -7,6 +7,7 @@ jsv_JcNullRotationAnimation: [1] JV;
 jsd_JcNullRotationAnimation :: () {
 }
 jci_JcNullRotationAnimation: bool;
+jcf_JcNullRotationAnimation: bool;
 jdc_JcNullRotationAnimation: *JDesc;
 jdesc_JcNullRotationAnimation :: () -> *JDesc {
     if jdc_JcNullRotationAnimation return jdc_JcNullRotationAnimation;
@@ -33,12 +34,25 @@ jdisp_JcNullRotationAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullRotationAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcNullRotationAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRotationAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNullRotationAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullRotationAnimation {
+        jr_init_failed(jdesc_JcNullRotationAnimation());
+        return JNULL;
+    }
     if !jci_JcNullRotationAnimation {
         jci_JcNullRotationAnimation = true;
-        jt1 = s_JcRotationAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNullRotationAnimation();
+        if jxp {
+            jcf_JcNullRotationAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

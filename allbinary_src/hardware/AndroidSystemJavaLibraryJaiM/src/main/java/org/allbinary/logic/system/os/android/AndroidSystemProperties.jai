@@ -36,6 +36,7 @@ jsd_JcAndroidSystemProperties :: () {
     jsv_JcAndroidSystemProperties[0] = JNULL;
 }
 jci_JcAndroidSystemProperties: bool;
+jcf_JcAndroidSystemProperties: bool;
 jdc_JcAndroidSystemProperties: *JDesc;
 jdesc_JcAndroidSystemProperties :: () -> *JDesc {
     if jdc_JcAndroidSystemProperties return jdc_JcAndroidSystemProperties;
@@ -115,17 +116,30 @@ jdisp_JcAndroidSystemProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidSystemProperties_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidSystemProperties :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcResourceUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getContext_0, JV.[]);
+    if jxp return JNULL;
+    jt3 = s_JcAndroidSystemProperties_m_jnew_1(jt2);
+    if jxp return JNULL;
+    jsv_JcAndroidSystemProperties[X_JcAndroidSystemProperties_f_SINGLETON] = jt3;
+    return JNULL;
+}
+s_JcAndroidSystemProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidSystemProperties {
+        jr_init_failed(jdesc_JcAndroidSystemProperties());
+        return JNULL;
+    }
     if !jci_JcAndroidSystemProperties {
         jci_JcAndroidSystemProperties = true;
-        jt1 = s_JcResourceUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getContext_0, JV.[]);
-        if jxp return JNULL;
-        jt3 = s_JcAndroidSystemProperties_m_jnew_1(jt2);
-        if jxp return JNULL;
-        jsv_JcAndroidSystemProperties[X_JcAndroidSystemProperties_f_SINGLETON] = jt3;
+        jcb_JcAndroidSystemProperties();
+        if jxp {
+            jcf_JcAndroidSystemProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

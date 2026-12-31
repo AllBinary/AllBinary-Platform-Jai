@@ -11,6 +11,7 @@ jsd_JcCategoryRequestHelperFactory :: () {
     jsv_JcCategoryRequestHelperFactory[1] = JNULL;
 }
 jci_JcCategoryRequestHelperFactory: bool;
+jcf_JcCategoryRequestHelperFactory: bool;
 jdc_JcCategoryRequestHelperFactory: *JDesc;
 jdesc_JcCategoryRequestHelperFactory :: () -> *JDesc {
     if jdc_JcCategoryRequestHelperFactory return jdc_JcCategoryRequestHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcCategoryRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryRequestHelperFactory :: () -> JV {
+    jsv_JcCategoryRequestHelperFactory[X_JcCategoryRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.CategoryRequestHelper");
+    jsv_JcCategoryRequestHelperFactory[X_JcCategoryRequestHelperFactory_f_FACTORYNAME] = jr_s("CategoryRequestHelperFactory");
+    return JNULL;
+}
 s_JcCategoryRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryRequestHelperFactory {
+        jr_init_failed(jdesc_JcCategoryRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcCategoryRequestHelperFactory {
         jci_JcCategoryRequestHelperFactory = true;
-        jsv_JcCategoryRequestHelperFactory[X_JcCategoryRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.CategoryRequestHelper");
-        jsv_JcCategoryRequestHelperFactory[X_JcCategoryRequestHelperFactory_f_FACTORYNAME] = jr_s("CategoryRequestHelperFactory");
+        jcb_JcCategoryRequestHelperFactory();
+        if jxp {
+            jcf_JcCategoryRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

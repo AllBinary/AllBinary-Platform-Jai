@@ -10,6 +10,7 @@ jsd_JcWindowsOperatingSystemFactory :: () {
     jsv_JcWindowsOperatingSystemFactory[0] = JNULL;
 }
 jci_JcWindowsOperatingSystemFactory: bool;
+jcf_JcWindowsOperatingSystemFactory: bool;
 jdc_JcWindowsOperatingSystemFactory: *JDesc;
 jdesc_JcWindowsOperatingSystemFactory :: () -> *JDesc {
     if jdc_JcWindowsOperatingSystemFactory return jdc_JcWindowsOperatingSystemFactory;
@@ -40,13 +41,26 @@ jdisp_JcWindowsOperatingSystemFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWindowsOperatingSystemFactory_m_jclinit_0 :: () -> JV {
+jcb_JcWindowsOperatingSystemFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWindowsOperatingSystemFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWindowsOperatingSystemFactory[X_JcWindowsOperatingSystemFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcWindowsOperatingSystemFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcWindowsOperatingSystemFactory {
+        jr_init_failed(jdesc_JcWindowsOperatingSystemFactory());
+        return JNULL;
+    }
     if !jci_JcWindowsOperatingSystemFactory {
         jci_JcWindowsOperatingSystemFactory = true;
-        jt1 = s_JcWindowsOperatingSystemFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWindowsOperatingSystemFactory[X_JcWindowsOperatingSystemFactory_f_instance] = jt1;
+        jcb_JcWindowsOperatingSystemFactory();
+        if jxp {
+            jcf_JcWindowsOperatingSystemFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

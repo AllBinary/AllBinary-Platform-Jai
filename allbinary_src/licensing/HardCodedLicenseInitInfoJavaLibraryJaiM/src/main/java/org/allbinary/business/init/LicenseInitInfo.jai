@@ -17,6 +17,7 @@ jsv_JcLicenseInitInfo: [1] JV;
 jsd_JcLicenseInitInfo :: () {
 }
 jci_JcLicenseInitInfo: bool;
+jcf_JcLicenseInitInfo: bool;
 jdc_JcLicenseInitInfo: *JDesc;
 jdesc_JcLicenseInitInfo :: () -> *JDesc {
     if jdc_JcLicenseInitInfo return jdc_JcLicenseInitInfo;
@@ -64,9 +65,22 @@ jdisp_JcLicenseInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLicenseInitInfo :: () -> JV {
+    return JNULL;
+}
 s_JcLicenseInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseInitInfo {
+        jr_init_failed(jdesc_JcLicenseInitInfo());
+        return JNULL;
+    }
     if !jci_JcLicenseInitInfo {
         jci_JcLicenseInitInfo = true;
+        jcb_JcLicenseInitInfo();
+        if jxp {
+            jcf_JcLicenseInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

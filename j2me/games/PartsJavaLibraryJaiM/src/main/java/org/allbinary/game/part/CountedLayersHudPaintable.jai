@@ -19,6 +19,7 @@ jsd_JcCountedLayersHudPaintable :: () {
     jsv_JcCountedLayersHudPaintable[0] = jI(0);
 }
 jci_JcCountedLayersHudPaintable: bool;
+jcf_JcCountedLayersHudPaintable: bool;
 jdc_JcCountedLayersHudPaintable: *JDesc;
 jdesc_JcCountedLayersHudPaintable :: () -> *JDesc {
     if jdc_JcCountedLayersHudPaintable return jdc_JcCountedLayersHudPaintable;
@@ -59,10 +60,23 @@ jdisp_JcCountedLayersHudPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCountedLayersHudPaintable :: () -> JV {
+    jsv_JcCountedLayersHudPaintable[X_JcCountedLayersHudPaintable_f_XXStringWidth] = jI(0);
+    return JNULL;
+}
 s_JcCountedLayersHudPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcCountedLayersHudPaintable {
+        jr_init_failed(jdesc_JcCountedLayersHudPaintable());
+        return JNULL;
+    }
     if !jci_JcCountedLayersHudPaintable {
         jci_JcCountedLayersHudPaintable = true;
-        jsv_JcCountedLayersHudPaintable[X_JcCountedLayersHudPaintable_f_XXStringWidth] = jI(0);
+        jcb_JcCountedLayersHudPaintable();
+        if jxp {
+            jcf_JcCountedLayersHudPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

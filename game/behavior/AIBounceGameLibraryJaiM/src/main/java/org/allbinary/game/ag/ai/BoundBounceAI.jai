@@ -11,6 +11,7 @@ jsv_JcBoundBounceAI: [1] JV;
 jsd_JcBoundBounceAI :: () {
 }
 jci_JcBoundBounceAI: bool;
+jcf_JcBoundBounceAI: bool;
 jdc_JcBoundBounceAI: *JDesc;
 jdesc_JcBoundBounceAI :: () -> *JDesc {
     if jdc_JcBoundBounceAI return jdc_JcBoundBounceAI;
@@ -42,12 +43,25 @@ jdisp_JcBoundBounceAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBoundBounceAI_m_jclinit_0 :: () -> JV {
+jcb_JcBoundBounceAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBoundBounceAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcBoundBounceAI {
+        jr_init_failed(jdesc_JcBoundBounceAI());
+        return JNULL;
+    }
     if !jci_JcBoundBounceAI {
         jci_JcBoundBounceAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBoundBounceAI();
+        if jxp {
+            jcf_JcBoundBounceAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

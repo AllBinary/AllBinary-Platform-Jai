@@ -14,6 +14,7 @@ jsv_JcAdjustedImageAnimation: [1] JV;
 jsd_JcAdjustedImageAnimation :: () {
 }
 jci_JcAdjustedImageAnimation: bool;
+jcf_JcAdjustedImageAnimation: bool;
 jdc_JcAdjustedImageAnimation: *JDesc;
 jdesc_JcAdjustedImageAnimation :: () -> *JDesc {
     if jdc_JcAdjustedImageAnimation return jdc_JcAdjustedImageAnimation;
@@ -52,12 +53,25 @@ jdisp_JcAdjustedImageAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdjustedImageAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcAdjustedImageAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdjustedImageAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdjustedImageAnimation {
+        jr_init_failed(jdesc_JcAdjustedImageAnimation());
+        return JNULL;
+    }
     if !jci_JcAdjustedImageAnimation {
         jci_JcAdjustedImageAnimation = true;
-        jt1 = s_JcImageAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdjustedImageAnimation();
+        if jxp {
+            jcf_JcAdjustedImageAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

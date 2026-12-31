@@ -15,6 +15,7 @@ jsd_JcFileItemUtil :: () {
     jsv_JcFileItemUtil[0] = JNULL;
 }
 jci_JcFileItemUtil: bool;
+jcf_JcFileItemUtil: bool;
 jdc_JcFileItemUtil: *JDesc;
 jdesc_JcFileItemUtil :: () -> *JDesc {
     if jdc_JcFileItemUtil return jdc_JcFileItemUtil;
@@ -54,13 +55,26 @@ jdisp_JcFileItemUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileItemUtil_m_jclinit_0 :: () -> JV {
+jcb_JcFileItemUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileItemUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileItemUtil[X_JcFileItemUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFileItemUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileItemUtil {
+        jr_init_failed(jdesc_JcFileItemUtil());
+        return JNULL;
+    }
     if !jci_JcFileItemUtil {
         jci_JcFileItemUtil = true;
-        jt1 = s_JcFileItemUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFileItemUtil[X_JcFileItemUtil_f_instance] = jt1;
+        jcb_JcFileItemUtil();
+        if jxp {
+            jcf_JcFileItemUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

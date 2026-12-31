@@ -11,6 +11,7 @@ jsv_JcCommandRunnable: [1] JV;
 jsd_JcCommandRunnable :: () {
 }
 jci_JcCommandRunnable: bool;
+jcf_JcCommandRunnable: bool;
 jdc_JcCommandRunnable: *JDesc;
 jdesc_JcCommandRunnable :: () -> *JDesc {
     if jdc_JcCommandRunnable return jdc_JcCommandRunnable;
@@ -42,9 +43,22 @@ jdisp_JcCommandRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCommandRunnable :: () -> JV {
+    return JNULL;
+}
 s_JcCommandRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommandRunnable {
+        jr_init_failed(jdesc_JcCommandRunnable());
+        return JNULL;
+    }
     if !jci_JcCommandRunnable {
         jci_JcCommandRunnable = true;
+        jcb_JcCommandRunnable();
+        if jxp {
+            jcf_JcCommandRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

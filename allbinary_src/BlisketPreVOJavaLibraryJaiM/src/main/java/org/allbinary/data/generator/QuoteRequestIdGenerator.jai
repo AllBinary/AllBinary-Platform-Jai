@@ -7,6 +7,7 @@ jsv_JcQuoteRequestIdGenerator: [1] JV;
 jsd_JcQuoteRequestIdGenerator :: () {
 }
 jci_JcQuoteRequestIdGenerator: bool;
+jcf_JcQuoteRequestIdGenerator: bool;
 jdc_JcQuoteRequestIdGenerator: *JDesc;
 jdesc_JcQuoteRequestIdGenerator :: () -> *JDesc {
     if jdc_JcQuoteRequestIdGenerator return jdc_JcQuoteRequestIdGenerator;
@@ -35,12 +36,25 @@ jdisp_JcQuoteRequestIdGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcQuoteRequestIdGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcQuoteRequestIdGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcQuoteRequestIdGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcQuoteRequestIdGenerator {
+        jr_init_failed(jdesc_JcQuoteRequestIdGenerator());
+        return JNULL;
+    }
     if !jci_JcQuoteRequestIdGenerator {
         jci_JcQuoteRequestIdGenerator = true;
-        jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcQuoteRequestIdGenerator();
+        if jxp {
+            jcf_JcQuoteRequestIdGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

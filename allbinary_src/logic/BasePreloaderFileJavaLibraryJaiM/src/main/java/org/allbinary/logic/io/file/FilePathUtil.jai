@@ -6,6 +6,7 @@ jsv_JcFilePathUtil: [1] JV;
 jsd_JcFilePathUtil :: () {
 }
 jci_JcFilePathUtil: bool;
+jcf_JcFilePathUtil: bool;
 jdc_JcFilePathUtil: *JDesc;
 jdesc_JcFilePathUtil :: () -> *JDesc {
     if jdc_JcFilePathUtil return jdc_JcFilePathUtil;
@@ -33,9 +34,22 @@ jdisp_JcFilePathUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFilePathUtil :: () -> JV {
+    return JNULL;
+}
 s_JcFilePathUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcFilePathUtil {
+        jr_init_failed(jdesc_JcFilePathUtil());
+        return JNULL;
+    }
     if !jci_JcFilePathUtil {
         jci_JcFilePathUtil = true;
+        jcb_JcFilePathUtil();
+        if jxp {
+            jcf_JcFilePathUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

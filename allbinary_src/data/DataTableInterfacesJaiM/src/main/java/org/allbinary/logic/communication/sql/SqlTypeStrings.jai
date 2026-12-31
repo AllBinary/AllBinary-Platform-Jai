@@ -39,6 +39,7 @@ jsd_JcSqlTypeStrings :: () {
     jsv_JcSqlTypeStrings[0] = JNULL;
 }
 jci_JcSqlTypeStrings: bool;
+jcf_JcSqlTypeStrings: bool;
 jdc_JcSqlTypeStrings: *JDesc;
 jdesc_JcSqlTypeStrings :: () -> *JDesc {
     if jdc_JcSqlTypeStrings return jdc_JcSqlTypeStrings;
@@ -97,13 +98,26 @@ jdisp_JcSqlTypeStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSqlTypeStrings_m_jclinit_0 :: () -> JV {
+jcb_JcSqlTypeStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSqlTypeStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSqlTypeStrings[X_JcSqlTypeStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSqlTypeStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcSqlTypeStrings {
+        jr_init_failed(jdesc_JcSqlTypeStrings());
+        return JNULL;
+    }
     if !jci_JcSqlTypeStrings {
         jci_JcSqlTypeStrings = true;
-        jt1 = s_JcSqlTypeStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSqlTypeStrings[X_JcSqlTypeStrings_f_instance] = jt1;
+        jcb_JcSqlTypeStrings();
+        if jxp {
+            jcf_JcSqlTypeStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -16,6 +16,7 @@ jsd_JcBufferedWriterUtil :: () {
     jsv_JcBufferedWriterUtil[0] = JNULL;
 }
 jci_JcBufferedWriterUtil: bool;
+jcf_JcBufferedWriterUtil: bool;
 jdc_JcBufferedWriterUtil: *JDesc;
 jdesc_JcBufferedWriterUtil :: () -> *JDesc {
     if jdc_JcBufferedWriterUtil return jdc_JcBufferedWriterUtil;
@@ -55,13 +56,26 @@ jdisp_JcBufferedWriterUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBufferedWriterUtil_m_jclinit_0 :: () -> JV {
+jcb_JcBufferedWriterUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBufferedWriterUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBufferedWriterUtil[X_JcBufferedWriterUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBufferedWriterUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcBufferedWriterUtil {
+        jr_init_failed(jdesc_JcBufferedWriterUtil());
+        return JNULL;
+    }
     if !jci_JcBufferedWriterUtil {
         jci_JcBufferedWriterUtil = true;
-        jt1 = s_JcBufferedWriterUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBufferedWriterUtil[X_JcBufferedWriterUtil_f_instance] = jt1;
+        jcb_JcBufferedWriterUtil();
+        if jxp {
+            jcf_JcBufferedWriterUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

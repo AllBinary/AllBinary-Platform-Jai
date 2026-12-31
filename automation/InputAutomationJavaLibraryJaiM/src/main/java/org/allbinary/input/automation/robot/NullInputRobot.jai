@@ -32,6 +32,7 @@ jsd_JcNullInputRobot :: () {
     jsv_JcNullInputRobot[1] = JNULL;
 }
 jci_JcNullInputRobot: bool;
+jcf_JcNullInputRobot: bool;
 jdc_JcNullInputRobot: *JDesc;
 jdesc_JcNullInputRobot :: () -> *JDesc {
     if jdc_JcNullInputRobot return jdc_JcNullInputRobot;
@@ -103,14 +104,27 @@ jdisp_JcNullInputRobot :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullInputRobot_m_jclinit_0 :: () -> JV {
+jcb_JcNullInputRobot :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbstractInputRobot_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcNullInputRobot[X_JcNullInputRobot_f_LIBRARY__NAME] = jr_s("null");
+    jsv_JcNullInputRobot[X_JcNullInputRobot_f_NAME] = jr_s("NULL");
+    return JNULL;
+}
+s_JcNullInputRobot_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullInputRobot {
+        jr_init_failed(jdesc_JcNullInputRobot());
+        return JNULL;
+    }
     if !jci_JcNullInputRobot {
         jci_JcNullInputRobot = true;
-        jt1 = s_JcAbstractInputRobot_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcNullInputRobot[X_JcNullInputRobot_f_LIBRARY__NAME] = jr_s("null");
-        jsv_JcNullInputRobot[X_JcNullInputRobot_f_NAME] = jr_s("NULL");
+        jcb_JcNullInputRobot();
+        if jxp {
+            jcf_JcNullInputRobot = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

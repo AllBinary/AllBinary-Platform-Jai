@@ -6,6 +6,7 @@ jsv_JcLifeVisitorInterface: [1] JV;
 jsd_JcLifeVisitorInterface :: () {
 }
 jci_JcLifeVisitorInterface: bool;
+jcf_JcLifeVisitorInterface: bool;
 jdc_JcLifeVisitorInterface: *JDesc;
 jdesc_JcLifeVisitorInterface :: () -> *JDesc {
     if jdc_JcLifeVisitorInterface return jdc_JcLifeVisitorInterface;
@@ -30,9 +31,22 @@ jdisp_JcLifeVisitorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLifeVisitorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcLifeVisitorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcLifeVisitorInterface {
+        jr_init_failed(jdesc_JcLifeVisitorInterface());
+        return JNULL;
+    }
     if !jci_JcLifeVisitorInterface {
         jci_JcLifeVisitorInterface = true;
+        jcb_JcLifeVisitorInterface();
+        if jxp {
+            jcf_JcLifeVisitorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

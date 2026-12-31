@@ -11,6 +11,7 @@ jsd_JcGameInputMotionEventProcessorAPI1 :: () {
     jsv_JcGameInputMotionEventProcessorAPI1[0] = JNULL;
 }
 jci_JcGameInputMotionEventProcessorAPI1: bool;
+jcf_JcGameInputMotionEventProcessorAPI1: bool;
 jdc_JcGameInputMotionEventProcessorAPI1: *JDesc;
 jdesc_JcGameInputMotionEventProcessorAPI1 :: () -> *JDesc {
     if jdc_JcGameInputMotionEventProcessorAPI1 return jdc_JcGameInputMotionEventProcessorAPI1;
@@ -42,17 +43,30 @@ jdisp_JcGameInputMotionEventProcessorAPI1 :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameInputMotionEventProcessorAPI1_m_jclinit_0 :: () -> JV {
+jcb_JcGameInputMotionEventProcessorAPI1 :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcBaseGameInputMotionEventProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcGameInputMotionEventProcessorAPI1[X_JcGameInputMotionEventProcessorAPI1_f_instance] = jt2;
+    return JNULL;
+}
+s_JcGameInputMotionEventProcessorAPI1_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInputMotionEventProcessorAPI1 {
+        jr_init_failed(jdesc_JcGameInputMotionEventProcessorAPI1());
+        return JNULL;
+    }
     if !jci_JcGameInputMotionEventProcessorAPI1 {
         jci_JcGameInputMotionEventProcessorAPI1 = true;
-        jt1 = s_JcBaseGameInputMotionEventProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcGameInputMotionEventProcessorAPI1[X_JcGameInputMotionEventProcessorAPI1_f_instance] = jt2;
+        jcb_JcGameInputMotionEventProcessorAPI1();
+        if jxp {
+            jcf_JcGameInputMotionEventProcessorAPI1 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

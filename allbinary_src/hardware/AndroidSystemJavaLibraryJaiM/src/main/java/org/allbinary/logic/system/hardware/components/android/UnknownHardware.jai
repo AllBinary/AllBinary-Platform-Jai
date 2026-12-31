@@ -9,6 +9,7 @@ jsv_JcUnknownHardware: [1] JV;
 jsd_JcUnknownHardware :: () {
 }
 jci_JcUnknownHardware: bool;
+jcf_JcUnknownHardware: bool;
 jdc_JcUnknownHardware: *JDesc;
 jdesc_JcUnknownHardware :: () -> *JDesc {
     if jdc_JcUnknownHardware return jdc_JcUnknownHardware;
@@ -39,9 +40,22 @@ jdisp_JcUnknownHardware :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUnknownHardware :: () -> JV {
+    return JNULL;
+}
 s_JcUnknownHardware_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnknownHardware {
+        jr_init_failed(jdesc_JcUnknownHardware());
+        return JNULL;
+    }
     if !jci_JcUnknownHardware {
         jci_JcUnknownHardware = true;
+        jcb_JcUnknownHardware();
+        if jxp {
+            jcf_JcUnknownHardware = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

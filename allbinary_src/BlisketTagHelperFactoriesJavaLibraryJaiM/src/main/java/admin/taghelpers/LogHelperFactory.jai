@@ -8,6 +8,7 @@ jsv_JcLogHelperFactory: [1] JV;
 jsd_JcLogHelperFactory :: () {
 }
 jci_JcLogHelperFactory: bool;
+jcf_JcLogHelperFactory: bool;
 jdc_JcLogHelperFactory: *JDesc;
 jdesc_JcLogHelperFactory :: () -> *JDesc {
     if jdc_JcLogHelperFactory return jdc_JcLogHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcLogHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLogHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLogHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogHelperFactory {
+        jr_init_failed(jdesc_JcLogHelperFactory());
+        return JNULL;
+    }
     if !jci_JcLogHelperFactory {
         jci_JcLogHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLogHelperFactory();
+        if jxp {
+            jcf_JcLogHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcCellPosition: [1] JV;
 jsd_JcCellPosition :: () {
 }
 jci_JcCellPosition: bool;
+jcf_JcCellPosition: bool;
 jdc_JcCellPosition: *JDesc;
 jdesc_JcCellPosition :: () -> *JDesc {
     if jdc_JcCellPosition return jdc_JcCellPosition;
@@ -48,12 +49,25 @@ jdisp_JcCellPosition :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCellPosition_m_jclinit_0 :: () -> JV {
+jcb_JcCellPosition :: () -> JV {
     jt1: JV;
+    jt1 = s_JcV_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCellPosition_m_jclinit_0 :: () -> JV {
+    if jcf_JcCellPosition {
+        jr_init_failed(jdesc_JcCellPosition());
+        return JNULL;
+    }
     if !jci_JcCellPosition {
         jci_JcCellPosition = true;
-        jt1 = s_JcV_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCellPosition();
+        if jxp {
+            jcf_JcCellPosition = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

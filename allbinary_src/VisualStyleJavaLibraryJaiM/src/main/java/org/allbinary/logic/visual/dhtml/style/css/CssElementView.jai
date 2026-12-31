@@ -19,6 +19,7 @@ jsv_JcCssElementView: [1] JV;
 jsd_JcCssElementView :: () {
 }
 jci_JcCssElementView: bool;
+jcf_JcCssElementView: bool;
 jdc_JcCssElementView: *JDesc;
 jdesc_JcCssElementView :: () -> *JDesc {
     if jdc_JcCssElementView return jdc_JcCssElementView;
@@ -64,9 +65,22 @@ jdisp_JcCssElementView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCssElementView :: () -> JV {
+    return JNULL;
+}
 s_JcCssElementView_m_jclinit_0 :: () -> JV {
+    if jcf_JcCssElementView {
+        jr_init_failed(jdesc_JcCssElementView());
+        return JNULL;
+    }
     if !jci_JcCssElementView {
         jci_JcCssElementView = true;
+        jcb_JcCssElementView();
+        if jxp {
+            jcf_JcCssElementView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

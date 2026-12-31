@@ -32,6 +32,7 @@ jsv_JcQuoteRequest: [1] JV;
 jsd_JcQuoteRequest :: () {
 }
 jci_JcQuoteRequest: bool;
+jcf_JcQuoteRequest: bool;
 jdc_JcQuoteRequest: *JDesc;
 jdesc_JcQuoteRequest :: () -> *JDesc {
     if jdc_JcQuoteRequest return jdc_JcQuoteRequest;
@@ -99,9 +100,22 @@ jdisp_JcQuoteRequest :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcQuoteRequest :: () -> JV {
+    return JNULL;
+}
 s_JcQuoteRequest_m_jclinit_0 :: () -> JV {
+    if jcf_JcQuoteRequest {
+        jr_init_failed(jdesc_JcQuoteRequest());
+        return JNULL;
+    }
     if !jci_JcQuoteRequest {
         jci_JcQuoteRequest = true;
+        jcb_JcQuoteRequest();
+        if jxp {
+            jcf_JcQuoteRequest = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

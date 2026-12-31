@@ -12,6 +12,7 @@ jsv_JcEditMetaValidationView: [1] JV;
 jsd_JcEditMetaValidationView :: () {
 }
 jci_JcEditMetaValidationView: bool;
+jcf_JcEditMetaValidationView: bool;
 jdc_JcEditMetaValidationView: *JDesc;
 jdesc_JcEditMetaValidationView :: () -> *JDesc {
     if jdc_JcEditMetaValidationView return jdc_JcEditMetaValidationView;
@@ -48,12 +49,25 @@ jdisp_JcEditMetaValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEditMetaValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcEditMetaValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMetaView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEditMetaValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcEditMetaValidationView {
+        jr_init_failed(jdesc_JcEditMetaValidationView());
+        return JNULL;
+    }
     if !jci_JcEditMetaValidationView {
         jci_JcEditMetaValidationView = true;
-        jt1 = s_JcMetaView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEditMetaValidationView();
+        if jxp {
+            jcf_JcEditMetaValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

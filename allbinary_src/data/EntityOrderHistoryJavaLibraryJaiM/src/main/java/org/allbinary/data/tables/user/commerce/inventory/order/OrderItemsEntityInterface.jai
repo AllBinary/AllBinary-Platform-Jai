@@ -10,6 +10,7 @@ jsv_JcOrderItemsEntityInterface: [1] JV;
 jsd_JcOrderItemsEntityInterface :: () {
 }
 jci_JcOrderItemsEntityInterface: bool;
+jcf_JcOrderItemsEntityInterface: bool;
 jdc_JcOrderItemsEntityInterface: *JDesc;
 jdesc_JcOrderItemsEntityInterface :: () -> *JDesc {
     if jdc_JcOrderItemsEntityInterface return jdc_JcOrderItemsEntityInterface;
@@ -43,9 +44,22 @@ jdisp_JcOrderItemsEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrderItemsEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcOrderItemsEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderItemsEntityInterface {
+        jr_init_failed(jdesc_JcOrderItemsEntityInterface());
+        return JNULL;
+    }
     if !jci_JcOrderItemsEntityInterface {
         jci_JcOrderItemsEntityInterface = true;
+        jcb_JcOrderItemsEntityInterface();
+        if jxp {
+            jcf_JcOrderItemsEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

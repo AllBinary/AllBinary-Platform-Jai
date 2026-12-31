@@ -10,6 +10,7 @@ jsv_JcGLHolder: [1] JV;
 jsd_JcGLHolder :: () {
 }
 jci_JcGLHolder: bool;
+jcf_JcGLHolder: bool;
 jdc_JcGLHolder: *JDesc;
 jdesc_JcGLHolder :: () -> *JDesc {
     if jdc_JcGLHolder return jdc_JcGLHolder;
@@ -44,9 +45,22 @@ jdisp_JcGLHolder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGLHolder :: () -> JV {
+    return JNULL;
+}
 s_JcGLHolder_m_jclinit_0 :: () -> JV {
+    if jcf_JcGLHolder {
+        jr_init_failed(jdesc_JcGLHolder());
+        return JNULL;
+    }
     if !jci_JcGLHolder {
         jci_JcGLHolder = true;
+        jcb_JcGLHolder();
+        if jxp {
+            jcf_JcGLHolder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

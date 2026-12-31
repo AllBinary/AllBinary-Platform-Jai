@@ -8,6 +8,7 @@ jsv_JcScrollSelectionFormVericalDx: [1] JV;
 jsd_JcScrollSelectionFormVericalDx :: () {
 }
 jci_JcScrollSelectionFormVericalDx: bool;
+jcf_JcScrollSelectionFormVericalDx: bool;
 jdc_JcScrollSelectionFormVericalDx: *JDesc;
 jdesc_JcScrollSelectionFormVericalDx :: () -> *JDesc {
     if jdc_JcScrollSelectionFormVericalDx return jdc_JcScrollSelectionFormVericalDx;
@@ -35,12 +36,25 @@ jdisp_JcScrollSelectionFormVericalDx :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollSelectionFormVericalDx_m_jclinit_0 :: () -> JV {
+jcb_JcScrollSelectionFormVericalDx :: () -> JV {
     jt1: JV;
+    jt1 = s_JcItemIndexDx_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollSelectionFormVericalDx_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollSelectionFormVericalDx {
+        jr_init_failed(jdesc_JcScrollSelectionFormVericalDx());
+        return JNULL;
+    }
     if !jci_JcScrollSelectionFormVericalDx {
         jci_JcScrollSelectionFormVericalDx = true;
-        jt1 = s_JcItemIndexDx_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollSelectionFormVericalDx();
+        if jxp {
+            jcf_JcScrollSelectionFormVericalDx = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcLogHelperFactory :: () {
     jsv_JcLogHelperFactory[1] = JNULL;
 }
 jci_JcLogHelperFactory: bool;
+jcf_JcLogHelperFactory: bool;
 jdc_JcLogHelperFactory: *JDesc;
 jdesc_JcLogHelperFactory :: () -> *JDesc {
     if jdc_JcLogHelperFactory return jdc_JcLogHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcLogHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLogHelperFactory :: () -> JV {
+    jsv_JcLogHelperFactory[X_JcLogHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.LogHelper");
+    jsv_JcLogHelperFactory[X_JcLogHelperFactory_f_FACTORYNAME] = jr_s("LogelperFactory");
+    return JNULL;
+}
 s_JcLogHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogHelperFactory {
+        jr_init_failed(jdesc_JcLogHelperFactory());
+        return JNULL;
+    }
     if !jci_JcLogHelperFactory {
         jci_JcLogHelperFactory = true;
-        jsv_JcLogHelperFactory[X_JcLogHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.LogHelper");
-        jsv_JcLogHelperFactory[X_JcLogHelperFactory_f_FACTORYNAME] = jr_s("LogelperFactory");
+        jcb_JcLogHelperFactory();
+        if jxp {
+            jcf_JcLogHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

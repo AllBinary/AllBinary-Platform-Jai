@@ -9,6 +9,7 @@ jsv_JcAnimationCompositePaintable: [1] JV;
 jsd_JcAnimationCompositePaintable :: () {
 }
 jci_JcAnimationCompositePaintable: bool;
+jcf_JcAnimationCompositePaintable: bool;
 jdc_JcAnimationCompositePaintable: *JDesc;
 jdesc_JcAnimationCompositePaintable :: () -> *JDesc {
     if jdc_JcAnimationCompositePaintable return jdc_JcAnimationCompositePaintable;
@@ -38,12 +39,25 @@ jdisp_JcAnimationCompositePaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAnimationCompositePaintable_m_jclinit_0 :: () -> JV {
+jcb_JcAnimationCompositePaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAnimationCompositePaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnimationCompositePaintable {
+        jr_init_failed(jdesc_JcAnimationCompositePaintable());
+        return JNULL;
+    }
     if !jci_JcAnimationCompositePaintable {
         jci_JcAnimationCompositePaintable = true;
-        jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAnimationCompositePaintable();
+        if jxp {
+            jcf_JcAnimationCompositePaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcInsertGlobalsValidationView: [1] JV;
 jsd_JcInsertGlobalsValidationView :: () {
 }
 jci_JcInsertGlobalsValidationView: bool;
+jcf_JcInsertGlobalsValidationView: bool;
 jdc_JcInsertGlobalsValidationView: *JDesc;
 jdesc_JcInsertGlobalsValidationView :: () -> *JDesc {
     if jdc_JcInsertGlobalsValidationView return jdc_JcInsertGlobalsValidationView;
@@ -51,12 +52,25 @@ jdisp_JcInsertGlobalsValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInsertGlobalsValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcInsertGlobalsValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGlobalsView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInsertGlobalsValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcInsertGlobalsValidationView {
+        jr_init_failed(jdesc_JcInsertGlobalsValidationView());
+        return JNULL;
+    }
     if !jci_JcInsertGlobalsValidationView {
         jci_JcInsertGlobalsValidationView = true;
-        jt1 = s_JcGlobalsView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInsertGlobalsValidationView();
+        if jxp {
+            jcf_JcInsertGlobalsValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcIntArrayUtil: [1] JV;
 jsd_JcIntArrayUtil :: () {
 }
 jci_JcIntArrayUtil: bool;
+jcf_JcIntArrayUtil: bool;
 jdc_JcIntArrayUtil: *JDesc;
 jdesc_JcIntArrayUtil :: () -> *JDesc {
     if jdc_JcIntArrayUtil return jdc_JcIntArrayUtil;
@@ -33,9 +34,22 @@ jdisp_JcIntArrayUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcIntArrayUtil :: () -> JV {
+    return JNULL;
+}
 s_JcIntArrayUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcIntArrayUtil {
+        jr_init_failed(jdesc_JcIntArrayUtil());
+        return JNULL;
+    }
     if !jci_JcIntArrayUtil {
         jci_JcIntArrayUtil = true;
+        jcb_JcIntArrayUtil();
+        if jxp {
+            jcf_JcIntArrayUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

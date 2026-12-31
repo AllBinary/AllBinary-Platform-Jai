@@ -9,6 +9,7 @@ jsv_JcImageCacheable: [1] JV;
 jsd_JcImageCacheable :: () {
 }
 jci_JcImageCacheable: bool;
+jcf_JcImageCacheable: bool;
 jdc_JcImageCacheable: *JDesc;
 jdesc_JcImageCacheable :: () -> *JDesc {
     if jdc_JcImageCacheable return jdc_JcImageCacheable;
@@ -38,9 +39,22 @@ jdisp_JcImageCacheable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageCacheable :: () -> JV {
+    return JNULL;
+}
 s_JcImageCacheable_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCacheable {
+        jr_init_failed(jdesc_JcImageCacheable());
+        return JNULL;
+    }
     if !jci_JcImageCacheable {
         jci_JcImageCacheable = true;
+        jcb_JcImageCacheable();
+        if jxp {
+            jcf_JcImageCacheable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

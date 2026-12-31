@@ -11,6 +11,7 @@ jsd_JcGDLazyResources :: () {
     jsv_JcGDLazyResources[0] = JNULL;
 }
 jci_JcGDLazyResources: bool;
+jcf_JcGDLazyResources: bool;
 jdc_JcGDLazyResources: *JDesc;
 jdesc_JcGDLazyResources :: () -> *JDesc {
     if jdc_JcGDLazyResources return jdc_JcGDLazyResources;
@@ -41,13 +42,26 @@ jdisp_JcGDLazyResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGDLazyResources_m_jclinit_0 :: () -> JV {
+jcb_JcGDLazyResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGDLazyResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGDLazyResources[X_JcGDLazyResources_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGDLazyResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcGDLazyResources {
+        jr_init_failed(jdesc_JcGDLazyResources());
+        return JNULL;
+    }
     if !jci_JcGDLazyResources {
         jci_JcGDLazyResources = true;
-        jt1 = s_JcGDLazyResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGDLazyResources[X_JcGDLazyResources_f_instance] = jt1;
+        jcb_JcGDLazyResources();
+        if jxp {
+            jcf_JcGDLazyResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcDeleteValidationUserView: [1] JV;
 jsd_JcDeleteValidationUserView :: () {
 }
 jci_JcDeleteValidationUserView: bool;
+jcf_JcDeleteValidationUserView: bool;
 jdc_JcDeleteValidationUserView: *JDesc;
 jdesc_JcDeleteValidationUserView :: () -> *JDesc {
     if jdc_JcDeleteValidationUserView return jdc_JcDeleteValidationUserView;
@@ -50,12 +51,25 @@ jdisp_JcDeleteValidationUserView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDeleteValidationUserView_m_jclinit_0 :: () -> JV {
+jcb_JcDeleteValidationUserView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUserView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDeleteValidationUserView_m_jclinit_0 :: () -> JV {
+    if jcf_JcDeleteValidationUserView {
+        jr_init_failed(jdesc_JcDeleteValidationUserView());
+        return JNULL;
+    }
     if !jci_JcDeleteValidationUserView {
         jci_JcDeleteValidationUserView = true;
-        jt1 = s_JcUserView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDeleteValidationUserView();
+        if jxp {
+            jcf_JcDeleteValidationUserView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

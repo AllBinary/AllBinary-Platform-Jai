@@ -20,6 +20,7 @@ jsv_JcSpeedTechnology: [1] JV;
 jsd_JcSpeedTechnology :: () {
 }
 jci_JcSpeedTechnology: bool;
+jcf_JcSpeedTechnology: bool;
 jdc_JcSpeedTechnology: *JDesc;
 jdesc_JcSpeedTechnology :: () -> *JDesc {
     if jdc_JcSpeedTechnology return jdc_JcSpeedTechnology;
@@ -71,9 +72,22 @@ jdisp_JcSpeedTechnology :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSpeedTechnology :: () -> JV {
+    return JNULL;
+}
 s_JcSpeedTechnology_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpeedTechnology {
+        jr_init_failed(jdesc_JcSpeedTechnology());
+        return JNULL;
+    }
     if !jci_JcSpeedTechnology {
         jci_JcSpeedTechnology = true;
+        jcb_JcSpeedTechnology();
+        if jxp {
+            jcf_JcSpeedTechnology = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcKeyCharDefaultComboBoxModelFactory: [1] JV;
 jsd_JcKeyCharDefaultComboBoxModelFactory :: () {
 }
 jci_JcKeyCharDefaultComboBoxModelFactory: bool;
+jcf_JcKeyCharDefaultComboBoxModelFactory: bool;
 jdc_JcKeyCharDefaultComboBoxModelFactory: *JDesc;
 jdesc_JcKeyCharDefaultComboBoxModelFactory :: () -> *JDesc {
     if jdc_JcKeyCharDefaultComboBoxModelFactory return jdc_JcKeyCharDefaultComboBoxModelFactory;
@@ -33,9 +34,22 @@ jdisp_JcKeyCharDefaultComboBoxModelFactory :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcKeyCharDefaultComboBoxModelFactory :: () -> JV {
+    return JNULL;
+}
 s_JcKeyCharDefaultComboBoxModelFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyCharDefaultComboBoxModelFactory {
+        jr_init_failed(jdesc_JcKeyCharDefaultComboBoxModelFactory());
+        return JNULL;
+    }
     if !jci_JcKeyCharDefaultComboBoxModelFactory {
         jci_JcKeyCharDefaultComboBoxModelFactory = true;
+        jcb_JcKeyCharDefaultComboBoxModelFactory();
+        if jxp {
+            jcf_JcKeyCharDefaultComboBoxModelFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

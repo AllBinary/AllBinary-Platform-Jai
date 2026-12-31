@@ -6,6 +6,7 @@ jsv_JcTrackingEventListenerInterface: [1] JV;
 jsd_JcTrackingEventListenerInterface :: () {
 }
 jci_JcTrackingEventListenerInterface: bool;
+jcf_JcTrackingEventListenerInterface: bool;
 jdc_JcTrackingEventListenerInterface: *JDesc;
 jdesc_JcTrackingEventListenerInterface :: () -> *JDesc {
     if jdc_JcTrackingEventListenerInterface return jdc_JcTrackingEventListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcTrackingEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTrackingEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTrackingEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTrackingEventListenerInterface {
+        jr_init_failed(jdesc_JcTrackingEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcTrackingEventListenerInterface {
         jci_JcTrackingEventListenerInterface = true;
+        jcb_JcTrackingEventListenerInterface();
+        if jxp {
+            jcf_JcTrackingEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

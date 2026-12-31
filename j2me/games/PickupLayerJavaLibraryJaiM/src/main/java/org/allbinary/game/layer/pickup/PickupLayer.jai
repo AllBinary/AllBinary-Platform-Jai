@@ -20,6 +20,7 @@ jsv_JcPickupLayer: [1] JV;
 jsd_JcPickupLayer :: () {
 }
 jci_JcPickupLayer: bool;
+jcf_JcPickupLayer: bool;
 jdc_JcPickupLayer: *JDesc;
 jdesc_JcPickupLayer :: () -> *JDesc {
     if jdc_JcPickupLayer return jdc_JcPickupLayer;
@@ -71,12 +72,25 @@ jdisp_JcPickupLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPickupLayer_m_jclinit_0 :: () -> JV {
+jcb_JcPickupLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPickupLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickupLayer {
+        jr_init_failed(jdesc_JcPickupLayer());
+        return JNULL;
+    }
     if !jci_JcPickupLayer {
         jci_JcPickupLayer = true;
-        jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPickupLayer();
+        if jxp {
+            jcf_JcPickupLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

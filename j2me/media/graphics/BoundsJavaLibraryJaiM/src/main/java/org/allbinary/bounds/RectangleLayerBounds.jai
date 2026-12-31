@@ -7,6 +7,7 @@ jsv_JcRectangleLayerBounds: [1] JV;
 jsd_JcRectangleLayerBounds :: () {
 }
 jci_JcRectangleLayerBounds: bool;
+jcf_JcRectangleLayerBounds: bool;
 jdc_JcRectangleLayerBounds: *JDesc;
 jdesc_JcRectangleLayerBounds :: () -> *JDesc {
     if jdc_JcRectangleLayerBounds return jdc_JcRectangleLayerBounds;
@@ -33,12 +34,25 @@ jdisp_JcRectangleLayerBounds :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRectangleLayerBounds_m_jclinit_0 :: () -> JV {
+jcb_JcRectangleLayerBounds :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerBounds_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRectangleLayerBounds_m_jclinit_0 :: () -> JV {
+    if jcf_JcRectangleLayerBounds {
+        jr_init_failed(jdesc_JcRectangleLayerBounds());
+        return JNULL;
+    }
     if !jci_JcRectangleLayerBounds {
         jci_JcRectangleLayerBounds = true;
-        jt1 = s_JcLayerBounds_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRectangleLayerBounds();
+        if jxp {
+            jcf_JcRectangleLayerBounds = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

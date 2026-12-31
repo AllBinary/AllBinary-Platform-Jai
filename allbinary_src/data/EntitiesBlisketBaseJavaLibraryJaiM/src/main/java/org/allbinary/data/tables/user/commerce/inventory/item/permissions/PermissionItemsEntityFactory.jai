@@ -9,6 +9,7 @@ jsd_JcPermissionItemsEntityFactory :: () {
     jsv_JcPermissionItemsEntityFactory[0] = JNULL;
 }
 jci_JcPermissionItemsEntityFactory: bool;
+jcf_JcPermissionItemsEntityFactory: bool;
 jdc_JcPermissionItemsEntityFactory: *JDesc;
 jdesc_JcPermissionItemsEntityFactory :: () -> *JDesc {
     if jdc_JcPermissionItemsEntityFactory return jdc_JcPermissionItemsEntityFactory;
@@ -37,13 +38,26 @@ jdisp_JcPermissionItemsEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPermissionItemsEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPermissionItemsEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPermissionItemsEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPermissionItemsEntityFactory[X_JcPermissionItemsEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPermissionItemsEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPermissionItemsEntityFactory {
+        jr_init_failed(jdesc_JcPermissionItemsEntityFactory());
+        return JNULL;
+    }
     if !jci_JcPermissionItemsEntityFactory {
         jci_JcPermissionItemsEntityFactory = true;
-        jt1 = s_JcPermissionItemsEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPermissionItemsEntityFactory[X_JcPermissionItemsEntityFactory_f_instance] = jt1;
+        jcb_JcPermissionItemsEntityFactory();
+        if jxp {
+            jcf_JcPermissionItemsEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

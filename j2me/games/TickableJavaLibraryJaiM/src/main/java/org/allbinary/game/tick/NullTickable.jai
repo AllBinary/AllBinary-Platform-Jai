@@ -11,6 +11,7 @@ jsd_JcNullTickable :: () {
     jsv_JcNullTickable[0] = JNULL;
 }
 jci_JcNullTickable: bool;
+jcf_JcNullTickable: bool;
 jdc_JcNullTickable: *JDesc;
 jdesc_JcNullTickable :: () -> *JDesc {
     if jdc_JcNullTickable return jdc_JcNullTickable;
@@ -44,13 +45,26 @@ jdisp_JcNullTickable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullTickable_m_jclinit_0 :: () -> JV {
+jcb_JcNullTickable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullTickable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullTickable[X_JcNullTickable_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcNullTickable_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullTickable {
+        jr_init_failed(jdesc_JcNullTickable());
+        return JNULL;
+    }
     if !jci_JcNullTickable {
         jci_JcNullTickable = true;
-        jt1 = s_JcNullTickable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullTickable[X_JcNullTickable_f_SINGLETON] = jt1;
+        jcb_JcNullTickable();
+        if jxp {
+            jcf_JcNullTickable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

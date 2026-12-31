@@ -7,6 +7,7 @@ jsv_JcGameStateCompositeInterface: [1] JV;
 jsd_JcGameStateCompositeInterface :: () {
 }
 jci_JcGameStateCompositeInterface: bool;
+jcf_JcGameStateCompositeInterface: bool;
 jdc_JcGameStateCompositeInterface: *JDesc;
 jdesc_JcGameStateCompositeInterface :: () -> *JDesc {
     if jdc_JcGameStateCompositeInterface return jdc_JcGameStateCompositeInterface;
@@ -33,9 +34,22 @@ jdisp_JcGameStateCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameStateCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGameStateCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameStateCompositeInterface {
+        jr_init_failed(jdesc_JcGameStateCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcGameStateCompositeInterface {
         jci_JcGameStateCompositeInterface = true;
+        jcb_JcGameStateCompositeInterface();
+        if jxp {
+            jcf_JcGameStateCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

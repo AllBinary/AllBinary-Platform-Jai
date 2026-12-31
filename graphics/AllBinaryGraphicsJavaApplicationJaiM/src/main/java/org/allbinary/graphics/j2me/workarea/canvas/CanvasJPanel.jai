@@ -71,6 +71,7 @@ jsd_JcCanvasJPanel :: () {
     jsv_JcCanvasJPanel[2] = JNULL;
 }
 jci_JcCanvasJPanel: bool;
+jcf_JcCanvasJPanel: bool;
 jdc_JcCanvasJPanel: *JDesc;
 jdesc_JcCanvasJPanel :: () -> *JDesc {
     if jdc_JcCanvasJPanel return jdc_JcCanvasJPanel;
@@ -206,31 +207,44 @@ jdisp_JcCanvasJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCanvasJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcCanvasJPanel :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcCanvasJPanel[X_JcCanvasJPanel_f_frame] = jI(0);
+    jt1 = s_JcBasicColorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__WHITE);
+    if jxp return JNULL;
+    jt3 = jr_send(jt2, Z_jm__intValue_0, JV.[]);
+    if jxp return JNULL;
+    jt4 = s_JcColor_m_jnew_1(jt3);
+    if jxp return JNULL;
+    jsv_JcCanvasJPanel[X_JcCanvasJPanel_f_gridColor] = jt4;
+    jt1 = s_JcBasicColorFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__CLEAR__COLOR);
+    if jxp return JNULL;
+    jt3 = jr_send(jt2, Z_jm__intValue_0, JV.[]);
+    if jxp return JNULL;
+    jt4 = s_JcColor_m_jnew_1(jt3);
+    if jxp return JNULL;
+    jsv_JcCanvasJPanel[X_JcCanvasJPanel_f_backgroundColor] = jt4;
+    return JNULL;
+}
+s_JcCanvasJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcCanvasJPanel {
+        jr_init_failed(jdesc_JcCanvasJPanel());
+        return JNULL;
+    }
     if !jci_JcCanvasJPanel {
         jci_JcCanvasJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcCanvasJPanel[X_JcCanvasJPanel_f_frame] = jI(0);
-        jt1 = s_JcBasicColorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__WHITE);
-        if jxp return JNULL;
-        jt3 = jr_send(jt2, Z_jm__intValue_0, JV.[]);
-        if jxp return JNULL;
-        jt4 = s_JcColor_m_jnew_1(jt3);
-        if jxp return JNULL;
-        jsv_JcCanvasJPanel[X_JcCanvasJPanel_f_gridColor] = jt4;
-        jt1 = s_JcBasicColorFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__CLEAR__COLOR);
-        if jxp return JNULL;
-        jt3 = jr_send(jt2, Z_jm__intValue_0, JV.[]);
-        if jxp return JNULL;
-        jt4 = s_JcColor_m_jnew_1(jt3);
-        if jxp return JNULL;
-        jsv_JcCanvasJPanel[X_JcCanvasJPanel_f_backgroundColor] = jt4;
+        jcb_JcCanvasJPanel();
+        if jxp {
+            jcf_JcCanvasJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

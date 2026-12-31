@@ -6,6 +6,7 @@ jsv_JcAnalogControllerConfigurationEvent: [1] JV;
 jsd_JcAnalogControllerConfigurationEvent :: () {
 }
 jci_JcAnalogControllerConfigurationEvent: bool;
+jcf_JcAnalogControllerConfigurationEvent: bool;
 jdc_JcAnalogControllerConfigurationEvent: *JDesc;
 jdesc_JcAnalogControllerConfigurationEvent :: () -> *JDesc {
     if jdc_JcAnalogControllerConfigurationEvent return jdc_JcAnalogControllerConfigurationEvent;
@@ -30,12 +31,25 @@ jdisp_JcAnalogControllerConfigurationEvent :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcAnalogControllerConfigurationEvent_m_jclinit_0 :: () -> JV {
+jcb_JcAnalogControllerConfigurationEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAnalogControllerConfigurationEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnalogControllerConfigurationEvent {
+        jr_init_failed(jdesc_JcAnalogControllerConfigurationEvent());
+        return JNULL;
+    }
     if !jci_JcAnalogControllerConfigurationEvent {
         jci_JcAnalogControllerConfigurationEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAnalogControllerConfigurationEvent();
+        if jxp {
+            jcf_JcAnalogControllerConfigurationEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

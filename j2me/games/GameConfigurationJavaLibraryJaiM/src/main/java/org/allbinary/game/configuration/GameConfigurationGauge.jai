@@ -6,6 +6,7 @@ jsv_JcGameConfigurationGauge: [1] JV;
 jsd_JcGameConfigurationGauge :: () {
 }
 jci_JcGameConfigurationGauge: bool;
+jcf_JcGameConfigurationGauge: bool;
 jdc_JcGameConfigurationGauge: *JDesc;
 jdesc_JcGameConfigurationGauge :: () -> *JDesc {
     if jdc_JcGameConfigurationGauge return jdc_JcGameConfigurationGauge;
@@ -30,12 +31,25 @@ jdisp_JcGameConfigurationGauge :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameConfigurationGauge_m_jclinit_0 :: () -> JV {
+jcb_JcGameConfigurationGauge :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGauge_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameConfigurationGauge_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameConfigurationGauge {
+        jr_init_failed(jdesc_JcGameConfigurationGauge());
+        return JNULL;
+    }
     if !jci_JcGameConfigurationGauge {
         jci_JcGameConfigurationGauge = true;
-        jt1 = s_JcGauge_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameConfigurationGauge();
+        if jxp {
+            jcf_JcGameConfigurationGauge = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

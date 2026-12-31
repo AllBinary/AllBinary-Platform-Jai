@@ -6,6 +6,7 @@ jsv_JcAllBinaryAndroidGameInitializationUtil: [1] JV;
 jsd_JcAllBinaryAndroidGameInitializationUtil :: () {
 }
 jci_JcAllBinaryAndroidGameInitializationUtil: bool;
+jcf_JcAllBinaryAndroidGameInitializationUtil: bool;
 jdc_JcAllBinaryAndroidGameInitializationUtil: *JDesc;
 jdesc_JcAllBinaryAndroidGameInitializationUtil :: () -> *JDesc {
     if jdc_JcAllBinaryAndroidGameInitializationUtil return jdc_JcAllBinaryAndroidGameInitializationUtil;
@@ -33,9 +34,22 @@ jdisp_JcAllBinaryAndroidGameInitializationUtil :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryAndroidGameInitializationUtil :: () -> JV {
+    return JNULL;
+}
 s_JcAllBinaryAndroidGameInitializationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryAndroidGameInitializationUtil {
+        jr_init_failed(jdesc_JcAllBinaryAndroidGameInitializationUtil());
+        return JNULL;
+    }
     if !jci_JcAllBinaryAndroidGameInitializationUtil {
         jci_JcAllBinaryAndroidGameInitializationUtil = true;
+        jcb_JcAllBinaryAndroidGameInitializationUtil();
+        if jxp {
+            jcf_JcAllBinaryAndroidGameInitializationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

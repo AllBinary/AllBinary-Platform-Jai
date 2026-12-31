@@ -10,6 +10,7 @@ jsd_JcNoCompleteMotionGestureInputEventListener :: () {
     jsv_JcNoCompleteMotionGestureInputEventListener[0] = JNULL;
 }
 jci_JcNoCompleteMotionGestureInputEventListener: bool;
+jcf_JcNoCompleteMotionGestureInputEventListener: bool;
 jdc_JcNoCompleteMotionGestureInputEventListener: *JDesc;
 jdesc_JcNoCompleteMotionGestureInputEventListener :: () -> *JDesc {
     if jdc_JcNoCompleteMotionGestureInputEventListener return jdc_JcNoCompleteMotionGestureInputEventListener;
@@ -41,15 +42,28 @@ jdisp_JcNoCompleteMotionGestureInputEventListener :: (s: s32, jthis: JV, a: [] J
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoCompleteMotionGestureInputEventListener_m_jclinit_0 :: () -> JV {
+jcb_JcNoCompleteMotionGestureInputEventListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompleteMotionGestureInputEventListener_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNoCompleteMotionGestureInputEventListener_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoCompleteMotionGestureInputEventListener[X_JcNoCompleteMotionGestureInputEventListener_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNoCompleteMotionGestureInputEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoCompleteMotionGestureInputEventListener {
+        jr_init_failed(jdesc_JcNoCompleteMotionGestureInputEventListener());
+        return JNULL;
+    }
     if !jci_JcNoCompleteMotionGestureInputEventListener {
         jci_JcNoCompleteMotionGestureInputEventListener = true;
-        jt1 = s_JcCompleteMotionGestureInputEventListener_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNoCompleteMotionGestureInputEventListener_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoCompleteMotionGestureInputEventListener[X_JcNoCompleteMotionGestureInputEventListener_f_instance] = jt1;
+        jcb_JcNoCompleteMotionGestureInputEventListener();
+        if jxp {
+            jcf_JcNoCompleteMotionGestureInputEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

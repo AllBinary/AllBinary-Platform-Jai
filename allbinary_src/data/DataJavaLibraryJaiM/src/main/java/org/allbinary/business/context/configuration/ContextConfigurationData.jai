@@ -11,6 +11,7 @@ jsd_JcContextConfigurationData :: () {
     jsv_JcContextConfigurationData[0] = JNULL;
 }
 jci_JcContextConfigurationData: bool;
+jcf_JcContextConfigurationData: bool;
 jdc_JcContextConfigurationData: *JDesc;
 jdesc_JcContextConfigurationData :: () -> *JDesc {
     if jdc_JcContextConfigurationData return jdc_JcContextConfigurationData;
@@ -41,13 +42,26 @@ jdisp_JcContextConfigurationData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcContextConfigurationData_m_jclinit_0 :: () -> JV {
+jcb_JcContextConfigurationData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcContextConfigurationData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcContextConfigurationData[X_JcContextConfigurationData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcContextConfigurationData_m_jclinit_0 :: () -> JV {
+    if jcf_JcContextConfigurationData {
+        jr_init_failed(jdesc_JcContextConfigurationData());
+        return JNULL;
+    }
     if !jci_JcContextConfigurationData {
         jci_JcContextConfigurationData = true;
-        jt1 = s_JcContextConfigurationData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcContextConfigurationData[X_JcContextConfigurationData_f_instance] = jt1;
+        jcb_JcContextConfigurationData();
+        if jxp {
+            jcf_JcContextConfigurationData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

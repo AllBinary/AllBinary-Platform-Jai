@@ -10,6 +10,7 @@ jsd_JcSpriteFactory :: () {
     jsv_JcSpriteFactory[0] = JNULL;
 }
 jci_JcSpriteFactory: bool;
+jcf_JcSpriteFactory: bool;
 jdc_JcSpriteFactory: *JDesc;
 jdesc_JcSpriteFactory :: () -> *JDesc {
     if jdc_JcSpriteFactory return jdc_JcSpriteFactory;
@@ -41,13 +42,26 @@ jdisp_JcSpriteFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpriteFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSpriteFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSpriteFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSpriteFactory[X_JcSpriteFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSpriteFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpriteFactory {
+        jr_init_failed(jdesc_JcSpriteFactory());
+        return JNULL;
+    }
     if !jci_JcSpriteFactory {
         jci_JcSpriteFactory = true;
-        jt1 = s_JcSpriteFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSpriteFactory[X_JcSpriteFactory_f_instance] = jt1;
+        jcb_JcSpriteFactory();
+        if jxp {
+            jcf_JcSpriteFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

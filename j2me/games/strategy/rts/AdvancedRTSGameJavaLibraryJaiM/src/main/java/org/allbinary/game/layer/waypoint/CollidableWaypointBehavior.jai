@@ -10,6 +10,7 @@ jsv_JcCollidableWaypointBehavior: [1] JV;
 jsd_JcCollidableWaypointBehavior :: () {
 }
 jci_JcCollidableWaypointBehavior: bool;
+jcf_JcCollidableWaypointBehavior: bool;
 jdc_JcCollidableWaypointBehavior: *JDesc;
 jdesc_JcCollidableWaypointBehavior :: () -> *JDesc {
     if jdc_JcCollidableWaypointBehavior return jdc_JcCollidableWaypointBehavior;
@@ -42,12 +43,25 @@ jdisp_JcCollidableWaypointBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableWaypointBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableWaypointBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollidableRTSBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableWaypointBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableWaypointBehavior {
+        jr_init_failed(jdesc_JcCollidableWaypointBehavior());
+        return JNULL;
+    }
     if !jci_JcCollidableWaypointBehavior {
         jci_JcCollidableWaypointBehavior = true;
-        jt1 = s_JcCollidableRTSBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableWaypointBehavior();
+        if jxp {
+            jcf_JcCollidableWaypointBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

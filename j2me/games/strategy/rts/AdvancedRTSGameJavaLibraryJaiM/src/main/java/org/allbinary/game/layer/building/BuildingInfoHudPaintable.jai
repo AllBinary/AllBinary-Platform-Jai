@@ -21,6 +21,7 @@ jsd_JcBuildingInfoHudPaintable :: () {
     jsv_JcBuildingInfoHudPaintable[0] = JNULL;
 }
 jci_JcBuildingInfoHudPaintable: bool;
+jcf_JcBuildingInfoHudPaintable: bool;
 jdc_JcBuildingInfoHudPaintable: *JDesc;
 jdesc_JcBuildingInfoHudPaintable :: () -> *JDesc {
     if jdc_JcBuildingInfoHudPaintable return jdc_JcBuildingInfoHudPaintable;
@@ -66,15 +67,28 @@ jdisp_JcBuildingInfoHudPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBuildingInfoHudPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcBuildingInfoHudPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSelectionHudPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcBuildingInfoHudPaintable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBuildingInfoHudPaintable[X_JcBuildingInfoHudPaintable_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBuildingInfoHudPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcBuildingInfoHudPaintable {
+        jr_init_failed(jdesc_JcBuildingInfoHudPaintable());
+        return JNULL;
+    }
     if !jci_JcBuildingInfoHudPaintable {
         jci_JcBuildingInfoHudPaintable = true;
-        jt1 = s_JcSelectionHudPaintable_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBuildingInfoHudPaintable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBuildingInfoHudPaintable[X_JcBuildingInfoHudPaintable_f_instance] = jt1;
+        jcb_JcBuildingInfoHudPaintable();
+        if jxp {
+            jcf_JcBuildingInfoHudPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -388,6 +402,7 @@ jsv_JcBuildingInfoHudPaintable__BuildingNumberHud: [1] JV;
 jsd_JcBuildingInfoHudPaintable__BuildingNumberHud :: () {
 }
 jci_JcBuildingInfoHudPaintable__BuildingNumberHud: bool;
+jcf_JcBuildingInfoHudPaintable__BuildingNumberHud: bool;
 jdc_JcBuildingInfoHudPaintable__BuildingNumberHud: *JDesc;
 jdesc_JcBuildingInfoHudPaintable__BuildingNumberHud :: () -> *JDesc {
     if jdc_JcBuildingInfoHudPaintable__BuildingNumberHud return jdc_JcBuildingInfoHudPaintable__BuildingNumberHud;
@@ -419,12 +434,25 @@ jdisp_JcBuildingInfoHudPaintable__BuildingNumberHud :: (s: s32, jthis: JV, a: []
     }
     return jr_no_method(jthis, s);
 }
-s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jclinit_0 :: () -> JV {
+jcb_JcBuildingInfoHudPaintable__BuildingNumberHud :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNumberStringHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jclinit_0 :: () -> JV {
+    if jcf_JcBuildingInfoHudPaintable__BuildingNumberHud {
+        jr_init_failed(jdesc_JcBuildingInfoHudPaintable__BuildingNumberHud());
+        return JNULL;
+    }
     if !jci_JcBuildingInfoHudPaintable__BuildingNumberHud {
         jci_JcBuildingInfoHudPaintable__BuildingNumberHud = true;
-        jt1 = s_JcNumberStringHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBuildingInfoHudPaintable__BuildingNumberHud();
+        if jxp {
+            jcf_JcBuildingInfoHudPaintable__BuildingNumberHud = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

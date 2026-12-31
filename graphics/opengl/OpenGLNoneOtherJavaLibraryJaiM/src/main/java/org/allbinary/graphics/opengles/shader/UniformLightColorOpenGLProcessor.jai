@@ -7,6 +7,7 @@ jsv_JcUniformLightColorOpenGLProcessor: [1] JV;
 jsd_JcUniformLightColorOpenGLProcessor :: () {
 }
 jci_JcUniformLightColorOpenGLProcessor: bool;
+jcf_JcUniformLightColorOpenGLProcessor: bool;
 jdc_JcUniformLightColorOpenGLProcessor: *JDesc;
 jdesc_JcUniformLightColorOpenGLProcessor :: () -> *JDesc {
     if jdc_JcUniformLightColorOpenGLProcessor return jdc_JcUniformLightColorOpenGLProcessor;
@@ -33,12 +34,25 @@ jdisp_JcUniformLightColorOpenGLProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcUniformLightColorOpenGLProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcUniformLightColorOpenGLProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLObject3dProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUniformLightColorOpenGLProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcUniformLightColorOpenGLProcessor {
+        jr_init_failed(jdesc_JcUniformLightColorOpenGLProcessor());
+        return JNULL;
+    }
     if !jci_JcUniformLightColorOpenGLProcessor {
         jci_JcUniformLightColorOpenGLProcessor = true;
-        jt1 = s_JcOpenGLObject3dProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUniformLightColorOpenGLProcessor();
+        if jxp {
+            jcf_JcUniformLightColorOpenGLProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

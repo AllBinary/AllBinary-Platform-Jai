@@ -10,6 +10,7 @@ jsd_JcOrientationData :: () {
     jsv_JcOrientationData[0] = JNULL;
 }
 jci_JcOrientationData: bool;
+jcf_JcOrientationData: bool;
 jdc_JcOrientationData: *JDesc;
 jdesc_JcOrientationData :: () -> *JDesc {
     if jdc_JcOrientationData return jdc_JcOrientationData;
@@ -39,13 +40,26 @@ jdisp_JcOrientationData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrientationData_m_jclinit_0 :: () -> JV {
+jcb_JcOrientationData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOrientationData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOrientationData[X_JcOrientationData_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcOrientationData_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrientationData {
+        jr_init_failed(jdesc_JcOrientationData());
+        return JNULL;
+    }
     if !jci_JcOrientationData {
         jci_JcOrientationData = true;
-        jt1 = s_JcOrientationData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOrientationData[X_JcOrientationData_f_SINGLETON] = jt1;
+        jcb_JcOrientationData();
+        if jxp {
+            jcf_JcOrientationData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

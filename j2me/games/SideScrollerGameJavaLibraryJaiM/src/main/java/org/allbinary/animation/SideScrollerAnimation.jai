@@ -10,6 +10,7 @@ jsv_JcSideScrollerAnimation: [1] JV;
 jsd_JcSideScrollerAnimation :: () {
 }
 jci_JcSideScrollerAnimation: bool;
+jcf_JcSideScrollerAnimation: bool;
 jdc_JcSideScrollerAnimation: *JDesc;
 jdesc_JcSideScrollerAnimation :: () -> *JDesc {
     if jdc_JcSideScrollerAnimation return jdc_JcSideScrollerAnimation;
@@ -45,9 +46,22 @@ jdisp_JcSideScrollerAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSideScrollerAnimation :: () -> JV {
+    return JNULL;
+}
 s_JcSideScrollerAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcSideScrollerAnimation {
+        jr_init_failed(jdesc_JcSideScrollerAnimation());
+        return JNULL;
+    }
     if !jci_JcSideScrollerAnimation {
         jci_JcSideScrollerAnimation = true;
+        jcb_JcSideScrollerAnimation();
+        if jxp {
+            jcf_JcSideScrollerAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

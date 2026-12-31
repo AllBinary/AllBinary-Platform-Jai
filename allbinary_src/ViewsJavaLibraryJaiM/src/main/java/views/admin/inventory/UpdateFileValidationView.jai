@@ -16,6 +16,7 @@ jsd_JcUpdateFileValidationView :: () {
     jsv_JcUpdateFileValidationView[0] = JNULL;
 }
 jci_JcUpdateFileValidationView: bool;
+jcf_JcUpdateFileValidationView: bool;
 jdc_JcUpdateFileValidationView: *JDesc;
 jdesc_JcUpdateFileValidationView :: () -> *JDesc {
     if jdc_JcUpdateFileValidationView return jdc_JcUpdateFileValidationView;
@@ -56,17 +57,30 @@ jdisp_JcUpdateFileValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpdateFileValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcUpdateFileValidationView :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcInventoryItemView_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__UPDATE);
+    if jxp return JNULL;
+    jsv_JcUpdateFileValidationView[X_JcUpdateFileValidationView_f_UPDATEPRODUCT] = jt2;
+    return JNULL;
+}
+s_JcUpdateFileValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateFileValidationView {
+        jr_init_failed(jdesc_JcUpdateFileValidationView());
+        return JNULL;
+    }
     if !jci_JcUpdateFileValidationView {
         jci_JcUpdateFileValidationView = true;
-        jt1 = s_JcInventoryItemView_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcCommonStrings_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__UPDATE);
-        if jxp return JNULL;
-        jsv_JcUpdateFileValidationView[X_JcUpdateFileValidationView_f_UPDATEPRODUCT] = jt2;
+        jcb_JcUpdateFileValidationView();
+        if jxp {
+            jcf_JcUpdateFileValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

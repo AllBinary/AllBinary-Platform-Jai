@@ -16,6 +16,7 @@ jsd_JcChangedPixelsUtil :: () {
     jsv_JcChangedPixelsUtil[4] = JNULL;
 }
 jci_JcChangedPixelsUtil: bool;
+jcf_JcChangedPixelsUtil: bool;
 jdc_JcChangedPixelsUtil: *JDesc;
 jdesc_JcChangedPixelsUtil :: () -> *JDesc {
     if jdc_JcChangedPixelsUtil return jdc_JcChangedPixelsUtil;
@@ -43,19 +44,32 @@ jdisp_JcChangedPixelsUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcChangedPixelsUtil_m_jclinit_0 :: () -> JV {
+jcb_JcChangedPixelsUtil :: () -> JV {
     jt1, jt2: JV;
+    jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_START__X] = jI(0);
+    jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_START__Y] = jI(0);
+    jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_OFFSET] = jI(0);
+    jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_SCAN__SIZE] = jI(0);
+    jt1 = jr_op_mul_i(jI(1800), jI(1600));
+    if jxp return JNULL;
+    jt2 = jr_newarr(JV.[jt1], jI(0));
+    if jxp return JNULL;
+    jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_CLEAR__INT__ARRAY] = jt2;
+    return JNULL;
+}
+s_JcChangedPixelsUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcChangedPixelsUtil {
+        jr_init_failed(jdesc_JcChangedPixelsUtil());
+        return JNULL;
+    }
     if !jci_JcChangedPixelsUtil {
         jci_JcChangedPixelsUtil = true;
-        jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_START__X] = jI(0);
-        jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_START__Y] = jI(0);
-        jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_OFFSET] = jI(0);
-        jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_SCAN__SIZE] = jI(0);
-        jt1 = jr_op_mul_i(jI(1800), jI(1600));
-        if jxp return JNULL;
-        jt2 = jr_newarr(JV.[jt1], jI(0));
-        if jxp return JNULL;
-        jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_CLEAR__INT__ARRAY] = jt2;
+        jcb_JcChangedPixelsUtil();
+        if jxp {
+            jcf_JcChangedPixelsUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

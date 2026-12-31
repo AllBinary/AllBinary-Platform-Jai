@@ -10,6 +10,7 @@ jsv_JcRTSPlayerLayerInterface: [1] JV;
 jsd_JcRTSPlayerLayerInterface :: () {
 }
 jci_JcRTSPlayerLayerInterface: bool;
+jcf_JcRTSPlayerLayerInterface: bool;
 jdc_JcRTSPlayerLayerInterface: *JDesc;
 jdesc_JcRTSPlayerLayerInterface :: () -> *JDesc {
     if jdc_JcRTSPlayerLayerInterface return jdc_JcRTSPlayerLayerInterface;
@@ -48,9 +49,22 @@ jdisp_JcRTSPlayerLayerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRTSPlayerLayerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRTSPlayerLayerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSPlayerLayerInterface {
+        jr_init_failed(jdesc_JcRTSPlayerLayerInterface());
+        return JNULL;
+    }
     if !jci_JcRTSPlayerLayerInterface {
         jci_JcRTSPlayerLayerInterface = true;
+        jcb_JcRTSPlayerLayerInterface();
+        if jxp {
+            jcf_JcRTSPlayerLayerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

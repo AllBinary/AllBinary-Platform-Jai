@@ -7,6 +7,7 @@ jsv_JcTouchButtonVisitor: [1] JV;
 jsd_JcTouchButtonVisitor :: () {
 }
 jci_JcTouchButtonVisitor: bool;
+jcf_JcTouchButtonVisitor: bool;
 jdc_JcTouchButtonVisitor: *JDesc;
 jdesc_JcTouchButtonVisitor :: () -> *JDesc {
     if jdc_JcTouchButtonVisitor return jdc_JcTouchButtonVisitor;
@@ -36,9 +37,22 @@ jdisp_JcTouchButtonVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTouchButtonVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcTouchButtonVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonVisitor {
+        jr_init_failed(jdesc_JcTouchButtonVisitor());
+        return JNULL;
+    }
     if !jci_JcTouchButtonVisitor {
         jci_JcTouchButtonVisitor = true;
+        jcb_JcTouchButtonVisitor();
+        if jxp {
+            jcf_JcTouchButtonVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

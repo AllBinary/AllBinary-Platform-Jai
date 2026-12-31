@@ -6,6 +6,7 @@ jsv_JcKotlinUtil: [1] JV;
 jsd_JcKotlinUtil :: () {
 }
 jci_JcKotlinUtil: bool;
+jcf_JcKotlinUtil: bool;
 jdc_JcKotlinUtil: *JDesc;
 jdesc_JcKotlinUtil :: () -> *JDesc {
     if jdc_JcKotlinUtil return jdc_JcKotlinUtil;
@@ -33,9 +34,22 @@ jdisp_JcKotlinUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcKotlinUtil :: () -> JV {
+    return JNULL;
+}
 s_JcKotlinUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcKotlinUtil {
+        jr_init_failed(jdesc_JcKotlinUtil());
+        return JNULL;
+    }
     if !jci_JcKotlinUtil {
         jci_JcKotlinUtil = true;
+        jcb_JcKotlinUtil();
+        if jxp {
+            jcf_JcKotlinUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

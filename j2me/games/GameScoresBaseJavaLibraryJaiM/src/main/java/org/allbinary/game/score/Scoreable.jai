@@ -13,6 +13,7 @@ jsd_JcScoreable :: () {
     jsv_JcScoreable[0] = JNULL;
 }
 jci_JcScoreable: bool;
+jcf_JcScoreable: bool;
 jdc_JcScoreable: *JDesc;
 jdesc_JcScoreable :: () -> *JDesc {
     if jdc_JcScoreable return jdc_JcScoreable;
@@ -47,15 +48,28 @@ jdisp_JcScoreable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScoreable_m_jclinit_0 :: () -> JV {
+jcb_JcScoreable :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(3)]);
+    if jxp return JNULL;
+    jsv_JcScoreable[X_JcScoreable_f_ID] = jt2;
+    return JNULL;
+}
+s_JcScoreable_m_jclinit_0 :: () -> JV {
+    if jcf_JcScoreable {
+        jr_init_failed(jdesc_JcScoreable());
+        return JNULL;
+    }
     if !jci_JcScoreable {
         jci_JcScoreable = true;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(3)]);
-        if jxp return JNULL;
-        jsv_JcScoreable[X_JcScoreable_f_ID] = jt2;
+        jcb_JcScoreable();
+        if jxp {
+            jcf_JcScoreable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

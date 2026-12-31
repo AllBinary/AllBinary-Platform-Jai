@@ -10,6 +10,7 @@ jsd_JcHudResources :: () {
     jsv_JcHudResources[0] = JNULL;
 }
 jci_JcHudResources: bool;
+jcf_JcHudResources: bool;
 jdc_JcHudResources: *JDesc;
 jdesc_JcHudResources :: () -> *JDesc {
     if jdc_JcHudResources return jdc_JcHudResources;
@@ -39,13 +40,26 @@ jdisp_JcHudResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHudResources_m_jclinit_0 :: () -> JV {
+jcb_JcHudResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHudResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHudResources[X_JcHudResources_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHudResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcHudResources {
+        jr_init_failed(jdesc_JcHudResources());
+        return JNULL;
+    }
     if !jci_JcHudResources {
         jci_JcHudResources = true;
-        jt1 = s_JcHudResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHudResources[X_JcHudResources_f_instance] = jt1;
+        jcb_JcHudResources();
+        if jxp {
+            jcf_JcHudResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

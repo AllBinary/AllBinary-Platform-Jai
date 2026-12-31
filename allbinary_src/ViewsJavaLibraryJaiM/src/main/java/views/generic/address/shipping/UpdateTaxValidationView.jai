@@ -11,6 +11,7 @@ jsv_JcUpdateTaxValidationView: [1] JV;
 jsd_JcUpdateTaxValidationView :: () {
 }
 jci_JcUpdateTaxValidationView: bool;
+jcf_JcUpdateTaxValidationView: bool;
 jdc_JcUpdateTaxValidationView: *JDesc;
 jdesc_JcUpdateTaxValidationView :: () -> *JDesc {
     if jdc_JcUpdateTaxValidationView return jdc_JcUpdateTaxValidationView;
@@ -46,12 +47,25 @@ jdisp_JcUpdateTaxValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpdateTaxValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcUpdateTaxValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShippingAddressView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUpdateTaxValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateTaxValidationView {
+        jr_init_failed(jdesc_JcUpdateTaxValidationView());
+        return JNULL;
+    }
     if !jci_JcUpdateTaxValidationView {
         jci_JcUpdateTaxValidationView = true;
-        jt1 = s_JcShippingAddressView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUpdateTaxValidationView();
+        if jxp {
+            jcf_JcUpdateTaxValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

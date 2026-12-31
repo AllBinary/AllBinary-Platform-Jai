@@ -17,6 +17,7 @@ jsv_JcOrderItemsEntity: [1] JV;
 jsd_JcOrderItemsEntity :: () {
 }
 jci_JcOrderItemsEntity: bool;
+jcf_JcOrderItemsEntity: bool;
 jdc_JcOrderItemsEntity: *JDesc;
 jdesc_JcOrderItemsEntity :: () -> *JDesc {
     if jdc_JcOrderItemsEntity return jdc_JcOrderItemsEntity;
@@ -64,12 +65,25 @@ jdisp_JcOrderItemsEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderItemsEntity_m_jclinit_0 :: () -> JV {
+jcb_JcOrderItemsEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderItemsEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderItemsEntity {
+        jr_init_failed(jdesc_JcOrderItemsEntity());
+        return JNULL;
+    }
     if !jci_JcOrderItemsEntity {
         jci_JcOrderItemsEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOrderItemsEntity();
+        if jxp {
+            jcf_JcOrderItemsEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

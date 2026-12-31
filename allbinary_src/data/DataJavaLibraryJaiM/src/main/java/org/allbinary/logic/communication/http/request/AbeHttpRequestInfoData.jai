@@ -14,6 +14,7 @@ jsd_JcAbeHttpRequestInfoData :: () {
     jsv_JcAbeHttpRequestInfoData[0] = JNULL;
 }
 jci_JcAbeHttpRequestInfoData: bool;
+jcf_JcAbeHttpRequestInfoData: bool;
 jdc_JcAbeHttpRequestInfoData: *JDesc;
 jdesc_JcAbeHttpRequestInfoData :: () -> *JDesc {
     if jdc_JcAbeHttpRequestInfoData return jdc_JcAbeHttpRequestInfoData;
@@ -47,13 +48,26 @@ jdisp_JcAbeHttpRequestInfoData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbeHttpRequestInfoData_m_jclinit_0 :: () -> JV {
+jcb_JcAbeHttpRequestInfoData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbeHttpRequestInfoData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbeHttpRequestInfoData[X_JcAbeHttpRequestInfoData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAbeHttpRequestInfoData_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbeHttpRequestInfoData {
+        jr_init_failed(jdesc_JcAbeHttpRequestInfoData());
+        return JNULL;
+    }
     if !jci_JcAbeHttpRequestInfoData {
         jci_JcAbeHttpRequestInfoData = true;
-        jt1 = s_JcAbeHttpRequestInfoData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbeHttpRequestInfoData[X_JcAbeHttpRequestInfoData_f_instance] = jt1;
+        jcb_JcAbeHttpRequestInfoData();
+        if jxp {
+            jcf_JcAbeHttpRequestInfoData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsd_JcUserName :: () {
     jsv_JcUserName[0] = JNULL;
 }
 jci_JcUserName: bool;
+jcf_JcUserName: bool;
 jdc_JcUserName: *JDesc;
 jdesc_JcUserName :: () -> *JDesc {
     if jdc_JcUserName return jdc_JcUserName;
@@ -51,13 +52,26 @@ jdisp_JcUserName :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUserName_m_jclinit_0 :: () -> JV {
+jcb_JcUserName :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUserName_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUserName[X_JcUserName_f_instance] = jt1;
+    return JNULL;
+}
+s_JcUserName_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserName {
+        jr_init_failed(jdesc_JcUserName());
+        return JNULL;
+    }
     if !jci_JcUserName {
         jci_JcUserName = true;
-        jt1 = s_JcUserName_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcUserName[X_JcUserName_f_instance] = jt1;
+        jcb_JcUserName();
+        if jxp {
+            jcf_JcUserName = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

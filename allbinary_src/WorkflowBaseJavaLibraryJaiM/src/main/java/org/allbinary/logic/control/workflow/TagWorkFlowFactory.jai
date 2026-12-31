@@ -10,6 +10,7 @@ jsd_JcTagWorkFlowFactory :: () {
     jsv_JcTagWorkFlowFactory[0] = JNULL;
 }
 jci_JcTagWorkFlowFactory: bool;
+jcf_JcTagWorkFlowFactory: bool;
 jdc_JcTagWorkFlowFactory: *JDesc;
 jdesc_JcTagWorkFlowFactory :: () -> *JDesc {
     if jdc_JcTagWorkFlowFactory return jdc_JcTagWorkFlowFactory;
@@ -40,13 +41,26 @@ jdisp_JcTagWorkFlowFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTagWorkFlowFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTagWorkFlowFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagWorkFlowFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTagWorkFlowFactory[X_JcTagWorkFlowFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTagWorkFlowFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTagWorkFlowFactory {
+        jr_init_failed(jdesc_JcTagWorkFlowFactory());
+        return JNULL;
+    }
     if !jci_JcTagWorkFlowFactory {
         jci_JcTagWorkFlowFactory = true;
-        jt1 = s_JcTagWorkFlowFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTagWorkFlowFactory[X_JcTagWorkFlowFactory_f_instance] = jt1;
+        jcb_JcTagWorkFlowFactory();
+        if jxp {
+            jcf_JcTagWorkFlowFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

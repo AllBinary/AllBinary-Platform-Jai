@@ -9,6 +9,7 @@ jsd_JcNullRecordComparator :: () {
     jsv_JcNullRecordComparator[0] = JNULL;
 }
 jci_JcNullRecordComparator: bool;
+jcf_JcNullRecordComparator: bool;
 jdc_JcNullRecordComparator: *JDesc;
 jdesc_JcNullRecordComparator :: () -> *JDesc {
     if jdc_JcNullRecordComparator return jdc_JcNullRecordComparator;
@@ -39,13 +40,26 @@ jdisp_JcNullRecordComparator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullRecordComparator_m_jclinit_0 :: () -> JV {
+jcb_JcNullRecordComparator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullRecordComparator_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullRecordComparator[X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR] = jt1;
+    return JNULL;
+}
+s_JcNullRecordComparator_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullRecordComparator {
+        jr_init_failed(jdesc_JcNullRecordComparator());
+        return JNULL;
+    }
     if !jci_JcNullRecordComparator {
         jci_JcNullRecordComparator = true;
-        jt1 = s_JcNullRecordComparator_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullRecordComparator[X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR] = jt1;
+        jcb_JcNullRecordComparator();
+        if jxp {
+            jcf_JcNullRecordComparator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

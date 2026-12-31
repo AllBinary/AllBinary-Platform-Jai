@@ -27,6 +27,7 @@ jsv_JcWaypointLayerInterface: [1] JV;
 jsd_JcWaypointLayerInterface :: () {
 }
 jci_JcWaypointLayerInterface: bool;
+jcf_JcWaypointLayerInterface: bool;
 jdc_JcWaypointLayerInterface: *JDesc;
 jdesc_JcWaypointLayerInterface :: () -> *JDesc {
     if jdc_JcWaypointLayerInterface return jdc_JcWaypointLayerInterface;
@@ -93,9 +94,22 @@ jdisp_JcWaypointLayerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWaypointLayerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcWaypointLayerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointLayerInterface {
+        jr_init_failed(jdesc_JcWaypointLayerInterface());
+        return JNULL;
+    }
     if !jci_JcWaypointLayerInterface {
         jci_JcWaypointLayerInterface = true;
+        jcb_JcWaypointLayerInterface();
+        if jxp {
+            jcf_JcWaypointLayerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

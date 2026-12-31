@@ -6,6 +6,7 @@ jsv_JcHtmlPasswordInput: [1] JV;
 jsd_JcHtmlPasswordInput :: () {
 }
 jci_JcHtmlPasswordInput: bool;
+jcf_JcHtmlPasswordInput: bool;
 jdc_JcHtmlPasswordInput: *JDesc;
 jdesc_JcHtmlPasswordInput :: () -> *JDesc {
     if jdc_JcHtmlPasswordInput return jdc_JcHtmlPasswordInput;
@@ -30,12 +31,25 @@ jdisp_JcHtmlPasswordInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlPasswordInput_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlPasswordInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlLengthInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHtmlPasswordInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlPasswordInput {
+        jr_init_failed(jdesc_JcHtmlPasswordInput());
+        return JNULL;
+    }
     if !jci_JcHtmlPasswordInput {
         jci_JcHtmlPasswordInput = true;
-        jt1 = s_JcHtmlLengthInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHtmlPasswordInput();
+        if jxp {
+            jcf_JcHtmlPasswordInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -15,6 +15,7 @@ jsv_JcBasicOptionItemsEntity: [1] JV;
 jsd_JcBasicOptionItemsEntity :: () {
 }
 jci_JcBasicOptionItemsEntity: bool;
+jcf_JcBasicOptionItemsEntity: bool;
 jdc_JcBasicOptionItemsEntity: *JDesc;
 jdesc_JcBasicOptionItemsEntity :: () -> *JDesc {
     if jdc_JcBasicOptionItemsEntity return jdc_JcBasicOptionItemsEntity;
@@ -58,12 +59,25 @@ jdisp_JcBasicOptionItemsEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicOptionItemsEntity_m_jclinit_0 :: () -> JV {
+jcb_JcBasicOptionItemsEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicOptionItemsEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicOptionItemsEntity {
+        jr_init_failed(jdesc_JcBasicOptionItemsEntity());
+        return JNULL;
+    }
     if !jci_JcBasicOptionItemsEntity {
         jci_JcBasicOptionItemsEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicOptionItemsEntity();
+        if jxp {
+            jcf_JcBasicOptionItemsEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

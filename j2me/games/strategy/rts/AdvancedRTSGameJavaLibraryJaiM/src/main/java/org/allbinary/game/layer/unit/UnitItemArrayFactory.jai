@@ -16,6 +16,7 @@ jsd_JcUnitItemArrayFactory :: () {
     jsv_JcUnitItemArrayFactory[0] = JNULL;
 }
 jci_JcUnitItemArrayFactory: bool;
+jcf_JcUnitItemArrayFactory: bool;
 jdc_JcUnitItemArrayFactory: *JDesc;
 jdesc_JcUnitItemArrayFactory :: () -> *JDesc {
     if jdc_JcUnitItemArrayFactory return jdc_JcUnitItemArrayFactory;
@@ -54,15 +55,28 @@ jdisp_JcUnitItemArrayFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUnitItemArrayFactory_m_jclinit_0 :: () -> JV {
+jcb_JcUnitItemArrayFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcCustomItemUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__CUSTOM__ITEM__ARRAY);
+    if jxp return JNULL;
+    jsv_JcUnitItemArrayFactory[X_JcUnitItemArrayFactory_f_ITEMS] = jt2;
+    return JNULL;
+}
+s_JcUnitItemArrayFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnitItemArrayFactory {
+        jr_init_failed(jdesc_JcUnitItemArrayFactory());
+        return JNULL;
+    }
     if !jci_JcUnitItemArrayFactory {
         jci_JcUnitItemArrayFactory = true;
-        jt1 = s_JcCustomItemUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__CUSTOM__ITEM__ARRAY);
-        if jxp return JNULL;
-        jsv_JcUnitItemArrayFactory[X_JcUnitItemArrayFactory_f_ITEMS] = jt2;
+        jcb_JcUnitItemArrayFactory();
+        if jxp {
+            jcf_JcUnitItemArrayFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

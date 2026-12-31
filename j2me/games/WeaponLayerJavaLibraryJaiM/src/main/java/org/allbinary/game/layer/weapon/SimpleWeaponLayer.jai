@@ -6,6 +6,7 @@ jsv_JcSimpleWeaponLayer: [1] JV;
 jsd_JcSimpleWeaponLayer :: () {
 }
 jci_JcSimpleWeaponLayer: bool;
+jcf_JcSimpleWeaponLayer: bool;
 jdc_JcSimpleWeaponLayer: *JDesc;
 jdesc_JcSimpleWeaponLayer :: () -> *JDesc {
     if jdc_JcSimpleWeaponLayer return jdc_JcSimpleWeaponLayer;
@@ -30,12 +31,25 @@ jdisp_JcSimpleWeaponLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSimpleWeaponLayer_m_jclinit_0 :: () -> JV {
+jcb_JcSimpleWeaponLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWeaponLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSimpleWeaponLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimpleWeaponLayer {
+        jr_init_failed(jdesc_JcSimpleWeaponLayer());
+        return JNULL;
+    }
     if !jci_JcSimpleWeaponLayer {
         jci_JcSimpleWeaponLayer = true;
-        jt1 = s_JcWeaponLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSimpleWeaponLayer();
+        if jxp {
+            jcf_JcSimpleWeaponLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcShapeType: [1] JV;
 jsd_JcShapeType :: () {
 }
 jci_JcShapeType: bool;
+jcf_JcShapeType: bool;
 jdc_JcShapeType: *JDesc;
 jdesc_JcShapeType :: () -> *JDesc {
     if jdc_JcShapeType return jdc_JcShapeType;
@@ -35,9 +36,22 @@ jdisp_JcShapeType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShapeType :: () -> JV {
+    return JNULL;
+}
 s_JcShapeType_m_jclinit_0 :: () -> JV {
+    if jcf_JcShapeType {
+        jr_init_failed(jdesc_JcShapeType());
+        return JNULL;
+    }
     if !jci_JcShapeType {
         jci_JcShapeType = true;
+        jcb_JcShapeType();
+        if jxp {
+            jcf_JcShapeType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcJTreeInterfaceFactory :: () {
     jsv_JcJTreeInterfaceFactory[0] = JNULL;
 }
 jci_JcJTreeInterfaceFactory: bool;
+jcf_JcJTreeInterfaceFactory: bool;
 jdc_JcJTreeInterfaceFactory: *JDesc;
 jdesc_JcJTreeInterfaceFactory :: () -> *JDesc {
     if jdc_JcJTreeInterfaceFactory return jdc_JcJTreeInterfaceFactory;
@@ -43,13 +44,26 @@ jdisp_JcJTreeInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcJTreeInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcJTreeInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJTreeInterfaceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcJTreeInterfaceFactory[X_JcJTreeInterfaceFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcJTreeInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcJTreeInterfaceFactory {
+        jr_init_failed(jdesc_JcJTreeInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcJTreeInterfaceFactory {
         jci_JcJTreeInterfaceFactory = true;
-        jt1 = s_JcJTreeInterfaceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcJTreeInterfaceFactory[X_JcJTreeInterfaceFactory_f_instance] = jt1;
+        jcb_JcJTreeInterfaceFactory();
+        if jxp {
+            jcf_JcJTreeInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -35,6 +35,7 @@ jsd_JcInputRobot :: () {
     jsv_JcInputRobot[0] = JNULL;
 }
 jci_JcInputRobot: bool;
+jcf_JcInputRobot: bool;
 jdc_JcInputRobot: *JDesc;
 jdesc_JcInputRobot :: () -> *JDesc {
     if jdc_JcInputRobot return jdc_JcInputRobot;
@@ -112,10 +113,23 @@ jdisp_JcInputRobot :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputRobot :: () -> JV {
+    jsv_JcInputRobot[X_JcInputRobot_f_NAME] = jr_s("Java Robot");
+    return JNULL;
+}
 s_JcInputRobot_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputRobot {
+        jr_init_failed(jdesc_JcInputRobot());
+        return JNULL;
+    }
     if !jci_JcInputRobot {
         jci_JcInputRobot = true;
-        jsv_JcInputRobot[X_JcInputRobot_f_NAME] = jr_s("Java Robot");
+        jcb_JcInputRobot();
+        if jxp {
+            jcf_JcInputRobot = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

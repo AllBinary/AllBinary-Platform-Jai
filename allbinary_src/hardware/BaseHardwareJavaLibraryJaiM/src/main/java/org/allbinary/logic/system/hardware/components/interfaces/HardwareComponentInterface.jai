@@ -7,6 +7,7 @@ jsv_JcHardwareComponentInterface: [1] JV;
 jsd_JcHardwareComponentInterface :: () {
 }
 jci_JcHardwareComponentInterface: bool;
+jcf_JcHardwareComponentInterface: bool;
 jdc_JcHardwareComponentInterface: *JDesc;
 jdesc_JcHardwareComponentInterface :: () -> *JDesc {
     if jdc_JcHardwareComponentInterface return jdc_JcHardwareComponentInterface;
@@ -33,9 +34,22 @@ jdisp_JcHardwareComponentInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHardwareComponentInterface :: () -> JV {
+    return JNULL;
+}
 s_JcHardwareComponentInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcHardwareComponentInterface {
+        jr_init_failed(jdesc_JcHardwareComponentInterface());
+        return JNULL;
+    }
     if !jci_JcHardwareComponentInterface {
         jci_JcHardwareComponentInterface = true;
+        jcb_JcHardwareComponentInterface();
+        if jxp {
+            jcf_JcHardwareComponentInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

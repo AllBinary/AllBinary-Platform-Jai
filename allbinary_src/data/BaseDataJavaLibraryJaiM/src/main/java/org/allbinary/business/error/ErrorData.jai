@@ -10,6 +10,7 @@ jsd_JcErrorData :: () {
     jsv_JcErrorData[0] = JNULL;
 }
 jci_JcErrorData: bool;
+jcf_JcErrorData: bool;
 jdc_JcErrorData: *JDesc;
 jdesc_JcErrorData :: () -> *JDesc {
     if jdc_JcErrorData return jdc_JcErrorData;
@@ -39,13 +40,26 @@ jdisp_JcErrorData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcErrorData_m_jclinit_0 :: () -> JV {
+jcb_JcErrorData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcErrorData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcErrorData[X_JcErrorData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcErrorData_m_jclinit_0 :: () -> JV {
+    if jcf_JcErrorData {
+        jr_init_failed(jdesc_JcErrorData());
+        return JNULL;
+    }
     if !jci_JcErrorData {
         jci_JcErrorData = true;
-        jt1 = s_JcErrorData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcErrorData[X_JcErrorData_f_instance] = jt1;
+        jcb_JcErrorData();
+        if jxp {
+            jcf_JcErrorData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

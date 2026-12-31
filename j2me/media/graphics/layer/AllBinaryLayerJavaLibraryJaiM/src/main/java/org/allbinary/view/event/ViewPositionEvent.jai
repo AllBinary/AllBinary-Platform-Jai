@@ -6,6 +6,7 @@ jsv_JcViewPositionEvent: [1] JV;
 jsd_JcViewPositionEvent :: () {
 }
 jci_JcViewPositionEvent: bool;
+jcf_JcViewPositionEvent: bool;
 jdc_JcViewPositionEvent: *JDesc;
 jdesc_JcViewPositionEvent :: () -> *JDesc {
     if jdc_JcViewPositionEvent return jdc_JcViewPositionEvent;
@@ -30,12 +31,25 @@ jdisp_JcViewPositionEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcViewPositionEvent_m_jclinit_0 :: () -> JV {
+jcb_JcViewPositionEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcViewPositionEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcViewPositionEvent {
+        jr_init_failed(jdesc_JcViewPositionEvent());
+        return JNULL;
+    }
     if !jci_JcViewPositionEvent {
         jci_JcViewPositionEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcViewPositionEvent();
+        if jxp {
+            jcf_JcViewPositionEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

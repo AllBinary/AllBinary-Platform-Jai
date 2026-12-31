@@ -15,6 +15,7 @@ jsd_JcShippingMethodsFactory :: () {
     jsv_JcShippingMethodsFactory[1] = JNULL;
 }
 jci_JcShippingMethodsFactory: bool;
+jcf_JcShippingMethodsFactory: bool;
 jdc_JcShippingMethodsFactory: *JDesc;
 jdesc_JcShippingMethodsFactory :: () -> *JDesc {
     if jdc_JcShippingMethodsFactory return jdc_JcShippingMethodsFactory;
@@ -46,13 +47,26 @@ jdisp_JcShippingMethodsFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShippingMethodsFactory_m_jclinit_0 :: () -> JV {
+jcb_JcShippingMethodsFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShippingMethodsFactory_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    jsv_JcShippingMethodsFactory[X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME] = jr_s("shippingMethods.xml");
+    return JNULL;
+}
+s_JcShippingMethodsFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingMethodsFactory {
+        jr_init_failed(jdesc_JcShippingMethodsFactory());
+        return JNULL;
+    }
     if !jci_JcShippingMethodsFactory {
         jci_JcShippingMethodsFactory = true;
-        jt1 = s_JcShippingMethodsFactory_m_jclinitBlock1_0();
-        if jxp return JNULL;
-        jsv_JcShippingMethodsFactory[X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME] = jr_s("shippingMethods.xml");
+        jcb_JcShippingMethodsFactory();
+        if jxp {
+            jcf_JcShippingMethodsFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

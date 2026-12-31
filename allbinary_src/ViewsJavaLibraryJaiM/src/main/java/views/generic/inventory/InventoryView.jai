@@ -10,6 +10,7 @@ jsv_JcInventoryView: [1] JV;
 jsd_JcInventoryView :: () {
 }
 jci_JcInventoryView: bool;
+jcf_JcInventoryView: bool;
 jdc_JcInventoryView: *JDesc;
 jdesc_JcInventoryView :: () -> *JDesc {
     if jdc_JcInventoryView return jdc_JcInventoryView;
@@ -42,12 +43,25 @@ jdisp_JcInventoryView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventoryView_m_jclinit_0 :: () -> JV {
+jcb_JcInventoryView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInventoryView_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryView {
+        jr_init_failed(jdesc_JcInventoryView());
+        return JNULL;
+    }
     if !jci_JcInventoryView {
         jci_JcInventoryView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInventoryView();
+        if jxp {
+            jcf_JcInventoryView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

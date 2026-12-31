@@ -14,6 +14,7 @@ jsv_JcAdvertisementProduct: [1] JV;
 jsd_JcAdvertisementProduct :: () {
 }
 jci_JcAdvertisementProduct: bool;
+jcf_JcAdvertisementProduct: bool;
 jdc_JcAdvertisementProduct: *JDesc;
 jdesc_JcAdvertisementProduct :: () -> *JDesc {
     if jdc_JcAdvertisementProduct return jdc_JcAdvertisementProduct;
@@ -54,9 +55,22 @@ jdisp_JcAdvertisementProduct :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvertisementProduct :: () -> JV {
+    return JNULL;
+}
 s_JcAdvertisementProduct_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementProduct {
+        jr_init_failed(jdesc_JcAdvertisementProduct());
+        return JNULL;
+    }
     if !jci_JcAdvertisementProduct {
         jci_JcAdvertisementProduct = true;
+        jcb_JcAdvertisementProduct();
+        if jxp {
+            jcf_JcAdvertisementProduct = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

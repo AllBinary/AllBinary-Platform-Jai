@@ -8,6 +8,7 @@ jsv_JcEndGamePaintable: [1] JV;
 jsd_JcEndGamePaintable :: () {
 }
 jci_JcEndGamePaintable: bool;
+jcf_JcEndGamePaintable: bool;
 jdc_JcEndGamePaintable: *JDesc;
 jdesc_JcEndGamePaintable :: () -> *JDesc {
     if jdc_JcEndGamePaintable return jdc_JcEndGamePaintable;
@@ -35,12 +36,25 @@ jdisp_JcEndGamePaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEndGamePaintable_m_jclinit_0 :: () -> JV {
+jcb_JcEndGamePaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEndGamePaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcEndGamePaintable {
+        jr_init_failed(jdesc_JcEndGamePaintable());
+        return JNULL;
+    }
     if !jci_JcEndGamePaintable {
         jci_JcEndGamePaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEndGamePaintable();
+        if jxp {
+            jcf_JcEndGamePaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

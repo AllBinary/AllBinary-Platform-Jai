@@ -8,6 +8,7 @@ jsd_JcLoadedShaderManager :: () {
     jsv_JcLoadedShaderManager[0] = JNULL;
 }
 jci_JcLoadedShaderManager: bool;
+jcf_JcLoadedShaderManager: bool;
 jdc_JcLoadedShaderManager: *JDesc;
 jdesc_JcLoadedShaderManager :: () -> *JDesc {
     if jdc_JcLoadedShaderManager return jdc_JcLoadedShaderManager;
@@ -35,17 +36,30 @@ jdisp_JcLoadedShaderManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLoadedShaderManager_m_jclinit_0 :: () -> JV {
+jcb_JcLoadedShaderManager :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt2 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt3 = s_JcShaderManager_m_jnew_2(jt1, jt2);
+    if jxp return JNULL;
+    jsv_JcLoadedShaderManager[X_JcLoadedShaderManager_f_instance] = jt3;
+    return JNULL;
+}
+s_JcLoadedShaderManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcLoadedShaderManager {
+        jr_init_failed(jdesc_JcLoadedShaderManager());
+        return JNULL;
+    }
     if !jci_JcLoadedShaderManager {
         jci_JcLoadedShaderManager = true;
-        jt1 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt2 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt3 = s_JcShaderManager_m_jnew_2(jt1, jt2);
-        if jxp return JNULL;
-        jsv_JcLoadedShaderManager[X_JcLoadedShaderManager_f_instance] = jt3;
+        jcb_JcLoadedShaderManager();
+        if jxp {
+            jcf_JcLoadedShaderManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -32,6 +32,7 @@ jsd_JcGameInfo :: () {
     jsv_JcGameInfo[1] = JNULL;
 }
 jci_JcGameInfo: bool;
+jcf_JcGameInfo: bool;
 jdc_JcGameInfo: *JDesc;
 jdesc_JcGameInfo :: () -> *JDesc {
     if jdc_JcGameInfo return jdc_JcGameInfo;
@@ -90,29 +91,42 @@ jdisp_JcGameInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameInfo_m_jclinit_0 :: () -> JV {
+jcb_JcGameInfo :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8: JV;
+    jt1 = s_JcGameTypeFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NONE);
+    if jxp return JNULL;
+    jss_JcGameMode();
+    if jxp return JNULL;
+    jt3 = jsv_JcGameMode[X_JcGameMode_f_NONE];
+    jt4 = s_JcPlayerTypesFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt5 = jr_getf(jt4, Q_f__PLAYER__TYPE__ONE);
+    if jxp return JNULL;
+    jt6 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt7 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt8 = s_JcGameInfo_m_jnew_5(jt2, jt3, jt5, jt6, jt7);
+    if jxp return JNULL;
+    jsv_JcGameInfo[X_JcGameInfo_f_NONE] = jt8;
+    jsv_JcGameInfo[X_JcGameInfo_f_LEVEL__NAME] = jr_s("LEVEL");
+    return JNULL;
+}
+s_JcGameInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInfo {
+        jr_init_failed(jdesc_JcGameInfo());
+        return JNULL;
+    }
     if !jci_JcGameInfo {
         jci_JcGameInfo = true;
-        jt1 = s_JcGameTypeFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NONE);
-        if jxp return JNULL;
-        jss_JcGameMode();
-        if jxp return JNULL;
-        jt3 = jsv_JcGameMode[X_JcGameMode_f_NONE];
-        jt4 = s_JcPlayerTypesFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt5 = jr_getf(jt4, Q_f__PLAYER__TYPE__ONE);
-        if jxp return JNULL;
-        jt6 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt7 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt8 = s_JcGameInfo_m_jnew_5(jt2, jt3, jt5, jt6, jt7);
-        if jxp return JNULL;
-        jsv_JcGameInfo[X_JcGameInfo_f_NONE] = jt8;
-        jsv_JcGameInfo[X_JcGameInfo_f_LEVEL__NAME] = jr_s("LEVEL");
+        jcb_JcGameInfo();
+        if jxp {
+            jcf_JcGameInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

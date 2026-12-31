@@ -9,6 +9,7 @@ jsd_JcTechEventHandler :: () {
     jsv_JcTechEventHandler[0] = JNULL;
 }
 jci_JcTechEventHandler: bool;
+jcf_JcTechEventHandler: bool;
 jdc_JcTechEventHandler: *JDesc;
 jdesc_JcTechEventHandler :: () -> *JDesc {
     if jdc_JcTechEventHandler return jdc_JcTechEventHandler;
@@ -38,15 +39,28 @@ jdisp_JcTechEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTechEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcTechEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTechEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTechEventHandler[X_JcTechEventHandler_f_eventHandler] = jt1;
+    return JNULL;
+}
+s_JcTechEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcTechEventHandler {
+        jr_init_failed(jdesc_JcTechEventHandler());
+        return JNULL;
+    }
     if !jci_JcTechEventHandler {
         jci_JcTechEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTechEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTechEventHandler[X_JcTechEventHandler_f_eventHandler] = jt1;
+        jcb_JcTechEventHandler();
+        if jxp {
+            jcf_JcTechEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

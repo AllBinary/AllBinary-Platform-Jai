@@ -8,6 +8,7 @@ jsv_JcHealLayer: [1] JV;
 jsd_JcHealLayer :: () {
 }
 jci_JcHealLayer: bool;
+jcf_JcHealLayer: bool;
 jdc_JcHealLayer: *JDesc;
 jdesc_JcHealLayer :: () -> *JDesc {
     if jdc_JcHealLayer return jdc_JcHealLayer;
@@ -40,12 +41,25 @@ jdisp_JcHealLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHealLayer_m_jclinit_0 :: () -> JV {
+jcb_JcHealLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHealLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealLayer {
+        jr_init_failed(jdesc_JcHealLayer());
+        return JNULL;
+    }
     if !jci_JcHealLayer {
         jci_JcHealLayer = true;
-        jt1 = s_JcAllBinaryLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHealLayer();
+        if jxp {
+            jcf_JcHealLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

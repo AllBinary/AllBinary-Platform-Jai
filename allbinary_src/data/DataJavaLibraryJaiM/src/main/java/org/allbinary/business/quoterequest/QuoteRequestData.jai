@@ -14,6 +14,7 @@ jsd_JcQuoteRequestData :: () {
     jsv_JcQuoteRequestData[0] = JNULL;
 }
 jci_JcQuoteRequestData: bool;
+jcf_JcQuoteRequestData: bool;
 jdc_JcQuoteRequestData: *JDesc;
 jdesc_JcQuoteRequestData :: () -> *JDesc {
     if jdc_JcQuoteRequestData return jdc_JcQuoteRequestData;
@@ -47,13 +48,26 @@ jdisp_JcQuoteRequestData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcQuoteRequestData_m_jclinit_0 :: () -> JV {
+jcb_JcQuoteRequestData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcQuoteRequestData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcQuoteRequestData[X_JcQuoteRequestData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcQuoteRequestData_m_jclinit_0 :: () -> JV {
+    if jcf_JcQuoteRequestData {
+        jr_init_failed(jdesc_JcQuoteRequestData());
+        return JNULL;
+    }
     if !jci_JcQuoteRequestData {
         jci_JcQuoteRequestData = true;
-        jt1 = s_JcQuoteRequestData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcQuoteRequestData[X_JcQuoteRequestData_f_instance] = jt1;
+        jcb_JcQuoteRequestData();
+        if jxp {
+            jcf_JcQuoteRequestData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

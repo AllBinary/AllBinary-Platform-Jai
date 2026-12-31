@@ -11,6 +11,7 @@ jsv_JcBoundsVisitorInterface: [1] JV;
 jsd_JcBoundsVisitorInterface :: () {
 }
 jci_JcBoundsVisitorInterface: bool;
+jcf_JcBoundsVisitorInterface: bool;
 jdc_JcBoundsVisitorInterface: *JDesc;
 jdesc_JcBoundsVisitorInterface :: () -> *JDesc {
     if jdc_JcBoundsVisitorInterface return jdc_JcBoundsVisitorInterface;
@@ -45,9 +46,22 @@ jdisp_JcBoundsVisitorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBoundsVisitorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBoundsVisitorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBoundsVisitorInterface {
+        jr_init_failed(jdesc_JcBoundsVisitorInterface());
+        return JNULL;
+    }
     if !jci_JcBoundsVisitorInterface {
         jci_JcBoundsVisitorInterface = true;
+        jcb_JcBoundsVisitorInterface();
+        if jxp {
+            jcf_JcBoundsVisitorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcAdvertisementAreaView: [1] JV;
 jsd_JcAdvertisementAreaView :: () {
 }
 jci_JcAdvertisementAreaView: bool;
+jcf_JcAdvertisementAreaView: bool;
 jdc_JcAdvertisementAreaView: *JDesc;
 jdesc_JcAdvertisementAreaView :: () -> *JDesc {
     if jdc_JcAdvertisementAreaView return jdc_JcAdvertisementAreaView;
@@ -44,12 +45,25 @@ jdisp_JcAdvertisementAreaView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdvertisementAreaView_m_jclinit_0 :: () -> JV {
+jcb_JcAdvertisementAreaView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdvertisementAreaView_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementAreaView {
+        jr_init_failed(jdesc_JcAdvertisementAreaView());
+        return JNULL;
+    }
     if !jci_JcAdvertisementAreaView {
         jci_JcAdvertisementAreaView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdvertisementAreaView();
+        if jxp {
+            jcf_JcAdvertisementAreaView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

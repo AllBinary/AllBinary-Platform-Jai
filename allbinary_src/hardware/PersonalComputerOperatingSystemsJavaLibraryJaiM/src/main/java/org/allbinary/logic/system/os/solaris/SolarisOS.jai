@@ -7,6 +7,7 @@ jsv_JcSolarisOS: [1] JV;
 jsd_JcSolarisOS :: () {
 }
 jci_JcSolarisOS: bool;
+jcf_JcSolarisOS: bool;
 jdc_JcSolarisOS: *JDesc;
 jdesc_JcSolarisOS :: () -> *JDesc {
     if jdc_JcSolarisOS return jdc_JcSolarisOS;
@@ -36,12 +37,25 @@ jdisp_JcSolarisOS :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSolarisOS_m_jclinit_0 :: () -> JV {
+jcb_JcSolarisOS :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGenericOperatingSystem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSolarisOS_m_jclinit_0 :: () -> JV {
+    if jcf_JcSolarisOS {
+        jr_init_failed(jdesc_JcSolarisOS());
+        return JNULL;
+    }
     if !jci_JcSolarisOS {
         jci_JcSolarisOS = true;
-        jt1 = s_JcGenericOperatingSystem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSolarisOS();
+        if jxp {
+            jcf_JcSolarisOS = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -16,6 +16,7 @@ jsd_JcFtpConfigurationData :: () {
     jsv_JcFtpConfigurationData[4] = JNULL;
 }
 jci_JcFtpConfigurationData: bool;
+jcf_JcFtpConfigurationData: bool;
 jdc_JcFtpConfigurationData: *JDesc;
 jdesc_JcFtpConfigurationData :: () -> *JDesc {
     if jdc_JcFtpConfigurationData return jdc_JcFtpConfigurationData;
@@ -43,14 +44,27 @@ jdisp_JcFtpConfigurationData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFtpConfigurationData :: () -> JV {
+    jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_NAME] = jr_s("FTP_NAME");
+    jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_SERVER] = jr_s("FTP_SERVER");
+    jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PATH] = jr_s("FTP_PATH");
+    jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_USERNAME] = jr_s("FTP_USERNAME");
+    jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PASSWORD] = jr_s("FTP_PASSWORD");
+    return JNULL;
+}
 s_JcFtpConfigurationData_m_jclinit_0 :: () -> JV {
+    if jcf_JcFtpConfigurationData {
+        jr_init_failed(jdesc_JcFtpConfigurationData());
+        return JNULL;
+    }
     if !jci_JcFtpConfigurationData {
         jci_JcFtpConfigurationData = true;
-        jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_NAME] = jr_s("FTP_NAME");
-        jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_SERVER] = jr_s("FTP_SERVER");
-        jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PATH] = jr_s("FTP_PATH");
-        jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_USERNAME] = jr_s("FTP_USERNAME");
-        jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PASSWORD] = jr_s("FTP_PASSWORD");
+        jcb_JcFtpConfigurationData();
+        if jxp {
+            jcf_JcFtpConfigurationData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

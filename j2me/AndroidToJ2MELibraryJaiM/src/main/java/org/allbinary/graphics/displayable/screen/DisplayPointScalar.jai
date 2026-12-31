@@ -9,6 +9,7 @@ jsd_JcDisplayPointScalar :: () {
     jsv_JcDisplayPointScalar[0] = JNULL;
 }
 jci_JcDisplayPointScalar: bool;
+jcf_JcDisplayPointScalar: bool;
 jdc_JcDisplayPointScalar: *JDesc;
 jdesc_JcDisplayPointScalar :: () -> *JDesc {
     if jdc_JcDisplayPointScalar return jdc_JcDisplayPointScalar;
@@ -38,13 +39,26 @@ jdisp_JcDisplayPointScalar :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDisplayPointScalar_m_jclinit_0 :: () -> JV {
+jcb_JcDisplayPointScalar :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDisplayPointScalar_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDisplayPointScalar[X_JcDisplayPointScalar_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDisplayPointScalar_m_jclinit_0 :: () -> JV {
+    if jcf_JcDisplayPointScalar {
+        jr_init_failed(jdesc_JcDisplayPointScalar());
+        return JNULL;
+    }
     if !jci_JcDisplayPointScalar {
         jci_JcDisplayPointScalar = true;
-        jt1 = s_JcDisplayPointScalar_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDisplayPointScalar[X_JcDisplayPointScalar_f_instance] = jt1;
+        jcb_JcDisplayPointScalar();
+        if jxp {
+            jcf_JcDisplayPointScalar = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

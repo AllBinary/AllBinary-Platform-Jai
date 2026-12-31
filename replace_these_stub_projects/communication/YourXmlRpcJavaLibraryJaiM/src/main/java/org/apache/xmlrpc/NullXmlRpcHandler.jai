@@ -9,6 +9,7 @@ jsd_JcNullXmlRpcHandler :: () {
     jsv_JcNullXmlRpcHandler[0] = JNULL;
 }
 jci_JcNullXmlRpcHandler: bool;
+jcf_JcNullXmlRpcHandler: bool;
 jdc_JcNullXmlRpcHandler: *JDesc;
 jdesc_JcNullXmlRpcHandler :: () -> *JDesc {
     if jdc_JcNullXmlRpcHandler return jdc_JcNullXmlRpcHandler;
@@ -39,13 +40,26 @@ jdisp_JcNullXmlRpcHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullXmlRpcHandler_m_jclinit_0 :: () -> JV {
+jcb_JcNullXmlRpcHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullXmlRpcHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullXmlRpcHandler[X_JcNullXmlRpcHandler_f_NULL__XML__RPC__HANDLER] = jt1;
+    return JNULL;
+}
+s_JcNullXmlRpcHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullXmlRpcHandler {
+        jr_init_failed(jdesc_JcNullXmlRpcHandler());
+        return JNULL;
+    }
     if !jci_JcNullXmlRpcHandler {
         jci_JcNullXmlRpcHandler = true;
-        jt1 = s_JcNullXmlRpcHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullXmlRpcHandler[X_JcNullXmlRpcHandler_f_NULL__XML__RPC__HANDLER] = jt1;
+        jcb_JcNullXmlRpcHandler();
+        if jxp {
+            jcf_JcNullXmlRpcHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

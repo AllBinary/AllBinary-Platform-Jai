@@ -8,6 +8,7 @@ jsv_JcPickedUpLayerInterfaceFactoryInterface: [1] JV;
 jsd_JcPickedUpLayerInterfaceFactoryInterface :: () {
 }
 jci_JcPickedUpLayerInterfaceFactoryInterface: bool;
+jcf_JcPickedUpLayerInterfaceFactoryInterface: bool;
 jdc_JcPickedUpLayerInterfaceFactoryInterface: *JDesc;
 jdesc_JcPickedUpLayerInterfaceFactoryInterface :: () -> *JDesc {
     if jdc_JcPickedUpLayerInterfaceFactoryInterface return jdc_JcPickedUpLayerInterfaceFactoryInterface;
@@ -36,9 +37,22 @@ jdisp_JcPickedUpLayerInterfaceFactoryInterface :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPickedUpLayerInterfaceFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPickedUpLayerInterfaceFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickedUpLayerInterfaceFactoryInterface {
+        jr_init_failed(jdesc_JcPickedUpLayerInterfaceFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcPickedUpLayerInterfaceFactoryInterface {
         jci_JcPickedUpLayerInterfaceFactoryInterface = true;
+        jcb_JcPickedUpLayerInterfaceFactoryInterface();
+        if jxp {
+            jcf_JcPickedUpLayerInterfaceFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

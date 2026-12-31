@@ -18,6 +18,7 @@ jsd_JcNameSpaceRequestParamData :: () {
     jsv_JcNameSpaceRequestParamData[5] = JNULL;
 }
 jci_JcNameSpaceRequestParamData: bool;
+jcf_JcNameSpaceRequestParamData: bool;
 jdc_JcNameSpaceRequestParamData: *JDesc;
 jdesc_JcNameSpaceRequestParamData :: () -> *JDesc {
     if jdc_JcNameSpaceRequestParamData return jdc_JcNameSpaceRequestParamData;
@@ -45,15 +46,28 @@ jdisp_JcNameSpaceRequestParamData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNameSpaceRequestParamData :: () -> JV {
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_NAME] = jr_s("NAMESPACE_REQUESTDATA_NAME");
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_VALUE] = jr_s("INPUT_VALUE");
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_PROPERTIES] = jr_s("_PROPERTIES_");
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_SEP] = jr_s("_DOT_");
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR] = jr_s("_PROPDOT_");
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_DOCUMENT] = jr_s("NAMESPACE_REQUESTDATA_DOCUMENT");
+    return JNULL;
+}
 s_JcNameSpaceRequestParamData_m_jclinit_0 :: () -> JV {
+    if jcf_JcNameSpaceRequestParamData {
+        jr_init_failed(jdesc_JcNameSpaceRequestParamData());
+        return JNULL;
+    }
     if !jci_JcNameSpaceRequestParamData {
         jci_JcNameSpaceRequestParamData = true;
-        jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_NAME] = jr_s("NAMESPACE_REQUESTDATA_NAME");
-        jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_VALUE] = jr_s("INPUT_VALUE");
-        jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_PROPERTIES] = jr_s("_PROPERTIES_");
-        jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_SEP] = jr_s("_DOT_");
-        jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR] = jr_s("_PROPDOT_");
-        jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_DOCUMENT] = jr_s("NAMESPACE_REQUESTDATA_DOCUMENT");
+        jcb_JcNameSpaceRequestParamData();
+        if jxp {
+            jcf_JcNameSpaceRequestParamData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

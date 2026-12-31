@@ -36,6 +36,7 @@ jsd_JcShippingAddressData :: () {
     jsv_JcShippingAddressData[14] = JNULL;
 }
 jci_JcShippingAddressData: bool;
+jcf_JcShippingAddressData: bool;
 jdc_JcShippingAddressData: *JDesc;
 jdesc_JcShippingAddressData :: () -> *JDesc {
     if jdc_JcShippingAddressData return jdc_JcShippingAddressData;
@@ -63,24 +64,37 @@ jdisp_JcShippingAddressData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShippingAddressData :: () -> JV {
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_SETTOBILLINGADDRESS] = jr_s("Set To Billing Address");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_SELECT] = jr_s("Select Shipping Address");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_SELECTNAME] = jr_s("SELECTSHIPPINGADDRESS");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_MULTIPLE] = jr_s("SHIPPINGADDRESSES");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_SHIPPINGADDRESSES] = jr_s("SHIPPINGADDRESSES");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_SHIPPINGADDRESS] = jr_s("SHIPPINGADDRESS");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_ID] = jr_s("SHIPPINGADDRESS_ID");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_ADDRESS] = jr_s("SHIPPINGADDRESS_ADDRESS");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_NAME] = jr_s("SHIPPINGADDRESS_NAME");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_STREET] = jr_s("SHIPPINGADDRESS_STREET");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_CITY] = jr_s("SHIPPINGADDRESS_CITY");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_STATE] = jr_s("SHIPPINGADDRESS_STATE");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_CODE] = jr_s("SHIPPINGADDRESS_CODE");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_COUNTRY] = jr_s("SHIPPINGADDRESS_COUNTRY");
+    jsv_JcShippingAddressData[X_JcShippingAddressData_f_TAX] = jr_s("SHIPPINGADDRESS_TAX");
+    return JNULL;
+}
 s_JcShippingAddressData_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingAddressData {
+        jr_init_failed(jdesc_JcShippingAddressData());
+        return JNULL;
+    }
     if !jci_JcShippingAddressData {
         jci_JcShippingAddressData = true;
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_SETTOBILLINGADDRESS] = jr_s("Set To Billing Address");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_SELECT] = jr_s("Select Shipping Address");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_SELECTNAME] = jr_s("SELECTSHIPPINGADDRESS");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_MULTIPLE] = jr_s("SHIPPINGADDRESSES");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_SHIPPINGADDRESSES] = jr_s("SHIPPINGADDRESSES");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_SHIPPINGADDRESS] = jr_s("SHIPPINGADDRESS");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_ID] = jr_s("SHIPPINGADDRESS_ID");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_ADDRESS] = jr_s("SHIPPINGADDRESS_ADDRESS");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_NAME] = jr_s("SHIPPINGADDRESS_NAME");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_STREET] = jr_s("SHIPPINGADDRESS_STREET");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_CITY] = jr_s("SHIPPINGADDRESS_CITY");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_STATE] = jr_s("SHIPPINGADDRESS_STATE");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_CODE] = jr_s("SHIPPINGADDRESS_CODE");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_COUNTRY] = jr_s("SHIPPINGADDRESS_COUNTRY");
-        jsv_JcShippingAddressData[X_JcShippingAddressData_f_TAX] = jr_s("SHIPPINGADDRESS_TAX");
+        jcb_JcShippingAddressData();
+        if jxp {
+            jcf_JcShippingAddressData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

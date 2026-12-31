@@ -7,6 +7,7 @@ jsv_JcJTreeInterface: [1] JV;
 jsd_JcJTreeInterface :: () {
 }
 jci_JcJTreeInterface: bool;
+jcf_JcJTreeInterface: bool;
 jdc_JcJTreeInterface: *JDesc;
 jdesc_JcJTreeInterface :: () -> *JDesc {
     if jdc_JcJTreeInterface return jdc_JcJTreeInterface;
@@ -33,9 +34,22 @@ jdisp_JcJTreeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcJTreeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcJTreeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcJTreeInterface {
+        jr_init_failed(jdesc_JcJTreeInterface());
+        return JNULL;
+    }
     if !jci_JcJTreeInterface {
         jci_JcJTreeInterface = true;
+        jcb_JcJTreeInterface();
+        if jxp {
+            jcf_JcJTreeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

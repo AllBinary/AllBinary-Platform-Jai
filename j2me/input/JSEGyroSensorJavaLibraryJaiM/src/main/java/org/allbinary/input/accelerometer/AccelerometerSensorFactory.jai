@@ -8,6 +8,7 @@ jsd_JcAccelerometerSensorFactory :: () {
     jsv_JcAccelerometerSensorFactory[0] = JNULL;
 }
 jci_JcAccelerometerSensorFactory: bool;
+jcf_JcAccelerometerSensorFactory: bool;
 jdc_JcAccelerometerSensorFactory: *JDesc;
 jdesc_JcAccelerometerSensorFactory :: () -> *JDesc {
     if jdc_JcAccelerometerSensorFactory return jdc_JcAccelerometerSensorFactory;
@@ -35,9 +36,22 @@ jdisp_JcAccelerometerSensorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAccelerometerSensorFactory :: () -> JV {
+    return JNULL;
+}
 s_JcAccelerometerSensorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAccelerometerSensorFactory {
+        jr_init_failed(jdesc_JcAccelerometerSensorFactory());
+        return JNULL;
+    }
     if !jci_JcAccelerometerSensorFactory {
         jci_JcAccelerometerSensorFactory = true;
+        jcb_JcAccelerometerSensorFactory();
+        if jxp {
+            jcf_JcAccelerometerSensorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

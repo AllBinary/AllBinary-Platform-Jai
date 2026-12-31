@@ -6,6 +6,7 @@ jsv_JcInputMappingEventListenerInterface: [1] JV;
 jsd_JcInputMappingEventListenerInterface :: () {
 }
 jci_JcInputMappingEventListenerInterface: bool;
+jcf_JcInputMappingEventListenerInterface: bool;
 jdc_JcInputMappingEventListenerInterface: *JDesc;
 jdesc_JcInputMappingEventListenerInterface :: () -> *JDesc {
     if jdc_JcInputMappingEventListenerInterface return jdc_JcInputMappingEventListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcInputMappingEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputMappingEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcInputMappingEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputMappingEventListenerInterface {
+        jr_init_failed(jdesc_JcInputMappingEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcInputMappingEventListenerInterface {
         jci_JcInputMappingEventListenerInterface = true;
+        jcb_JcInputMappingEventListenerInterface();
+        if jxp {
+            jcf_JcInputMappingEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

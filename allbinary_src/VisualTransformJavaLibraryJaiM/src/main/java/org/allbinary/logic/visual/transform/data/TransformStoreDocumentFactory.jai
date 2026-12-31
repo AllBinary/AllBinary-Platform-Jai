@@ -6,6 +6,7 @@ jsv_JcTransformStoreDocumentFactory: [1] JV;
 jsd_JcTransformStoreDocumentFactory :: () {
 }
 jci_JcTransformStoreDocumentFactory: bool;
+jcf_JcTransformStoreDocumentFactory: bool;
 jdc_JcTransformStoreDocumentFactory: *JDesc;
 jdesc_JcTransformStoreDocumentFactory :: () -> *JDesc {
     if jdc_JcTransformStoreDocumentFactory return jdc_JcTransformStoreDocumentFactory;
@@ -33,9 +34,22 @@ jdisp_JcTransformStoreDocumentFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformStoreDocumentFactory :: () -> JV {
+    return JNULL;
+}
 s_JcTransformStoreDocumentFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformStoreDocumentFactory {
+        jr_init_failed(jdesc_JcTransformStoreDocumentFactory());
+        return JNULL;
+    }
     if !jci_JcTransformStoreDocumentFactory {
         jci_JcTransformStoreDocumentFactory = true;
+        jcb_JcTransformStoreDocumentFactory();
+        if jxp {
+            jcf_JcTransformStoreDocumentFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

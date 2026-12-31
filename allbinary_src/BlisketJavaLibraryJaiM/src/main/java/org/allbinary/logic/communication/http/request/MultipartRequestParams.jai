@@ -13,6 +13,7 @@ jsv_JcMultipartRequestParams: [1] JV;
 jsd_JcMultipartRequestParams :: () {
 }
 jci_JcMultipartRequestParams: bool;
+jcf_JcMultipartRequestParams: bool;
 jdc_JcMultipartRequestParams: *JDesc;
 jdesc_JcMultipartRequestParams :: () -> *JDesc {
     if jdc_JcMultipartRequestParams return jdc_JcMultipartRequestParams;
@@ -49,12 +50,25 @@ jdisp_JcMultipartRequestParams :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultipartRequestParams_m_jclinit_0 :: () -> JV {
+jcb_JcMultipartRequestParams :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRequestParams_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultipartRequestParams_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipartRequestParams {
+        jr_init_failed(jdesc_JcMultipartRequestParams());
+        return JNULL;
+    }
     if !jci_JcMultipartRequestParams {
         jci_JcMultipartRequestParams = true;
-        jt1 = s_JcRequestParams_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultipartRequestParams();
+        if jxp {
+            jcf_JcMultipartRequestParams = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcAbCrypt: [1] JV;
 jsd_JcAbCrypt :: () {
 }
 jci_JcAbCrypt: bool;
+jcf_JcAbCrypt: bool;
 jdc_JcAbCrypt: *JDesc;
 jdesc_JcAbCrypt :: () -> *JDesc {
     if jdc_JcAbCrypt return jdc_JcAbCrypt;
@@ -39,9 +40,22 @@ jdisp_JcAbCrypt :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbCrypt :: () -> JV {
+    return JNULL;
+}
 s_JcAbCrypt_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbCrypt {
+        jr_init_failed(jdesc_JcAbCrypt());
+        return JNULL;
+    }
     if !jci_JcAbCrypt {
         jci_JcAbCrypt = true;
+        jcb_JcAbCrypt();
+        if jxp {
+            jcf_JcAbCrypt = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

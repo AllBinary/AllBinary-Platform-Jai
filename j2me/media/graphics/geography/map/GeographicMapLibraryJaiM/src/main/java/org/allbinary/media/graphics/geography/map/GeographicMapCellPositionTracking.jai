@@ -15,6 +15,7 @@ jsv_JcGeographicMapCellPositionTracking: [1] JV;
 jsd_JcGeographicMapCellPositionTracking :: () {
 }
 jci_JcGeographicMapCellPositionTracking: bool;
+jcf_JcGeographicMapCellPositionTracking: bool;
 jdc_JcGeographicMapCellPositionTracking: *JDesc;
 jdesc_JcGeographicMapCellPositionTracking :: () -> *JDesc {
     if jdc_JcGeographicMapCellPositionTracking return jdc_JcGeographicMapCellPositionTracking;
@@ -56,9 +57,22 @@ jdisp_JcGeographicMapCellPositionTracking :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGeographicMapCellPositionTracking :: () -> JV {
+    return JNULL;
+}
 s_JcGeographicMapCellPositionTracking_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapCellPositionTracking {
+        jr_init_failed(jdesc_JcGeographicMapCellPositionTracking());
+        return JNULL;
+    }
     if !jci_JcGeographicMapCellPositionTracking {
         jci_JcGeographicMapCellPositionTracking = true;
+        jcb_JcGeographicMapCellPositionTracking();
+        if jxp {
+            jcf_JcGeographicMapCellPositionTracking = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

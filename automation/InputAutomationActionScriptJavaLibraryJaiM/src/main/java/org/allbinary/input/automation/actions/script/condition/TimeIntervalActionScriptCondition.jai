@@ -20,6 +20,7 @@ jsd_JcTimeIntervalActionScriptCondition :: () {
     jsv_JcTimeIntervalActionScriptCondition[0] = JNULL;
 }
 jci_JcTimeIntervalActionScriptCondition: bool;
+jcf_JcTimeIntervalActionScriptCondition: bool;
 jdc_JcTimeIntervalActionScriptCondition: *JDesc;
 jdesc_JcTimeIntervalActionScriptCondition :: () -> *JDesc {
     if jdc_JcTimeIntervalActionScriptCondition return jdc_JcTimeIntervalActionScriptCondition;
@@ -69,13 +70,26 @@ jdisp_JcTimeIntervalActionScriptCondition :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcTimeIntervalActionScriptCondition_m_jclinit_0 :: () -> JV {
+jcb_JcTimeIntervalActionScriptCondition :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcTimeIntervalActionScriptCondition[X_JcTimeIntervalActionScriptCondition_f_NAME] = jr_s("Time Interval");
+    return JNULL;
+}
+s_JcTimeIntervalActionScriptCondition_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeIntervalActionScriptCondition {
+        jr_init_failed(jdesc_JcTimeIntervalActionScriptCondition());
+        return JNULL;
+    }
     if !jci_JcTimeIntervalActionScriptCondition {
         jci_JcTimeIntervalActionScriptCondition = true;
-        jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcTimeIntervalActionScriptCondition[X_JcTimeIntervalActionScriptCondition_f_NAME] = jr_s("Time Interval");
+        jcb_JcTimeIntervalActionScriptCondition();
+        if jxp {
+            jcf_JcTimeIntervalActionScriptCondition = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

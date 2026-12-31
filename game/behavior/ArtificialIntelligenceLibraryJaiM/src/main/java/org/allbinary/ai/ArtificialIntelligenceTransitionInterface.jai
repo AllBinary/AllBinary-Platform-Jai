@@ -6,6 +6,7 @@ jsv_JcArtificialIntelligenceTransitionInterface: [1] JV;
 jsd_JcArtificialIntelligenceTransitionInterface :: () {
 }
 jci_JcArtificialIntelligenceTransitionInterface: bool;
+jcf_JcArtificialIntelligenceTransitionInterface: bool;
 jdc_JcArtificialIntelligenceTransitionInterface: *JDesc;
 jdesc_JcArtificialIntelligenceTransitionInterface :: () -> *JDesc {
     if jdc_JcArtificialIntelligenceTransitionInterface return jdc_JcArtificialIntelligenceTransitionInterface;
@@ -30,9 +31,22 @@ jdisp_JcArtificialIntelligenceTransitionInterface :: (s: s32, jthis: JV, a: [] J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcArtificialIntelligenceTransitionInterface :: () -> JV {
+    return JNULL;
+}
 s_JcArtificialIntelligenceTransitionInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcArtificialIntelligenceTransitionInterface {
+        jr_init_failed(jdesc_JcArtificialIntelligenceTransitionInterface());
+        return JNULL;
+    }
     if !jci_JcArtificialIntelligenceTransitionInterface {
         jci_JcArtificialIntelligenceTransitionInterface = true;
+        jcb_JcArtificialIntelligenceTransitionInterface();
+        if jxp {
+            jcf_JcArtificialIntelligenceTransitionInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

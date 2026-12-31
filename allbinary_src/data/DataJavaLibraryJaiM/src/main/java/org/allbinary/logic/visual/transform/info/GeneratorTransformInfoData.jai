@@ -8,6 +8,7 @@ jsd_JcGeneratorTransformInfoData :: () {
     jsv_JcGeneratorTransformInfoData[0] = JNULL;
 }
 jci_JcGeneratorTransformInfoData: bool;
+jcf_JcGeneratorTransformInfoData: bool;
 jdc_JcGeneratorTransformInfoData: *JDesc;
 jdesc_JcGeneratorTransformInfoData :: () -> *JDesc {
     if jdc_JcGeneratorTransformInfoData return jdc_JcGeneratorTransformInfoData;
@@ -35,10 +36,23 @@ jdisp_JcGeneratorTransformInfoData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGeneratorTransformInfoData :: () -> JV {
+    jsv_JcGeneratorTransformInfoData[X_JcGeneratorTransformInfoData_f_NAME] = jr_s("GENERATOR_TRANSFORM_INFO_NAME");
+    return JNULL;
+}
 s_JcGeneratorTransformInfoData_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeneratorTransformInfoData {
+        jr_init_failed(jdesc_JcGeneratorTransformInfoData());
+        return JNULL;
+    }
     if !jci_JcGeneratorTransformInfoData {
         jci_JcGeneratorTransformInfoData = true;
-        jsv_JcGeneratorTransformInfoData[X_JcGeneratorTransformInfoData_f_NAME] = jr_s("GENERATOR_TRANSFORM_INFO_NAME");
+        jcb_JcGeneratorTransformInfoData();
+        if jxp {
+            jcf_JcGeneratorTransformInfoData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

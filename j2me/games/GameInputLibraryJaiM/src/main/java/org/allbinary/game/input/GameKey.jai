@@ -9,6 +9,7 @@ jsd_JcGameKey :: () {
     jsv_JcGameKey[0] = JNULL;
 }
 jci_JcGameKey: bool;
+jcf_JcGameKey: bool;
 jdc_JcGameKey: *JDesc;
 jdesc_JcGameKey :: () -> *JDesc {
     if jdc_JcGameKey return jdc_JcGameKey;
@@ -35,21 +36,34 @@ jdisp_JcGameKey :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameKey_m_jclinit_0 :: () -> JV {
+jcb_JcGameKey :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcInput_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt2 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt3 = jr_getf(jt2, Q_f__NULL__STRING);
+    if jxp return JNULL;
+    jt4 = s_JcGameKey_m_jnew_2(jt1, jt3);
+    if jxp return JNULL;
+    jsv_JcGameKey[X_JcGameKey_f_NULL__GAME__KEY] = jt4;
+    return JNULL;
+}
+s_JcGameKey_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameKey {
+        jr_init_failed(jdesc_JcGameKey());
+        return JNULL;
+    }
     if !jci_JcGameKey {
         jci_JcGameKey = true;
-        jt1 = s_JcInput_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt2 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt3 = jr_getf(jt2, Q_f__NULL__STRING);
-        if jxp return JNULL;
-        jt4 = s_JcGameKey_m_jnew_2(jt1, jt3);
-        if jxp return JNULL;
-        jsv_JcGameKey[X_JcGameKey_f_NULL__GAME__KEY] = jt4;
+        jcb_JcGameKey();
+        if jxp {
+            jcf_JcGameKey = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

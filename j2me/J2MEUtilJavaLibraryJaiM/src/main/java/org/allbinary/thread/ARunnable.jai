@@ -7,6 +7,7 @@ jsv_JcARunnable: [1] JV;
 jsd_JcARunnable :: () {
 }
 jci_JcARunnable: bool;
+jcf_JcARunnable: bool;
 jdc_JcARunnable: *JDesc;
 jdesc_JcARunnable :: () -> *JDesc {
     if jdc_JcARunnable return jdc_JcARunnable;
@@ -37,9 +38,22 @@ jdisp_JcARunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcARunnable :: () -> JV {
+    return JNULL;
+}
 s_JcARunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcARunnable {
+        jr_init_failed(jdesc_JcARunnable());
+        return JNULL;
+    }
     if !jci_JcARunnable {
         jci_JcARunnable = true;
+        jcb_JcARunnable();
+        if jxp {
+            jcf_JcARunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

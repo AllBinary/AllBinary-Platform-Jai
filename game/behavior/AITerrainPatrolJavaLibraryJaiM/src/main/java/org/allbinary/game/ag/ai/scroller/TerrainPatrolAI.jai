@@ -11,6 +11,7 @@ jsv_JcTerrainPatrolAI: [1] JV;
 jsd_JcTerrainPatrolAI :: () {
 }
 jci_JcTerrainPatrolAI: bool;
+jcf_JcTerrainPatrolAI: bool;
 jdc_JcTerrainPatrolAI: *JDesc;
 jdesc_JcTerrainPatrolAI :: () -> *JDesc {
     if jdc_JcTerrainPatrolAI return jdc_JcTerrainPatrolAI;
@@ -42,12 +43,25 @@ jdisp_JcTerrainPatrolAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTerrainPatrolAI_m_jclinit_0 :: () -> JV {
+jcb_JcTerrainPatrolAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPacePatrolAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTerrainPatrolAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcTerrainPatrolAI {
+        jr_init_failed(jdesc_JcTerrainPatrolAI());
+        return JNULL;
+    }
     if !jci_JcTerrainPatrolAI {
         jci_JcTerrainPatrolAI = true;
-        jt1 = s_JcPacePatrolAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTerrainPatrolAI();
+        if jxp {
+            jcf_JcTerrainPatrolAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

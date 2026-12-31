@@ -10,6 +10,7 @@ jsd_JcFileUnamedUtil :: () {
     jsv_JcFileUnamedUtil[0] = JNULL;
 }
 jci_JcFileUnamedUtil: bool;
+jcf_JcFileUnamedUtil: bool;
 jdc_JcFileUnamedUtil: *JDesc;
 jdesc_JcFileUnamedUtil :: () -> *JDesc {
     if jdc_JcFileUnamedUtil return jdc_JcFileUnamedUtil;
@@ -40,13 +41,26 @@ jdisp_JcFileUnamedUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileUnamedUtil_m_jclinit_0 :: () -> JV {
+jcb_JcFileUnamedUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileUnamedUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileUnamedUtil[X_JcFileUnamedUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFileUnamedUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileUnamedUtil {
+        jr_init_failed(jdesc_JcFileUnamedUtil());
+        return JNULL;
+    }
     if !jci_JcFileUnamedUtil {
         jci_JcFileUnamedUtil = true;
-        jt1 = s_JcFileUnamedUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFileUnamedUtil[X_JcFileUnamedUtil_f_instance] = jt1;
+        jcb_JcFileUnamedUtil();
+        if jxp {
+            jcf_JcFileUnamedUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

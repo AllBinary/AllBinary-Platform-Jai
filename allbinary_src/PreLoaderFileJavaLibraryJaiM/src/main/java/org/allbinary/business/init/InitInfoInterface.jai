@@ -15,6 +15,7 @@ jsv_JcInitInfoInterface: [1] JV;
 jsd_JcInitInfoInterface :: () {
 }
 jci_JcInitInfoInterface: bool;
+jcf_JcInitInfoInterface: bool;
 jdc_JcInitInfoInterface: *JDesc;
 jdesc_JcInitInfoInterface :: () -> *JDesc {
     if jdc_JcInitInfoInterface return jdc_JcInitInfoInterface;
@@ -57,9 +58,22 @@ jdisp_JcInitInfoInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInitInfoInterface :: () -> JV {
+    return JNULL;
+}
 s_JcInitInfoInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitInfoInterface {
+        jr_init_failed(jdesc_JcInitInfoInterface());
+        return JNULL;
+    }
     if !jci_JcInitInfoInterface {
         jci_JcInitInfoInterface = true;
+        jcb_JcInitInfoInterface();
+        if jxp {
+            jcf_JcInitInfoInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

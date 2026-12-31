@@ -44,6 +44,7 @@ jsd_JcInitializerDatabase :: () {
     jsv_JcInitializerDatabase[3] = jI(0);
 }
 jci_JcInitializerDatabase: bool;
+jcf_JcInitializerDatabase: bool;
 jdc_JcInitializerDatabase: *JDesc;
 jdesc_JcInitializerDatabase :: () -> *JDesc {
     if jdc_JcInitializerDatabase return jdc_JcInitializerDatabase;
@@ -120,13 +121,26 @@ jdisp_JcInitializerDatabase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInitializerDatabase :: () -> JV {
+    jsv_JcInitializerDatabase[X_JcInitializerDatabase_f_MAXDB] = jI(30);
+    jsv_JcInitializerDatabase[X_JcInitializerDatabase_f_MAX] = jI(16);
+    jsv_JcInitializerDatabase[X_JcInitializerDatabase_f_MIN] = jI(4);
+    jsv_JcInitializerDatabase[X_JcInitializerDatabase_f_MINPASSWORD] = jI(0);
+    return JNULL;
+}
 s_JcInitializerDatabase_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitializerDatabase {
+        jr_init_failed(jdesc_JcInitializerDatabase());
+        return JNULL;
+    }
     if !jci_JcInitializerDatabase {
         jci_JcInitializerDatabase = true;
-        jsv_JcInitializerDatabase[X_JcInitializerDatabase_f_MAXDB] = jI(30);
-        jsv_JcInitializerDatabase[X_JcInitializerDatabase_f_MAX] = jI(16);
-        jsv_JcInitializerDatabase[X_JcInitializerDatabase_f_MIN] = jI(4);
-        jsv_JcInitializerDatabase[X_JcInitializerDatabase_f_MINPASSWORD] = jI(0);
+        jcb_JcInitializerDatabase();
+        if jxp {
+            jcf_JcInitializerDatabase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

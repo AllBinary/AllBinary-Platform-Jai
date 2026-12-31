@@ -9,6 +9,7 @@ jsd_JcScaleBaseProcessor :: () {
     jsv_JcScaleBaseProcessor[0] = JNULL;
 }
 jci_JcScaleBaseProcessor: bool;
+jcf_JcScaleBaseProcessor: bool;
 jdc_JcScaleBaseProcessor: *JDesc;
 jdesc_JcScaleBaseProcessor :: () -> *JDesc {
     if jdc_JcScaleBaseProcessor return jdc_JcScaleBaseProcessor;
@@ -38,13 +39,26 @@ jdisp_JcScaleBaseProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScaleBaseProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcScaleBaseProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScaleBaseProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcScaleBaseProcessor[X_JcScaleBaseProcessor_f_instance] = jt1;
+    return JNULL;
+}
+s_JcScaleBaseProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcScaleBaseProcessor {
+        jr_init_failed(jdesc_JcScaleBaseProcessor());
+        return JNULL;
+    }
     if !jci_JcScaleBaseProcessor {
         jci_JcScaleBaseProcessor = true;
-        jt1 = s_JcScaleBaseProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcScaleBaseProcessor[X_JcScaleBaseProcessor_f_instance] = jt1;
+        jcb_JcScaleBaseProcessor();
+        if jxp {
+            jcf_JcScaleBaseProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

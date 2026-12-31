@@ -8,6 +8,7 @@ jsv_JcWizardWebStoreAdminUserFactory: [1] JV;
 jsd_JcWizardWebStoreAdminUserFactory :: () {
 }
 jci_JcWizardWebStoreAdminUserFactory: bool;
+jcf_JcWizardWebStoreAdminUserFactory: bool;
 jdc_JcWizardWebStoreAdminUserFactory: *JDesc;
 jdesc_JcWizardWebStoreAdminUserFactory :: () -> *JDesc {
     if jdc_JcWizardWebStoreAdminUserFactory return jdc_JcWizardWebStoreAdminUserFactory;
@@ -40,9 +41,22 @@ jdisp_JcWizardWebStoreAdminUserFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWizardWebStoreAdminUserFactory :: () -> JV {
+    return JNULL;
+}
 s_JcWizardWebStoreAdminUserFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcWizardWebStoreAdminUserFactory {
+        jr_init_failed(jdesc_JcWizardWebStoreAdminUserFactory());
+        return JNULL;
+    }
     if !jci_JcWizardWebStoreAdminUserFactory {
         jci_JcWizardWebStoreAdminUserFactory = true;
+        jcb_JcWizardWebStoreAdminUserFactory();
+        if jxp {
+            jcf_JcWizardWebStoreAdminUserFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

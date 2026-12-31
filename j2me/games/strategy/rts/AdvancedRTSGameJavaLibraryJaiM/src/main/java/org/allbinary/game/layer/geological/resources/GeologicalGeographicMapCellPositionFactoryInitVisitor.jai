@@ -7,6 +7,7 @@ jsv_JcGeologicalGeographicMapCellPositionFactoryInitVisitor: [1] JV;
 jsd_JcGeologicalGeographicMapCellPositionFactoryInitVisitor :: () {
 }
 jci_JcGeologicalGeographicMapCellPositionFactoryInitVisitor: bool;
+jcf_JcGeologicalGeographicMapCellPositionFactoryInitVisitor: bool;
 jdc_JcGeologicalGeographicMapCellPositionFactoryInitVisitor: *JDesc;
 jdesc_JcGeologicalGeographicMapCellPositionFactoryInitVisitor :: () -> *JDesc {
     if jdc_JcGeologicalGeographicMapCellPositionFactoryInitVisitor return jdc_JcGeologicalGeographicMapCellPositionFactoryInitVisitor;
@@ -37,9 +38,22 @@ jdisp_JcGeologicalGeographicMapCellPositionFactoryInitVisitor :: (s: s32, jthis:
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGeologicalGeographicMapCellPositionFactoryInitVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcGeologicalGeographicMapCellPositionFactoryInitVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeologicalGeographicMapCellPositionFactoryInitVisitor {
+        jr_init_failed(jdesc_JcGeologicalGeographicMapCellPositionFactoryInitVisitor());
+        return JNULL;
+    }
     if !jci_JcGeologicalGeographicMapCellPositionFactoryInitVisitor {
         jci_JcGeologicalGeographicMapCellPositionFactoryInitVisitor = true;
+        jcb_JcGeologicalGeographicMapCellPositionFactoryInitVisitor();
+        if jxp {
+            jcf_JcGeologicalGeographicMapCellPositionFactoryInitVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

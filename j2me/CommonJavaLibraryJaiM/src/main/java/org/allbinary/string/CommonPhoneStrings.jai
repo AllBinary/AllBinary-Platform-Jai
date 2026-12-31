@@ -25,6 +25,7 @@ jsd_JcCommonPhoneStrings :: () {
     jsv_JcCommonPhoneStrings[0] = JNULL;
 }
 jci_JcCommonPhoneStrings: bool;
+jcf_JcCommonPhoneStrings: bool;
 jdc_JcCommonPhoneStrings: *JDesc;
 jdesc_JcCommonPhoneStrings :: () -> *JDesc {
     if jdc_JcCommonPhoneStrings return jdc_JcCommonPhoneStrings;
@@ -69,13 +70,26 @@ jdisp_JcCommonPhoneStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommonPhoneStrings_m_jclinit_0 :: () -> JV {
+jcb_JcCommonPhoneStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommonPhoneStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCommonPhoneStrings[X_JcCommonPhoneStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCommonPhoneStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommonPhoneStrings {
+        jr_init_failed(jdesc_JcCommonPhoneStrings());
+        return JNULL;
+    }
     if !jci_JcCommonPhoneStrings {
         jci_JcCommonPhoneStrings = true;
-        jt1 = s_JcCommonPhoneStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCommonPhoneStrings[X_JcCommonPhoneStrings_f_instance] = jt1;
+        jcb_JcCommonPhoneStrings();
+        if jxp {
+            jcf_JcCommonPhoneStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

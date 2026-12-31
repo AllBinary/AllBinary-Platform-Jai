@@ -16,6 +16,7 @@ jsd_JcNullWriter :: () {
     jsv_JcNullWriter[0] = JNULL;
 }
 jci_JcNullWriter: bool;
+jcf_JcNullWriter: bool;
 jdc_JcNullWriter: *JDesc;
 jdesc_JcNullWriter :: () -> *JDesc {
     if jdc_JcNullWriter return jdc_JcNullWriter;
@@ -59,15 +60,28 @@ jdisp_JcNullWriter :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullWriter_m_jclinit_0 :: () -> JV {
+jcb_JcNullWriter :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWriter_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullWriter_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullWriter[X_JcNullWriter_f_NULL__WRITER] = jt1;
+    return JNULL;
+}
+s_JcNullWriter_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullWriter {
+        jr_init_failed(jdesc_JcNullWriter());
+        return JNULL;
+    }
     if !jci_JcNullWriter {
         jci_JcNullWriter = true;
-        jt1 = s_JcWriter_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullWriter_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullWriter[X_JcNullWriter_f_NULL__WRITER] = jt1;
+        jcb_JcNullWriter();
+        if jxp {
+            jcf_JcNullWriter = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

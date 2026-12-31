@@ -6,6 +6,7 @@ jsv_JcProceduralAnimationInterfaceFactoryInterface: [1] JV;
 jsd_JcProceduralAnimationInterfaceFactoryInterface :: () {
 }
 jci_JcProceduralAnimationInterfaceFactoryInterface: bool;
+jcf_JcProceduralAnimationInterfaceFactoryInterface: bool;
 jdc_JcProceduralAnimationInterfaceFactoryInterface: *JDesc;
 jdesc_JcProceduralAnimationInterfaceFactoryInterface :: () -> *JDesc {
     if jdc_JcProceduralAnimationInterfaceFactoryInterface return jdc_JcProceduralAnimationInterfaceFactoryInterface;
@@ -31,9 +32,22 @@ jdisp_JcProceduralAnimationInterfaceFactoryInterface :: (s: s32, jthis: JV, a: [
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcProceduralAnimationInterfaceFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcProceduralAnimationInterfaceFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcProceduralAnimationInterfaceFactoryInterface {
+        jr_init_failed(jdesc_JcProceduralAnimationInterfaceFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcProceduralAnimationInterfaceFactoryInterface {
         jci_JcProceduralAnimationInterfaceFactoryInterface = true;
+        jcb_JcProceduralAnimationInterfaceFactoryInterface();
+        if jxp {
+            jcf_JcProceduralAnimationInterfaceFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

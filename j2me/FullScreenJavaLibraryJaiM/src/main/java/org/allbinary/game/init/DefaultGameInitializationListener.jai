@@ -11,6 +11,7 @@ jsv_JcDefaultGameInitializationListener: [1] JV;
 jsd_JcDefaultGameInitializationListener :: () {
 }
 jci_JcDefaultGameInitializationListener: bool;
+jcf_JcDefaultGameInitializationListener: bool;
 jdc_JcDefaultGameInitializationListener: *JDesc;
 jdesc_JcDefaultGameInitializationListener :: () -> *JDesc {
     if jdc_JcDefaultGameInitializationListener return jdc_JcDefaultGameInitializationListener;
@@ -46,9 +47,22 @@ jdisp_JcDefaultGameInitializationListener :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDefaultGameInitializationListener :: () -> JV {
+    return JNULL;
+}
 s_JcDefaultGameInitializationListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcDefaultGameInitializationListener {
+        jr_init_failed(jdesc_JcDefaultGameInitializationListener());
+        return JNULL;
+    }
     if !jci_JcDefaultGameInitializationListener {
         jci_JcDefaultGameInitializationListener = true;
+        jcb_JcDefaultGameInitializationListener();
+        if jxp {
+            jcf_JcDefaultGameInitializationListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

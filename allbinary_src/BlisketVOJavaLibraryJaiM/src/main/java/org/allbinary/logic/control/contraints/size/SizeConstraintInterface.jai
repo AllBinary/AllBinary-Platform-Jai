@@ -5,6 +5,7 @@ jsv_JcSizeConstraintInterface: [1] JV;
 jsd_JcSizeConstraintInterface :: () {
 }
 jci_JcSizeConstraintInterface: bool;
+jcf_JcSizeConstraintInterface: bool;
 jdc_JcSizeConstraintInterface: *JDesc;
 jdesc_JcSizeConstraintInterface :: () -> *JDesc {
     if jdc_JcSizeConstraintInterface return jdc_JcSizeConstraintInterface;
@@ -24,9 +25,22 @@ jhas_JcSizeConstraintInterface :: (s: s32) -> bool {
 jdisp_JcSizeConstraintInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcSizeConstraintInterface :: () -> JV {
+    return JNULL;
+}
 s_JcSizeConstraintInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcSizeConstraintInterface {
+        jr_init_failed(jdesc_JcSizeConstraintInterface());
+        return JNULL;
+    }
     if !jci_JcSizeConstraintInterface {
         jci_JcSizeConstraintInterface = true;
+        jcb_JcSizeConstraintInterface();
+        if jxp {
+            jcf_JcSizeConstraintInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -98,6 +98,7 @@ jsd_JcUnitLayer :: () {
     jsv_JcUnitLayer[2] = JNULL;
 }
 jci_JcUnitLayer: bool;
+jcf_JcUnitLayer: bool;
 jdc_JcUnitLayer: *JDesc;
 jdesc_JcUnitLayer :: () -> *JDesc {
     if jdc_JcUnitLayer return jdc_JcUnitLayer;
@@ -266,17 +267,30 @@ jdisp_JcUnitLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUnitLayer_m_jclinit_0 :: () -> JV {
+jcb_JcUnitLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAdvancedRTSGameLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcBasicArrayListS_m_jnew_1(jI(4));
+    if jxp return JNULL;
+    jsv_JcUnitLayer[X_JcUnitLayer_f_partialPositionList] = jt1;
+    jsv_JcUnitLayer[X_JcUnitLayer_f_SENSOR__RANGE__MULTIPLIER] = jI(6);
+    jsv_JcUnitLayer[X_JcUnitLayer_f_MOVE] = jr_s("Moving");
+    return JNULL;
+}
+s_JcUnitLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnitLayer {
+        jr_init_failed(jdesc_JcUnitLayer());
+        return JNULL;
+    }
     if !jci_JcUnitLayer {
         jci_JcUnitLayer = true;
-        jt1 = s_JcAdvancedRTSGameLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBasicArrayListS_m_jnew_1(jI(4));
-        if jxp return JNULL;
-        jsv_JcUnitLayer[X_JcUnitLayer_f_partialPositionList] = jt1;
-        jsv_JcUnitLayer[X_JcUnitLayer_f_SENSOR__RANGE__MULTIPLIER] = jI(6);
-        jsv_JcUnitLayer[X_JcUnitLayer_f_MOVE] = jr_s("Moving");
+        jcb_JcUnitLayer();
+        if jxp {
+            jcf_JcUnitLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

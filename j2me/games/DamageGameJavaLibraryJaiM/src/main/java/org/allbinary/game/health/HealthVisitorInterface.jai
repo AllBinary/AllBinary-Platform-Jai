@@ -6,6 +6,7 @@ jsv_JcHealthVisitorInterface: [1] JV;
 jsd_JcHealthVisitorInterface :: () {
 }
 jci_JcHealthVisitorInterface: bool;
+jcf_JcHealthVisitorInterface: bool;
 jdc_JcHealthVisitorInterface: *JDesc;
 jdesc_JcHealthVisitorInterface :: () -> *JDesc {
     if jdc_JcHealthVisitorInterface return jdc_JcHealthVisitorInterface;
@@ -30,9 +31,22 @@ jdisp_JcHealthVisitorInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHealthVisitorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcHealthVisitorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealthVisitorInterface {
+        jr_init_failed(jdesc_JcHealthVisitorInterface());
+        return JNULL;
+    }
     if !jci_JcHealthVisitorInterface {
         jci_JcHealthVisitorInterface = true;
+        jcb_JcHealthVisitorInterface();
+        if jxp {
+            jcf_JcHealthVisitorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

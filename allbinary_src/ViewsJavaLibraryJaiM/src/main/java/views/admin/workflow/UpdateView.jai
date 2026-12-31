@@ -12,6 +12,7 @@ jsv_JcUpdateView: [1] JV;
 jsd_JcUpdateView :: () {
 }
 jci_JcUpdateView: bool;
+jcf_JcUpdateView: bool;
 jdc_JcUpdateView: *JDesc;
 jdesc_JcUpdateView :: () -> *JDesc {
     if jdc_JcUpdateView return jdc_JcUpdateView;
@@ -48,12 +49,25 @@ jdisp_JcUpdateView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpdateView_m_jclinit_0 :: () -> JV {
+jcb_JcUpdateView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWorkFlowView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUpdateView_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateView {
+        jr_init_failed(jdesc_JcUpdateView());
+        return JNULL;
+    }
     if !jci_JcUpdateView {
         jci_JcUpdateView = true;
-        jt1 = s_JcWorkFlowView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUpdateView();
+        if jxp {
+            jcf_JcUpdateView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

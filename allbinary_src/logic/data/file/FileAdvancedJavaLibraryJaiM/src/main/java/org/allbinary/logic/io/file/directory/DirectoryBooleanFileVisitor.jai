@@ -9,6 +9,7 @@ jsv_JcDirectoryBooleanFileVisitor: [1] JV;
 jsd_JcDirectoryBooleanFileVisitor :: () {
 }
 jci_JcDirectoryBooleanFileVisitor: bool;
+jcf_JcDirectoryBooleanFileVisitor: bool;
 jdc_JcDirectoryBooleanFileVisitor: *JDesc;
 jdesc_JcDirectoryBooleanFileVisitor :: () -> *JDesc {
     if jdc_JcDirectoryBooleanFileVisitor return jdc_JcDirectoryBooleanFileVisitor;
@@ -43,9 +44,22 @@ jdisp_JcDirectoryBooleanFileVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDirectoryBooleanFileVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcDirectoryBooleanFileVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcDirectoryBooleanFileVisitor {
+        jr_init_failed(jdesc_JcDirectoryBooleanFileVisitor());
+        return JNULL;
+    }
     if !jci_JcDirectoryBooleanFileVisitor {
         jci_JcDirectoryBooleanFileVisitor = true;
+        jcb_JcDirectoryBooleanFileVisitor();
+        if jxp {
+            jcf_JcDirectoryBooleanFileVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

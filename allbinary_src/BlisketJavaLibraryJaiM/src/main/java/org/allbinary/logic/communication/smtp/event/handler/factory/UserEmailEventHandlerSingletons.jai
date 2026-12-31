@@ -12,6 +12,7 @@ jsd_JcUserEmailEventHandlerSingletons :: () {
     jsv_JcUserEmailEventHandlerSingletons[0] = JNULL;
 }
 jci_JcUserEmailEventHandlerSingletons: bool;
+jcf_JcUserEmailEventHandlerSingletons: bool;
 jdc_JcUserEmailEventHandlerSingletons: *JDesc;
 jdesc_JcUserEmailEventHandlerSingletons :: () -> *JDesc {
     if jdc_JcUserEmailEventHandlerSingletons return jdc_JcUserEmailEventHandlerSingletons;
@@ -44,13 +45,26 @@ jdisp_JcUserEmailEventHandlerSingletons :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUserEmailEventHandlerSingletons_m_jclinit_0 :: () -> JV {
+jcb_JcUserEmailEventHandlerSingletons :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUserEmailEventHandlerSingletons_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUserEmailEventHandlerSingletons[X_JcUserEmailEventHandlerSingletons_f_instance] = jt1;
+    return JNULL;
+}
+s_JcUserEmailEventHandlerSingletons_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserEmailEventHandlerSingletons {
+        jr_init_failed(jdesc_JcUserEmailEventHandlerSingletons());
+        return JNULL;
+    }
     if !jci_JcUserEmailEventHandlerSingletons {
         jci_JcUserEmailEventHandlerSingletons = true;
-        jt1 = s_JcUserEmailEventHandlerSingletons_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcUserEmailEventHandlerSingletons[X_JcUserEmailEventHandlerSingletons_f_instance] = jt1;
+        jcb_JcUserEmailEventHandlerSingletons();
+        if jxp {
+            jcf_JcUserEmailEventHandlerSingletons = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcHtmlButton: [1] JV;
 jsd_JcHtmlButton :: () {
 }
 jci_JcHtmlButton: bool;
+jcf_JcHtmlButton: bool;
 jdc_JcHtmlButton: *JDesc;
 jdesc_JcHtmlButton :: () -> *JDesc {
     if jdc_JcHtmlButton return jdc_JcHtmlButton;
@@ -33,9 +34,22 @@ jdisp_JcHtmlButton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHtmlButton :: () -> JV {
+    return JNULL;
+}
 s_JcHtmlButton_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlButton {
+        jr_init_failed(jdesc_JcHtmlButton());
+        return JNULL;
+    }
     if !jci_JcHtmlButton {
         jci_JcHtmlButton = true;
+        jcb_JcHtmlButton();
+        if jxp {
+            jcf_JcHtmlButton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

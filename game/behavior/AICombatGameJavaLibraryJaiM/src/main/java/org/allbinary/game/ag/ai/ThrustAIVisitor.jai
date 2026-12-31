@@ -9,6 +9,7 @@ jsv_JcThrustAIVisitor: [1] JV;
 jsd_JcThrustAIVisitor :: () {
 }
 jci_JcThrustAIVisitor: bool;
+jcf_JcThrustAIVisitor: bool;
 jdc_JcThrustAIVisitor: *JDesc;
 jdesc_JcThrustAIVisitor :: () -> *JDesc {
     if jdc_JcThrustAIVisitor return jdc_JcThrustAIVisitor;
@@ -40,12 +41,25 @@ jdisp_JcThrustAIVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcThrustAIVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcThrustAIVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcThrustAIVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcThrustAIVisitor {
+        jr_init_failed(jdesc_JcThrustAIVisitor());
+        return JNULL;
+    }
     if !jci_JcThrustAIVisitor {
         jci_JcThrustAIVisitor = true;
-        jt1 = s_JcVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcThrustAIVisitor();
+        if jxp {
+            jcf_JcThrustAIVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

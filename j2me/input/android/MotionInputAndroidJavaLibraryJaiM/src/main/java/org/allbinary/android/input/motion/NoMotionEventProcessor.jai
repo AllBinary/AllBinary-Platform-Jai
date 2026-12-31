@@ -8,6 +8,7 @@ jsd_JcNoMotionEventProcessor :: () {
     jsv_JcNoMotionEventProcessor[0] = JNULL;
 }
 jci_JcNoMotionEventProcessor: bool;
+jcf_JcNoMotionEventProcessor: bool;
 jdc_JcNoMotionEventProcessor: *JDesc;
 jdesc_JcNoMotionEventProcessor :: () -> *JDesc {
     if jdc_JcNoMotionEventProcessor return jdc_JcNoMotionEventProcessor;
@@ -35,15 +36,28 @@ jdisp_JcNoMotionEventProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoMotionEventProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcNoMotionEventProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMotionEventProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcMotionEventProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoMotionEventProcessor[X_JcNoMotionEventProcessor_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcNoMotionEventProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoMotionEventProcessor {
+        jr_init_failed(jdesc_JcNoMotionEventProcessor());
+        return JNULL;
+    }
     if !jci_JcNoMotionEventProcessor {
         jci_JcNoMotionEventProcessor = true;
-        jt1 = s_JcMotionEventProcessor_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcMotionEventProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoMotionEventProcessor[X_JcNoMotionEventProcessor_f_SINGLETON] = jt1;
+        jcb_JcNoMotionEventProcessor();
+        if jxp {
+            jcf_JcNoMotionEventProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

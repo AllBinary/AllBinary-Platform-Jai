@@ -10,6 +10,7 @@ jsd_JcLinuxOperatingSystemFactory :: () {
     jsv_JcLinuxOperatingSystemFactory[0] = JNULL;
 }
 jci_JcLinuxOperatingSystemFactory: bool;
+jcf_JcLinuxOperatingSystemFactory: bool;
 jdc_JcLinuxOperatingSystemFactory: *JDesc;
 jdesc_JcLinuxOperatingSystemFactory :: () -> *JDesc {
     if jdc_JcLinuxOperatingSystemFactory return jdc_JcLinuxOperatingSystemFactory;
@@ -40,13 +41,26 @@ jdisp_JcLinuxOperatingSystemFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLinuxOperatingSystemFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLinuxOperatingSystemFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLinuxOperatingSystemFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLinuxOperatingSystemFactory[X_JcLinuxOperatingSystemFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLinuxOperatingSystemFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLinuxOperatingSystemFactory {
+        jr_init_failed(jdesc_JcLinuxOperatingSystemFactory());
+        return JNULL;
+    }
     if !jci_JcLinuxOperatingSystemFactory {
         jci_JcLinuxOperatingSystemFactory = true;
-        jt1 = s_JcLinuxOperatingSystemFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLinuxOperatingSystemFactory[X_JcLinuxOperatingSystemFactory_f_instance] = jt1;
+        jcb_JcLinuxOperatingSystemFactory();
+        if jxp {
+            jcf_JcLinuxOperatingSystemFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsv_JcTextInterface: [1] JV;
 jsd_JcTextInterface :: () {
 }
 jci_JcTextInterface: bool;
+jcf_JcTextInterface: bool;
 jdc_JcTextInterface: *JDesc;
 jdesc_JcTextInterface :: () -> *JDesc {
     if jdc_JcTextInterface return jdc_JcTextInterface;
@@ -42,9 +43,22 @@ jdisp_JcTextInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTextInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTextInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTextInterface {
+        jr_init_failed(jdesc_JcTextInterface());
+        return JNULL;
+    }
     if !jci_JcTextInterface {
         jci_JcTextInterface = true;
+        jcb_JcTextInterface();
+        if jxp {
+            jcf_JcTextInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

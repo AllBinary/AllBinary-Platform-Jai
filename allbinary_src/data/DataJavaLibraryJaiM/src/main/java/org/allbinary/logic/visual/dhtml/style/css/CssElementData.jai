@@ -9,6 +9,7 @@ jsd_JcCssElementData :: () {
     jsv_JcCssElementData[0] = JNULL;
 }
 jci_JcCssElementData: bool;
+jcf_JcCssElementData: bool;
 jdc_JcCssElementData: *JDesc;
 jdesc_JcCssElementData :: () -> *JDesc {
     if jdc_JcCssElementData return jdc_JcCssElementData;
@@ -37,13 +38,26 @@ jdisp_JcCssElementData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCssElementData_m_jclinit_0 :: () -> JV {
+jcb_JcCssElementData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCssElementData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCssElementData[X_JcCssElementData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCssElementData_m_jclinit_0 :: () -> JV {
+    if jcf_JcCssElementData {
+        jr_init_failed(jdesc_JcCssElementData());
+        return JNULL;
+    }
     if !jci_JcCssElementData {
         jci_JcCssElementData = true;
-        jt1 = s_JcCssElementData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCssElementData[X_JcCssElementData_f_instance] = jt1;
+        jcb_JcCssElementData();
+        if jxp {
+            jcf_JcCssElementData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

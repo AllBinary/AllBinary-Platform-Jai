@@ -8,6 +8,7 @@ jsv_JcAllBinaryLayerFactory: [1] JV;
 jsd_JcAllBinaryLayerFactory :: () {
 }
 jci_JcAllBinaryLayerFactory: bool;
+jcf_JcAllBinaryLayerFactory: bool;
 jdc_JcAllBinaryLayerFactory: *JDesc;
 jdesc_JcAllBinaryLayerFactory :: () -> *JDesc {
     if jdc_JcAllBinaryLayerFactory return jdc_JcAllBinaryLayerFactory;
@@ -36,9 +37,22 @@ jdisp_JcAllBinaryLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryLayerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcAllBinaryLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryLayerFactory {
+        jr_init_failed(jdesc_JcAllBinaryLayerFactory());
+        return JNULL;
+    }
     if !jci_JcAllBinaryLayerFactory {
         jci_JcAllBinaryLayerFactory = true;
+        jcb_JcAllBinaryLayerFactory();
+        if jxp {
+            jcf_JcAllBinaryLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

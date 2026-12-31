@@ -11,6 +11,7 @@ jsd_JcLockedFeatureNotificationUtil :: () {
     jsv_JcLockedFeatureNotificationUtil[0] = JNULL;
 }
 jci_JcLockedFeatureNotificationUtil: bool;
+jcf_JcLockedFeatureNotificationUtil: bool;
 jdc_JcLockedFeatureNotificationUtil: *JDesc;
 jdesc_JcLockedFeatureNotificationUtil :: () -> *JDesc {
     if jdc_JcLockedFeatureNotificationUtil return jdc_JcLockedFeatureNotificationUtil;
@@ -43,13 +44,26 @@ jdisp_JcLockedFeatureNotificationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLockedFeatureNotificationUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLockedFeatureNotificationUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLockedFeatureNotificationUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLockedFeatureNotificationUtil[X_JcLockedFeatureNotificationUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLockedFeatureNotificationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLockedFeatureNotificationUtil {
+        jr_init_failed(jdesc_JcLockedFeatureNotificationUtil());
+        return JNULL;
+    }
     if !jci_JcLockedFeatureNotificationUtil {
         jci_JcLockedFeatureNotificationUtil = true;
-        jt1 = s_JcLockedFeatureNotificationUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLockedFeatureNotificationUtil[X_JcLockedFeatureNotificationUtil_f_instance] = jt1;
+        jcb_JcLockedFeatureNotificationUtil();
+        if jxp {
+            jcf_JcLockedFeatureNotificationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

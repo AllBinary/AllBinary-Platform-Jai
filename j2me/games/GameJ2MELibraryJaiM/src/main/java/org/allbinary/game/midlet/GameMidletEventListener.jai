@@ -6,6 +6,7 @@ jsv_JcGameMidletEventListener: [1] JV;
 jsd_JcGameMidletEventListener :: () {
 }
 jci_JcGameMidletEventListener: bool;
+jcf_JcGameMidletEventListener: bool;
 jdc_JcGameMidletEventListener: *JDesc;
 jdesc_JcGameMidletEventListener :: () -> *JDesc {
     if jdc_JcGameMidletEventListener return jdc_JcGameMidletEventListener;
@@ -31,9 +32,22 @@ jdisp_JcGameMidletEventListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameMidletEventListener :: () -> JV {
+    return JNULL;
+}
 s_JcGameMidletEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameMidletEventListener {
+        jr_init_failed(jdesc_JcGameMidletEventListener());
+        return JNULL;
+    }
     if !jci_JcGameMidletEventListener {
         jci_JcGameMidletEventListener = true;
+        jcb_JcGameMidletEventListener();
+        if jxp {
+            jcf_JcGameMidletEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

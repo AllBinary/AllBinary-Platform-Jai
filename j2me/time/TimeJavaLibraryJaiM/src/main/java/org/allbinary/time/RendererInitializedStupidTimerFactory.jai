@@ -8,6 +8,7 @@ jsd_JcRendererInitializedStupidTimerFactory :: () {
     jsv_JcRendererInitializedStupidTimerFactory[0] = JNULL;
 }
 jci_JcRendererInitializedStupidTimerFactory: bool;
+jcf_JcRendererInitializedStupidTimerFactory: bool;
 jdc_JcRendererInitializedStupidTimerFactory: *JDesc;
 jdesc_JcRendererInitializedStupidTimerFactory :: () -> *JDesc {
     if jdc_JcRendererInitializedStupidTimerFactory return jdc_JcRendererInitializedStupidTimerFactory;
@@ -35,13 +36,26 @@ jdisp_JcRendererInitializedStupidTimerFactory :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
-s_JcRendererInitializedStupidTimerFactory_m_jclinit_0 :: () -> JV {
+jcb_JcRendererInitializedStupidTimerFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStupidTimer_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRendererInitializedStupidTimerFactory[X_JcRendererInitializedStupidTimerFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcRendererInitializedStupidTimerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRendererInitializedStupidTimerFactory {
+        jr_init_failed(jdesc_JcRendererInitializedStupidTimerFactory());
+        return JNULL;
+    }
     if !jci_JcRendererInitializedStupidTimerFactory {
         jci_JcRendererInitializedStupidTimerFactory = true;
-        jt1 = s_JcStupidTimer_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRendererInitializedStupidTimerFactory[X_JcRendererInitializedStupidTimerFactory_f_instance] = jt1;
+        jcb_JcRendererInitializedStupidTimerFactory();
+        if jxp {
+            jcf_JcRendererInitializedStupidTimerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

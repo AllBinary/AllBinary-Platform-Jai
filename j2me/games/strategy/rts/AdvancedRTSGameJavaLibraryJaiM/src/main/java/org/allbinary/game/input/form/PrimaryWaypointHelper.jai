@@ -11,6 +11,7 @@ jsd_JcPrimaryWaypointHelper :: () {
     jsv_JcPrimaryWaypointHelper[0] = JNULL;
 }
 jci_JcPrimaryWaypointHelper: bool;
+jcf_JcPrimaryWaypointHelper: bool;
 jdc_JcPrimaryWaypointHelper: *JDesc;
 jdesc_JcPrimaryWaypointHelper :: () -> *JDesc {
     if jdc_JcPrimaryWaypointHelper return jdc_JcPrimaryWaypointHelper;
@@ -43,13 +44,26 @@ jdisp_JcPrimaryWaypointHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPrimaryWaypointHelper_m_jclinit_0 :: () -> JV {
+jcb_JcPrimaryWaypointHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPrimaryWaypointHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPrimaryWaypointHelper[X_JcPrimaryWaypointHelper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPrimaryWaypointHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcPrimaryWaypointHelper {
+        jr_init_failed(jdesc_JcPrimaryWaypointHelper());
+        return JNULL;
+    }
     if !jci_JcPrimaryWaypointHelper {
         jci_JcPrimaryWaypointHelper = true;
-        jt1 = s_JcPrimaryWaypointHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPrimaryWaypointHelper[X_JcPrimaryWaypointHelper_f_instance] = jt1;
+        jcb_JcPrimaryWaypointHelper();
+        if jxp {
+            jcf_JcPrimaryWaypointHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcSelectionToolFactory: [1] JV;
 jsd_JcSelectionToolFactory :: () {
 }
 jci_JcSelectionToolFactory: bool;
+jcf_JcSelectionToolFactory: bool;
 jdc_JcSelectionToolFactory: *JDesc;
 jdesc_JcSelectionToolFactory :: () -> *JDesc {
     if jdc_JcSelectionToolFactory return jdc_JcSelectionToolFactory;
@@ -37,9 +38,22 @@ jdisp_JcSelectionToolFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSelectionToolFactory :: () -> JV {
+    return JNULL;
+}
 s_JcSelectionToolFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSelectionToolFactory {
+        jr_init_failed(jdesc_JcSelectionToolFactory());
+        return JNULL;
+    }
     if !jci_JcSelectionToolFactory {
         jci_JcSelectionToolFactory = true;
+        jcb_JcSelectionToolFactory();
+        if jxp {
+            jcf_JcSelectionToolFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

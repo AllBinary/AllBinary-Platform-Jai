@@ -10,6 +10,7 @@ jsd_JcCategoryEntityFactory :: () {
     jsv_JcCategoryEntityFactory[0] = JNULL;
 }
 jci_JcCategoryEntityFactory: bool;
+jcf_JcCategoryEntityFactory: bool;
 jdc_JcCategoryEntityFactory: *JDesc;
 jdesc_JcCategoryEntityFactory :: () -> *JDesc {
     if jdc_JcCategoryEntityFactory return jdc_JcCategoryEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcCategoryEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCategoryEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCategoryEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCategoryEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCategoryEntityFactory[X_JcCategoryEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCategoryEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryEntityFactory {
+        jr_init_failed(jdesc_JcCategoryEntityFactory());
+        return JNULL;
+    }
     if !jci_JcCategoryEntityFactory {
         jci_JcCategoryEntityFactory = true;
-        jt1 = s_JcCategoryEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCategoryEntityFactory[X_JcCategoryEntityFactory_f_instance] = jt1;
+        jcb_JcCategoryEntityFactory();
+        if jxp {
+            jcf_JcCategoryEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

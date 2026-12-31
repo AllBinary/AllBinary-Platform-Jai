@@ -14,6 +14,7 @@ jsv_JcKeyValueDrawString: [1] JV;
 jsd_JcKeyValueDrawString :: () {
 }
 jci_JcKeyValueDrawString: bool;
+jcf_JcKeyValueDrawString: bool;
 jdc_JcKeyValueDrawString: *JDesc;
 jdesc_JcKeyValueDrawString :: () -> *JDesc {
     if jdc_JcKeyValueDrawString return jdc_JcKeyValueDrawString;
@@ -50,9 +51,22 @@ jdisp_JcKeyValueDrawString :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcKeyValueDrawString :: () -> JV {
+    return JNULL;
+}
 s_JcKeyValueDrawString_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyValueDrawString {
+        jr_init_failed(jdesc_JcKeyValueDrawString());
+        return JNULL;
+    }
     if !jci_JcKeyValueDrawString {
         jci_JcKeyValueDrawString = true;
+        jcb_JcKeyValueDrawString();
+        if jxp {
+            jcf_JcKeyValueDrawString = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

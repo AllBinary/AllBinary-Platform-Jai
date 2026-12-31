@@ -12,6 +12,7 @@ jsv_JcPickUpShippingModule: [1] JV;
 jsd_JcPickUpShippingModule :: () {
 }
 jci_JcPickUpShippingModule: bool;
+jcf_JcPickUpShippingModule: bool;
 jdc_JcPickUpShippingModule: *JDesc;
 jdesc_JcPickUpShippingModule :: () -> *JDesc {
     if jdc_JcPickUpShippingModule return jdc_JcPickUpShippingModule;
@@ -49,9 +50,22 @@ jdisp_JcPickUpShippingModule :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPickUpShippingModule :: () -> JV {
+    return JNULL;
+}
 s_JcPickUpShippingModule_m_jclinit_0 :: () -> JV {
+    if jcf_JcPickUpShippingModule {
+        jr_init_failed(jdesc_JcPickUpShippingModule());
+        return JNULL;
+    }
     if !jci_JcPickUpShippingModule {
         jci_JcPickUpShippingModule = true;
+        jcb_JcPickUpShippingModule();
+        if jxp {
+            jcf_JcPickUpShippingModule = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

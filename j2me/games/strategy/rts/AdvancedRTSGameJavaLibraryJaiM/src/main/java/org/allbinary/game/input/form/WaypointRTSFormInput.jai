@@ -21,6 +21,7 @@ jsv_JcWaypointRTSFormInput: [1] JV;
 jsd_JcWaypointRTSFormInput :: () {
 }
 jci_JcWaypointRTSFormInput: bool;
+jcf_JcWaypointRTSFormInput: bool;
 jdc_JcWaypointRTSFormInput: *JDesc;
 jdesc_JcWaypointRTSFormInput :: () -> *JDesc {
     if jdc_JcWaypointRTSFormInput return jdc_JcWaypointRTSFormInput;
@@ -66,12 +67,25 @@ jdisp_JcWaypointRTSFormInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypointRTSFormInput_m_jclinit_0 :: () -> JV {
+jcb_JcWaypointRTSFormInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRTSFormInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWaypointRTSFormInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointRTSFormInput {
+        jr_init_failed(jdesc_JcWaypointRTSFormInput());
+        return JNULL;
+    }
     if !jci_JcWaypointRTSFormInput {
         jci_JcWaypointRTSFormInput = true;
-        jt1 = s_JcRTSFormInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWaypointRTSFormInput();
+        if jxp {
+            jcf_JcWaypointRTSFormInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

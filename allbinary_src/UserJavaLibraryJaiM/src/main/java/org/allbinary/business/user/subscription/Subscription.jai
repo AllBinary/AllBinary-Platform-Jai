@@ -7,6 +7,7 @@ jsv_JcSubscription: [1] JV;
 jsd_JcSubscription :: () {
 }
 jci_JcSubscription: bool;
+jcf_JcSubscription: bool;
 jdc_JcSubscription: *JDesc;
 jdesc_JcSubscription :: () -> *JDesc {
     if jdc_JcSubscription return jdc_JcSubscription;
@@ -36,9 +37,22 @@ jdisp_JcSubscription :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSubscription :: () -> JV {
+    return JNULL;
+}
 s_JcSubscription_m_jclinit_0 :: () -> JV {
+    if jcf_JcSubscription {
+        jr_init_failed(jdesc_JcSubscription());
+        return JNULL;
+    }
     if !jci_JcSubscription {
         jci_JcSubscription = true;
+        jcb_JcSubscription();
+        if jxp {
+            jcf_JcSubscription = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

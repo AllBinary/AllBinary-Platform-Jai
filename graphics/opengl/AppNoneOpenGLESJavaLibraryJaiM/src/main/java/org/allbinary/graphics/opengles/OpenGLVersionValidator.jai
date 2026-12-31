@@ -12,6 +12,7 @@ jsd_JcOpenGLVersionValidator :: () {
     jsv_JcOpenGLVersionValidator[0] = JNULL;
 }
 jci_JcOpenGLVersionValidator: bool;
+jcf_JcOpenGLVersionValidator: bool;
 jdc_JcOpenGLVersionValidator: *JDesc;
 jdesc_JcOpenGLVersionValidator :: () -> *JDesc {
     if jdc_JcOpenGLVersionValidator return jdc_JcOpenGLVersionValidator;
@@ -46,13 +47,26 @@ jdisp_JcOpenGLVersionValidator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLVersionValidator_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLVersionValidator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLVersionValidator_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLVersionValidator[X_JcOpenGLVersionValidator_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLVersionValidator_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLVersionValidator {
+        jr_init_failed(jdesc_JcOpenGLVersionValidator());
+        return JNULL;
+    }
     if !jci_JcOpenGLVersionValidator {
         jci_JcOpenGLVersionValidator = true;
-        jt1 = s_JcOpenGLVersionValidator_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLVersionValidator[X_JcOpenGLVersionValidator_f_instance] = jt1;
+        jcb_JcOpenGLVersionValidator();
+        if jxp {
+            jcf_JcOpenGLVersionValidator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

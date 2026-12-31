@@ -28,6 +28,7 @@ jsv_JcItem: [1] JV;
 jsd_JcItem :: () {
 }
 jci_JcItem: bool;
+jcf_JcItem: bool;
 jdc_JcItem: *JDesc;
 jdesc_JcItem :: () -> *JDesc {
     if jdc_JcItem return jdc_JcItem;
@@ -93,12 +94,25 @@ jdisp_JcItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcItem_m_jclinit_0 :: () -> JV {
+jcb_JcItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicItem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcItem {
+        jr_init_failed(jdesc_JcItem());
+        return JNULL;
+    }
     if !jci_JcItem {
         jci_JcItem = true;
-        jt1 = s_JcBasicItem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcItem();
+        if jxp {
+            jcf_JcItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

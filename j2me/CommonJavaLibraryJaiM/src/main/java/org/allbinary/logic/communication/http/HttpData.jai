@@ -12,6 +12,7 @@ jsd_JcHttpData :: () {
     jsv_JcHttpData[0] = JNULL;
 }
 jci_JcHttpData: bool;
+jcf_JcHttpData: bool;
 jdc_JcHttpData: *JDesc;
 jdesc_JcHttpData :: () -> *JDesc {
     if jdc_JcHttpData return jdc_JcHttpData;
@@ -43,13 +44,26 @@ jdisp_JcHttpData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHttpData_m_jclinit_0 :: () -> JV {
+jcb_JcHttpData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHttpData[X_JcHttpData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHttpData_m_jclinit_0 :: () -> JV {
+    if jcf_JcHttpData {
+        jr_init_failed(jdesc_JcHttpData());
+        return JNULL;
+    }
     if !jci_JcHttpData {
         jci_JcHttpData = true;
-        jt1 = s_JcHttpData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHttpData[X_JcHttpData_f_instance] = jt1;
+        jcb_JcHttpData();
+        if jxp {
+            jcf_JcHttpData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

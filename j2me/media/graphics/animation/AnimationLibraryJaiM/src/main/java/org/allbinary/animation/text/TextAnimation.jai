@@ -5,7 +5,9 @@
 //@sel Z_jm__updateMeasurement_1
 //@sel Z_jm__nextFrame_0
 //@sel Z_jm__paintXY_3
+//@sel Z_jm__setAlpha_1
 //@sel Z_jm__paintXYNoUpdate_3
+//@sel Z_jm__drawLines_3
 //@sel Z_jm__setTextWithOnMeasure_2
 //@sel Z_jm__setText_1
 //@sel Z_jm__getTextArray_0
@@ -17,10 +19,14 @@
 //@fld Q_f__fontHeight
 //@fld Q_f__offsetY
 //@fld Q_f__textChangeListener
+//@fld Q_f__hasTextAlpha
 jsv_JcTextAnimation: [1] JV;
+X_JcTextAnimation_f_fontTextureOffset :: 0;
 jsd_JcTextAnimation :: () {
+    jsv_JcTextAnimation[0] = jB(false);
 }
 jci_JcTextAnimation: bool;
+jcf_JcTextAnimation: bool;
 jdc_JcTextAnimation: *JDesc;
 jdesc_JcTextAnimation :: () -> *JDesc {
     if jdc_JcTextAnimation return jdc_JcTextAnimation;
@@ -35,6 +41,7 @@ jdesc_JcTextAnimation :: () -> *JDesc {
     jr_add_slot(d, Q_f__fontHeight, jI(0));
     jr_add_slot(d, Q_f__offsetY, jI(0));
     jr_add_slot(d, Q_f__textChangeListener, JNULL);
+    jr_add_slot(d, Q_f__hasTextAlpha, jB(false));
     jr_link(d);
     return d;
 }
@@ -47,7 +54,9 @@ jhas_JcTextAnimation :: (s: s32) -> bool {
         case Z_jm__updateMeasurement_1; return true;
         case Z_jm__nextFrame_0; return true;
         case Z_jm__paintXY_3; return true;
+        case Z_jm__setAlpha_1; return true;
         case Z_jm__paintXYNoUpdate_3; return true;
+        case Z_jm__drawLines_3; return true;
         case Z_jm__setTextWithOnMeasure_2; return true;
         case Z_jm__setText_1; return true;
         case Z_jm__getTextArray_0; return true;
@@ -61,7 +70,9 @@ jdisp_JcTextAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
         case Z_jm__updateMeasurement_1; return i_JcTextAnimation_m_jm__updateMeasurement_1(jthis, a[0]);
         case Z_jm__nextFrame_0; return i_JcTextAnimation_m_jm__nextFrame_0(jthis);
         case Z_jm__paintXY_3; return i_JcTextAnimation_m_jm__paintXY_3(jthis, a[0], a[1], a[2]);
+        case Z_jm__setAlpha_1; return i_JcTextAnimation_m_jm__setAlpha_1(jthis, a[0]);
         case Z_jm__paintXYNoUpdate_3; return i_JcTextAnimation_m_jm__paintXYNoUpdate_3(jthis, a[0], a[1], a[2]);
+        case Z_jm__drawLines_3; return i_JcTextAnimation_m_jm__drawLines_3(jthis, a[0], a[1], a[2]);
         case Z_jm__setTextWithOnMeasure_2; return i_JcTextAnimation_m_jm__setTextWithOnMeasure_2(jthis, a[0], a[1]);
         case Z_jm__setText_1; return i_JcTextAnimation_m_jm__setText_1(jthis, a[0]);
         case Z_jm__getTextArray_0; return i_JcTextAnimation_m_jm__getTextArray_0(jthis);
@@ -69,13 +80,41 @@ jdisp_JcTextAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTextAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcTextAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcIndexedAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcTextAnimation[X_JcTextAnimation_f_fontTextureOffset] = jB(true);
+    return JNULL;
+}
+s_JcTextAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcTextAnimation {
+        jr_init_failed(jdesc_JcTextAnimation());
+        return JNULL;
+    }
     if !jci_JcTextAnimation {
         jci_JcTextAnimation = true;
-        jt1 = s_JcIndexedAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTextAnimation();
+        if jxp {
+            jcf_JcTextAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
+    return JNULL;
+}
+s_JcTextAnimation_m_jm__isFontTextureOffset_0 :: () -> JV {
+    jt1: JV;
+    s_JcTextAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jsv_JcTextAnimation[X_JcTextAnimation_f_fontTextureOffset];
+    return jt1;
+}
+s_JcTextAnimation_m_jm__setFontTextureOffset_1 :: (a1: JV) -> JV {
+    v_l__fontTextureOffset: JV = a1;
+    s_JcTextAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcTextAnimation[X_JcTextAnimation_f_fontTextureOffset] = v_l__fontTextureOffset;
     return JNULL;
 }
 s_JcTextAnimation_m_jnew_2 :: (a1: JV, a2: JV) -> JV {
@@ -133,6 +172,7 @@ i_JcTextAnimation_m_jm__updateMeasurement_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__font: JV;
     v_l__adjustedFontHeight: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
+    jb1: bool;
     jt1 = jr_send(v_l__graphics, Z_jm__getFont_0, JV.[]);
     if jxp return JNULL;
     v_l__font = jt1;
@@ -151,16 +191,21 @@ i_JcTextAnimation_m_jm__updateMeasurement_1 :: (jthis: JV, a1: JV) -> JV {
     jt5 = jr_conv(jt4, #char "i");
     if jxp return JNULL;
     v_l__adjustedFontHeight = jt5;
-    jt1 = s_JcSWTJOGLProcessor_m_jm__getInstance_0();
-    if jxp return JNULL;
-    jt2 = jr_send(jt1, Z_jm__isJOGL_0, JV.[]);
-    if jxp return JNULL;
-    if jr_tb(jt2) {
-        jt3 = v_l__adjustedFontHeight;
-    } else {
-        jt3 = jI(0);
+    jt1 = jsv_JcTextAnimation[X_JcTextAnimation_f_fontTextureOffset];
+    jb1 = jr_tb(jt1);
+    if jb1 {
+        jt2 = s_JcSWTJOGLProcessor_m_jm__getInstance_0();
+        if jxp return JNULL;
+        jt3 = jr_send(jt2, Z_jm__isJOGL_0, JV.[]);
+        if jxp return JNULL;
+        jb1 = jr_tb(jt3);
     }
-    jr_setf(jthis, Q_f__offsetY, jt3);
+    if jb1 {
+        jt4 = v_l__adjustedFontHeight;
+    } else {
+        jt4 = jI(0);
+    }
+    jr_setf(jthis, Q_f__offsetY, jt4);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__textChangeListener);
     if jxp return JNULL;
@@ -192,7 +237,97 @@ i_JcTextAnimation_m_jm__paintXY_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
     if jxp return JNULL;
     return JNULL;
 }
+i_JcTextAnimation_m_jm__setAlpha_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__alpha: JV = a1;
+    jt1: JV;
+    jt1 = jr_supsend(jthis, jdesc_JcIndexedAnimation(), Z_jm__setAlpha_1, JV.[v_l__alpha]);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__hasTextAlpha, jB(true));
+    if jxp return JNULL;
+    return JNULL;
+}
 i_JcTextAnimation_m_jm__paintXYNoUpdate_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    v_l__graphics: JV = a1;
+    v_l__x: JV = a2;
+    v_l__y: JV = a3;
+    v_l__previousColor: JV;
+    v_l__color: JV;
+    jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jb1, jb2: bool;
+    jfs1: s64;
+    jfr1: JV;
+    jfe1: bool;
+    jfv1: JV;
+    jt1 = jr_getf(jthis, Q_f__hasTextAlpha);
+    if jxp return JNULL;
+    jb2 = !(jr_tb(jt1));
+    if !jb2 {
+        jt2 = jr_getf(jthis, Q_f__alphaP);
+        if jxp return JNULL;
+        jb1 = jr_ge(jt2, jI(255));
+        if jxp return JNULL;
+        jb2 = jb1;
+    }
+    if jb2 {
+        jt1 = jr_getf(jthis, Q_f__basicSetColorUtil);
+        if jxp return JNULL;
+        jt2 = jr_send(jthis, Z_jm__getBasicColorP_0, JV.[]);
+        if jxp return JNULL;
+        jt3 = jr_send(jthis, Z_jm__getColor_0, JV.[]);
+        if jxp return JNULL;
+        jt4 = jr_send(jt1, Z_jm__setBasicColorP3_3, JV.[v_l__graphics, jt2, jt3]);
+        if jxp return JNULL;
+        jt1 = jr_send(jthis, Z_jm__drawLines_3, JV.[v_l__graphics, v_l__x, v_l__y]);
+        if jxp return JNULL;
+    } else {
+        jt1 = jr_getf(jthis, Q_f__alphaP);
+        if jxp return JNULL;
+        jb1 = jr_gt(jt1, jI(0));
+        if jxp return JNULL;
+        if jb1 {
+            jt1 = jr_send(v_l__graphics, Z_jm__getColor_0, JV.[]);
+            if jxp return JNULL;
+            v_l__previousColor = jt1;
+            jfs1 = 0;
+            while jf1 := true {
+                jt1 = jr_getf(jthis, Q_f__alphaP);
+                if jxp break jf1;
+                jt2 = jr_op_shl_i(jt1, jI(24));
+                if jxp break jf1;
+                jt3 = jr_send(jthis, Z_jm__getColor_0, JV.[]);
+                if jxp break jf1;
+                jt4 = jr_conv(jI(16777215), #char "i");
+                if jxp break jf1;
+                jt5 = jr_op_and_i(jt3, jt4);
+                if jxp break jf1;
+                jt6 = jr_op_or_i(jt2, jt5);
+                if jxp break jf1;
+                v_l__color = jt6;
+                jt1 = jr_getf(jthis, Q_f__basicSetColorUtil);
+                if jxp break jf1;
+                jt2 = jr_send(jthis, Z_jm__getBasicColorP_0, JV.[]);
+                if jxp break jf1;
+                jt3 = jr_send(jt1, Z_jm__setBasicColorP3_3, JV.[v_l__graphics, jt2, v_l__color]);
+                if jxp break jf1;
+                jt1 = jr_send(jthis, Z_jm__drawLines_3, JV.[v_l__graphics, v_l__x, v_l__y]);
+                if jxp break jf1;
+                break jf1;
+            }
+            jfe1 = jxp;
+            jfv1 = jxv;
+            jxp = false;
+            jt1 = jr_send(v_l__graphics, Z_jm__setColor_1, JV.[v_l__previousColor]);
+            if jxp return JNULL;
+            if jfe1 {
+                jxp = true;
+                jxv = jfv1;
+                return JNULL;
+            }
+        }
+    }
+    return JNULL;
+}
+i_JcTextAnimation_m_jm__drawLines_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
     v_l__graphics: JV = a1;
     v_l__x: JV = a2;
     v_l__y: JV = a3;
@@ -200,14 +335,6 @@ i_JcTextAnimation_m_jm__paintXYNoUpdate_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV)
     v_l__index: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9: JV;
     jb1: bool;
-    jt1 = jr_getf(jthis, Q_f__basicSetColorUtil);
-    if jxp return JNULL;
-    jt2 = jr_send(jthis, Z_jm__getBasicColorP_0, JV.[]);
-    if jxp return JNULL;
-    jt3 = jr_send(jthis, Z_jm__getColor_0, JV.[]);
-    if jxp return JNULL;
-    jt4 = jr_send(jt1, Z_jm__setBasicColorP3_3, JV.[v_l__graphics, jt2, jt3]);
-    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__textArrayP);
     if jxp return JNULL;
     jt2 = jr_alen(jt1);

@@ -6,6 +6,7 @@ jsv_JcBaseMusicService: [1] JV;
 jsd_JcBaseMusicService :: () {
 }
 jci_JcBaseMusicService: bool;
+jcf_JcBaseMusicService: bool;
 jdc_JcBaseMusicService: *JDesc;
 jdesc_JcBaseMusicService :: () -> *JDesc {
     if jdc_JcBaseMusicService return jdc_JcBaseMusicService;
@@ -33,9 +34,22 @@ jdisp_JcBaseMusicService :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseMusicService :: () -> JV {
+    return JNULL;
+}
 s_JcBaseMusicService_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseMusicService {
+        jr_init_failed(jdesc_JcBaseMusicService());
+        return JNULL;
+    }
     if !jci_JcBaseMusicService {
         jci_JcBaseMusicService = true;
+        jcb_JcBaseMusicService();
+        if jxp {
+            jcf_JcBaseMusicService = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

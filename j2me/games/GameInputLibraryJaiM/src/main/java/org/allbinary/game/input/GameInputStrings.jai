@@ -24,6 +24,7 @@ jsd_JcGameInputStrings :: () {
     jsv_JcGameInputStrings[0] = JNULL;
 }
 jci_JcGameInputStrings: bool;
+jcf_JcGameInputStrings: bool;
 jdc_JcGameInputStrings: *JDesc;
 jdesc_JcGameInputStrings :: () -> *JDesc {
     if jdc_JcGameInputStrings return jdc_JcGameInputStrings;
@@ -67,13 +68,26 @@ jdisp_JcGameInputStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameInputStrings_m_jclinit_0 :: () -> JV {
+jcb_JcGameInputStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameInputStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameInputStrings[X_JcGameInputStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameInputStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInputStrings {
+        jr_init_failed(jdesc_JcGameInputStrings());
+        return JNULL;
+    }
     if !jci_JcGameInputStrings {
         jci_JcGameInputStrings = true;
-        jt1 = s_JcGameInputStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameInputStrings[X_JcGameInputStrings_f_instance] = jt1;
+        jcb_JcGameInputStrings();
+        if jxp {
+            jcf_JcGameInputStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

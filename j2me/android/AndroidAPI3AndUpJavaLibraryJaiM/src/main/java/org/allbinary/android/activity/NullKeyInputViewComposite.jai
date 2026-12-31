@@ -12,6 +12,7 @@ jsd_JcNullKeyInputViewComposite :: () {
     jsv_JcNullKeyInputViewComposite[0] = JNULL;
 }
 jci_JcNullKeyInputViewComposite: bool;
+jcf_JcNullKeyInputViewComposite: bool;
 jdc_JcNullKeyInputViewComposite: *JDesc;
 jdesc_JcNullKeyInputViewComposite :: () -> *JDesc {
     if jdc_JcNullKeyInputViewComposite return jdc_JcNullKeyInputViewComposite;
@@ -48,13 +49,26 @@ jdisp_JcNullKeyInputViewComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullKeyInputViewComposite_m_jclinit_0 :: () -> JV {
+jcb_JcNullKeyInputViewComposite :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullKeyInputViewComposite_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullKeyInputViewComposite[X_JcNullKeyInputViewComposite_f_NULL__KEY__INPUT__VIEW__COMPOSITE] = jt1;
+    return JNULL;
+}
+s_JcNullKeyInputViewComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullKeyInputViewComposite {
+        jr_init_failed(jdesc_JcNullKeyInputViewComposite());
+        return JNULL;
+    }
     if !jci_JcNullKeyInputViewComposite {
         jci_JcNullKeyInputViewComposite = true;
-        jt1 = s_JcNullKeyInputViewComposite_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullKeyInputViewComposite[X_JcNullKeyInputViewComposite_f_NULL__KEY__INPUT__VIEW__COMPOSITE] = jt1;
+        jcb_JcNullKeyInputViewComposite();
+        if jxp {
+            jcf_JcNullKeyInputViewComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

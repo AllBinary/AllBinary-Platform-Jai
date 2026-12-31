@@ -9,6 +9,7 @@ jsd_JcBaseImageLoadingProcessor :: () {
     jsv_JcBaseImageLoadingProcessor[0] = JNULL;
 }
 jci_JcBaseImageLoadingProcessor: bool;
+jcf_JcBaseImageLoadingProcessor: bool;
 jdc_JcBaseImageLoadingProcessor: *JDesc;
 jdesc_JcBaseImageLoadingProcessor :: () -> *JDesc {
     if jdc_JcBaseImageLoadingProcessor return jdc_JcBaseImageLoadingProcessor;
@@ -38,13 +39,26 @@ jdisp_JcBaseImageLoadingProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBaseImageLoadingProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcBaseImageLoadingProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseImageLoadingProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBaseImageLoadingProcessor[X_JcBaseImageLoadingProcessor_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBaseImageLoadingProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseImageLoadingProcessor {
+        jr_init_failed(jdesc_JcBaseImageLoadingProcessor());
+        return JNULL;
+    }
     if !jci_JcBaseImageLoadingProcessor {
         jci_JcBaseImageLoadingProcessor = true;
-        jt1 = s_JcBaseImageLoadingProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBaseImageLoadingProcessor[X_JcBaseImageLoadingProcessor_f_instance] = jt1;
+        jcb_JcBaseImageLoadingProcessor();
+        if jxp {
+            jcf_JcBaseImageLoadingProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

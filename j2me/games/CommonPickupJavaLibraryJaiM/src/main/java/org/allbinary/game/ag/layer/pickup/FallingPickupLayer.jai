@@ -10,6 +10,7 @@ jsd_JcFallingPickupLayer :: () {
     jsv_JcFallingPickupLayer[0] = JNULL;
 }
 jci_JcFallingPickupLayer: bool;
+jcf_JcFallingPickupLayer: bool;
 jdc_JcFallingPickupLayer: *JDesc;
 jdesc_JcFallingPickupLayer :: () -> *JDesc {
     if jdc_JcFallingPickupLayer return jdc_JcFallingPickupLayer;
@@ -39,13 +40,26 @@ jdisp_JcFallingPickupLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFallingPickupLayer_m_jclinit_0 :: () -> JV {
+jcb_JcFallingPickupLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPickupLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcFallingPickupLayer[X_JcFallingPickupLayer_f_NAME] = jr_s("FallingPickupLayer");
+    return JNULL;
+}
+s_JcFallingPickupLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcFallingPickupLayer {
+        jr_init_failed(jdesc_JcFallingPickupLayer());
+        return JNULL;
+    }
     if !jci_JcFallingPickupLayer {
         jci_JcFallingPickupLayer = true;
-        jt1 = s_JcPickupLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcFallingPickupLayer[X_JcFallingPickupLayer_f_NAME] = jr_s("FallingPickupLayer");
+        jcb_JcFallingPickupLayer();
+        if jxp {
+            jcf_JcFallingPickupLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

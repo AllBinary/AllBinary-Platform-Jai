@@ -10,6 +10,7 @@ jsd_JcMediaPlayerUtil :: () {
     jsv_JcMediaPlayerUtil[0] = JNULL;
 }
 jci_JcMediaPlayerUtil: bool;
+jcf_JcMediaPlayerUtil: bool;
 jdc_JcMediaPlayerUtil: *JDesc;
 jdesc_JcMediaPlayerUtil :: () -> *JDesc {
     if jdc_JcMediaPlayerUtil return jdc_JcMediaPlayerUtil;
@@ -40,13 +41,26 @@ jdisp_JcMediaPlayerUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMediaPlayerUtil_m_jclinit_0 :: () -> JV {
+jcb_JcMediaPlayerUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMediaPlayerUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMediaPlayerUtil[X_JcMediaPlayerUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMediaPlayerUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcMediaPlayerUtil {
+        jr_init_failed(jdesc_JcMediaPlayerUtil());
+        return JNULL;
+    }
     if !jci_JcMediaPlayerUtil {
         jci_JcMediaPlayerUtil = true;
-        jt1 = s_JcMediaPlayerUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMediaPlayerUtil[X_JcMediaPlayerUtil_f_instance] = jt1;
+        jcb_JcMediaPlayerUtil();
+        if jxp {
+            jcf_JcMediaPlayerUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

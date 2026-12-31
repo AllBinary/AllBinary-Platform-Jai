@@ -7,6 +7,7 @@ jsv_JcProfileActionScriptNodeInterface: [1] JV;
 jsd_JcProfileActionScriptNodeInterface :: () {
 }
 jci_JcProfileActionScriptNodeInterface: bool;
+jcf_JcProfileActionScriptNodeInterface: bool;
 jdc_JcProfileActionScriptNodeInterface: *JDesc;
 jdesc_JcProfileActionScriptNodeInterface :: () -> *JDesc {
     if jdc_JcProfileActionScriptNodeInterface return jdc_JcProfileActionScriptNodeInterface;
@@ -35,9 +36,22 @@ jdisp_JcProfileActionScriptNodeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcProfileActionScriptNodeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcProfileActionScriptNodeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcProfileActionScriptNodeInterface {
+        jr_init_failed(jdesc_JcProfileActionScriptNodeInterface());
+        return JNULL;
+    }
     if !jci_JcProfileActionScriptNodeInterface {
         jci_JcProfileActionScriptNodeInterface = true;
+        jcb_JcProfileActionScriptNodeInterface();
+        if jxp {
+            jcf_JcProfileActionScriptNodeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcPreGameScrollSelectionTouchButtonsBuilder: [1] JV;
 jsd_JcPreGameScrollSelectionTouchButtonsBuilder :: () {
 }
 jci_JcPreGameScrollSelectionTouchButtonsBuilder: bool;
+jcf_JcPreGameScrollSelectionTouchButtonsBuilder: bool;
 jdc_JcPreGameScrollSelectionTouchButtonsBuilder: *JDesc;
 jdesc_JcPreGameScrollSelectionTouchButtonsBuilder :: () -> *JDesc {
     if jdc_JcPreGameScrollSelectionTouchButtonsBuilder return jdc_JcPreGameScrollSelectionTouchButtonsBuilder;
@@ -38,12 +39,25 @@ jdisp_JcPreGameScrollSelectionTouchButtonsBuilder :: (s: s32, jthis: JV, a: [] J
     }
     return jr_no_method(jthis, s);
 }
-s_JcPreGameScrollSelectionTouchButtonsBuilder_m_jclinit_0 :: () -> JV {
+jcb_JcPreGameScrollSelectionTouchButtonsBuilder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseTouchInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPreGameScrollSelectionTouchButtonsBuilder_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreGameScrollSelectionTouchButtonsBuilder {
+        jr_init_failed(jdesc_JcPreGameScrollSelectionTouchButtonsBuilder());
+        return JNULL;
+    }
     if !jci_JcPreGameScrollSelectionTouchButtonsBuilder {
         jci_JcPreGameScrollSelectionTouchButtonsBuilder = true;
-        jt1 = s_JcBaseTouchInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPreGameScrollSelectionTouchButtonsBuilder();
+        if jxp {
+            jcf_JcPreGameScrollSelectionTouchButtonsBuilder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

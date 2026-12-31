@@ -9,6 +9,7 @@ jsv_JcAllBinaryCustomCustomItem: [1] JV;
 jsd_JcAllBinaryCustomCustomItem :: () {
 }
 jci_JcAllBinaryCustomCustomItem: bool;
+jcf_JcAllBinaryCustomCustomItem: bool;
 jdc_JcAllBinaryCustomCustomItem: *JDesc;
 jdesc_JcAllBinaryCustomCustomItem :: () -> *JDesc {
     if jdc_JcAllBinaryCustomCustomItem return jdc_JcAllBinaryCustomCustomItem;
@@ -38,12 +39,25 @@ jdisp_JcAllBinaryCustomCustomItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryCustomCustomItem_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryCustomCustomItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABCustomItem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryCustomCustomItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryCustomCustomItem {
+        jr_init_failed(jdesc_JcAllBinaryCustomCustomItem());
+        return JNULL;
+    }
     if !jci_JcAllBinaryCustomCustomItem {
         jci_JcAllBinaryCustomCustomItem = true;
-        jt1 = s_JcABCustomItem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryCustomCustomItem();
+        if jxp {
+            jcf_JcAllBinaryCustomCustomItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

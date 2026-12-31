@@ -33,6 +33,7 @@ jsv_JcMusicManager: [1] JV;
 jsd_JcMusicManager :: () {
 }
 jci_JcMusicManager: bool;
+jcf_JcMusicManager: bool;
 jdc_JcMusicManager: *JDesc;
 jdesc_JcMusicManager :: () -> *JDesc {
     if jdc_JcMusicManager return jdc_JcMusicManager;
@@ -90,9 +91,22 @@ jdisp_JcMusicManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMusicManager :: () -> JV {
+    return JNULL;
+}
 s_JcMusicManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcMusicManager {
+        jr_init_failed(jdesc_JcMusicManager());
+        return JNULL;
+    }
     if !jci_JcMusicManager {
         jci_JcMusicManager = true;
+        jcb_JcMusicManager();
+        if jxp {
+            jcf_JcMusicManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -331,6 +345,14 @@ i_JcMusicManager_m_jm__process_0 :: (jthis: JV) -> JV {
             jt2 = jr_conv(v_l__duration, #char "i");
             if jxp break jty1;
             jr_setf(jt1, Q_f__delay, jt2);
+            if jxp break jty1;
+            jt1 = jr_getf(jthis, Q_f__timeDelayHelper);
+            if jxp break jty1;
+            jt2 = jr_getf(jthis, Q_f__gameTickTimeDelayHelper);
+            if jxp break jty1;
+            jt3 = jr_getf(jt2, Q_f__startTime);
+            if jxp break jty1;
+            jt4 = jr_send(jt1, Z_jm__setStartTime_1, JV.[jt3]);
             if jxp break jty1;
             jb1 = jr_le(v_l__duration, jI(0));
             if jxp break jty1;
@@ -771,6 +793,7 @@ jsv_JcMusicManager__MusicManagerPlayerListener: [1] JV;
 jsd_JcMusicManager__MusicManagerPlayerListener :: () {
 }
 jci_JcMusicManager__MusicManagerPlayerListener: bool;
+jcf_JcMusicManager__MusicManagerPlayerListener: bool;
 jdc_JcMusicManager__MusicManagerPlayerListener: *JDesc;
 jdesc_JcMusicManager__MusicManagerPlayerListener :: () -> *JDesc {
     if jdc_JcMusicManager__MusicManagerPlayerListener return jdc_JcMusicManager__MusicManagerPlayerListener;
@@ -799,9 +822,22 @@ jdisp_JcMusicManager__MusicManagerPlayerListener :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMusicManager__MusicManagerPlayerListener :: () -> JV {
+    return JNULL;
+}
 s_JcMusicManager__MusicManagerPlayerListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcMusicManager__MusicManagerPlayerListener {
+        jr_init_failed(jdesc_JcMusicManager__MusicManagerPlayerListener());
+        return JNULL;
+    }
     if !jci_JcMusicManager__MusicManagerPlayerListener {
         jci_JcMusicManager__MusicManagerPlayerListener = true;
+        jcb_JcMusicManager__MusicManagerPlayerListener();
+        if jxp {
+            jcf_JcMusicManager__MusicManagerPlayerListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -20,6 +20,7 @@ jsv_JcRepairTechnology: [1] JV;
 jsd_JcRepairTechnology :: () {
 }
 jci_JcRepairTechnology: bool;
+jcf_JcRepairTechnology: bool;
 jdc_JcRepairTechnology: *JDesc;
 jdesc_JcRepairTechnology :: () -> *JDesc {
     if jdc_JcRepairTechnology return jdc_JcRepairTechnology;
@@ -71,9 +72,22 @@ jdisp_JcRepairTechnology :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRepairTechnology :: () -> JV {
+    return JNULL;
+}
 s_JcRepairTechnology_m_jclinit_0 :: () -> JV {
+    if jcf_JcRepairTechnology {
+        jr_init_failed(jdesc_JcRepairTechnology());
+        return JNULL;
+    }
     if !jci_JcRepairTechnology {
         jci_JcRepairTechnology = true;
+        jcb_JcRepairTechnology();
+        if jxp {
+            jcf_JcRepairTechnology = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

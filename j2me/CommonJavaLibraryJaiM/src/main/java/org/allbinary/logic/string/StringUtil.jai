@@ -18,6 +18,7 @@ jsd_JcStringUtil :: () {
     jsv_JcStringUtil[0] = JNULL;
 }
 jci_JcStringUtil: bool;
+jcf_JcStringUtil: bool;
 jdc_JcStringUtil: *JDesc;
 jdesc_JcStringUtil :: () -> *JDesc {
     if jdc_JcStringUtil return jdc_JcStringUtil;
@@ -59,13 +60,26 @@ jdisp_JcStringUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStringUtil_m_jclinit_0 :: () -> JV {
+jcb_JcStringUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStringUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStringUtil[X_JcStringUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStringUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcStringUtil {
+        jr_init_failed(jdesc_JcStringUtil());
+        return JNULL;
+    }
     if !jci_JcStringUtil {
         jci_JcStringUtil = true;
-        jt1 = s_JcStringUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStringUtil[X_JcStringUtil_f_instance] = jt1;
+        jcb_JcStringUtil();
+        if jxp {
+            jcf_JcStringUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

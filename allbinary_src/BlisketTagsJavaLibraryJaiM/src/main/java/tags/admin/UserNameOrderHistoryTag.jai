@@ -9,6 +9,7 @@ jsv_JcUserNameOrderHistoryTag: [1] JV;
 jsd_JcUserNameOrderHistoryTag :: () {
 }
 jci_JcUserNameOrderHistoryTag: bool;
+jcf_JcUserNameOrderHistoryTag: bool;
 jdc_JcUserNameOrderHistoryTag: *JDesc;
 jdesc_JcUserNameOrderHistoryTag :: () -> *JDesc {
     if jdc_JcUserNameOrderHistoryTag return jdc_JcUserNameOrderHistoryTag;
@@ -41,12 +42,25 @@ jdisp_JcUserNameOrderHistoryTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUserNameOrderHistoryTag_m_jclinit_0 :: () -> JV {
+jcb_JcUserNameOrderHistoryTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUserNameOrderHistoryTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserNameOrderHistoryTag {
+        jr_init_failed(jdesc_JcUserNameOrderHistoryTag());
+        return JNULL;
+    }
     if !jci_JcUserNameOrderHistoryTag {
         jci_JcUserNameOrderHistoryTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUserNameOrderHistoryTag();
+        if jxp {
+            jcf_JcUserNameOrderHistoryTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

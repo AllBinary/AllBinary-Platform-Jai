@@ -33,6 +33,7 @@ jsd_JcBasicDecimal :: () {
     jsv_JcBasicDecimal[0] = JNULL;
 }
 jci_JcBasicDecimal: bool;
+jcf_JcBasicDecimal: bool;
 jdc_JcBasicDecimal: *JDesc;
 jdesc_JcBasicDecimal :: () -> *JDesc {
     if jdc_JcBasicDecimal return jdc_JcBasicDecimal;
@@ -103,13 +104,26 @@ jdisp_JcBasicDecimal :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicDecimal_m_jclinit_0 :: () -> JV {
+jcb_JcBasicDecimal :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicDecimal_m_jnew_1(jI(0));
+    if jxp return JNULL;
+    jsv_JcBasicDecimal[X_JcBasicDecimal_f_ZERO__BIGDECIMAL] = jt1;
+    return JNULL;
+}
+s_JcBasicDecimal_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicDecimal {
+        jr_init_failed(jdesc_JcBasicDecimal());
+        return JNULL;
+    }
     if !jci_JcBasicDecimal {
         jci_JcBasicDecimal = true;
-        jt1 = s_JcBasicDecimal_m_jnew_1(jI(0));
-        if jxp return JNULL;
-        jsv_JcBasicDecimal[X_JcBasicDecimal_f_ZERO__BIGDECIMAL] = jt1;
+        jcb_JcBasicDecimal();
+        if jxp {
+            jcf_JcBasicDecimal = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

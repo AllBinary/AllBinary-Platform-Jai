@@ -9,6 +9,7 @@ jsd_JcAnimationBehavior :: () {
     jsv_JcAnimationBehavior[0] = JNULL;
 }
 jci_JcAnimationBehavior: bool;
+jcf_JcAnimationBehavior: bool;
 jdc_JcAnimationBehavior: *JDesc;
 jdesc_JcAnimationBehavior :: () -> *JDesc {
     if jdc_JcAnimationBehavior return jdc_JcAnimationBehavior;
@@ -38,13 +39,26 @@ jdisp_JcAnimationBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAnimationBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcAnimationBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimationBehavior_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAnimationBehavior[X_JcAnimationBehavior_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAnimationBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnimationBehavior {
+        jr_init_failed(jdesc_JcAnimationBehavior());
+        return JNULL;
+    }
     if !jci_JcAnimationBehavior {
         jci_JcAnimationBehavior = true;
-        jt1 = s_JcAnimationBehavior_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAnimationBehavior[X_JcAnimationBehavior_f_instance] = jt1;
+        jcb_JcAnimationBehavior();
+        if jxp {
+            jcf_JcAnimationBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

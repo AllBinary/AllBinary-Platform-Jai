@@ -8,6 +8,7 @@ jsd_JcAdminConfigurationData :: () {
     jsv_JcAdminConfigurationData[0] = JNULL;
 }
 jci_JcAdminConfigurationData: bool;
+jcf_JcAdminConfigurationData: bool;
 jdc_JcAdminConfigurationData: *JDesc;
 jdesc_JcAdminConfigurationData :: () -> *JDesc {
     if jdc_JcAdminConfigurationData return jdc_JcAdminConfigurationData;
@@ -35,10 +36,23 @@ jdisp_JcAdminConfigurationData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdminConfigurationData :: () -> JV {
+    jsv_JcAdminConfigurationData[X_JcAdminConfigurationData_f_CONTEXTNAME] = jr_s("Admin");
+    return JNULL;
+}
 s_JcAdminConfigurationData_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdminConfigurationData {
+        jr_init_failed(jdesc_JcAdminConfigurationData());
+        return JNULL;
+    }
     if !jci_JcAdminConfigurationData {
         jci_JcAdminConfigurationData = true;
-        jsv_JcAdminConfigurationData[X_JcAdminConfigurationData_f_CONTEXTNAME] = jr_s("Admin");
+        jcb_JcAdminConfigurationData();
+        if jxp {
+            jcf_JcAdminConfigurationData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

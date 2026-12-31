@@ -8,6 +8,7 @@ jsv_JcMagicGameObject: [1] JV;
 jsd_JcMagicGameObject :: () {
 }
 jci_JcMagicGameObject: bool;
+jcf_JcMagicGameObject: bool;
 jdc_JcMagicGameObject: *JDesc;
 jdesc_JcMagicGameObject :: () -> *JDesc {
     if jdc_JcMagicGameObject return jdc_JcMagicGameObject;
@@ -36,12 +37,25 @@ jdisp_JcMagicGameObject :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMagicGameObject_m_jclinit_0 :: () -> JV {
+jcb_JcMagicGameObject :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMeteredGameObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMagicGameObject_m_jclinit_0 :: () -> JV {
+    if jcf_JcMagicGameObject {
+        jr_init_failed(jdesc_JcMagicGameObject());
+        return JNULL;
+    }
     if !jci_JcMagicGameObject {
         jci_JcMagicGameObject = true;
-        jt1 = s_JcMeteredGameObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMagicGameObject();
+        if jxp {
+            jcf_JcMagicGameObject = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

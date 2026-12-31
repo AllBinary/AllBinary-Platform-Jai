@@ -6,6 +6,7 @@ jsv_JcRequestWorkFlowFactory: [1] JV;
 jsd_JcRequestWorkFlowFactory :: () {
 }
 jci_JcRequestWorkFlowFactory: bool;
+jcf_JcRequestWorkFlowFactory: bool;
 jdc_JcRequestWorkFlowFactory: *JDesc;
 jdesc_JcRequestWorkFlowFactory :: () -> *JDesc {
     if jdc_JcRequestWorkFlowFactory return jdc_JcRequestWorkFlowFactory;
@@ -33,9 +34,22 @@ jdisp_JcRequestWorkFlowFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRequestWorkFlowFactory :: () -> JV {
+    return JNULL;
+}
 s_JcRequestWorkFlowFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRequestWorkFlowFactory {
+        jr_init_failed(jdesc_JcRequestWorkFlowFactory());
+        return JNULL;
+    }
     if !jci_JcRequestWorkFlowFactory {
         jci_JcRequestWorkFlowFactory = true;
+        jcb_JcRequestWorkFlowFactory();
+        if jxp {
+            jcf_JcRequestWorkFlowFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

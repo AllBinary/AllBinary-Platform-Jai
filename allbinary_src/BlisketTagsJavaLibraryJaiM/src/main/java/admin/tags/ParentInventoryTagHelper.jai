@@ -9,6 +9,7 @@ jsd_JcParentInventoryTagHelper :: () {
     jsv_JcParentInventoryTagHelper[0] = JNULL;
 }
 jci_JcParentInventoryTagHelper: bool;
+jcf_JcParentInventoryTagHelper: bool;
 jdc_JcParentInventoryTagHelper: *JDesc;
 jdesc_JcParentInventoryTagHelper :: () -> *JDesc {
     if jdc_JcParentInventoryTagHelper return jdc_JcParentInventoryTagHelper;
@@ -38,13 +39,26 @@ jdisp_JcParentInventoryTagHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcParentInventoryTagHelper_m_jclinit_0 :: () -> JV {
+jcb_JcParentInventoryTagHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcParentInventoryTagHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcParentInventoryTagHelper[X_JcParentInventoryTagHelper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcParentInventoryTagHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcParentInventoryTagHelper {
+        jr_init_failed(jdesc_JcParentInventoryTagHelper());
+        return JNULL;
+    }
     if !jci_JcParentInventoryTagHelper {
         jci_JcParentInventoryTagHelper = true;
-        jt1 = s_JcParentInventoryTagHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcParentInventoryTagHelper[X_JcParentInventoryTagHelper_f_instance] = jt1;
+        jcb_JcParentInventoryTagHelper();
+        if jxp {
+            jcf_JcParentInventoryTagHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

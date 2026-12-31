@@ -15,6 +15,7 @@ jsd_JcCombatBaseBehavior :: () {
     jsv_JcCombatBaseBehavior[0] = JNULL;
 }
 jci_JcCombatBaseBehavior: bool;
+jcf_JcCombatBaseBehavior: bool;
 jdc_JcCombatBaseBehavior: *JDesc;
 jdesc_JcCombatBaseBehavior :: () -> *JDesc {
     if jdc_JcCombatBaseBehavior return jdc_JcCombatBaseBehavior;
@@ -50,17 +51,30 @@ jdisp_JcCombatBaseBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCombatBaseBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcCombatBaseBehavior :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcDamageableBaseBehavior_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = s_JcDestroyableBaseBehavior_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt3 = s_JcCombatBaseBehavior_m_jnew_2(jt1, jt2);
+    if jxp return JNULL;
+    jsv_JcCombatBaseBehavior[X_JcCombatBaseBehavior_f_NULL__COMBAT__BEHAVIOR] = jt3;
+    return JNULL;
+}
+s_JcCombatBaseBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCombatBaseBehavior {
+        jr_init_failed(jdesc_JcCombatBaseBehavior());
+        return JNULL;
+    }
     if !jci_JcCombatBaseBehavior {
         jci_JcCombatBaseBehavior = true;
-        jt1 = s_JcDamageableBaseBehavior_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = s_JcDestroyableBaseBehavior_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt3 = s_JcCombatBaseBehavior_m_jnew_2(jt1, jt2);
-        if jxp return JNULL;
-        jsv_JcCombatBaseBehavior[X_JcCombatBaseBehavior_f_NULL__COMBAT__BEHAVIOR] = jt3;
+        jcb_JcCombatBaseBehavior();
+        if jxp {
+            jcf_JcCombatBaseBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

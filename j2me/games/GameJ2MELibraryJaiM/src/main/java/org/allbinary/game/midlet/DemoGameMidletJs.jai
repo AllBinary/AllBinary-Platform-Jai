@@ -6,6 +6,7 @@ jsv_JcDemoGameMidletJs: [1] JV;
 jsd_JcDemoGameMidletJs :: () {
 }
 jci_JcDemoGameMidletJs: bool;
+jcf_JcDemoGameMidletJs: bool;
 jdc_JcDemoGameMidletJs: *JDesc;
 jdesc_JcDemoGameMidletJs :: () -> *JDesc {
     if jdc_JcDemoGameMidletJs return jdc_JcDemoGameMidletJs;
@@ -30,9 +31,22 @@ jdisp_JcDemoGameMidletJs :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDemoGameMidletJs :: () -> JV {
+    return JNULL;
+}
 s_JcDemoGameMidletJs_m_jclinit_0 :: () -> JV {
+    if jcf_JcDemoGameMidletJs {
+        jr_init_failed(jdesc_JcDemoGameMidletJs());
+        return JNULL;
+    }
     if !jci_JcDemoGameMidletJs {
         jci_JcDemoGameMidletJs = true;
+        jcb_JcDemoGameMidletJs();
+        if jxp {
+            jcf_JcDemoGameMidletJs = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

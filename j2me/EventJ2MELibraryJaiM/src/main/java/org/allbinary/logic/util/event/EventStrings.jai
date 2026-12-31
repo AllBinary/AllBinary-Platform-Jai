@@ -12,6 +12,7 @@ jsd_JcEventStrings :: () {
     jsv_JcEventStrings[0] = JNULL;
 }
 jci_JcEventStrings: bool;
+jcf_JcEventStrings: bool;
 jdc_JcEventStrings: *JDesc;
 jdesc_JcEventStrings :: () -> *JDesc {
     if jdc_JcEventStrings return jdc_JcEventStrings;
@@ -43,13 +44,26 @@ jdisp_JcEventStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEventStrings_m_jclinit_0 :: () -> JV {
+jcb_JcEventStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcEventStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcEventStrings[X_JcEventStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcEventStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcEventStrings {
+        jr_init_failed(jdesc_JcEventStrings());
+        return JNULL;
+    }
     if !jci_JcEventStrings {
         jci_JcEventStrings = true;
-        jt1 = s_JcEventStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcEventStrings[X_JcEventStrings_f_instance] = jt1;
+        jcb_JcEventStrings();
+        if jxp {
+            jcf_JcEventStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

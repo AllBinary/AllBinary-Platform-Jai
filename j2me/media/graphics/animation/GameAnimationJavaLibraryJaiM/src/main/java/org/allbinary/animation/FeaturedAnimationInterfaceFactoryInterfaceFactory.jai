@@ -13,6 +13,7 @@ jsd_JcFeaturedAnimationInterfaceFactoryInterfaceFactory :: () {
     jsv_JcFeaturedAnimationInterfaceFactoryInterfaceFactory[0] = JNULL;
 }
 jci_JcFeaturedAnimationInterfaceFactoryInterfaceFactory: bool;
+jcf_JcFeaturedAnimationInterfaceFactoryInterfaceFactory: bool;
 jdc_JcFeaturedAnimationInterfaceFactoryInterfaceFactory: *JDesc;
 jdesc_JcFeaturedAnimationInterfaceFactoryInterfaceFactory :: () -> *JDesc {
     if jdc_JcFeaturedAnimationInterfaceFactoryInterfaceFactory return jdc_JcFeaturedAnimationInterfaceFactoryInterfaceFactory;
@@ -50,15 +51,28 @@ jdisp_JcFeaturedAnimationInterfaceFactoryInterfaceFactory :: (s: s32, jthis: JV,
     }
     return jr_no_method(jthis, s);
 }
-s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcFeaturedAnimationInterfaceFactoryInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFeaturedResourceFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFeaturedAnimationInterfaceFactoryInterfaceFactory[X_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_f_INSTANCE] = jt1;
+    return JNULL;
+}
+s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcFeaturedAnimationInterfaceFactoryInterfaceFactory {
+        jr_init_failed(jdesc_JcFeaturedAnimationInterfaceFactoryInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcFeaturedAnimationInterfaceFactoryInterfaceFactory {
         jci_JcFeaturedAnimationInterfaceFactoryInterfaceFactory = true;
-        jt1 = s_JcFeaturedResourceFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFeaturedAnimationInterfaceFactoryInterfaceFactory[X_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_f_INSTANCE] = jt1;
+        jcb_JcFeaturedAnimationInterfaceFactoryInterfaceFactory();
+        if jxp {
+            jcf_JcFeaturedAnimationInterfaceFactoryInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

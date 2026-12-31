@@ -11,6 +11,7 @@ jsv_JcInputAutomationTypeJPanel: [1] JV;
 jsd_JcInputAutomationTypeJPanel :: () {
 }
 jci_JcInputAutomationTypeJPanel: bool;
+jcf_JcInputAutomationTypeJPanel: bool;
 jdc_JcInputAutomationTypeJPanel: *JDesc;
 jdesc_JcInputAutomationTypeJPanel :: () -> *JDesc {
     if jdc_JcInputAutomationTypeJPanel return jdc_JcInputAutomationTypeJPanel;
@@ -46,12 +47,25 @@ jdisp_JcInputAutomationTypeJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputAutomationTypeJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcInputAutomationTypeJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInputAutomationTypeJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationTypeJPanel {
+        jr_init_failed(jdesc_JcInputAutomationTypeJPanel());
+        return JNULL;
+    }
     if !jci_JcInputAutomationTypeJPanel {
         jci_JcInputAutomationTypeJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInputAutomationTypeJPanel();
+        if jxp {
+            jcf_JcInputAutomationTypeJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

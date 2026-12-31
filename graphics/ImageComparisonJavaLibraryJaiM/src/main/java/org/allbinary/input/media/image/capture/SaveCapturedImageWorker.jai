@@ -15,6 +15,7 @@ jsv_JcSaveCapturedImageWorker: [1] JV;
 jsd_JcSaveCapturedImageWorker :: () {
 }
 jci_JcSaveCapturedImageWorker: bool;
+jcf_JcSaveCapturedImageWorker: bool;
 jdc_JcSaveCapturedImageWorker: *JDesc;
 jdesc_JcSaveCapturedImageWorker :: () -> *JDesc {
     if jdc_JcSaveCapturedImageWorker return jdc_JcSaveCapturedImageWorker;
@@ -57,12 +58,25 @@ jdisp_JcSaveCapturedImageWorker :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSaveCapturedImageWorker_m_jclinit_0 :: () -> JV {
+jcb_JcSaveCapturedImageWorker :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSaveCapturedImageWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcSaveCapturedImageWorker {
+        jr_init_failed(jdesc_JcSaveCapturedImageWorker());
+        return JNULL;
+    }
     if !jci_JcSaveCapturedImageWorker {
         jci_JcSaveCapturedImageWorker = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSaveCapturedImageWorker();
+        if jxp {
+            jcf_JcSaveCapturedImageWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -97,12 +111,17 @@ i_JcSaveCapturedImageWorker_m_jinit__JcSaveCapturedImageWorker_0 :: (jthis: JV) 
 }
 i_JcSaveCapturedImageWorker_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     return jt1;
 }
 i_JcSaveCapturedImageWorker_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, v_l__running);
     if jxp return JNULL;
     return JNULL;

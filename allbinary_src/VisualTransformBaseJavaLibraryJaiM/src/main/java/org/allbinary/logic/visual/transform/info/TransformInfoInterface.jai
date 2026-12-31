@@ -29,6 +29,7 @@ jsv_JcTransformInfoInterface: [1] JV;
 jsd_JcTransformInfoInterface :: () {
 }
 jci_JcTransformInfoInterface: bool;
+jcf_JcTransformInfoInterface: bool;
 jdc_JcTransformInfoInterface: *JDesc;
 jdesc_JcTransformInfoInterface :: () -> *JDesc {
     if jdc_JcTransformInfoInterface return jdc_JcTransformInfoInterface;
@@ -100,9 +101,22 @@ jdisp_JcTransformInfoInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformInfoInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTransformInfoInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoInterface {
+        jr_init_failed(jdesc_JcTransformInfoInterface());
+        return JNULL;
+    }
     if !jci_JcTransformInfoInterface {
         jci_JcTransformInfoInterface = true;
+        jcb_JcTransformInfoInterface();
+        if jxp {
+            jcf_JcTransformInfoInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

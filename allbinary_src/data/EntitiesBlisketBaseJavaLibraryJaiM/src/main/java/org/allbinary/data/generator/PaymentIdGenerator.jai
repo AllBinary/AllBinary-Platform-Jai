@@ -7,6 +7,7 @@ jsv_JcPaymentIdGenerator: [1] JV;
 jsd_JcPaymentIdGenerator :: () {
 }
 jci_JcPaymentIdGenerator: bool;
+jcf_JcPaymentIdGenerator: bool;
 jdc_JcPaymentIdGenerator: *JDesc;
 jdesc_JcPaymentIdGenerator :: () -> *JDesc {
     if jdc_JcPaymentIdGenerator return jdc_JcPaymentIdGenerator;
@@ -35,12 +36,25 @@ jdisp_JcPaymentIdGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentIdGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentIdGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentIdGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentIdGenerator {
+        jr_init_failed(jdesc_JcPaymentIdGenerator());
+        return JNULL;
+    }
     if !jci_JcPaymentIdGenerator {
         jci_JcPaymentIdGenerator = true;
-        jt1 = s_JcUniqueIdGenerator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentIdGenerator();
+        if jxp {
+            jcf_JcPaymentIdGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

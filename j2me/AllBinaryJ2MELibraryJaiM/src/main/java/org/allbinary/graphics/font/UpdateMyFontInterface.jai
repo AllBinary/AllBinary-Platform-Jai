@@ -6,6 +6,7 @@ jsv_JcUpdateMyFontInterface: [1] JV;
 jsd_JcUpdateMyFontInterface :: () {
 }
 jci_JcUpdateMyFontInterface: bool;
+jcf_JcUpdateMyFontInterface: bool;
 jdc_JcUpdateMyFontInterface: *JDesc;
 jdesc_JcUpdateMyFontInterface :: () -> *JDesc {
     if jdc_JcUpdateMyFontInterface return jdc_JcUpdateMyFontInterface;
@@ -30,9 +31,22 @@ jdisp_JcUpdateMyFontInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUpdateMyFontInterface :: () -> JV {
+    return JNULL;
+}
 s_JcUpdateMyFontInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateMyFontInterface {
+        jr_init_failed(jdesc_JcUpdateMyFontInterface());
+        return JNULL;
+    }
     if !jci_JcUpdateMyFontInterface {
         jci_JcUpdateMyFontInterface = true;
+        jcb_JcUpdateMyFontInterface();
+        if jxp {
+            jcf_JcUpdateMyFontInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

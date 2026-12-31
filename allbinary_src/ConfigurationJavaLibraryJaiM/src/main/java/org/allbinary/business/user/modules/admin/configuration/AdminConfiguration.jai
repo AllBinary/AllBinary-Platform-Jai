@@ -9,6 +9,7 @@
 //@sel Z_jm__write_0
 //@sel Z_jm__getContextConfigurationInterface_0
 //@sel Z_jm__setContextConfigurationInterface_1
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__contextConfigurationInterface
@@ -16,6 +17,7 @@ jsv_JcAdminConfiguration: [1] JV;
 jsd_JcAdminConfiguration :: () {
 }
 jci_JcAdminConfiguration: bool;
+jcf_JcAdminConfiguration: bool;
 jdc_JcAdminConfiguration: *JDesc;
 jdesc_JcAdminConfiguration :: () -> *JDesc {
     if jdc_JcAdminConfiguration return jdc_JcAdminConfiguration;
@@ -23,6 +25,7 @@ jdesc_JcAdminConfiguration :: () -> *JDesc {
     jdc_JcAdminConfiguration = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcAdminConfigurationInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__contextConfigurationInterface, JNULL);
@@ -61,9 +64,22 @@ jdisp_JcAdminConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdminConfiguration :: () -> JV {
+    return JNULL;
+}
 s_JcAdminConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdminConfiguration {
+        jr_init_failed(jdesc_JcAdminConfiguration());
+        return JNULL;
+    }
     if !jci_JcAdminConfiguration {
         jci_JcAdminConfiguration = true;
+        jcb_JcAdminConfiguration();
+        if jxp {
+            jcf_JcAdminConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -81,6 +97,10 @@ s_JcAdminConfiguration_m_jnew_0 :: () -> JV {
 i_JcAdminConfiguration_m_jinit__JcAdminConfiguration_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -137,6 +157,10 @@ i_JcAdminConfiguration_m_jinit__JcAdminConfiguration____1_1 :: (jthis: JV, a1: J
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
@@ -169,6 +193,10 @@ i_JcAdminConfiguration_m_jinit__JcAdminConfiguration____2_1 :: (jthis: JV, a1: J
     v_l__storeHashMap: JV = a1;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -215,6 +243,8 @@ i_JcAdminConfiguration_m_jm__write_0 :: (jthis: JV) -> JV {
     v_l__contextConfigurationDomDocumentMapping: JV;
     v_l__cryptFileWriter: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__getContextConfigurationInterface_0, JV.[]);
     if jxp return JNULL;
     jt2 = s_JcContextConfigurationDomDocumentMapping_m_jnew_1(jt1);

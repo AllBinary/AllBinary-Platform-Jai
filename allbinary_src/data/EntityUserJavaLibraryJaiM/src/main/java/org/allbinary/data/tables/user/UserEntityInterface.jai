@@ -15,6 +15,7 @@ jsv_JcUserEntityInterface: [1] JV;
 jsd_JcUserEntityInterface :: () {
 }
 jci_JcUserEntityInterface: bool;
+jcf_JcUserEntityInterface: bool;
 jdc_JcUserEntityInterface: *JDesc;
 jdesc_JcUserEntityInterface :: () -> *JDesc {
     if jdc_JcUserEntityInterface return jdc_JcUserEntityInterface;
@@ -58,9 +59,22 @@ jdisp_JcUserEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcUserEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserEntityInterface {
+        jr_init_failed(jdesc_JcUserEntityInterface());
+        return JNULL;
+    }
     if !jci_JcUserEntityInterface {
         jci_JcUserEntityInterface = true;
+        jcb_JcUserEntityInterface();
+        if jxp {
+            jcf_JcUserEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

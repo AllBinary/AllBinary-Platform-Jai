@@ -24,6 +24,7 @@ jsv_JcBaseMusicService: [1] JV;
 jsd_JcBaseMusicService :: () {
 }
 jci_JcBaseMusicService: bool;
+jcf_JcBaseMusicService: bool;
 jdc_JcBaseMusicService: *JDesc;
 jdesc_JcBaseMusicService :: () -> *JDesc {
     if jdc_JcBaseMusicService return jdc_JcBaseMusicService;
@@ -78,12 +79,25 @@ jdisp_JcBaseMusicService :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBaseMusicService_m_jclinit_0 :: () -> JV {
+jcb_JcBaseMusicService :: () -> JV {
     jt1: JV;
+    jt1 = s_JcService_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBaseMusicService_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseMusicService {
+        jr_init_failed(jdesc_JcBaseMusicService());
+        return JNULL;
+    }
     if !jci_JcBaseMusicService {
         jci_JcBaseMusicService = true;
-        jt1 = s_JcService_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBaseMusicService();
+        if jxp {
+            jcf_JcBaseMusicService = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -500,6 +514,7 @@ jsv_JcBaseMusicService__MusicRunnable: [1] JV;
 jsd_JcBaseMusicService__MusicRunnable :: () {
 }
 jci_JcBaseMusicService__MusicRunnable: bool;
+jcf_JcBaseMusicService__MusicRunnable: bool;
 jdc_JcBaseMusicService__MusicRunnable: *JDesc;
 jdesc_JcBaseMusicService__MusicRunnable :: () -> *JDesc {
     if jdc_JcBaseMusicService__MusicRunnable return jdc_JcBaseMusicService__MusicRunnable;
@@ -529,12 +544,25 @@ jdisp_JcBaseMusicService__MusicRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBaseMusicService__MusicRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcBaseMusicService__MusicRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcARunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBaseMusicService__MusicRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseMusicService__MusicRunnable {
+        jr_init_failed(jdesc_JcBaseMusicService__MusicRunnable());
+        return JNULL;
+    }
     if !jci_JcBaseMusicService__MusicRunnable {
         jci_JcBaseMusicService__MusicRunnable = true;
-        jt1 = s_JcARunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBaseMusicService__MusicRunnable();
+        if jxp {
+            jcf_JcBaseMusicService__MusicRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

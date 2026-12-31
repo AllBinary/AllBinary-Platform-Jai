@@ -11,6 +11,7 @@ jsd_JcAndroidOperatingSystemFactory :: () {
     jsv_JcAndroidOperatingSystemFactory[0] = JNULL;
 }
 jci_JcAndroidOperatingSystemFactory: bool;
+jcf_JcAndroidOperatingSystemFactory: bool;
 jdc_JcAndroidOperatingSystemFactory: *JDesc;
 jdesc_JcAndroidOperatingSystemFactory :: () -> *JDesc {
     if jdc_JcAndroidOperatingSystemFactory return jdc_JcAndroidOperatingSystemFactory;
@@ -42,13 +43,26 @@ jdisp_JcAndroidOperatingSystemFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidOperatingSystemFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidOperatingSystemFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAndroidOperatingSystemFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAndroidOperatingSystemFactory[X_JcAndroidOperatingSystemFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAndroidOperatingSystemFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidOperatingSystemFactory {
+        jr_init_failed(jdesc_JcAndroidOperatingSystemFactory());
+        return JNULL;
+    }
     if !jci_JcAndroidOperatingSystemFactory {
         jci_JcAndroidOperatingSystemFactory = true;
-        jt1 = s_JcAndroidOperatingSystemFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAndroidOperatingSystemFactory[X_JcAndroidOperatingSystemFactory_f_instance] = jt1;
+        jcb_JcAndroidOperatingSystemFactory();
+        if jxp {
+            jcf_JcAndroidOperatingSystemFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

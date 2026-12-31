@@ -12,6 +12,7 @@ jsd_JcTaxFactory :: () {
     jsv_JcTaxFactory[0] = JNULL;
 }
 jci_JcTaxFactory: bool;
+jcf_JcTaxFactory: bool;
 jdc_JcTaxFactory: *JDesc;
 jdesc_JcTaxFactory :: () -> *JDesc {
     if jdc_JcTaxFactory return jdc_JcTaxFactory;
@@ -44,13 +45,26 @@ jdisp_JcTaxFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTaxFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTaxFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTaxFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTaxFactory[X_JcTaxFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTaxFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTaxFactory {
+        jr_init_failed(jdesc_JcTaxFactory());
+        return JNULL;
+    }
     if !jci_JcTaxFactory {
         jci_JcTaxFactory = true;
-        jt1 = s_JcTaxFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTaxFactory[X_JcTaxFactory_f_instance] = jt1;
+        jcb_JcTaxFactory();
+        if jxp {
+            jcf_JcTaxFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

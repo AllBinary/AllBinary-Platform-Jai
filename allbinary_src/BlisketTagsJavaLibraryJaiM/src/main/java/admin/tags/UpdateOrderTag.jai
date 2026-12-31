@@ -6,6 +6,7 @@ jsv_JcUpdateOrderTag: [1] JV;
 jsd_JcUpdateOrderTag :: () {
 }
 jci_JcUpdateOrderTag: bool;
+jcf_JcUpdateOrderTag: bool;
 jdc_JcUpdateOrderTag: *JDesc;
 jdesc_JcUpdateOrderTag :: () -> *JDesc {
     if jdc_JcUpdateOrderTag return jdc_JcUpdateOrderTag;
@@ -33,12 +34,25 @@ jdisp_JcUpdateOrderTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpdateOrderTag_m_jclinit_0 :: () -> JV {
+jcb_JcUpdateOrderTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUpdateOrderTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateOrderTag {
+        jr_init_failed(jdesc_JcUpdateOrderTag());
+        return JNULL;
+    }
     if !jci_JcUpdateOrderTag {
         jci_JcUpdateOrderTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUpdateOrderTag();
+        if jxp {
+            jcf_JcUpdateOrderTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

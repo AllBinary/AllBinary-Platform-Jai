@@ -10,6 +10,7 @@ jsv_JcFtpConfigurationMapping: [1] JV;
 jsd_JcFtpConfigurationMapping :: () {
 }
 jci_JcFtpConfigurationMapping: bool;
+jcf_JcFtpConfigurationMapping: bool;
 jdc_JcFtpConfigurationMapping: *JDesc;
 jdesc_JcFtpConfigurationMapping :: () -> *JDesc {
     if jdc_JcFtpConfigurationMapping return jdc_JcFtpConfigurationMapping;
@@ -42,9 +43,22 @@ jdisp_JcFtpConfigurationMapping :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFtpConfigurationMapping :: () -> JV {
+    return JNULL;
+}
 s_JcFtpConfigurationMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcFtpConfigurationMapping {
+        jr_init_failed(jdesc_JcFtpConfigurationMapping());
+        return JNULL;
+    }
     if !jci_JcFtpConfigurationMapping {
         jci_JcFtpConfigurationMapping = true;
+        jcb_JcFtpConfigurationMapping();
+        if jxp {
+            jcf_JcFtpConfigurationMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

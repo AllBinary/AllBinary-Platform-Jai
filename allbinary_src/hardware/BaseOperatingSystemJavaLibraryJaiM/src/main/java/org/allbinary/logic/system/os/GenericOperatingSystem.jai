@@ -21,6 +21,7 @@ jsv_JcGenericOperatingSystem: [1] JV;
 jsd_JcGenericOperatingSystem :: () {
 }
 jci_JcGenericOperatingSystem: bool;
+jcf_JcGenericOperatingSystem: bool;
 jdc_JcGenericOperatingSystem: *JDesc;
 jdesc_JcGenericOperatingSystem :: () -> *JDesc {
     if jdc_JcGenericOperatingSystem return jdc_JcGenericOperatingSystem;
@@ -74,9 +75,22 @@ jdisp_JcGenericOperatingSystem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericOperatingSystem :: () -> JV {
+    return JNULL;
+}
 s_JcGenericOperatingSystem_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericOperatingSystem {
+        jr_init_failed(jdesc_JcGenericOperatingSystem());
+        return JNULL;
+    }
     if !jci_JcGenericOperatingSystem {
         jci_JcGenericOperatingSystem = true;
+        jcb_JcGenericOperatingSystem();
+        if jxp {
+            jcf_JcGenericOperatingSystem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

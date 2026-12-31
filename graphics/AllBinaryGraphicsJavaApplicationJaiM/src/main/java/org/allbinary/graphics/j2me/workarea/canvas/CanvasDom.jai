@@ -45,6 +45,7 @@ jsd_JcCanvasDom :: () {
     jsv_JcCanvasDom[10] = JNULL;
 }
 jci_JcCanvasDom: bool;
+jcf_JcCanvasDom: bool;
 jdc_JcCanvasDom: *JDesc;
 jdesc_JcCanvasDom :: () -> *JDesc {
     if jdc_JcCanvasDom return jdc_JcCanvasDom;
@@ -98,20 +99,33 @@ jdisp_JcCanvasDom :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCanvasDom :: () -> JV {
+    jsv_JcCanvasDom[X_JcCanvasDom_f_FRAME] = jr_s("frame");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_ROTATE] = jr_s("rotate");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_SIZE] = jr_s("size");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_X] = jr_s("X");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_Y] = jr_s("Y");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_ZOOM] = jr_s("zoom");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_GRID] = jr_s("grid");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_ENABLED] = jr_s("enabled");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_POSSIBLE] = jr_s("possible");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_GRAPHICITEMS] = jr_s("graphicItems");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_REAL__SIZE] = jr_s("realSize");
+    return JNULL;
+}
 s_JcCanvasDom_m_jclinit_0 :: () -> JV {
+    if jcf_JcCanvasDom {
+        jr_init_failed(jdesc_JcCanvasDom());
+        return JNULL;
+    }
     if !jci_JcCanvasDom {
         jci_JcCanvasDom = true;
-        jsv_JcCanvasDom[X_JcCanvasDom_f_FRAME] = jr_s("frame");
-        jsv_JcCanvasDom[X_JcCanvasDom_f_ROTATE] = jr_s("rotate");
-        jsv_JcCanvasDom[X_JcCanvasDom_f_SIZE] = jr_s("size");
-        jsv_JcCanvasDom[X_JcCanvasDom_f_X] = jr_s("X");
-        jsv_JcCanvasDom[X_JcCanvasDom_f_Y] = jr_s("Y");
-        jsv_JcCanvasDom[X_JcCanvasDom_f_ZOOM] = jr_s("zoom");
-        jsv_JcCanvasDom[X_JcCanvasDom_f_GRID] = jr_s("grid");
-        jsv_JcCanvasDom[X_JcCanvasDom_f_ENABLED] = jr_s("enabled");
-        jsv_JcCanvasDom[X_JcCanvasDom_f_POSSIBLE] = jr_s("possible");
-        jsv_JcCanvasDom[X_JcCanvasDom_f_GRAPHICITEMS] = jr_s("graphicItems");
-        jsv_JcCanvasDom[X_JcCanvasDom_f_REAL__SIZE] = jr_s("realSize");
+        jcb_JcCanvasDom();
+        if jxp {
+            jcf_JcCanvasDom = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

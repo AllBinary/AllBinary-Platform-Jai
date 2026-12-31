@@ -13,6 +13,7 @@ jsv_JcBasketHelper: [1] JV;
 jsd_JcBasketHelper :: () {
 }
 jci_JcBasketHelper: bool;
+jcf_JcBasketHelper: bool;
 jdc_JcBasketHelper: *JDesc;
 jdesc_JcBasketHelper :: () -> *JDesc {
     if jdc_JcBasketHelper return jdc_JcBasketHelper;
@@ -45,12 +46,25 @@ jdisp_JcBasketHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasketHelper_m_jclinit_0 :: () -> JV {
+jcb_JcBasketHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelper_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasketHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasketHelper {
+        jr_init_failed(jdesc_JcBasketHelper());
+        return JNULL;
+    }
     if !jci_JcBasketHelper {
         jci_JcBasketHelper = true;
-        jt1 = s_JcTagHelper_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasketHelper();
+        if jxp {
+            jcf_JcBasketHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

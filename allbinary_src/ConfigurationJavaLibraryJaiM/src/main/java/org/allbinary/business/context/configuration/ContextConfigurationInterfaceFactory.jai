@@ -11,6 +11,7 @@ jsd_JcContextConfigurationInterfaceFactory :: () {
     jsv_JcContextConfigurationInterfaceFactory[0] = JNULL;
 }
 jci_JcContextConfigurationInterfaceFactory: bool;
+jcf_JcContextConfigurationInterfaceFactory: bool;
 jdc_JcContextConfigurationInterfaceFactory: *JDesc;
 jdesc_JcContextConfigurationInterfaceFactory :: () -> *JDesc {
     if jdc_JcContextConfigurationInterfaceFactory return jdc_JcContextConfigurationInterfaceFactory;
@@ -44,13 +45,26 @@ jdisp_JcContextConfigurationInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcContextConfigurationInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcContextConfigurationInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcContextConfigurationInterfaceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcContextConfigurationInterfaceFactory[X_JcContextConfigurationInterfaceFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcContextConfigurationInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcContextConfigurationInterfaceFactory {
+        jr_init_failed(jdesc_JcContextConfigurationInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcContextConfigurationInterfaceFactory {
         jci_JcContextConfigurationInterfaceFactory = true;
-        jt1 = s_JcContextConfigurationInterfaceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcContextConfigurationInterfaceFactory[X_JcContextConfigurationInterfaceFactory_f_instance] = jt1;
+        jcb_JcContextConfigurationInterfaceFactory();
+        if jxp {
+            jcf_JcContextConfigurationInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

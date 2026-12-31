@@ -8,6 +8,7 @@ jsv_JcShippingInterface: [1] JV;
 jsd_JcShippingInterface :: () {
 }
 jci_JcShippingInterface: bool;
+jcf_JcShippingInterface: bool;
 jdc_JcShippingInterface: *JDesc;
 jdesc_JcShippingInterface :: () -> *JDesc {
     if jdc_JcShippingInterface return jdc_JcShippingInterface;
@@ -36,9 +37,22 @@ jdisp_JcShippingInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShippingInterface :: () -> JV {
+    return JNULL;
+}
 s_JcShippingInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingInterface {
+        jr_init_failed(jdesc_JcShippingInterface());
+        return JNULL;
+    }
     if !jci_JcShippingInterface {
         jci_JcShippingInterface = true;
+        jcb_JcShippingInterface();
+        if jxp {
+            jcf_JcShippingInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

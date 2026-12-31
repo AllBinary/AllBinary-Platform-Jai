@@ -19,6 +19,7 @@ jsd_JcDomHelper :: () {
     jsv_JcDomHelper[0] = JNULL;
 }
 jci_JcDomHelper: bool;
+jcf_JcDomHelper: bool;
 jdc_JcDomHelper: *JDesc;
 jdesc_JcDomHelper :: () -> *JDesc {
     if jdc_JcDomHelper return jdc_JcDomHelper;
@@ -67,13 +68,26 @@ jdisp_JcDomHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDomHelper_m_jclinit_0 :: () -> JV {
+jcb_JcDomHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDomHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDomHelper[X_JcDomHelper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDomHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcDomHelper {
+        jr_init_failed(jdesc_JcDomHelper());
+        return JNULL;
+    }
     if !jci_JcDomHelper {
         jci_JcDomHelper = true;
-        jt1 = s_JcDomHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDomHelper[X_JcDomHelper_f_instance] = jt1;
+        jcb_JcDomHelper();
+        if jxp {
+            jcf_JcDomHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

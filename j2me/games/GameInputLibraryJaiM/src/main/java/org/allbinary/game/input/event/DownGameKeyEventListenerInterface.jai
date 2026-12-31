@@ -6,6 +6,7 @@ jsv_JcDownGameKeyEventListenerInterface: [1] JV;
 jsd_JcDownGameKeyEventListenerInterface :: () {
 }
 jci_JcDownGameKeyEventListenerInterface: bool;
+jcf_JcDownGameKeyEventListenerInterface: bool;
 jdc_JcDownGameKeyEventListenerInterface: *JDesc;
 jdesc_JcDownGameKeyEventListenerInterface :: () -> *JDesc {
     if jdc_JcDownGameKeyEventListenerInterface return jdc_JcDownGameKeyEventListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcDownGameKeyEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDownGameKeyEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDownGameKeyEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownGameKeyEventListenerInterface {
+        jr_init_failed(jdesc_JcDownGameKeyEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcDownGameKeyEventListenerInterface {
         jci_JcDownGameKeyEventListenerInterface = true;
+        jcb_JcDownGameKeyEventListenerInterface();
+        if jxp {
+            jcf_JcDownGameKeyEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

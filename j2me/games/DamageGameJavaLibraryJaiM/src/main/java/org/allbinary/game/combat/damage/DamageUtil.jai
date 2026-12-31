@@ -12,6 +12,7 @@ jsd_JcDamageUtil :: () {
     jsv_JcDamageUtil[0] = JNULL;
 }
 jci_JcDamageUtil: bool;
+jcf_JcDamageUtil: bool;
 jdc_JcDamageUtil: *JDesc;
 jdesc_JcDamageUtil :: () -> *JDesc {
     if jdc_JcDamageUtil return jdc_JcDamageUtil;
@@ -45,13 +46,26 @@ jdisp_JcDamageUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDamageUtil_m_jclinit_0 :: () -> JV {
+jcb_JcDamageUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDamageUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDamageUtil[X_JcDamageUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDamageUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcDamageUtil {
+        jr_init_failed(jdesc_JcDamageUtil());
+        return JNULL;
+    }
     if !jci_JcDamageUtil {
         jci_JcDamageUtil = true;
-        jt1 = s_JcDamageUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDamageUtil[X_JcDamageUtil_f_instance] = jt1;
+        jcb_JcDamageUtil();
+        if jxp {
+            jcf_JcDamageUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

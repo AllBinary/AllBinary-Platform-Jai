@@ -24,6 +24,7 @@ jsd_JcRawKeyEventHandler :: () {
     jsv_JcRawKeyEventHandler[2] = JNULL;
 }
 jci_JcRawKeyEventHandler: bool;
+jcf_JcRawKeyEventHandler: bool;
 jdc_JcRawKeyEventHandler: *JDesc;
 jdesc_JcRawKeyEventHandler :: () -> *JDesc {
     if jdc_JcRawKeyEventHandler return jdc_JcRawKeyEventHandler;
@@ -73,15 +74,28 @@ jdisp_JcRawKeyEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRawKeyEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcRawKeyEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRawKeyEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRawKeyEventHandler[X_JcRawKeyEventHandler_f_instance] = jt1;
+    jsv_JcRawKeyEventHandler[X_JcRawKeyEventHandler_f_TOTAL__LISTENERS] = jr_s("Total Listeners: ");
+    jsv_JcRawKeyEventHandler[X_JcRawKeyEventHandler_f_LISTENER__LABEL] = jr_s(" Listener: ");
+    return JNULL;
+}
+s_JcRawKeyEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcRawKeyEventHandler {
+        jr_init_failed(jdesc_JcRawKeyEventHandler());
+        return JNULL;
+    }
     if !jci_JcRawKeyEventHandler {
         jci_JcRawKeyEventHandler = true;
-        jt1 = s_JcRawKeyEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRawKeyEventHandler[X_JcRawKeyEventHandler_f_instance] = jt1;
-        jsv_JcRawKeyEventHandler[X_JcRawKeyEventHandler_f_TOTAL__LISTENERS] = jr_s("Total Listeners: ");
-        jsv_JcRawKeyEventHandler[X_JcRawKeyEventHandler_f_LISTENER__LABEL] = jr_s(" Listener: ");
+        jcb_JcRawKeyEventHandler();
+        if jxp {
+            jcf_JcRawKeyEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

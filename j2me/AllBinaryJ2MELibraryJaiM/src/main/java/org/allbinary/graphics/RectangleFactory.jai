@@ -10,6 +10,7 @@ jsd_JcRectangleFactory :: () {
     jsv_JcRectangleFactory[1] = JNULL;
 }
 jci_JcRectangleFactory: bool;
+jcf_JcRectangleFactory: bool;
 jdc_JcRectangleFactory: *JDesc;
 jdesc_JcRectangleFactory :: () -> *JDesc {
     if jdc_JcRectangleFactory return jdc_JcRectangleFactory;
@@ -37,20 +38,33 @@ jdisp_JcRectangleFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRectangleFactory_m_jclinit_0 :: () -> JV {
+jcb_JcRectangleFactory :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcPointFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__ZERO__ZERO);
+    if jxp return JNULL;
+    jt3 = s_JcRectangle_m_jnew_3(jt2, jI(0), jI(0));
+    if jxp return JNULL;
+    jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON] = jt3;
+    jt1 = jr_newarr(JV.[jI(0), jI(0)], JNULL);
+    if jxp return JNULL;
+    jsv_JcRectangleFactory[X_JcRectangleFactory_f_ARRAY__OF__ARRAYS] = jt1;
+    return JNULL;
+}
+s_JcRectangleFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRectangleFactory {
+        jr_init_failed(jdesc_JcRectangleFactory());
+        return JNULL;
+    }
     if !jci_JcRectangleFactory {
         jci_JcRectangleFactory = true;
-        jt1 = s_JcPointFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__ZERO__ZERO);
-        if jxp return JNULL;
-        jt3 = s_JcRectangle_m_jnew_3(jt2, jI(0), jI(0));
-        if jxp return JNULL;
-        jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON] = jt3;
-        jt1 = jr_newarr(JV.[jI(0), jI(0)], JNULL);
-        if jxp return JNULL;
-        jsv_JcRectangleFactory[X_JcRectangleFactory_f_ARRAY__OF__ARRAYS] = jt1;
+        jcb_JcRectangleFactory();
+        if jxp {
+            jcf_JcRectangleFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

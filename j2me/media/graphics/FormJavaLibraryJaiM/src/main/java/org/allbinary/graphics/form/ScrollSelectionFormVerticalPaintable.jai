@@ -8,6 +8,7 @@ jsv_JcScrollSelectionFormVerticalPaintable: [1] JV;
 jsd_JcScrollSelectionFormVerticalPaintable :: () {
 }
 jci_JcScrollSelectionFormVerticalPaintable: bool;
+jcf_JcScrollSelectionFormVerticalPaintable: bool;
 jdc_JcScrollSelectionFormVerticalPaintable: *JDesc;
 jdesc_JcScrollSelectionFormVerticalPaintable :: () -> *JDesc {
     if jdc_JcScrollSelectionFormVerticalPaintable return jdc_JcScrollSelectionFormVerticalPaintable;
@@ -35,12 +36,25 @@ jdisp_JcScrollSelectionFormVerticalPaintable :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollSelectionFormVerticalPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcScrollSelectionFormVerticalPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcItemIndexPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollSelectionFormVerticalPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollSelectionFormVerticalPaintable {
+        jr_init_failed(jdesc_JcScrollSelectionFormVerticalPaintable());
+        return JNULL;
+    }
     if !jci_JcScrollSelectionFormVerticalPaintable {
         jci_JcScrollSelectionFormVerticalPaintable = true;
-        jt1 = s_JcItemIndexPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollSelectionFormVerticalPaintable();
+        if jxp {
+            jcf_JcScrollSelectionFormVerticalPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

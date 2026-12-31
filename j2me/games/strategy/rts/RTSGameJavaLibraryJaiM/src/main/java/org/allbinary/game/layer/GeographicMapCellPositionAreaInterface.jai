@@ -9,6 +9,7 @@ jsv_JcGeographicMapCellPositionAreaInterface: [1] JV;
 jsd_JcGeographicMapCellPositionAreaInterface :: () {
 }
 jci_JcGeographicMapCellPositionAreaInterface: bool;
+jcf_JcGeographicMapCellPositionAreaInterface: bool;
 jdc_JcGeographicMapCellPositionAreaInterface: *JDesc;
 jdesc_JcGeographicMapCellPositionAreaInterface :: () -> *JDesc {
     if jdc_JcGeographicMapCellPositionAreaInterface return jdc_JcGeographicMapCellPositionAreaInterface;
@@ -39,9 +40,22 @@ jdisp_JcGeographicMapCellPositionAreaInterface :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGeographicMapCellPositionAreaInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGeographicMapCellPositionAreaInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapCellPositionAreaInterface {
+        jr_init_failed(jdesc_JcGeographicMapCellPositionAreaInterface());
+        return JNULL;
+    }
     if !jci_JcGeographicMapCellPositionAreaInterface {
         jci_JcGeographicMapCellPositionAreaInterface = true;
+        jcb_JcGeographicMapCellPositionAreaInterface();
+        if jxp {
+            jcf_JcGeographicMapCellPositionAreaInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

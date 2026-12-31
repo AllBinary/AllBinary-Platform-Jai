@@ -8,6 +8,7 @@ jsv_JcBasicArrayListResetablePool: [1] JV;
 jsd_JcBasicArrayListResetablePool :: () {
 }
 jci_JcBasicArrayListResetablePool: bool;
+jcf_JcBasicArrayListResetablePool: bool;
 jdc_JcBasicArrayListResetablePool: *JDesc;
 jdesc_JcBasicArrayListResetablePool :: () -> *JDesc {
     if jdc_JcBasicArrayListResetablePool return jdc_JcBasicArrayListResetablePool;
@@ -36,12 +37,25 @@ jdisp_JcBasicArrayListResetablePool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicArrayListResetablePool_m_jclinit_0 :: () -> JV {
+jcb_JcBasicArrayListResetablePool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbstractArrayListPool_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicArrayListResetablePool_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicArrayListResetablePool {
+        jr_init_failed(jdesc_JcBasicArrayListResetablePool());
+        return JNULL;
+    }
     if !jci_JcBasicArrayListResetablePool {
         jci_JcBasicArrayListResetablePool = true;
-        jt1 = s_JcAbstractArrayListPool_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicArrayListResetablePool();
+        if jxp {
+            jcf_JcBasicArrayListResetablePool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcOverlayPaintable: [1] JV;
 jsd_JcOverlayPaintable :: () {
 }
 jci_JcOverlayPaintable: bool;
+jcf_JcOverlayPaintable: bool;
 jdc_JcOverlayPaintable: *JDesc;
 jdesc_JcOverlayPaintable :: () -> *JDesc {
     if jdc_JcOverlayPaintable return jdc_JcOverlayPaintable;
@@ -41,12 +42,25 @@ jdisp_JcOverlayPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOverlayPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcOverlayPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOverlayPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcOverlayPaintable {
+        jr_init_failed(jdesc_JcOverlayPaintable());
+        return JNULL;
+    }
     if !jci_JcOverlayPaintable {
         jci_JcOverlayPaintable = true;
-        jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOverlayPaintable();
+        if jxp {
+            jcf_JcOverlayPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

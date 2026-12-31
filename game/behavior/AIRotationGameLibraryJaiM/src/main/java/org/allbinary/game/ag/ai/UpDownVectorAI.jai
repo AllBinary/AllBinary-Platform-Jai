@@ -9,6 +9,7 @@ jsv_JcUpDownVectorAI: [1] JV;
 jsd_JcUpDownVectorAI :: () {
 }
 jci_JcUpDownVectorAI: bool;
+jcf_JcUpDownVectorAI: bool;
 jdc_JcUpDownVectorAI: *JDesc;
 jdesc_JcUpDownVectorAI :: () -> *JDesc {
     if jdc_JcUpDownVectorAI return jdc_JcUpDownVectorAI;
@@ -37,12 +38,25 @@ jdisp_JcUpDownVectorAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpDownVectorAI_m_jclinit_0 :: () -> JV {
+jcb_JcUpDownVectorAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUpDownVectorAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpDownVectorAI {
+        jr_init_failed(jdesc_JcUpDownVectorAI());
+        return JNULL;
+    }
     if !jci_JcUpDownVectorAI {
         jci_JcUpDownVectorAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUpDownVectorAI();
+        if jxp {
+            jcf_JcUpDownVectorAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcCustomGameMenuUtil: [1] JV;
 jsd_JcCustomGameMenuUtil :: () {
 }
 jci_JcCustomGameMenuUtil: bool;
+jcf_JcCustomGameMenuUtil: bool;
 jdc_JcCustomGameMenuUtil: *JDesc;
 jdesc_JcCustomGameMenuUtil :: () -> *JDesc {
     if jdc_JcCustomGameMenuUtil return jdc_JcCustomGameMenuUtil;
@@ -33,9 +34,22 @@ jdisp_JcCustomGameMenuUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomGameMenuUtil :: () -> JV {
+    return JNULL;
+}
 s_JcCustomGameMenuUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomGameMenuUtil {
+        jr_init_failed(jdesc_JcCustomGameMenuUtil());
+        return JNULL;
+    }
     if !jci_JcCustomGameMenuUtil {
         jci_JcCustomGameMenuUtil = true;
+        jcb_JcCustomGameMenuUtil();
+        if jxp {
+            jcf_JcCustomGameMenuUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

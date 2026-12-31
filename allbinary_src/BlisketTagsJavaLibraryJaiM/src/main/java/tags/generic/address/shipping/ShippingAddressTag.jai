@@ -8,6 +8,7 @@ jsv_JcShippingAddressTag: [1] JV;
 jsd_JcShippingAddressTag :: () {
 }
 jci_JcShippingAddressTag: bool;
+jcf_JcShippingAddressTag: bool;
 jdc_JcShippingAddressTag: *JDesc;
 jdesc_JcShippingAddressTag :: () -> *JDesc {
     if jdc_JcShippingAddressTag return jdc_JcShippingAddressTag;
@@ -38,12 +39,25 @@ jdisp_JcShippingAddressTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShippingAddressTag_m_jclinit_0 :: () -> JV {
+jcb_JcShippingAddressTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcShippingAddressTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingAddressTag {
+        jr_init_failed(jdesc_JcShippingAddressTag());
+        return JNULL;
+    }
     if !jci_JcShippingAddressTag {
         jci_JcShippingAddressTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcShippingAddressTag();
+        if jxp {
+            jcf_JcShippingAddressTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

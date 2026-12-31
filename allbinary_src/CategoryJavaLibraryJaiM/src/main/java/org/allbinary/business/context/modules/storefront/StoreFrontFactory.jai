@@ -6,6 +6,7 @@ jsv_JcStoreFrontFactory: [1] JV;
 jsd_JcStoreFrontFactory :: () {
 }
 jci_JcStoreFrontFactory: bool;
+jcf_JcStoreFrontFactory: bool;
 jdc_JcStoreFrontFactory: *JDesc;
 jdesc_JcStoreFrontFactory :: () -> *JDesc {
     if jdc_JcStoreFrontFactory return jdc_JcStoreFrontFactory;
@@ -33,9 +34,22 @@ jdisp_JcStoreFrontFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStoreFrontFactory :: () -> JV {
+    return JNULL;
+}
 s_JcStoreFrontFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontFactory {
+        jr_init_failed(jdesc_JcStoreFrontFactory());
+        return JNULL;
+    }
     if !jci_JcStoreFrontFactory {
         jci_JcStoreFrontFactory = true;
+        jcb_JcStoreFrontFactory();
+        if jxp {
+            jcf_JcStoreFrontFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

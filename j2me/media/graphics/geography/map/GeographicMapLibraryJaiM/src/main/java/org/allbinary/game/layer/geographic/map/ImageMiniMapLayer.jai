@@ -10,6 +10,7 @@ jsv_JcImageMiniMapLayer: [1] JV;
 jsd_JcImageMiniMapLayer :: () {
 }
 jci_JcImageMiniMapLayer: bool;
+jcf_JcImageMiniMapLayer: bool;
 jdc_JcImageMiniMapLayer: *JDesc;
 jdesc_JcImageMiniMapLayer :: () -> *JDesc {
     if jdc_JcImageMiniMapLayer return jdc_JcImageMiniMapLayer;
@@ -40,12 +41,25 @@ jdisp_JcImageMiniMapLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageMiniMapLayer_m_jclinit_0 :: () -> JV {
+jcb_JcImageMiniMapLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMiniMapLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageMiniMapLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageMiniMapLayer {
+        jr_init_failed(jdesc_JcImageMiniMapLayer());
+        return JNULL;
+    }
     if !jci_JcImageMiniMapLayer {
         jci_JcImageMiniMapLayer = true;
-        jt1 = s_JcMiniMapLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageMiniMapLayer();
+        if jxp {
+            jcf_JcImageMiniMapLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

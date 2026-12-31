@@ -7,6 +7,7 @@ jsv_JcJvmStatisticsView: [1] JV;
 jsd_JcJvmStatisticsView :: () {
 }
 jci_JcJvmStatisticsView: bool;
+jcf_JcJvmStatisticsView: bool;
 jdc_JcJvmStatisticsView: *JDesc;
 jdesc_JcJvmStatisticsView :: () -> *JDesc {
     if jdc_JcJvmStatisticsView return jdc_JcJvmStatisticsView;
@@ -37,12 +38,25 @@ jdisp_JcJvmStatisticsView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcJvmStatisticsView_m_jclinit_0 :: () -> JV {
+jcb_JcJvmStatisticsView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJvmStatisticsMapping_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcJvmStatisticsView_m_jclinit_0 :: () -> JV {
+    if jcf_JcJvmStatisticsView {
+        jr_init_failed(jdesc_JcJvmStatisticsView());
+        return JNULL;
+    }
     if !jci_JcJvmStatisticsView {
         jci_JcJvmStatisticsView = true;
-        jt1 = s_JcJvmStatisticsMapping_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcJvmStatisticsView();
+        if jxp {
+            jcf_JcJvmStatisticsView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

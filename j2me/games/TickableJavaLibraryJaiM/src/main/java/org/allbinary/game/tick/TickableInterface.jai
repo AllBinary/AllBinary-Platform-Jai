@@ -6,6 +6,7 @@ jsv_JcTickableInterface: [1] JV;
 jsd_JcTickableInterface :: () {
 }
 jci_JcTickableInterface: bool;
+jcf_JcTickableInterface: bool;
 jdc_JcTickableInterface: *JDesc;
 jdesc_JcTickableInterface :: () -> *JDesc {
     if jdc_JcTickableInterface return jdc_JcTickableInterface;
@@ -31,9 +32,22 @@ jdisp_JcTickableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTickableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTickableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTickableInterface {
+        jr_init_failed(jdesc_JcTickableInterface());
+        return JNULL;
+    }
     if !jci_JcTickableInterface {
         jci_JcTickableInterface = true;
+        jcb_JcTickableInterface();
+        if jxp {
+            jcf_JcTickableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcCustomizersValidationView: [1] JV;
 jsd_JcCustomizersValidationView :: () {
 }
 jci_JcCustomizersValidationView: bool;
+jcf_JcCustomizersValidationView: bool;
 jdc_JcCustomizersValidationView: *JDesc;
 jdesc_JcCustomizersValidationView :: () -> *JDesc {
     if jdc_JcCustomizersValidationView return jdc_JcCustomizersValidationView;
@@ -48,12 +49,25 @@ jdisp_JcCustomizersValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomizersValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcCustomizersValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomizersView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomizersValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomizersValidationView {
+        jr_init_failed(jdesc_JcCustomizersValidationView());
+        return JNULL;
+    }
     if !jci_JcCustomizersValidationView {
         jci_JcCustomizersValidationView = true;
-        jt1 = s_JcCustomizersView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomizersValidationView();
+        if jxp {
+            jcf_JcCustomizersValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

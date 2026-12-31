@@ -6,6 +6,7 @@ jsv_JcDropLayerInterface: [1] JV;
 jsd_JcDropLayerInterface :: () {
 }
 jci_JcDropLayerInterface: bool;
+jcf_JcDropLayerInterface: bool;
 jdc_JcDropLayerInterface: *JDesc;
 jdesc_JcDropLayerInterface :: () -> *JDesc {
     if jdc_JcDropLayerInterface return jdc_JcDropLayerInterface;
@@ -31,9 +32,22 @@ jdisp_JcDropLayerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDropLayerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDropLayerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDropLayerInterface {
+        jr_init_failed(jdesc_JcDropLayerInterface());
+        return JNULL;
+    }
     if !jci_JcDropLayerInterface {
         jci_JcDropLayerInterface = true;
+        jcb_JcDropLayerInterface();
+        if jxp {
+            jcf_JcDropLayerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

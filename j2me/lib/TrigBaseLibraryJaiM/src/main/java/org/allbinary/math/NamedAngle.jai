@@ -7,6 +7,7 @@ jsv_JcNamedAngle: [1] JV;
 jsd_JcNamedAngle :: () {
 }
 jci_JcNamedAngle: bool;
+jcf_JcNamedAngle: bool;
 jdc_JcNamedAngle: *JDesc;
 jdesc_JcNamedAngle :: () -> *JDesc {
     if jdc_JcNamedAngle return jdc_JcNamedAngle;
@@ -32,12 +33,25 @@ jdisp_JcNamedAngle :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNamedAngle_m_jclinit_0 :: () -> JV {
+jcb_JcNamedAngle :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAngle_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNamedAngle_m_jclinit_0 :: () -> JV {
+    if jcf_JcNamedAngle {
+        jr_init_failed(jdesc_JcNamedAngle());
+        return JNULL;
+    }
     if !jci_JcNamedAngle {
         jci_JcNamedAngle = true;
-        jt1 = s_JcAngle_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNamedAngle();
+        if jxp {
+            jcf_JcNamedAngle = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

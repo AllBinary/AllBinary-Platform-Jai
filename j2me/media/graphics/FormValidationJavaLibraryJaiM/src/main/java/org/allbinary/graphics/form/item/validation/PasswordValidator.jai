@@ -6,6 +6,7 @@ jsv_JcPasswordValidator: [1] JV;
 jsd_JcPasswordValidator :: () {
 }
 jci_JcPasswordValidator: bool;
+jcf_JcPasswordValidator: bool;
 jdc_JcPasswordValidator: *JDesc;
 jdesc_JcPasswordValidator :: () -> *JDesc {
     if jdc_JcPasswordValidator return jdc_JcPasswordValidator;
@@ -30,12 +31,25 @@ jdisp_JcPasswordValidator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPasswordValidator_m_jclinit_0 :: () -> JV {
+jcb_JcPasswordValidator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTextFieldItemValidator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPasswordValidator_m_jclinit_0 :: () -> JV {
+    if jcf_JcPasswordValidator {
+        jr_init_failed(jdesc_JcPasswordValidator());
+        return JNULL;
+    }
     if !jci_JcPasswordValidator {
         jci_JcPasswordValidator = true;
-        jt1 = s_JcTextFieldItemValidator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPasswordValidator();
+        if jxp {
+            jcf_JcPasswordValidator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

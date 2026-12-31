@@ -28,6 +28,7 @@ jsv_JcImageCacheBase: [1] JV;
 jsd_JcImageCacheBase :: () {
 }
 jci_JcImageCacheBase: bool;
+jcf_JcImageCacheBase: bool;
 jdc_JcImageCacheBase: *JDesc;
 jdesc_JcImageCacheBase :: () -> *JDesc {
     if jdc_JcImageCacheBase return jdc_JcImageCacheBase;
@@ -89,9 +90,22 @@ jdisp_JcImageCacheBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageCacheBase :: () -> JV {
+    return JNULL;
+}
 s_JcImageCacheBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCacheBase {
+        jr_init_failed(jdesc_JcImageCacheBase());
+        return JNULL;
+    }
     if !jci_JcImageCacheBase {
         jci_JcImageCacheBase = true;
+        jcb_JcImageCacheBase();
+        if jxp {
+            jcf_JcImageCacheBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

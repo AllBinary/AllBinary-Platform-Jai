@@ -11,6 +11,7 @@ jsd_JcGameFeatureItemStateListener :: () {
     jsv_JcGameFeatureItemStateListener[0] = JNULL;
 }
 jci_JcGameFeatureItemStateListener: bool;
+jcf_JcGameFeatureItemStateListener: bool;
 jdc_JcGameFeatureItemStateListener: *JDesc;
 jdesc_JcGameFeatureItemStateListener :: () -> *JDesc {
     if jdc_JcGameFeatureItemStateListener return jdc_JcGameFeatureItemStateListener;
@@ -40,13 +41,26 @@ jdisp_JcGameFeatureItemStateListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameFeatureItemStateListener_m_jclinit_0 :: () -> JV {
+jcb_JcGameFeatureItemStateListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicArrayListD_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameFeatureItemStateListener[X_JcGameFeatureItemStateListener_f_toggleList] = jt1;
+    return JNULL;
+}
+s_JcGameFeatureItemStateListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameFeatureItemStateListener {
+        jr_init_failed(jdesc_JcGameFeatureItemStateListener());
+        return JNULL;
+    }
     if !jci_JcGameFeatureItemStateListener {
         jci_JcGameFeatureItemStateListener = true;
-        jt1 = s_JcBasicArrayListD_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameFeatureItemStateListener[X_JcGameFeatureItemStateListener_f_toggleList] = jt1;
+        jcb_JcGameFeatureItemStateListener();
+        if jxp {
+            jcf_JcGameFeatureItemStateListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -29,6 +29,7 @@ jsv_JcAuthenticationTag: [1] JV;
 jsd_JcAuthenticationTag :: () {
 }
 jci_JcAuthenticationTag: bool;
+jcf_JcAuthenticationTag: bool;
 jdc_JcAuthenticationTag: *JDesc;
 jdesc_JcAuthenticationTag :: () -> *JDesc {
     if jdc_JcAuthenticationTag return jdc_JcAuthenticationTag;
@@ -95,12 +96,25 @@ jdisp_JcAuthenticationTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAuthenticationTag_m_jclinit_0 :: () -> JV {
+jcb_JcAuthenticationTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomTagSupport_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAuthenticationTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcAuthenticationTag {
+        jr_init_failed(jdesc_JcAuthenticationTag());
+        return JNULL;
+    }
     if !jci_JcAuthenticationTag {
         jci_JcAuthenticationTag = true;
-        jt1 = s_JcCustomTagSupport_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAuthenticationTag();
+        if jxp {
+            jcf_JcAuthenticationTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

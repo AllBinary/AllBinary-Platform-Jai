@@ -9,6 +9,7 @@ jsd_JcLastDisplayChangeEventHandler :: () {
     jsv_JcLastDisplayChangeEventHandler[0] = JNULL;
 }
 jci_JcLastDisplayChangeEventHandler: bool;
+jcf_JcLastDisplayChangeEventHandler: bool;
 jdc_JcLastDisplayChangeEventHandler: *JDesc;
 jdesc_JcLastDisplayChangeEventHandler :: () -> *JDesc {
     if jdc_JcLastDisplayChangeEventHandler return jdc_JcLastDisplayChangeEventHandler;
@@ -38,15 +39,28 @@ jdisp_JcLastDisplayChangeEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLastDisplayChangeEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcLastDisplayChangeEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcLastDisplayChangeEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLastDisplayChangeEventHandler[X_JcLastDisplayChangeEventHandler_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcLastDisplayChangeEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcLastDisplayChangeEventHandler {
+        jr_init_failed(jdesc_JcLastDisplayChangeEventHandler());
+        return JNULL;
+    }
     if !jci_JcLastDisplayChangeEventHandler {
         jci_JcLastDisplayChangeEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcLastDisplayChangeEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLastDisplayChangeEventHandler[X_JcLastDisplayChangeEventHandler_f_SINGLETON] = jt1;
+        jcb_JcLastDisplayChangeEventHandler();
+        if jxp {
+            jcf_JcLastDisplayChangeEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

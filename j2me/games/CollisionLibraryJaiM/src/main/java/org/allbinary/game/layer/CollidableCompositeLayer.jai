@@ -15,6 +15,7 @@ jsd_JcCollidableCompositeLayer :: () {
     jsv_JcCollidableCompositeLayer[0] = JNULL;
 }
 jci_JcCollidableCompositeLayer: bool;
+jcf_JcCollidableCompositeLayer: bool;
 jdc_JcCollidableCompositeLayer: *JDesc;
 jdesc_JcCollidableCompositeLayer :: () -> *JDesc {
     if jdc_JcCollidableCompositeLayer return jdc_JcCollidableCompositeLayer;
@@ -53,17 +54,30 @@ jdisp_JcCollidableCompositeLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableCompositeLayer_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableCompositeLayer :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcAllBinaryGameLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcCollidableCompositeLayer[X_JcCollidableCompositeLayer_f_NULL__COLLIDABLE__COMPOSITE__LAYER] = jt2;
+    return JNULL;
+}
+s_JcCollidableCompositeLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableCompositeLayer {
+        jr_init_failed(jdesc_JcCollidableCompositeLayer());
+        return JNULL;
+    }
     if !jci_JcCollidableCompositeLayer {
         jci_JcCollidableCompositeLayer = true;
-        jt1 = s_JcAllBinaryGameLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcCollidableCompositeLayer[X_JcCollidableCompositeLayer_f_NULL__COLLIDABLE__COMPOSITE__LAYER] = jt2;
+        jcb_JcCollidableCompositeLayer();
+        if jxp {
+            jcf_JcCollidableCompositeLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

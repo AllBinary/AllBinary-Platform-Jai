@@ -9,6 +9,7 @@ jsv_JcGameScrollMenuPaintable: [1] JV;
 jsd_JcGameScrollMenuPaintable :: () {
 }
 jci_JcGameScrollMenuPaintable: bool;
+jcf_JcGameScrollMenuPaintable: bool;
 jdc_JcGameScrollMenuPaintable: *JDesc;
 jdesc_JcGameScrollMenuPaintable :: () -> *JDesc {
     if jdc_JcGameScrollMenuPaintable return jdc_JcGameScrollMenuPaintable;
@@ -40,12 +41,25 @@ jdisp_JcGameScrollMenuPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameScrollMenuPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcGameScrollMenuPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicGameDemoPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameScrollMenuPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameScrollMenuPaintable {
+        jr_init_failed(jdesc_JcGameScrollMenuPaintable());
+        return JNULL;
+    }
     if !jci_JcGameScrollMenuPaintable {
         jci_JcGameScrollMenuPaintable = true;
-        jt1 = s_JcBasicGameDemoPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameScrollMenuPaintable();
+        if jxp {
+            jcf_JcGameScrollMenuPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

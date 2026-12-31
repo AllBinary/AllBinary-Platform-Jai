@@ -19,6 +19,7 @@ jsv_JcServiceReferenceMap: [1] JV;
 jsd_JcServiceReferenceMap :: () {
 }
 jci_JcServiceReferenceMap: bool;
+jcf_JcServiceReferenceMap: bool;
 jdc_JcServiceReferenceMap: *JDesc;
 jdesc_JcServiceReferenceMap :: () -> *JDesc {
     if jdc_JcServiceReferenceMap return jdc_JcServiceReferenceMap;
@@ -69,9 +70,22 @@ jdisp_JcServiceReferenceMap :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcServiceReferenceMap :: () -> JV {
+    return JNULL;
+}
 s_JcServiceReferenceMap_m_jclinit_0 :: () -> JV {
+    if jcf_JcServiceReferenceMap {
+        jr_init_failed(jdesc_JcServiceReferenceMap());
+        return JNULL;
+    }
     if !jci_JcServiceReferenceMap {
         jci_JcServiceReferenceMap = true;
+        jcb_JcServiceReferenceMap();
+        if jxp {
+            jcf_JcServiceReferenceMap = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

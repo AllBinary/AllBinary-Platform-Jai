@@ -11,6 +11,7 @@ jsv_JcAdminConfigurationRequestHelper: [1] JV;
 jsd_JcAdminConfigurationRequestHelper :: () {
 }
 jci_JcAdminConfigurationRequestHelper: bool;
+jcf_JcAdminConfigurationRequestHelper: bool;
 jdc_JcAdminConfigurationRequestHelper: *JDesc;
 jdesc_JcAdminConfigurationRequestHelper :: () -> *JDesc {
     if jdc_JcAdminConfigurationRequestHelper return jdc_JcAdminConfigurationRequestHelper;
@@ -43,12 +44,25 @@ jdisp_JcAdminConfigurationRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdminConfigurationRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcAdminConfigurationRequestHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifyTable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdminConfigurationRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdminConfigurationRequestHelper {
+        jr_init_failed(jdesc_JcAdminConfigurationRequestHelper());
+        return JNULL;
+    }
     if !jci_JcAdminConfigurationRequestHelper {
         jci_JcAdminConfigurationRequestHelper = true;
-        jt1 = s_JcModifyTable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdminConfigurationRequestHelper();
+        if jxp {
+            jcf_JcAdminConfigurationRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcTestRemoteHighScoresNotFinished :: () {
     jsv_JcTestRemoteHighScoresNotFinished[0] = JNULL;
 }
 jci_JcTestRemoteHighScoresNotFinished: bool;
+jcf_JcTestRemoteHighScoresNotFinished: bool;
 jdc_JcTestRemoteHighScoresNotFinished: *JDesc;
 jdesc_JcTestRemoteHighScoresNotFinished :: () -> *JDesc {
     if jdc_JcTestRemoteHighScoresNotFinished return jdc_JcTestRemoteHighScoresNotFinished;
@@ -35,10 +36,23 @@ jdisp_JcTestRemoteHighScoresNotFinished :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTestRemoteHighScoresNotFinished :: () -> JV {
+    jsv_JcTestRemoteHighScoresNotFinished[X_JcTestRemoteHighScoresNotFinished_f_PATH] = jr_s("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\");
+    return JNULL;
+}
 s_JcTestRemoteHighScoresNotFinished_m_jclinit_0 :: () -> JV {
+    if jcf_JcTestRemoteHighScoresNotFinished {
+        jr_init_failed(jdesc_JcTestRemoteHighScoresNotFinished());
+        return JNULL;
+    }
     if !jci_JcTestRemoteHighScoresNotFinished {
         jci_JcTestRemoteHighScoresNotFinished = true;
-        jsv_JcTestRemoteHighScoresNotFinished[X_JcTestRemoteHighScoresNotFinished_f_PATH] = jr_s("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\");
+        jcb_JcTestRemoteHighScoresNotFinished();
+        if jxp {
+            jcf_JcTestRemoteHighScoresNotFinished = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -28,6 +28,7 @@ jsd_JcHealth :: () {
     jsv_JcHealth[3] = JNULL;
 }
 jci_JcHealth: bool;
+jcf_JcHealth: bool;
 jdc_JcHealth: *JDesc;
 jdesc_JcHealth :: () -> *JDesc {
     if jdc_JcHealth return jdc_JcHealth;
@@ -78,16 +79,29 @@ jdisp_JcHealth :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHealth_m_jclinit_0 :: () -> JV {
+jcb_JcHealth :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHealth_m_jnew_1(jI(0));
+    if jxp return JNULL;
+    jsv_JcHealth[X_JcHealth_f_NULL__HEALTH] = jt1;
+    jsv_JcHealth[X_JcHealth_f_NAME] = jr_s("Health Resource");
+    jsv_JcHealth[X_JcHealth_f_HEALTH__LABEL] = jr_s("Health: ");
+    jsv_JcHealth[X_JcHealth_f_MAX__HEALTH__LABEL] = jr_s(" Max: ");
+    return JNULL;
+}
+s_JcHealth_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealth {
+        jr_init_failed(jdesc_JcHealth());
+        return JNULL;
+    }
     if !jci_JcHealth {
         jci_JcHealth = true;
-        jt1 = s_JcHealth_m_jnew_1(jI(0));
-        if jxp return JNULL;
-        jsv_JcHealth[X_JcHealth_f_NULL__HEALTH] = jt1;
-        jsv_JcHealth[X_JcHealth_f_NAME] = jr_s("Health Resource");
-        jsv_JcHealth[X_JcHealth_f_HEALTH__LABEL] = jr_s("Health: ");
-        jsv_JcHealth[X_JcHealth_f_MAX__HEALTH__LABEL] = jr_s(" Max: ");
+        jcb_JcHealth();
+        if jxp {
+            jcf_JcHealth = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

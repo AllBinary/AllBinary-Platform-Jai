@@ -10,6 +10,7 @@ jsd_JcGameLimitedCommandTextItemArrayFactory :: () {
     jsv_JcGameLimitedCommandTextItemArrayFactory[0] = JNULL;
 }
 jci_JcGameLimitedCommandTextItemArrayFactory: bool;
+jcf_JcGameLimitedCommandTextItemArrayFactory: bool;
 jdc_JcGameLimitedCommandTextItemArrayFactory: *JDesc;
 jdesc_JcGameLimitedCommandTextItemArrayFactory :: () -> *JDesc {
     if jdc_JcGameLimitedCommandTextItemArrayFactory return jdc_JcGameLimitedCommandTextItemArrayFactory;
@@ -40,13 +41,26 @@ jdisp_JcGameLimitedCommandTextItemArrayFactory :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameLimitedCommandTextItemArrayFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameLimitedCommandTextItemArrayFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameLimitedCommandTextItemArrayFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameLimitedCommandTextItemArrayFactory[X_JcGameLimitedCommandTextItemArrayFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameLimitedCommandTextItemArrayFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameLimitedCommandTextItemArrayFactory {
+        jr_init_failed(jdesc_JcGameLimitedCommandTextItemArrayFactory());
+        return JNULL;
+    }
     if !jci_JcGameLimitedCommandTextItemArrayFactory {
         jci_JcGameLimitedCommandTextItemArrayFactory = true;
-        jt1 = s_JcGameLimitedCommandTextItemArrayFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameLimitedCommandTextItemArrayFactory[X_JcGameLimitedCommandTextItemArrayFactory_f_instance] = jt1;
+        jcb_JcGameLimitedCommandTextItemArrayFactory();
+        if jxp {
+            jcf_JcGameLimitedCommandTextItemArrayFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsv_JcBasicItemValidation: [1] JV;
 jsd_JcBasicItemValidation :: () {
 }
 jci_JcBasicItemValidation: bool;
+jcf_JcBasicItemValidation: bool;
 jdc_JcBasicItemValidation: *JDesc;
 jdesc_JcBasicItemValidation :: () -> *JDesc {
     if jdc_JcBasicItemValidation return jdc_JcBasicItemValidation;
@@ -50,12 +51,25 @@ jdisp_JcBasicItemValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicItemValidation_m_jclinit_0 :: () -> JV {
+jcb_JcBasicItemValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicItemValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicItemValidation {
+        jr_init_failed(jdesc_JcBasicItemValidation());
+        return JNULL;
+    }
     if !jci_JcBasicItemValidation {
         jci_JcBasicItemValidation = true;
-        jt1 = s_JcValidation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasicItemValidation();
+        if jxp {
+            jcf_JcBasicItemValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcVelocityBehaviorBase: [1] JV;
 jsd_JcVelocityBehaviorBase :: () {
 }
 jci_JcVelocityBehaviorBase: bool;
+jcf_JcVelocityBehaviorBase: bool;
 jdc_JcVelocityBehaviorBase: *JDesc;
 jdesc_JcVelocityBehaviorBase :: () -> *JDesc {
     if jdc_JcVelocityBehaviorBase return jdc_JcVelocityBehaviorBase;
@@ -42,9 +43,22 @@ jdisp_JcVelocityBehaviorBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVelocityBehaviorBase :: () -> JV {
+    return JNULL;
+}
 s_JcVelocityBehaviorBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcVelocityBehaviorBase {
+        jr_init_failed(jdesc_JcVelocityBehaviorBase());
+        return JNULL;
+    }
     if !jci_JcVelocityBehaviorBase {
         jci_JcVelocityBehaviorBase = true;
+        jcb_JcVelocityBehaviorBase();
+        if jxp {
+            jcf_JcVelocityBehaviorBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

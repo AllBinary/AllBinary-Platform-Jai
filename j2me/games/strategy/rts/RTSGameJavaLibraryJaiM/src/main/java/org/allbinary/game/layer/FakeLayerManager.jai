@@ -11,6 +11,7 @@ jsv_JcFakeLayerManager: [1] JV;
 jsd_JcFakeLayerManager :: () {
 }
 jci_JcFakeLayerManager: bool;
+jcf_JcFakeLayerManager: bool;
 jdc_JcFakeLayerManager: *JDesc;
 jdesc_JcFakeLayerManager :: () -> *JDesc {
     if jdc_JcFakeLayerManager return jdc_JcFakeLayerManager;
@@ -44,12 +45,25 @@ jdisp_JcFakeLayerManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFakeLayerManager_m_jclinit_0 :: () -> JV {
+jcb_JcFakeLayerManager :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryGameLayerManager_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcFakeLayerManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcFakeLayerManager {
+        jr_init_failed(jdesc_JcFakeLayerManager());
+        return JNULL;
+    }
     if !jci_JcFakeLayerManager {
         jci_JcFakeLayerManager = true;
-        jt1 = s_JcAllBinaryGameLayerManager_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcFakeLayerManager();
+        if jxp {
+            jcf_JcFakeLayerManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

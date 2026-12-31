@@ -18,6 +18,7 @@ jsd_JcInputRobotFactory :: () {
     jsv_JcInputRobotFactory[0] = JNULL;
 }
 jci_JcInputRobotFactory: bool;
+jcf_JcInputRobotFactory: bool;
 jdc_JcInputRobotFactory: *JDesc;
 jdesc_JcInputRobotFactory :: () -> *JDesc {
     if jdc_JcInputRobotFactory return jdc_JcInputRobotFactory;
@@ -61,13 +62,26 @@ jdisp_JcInputRobotFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputRobotFactory_m_jclinit_0 :: () -> JV {
+jcb_JcInputRobotFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInputRobotFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInputRobotFactory[X_JcInputRobotFactory_f_inputRobotFactory] = jt1;
+    return JNULL;
+}
+s_JcInputRobotFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputRobotFactory {
+        jr_init_failed(jdesc_JcInputRobotFactory());
+        return JNULL;
+    }
     if !jci_JcInputRobotFactory {
         jci_JcInputRobotFactory = true;
-        jt1 = s_JcInputRobotFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInputRobotFactory[X_JcInputRobotFactory_f_inputRobotFactory] = jt1;
+        jcb_JcInputRobotFactory();
+        if jxp {
+            jcf_JcInputRobotFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

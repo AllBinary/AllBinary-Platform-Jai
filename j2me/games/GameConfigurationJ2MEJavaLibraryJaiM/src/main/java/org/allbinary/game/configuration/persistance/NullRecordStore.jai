@@ -8,6 +8,7 @@ jsd_JcNullRecordStore :: () {
     jsv_JcNullRecordStore[0] = JNULL;
 }
 jci_JcNullRecordStore: bool;
+jcf_JcNullRecordStore: bool;
 jdc_JcNullRecordStore: *JDesc;
 jdesc_JcNullRecordStore :: () -> *JDesc {
     if jdc_JcNullRecordStore return jdc_JcNullRecordStore;
@@ -35,15 +36,28 @@ jdisp_JcNullRecordStore :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullRecordStore_m_jclinit_0 :: () -> JV {
+jcb_JcNullRecordStore :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRecordStore_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullRecordStore_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE] = jt1;
+    return JNULL;
+}
+s_JcNullRecordStore_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullRecordStore {
+        jr_init_failed(jdesc_JcNullRecordStore());
+        return JNULL;
+    }
     if !jci_JcNullRecordStore {
         jci_JcNullRecordStore = true;
-        jt1 = s_JcRecordStore_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullRecordStore_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE] = jt1;
+        jcb_JcNullRecordStore();
+        if jxp {
+            jcf_JcNullRecordStore = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

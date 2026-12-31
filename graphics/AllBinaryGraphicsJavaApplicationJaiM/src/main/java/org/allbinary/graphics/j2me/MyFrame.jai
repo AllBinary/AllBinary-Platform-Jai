@@ -108,6 +108,7 @@ jsd_JcMyFrame :: () {
     jsv_JcMyFrame[5] = JNULL;
 }
 jci_JcMyFrame: bool;
+jcf_JcMyFrame: bool;
 jdc_JcMyFrame: *JDesc;
 jdesc_JcMyFrame :: () -> *JDesc {
     if jdc_JcMyFrame return jdc_JcMyFrame;
@@ -263,31 +264,44 @@ jdisp_JcMyFrame :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMyFrame_m_jclinit_0 :: () -> JV {
+jcb_JcMyFrame :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcJFrame_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcMyFrame[X_JcMyFrame_f_MAXWORKAREAS] = jI(10);
+    jsv_JcMyFrame[X_JcMyFrame_f_numberOfWorkAreas] = jI(0);
+    jsv_JcMyFrame[X_JcMyFrame_f_PATH] = jr_s("G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication");
+    jt1 = jsv_JcMyFrame[X_JcMyFrame_f_PATH];
+    jt2 = jr_str(jt1);
+    if jxp return JNULL;
+    jt3 = jr_str(jr_s("/save"));
+    if jxp return JNULL;
+    jt4 = jr_cat(jt2, jt3);
+    if jxp return JNULL;
+    jsv_JcMyFrame[X_JcMyFrame_f_SAVE__PATH] = jt4;
+    jt1 = jsv_JcMyFrame[X_JcMyFrame_f_PATH];
+    jt2 = jr_str(jt1);
+    if jxp return JNULL;
+    jt3 = jr_str(jr_s("/templates/export"));
+    if jxp return JNULL;
+    jt4 = jr_cat(jt2, jt3);
+    if jxp return JNULL;
+    jsv_JcMyFrame[X_JcMyFrame_f_TEMPLATE__EXPORT__PATH] = jt4;
+    return JNULL;
+}
+s_JcMyFrame_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyFrame {
+        jr_init_failed(jdesc_JcMyFrame());
+        return JNULL;
+    }
     if !jci_JcMyFrame {
         jci_JcMyFrame = true;
-        jt1 = s_JcJFrame_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcMyFrame[X_JcMyFrame_f_MAXWORKAREAS] = jI(10);
-        jsv_JcMyFrame[X_JcMyFrame_f_numberOfWorkAreas] = jI(0);
-        jsv_JcMyFrame[X_JcMyFrame_f_PATH] = jr_s("G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication");
-        jt1 = jsv_JcMyFrame[X_JcMyFrame_f_PATH];
-        jt2 = jr_str(jt1);
-        if jxp return JNULL;
-        jt3 = jr_str(jr_s("/save"));
-        if jxp return JNULL;
-        jt4 = jr_cat(jt2, jt3);
-        if jxp return JNULL;
-        jsv_JcMyFrame[X_JcMyFrame_f_SAVE__PATH] = jt4;
-        jt1 = jsv_JcMyFrame[X_JcMyFrame_f_PATH];
-        jt2 = jr_str(jt1);
-        if jxp return JNULL;
-        jt3 = jr_str(jr_s("/templates/export"));
-        if jxp return JNULL;
-        jt4 = jr_cat(jt2, jt3);
-        if jxp return JNULL;
-        jsv_JcMyFrame[X_JcMyFrame_f_TEMPLATE__EXPORT__PATH] = jt4;
+        jcb_JcMyFrame();
+        if jxp {
+            jcf_JcMyFrame = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

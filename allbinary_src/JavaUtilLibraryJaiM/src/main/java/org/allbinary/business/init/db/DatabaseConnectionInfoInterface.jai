@@ -23,6 +23,7 @@ jsv_JcDatabaseConnectionInfoInterface: [1] JV;
 jsd_JcDatabaseConnectionInfoInterface :: () {
 }
 jci_JcDatabaseConnectionInfoInterface: bool;
+jcf_JcDatabaseConnectionInfoInterface: bool;
 jdc_JcDatabaseConnectionInfoInterface: *JDesc;
 jdesc_JcDatabaseConnectionInfoInterface :: () -> *JDesc {
     if jdc_JcDatabaseConnectionInfoInterface return jdc_JcDatabaseConnectionInfoInterface;
@@ -81,9 +82,22 @@ jdisp_JcDatabaseConnectionInfoInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDatabaseConnectionInfoInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDatabaseConnectionInfoInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDatabaseConnectionInfoInterface {
+        jr_init_failed(jdesc_JcDatabaseConnectionInfoInterface());
+        return JNULL;
+    }
     if !jci_JcDatabaseConnectionInfoInterface {
         jci_JcDatabaseConnectionInfoInterface = true;
+        jcb_JcDatabaseConnectionInfoInterface();
+        if jxp {
+            jcf_JcDatabaseConnectionInfoInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

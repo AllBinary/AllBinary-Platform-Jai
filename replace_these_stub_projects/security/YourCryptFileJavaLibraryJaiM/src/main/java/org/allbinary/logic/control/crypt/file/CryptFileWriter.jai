@@ -7,6 +7,7 @@ jsv_JcCryptFileWriter: [1] JV;
 jsd_JcCryptFileWriter :: () {
 }
 jci_JcCryptFileWriter: bool;
+jcf_JcCryptFileWriter: bool;
 jdc_JcCryptFileWriter: *JDesc;
 jdesc_JcCryptFileWriter :: () -> *JDesc {
     if jdc_JcCryptFileWriter return jdc_JcCryptFileWriter;
@@ -33,9 +34,22 @@ jdisp_JcCryptFileWriter :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCryptFileWriter :: () -> JV {
+    return JNULL;
+}
 s_JcCryptFileWriter_m_jclinit_0 :: () -> JV {
+    if jcf_JcCryptFileWriter {
+        jr_init_failed(jdesc_JcCryptFileWriter());
+        return JNULL;
+    }
     if !jci_JcCryptFileWriter {
         jci_JcCryptFileWriter = true;
+        jcb_JcCryptFileWriter();
+        if jxp {
+            jcf_JcCryptFileWriter = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

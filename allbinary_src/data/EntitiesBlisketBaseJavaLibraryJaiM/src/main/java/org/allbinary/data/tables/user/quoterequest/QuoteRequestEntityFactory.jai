@@ -10,6 +10,7 @@ jsd_JcQuoteRequestEntityFactory :: () {
     jsv_JcQuoteRequestEntityFactory[0] = JNULL;
 }
 jci_JcQuoteRequestEntityFactory: bool;
+jcf_JcQuoteRequestEntityFactory: bool;
 jdc_JcQuoteRequestEntityFactory: *JDesc;
 jdesc_JcQuoteRequestEntityFactory :: () -> *JDesc {
     if jdc_JcQuoteRequestEntityFactory return jdc_JcQuoteRequestEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcQuoteRequestEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcQuoteRequestEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcQuoteRequestEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcQuoteRequestEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcQuoteRequestEntityFactory[X_JcQuoteRequestEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcQuoteRequestEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcQuoteRequestEntityFactory {
+        jr_init_failed(jdesc_JcQuoteRequestEntityFactory());
+        return JNULL;
+    }
     if !jci_JcQuoteRequestEntityFactory {
         jci_JcQuoteRequestEntityFactory = true;
-        jt1 = s_JcQuoteRequestEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcQuoteRequestEntityFactory[X_JcQuoteRequestEntityFactory_f_instance] = jt1;
+        jcb_JcQuoteRequestEntityFactory();
+        if jxp {
+            jcf_JcQuoteRequestEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

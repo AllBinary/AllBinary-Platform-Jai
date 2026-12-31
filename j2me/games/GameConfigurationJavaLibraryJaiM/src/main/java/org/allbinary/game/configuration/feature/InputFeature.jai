@@ -6,6 +6,7 @@ jsv_JcInputFeature: [1] JV;
 jsd_JcInputFeature :: () {
 }
 jci_JcInputFeature: bool;
+jcf_JcInputFeature: bool;
 jdc_JcInputFeature: *JDesc;
 jdesc_JcInputFeature :: () -> *JDesc {
     if jdc_JcInputFeature return jdc_JcInputFeature;
@@ -30,12 +31,25 @@ jdisp_JcInputFeature :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputFeature_m_jclinit_0 :: () -> JV {
+jcb_JcInputFeature :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFeature_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInputFeature_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputFeature {
+        jr_init_failed(jdesc_JcInputFeature());
+        return JNULL;
+    }
     if !jci_JcInputFeature {
         jci_JcInputFeature = true;
-        jt1 = s_JcFeature_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInputFeature();
+        if jxp {
+            jcf_JcInputFeature = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

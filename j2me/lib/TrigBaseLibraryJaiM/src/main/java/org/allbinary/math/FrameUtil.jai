@@ -11,6 +11,7 @@ jsd_JcFrameUtil :: () {
     jsv_JcFrameUtil[0] = JNULL;
 }
 jci_JcFrameUtil: bool;
+jcf_JcFrameUtil: bool;
 jdc_JcFrameUtil: *JDesc;
 jdesc_JcFrameUtil :: () -> *JDesc {
     if jdc_JcFrameUtil return jdc_JcFrameUtil;
@@ -44,13 +45,26 @@ jdisp_JcFrameUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFrameUtil_m_jclinit_0 :: () -> JV {
+jcb_JcFrameUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFrameUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFrameUtil[X_JcFrameUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFrameUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcFrameUtil {
+        jr_init_failed(jdesc_JcFrameUtil());
+        return JNULL;
+    }
     if !jci_JcFrameUtil {
         jci_JcFrameUtil = true;
-        jt1 = s_JcFrameUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFrameUtil[X_JcFrameUtil_f_instance] = jt1;
+        jcb_JcFrameUtil();
+        if jxp {
+            jcf_JcFrameUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

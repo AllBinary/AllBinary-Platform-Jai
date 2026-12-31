@@ -8,6 +8,7 @@ jsv_JcSelectableTextItem: [1] JV;
 jsd_JcSelectableTextItem :: () {
 }
 jci_JcSelectableTextItem: bool;
+jcf_JcSelectableTextItem: bool;
 jdc_JcSelectableTextItem: *JDesc;
 jdesc_JcSelectableTextItem :: () -> *JDesc {
     if jdc_JcSelectableTextItem return jdc_JcSelectableTextItem;
@@ -36,12 +37,25 @@ jdisp_JcSelectableTextItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSelectableTextItem_m_jclinit_0 :: () -> JV {
+jcb_JcSelectableTextItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABTextItem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSelectableTextItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcSelectableTextItem {
+        jr_init_failed(jdesc_JcSelectableTextItem());
+        return JNULL;
+    }
     if !jci_JcSelectableTextItem {
         jci_JcSelectableTextItem = true;
-        jt1 = s_JcABTextItem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSelectableTextItem();
+        if jxp {
+            jcf_JcSelectableTextItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

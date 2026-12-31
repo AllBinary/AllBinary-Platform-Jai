@@ -7,6 +7,7 @@ jsv_JcNotificationBuilderAPI23: [1] JV;
 jsd_JcNotificationBuilderAPI23 :: () {
 }
 jci_JcNotificationBuilderAPI23: bool;
+jcf_JcNotificationBuilderAPI23: bool;
 jdc_JcNotificationBuilderAPI23: *JDesc;
 jdesc_JcNotificationBuilderAPI23 :: () -> *JDesc {
     if jdc_JcNotificationBuilderAPI23 return jdc_JcNotificationBuilderAPI23;
@@ -36,12 +37,25 @@ jdisp_JcNotificationBuilderAPI23 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNotificationBuilderAPI23_m_jclinit_0 :: () -> JV {
+jcb_JcNotificationBuilderAPI23 :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNotificationBuilder_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNotificationBuilderAPI23_m_jclinit_0 :: () -> JV {
+    if jcf_JcNotificationBuilderAPI23 {
+        jr_init_failed(jdesc_JcNotificationBuilderAPI23());
+        return JNULL;
+    }
     if !jci_JcNotificationBuilderAPI23 {
         jci_JcNotificationBuilderAPI23 = true;
-        jt1 = s_JcNotificationBuilder_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNotificationBuilderAPI23();
+        if jxp {
+            jcf_JcNotificationBuilderAPI23 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

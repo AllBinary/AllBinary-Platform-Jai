@@ -10,6 +10,7 @@ jsv_JcTestInputAutomationActionWorker: [1] JV;
 jsd_JcTestInputAutomationActionWorker :: () {
 }
 jci_JcTestInputAutomationActionWorker: bool;
+jcf_JcTestInputAutomationActionWorker: bool;
 jdc_JcTestInputAutomationActionWorker: *JDesc;
 jdesc_JcTestInputAutomationActionWorker :: () -> *JDesc {
     if jdc_JcTestInputAutomationActionWorker return jdc_JcTestInputAutomationActionWorker;
@@ -40,12 +41,25 @@ jdisp_JcTestInputAutomationActionWorker :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTestInputAutomationActionWorker_m_jclinit_0 :: () -> JV {
+jcb_JcTestInputAutomationActionWorker :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbstractInputAutomationWorker_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTestInputAutomationActionWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcTestInputAutomationActionWorker {
+        jr_init_failed(jdesc_JcTestInputAutomationActionWorker());
+        return JNULL;
+    }
     if !jci_JcTestInputAutomationActionWorker {
         jci_JcTestInputAutomationActionWorker = true;
-        jt1 = s_JcAbstractInputAutomationWorker_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTestInputAutomationActionWorker();
+        if jxp {
+            jcf_JcTestInputAutomationActionWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

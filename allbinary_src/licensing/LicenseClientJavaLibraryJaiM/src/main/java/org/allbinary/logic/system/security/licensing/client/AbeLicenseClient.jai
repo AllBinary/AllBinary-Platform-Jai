@@ -3,6 +3,7 @@
 //@class JcAbeLicenseClient class
 //@sel Z_jinit__JcAbeLicenseClient_0
 //@sel Z_jm__get_1
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__MINSERVERS
@@ -10,12 +11,14 @@ jsv_JcAbeLicenseClient: [1] JV;
 jsd_JcAbeLicenseClient :: () {
 }
 jci_JcAbeLicenseClient: bool;
+jcf_JcAbeLicenseClient: bool;
 jdc_JcAbeLicenseClient: *JDesc;
 jdesc_JcAbeLicenseClient :: () -> *JDesc {
     if jdc_JcAbeLicenseClient return jdc_JcAbeLicenseClient;
     d := jr_desc_new("JcAbeLicenseClient", "org.allbinary.logic.system.security.licensing.client", "class", jhas_JcAbeLicenseClient, jdisp_JcAbeLicenseClient, jnewi_JcAbeLicenseClient);
     jdc_JcAbeLicenseClient = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__MINSERVERS, jI(0));
@@ -42,9 +45,22 @@ jdisp_JcAbeLicenseClient :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbeLicenseClient :: () -> JV {
+    return JNULL;
+}
 s_JcAbeLicenseClient_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbeLicenseClient {
+        jr_init_failed(jdesc_JcAbeLicenseClient());
+        return JNULL;
+    }
     if !jci_JcAbeLicenseClient {
         jci_JcAbeLicenseClient = true;
+        jcb_JcAbeLicenseClient();
+        if jxp {
+            jcf_JcAbeLicenseClient = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -62,6 +78,10 @@ s_JcAbeLicenseClient_m_jnew_0 :: () -> JV {
 i_JcAbeLicenseClient_m_jinit__JcAbeLicenseClient_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -89,6 +109,8 @@ i_JcAbeLicenseClient_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jb1, jb2: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__logUtil);
         if jxp break jty1;

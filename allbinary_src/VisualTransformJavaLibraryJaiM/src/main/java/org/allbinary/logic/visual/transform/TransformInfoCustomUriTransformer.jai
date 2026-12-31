@@ -6,6 +6,7 @@ jsv_JcTransformInfoCustomUriTransformer: [1] JV;
 jsd_JcTransformInfoCustomUriTransformer :: () {
 }
 jci_JcTransformInfoCustomUriTransformer: bool;
+jcf_JcTransformInfoCustomUriTransformer: bool;
 jdc_JcTransformInfoCustomUriTransformer: *JDesc;
 jdesc_JcTransformInfoCustomUriTransformer :: () -> *JDesc {
     if jdc_JcTransformInfoCustomUriTransformer return jdc_JcTransformInfoCustomUriTransformer;
@@ -30,12 +31,25 @@ jdisp_JcTransformInfoCustomUriTransformer :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformInfoCustomUriTransformer_m_jclinit_0 :: () -> JV {
+jcb_JcTransformInfoCustomUriTransformer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicTransformer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransformInfoCustomUriTransformer_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoCustomUriTransformer {
+        jr_init_failed(jdesc_JcTransformInfoCustomUriTransformer());
+        return JNULL;
+    }
     if !jci_JcTransformInfoCustomUriTransformer {
         jci_JcTransformInfoCustomUriTransformer = true;
-        jt1 = s_JcBasicTransformer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransformInfoCustomUriTransformer();
+        if jxp {
+            jcf_JcTransformInfoCustomUriTransformer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

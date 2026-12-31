@@ -23,6 +23,7 @@ jsv_JcAllBinaryGameLayer: [1] JV;
 jsd_JcAllBinaryGameLayer :: () {
 }
 jci_JcAllBinaryGameLayer: bool;
+jcf_JcAllBinaryGameLayer: bool;
 jdc_JcAllBinaryGameLayer: *JDesc;
 jdesc_JcAllBinaryGameLayer :: () -> *JDesc {
     if jdc_JcAllBinaryGameLayer return jdc_JcAllBinaryGameLayer;
@@ -78,12 +79,25 @@ jdisp_JcAllBinaryGameLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryGameLayer_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryGameLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryGameLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryGameLayer {
+        jr_init_failed(jdesc_JcAllBinaryGameLayer());
+        return JNULL;
+    }
     if !jci_JcAllBinaryGameLayer {
         jci_JcAllBinaryGameLayer = true;
-        jt1 = s_JcAllBinaryLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryGameLayer();
+        if jxp {
+            jcf_JcAllBinaryGameLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

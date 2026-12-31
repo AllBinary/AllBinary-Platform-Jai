@@ -13,6 +13,7 @@ jsd_JcBasicGeographicMapExtractedPathsCacheFactory :: () {
     jsv_JcBasicGeographicMapExtractedPathsCacheFactory[0] = JNULL;
 }
 jci_JcBasicGeographicMapExtractedPathsCacheFactory: bool;
+jcf_JcBasicGeographicMapExtractedPathsCacheFactory: bool;
 jdc_JcBasicGeographicMapExtractedPathsCacheFactory: *JDesc;
 jdesc_JcBasicGeographicMapExtractedPathsCacheFactory :: () -> *JDesc {
     if jdc_JcBasicGeographicMapExtractedPathsCacheFactory return jdc_JcBasicGeographicMapExtractedPathsCacheFactory;
@@ -48,15 +49,28 @@ jdisp_JcBasicGeographicMapExtractedPathsCacheFactory :: (s: s32, jthis: JV, a: [
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicGeographicMapExtractedPathsCacheFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicGeographicMapExtractedPathsCacheFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseBasicArrayListCache_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcBasicGeographicMapExtractedPathsCacheFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicGeographicMapExtractedPathsCacheFactory[X_JcBasicGeographicMapExtractedPathsCacheFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicGeographicMapExtractedPathsCacheFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGeographicMapExtractedPathsCacheFactory {
+        jr_init_failed(jdesc_JcBasicGeographicMapExtractedPathsCacheFactory());
+        return JNULL;
+    }
     if !jci_JcBasicGeographicMapExtractedPathsCacheFactory {
         jci_JcBasicGeographicMapExtractedPathsCacheFactory = true;
-        jt1 = s_JcBaseBasicArrayListCache_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBasicGeographicMapExtractedPathsCacheFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicGeographicMapExtractedPathsCacheFactory[X_JcBasicGeographicMapExtractedPathsCacheFactory_f_instance] = jt1;
+        jcb_JcBasicGeographicMapExtractedPathsCacheFactory();
+        if jxp {
+            jcf_JcBasicGeographicMapExtractedPathsCacheFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

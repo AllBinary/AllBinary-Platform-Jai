@@ -20,6 +20,7 @@ jsd_JcAbeClassLoader :: () {
     jsv_JcAbeClassLoader[1] = JNULL;
 }
 jci_JcAbeClassLoader: bool;
+jcf_JcAbeClassLoader: bool;
 jdc_JcAbeClassLoader: *JDesc;
 jdesc_JcAbeClassLoader :: () -> *JDesc {
     if jdc_JcAbeClassLoader return jdc_JcAbeClassLoader;
@@ -59,17 +60,30 @@ jdisp_JcAbeClassLoader :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbeClassLoader_m_jclinit_0 :: () -> JV {
+jcb_JcAbeClassLoader :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcClassLoader_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcAbeClassLoader[X_JcAbeClassLoader_f_classes] = jt2;
+    return JNULL;
+}
+s_JcAbeClassLoader_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbeClassLoader {
+        jr_init_failed(jdesc_JcAbeClassLoader());
+        return JNULL;
+    }
     if !jci_JcAbeClassLoader {
         jci_JcAbeClassLoader = true;
-        jt1 = s_JcClassLoader_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcAbeClassLoader[X_JcAbeClassLoader_f_classes] = jt2;
+        jcb_JcAbeClassLoader();
+        if jxp {
+            jcf_JcAbeClassLoader = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

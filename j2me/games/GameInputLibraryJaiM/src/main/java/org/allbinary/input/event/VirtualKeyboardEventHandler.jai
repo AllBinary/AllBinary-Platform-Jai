@@ -13,6 +13,7 @@ jsd_JcVirtualKeyboardEventHandler :: () {
     jsv_JcVirtualKeyboardEventHandler[0] = JNULL;
 }
 jci_JcVirtualKeyboardEventHandler: bool;
+jcf_JcVirtualKeyboardEventHandler: bool;
 jdc_JcVirtualKeyboardEventHandler: *JDesc;
 jdesc_JcVirtualKeyboardEventHandler :: () -> *JDesc {
     if jdc_JcVirtualKeyboardEventHandler return jdc_JcVirtualKeyboardEventHandler;
@@ -48,15 +49,28 @@ jdisp_JcVirtualKeyboardEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVirtualKeyboardEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcVirtualKeyboardEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcVirtualKeyboardEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcVirtualKeyboardEventHandler[X_JcVirtualKeyboardEventHandler_f_gameKeyEventHandler] = jt1;
+    return JNULL;
+}
+s_JcVirtualKeyboardEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcVirtualKeyboardEventHandler {
+        jr_init_failed(jdesc_JcVirtualKeyboardEventHandler());
+        return JNULL;
+    }
     if !jci_JcVirtualKeyboardEventHandler {
         jci_JcVirtualKeyboardEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcVirtualKeyboardEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcVirtualKeyboardEventHandler[X_JcVirtualKeyboardEventHandler_f_gameKeyEventHandler] = jt1;
+        jcb_JcVirtualKeyboardEventHandler();
+        if jxp {
+            jcf_JcVirtualKeyboardEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

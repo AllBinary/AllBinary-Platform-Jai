@@ -10,6 +10,7 @@ jsd_JcOrthogonalLightingOpenGLProcessorFactory :: () {
     jsv_JcOrthogonalLightingOpenGLProcessorFactory[0] = JNULL;
 }
 jci_JcOrthogonalLightingOpenGLProcessorFactory: bool;
+jcf_JcOrthogonalLightingOpenGLProcessorFactory: bool;
 jdc_JcOrthogonalLightingOpenGLProcessorFactory: *JDesc;
 jdesc_JcOrthogonalLightingOpenGLProcessorFactory :: () -> *JDesc {
     if jdc_JcOrthogonalLightingOpenGLProcessorFactory return jdc_JcOrthogonalLightingOpenGLProcessorFactory;
@@ -39,13 +40,26 @@ jdisp_JcOrthogonalLightingOpenGLProcessorFactory :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrthogonalLightingOpenGLProcessorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcOrthogonalLightingOpenGLProcessorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOrthogonalLightingOpenGLProcessorFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOrthogonalLightingOpenGLProcessorFactory[X_JcOrthogonalLightingOpenGLProcessorFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOrthogonalLightingOpenGLProcessorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrthogonalLightingOpenGLProcessorFactory {
+        jr_init_failed(jdesc_JcOrthogonalLightingOpenGLProcessorFactory());
+        return JNULL;
+    }
     if !jci_JcOrthogonalLightingOpenGLProcessorFactory {
         jci_JcOrthogonalLightingOpenGLProcessorFactory = true;
-        jt1 = s_JcOrthogonalLightingOpenGLProcessorFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOrthogonalLightingOpenGLProcessorFactory[X_JcOrthogonalLightingOpenGLProcessorFactory_f_instance] = jt1;
+        jcb_JcOrthogonalLightingOpenGLProcessorFactory();
+        if jxp {
+            jcf_JcOrthogonalLightingOpenGLProcessorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcWorkFlowEntityFactory :: () {
     jsv_JcWorkFlowEntityFactory[0] = JNULL;
 }
 jci_JcWorkFlowEntityFactory: bool;
+jcf_JcWorkFlowEntityFactory: bool;
 jdc_JcWorkFlowEntityFactory: *JDesc;
 jdesc_JcWorkFlowEntityFactory :: () -> *JDesc {
     if jdc_JcWorkFlowEntityFactory return jdc_JcWorkFlowEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcWorkFlowEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkFlowEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcWorkFlowEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWorkFlowEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWorkFlowEntityFactory[X_JcWorkFlowEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcWorkFlowEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowEntityFactory {
+        jr_init_failed(jdesc_JcWorkFlowEntityFactory());
+        return JNULL;
+    }
     if !jci_JcWorkFlowEntityFactory {
         jci_JcWorkFlowEntityFactory = true;
-        jt1 = s_JcWorkFlowEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWorkFlowEntityFactory[X_JcWorkFlowEntityFactory_f_instance] = jt1;
+        jcb_JcWorkFlowEntityFactory();
+        if jxp {
+            jcf_JcWorkFlowEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

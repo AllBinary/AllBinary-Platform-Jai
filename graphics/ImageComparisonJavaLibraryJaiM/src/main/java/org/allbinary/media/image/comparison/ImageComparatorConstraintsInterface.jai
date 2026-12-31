@@ -12,6 +12,7 @@ jsv_JcImageComparatorConstraintsInterface: [1] JV;
 jsd_JcImageComparatorConstraintsInterface :: () {
 }
 jci_JcImageComparatorConstraintsInterface: bool;
+jcf_JcImageComparatorConstraintsInterface: bool;
 jdc_JcImageComparatorConstraintsInterface: *JDesc;
 jdesc_JcImageComparatorConstraintsInterface :: () -> *JDesc {
     if jdc_JcImageComparatorConstraintsInterface return jdc_JcImageComparatorConstraintsInterface;
@@ -48,9 +49,22 @@ jdisp_JcImageComparatorConstraintsInterface :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageComparatorConstraintsInterface :: () -> JV {
+    return JNULL;
+}
 s_JcImageComparatorConstraintsInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageComparatorConstraintsInterface {
+        jr_init_failed(jdesc_JcImageComparatorConstraintsInterface());
+        return JNULL;
+    }
     if !jci_JcImageComparatorConstraintsInterface {
         jci_JcImageComparatorConstraintsInterface = true;
+        jcb_JcImageComparatorConstraintsInterface();
+        if jxp {
+            jcf_JcImageComparatorConstraintsInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

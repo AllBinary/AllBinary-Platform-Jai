@@ -7,6 +7,7 @@ jsv_JcGenericModuleConfigurationInterface: [1] JV;
 jsd_JcGenericModuleConfigurationInterface :: () {
 }
 jci_JcGenericModuleConfigurationInterface: bool;
+jcf_JcGenericModuleConfigurationInterface: bool;
 jdc_JcGenericModuleConfigurationInterface: *JDesc;
 jdesc_JcGenericModuleConfigurationInterface :: () -> *JDesc {
     if jdc_JcGenericModuleConfigurationInterface return jdc_JcGenericModuleConfigurationInterface;
@@ -33,9 +34,22 @@ jdisp_JcGenericModuleConfigurationInterface :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericModuleConfigurationInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGenericModuleConfigurationInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericModuleConfigurationInterface {
+        jr_init_failed(jdesc_JcGenericModuleConfigurationInterface());
+        return JNULL;
+    }
     if !jci_JcGenericModuleConfigurationInterface {
         jci_JcGenericModuleConfigurationInterface = true;
+        jcb_JcGenericModuleConfigurationInterface();
+        if jxp {
+            jcf_JcGenericModuleConfigurationInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

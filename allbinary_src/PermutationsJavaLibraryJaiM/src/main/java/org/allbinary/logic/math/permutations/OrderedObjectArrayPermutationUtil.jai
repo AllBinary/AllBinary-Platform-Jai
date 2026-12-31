@@ -14,6 +14,7 @@ jsd_JcOrderedObjectArrayPermutationUtil :: () {
     jsv_JcOrderedObjectArrayPermutationUtil[0] = JNULL;
 }
 jci_JcOrderedObjectArrayPermutationUtil: bool;
+jcf_JcOrderedObjectArrayPermutationUtil: bool;
 jdc_JcOrderedObjectArrayPermutationUtil: *JDesc;
 jdesc_JcOrderedObjectArrayPermutationUtil :: () -> *JDesc {
     if jdc_JcOrderedObjectArrayPermutationUtil return jdc_JcOrderedObjectArrayPermutationUtil;
@@ -51,13 +52,26 @@ jdisp_JcOrderedObjectArrayPermutationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderedObjectArrayPermutationUtil_m_jclinit_0 :: () -> JV {
+jcb_JcOrderedObjectArrayPermutationUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOrderedObjectArrayPermutationUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOrderedObjectArrayPermutationUtil[X_JcOrderedObjectArrayPermutationUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOrderedObjectArrayPermutationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderedObjectArrayPermutationUtil {
+        jr_init_failed(jdesc_JcOrderedObjectArrayPermutationUtil());
+        return JNULL;
+    }
     if !jci_JcOrderedObjectArrayPermutationUtil {
         jci_JcOrderedObjectArrayPermutationUtil = true;
-        jt1 = s_JcOrderedObjectArrayPermutationUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOrderedObjectArrayPermutationUtil[X_JcOrderedObjectArrayPermutationUtil_f_instance] = jt1;
+        jcb_JcOrderedObjectArrayPermutationUtil();
+        if jxp {
+            jcf_JcOrderedObjectArrayPermutationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

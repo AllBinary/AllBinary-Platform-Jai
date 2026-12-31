@@ -11,6 +11,7 @@ jsv_JcCapturedImageWorkerResultsEvent: [1] JV;
 jsd_JcCapturedImageWorkerResultsEvent :: () {
 }
 jci_JcCapturedImageWorkerResultsEvent: bool;
+jcf_JcCapturedImageWorkerResultsEvent: bool;
 jdc_JcCapturedImageWorkerResultsEvent: *JDesc;
 jdesc_JcCapturedImageWorkerResultsEvent :: () -> *JDesc {
     if jdc_JcCapturedImageWorkerResultsEvent return jdc_JcCapturedImageWorkerResultsEvent;
@@ -43,12 +44,25 @@ jdisp_JcCapturedImageWorkerResultsEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCapturedImageWorkerResultsEvent_m_jclinit_0 :: () -> JV {
+jcb_JcCapturedImageWorkerResultsEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCapturedImageWorkerResultsEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcCapturedImageWorkerResultsEvent {
+        jr_init_failed(jdesc_JcCapturedImageWorkerResultsEvent());
+        return JNULL;
+    }
     if !jci_JcCapturedImageWorkerResultsEvent {
         jci_JcCapturedImageWorkerResultsEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCapturedImageWorkerResultsEvent();
+        if jxp {
+            jcf_JcCapturedImageWorkerResultsEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

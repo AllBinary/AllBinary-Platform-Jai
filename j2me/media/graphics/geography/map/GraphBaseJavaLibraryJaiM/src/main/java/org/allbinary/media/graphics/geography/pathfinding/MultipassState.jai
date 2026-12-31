@@ -9,6 +9,7 @@ jsv_JcMultipassState: [1] JV;
 jsd_JcMultipassState :: () {
 }
 jci_JcMultipassState: bool;
+jcf_JcMultipassState: bool;
 jdc_JcMultipassState: *JDesc;
 jdesc_JcMultipassState :: () -> *JDesc {
     if jdc_JcMultipassState return jdc_JcMultipassState;
@@ -39,9 +40,22 @@ jdisp_JcMultipassState :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMultipassState :: () -> JV {
+    return JNULL;
+}
 s_JcMultipassState_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipassState {
+        jr_init_failed(jdesc_JcMultipassState());
+        return JNULL;
+    }
     if !jci_JcMultipassState {
         jci_JcMultipassState = true;
+        jcb_JcMultipassState();
+        if jxp {
+            jcf_JcMultipassState = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

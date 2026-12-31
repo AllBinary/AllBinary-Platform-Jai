@@ -9,6 +9,7 @@ jsv_JcInputProcessor: [1] JV;
 jsd_JcInputProcessor :: () {
 }
 jci_JcInputProcessor: bool;
+jcf_JcInputProcessor: bool;
 jdc_JcInputProcessor: *JDesc;
 jdesc_JcInputProcessor :: () -> *JDesc {
     if jdc_JcInputProcessor return jdc_JcInputProcessor;
@@ -41,9 +42,22 @@ jdisp_JcInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputProcessor {
+        jr_init_failed(jdesc_JcInputProcessor());
+        return JNULL;
+    }
     if !jci_JcInputProcessor {
         jci_JcInputProcessor = true;
+        jcb_JcInputProcessor();
+        if jxp {
+            jcf_JcInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

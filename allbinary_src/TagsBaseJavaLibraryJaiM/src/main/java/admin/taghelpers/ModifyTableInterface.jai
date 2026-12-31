@@ -8,6 +8,7 @@ jsv_JcModifyTableInterface: [1] JV;
 jsd_JcModifyTableInterface :: () {
 }
 jci_JcModifyTableInterface: bool;
+jcf_JcModifyTableInterface: bool;
 jdc_JcModifyTableInterface: *JDesc;
 jdesc_JcModifyTableInterface :: () -> *JDesc {
     if jdc_JcModifyTableInterface return jdc_JcModifyTableInterface;
@@ -36,9 +37,22 @@ jdisp_JcModifyTableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcModifyTableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcModifyTableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcModifyTableInterface {
+        jr_init_failed(jdesc_JcModifyTableInterface());
+        return JNULL;
+    }
     if !jci_JcModifyTableInterface {
         jci_JcModifyTableInterface = true;
+        jcb_JcModifyTableInterface();
+        if jxp {
+            jcf_JcModifyTableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

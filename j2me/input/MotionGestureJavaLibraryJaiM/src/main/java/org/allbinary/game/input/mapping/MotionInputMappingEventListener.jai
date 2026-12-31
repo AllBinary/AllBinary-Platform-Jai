@@ -8,6 +8,7 @@ jsv_JcMotionInputMappingEventListener: [1] JV;
 jsd_JcMotionInputMappingEventListener :: () {
 }
 jci_JcMotionInputMappingEventListener: bool;
+jcf_JcMotionInputMappingEventListener: bool;
 jdc_JcMotionInputMappingEventListener: *JDesc;
 jdesc_JcMotionInputMappingEventListener :: () -> *JDesc {
     if jdc_JcMotionInputMappingEventListener return jdc_JcMotionInputMappingEventListener;
@@ -40,9 +41,22 @@ jdisp_JcMotionInputMappingEventListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionInputMappingEventListener :: () -> JV {
+    return JNULL;
+}
 s_JcMotionInputMappingEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionInputMappingEventListener {
+        jr_init_failed(jdesc_JcMotionInputMappingEventListener());
+        return JNULL;
+    }
     if !jci_JcMotionInputMappingEventListener {
         jci_JcMotionInputMappingEventListener = true;
+        jcb_JcMotionInputMappingEventListener();
+        if jxp {
+            jcf_JcMotionInputMappingEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

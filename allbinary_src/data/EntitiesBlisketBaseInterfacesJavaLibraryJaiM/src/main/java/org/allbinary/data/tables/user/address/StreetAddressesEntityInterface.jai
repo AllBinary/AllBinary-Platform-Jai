@@ -11,6 +11,7 @@ jsv_JcStreetAddressesEntityInterface: [1] JV;
 jsd_JcStreetAddressesEntityInterface :: () {
 }
 jci_JcStreetAddressesEntityInterface: bool;
+jcf_JcStreetAddressesEntityInterface: bool;
 jdc_JcStreetAddressesEntityInterface: *JDesc;
 jdesc_JcStreetAddressesEntityInterface :: () -> *JDesc {
     if jdc_JcStreetAddressesEntityInterface return jdc_JcStreetAddressesEntityInterface;
@@ -46,9 +47,22 @@ jdisp_JcStreetAddressesEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStreetAddressesEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcStreetAddressesEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcStreetAddressesEntityInterface {
+        jr_init_failed(jdesc_JcStreetAddressesEntityInterface());
+        return JNULL;
+    }
     if !jci_JcStreetAddressesEntityInterface {
         jci_JcStreetAddressesEntityInterface = true;
+        jcb_JcStreetAddressesEntityInterface();
+        if jxp {
+            jcf_JcStreetAddressesEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

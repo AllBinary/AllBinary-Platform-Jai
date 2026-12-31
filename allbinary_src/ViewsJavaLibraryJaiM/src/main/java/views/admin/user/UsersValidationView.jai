@@ -12,6 +12,7 @@ jsv_JcUsersValidationView: [1] JV;
 jsd_JcUsersValidationView :: () {
 }
 jci_JcUsersValidationView: bool;
+jcf_JcUsersValidationView: bool;
 jdc_JcUsersValidationView: *JDesc;
 jdesc_JcUsersValidationView :: () -> *JDesc {
     if jdc_JcUsersValidationView return jdc_JcUsersValidationView;
@@ -48,12 +49,25 @@ jdisp_JcUsersValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUsersValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcUsersValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUsersView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUsersValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcUsersValidationView {
+        jr_init_failed(jdesc_JcUsersValidationView());
+        return JNULL;
+    }
     if !jci_JcUsersValidationView {
         jci_JcUsersValidationView = true;
-        jt1 = s_JcUsersView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUsersValidationView();
+        if jxp {
+            jcf_JcUsersValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

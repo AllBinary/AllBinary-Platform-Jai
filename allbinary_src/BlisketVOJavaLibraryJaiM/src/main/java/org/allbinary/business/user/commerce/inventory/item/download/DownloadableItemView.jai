@@ -12,6 +12,7 @@ jsv_JcDownloadableItemView: [1] JV;
 jsd_JcDownloadableItemView :: () {
 }
 jci_JcDownloadableItemView: bool;
+jcf_JcDownloadableItemView: bool;
 jdc_JcDownloadableItemView: *JDesc;
 jdesc_JcDownloadableItemView :: () -> *JDesc {
     if jdc_JcDownloadableItemView return jdc_JcDownloadableItemView;
@@ -46,9 +47,22 @@ jdisp_JcDownloadableItemView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDownloadableItemView :: () -> JV {
+    return JNULL;
+}
 s_JcDownloadableItemView_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownloadableItemView {
+        jr_init_failed(jdesc_JcDownloadableItemView());
+        return JNULL;
+    }
     if !jci_JcDownloadableItemView {
         jci_JcDownloadableItemView = true;
+        jcb_JcDownloadableItemView();
+        if jxp {
+            jcf_JcDownloadableItemView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

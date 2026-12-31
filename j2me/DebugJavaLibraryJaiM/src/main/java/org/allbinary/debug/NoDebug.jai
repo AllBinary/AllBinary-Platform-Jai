@@ -13,6 +13,7 @@ jsd_JcNoDebug :: () {
     jsv_JcNoDebug[0] = JNULL;
 }
 jci_JcNoDebug: bool;
+jcf_JcNoDebug: bool;
 jdc_JcNoDebug: *JDesc;
 jdesc_JcNoDebug :: () -> *JDesc {
     if jdc_JcNoDebug return jdc_JcNoDebug;
@@ -51,13 +52,26 @@ jdisp_JcNoDebug :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoDebug_m_jclinit_0 :: () -> JV {
+jcb_JcNoDebug :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNoDebug_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoDebug[X_JcNoDebug_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcNoDebug_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoDebug {
+        jr_init_failed(jdesc_JcNoDebug());
+        return JNULL;
+    }
     if !jci_JcNoDebug {
         jci_JcNoDebug = true;
-        jt1 = s_JcNoDebug_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoDebug[X_JcNoDebug_f_SINGLETON] = jt1;
+        jcb_JcNoDebug();
+        if jxp {
+            jcf_JcNoDebug = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

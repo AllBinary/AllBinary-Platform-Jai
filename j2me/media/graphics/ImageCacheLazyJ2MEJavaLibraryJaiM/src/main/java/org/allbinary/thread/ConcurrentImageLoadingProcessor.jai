@@ -9,6 +9,7 @@ jsv_JcConcurrentImageLoadingProcessor: [1] JV;
 jsd_JcConcurrentImageLoadingProcessor :: () {
 }
 jci_JcConcurrentImageLoadingProcessor: bool;
+jcf_JcConcurrentImageLoadingProcessor: bool;
 jdc_JcConcurrentImageLoadingProcessor: *JDesc;
 jdesc_JcConcurrentImageLoadingProcessor :: () -> *JDesc {
     if jdc_JcConcurrentImageLoadingProcessor return jdc_JcConcurrentImageLoadingProcessor;
@@ -37,12 +38,25 @@ jdisp_JcConcurrentImageLoadingProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcConcurrentImageLoadingProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcConcurrentImageLoadingProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseImageLoadingProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcConcurrentImageLoadingProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcConcurrentImageLoadingProcessor {
+        jr_init_failed(jdesc_JcConcurrentImageLoadingProcessor());
+        return JNULL;
+    }
     if !jci_JcConcurrentImageLoadingProcessor {
         jci_JcConcurrentImageLoadingProcessor = true;
-        jt1 = s_JcBaseImageLoadingProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcConcurrentImageLoadingProcessor();
+        if jxp {
+            jcf_JcConcurrentImageLoadingProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -99,6 +113,7 @@ jsv_JcConcurrentImageLoadingProcessor__ImageCacheRunnable: [1] JV;
 jsd_JcConcurrentImageLoadingProcessor__ImageCacheRunnable :: () {
 }
 jci_JcConcurrentImageLoadingProcessor__ImageCacheRunnable: bool;
+jcf_JcConcurrentImageLoadingProcessor__ImageCacheRunnable: bool;
 jdc_JcConcurrentImageLoadingProcessor__ImageCacheRunnable: *JDesc;
 jdesc_JcConcurrentImageLoadingProcessor__ImageCacheRunnable :: () -> *JDesc {
     if jdc_JcConcurrentImageLoadingProcessor__ImageCacheRunnable return jdc_JcConcurrentImageLoadingProcessor__ImageCacheRunnable;
@@ -126,12 +141,25 @@ jdisp_JcConcurrentImageLoadingProcessor__ImageCacheRunnable :: (s: s32, jthis: J
     }
     return jr_no_method(jthis, s);
 }
-s_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcConcurrentImageLoadingProcessor__ImageCacheRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcConcurrentImageLoadingProcessor__ImageCacheRunnable {
+        jr_init_failed(jdesc_JcConcurrentImageLoadingProcessor__ImageCacheRunnable());
+        return JNULL;
+    }
     if !jci_JcConcurrentImageLoadingProcessor__ImageCacheRunnable {
         jci_JcConcurrentImageLoadingProcessor__ImageCacheRunnable = true;
-        jt1 = s_JcABRunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcConcurrentImageLoadingProcessor__ImageCacheRunnable();
+        if jxp {
+            jcf_JcConcurrentImageLoadingProcessor__ImageCacheRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

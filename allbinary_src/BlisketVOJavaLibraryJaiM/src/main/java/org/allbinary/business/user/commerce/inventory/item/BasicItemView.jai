@@ -14,6 +14,7 @@ jsv_JcBasicItemView: [1] JV;
 jsd_JcBasicItemView :: () {
 }
 jci_JcBasicItemView: bool;
+jcf_JcBasicItemView: bool;
 jdc_JcBasicItemView: *JDesc;
 jdesc_JcBasicItemView :: () -> *JDesc {
     if jdc_JcBasicItemView return jdc_JcBasicItemView;
@@ -50,9 +51,22 @@ jdisp_JcBasicItemView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicItemView :: () -> JV {
+    return JNULL;
+}
 s_JcBasicItemView_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicItemView {
+        jr_init_failed(jdesc_JcBasicItemView());
+        return JNULL;
+    }
     if !jci_JcBasicItemView {
         jci_JcBasicItemView = true;
+        jcb_JcBasicItemView();
+        if jxp {
+            jcf_JcBasicItemView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

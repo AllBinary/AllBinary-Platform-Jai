@@ -8,6 +8,7 @@ jsd_JcDowngradeSound :: () {
     jsv_JcDowngradeSound[0] = JNULL;
 }
 jci_JcDowngradeSound: bool;
+jcf_JcDowngradeSound: bool;
 jdc_JcDowngradeSound: *JDesc;
 jdesc_JcDowngradeSound :: () -> *JDesc {
     if jdc_JcDowngradeSound return jdc_JcDowngradeSound;
@@ -35,15 +36,28 @@ jdisp_JcDowngradeSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDowngradeSound_m_jclinit_0 :: () -> JV {
+jcb_JcDowngradeSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcDowngradeSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDowngradeSound[X_JcDowngradeSound_f_soundInterface] = jt1;
+    return JNULL;
+}
+s_JcDowngradeSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcDowngradeSound {
+        jr_init_failed(jdesc_JcDowngradeSound());
+        return JNULL;
+    }
     if !jci_JcDowngradeSound {
         jci_JcDowngradeSound = true;
-        jt1 = s_JcCompositeSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcDowngradeSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDowngradeSound[X_JcDowngradeSound_f_soundInterface] = jt1;
+        jcb_JcDowngradeSound();
+        if jxp {
+            jcf_JcDowngradeSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -18,6 +18,7 @@ jsv_JcImageColorRangeResults: [1] JV;
 jsd_JcImageColorRangeResults :: () {
 }
 jci_JcImageColorRangeResults: bool;
+jcf_JcImageColorRangeResults: bool;
 jdc_JcImageColorRangeResults: *JDesc;
 jdesc_JcImageColorRangeResults :: () -> *JDesc {
     if jdc_JcImageColorRangeResults return jdc_JcImageColorRangeResults;
@@ -66,9 +67,22 @@ jdisp_JcImageColorRangeResults :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageColorRangeResults :: () -> JV {
+    return JNULL;
+}
 s_JcImageColorRangeResults_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageColorRangeResults {
+        jr_init_failed(jdesc_JcImageColorRangeResults());
+        return JNULL;
+    }
     if !jci_JcImageColorRangeResults {
         jci_JcImageColorRangeResults = true;
+        jcb_JcImageColorRangeResults();
+        if jxp {
+            jcf_JcImageColorRangeResults = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

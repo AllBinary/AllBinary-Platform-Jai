@@ -15,6 +15,7 @@ jsv_JcABTextFieldItem: [1] JV;
 jsd_JcABTextFieldItem :: () {
 }
 jci_JcABTextFieldItem: bool;
+jcf_JcABTextFieldItem: bool;
 jdc_JcABTextFieldItem: *JDesc;
 jdesc_JcABTextFieldItem :: () -> *JDesc {
     if jdc_JcABTextFieldItem return jdc_JcABTextFieldItem;
@@ -56,12 +57,25 @@ jdisp_JcABTextFieldItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABTextFieldItem_m_jclinit_0 :: () -> JV {
+jcb_JcABTextFieldItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABTextItem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcABTextFieldItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcABTextFieldItem {
+        jr_init_failed(jdesc_JcABTextFieldItem());
+        return JNULL;
+    }
     if !jci_JcABTextFieldItem {
         jci_JcABTextFieldItem = true;
-        jt1 = s_JcABTextItem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcABTextFieldItem();
+        if jxp {
+            jcf_JcABTextFieldItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

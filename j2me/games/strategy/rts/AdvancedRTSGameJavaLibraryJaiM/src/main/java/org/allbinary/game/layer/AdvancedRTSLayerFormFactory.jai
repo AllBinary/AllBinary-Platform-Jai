@@ -9,6 +9,7 @@ jsv_JcAdvancedRTSLayerFormFactory: [1] JV;
 jsd_JcAdvancedRTSLayerFormFactory :: () {
 }
 jci_JcAdvancedRTSLayerFormFactory: bool;
+jcf_JcAdvancedRTSLayerFormFactory: bool;
 jdc_JcAdvancedRTSLayerFormFactory: *JDesc;
 jdesc_JcAdvancedRTSLayerFormFactory :: () -> *JDesc {
     if jdc_JcAdvancedRTSLayerFormFactory return jdc_JcAdvancedRTSLayerFormFactory;
@@ -37,12 +38,25 @@ jdisp_JcAdvancedRTSLayerFormFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdvancedRTSLayerFormFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAdvancedRTSLayerFormFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRTSLayerFormFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdvancedRTSLayerFormFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvancedRTSLayerFormFactory {
+        jr_init_failed(jdesc_JcAdvancedRTSLayerFormFactory());
+        return JNULL;
+    }
     if !jci_JcAdvancedRTSLayerFormFactory {
         jci_JcAdvancedRTSLayerFormFactory = true;
-        jt1 = s_JcRTSLayerFormFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdvancedRTSLayerFormFactory();
+        if jxp {
+            jcf_JcAdvancedRTSLayerFormFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

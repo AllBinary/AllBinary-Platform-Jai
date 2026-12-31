@@ -15,6 +15,7 @@ jsd_JcTrueTypeFontUtil :: () {
     jsv_JcTrueTypeFontUtil[0] = JNULL;
 }
 jci_JcTrueTypeFontUtil: bool;
+jcf_JcTrueTypeFontUtil: bool;
 jdc_JcTrueTypeFontUtil: *JDesc;
 jdesc_JcTrueTypeFontUtil :: () -> *JDesc {
     if jdc_JcTrueTypeFontUtil return jdc_JcTrueTypeFontUtil;
@@ -55,15 +56,28 @@ jdisp_JcTrueTypeFontUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTrueTypeFontUtil_m_jclinit_0 :: () -> JV {
+jcb_JcTrueTypeFontUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTrueTypeFontUtilBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTrueTypeFontUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTrueTypeFontUtil[X_JcTrueTypeFontUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTrueTypeFontUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTrueTypeFontUtil {
+        jr_init_failed(jdesc_JcTrueTypeFontUtil());
+        return JNULL;
+    }
     if !jci_JcTrueTypeFontUtil {
         jci_JcTrueTypeFontUtil = true;
-        jt1 = s_JcTrueTypeFontUtilBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTrueTypeFontUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTrueTypeFontUtil[X_JcTrueTypeFontUtil_f_instance] = jt1;
+        jcb_JcTrueTypeFontUtil();
+        if jxp {
+            jcf_JcTrueTypeFontUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

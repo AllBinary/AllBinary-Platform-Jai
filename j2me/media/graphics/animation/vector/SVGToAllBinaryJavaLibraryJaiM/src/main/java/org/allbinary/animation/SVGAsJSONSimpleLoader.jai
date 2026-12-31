@@ -40,6 +40,7 @@ jsd_JcSVGAsJSONSimpleLoader :: () {
     jsv_JcSVGAsJSONSimpleLoader[0] = JNULL;
 }
 jci_JcSVGAsJSONSimpleLoader: bool;
+jcf_JcSVGAsJSONSimpleLoader: bool;
 jdc_JcSVGAsJSONSimpleLoader: *JDesc;
 jdesc_JcSVGAsJSONSimpleLoader :: () -> *JDesc {
     if jdc_JcSVGAsJSONSimpleLoader return jdc_JcSVGAsJSONSimpleLoader;
@@ -112,13 +113,26 @@ jdisp_JcSVGAsJSONSimpleLoader :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSVGAsJSONSimpleLoader_m_jclinit_0 :: () -> JV {
+jcb_JcSVGAsJSONSimpleLoader :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSVGAsJSONSimpleLoader_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSVGAsJSONSimpleLoader[X_JcSVGAsJSONSimpleLoader_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSVGAsJSONSimpleLoader_m_jclinit_0 :: () -> JV {
+    if jcf_JcSVGAsJSONSimpleLoader {
+        jr_init_failed(jdesc_JcSVGAsJSONSimpleLoader());
+        return JNULL;
+    }
     if !jci_JcSVGAsJSONSimpleLoader {
         jci_JcSVGAsJSONSimpleLoader = true;
-        jt1 = s_JcSVGAsJSONSimpleLoader_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSVGAsJSONSimpleLoader[X_JcSVGAsJSONSimpleLoader_f_instance] = jt1;
+        jcb_JcSVGAsJSONSimpleLoader();
+        if jxp {
+            jcf_JcSVGAsJSONSimpleLoader = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

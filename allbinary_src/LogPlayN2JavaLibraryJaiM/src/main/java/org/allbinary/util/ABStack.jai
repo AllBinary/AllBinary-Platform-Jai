@@ -12,6 +12,7 @@ jsv_JcABStack: [1] JV;
 jsd_JcABStack :: () {
 }
 jci_JcABStack: bool;
+jcf_JcABStack: bool;
 jdc_JcABStack: *JDesc;
 jdesc_JcABStack :: () -> *JDesc {
     if jdc_JcABStack return jdc_JcABStack;
@@ -51,12 +52,25 @@ jdisp_JcABStack :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABStack_m_jclinit_0 :: () -> JV {
+jcb_JcABStack :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStack_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcABStack_m_jclinit_0 :: () -> JV {
+    if jcf_JcABStack {
+        jr_init_failed(jdesc_JcABStack());
+        return JNULL;
+    }
     if !jci_JcABStack {
         jci_JcABStack = true;
-        jt1 = s_JcStack_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcABStack();
+        if jxp {
+            jcf_JcABStack = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

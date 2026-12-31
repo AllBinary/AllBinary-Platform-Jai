@@ -21,6 +21,7 @@ jsv_JcInputAutomationModuleBundleActivator: [1] JV;
 jsd_JcInputAutomationModuleBundleActivator :: () {
 }
 jci_JcInputAutomationModuleBundleActivator: bool;
+jcf_JcInputAutomationModuleBundleActivator: bool;
 jdc_JcInputAutomationModuleBundleActivator: *JDesc;
 jdesc_JcInputAutomationModuleBundleActivator :: () -> *JDesc {
     if jdc_JcInputAutomationModuleBundleActivator return jdc_JcInputAutomationModuleBundleActivator;
@@ -75,9 +76,22 @@ jdisp_JcInputAutomationModuleBundleActivator :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationModuleBundleActivator :: () -> JV {
+    return JNULL;
+}
 s_JcInputAutomationModuleBundleActivator_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationModuleBundleActivator {
+        jr_init_failed(jdesc_JcInputAutomationModuleBundleActivator());
+        return JNULL;
+    }
     if !jci_JcInputAutomationModuleBundleActivator {
         jci_JcInputAutomationModuleBundleActivator = true;
+        jcb_JcInputAutomationModuleBundleActivator();
+        if jxp {
+            jcf_JcInputAutomationModuleBundleActivator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsd_JcMineLayer :: () {
     jsv_JcMineLayer[0] = JNULL;
 }
 jci_JcMineLayer: bool;
+jcf_JcMineLayer: bool;
 jdc_JcMineLayer: *JDesc;
 jdesc_JcMineLayer :: () -> *JDesc {
     if jdc_JcMineLayer return jdc_JcMineLayer;
@@ -46,13 +47,26 @@ jdisp_JcMineLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMineLayer_m_jclinit_0 :: () -> JV {
+jcb_JcMineLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSimpleWeaponLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcMineLayer[X_JcMineLayer_f_NAME] = jr_s("MineLayer");
+    return JNULL;
+}
+s_JcMineLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcMineLayer {
+        jr_init_failed(jdesc_JcMineLayer());
+        return JNULL;
+    }
     if !jci_JcMineLayer {
         jci_JcMineLayer = true;
-        jt1 = s_JcSimpleWeaponLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcMineLayer[X_JcMineLayer_f_NAME] = jr_s("MineLayer");
+        jcb_JcMineLayer();
+        if jxp {
+            jcf_JcMineLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

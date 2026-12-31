@@ -9,6 +9,7 @@ jsd_JcColorsData :: () {
     jsv_JcColorsData[0] = JNULL;
 }
 jci_JcColorsData: bool;
+jcf_JcColorsData: bool;
 jdc_JcColorsData: *JDesc;
 jdesc_JcColorsData :: () -> *JDesc {
     if jdc_JcColorsData return jdc_JcColorsData;
@@ -37,13 +38,26 @@ jdisp_JcColorsData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorsData_m_jclinit_0 :: () -> JV {
+jcb_JcColorsData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcColorsData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcColorsData[X_JcColorsData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcColorsData_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorsData {
+        jr_init_failed(jdesc_JcColorsData());
+        return JNULL;
+    }
     if !jci_JcColorsData {
         jci_JcColorsData = true;
-        jt1 = s_JcColorsData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcColorsData[X_JcColorsData_f_instance] = jt1;
+        jcb_JcColorsData();
+        if jxp {
+            jcf_JcColorsData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

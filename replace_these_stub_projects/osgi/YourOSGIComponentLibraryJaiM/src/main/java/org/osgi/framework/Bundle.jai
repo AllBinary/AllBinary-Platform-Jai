@@ -8,6 +8,7 @@ jsv_JcBundle: [1] JV;
 jsd_JcBundle :: () {
 }
 jci_JcBundle: bool;
+jcf_JcBundle: bool;
 jdc_JcBundle: *JDesc;
 jdesc_JcBundle :: () -> *JDesc {
     if jdc_JcBundle return jdc_JcBundle;
@@ -36,9 +37,22 @@ jdisp_JcBundle :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBundle :: () -> JV {
+    return JNULL;
+}
 s_JcBundle_m_jclinit_0 :: () -> JV {
+    if jcf_JcBundle {
+        jr_init_failed(jdesc_JcBundle());
+        return JNULL;
+    }
     if !jci_JcBundle {
         jci_JcBundle = true;
+        jcb_JcBundle();
+        if jxp {
+            jcf_JcBundle = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

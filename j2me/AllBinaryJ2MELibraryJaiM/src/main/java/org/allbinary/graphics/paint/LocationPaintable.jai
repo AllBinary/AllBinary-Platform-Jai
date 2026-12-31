@@ -9,6 +9,7 @@ jsd_JcLocationPaintable :: () {
     jsv_JcLocationPaintable[0] = JNULL;
 }
 jci_JcLocationPaintable: bool;
+jcf_JcLocationPaintable: bool;
 jdc_JcLocationPaintable: *JDesc;
 jdesc_JcLocationPaintable :: () -> *JDesc {
     if jdc_JcLocationPaintable return jdc_JcLocationPaintable;
@@ -39,13 +40,26 @@ jdisp_JcLocationPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLocationPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcLocationPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLocationPaintable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLocationPaintable[X_JcLocationPaintable_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLocationPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcLocationPaintable {
+        jr_init_failed(jdesc_JcLocationPaintable());
+        return JNULL;
+    }
     if !jci_JcLocationPaintable {
         jci_JcLocationPaintable = true;
-        jt1 = s_JcLocationPaintable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLocationPaintable[X_JcLocationPaintable_f_instance] = jt1;
+        jcb_JcLocationPaintable();
+        if jxp {
+            jcf_JcLocationPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

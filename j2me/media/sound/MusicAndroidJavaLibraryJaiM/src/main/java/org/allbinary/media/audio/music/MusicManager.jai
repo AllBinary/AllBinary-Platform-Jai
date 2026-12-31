@@ -30,6 +30,7 @@ jsv_JcMusicManager: [1] JV;
 jsd_JcMusicManager :: () {
 }
 jci_JcMusicManager: bool;
+jcf_JcMusicManager: bool;
 jdc_JcMusicManager: *JDesc;
 jdesc_JcMusicManager :: () -> *JDesc {
     if jdc_JcMusicManager return jdc_JcMusicManager;
@@ -84,9 +85,22 @@ jdisp_JcMusicManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMusicManager :: () -> JV {
+    return JNULL;
+}
 s_JcMusicManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcMusicManager {
+        jr_init_failed(jdesc_JcMusicManager());
+        return JNULL;
+    }
     if !jci_JcMusicManager {
         jci_JcMusicManager = true;
+        jcb_JcMusicManager();
+        if jxp {
+            jcf_JcMusicManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

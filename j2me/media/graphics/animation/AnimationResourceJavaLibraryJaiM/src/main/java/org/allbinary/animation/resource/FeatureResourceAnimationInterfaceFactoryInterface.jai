@@ -6,6 +6,7 @@ jsv_JcFeatureResourceAnimationInterfaceFactoryInterface: [1] JV;
 jsd_JcFeatureResourceAnimationInterfaceFactoryInterface :: () {
 }
 jci_JcFeatureResourceAnimationInterfaceFactoryInterface: bool;
+jcf_JcFeatureResourceAnimationInterfaceFactoryInterface: bool;
 jdc_JcFeatureResourceAnimationInterfaceFactoryInterface: *JDesc;
 jdesc_JcFeatureResourceAnimationInterfaceFactoryInterface :: () -> *JDesc {
     if jdc_JcFeatureResourceAnimationInterfaceFactoryInterface return jdc_JcFeatureResourceAnimationInterfaceFactoryInterface;
@@ -33,9 +34,22 @@ jdisp_JcFeatureResourceAnimationInterfaceFactoryInterface :: (s: s32, jthis: JV,
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFeatureResourceAnimationInterfaceFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcFeatureResourceAnimationInterfaceFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcFeatureResourceAnimationInterfaceFactoryInterface {
+        jr_init_failed(jdesc_JcFeatureResourceAnimationInterfaceFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcFeatureResourceAnimationInterfaceFactoryInterface {
         jci_JcFeatureResourceAnimationInterfaceFactoryInterface = true;
+        jcb_JcFeatureResourceAnimationInterfaceFactoryInterface();
+        if jxp {
+            jcf_JcFeatureResourceAnimationInterfaceFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

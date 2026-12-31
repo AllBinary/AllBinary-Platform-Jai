@@ -9,6 +9,7 @@ jsd_JcNullServiceReferenceFactory :: () {
     jsv_JcNullServiceReferenceFactory[0] = JNULL;
 }
 jci_JcNullServiceReferenceFactory: bool;
+jcf_JcNullServiceReferenceFactory: bool;
 jdc_JcNullServiceReferenceFactory: *JDesc;
 jdesc_JcNullServiceReferenceFactory :: () -> *JDesc {
     if jdc_JcNullServiceReferenceFactory return jdc_JcNullServiceReferenceFactory;
@@ -37,13 +38,26 @@ jdisp_JcNullServiceReferenceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullServiceReferenceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNullServiceReferenceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullServiceReferenceFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullServiceReferenceFactory[X_JcNullServiceReferenceFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNullServiceReferenceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullServiceReferenceFactory {
+        jr_init_failed(jdesc_JcNullServiceReferenceFactory());
+        return JNULL;
+    }
     if !jci_JcNullServiceReferenceFactory {
         jci_JcNullServiceReferenceFactory = true;
-        jt1 = s_JcNullServiceReferenceFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullServiceReferenceFactory[X_JcNullServiceReferenceFactory_f_instance] = jt1;
+        jcb_JcNullServiceReferenceFactory();
+        if jxp {
+            jcf_JcNullServiceReferenceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

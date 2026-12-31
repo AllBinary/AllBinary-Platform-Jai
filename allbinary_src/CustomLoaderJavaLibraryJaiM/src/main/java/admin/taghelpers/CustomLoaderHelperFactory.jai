@@ -12,6 +12,7 @@ jsd_JcCustomLoaderHelperFactory :: () {
     jsv_JcCustomLoaderHelperFactory[1] = JNULL;
 }
 jci_JcCustomLoaderHelperFactory: bool;
+jcf_JcCustomLoaderHelperFactory: bool;
 jdc_JcCustomLoaderHelperFactory: *JDesc;
 jdesc_JcCustomLoaderHelperFactory :: () -> *JDesc {
     if jdc_JcCustomLoaderHelperFactory return jdc_JcCustomLoaderHelperFactory;
@@ -44,11 +45,24 @@ jdisp_JcCustomLoaderHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomLoaderHelperFactory :: () -> JV {
+    jsv_JcCustomLoaderHelperFactory[X_JcCustomLoaderHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.CustomLoaderHelper");
+    jsv_JcCustomLoaderHelperFactory[X_JcCustomLoaderHelperFactory_f_FACTORYNAME] = jr_s("CustomLoaderHelperFactory");
+    return JNULL;
+}
 s_JcCustomLoaderHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomLoaderHelperFactory {
+        jr_init_failed(jdesc_JcCustomLoaderHelperFactory());
+        return JNULL;
+    }
     if !jci_JcCustomLoaderHelperFactory {
         jci_JcCustomLoaderHelperFactory = true;
-        jsv_JcCustomLoaderHelperFactory[X_JcCustomLoaderHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.CustomLoaderHelper");
-        jsv_JcCustomLoaderHelperFactory[X_JcCustomLoaderHelperFactory_f_FACTORYNAME] = jr_s("CustomLoaderHelperFactory");
+        jcb_JcCustomLoaderHelperFactory();
+        if jxp {
+            jcf_JcCustomLoaderHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

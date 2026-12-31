@@ -8,6 +8,7 @@ jsv_JcScreenRepaintProcessor: [1] JV;
 jsd_JcScreenRepaintProcessor :: () {
 }
 jci_JcScreenRepaintProcessor: bool;
+jcf_JcScreenRepaintProcessor: bool;
 jdc_JcScreenRepaintProcessor: *JDesc;
 jdesc_JcScreenRepaintProcessor :: () -> *JDesc {
     if jdc_JcScreenRepaintProcessor return jdc_JcScreenRepaintProcessor;
@@ -35,12 +36,25 @@ jdisp_JcScreenRepaintProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScreenRepaintProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcScreenRepaintProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScreenRepaintProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcScreenRepaintProcessor {
+        jr_init_failed(jdesc_JcScreenRepaintProcessor());
+        return JNULL;
+    }
     if !jci_JcScreenRepaintProcessor {
         jci_JcScreenRepaintProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScreenRepaintProcessor();
+        if jxp {
+            jcf_JcScreenRepaintProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

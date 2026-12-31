@@ -16,6 +16,7 @@ jsd_JcDownGameKeyEventHandler :: () {
     jsv_JcDownGameKeyEventHandler[1] = JNULL;
 }
 jci_JcDownGameKeyEventHandler: bool;
+jcf_JcDownGameKeyEventHandler: bool;
 jdc_JcDownGameKeyEventHandler: *JDesc;
 jdesc_JcDownGameKeyEventHandler :: () -> *JDesc {
     if jdc_JcDownGameKeyEventHandler return jdc_JcDownGameKeyEventHandler;
@@ -54,29 +55,42 @@ jdisp_JcDownGameKeyEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDownGameKeyEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcDownGameKeyEventHandler :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = s_JcDownGameKeyEventHandlerBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcDownGameKeyEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDownGameKeyEventHandler[X_JcDownGameKeyEventHandler_f_instance] = jt1;
+    jt1 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt2 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt3 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt4 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt5 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt6 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
+    if jxp return JNULL;
+    jt7 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6]);
+    jsv_JcDownGameKeyEventHandler[X_JcDownGameKeyEventHandler_f_instanceArray] = jt7;
+    return JNULL;
+}
+s_JcDownGameKeyEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownGameKeyEventHandler {
+        jr_init_failed(jdesc_JcDownGameKeyEventHandler());
+        return JNULL;
+    }
     if !jci_JcDownGameKeyEventHandler {
         jci_JcDownGameKeyEventHandler = true;
-        jt1 = s_JcDownGameKeyEventHandlerBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcDownGameKeyEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDownGameKeyEventHandler[X_JcDownGameKeyEventHandler_f_instance] = jt1;
-        jt1 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt2 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt3 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt4 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt5 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt6 = s_JcDownGameKeyEventHandlerBase_m_jnew_0();
-        if jxp return JNULL;
-        jt7 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6]);
-        jsv_JcDownGameKeyEventHandler[X_JcDownGameKeyEventHandler_f_instanceArray] = jt7;
+        jcb_JcDownGameKeyEventHandler();
+        if jxp {
+            jcf_JcDownGameKeyEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -190,6 +204,8 @@ i_JcDownGameKeyEventHandler_m_jm__removeListener_1 :: (jthis: JV, a1: JV) -> JV 
     v_l__index: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcDownGameKeyEventHandlerBase(), Z_jm__removeListener_1, JV.[v_l__eventListenerInterface]);
     if jxp return JNULL;
     jt1 = jsv_JcDownGameKeyEventHandler[X_JcDownGameKeyEventHandler_f_instanceArray];

@@ -6,6 +6,7 @@ jsv_JcRemoteHighScoresProcessorInterface: [1] JV;
 jsd_JcRemoteHighScoresProcessorInterface :: () {
 }
 jci_JcRemoteHighScoresProcessorInterface: bool;
+jcf_JcRemoteHighScoresProcessorInterface: bool;
 jdc_JcRemoteHighScoresProcessorInterface: *JDesc;
 jdesc_JcRemoteHighScoresProcessorInterface :: () -> *JDesc {
     if jdc_JcRemoteHighScoresProcessorInterface return jdc_JcRemoteHighScoresProcessorInterface;
@@ -30,9 +31,22 @@ jdisp_JcRemoteHighScoresProcessorInterface :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRemoteHighScoresProcessorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRemoteHighScoresProcessorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRemoteHighScoresProcessorInterface {
+        jr_init_failed(jdesc_JcRemoteHighScoresProcessorInterface());
+        return JNULL;
+    }
     if !jci_JcRemoteHighScoresProcessorInterface {
         jci_JcRemoteHighScoresProcessorInterface = true;
+        jcb_JcRemoteHighScoresProcessorInterface();
+        if jxp {
+            jcf_JcRemoteHighScoresProcessorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -55,6 +55,7 @@ jsd_JcUnitWaypointBehavior2 :: () {
     jsv_JcUnitWaypointBehavior2[2] = JNULL;
 }
 jci_JcUnitWaypointBehavior2: bool;
+jcf_JcUnitWaypointBehavior2: bool;
 jdc_JcUnitWaypointBehavior2: *JDesc;
 jdesc_JcUnitWaypointBehavior2 :: () -> *JDesc {
     if jdc_JcUnitWaypointBehavior2 return jdc_JcUnitWaypointBehavior2;
@@ -149,17 +150,30 @@ jdisp_JcUnitWaypointBehavior2 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUnitWaypointBehavior2_m_jclinit_0 :: () -> JV {
+jcb_JcUnitWaypointBehavior2 :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUnitWaypointBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcBasicArrayListD_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUnitWaypointBehavior2[X_JcUnitWaypointBehavior2_f_runningWaypointPathList] = jt1;
+    jsv_JcUnitWaypointBehavior2[X_JcUnitWaypointBehavior2_f_TARGET__DISTANCE] = jr_s("Target Distance");
+    jsv_JcUnitWaypointBehavior2[X_JcUnitWaypointBehavior2_f_TARGET__LAYER] = jr_s("Target Layer");
+    return JNULL;
+}
+s_JcUnitWaypointBehavior2_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnitWaypointBehavior2 {
+        jr_init_failed(jdesc_JcUnitWaypointBehavior2());
+        return JNULL;
+    }
     if !jci_JcUnitWaypointBehavior2 {
         jci_JcUnitWaypointBehavior2 = true;
-        jt1 = s_JcUnitWaypointBehavior_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBasicArrayListD_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcUnitWaypointBehavior2[X_JcUnitWaypointBehavior2_f_runningWaypointPathList] = jt1;
-        jsv_JcUnitWaypointBehavior2[X_JcUnitWaypointBehavior2_f_TARGET__DISTANCE] = jr_s("Target Distance");
-        jsv_JcUnitWaypointBehavior2[X_JcUnitWaypointBehavior2_f_TARGET__LAYER] = jr_s("Target Layer");
+        jcb_JcUnitWaypointBehavior2();
+        if jxp {
+            jcf_JcUnitWaypointBehavior2 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -1778,6 +1792,7 @@ jsv_JcUnitWaypointBehavior2__BuildingSteeringVisitor: [1] JV;
 jsd_JcUnitWaypointBehavior2__BuildingSteeringVisitor :: () {
 }
 jci_JcUnitWaypointBehavior2__BuildingSteeringVisitor: bool;
+jcf_JcUnitWaypointBehavior2__BuildingSteeringVisitor: bool;
 jdc_JcUnitWaypointBehavior2__BuildingSteeringVisitor: *JDesc;
 jdesc_JcUnitWaypointBehavior2__BuildingSteeringVisitor :: () -> *JDesc {
     if jdc_JcUnitWaypointBehavior2__BuildingSteeringVisitor return jdc_JcUnitWaypointBehavior2__BuildingSteeringVisitor;
@@ -1810,12 +1825,25 @@ jdisp_JcUnitWaypointBehavior2__BuildingSteeringVisitor :: (s: s32, jthis: JV, a:
     }
     return jr_no_method(jthis, s);
 }
-s_JcUnitWaypointBehavior2__BuildingSteeringVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcUnitWaypointBehavior2__BuildingSteeringVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSteeringVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUnitWaypointBehavior2__BuildingSteeringVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnitWaypointBehavior2__BuildingSteeringVisitor {
+        jr_init_failed(jdesc_JcUnitWaypointBehavior2__BuildingSteeringVisitor());
+        return JNULL;
+    }
     if !jci_JcUnitWaypointBehavior2__BuildingSteeringVisitor {
         jci_JcUnitWaypointBehavior2__BuildingSteeringVisitor = true;
-        jt1 = s_JcSteeringVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUnitWaypointBehavior2__BuildingSteeringVisitor();
+        if jxp {
+            jcf_JcUnitWaypointBehavior2__BuildingSteeringVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

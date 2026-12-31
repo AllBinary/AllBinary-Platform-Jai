@@ -14,6 +14,7 @@ jsd_JcSavedCaptureGenericProfileDataWorkerType :: () {
     jsv_JcSavedCaptureGenericProfileDataWorkerType[0] = JNULL;
 }
 jci_JcSavedCaptureGenericProfileDataWorkerType: bool;
+jcf_JcSavedCaptureGenericProfileDataWorkerType: bool;
 jdc_JcSavedCaptureGenericProfileDataWorkerType: *JDesc;
 jdesc_JcSavedCaptureGenericProfileDataWorkerType :: () -> *JDesc {
     if jdc_JcSavedCaptureGenericProfileDataWorkerType return jdc_JcSavedCaptureGenericProfileDataWorkerType;
@@ -48,26 +49,39 @@ jdisp_JcSavedCaptureGenericProfileDataWorkerType :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcSavedCaptureGenericProfileDataWorkerType_m_jclinit_0 :: () -> JV {
+jcb_JcSavedCaptureGenericProfileDataWorkerType :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jt1 = s_JcGenericProfileDataWorkerType_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_str(jr_s("Saved "));
+    if jxp return JNULL;
+    jss_JcInputImageType();
+    if jxp return JNULL;
+    jt2 = jsv_JcInputImageType[X_JcInputImageType_f_CAPTURE];
+    jt3 = jr_send(jt2, Z_jm__getName_0, JV.[]);
+    if jxp return JNULL;
+    jt4 = jr_str(jt3);
+    if jxp return JNULL;
+    jt5 = jr_cat(jt1, jt4);
+    if jxp return JNULL;
+    jt6 = s_JcSavedCaptureGenericProfileDataWorkerType_m_jnew_3(jt5, jr_s("c:\\share\\captures\\2\\"), jI(100));
+    if jxp return JNULL;
+    jsv_JcSavedCaptureGenericProfileDataWorkerType[X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE] = jt6;
+    return JNULL;
+}
+s_JcSavedCaptureGenericProfileDataWorkerType_m_jclinit_0 :: () -> JV {
+    if jcf_JcSavedCaptureGenericProfileDataWorkerType {
+        jr_init_failed(jdesc_JcSavedCaptureGenericProfileDataWorkerType());
+        return JNULL;
+    }
     if !jci_JcSavedCaptureGenericProfileDataWorkerType {
         jci_JcSavedCaptureGenericProfileDataWorkerType = true;
-        jt1 = s_JcGenericProfileDataWorkerType_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = jr_str(jr_s("Saved "));
-        if jxp return JNULL;
-        jss_JcInputImageType();
-        if jxp return JNULL;
-        jt2 = jsv_JcInputImageType[X_JcInputImageType_f_CAPTURE];
-        jt3 = jr_send(jt2, Z_jm__getName_0, JV.[]);
-        if jxp return JNULL;
-        jt4 = jr_str(jt3);
-        if jxp return JNULL;
-        jt5 = jr_cat(jt1, jt4);
-        if jxp return JNULL;
-        jt6 = s_JcSavedCaptureGenericProfileDataWorkerType_m_jnew_3(jt5, jr_s("c:\\share\\captures\\2\\"), jI(100));
-        if jxp return JNULL;
-        jsv_JcSavedCaptureGenericProfileDataWorkerType[X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE] = jt6;
+        jcb_JcSavedCaptureGenericProfileDataWorkerType();
+        if jxp {
+            jcf_JcSavedCaptureGenericProfileDataWorkerType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

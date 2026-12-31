@@ -3,18 +3,21 @@
 //@class JcMotionEventCircularPool class
 //@sel Z_jinit__JcMotionEventCircularPool_1
 //@sel Z_jm__getInstance_1
+//@fld Q_f__lockObject
 //@fld Q_f__MIN
 //@fld Q_f__eventPool
 jsv_JcMotionEventCircularPool: [1] JV;
 jsd_JcMotionEventCircularPool :: () {
 }
 jci_JcMotionEventCircularPool: bool;
+jcf_JcMotionEventCircularPool: bool;
 jdc_JcMotionEventCircularPool: *JDesc;
 jdesc_JcMotionEventCircularPool :: () -> *JDesc {
     if jdc_JcMotionEventCircularPool return jdc_JcMotionEventCircularPool;
     d := jr_desc_new("JcMotionEventCircularPool", "org.allbinary.input.motion.gesture.observer", "class", jhas_JcMotionEventCircularPool, jdisp_JcMotionEventCircularPool, jr_no_new_instance);
     jdc_JcMotionEventCircularPool = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__MIN, jI(0));
     jr_add_slot(d, Q_f__eventPool, JNULL);
     jr_link(d);
@@ -37,9 +40,22 @@ jdisp_JcMotionEventCircularPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionEventCircularPool :: () -> JV {
+    return JNULL;
+}
 s_JcMotionEventCircularPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionEventCircularPool {
+        jr_init_failed(jdesc_JcMotionEventCircularPool());
+        return JNULL;
+    }
     if !jci_JcMotionEventCircularPool {
         jci_JcMotionEventCircularPool = true;
+        jcb_JcMotionEventCircularPool();
+        if jxp {
+            jcf_JcMotionEventCircularPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -68,6 +84,10 @@ i_JcMotionEventCircularPool_m_jinit__JcMotionEventCircularPool_1 :: (jthis: JV, 
     v_l__id: JV = a1;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcTouchMotionGestureFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -104,6 +124,8 @@ i_JcMotionEventCircularPool_m_jinit__JcMotionEventCircularPool_1 :: (jthis: JV, 
 i_JcMotionEventCircularPool_m_jm__getInstance_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__motionGestureInput: JV = a1;
     jt1, jt2, jt3, jt4, jt5: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__eventPool);
     if jxp return JNULL;
     jt2 = jr_send(v_l__motionGestureInput, Z_jm__getId_0, JV.[]);

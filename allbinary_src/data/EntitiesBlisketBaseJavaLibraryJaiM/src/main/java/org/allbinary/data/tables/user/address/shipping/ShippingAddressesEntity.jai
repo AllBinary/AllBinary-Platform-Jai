@@ -7,6 +7,7 @@ jsv_JcShippingAddressesEntity: [1] JV;
 jsd_JcShippingAddressesEntity :: () {
 }
 jci_JcShippingAddressesEntity: bool;
+jcf_JcShippingAddressesEntity: bool;
 jdc_JcShippingAddressesEntity: *JDesc;
 jdesc_JcShippingAddressesEntity :: () -> *JDesc {
     if jdc_JcShippingAddressesEntity return jdc_JcShippingAddressesEntity;
@@ -32,12 +33,25 @@ jdisp_JcShippingAddressesEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShippingAddressesEntity_m_jclinit_0 :: () -> JV {
+jcb_JcShippingAddressesEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStreetAddressesEntity_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcShippingAddressesEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingAddressesEntity {
+        jr_init_failed(jdesc_JcShippingAddressesEntity());
+        return JNULL;
+    }
     if !jci_JcShippingAddressesEntity {
         jci_JcShippingAddressesEntity = true;
-        jt1 = s_JcStreetAddressesEntity_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcShippingAddressesEntity();
+        if jxp {
+            jcf_JcShippingAddressesEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

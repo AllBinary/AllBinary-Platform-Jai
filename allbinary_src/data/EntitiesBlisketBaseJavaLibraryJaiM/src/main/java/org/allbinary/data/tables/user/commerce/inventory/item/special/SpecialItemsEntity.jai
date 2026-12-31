@@ -15,6 +15,7 @@ jsv_JcSpecialItemsEntity: [1] JV;
 jsd_JcSpecialItemsEntity :: () {
 }
 jci_JcSpecialItemsEntity: bool;
+jcf_JcSpecialItemsEntity: bool;
 jdc_JcSpecialItemsEntity: *JDesc;
 jdesc_JcSpecialItemsEntity :: () -> *JDesc {
     if jdc_JcSpecialItemsEntity return jdc_JcSpecialItemsEntity;
@@ -58,12 +59,25 @@ jdisp_JcSpecialItemsEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialItemsEntity_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialItemsEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialItemsEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialItemsEntity {
+        jr_init_failed(jdesc_JcSpecialItemsEntity());
+        return JNULL;
+    }
     if !jci_JcSpecialItemsEntity {
         jci_JcSpecialItemsEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpecialItemsEntity();
+        if jxp {
+            jcf_JcSpecialItemsEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

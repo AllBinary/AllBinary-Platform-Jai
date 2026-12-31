@@ -8,6 +8,7 @@ jsv_JcGameInputMotionInfo: [1] JV;
 jsd_JcGameInputMotionInfo :: () {
 }
 jci_JcGameInputMotionInfo: bool;
+jcf_JcGameInputMotionInfo: bool;
 jdc_JcGameInputMotionInfo: *JDesc;
 jdesc_JcGameInputMotionInfo :: () -> *JDesc {
     if jdc_JcGameInputMotionInfo return jdc_JcGameInputMotionInfo;
@@ -34,9 +35,22 @@ jdisp_JcGameInputMotionInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameInputMotionInfo :: () -> JV {
+    return JNULL;
+}
 s_JcGameInputMotionInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInputMotionInfo {
+        jr_init_failed(jdesc_JcGameInputMotionInfo());
+        return JNULL;
+    }
     if !jci_JcGameInputMotionInfo {
         jci_JcGameInputMotionInfo = true;
+        jcb_JcGameInputMotionInfo();
+        if jxp {
+            jcf_JcGameInputMotionInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

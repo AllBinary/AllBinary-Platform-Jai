@@ -25,6 +25,7 @@ jsd_JcInventoryItemView :: () {
     jsv_JcInventoryItemView[0] = jI(0);
 }
 jci_JcInventoryItemView: bool;
+jcf_JcInventoryItemView: bool;
 jdc_JcInventoryItemView: *JDesc;
 jdesc_JcInventoryItemView :: () -> *JDesc {
     if jdc_JcInventoryItemView return jdc_JcInventoryItemView;
@@ -76,13 +77,26 @@ jdisp_JcInventoryItemView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventoryItemView_m_jclinit_0 :: () -> JV {
+jcb_JcInventoryItemView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcInventoryItemView[X_JcInventoryItemView_f_TYPE__ID] = jI(10);
+    return JNULL;
+}
+s_JcInventoryItemView_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryItemView {
+        jr_init_failed(jdesc_JcInventoryItemView());
+        return JNULL;
+    }
     if !jci_JcInventoryItemView {
         jci_JcInventoryItemView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcInventoryItemView[X_JcInventoryItemView_f_TYPE__ID] = jI(10);
+        jcb_JcInventoryItemView();
+        if jxp {
+            jcf_JcInventoryItemView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

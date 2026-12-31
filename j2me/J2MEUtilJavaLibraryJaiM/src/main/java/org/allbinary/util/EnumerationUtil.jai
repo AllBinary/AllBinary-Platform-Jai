@@ -11,6 +11,7 @@ jsd_JcEnumerationUtil :: () {
     jsv_JcEnumerationUtil[0] = JNULL;
 }
 jci_JcEnumerationUtil: bool;
+jcf_JcEnumerationUtil: bool;
 jdc_JcEnumerationUtil: *JDesc;
 jdesc_JcEnumerationUtil :: () -> *JDesc {
     if jdc_JcEnumerationUtil return jdc_JcEnumerationUtil;
@@ -44,13 +45,26 @@ jdisp_JcEnumerationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEnumerationUtil_m_jclinit_0 :: () -> JV {
+jcb_JcEnumerationUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcEnumerationUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcEnumerationUtil[X_JcEnumerationUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcEnumerationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcEnumerationUtil {
+        jr_init_failed(jdesc_JcEnumerationUtil());
+        return JNULL;
+    }
     if !jci_JcEnumerationUtil {
         jci_JcEnumerationUtil = true;
-        jt1 = s_JcEnumerationUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcEnumerationUtil[X_JcEnumerationUtil_f_instance] = jt1;
+        jcb_JcEnumerationUtil();
+        if jxp {
+            jcf_JcEnumerationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

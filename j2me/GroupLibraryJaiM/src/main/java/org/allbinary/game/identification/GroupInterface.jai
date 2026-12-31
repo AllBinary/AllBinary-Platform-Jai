@@ -7,6 +7,7 @@ jsv_JcGroupInterface: [1] JV;
 jsd_JcGroupInterface :: () {
 }
 jci_JcGroupInterface: bool;
+jcf_JcGroupInterface: bool;
 jdc_JcGroupInterface: *JDesc;
 jdesc_JcGroupInterface :: () -> *JDesc {
     if jdc_JcGroupInterface return jdc_JcGroupInterface;
@@ -33,9 +34,22 @@ jdisp_JcGroupInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGroupInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGroupInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGroupInterface {
+        jr_init_failed(jdesc_JcGroupInterface());
+        return JNULL;
+    }
     if !jci_JcGroupInterface {
         jci_JcGroupInterface = true;
+        jcb_JcGroupInterface();
+        if jxp {
+            jcf_JcGroupInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

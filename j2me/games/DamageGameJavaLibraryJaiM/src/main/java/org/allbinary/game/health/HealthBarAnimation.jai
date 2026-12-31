@@ -13,6 +13,7 @@ jsv_JcHealthBarAnimation: [1] JV;
 jsd_JcHealthBarAnimation :: () {
 }
 jci_JcHealthBarAnimation: bool;
+jcf_JcHealthBarAnimation: bool;
 jdc_JcHealthBarAnimation: *JDesc;
 jdesc_JcHealthBarAnimation :: () -> *JDesc {
     if jdc_JcHealthBarAnimation return jdc_JcHealthBarAnimation;
@@ -46,12 +47,25 @@ jdisp_JcHealthBarAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHealthBarAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcHealthBarAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHealthBarAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealthBarAnimation {
+        jr_init_failed(jdesc_JcHealthBarAnimation());
+        return JNULL;
+    }
     if !jci_JcHealthBarAnimation {
         jci_JcHealthBarAnimation = true;
-        jt1 = s_JcAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHealthBarAnimation();
+        if jxp {
+            jcf_JcHealthBarAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -5,6 +5,7 @@ jsv_JcTableInterface: [1] JV;
 jsd_JcTableInterface :: () {
 }
 jci_JcTableInterface: bool;
+jcf_JcTableInterface: bool;
 jdc_JcTableInterface: *JDesc;
 jdesc_JcTableInterface :: () -> *JDesc {
     if jdc_JcTableInterface return jdc_JcTableInterface;
@@ -25,9 +26,22 @@ jhas_JcTableInterface :: (s: s32) -> bool {
 jdisp_JcTableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcTableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTableInterface {
+        jr_init_failed(jdesc_JcTableInterface());
+        return JNULL;
+    }
     if !jci_JcTableInterface {
         jci_JcTableInterface = true;
+        jcb_JcTableInterface();
+        if jxp {
+            jcf_JcTableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcLayerPlacementInterface: [1] JV;
 jsd_JcLayerPlacementInterface :: () {
 }
 jci_JcLayerPlacementInterface: bool;
+jcf_JcLayerPlacementInterface: bool;
 jdc_JcLayerPlacementInterface: *JDesc;
 jdesc_JcLayerPlacementInterface :: () -> *JDesc {
     if jdc_JcLayerPlacementInterface return jdc_JcLayerPlacementInterface;
@@ -39,9 +40,22 @@ jdisp_JcLayerPlacementInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerPlacementInterface :: () -> JV {
+    return JNULL;
+}
 s_JcLayerPlacementInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerPlacementInterface {
+        jr_init_failed(jdesc_JcLayerPlacementInterface());
+        return JNULL;
+    }
     if !jci_JcLayerPlacementInterface {
         jci_JcLayerPlacementInterface = true;
+        jcb_JcLayerPlacementInterface();
+        if jxp {
+            jcf_JcLayerPlacementInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

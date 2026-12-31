@@ -11,6 +11,7 @@ jsd_JcJ2SEUtil :: () {
     jsv_JcJ2SEUtil[0] = JNULL;
 }
 jci_JcJ2SEUtil: bool;
+jcf_JcJ2SEUtil: bool;
 jdc_JcJ2SEUtil: *JDesc;
 jdesc_JcJ2SEUtil :: () -> *JDesc {
     if jdc_JcJ2SEUtil return jdc_JcJ2SEUtil;
@@ -44,13 +45,26 @@ jdisp_JcJ2SEUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcJ2SEUtil_m_jclinit_0 :: () -> JV {
+jcb_JcJ2SEUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJ2SEUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcJ2SEUtil[X_JcJ2SEUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcJ2SEUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcJ2SEUtil {
+        jr_init_failed(jdesc_JcJ2SEUtil());
+        return JNULL;
+    }
     if !jci_JcJ2SEUtil {
         jci_JcJ2SEUtil = true;
-        jt1 = s_JcJ2SEUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcJ2SEUtil[X_JcJ2SEUtil_f_instance] = jt1;
+        jcb_JcJ2SEUtil();
+        if jxp {
+            jcf_JcJ2SEUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

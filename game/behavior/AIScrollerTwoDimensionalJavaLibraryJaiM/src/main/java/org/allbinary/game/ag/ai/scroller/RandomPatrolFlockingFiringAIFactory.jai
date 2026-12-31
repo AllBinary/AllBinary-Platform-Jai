@@ -7,6 +7,7 @@ jsv_JcRandomPatrolFlockingFiringAIFactory: [1] JV;
 jsd_JcRandomPatrolFlockingFiringAIFactory :: () {
 }
 jci_JcRandomPatrolFlockingFiringAIFactory: bool;
+jcf_JcRandomPatrolFlockingFiringAIFactory: bool;
 jdc_JcRandomPatrolFlockingFiringAIFactory: *JDesc;
 jdesc_JcRandomPatrolFlockingFiringAIFactory :: () -> *JDesc {
     if jdc_JcRandomPatrolFlockingFiringAIFactory return jdc_JcRandomPatrolFlockingFiringAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcRandomPatrolFlockingFiringAIFactory :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRandomPatrolFlockingFiringAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcRandomPatrolFlockingFiringAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRandomPatrolFlockingFiringAIFactory {
+        jr_init_failed(jdesc_JcRandomPatrolFlockingFiringAIFactory());
+        return JNULL;
+    }
     if !jci_JcRandomPatrolFlockingFiringAIFactory {
         jci_JcRandomPatrolFlockingFiringAIFactory = true;
+        jcb_JcRandomPatrolFlockingFiringAIFactory();
+        if jxp {
+            jcf_JcRandomPatrolFlockingFiringAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

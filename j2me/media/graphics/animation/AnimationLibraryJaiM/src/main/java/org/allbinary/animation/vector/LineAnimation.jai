@@ -15,6 +15,7 @@ jsv_JcLineAnimation: [1] JV;
 jsd_JcLineAnimation :: () {
 }
 jci_JcLineAnimation: bool;
+jcf_JcLineAnimation: bool;
 jdc_JcLineAnimation: *JDesc;
 jdesc_JcLineAnimation :: () -> *JDesc {
     if jdc_JcLineAnimation return jdc_JcLineAnimation;
@@ -56,12 +57,25 @@ jdisp_JcLineAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLineAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcLineAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLineAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcLineAnimation {
+        jr_init_failed(jdesc_JcLineAnimation());
+        return JNULL;
+    }
     if !jci_JcLineAnimation {
         jci_JcLineAnimation = true;
-        jt1 = s_JcAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLineAnimation();
+        if jxp {
+            jcf_JcLineAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

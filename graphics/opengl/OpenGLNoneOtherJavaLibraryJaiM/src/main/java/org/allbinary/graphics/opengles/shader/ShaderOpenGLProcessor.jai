@@ -11,6 +11,7 @@ jsv_JcShaderOpenGLProcessor: [1] JV;
 jsd_JcShaderOpenGLProcessor :: () {
 }
 jci_JcShaderOpenGLProcessor: bool;
+jcf_JcShaderOpenGLProcessor: bool;
 jdc_JcShaderOpenGLProcessor: *JDesc;
 jdesc_JcShaderOpenGLProcessor :: () -> *JDesc {
     if jdc_JcShaderOpenGLProcessor return jdc_JcShaderOpenGLProcessor;
@@ -48,12 +49,25 @@ jdisp_JcShaderOpenGLProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShaderOpenGLProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcShaderOpenGLProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcShaderOpenGLProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcShaderOpenGLProcessor {
+        jr_init_failed(jdesc_JcShaderOpenGLProcessor());
+        return JNULL;
+    }
     if !jci_JcShaderOpenGLProcessor {
         jci_JcShaderOpenGLProcessor = true;
-        jt1 = s_JcOpenGLProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcShaderOpenGLProcessor();
+        if jxp {
+            jcf_JcShaderOpenGLProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

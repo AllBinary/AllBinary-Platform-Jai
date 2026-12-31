@@ -13,6 +13,7 @@ jsv_JcInputAutomationModuleServiceFactory: [1] JV;
 jsd_JcInputAutomationModuleServiceFactory :: () {
 }
 jci_JcInputAutomationModuleServiceFactory: bool;
+jcf_JcInputAutomationModuleServiceFactory: bool;
 jdc_JcInputAutomationModuleServiceFactory: *JDesc;
 jdesc_JcInputAutomationModuleServiceFactory :: () -> *JDesc {
     if jdc_JcInputAutomationModuleServiceFactory return jdc_JcInputAutomationModuleServiceFactory;
@@ -52,9 +53,22 @@ jdisp_JcInputAutomationModuleServiceFactory :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationModuleServiceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcInputAutomationModuleServiceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationModuleServiceFactory {
+        jr_init_failed(jdesc_JcInputAutomationModuleServiceFactory());
+        return JNULL;
+    }
     if !jci_JcInputAutomationModuleServiceFactory {
         jci_JcInputAutomationModuleServiceFactory = true;
+        jcb_JcInputAutomationModuleServiceFactory();
+        if jxp {
+            jcf_JcInputAutomationModuleServiceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

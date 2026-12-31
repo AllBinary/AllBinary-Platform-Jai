@@ -19,6 +19,7 @@ jsv_JcHelpPaintable: [1] JV;
 jsd_JcHelpPaintable :: () {
 }
 jci_JcHelpPaintable: bool;
+jcf_JcHelpPaintable: bool;
 jdc_JcHelpPaintable: *JDesc;
 jdesc_JcHelpPaintable :: () -> *JDesc {
     if jdc_JcHelpPaintable return jdc_JcHelpPaintable;
@@ -60,12 +61,25 @@ jdisp_JcHelpPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHelpPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcHelpPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHelpPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcHelpPaintable {
+        jr_init_failed(jdesc_JcHelpPaintable());
+        return JNULL;
+    }
     if !jci_JcHelpPaintable {
         jci_JcHelpPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHelpPaintable();
+        if jxp {
+            jcf_JcHelpPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

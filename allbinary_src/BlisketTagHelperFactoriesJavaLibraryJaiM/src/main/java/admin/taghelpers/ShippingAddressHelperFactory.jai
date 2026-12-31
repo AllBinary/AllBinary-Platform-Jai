@@ -8,6 +8,7 @@ jsv_JcShippingAddressHelperFactory: [1] JV;
 jsd_JcShippingAddressHelperFactory :: () {
 }
 jci_JcShippingAddressHelperFactory: bool;
+jcf_JcShippingAddressHelperFactory: bool;
 jdc_JcShippingAddressHelperFactory: *JDesc;
 jdesc_JcShippingAddressHelperFactory :: () -> *JDesc {
     if jdc_JcShippingAddressHelperFactory return jdc_JcShippingAddressHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcShippingAddressHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShippingAddressHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcShippingAddressHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcShippingAddressHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingAddressHelperFactory {
+        jr_init_failed(jdesc_JcShippingAddressHelperFactory());
+        return JNULL;
+    }
     if !jci_JcShippingAddressHelperFactory {
         jci_JcShippingAddressHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcShippingAddressHelperFactory();
+        if jxp {
+            jcf_JcShippingAddressHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

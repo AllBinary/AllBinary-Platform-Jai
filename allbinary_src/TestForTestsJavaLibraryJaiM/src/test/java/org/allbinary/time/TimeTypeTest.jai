@@ -16,6 +16,7 @@ jsv_JcTimeTypeTest: [1] JV;
 jsd_JcTimeTypeTest :: () {
 }
 jci_JcTimeTypeTest: bool;
+jcf_JcTimeTypeTest: bool;
 jdc_JcTimeTypeTest: *JDesc;
 jdesc_JcTimeTypeTest :: () -> *JDesc {
     if jdc_JcTimeTypeTest return jdc_JcTimeTypeTest;
@@ -63,9 +64,22 @@ jdisp_JcTimeTypeTest :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTimeTypeTest :: () -> JV {
+    return JNULL;
+}
 s_JcTimeTypeTest_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeTypeTest {
+        jr_init_failed(jdesc_JcTimeTypeTest());
+        return JNULL;
+    }
     if !jci_JcTimeTypeTest {
         jci_JcTimeTypeTest = true;
+        jcb_JcTimeTypeTest();
+        if jxp {
+            jcf_JcTimeTypeTest = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -419,6 +433,7 @@ jsv_JcTimeTypeTest__TestableTimeTypeUtil: [1] JV;
 jsd_JcTimeTypeTest__TestableTimeTypeUtil :: () {
 }
 jci_JcTimeTypeTest__TestableTimeTypeUtil: bool;
+jcf_JcTimeTypeTest__TestableTimeTypeUtil: bool;
 jdc_JcTimeTypeTest__TestableTimeTypeUtil: *JDesc;
 jdesc_JcTimeTypeTest__TestableTimeTypeUtil :: () -> *JDesc {
     if jdc_JcTimeTypeTest__TestableTimeTypeUtil return jdc_JcTimeTypeTest__TestableTimeTypeUtil;
@@ -446,12 +461,25 @@ jdisp_JcTimeTypeTest__TestableTimeTypeUtil :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcTimeTypeTest__TestableTimeTypeUtil_m_jclinit_0 :: () -> JV {
+jcb_JcTimeTypeTest__TestableTimeTypeUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTimeTypeUtil_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTimeTypeTest__TestableTimeTypeUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeTypeTest__TestableTimeTypeUtil {
+        jr_init_failed(jdesc_JcTimeTypeTest__TestableTimeTypeUtil());
+        return JNULL;
+    }
     if !jci_JcTimeTypeTest__TestableTimeTypeUtil {
         jci_JcTimeTypeTest__TestableTimeTypeUtil = true;
-        jt1 = s_JcTimeTypeUtil_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTimeTypeTest__TestableTimeTypeUtil();
+        if jxp {
+            jcf_JcTimeTypeTest__TestableTimeTypeUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

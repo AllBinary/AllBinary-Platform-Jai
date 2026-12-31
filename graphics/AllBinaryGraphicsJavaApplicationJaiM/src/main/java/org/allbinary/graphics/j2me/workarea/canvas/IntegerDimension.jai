@@ -12,6 +12,7 @@ jsv_JcIntegerDimension: [1] JV;
 jsd_JcIntegerDimension :: () {
 }
 jci_JcIntegerDimension: bool;
+jcf_JcIntegerDimension: bool;
 jdc_JcIntegerDimension: *JDesc;
 jdesc_JcIntegerDimension :: () -> *JDesc {
     if jdc_JcIntegerDimension return jdc_JcIntegerDimension;
@@ -46,9 +47,22 @@ jdisp_JcIntegerDimension :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcIntegerDimension :: () -> JV {
+    return JNULL;
+}
 s_JcIntegerDimension_m_jclinit_0 :: () -> JV {
+    if jcf_JcIntegerDimension {
+        jr_init_failed(jdesc_JcIntegerDimension());
+        return JNULL;
+    }
     if !jci_JcIntegerDimension {
         jci_JcIntegerDimension = true;
+        jcb_JcIntegerDimension();
+        if jxp {
+            jcf_JcIntegerDimension = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

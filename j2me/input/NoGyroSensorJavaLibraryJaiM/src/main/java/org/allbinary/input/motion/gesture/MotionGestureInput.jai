@@ -6,6 +6,7 @@ jsv_JcMotionGestureInput: [1] JV;
 jsd_JcMotionGestureInput :: () {
 }
 jci_JcMotionGestureInput: bool;
+jcf_JcMotionGestureInput: bool;
 jdc_JcMotionGestureInput: *JDesc;
 jdesc_JcMotionGestureInput :: () -> *JDesc {
     if jdc_JcMotionGestureInput return jdc_JcMotionGestureInput;
@@ -30,12 +31,25 @@ jdisp_JcMotionGestureInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMotionGestureInput_m_jclinit_0 :: () -> JV {
+jcb_JcMotionGestureInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMotionGestureInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionGestureInput {
+        jr_init_failed(jdesc_JcMotionGestureInput());
+        return JNULL;
+    }
     if !jci_JcMotionGestureInput {
         jci_JcMotionGestureInput = true;
-        jt1 = s_JcInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMotionGestureInput();
+        if jxp {
+            jcf_JcMotionGestureInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

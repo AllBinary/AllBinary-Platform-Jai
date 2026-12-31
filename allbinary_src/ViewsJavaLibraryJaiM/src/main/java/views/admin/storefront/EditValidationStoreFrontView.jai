@@ -12,6 +12,7 @@ jsv_JcEditValidationStoreFrontView: [1] JV;
 jsd_JcEditValidationStoreFrontView :: () {
 }
 jci_JcEditValidationStoreFrontView: bool;
+jcf_JcEditValidationStoreFrontView: bool;
 jdc_JcEditValidationStoreFrontView: *JDesc;
 jdesc_JcEditValidationStoreFrontView :: () -> *JDesc {
     if jdc_JcEditValidationStoreFrontView return jdc_JcEditValidationStoreFrontView;
@@ -48,12 +49,25 @@ jdisp_JcEditValidationStoreFrontView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEditValidationStoreFrontView_m_jclinit_0 :: () -> JV {
+jcb_JcEditValidationStoreFrontView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreFrontComponent_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEditValidationStoreFrontView_m_jclinit_0 :: () -> JV {
+    if jcf_JcEditValidationStoreFrontView {
+        jr_init_failed(jdesc_JcEditValidationStoreFrontView());
+        return JNULL;
+    }
     if !jci_JcEditValidationStoreFrontView {
         jci_JcEditValidationStoreFrontView = true;
-        jt1 = s_JcStoreFrontComponent_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEditValidationStoreFrontView();
+        if jxp {
+            jcf_JcEditValidationStoreFrontView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

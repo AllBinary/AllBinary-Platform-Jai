@@ -8,6 +8,7 @@ jsv_JcGameAdState: [1] JV;
 jsd_JcGameAdState :: () {
 }
 jci_JcGameAdState: bool;
+jcf_JcGameAdState: bool;
 jdc_JcGameAdState: *JDesc;
 jdesc_JcGameAdState :: () -> *JDesc {
     if jdc_JcGameAdState return jdc_JcGameAdState;
@@ -37,12 +38,25 @@ jdisp_JcGameAdState :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameAdState_m_jclinit_0 :: () -> JV {
+jcb_JcGameAdState :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameAdStateBase_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameAdState_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameAdState {
+        jr_init_failed(jdesc_JcGameAdState());
+        return JNULL;
+    }
     if !jci_JcGameAdState {
         jci_JcGameAdState = true;
-        jt1 = s_JcGameAdStateBase_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameAdState();
+        if jxp {
+            jcf_JcGameAdState = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

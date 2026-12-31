@@ -62,6 +62,7 @@ jsd_JcInputAutomationJFrame :: () {
     jsv_JcInputAutomationJFrame[0] = JNULL;
 }
 jci_JcInputAutomationJFrame: bool;
+jcf_JcInputAutomationJFrame: bool;
 jdc_JcInputAutomationJFrame: *JDesc;
 jdesc_JcInputAutomationJFrame :: () -> *JDesc {
     if jdc_JcInputAutomationJFrame return jdc_JcInputAutomationJFrame;
@@ -172,12 +173,25 @@ jdisp_JcInputAutomationJFrame :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputAutomationJFrame_m_jclinit_0 :: () -> JV {
+jcb_JcInputAutomationJFrame :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJFrame_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInputAutomationJFrame_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationJFrame {
+        jr_init_failed(jdesc_JcInputAutomationJFrame());
+        return JNULL;
+    }
     if !jci_JcInputAutomationJFrame {
         jci_JcInputAutomationJFrame = true;
-        jt1 = s_JcJFrame_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInputAutomationJFrame();
+        if jxp {
+            jcf_JcInputAutomationJFrame = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

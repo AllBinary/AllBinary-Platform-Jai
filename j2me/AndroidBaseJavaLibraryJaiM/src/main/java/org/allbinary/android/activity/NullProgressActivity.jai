@@ -12,6 +12,7 @@ jsd_JcNullProgressActivity :: () {
     jsv_JcNullProgressActivity[0] = JNULL;
 }
 jci_JcNullProgressActivity: bool;
+jcf_JcNullProgressActivity: bool;
 jdc_JcNullProgressActivity: *JDesc;
 jdesc_JcNullProgressActivity :: () -> *JDesc {
     if jdc_JcNullProgressActivity return jdc_JcNullProgressActivity;
@@ -48,13 +49,26 @@ jdisp_JcNullProgressActivity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullProgressActivity_m_jclinit_0 :: () -> JV {
+jcb_JcNullProgressActivity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullProgressActivity_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullProgressActivity[X_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY] = jt1;
+    return JNULL;
+}
+s_JcNullProgressActivity_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullProgressActivity {
+        jr_init_failed(jdesc_JcNullProgressActivity());
+        return JNULL;
+    }
     if !jci_JcNullProgressActivity {
         jci_JcNullProgressActivity = true;
-        jt1 = s_JcNullProgressActivity_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullProgressActivity[X_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY] = jt1;
+        jcb_JcNullProgressActivity();
+        if jxp {
+            jcf_JcNullProgressActivity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

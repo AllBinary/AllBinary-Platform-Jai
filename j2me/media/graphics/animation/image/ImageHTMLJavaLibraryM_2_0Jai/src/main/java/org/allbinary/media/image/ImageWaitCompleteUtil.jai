@@ -13,6 +13,7 @@ jsv_JcImageWaitCompleteUtil: [1] JV;
 jsd_JcImageWaitCompleteUtil :: () {
 }
 jci_JcImageWaitCompleteUtil: bool;
+jcf_JcImageWaitCompleteUtil: bool;
 jdc_JcImageWaitCompleteUtil: *JDesc;
 jdesc_JcImageWaitCompleteUtil :: () -> *JDesc {
     if jdc_JcImageWaitCompleteUtil return jdc_JcImageWaitCompleteUtil;
@@ -51,12 +52,25 @@ jdisp_JcImageWaitCompleteUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageWaitCompleteUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImageWaitCompleteUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageCompleteUtil_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageWaitCompleteUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageWaitCompleteUtil {
+        jr_init_failed(jdesc_JcImageWaitCompleteUtil());
+        return JNULL;
+    }
     if !jci_JcImageWaitCompleteUtil {
         jci_JcImageWaitCompleteUtil = true;
-        jt1 = s_JcImageCompleteUtil_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageWaitCompleteUtil();
+        if jxp {
+            jcf_JcImageWaitCompleteUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -31,6 +31,7 @@ jsv_JcPlayerGameNotificationHud: [1] JV;
 jsd_JcPlayerGameNotificationHud :: () {
 }
 jci_JcPlayerGameNotificationHud: bool;
+jcf_JcPlayerGameNotificationHud: bool;
 jdc_JcPlayerGameNotificationHud: *JDesc;
 jdesc_JcPlayerGameNotificationHud :: () -> *JDesc {
     if jdc_JcPlayerGameNotificationHud return jdc_JcPlayerGameNotificationHud;
@@ -91,12 +92,25 @@ jdisp_JcPlayerGameNotificationHud :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlayerGameNotificationHud_m_jclinit_0 :: () -> JV {
+jcb_JcPlayerGameNotificationHud :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameNotificationHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPlayerGameNotificationHud_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlayerGameNotificationHud {
+        jr_init_failed(jdesc_JcPlayerGameNotificationHud());
+        return JNULL;
+    }
     if !jci_JcPlayerGameNotificationHud {
         jci_JcPlayerGameNotificationHud = true;
-        jt1 = s_JcGameNotificationHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPlayerGameNotificationHud();
+        if jxp {
+            jcf_JcPlayerGameNotificationHud = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -397,6 +411,10 @@ i_JcPlayerGameNotificationHud_m_jm__setAndRemove_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__processor, jt1);
     if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__updateMyFontProcessor);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__myFontProcessor, jt1);
+    if jxp return JNULL;
     return JNULL;
 }
 i_JcPlayerGameNotificationHud_m_jm__setAndRemoveProcess_0 :: (jthis: JV) -> JV {
@@ -477,6 +495,10 @@ i_JcPlayerGameNotificationHud_m_jm__setNextUnremoveable_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__nextUnremoveableProcessor);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__processor, jt1);
+    if jxp return JNULL;
+    jt1 = jr_getf(jthis, Q_f__updateMyFontProcessor);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__myFontProcessor, jt1);
     if jxp return JNULL;
     return JNULL;
 }

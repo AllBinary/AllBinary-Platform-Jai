@@ -11,6 +11,7 @@ jsd_JcInitInfo2 :: () {
     jsv_JcInitInfo2[0] = JNULL;
 }
 jci_JcInitInfo2: bool;
+jcf_JcInitInfo2: bool;
 jdc_JcInitInfo2: *JDesc;
 jdesc_JcInitInfo2 :: () -> *JDesc {
     if jdc_JcInitInfo2 return jdc_JcInitInfo2;
@@ -43,13 +44,26 @@ jdisp_JcInitInfo2 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInitInfo2_m_jclinit_0 :: () -> JV {
+jcb_JcInitInfo2 :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitInfo2_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInitInfo2[X_JcInitInfo2_f_instance] = jt1;
+    return JNULL;
+}
+s_JcInitInfo2_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitInfo2 {
+        jr_init_failed(jdesc_JcInitInfo2());
+        return JNULL;
+    }
     if !jci_JcInitInfo2 {
         jci_JcInitInfo2 = true;
-        jt1 = s_JcInitInfo2_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInitInfo2[X_JcInitInfo2_f_instance] = jt1;
+        jcb_JcInitInfo2();
+        if jxp {
+            jcf_JcInitInfo2 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcOpenGLESDeviceImageTranslate: [1] JV;
 jsd_JcOpenGLESDeviceImageTranslate :: () {
 }
 jci_JcOpenGLESDeviceImageTranslate: bool;
+jcf_JcOpenGLESDeviceImageTranslate: bool;
 jdc_JcOpenGLESDeviceImageTranslate: *JDesc;
 jdesc_JcOpenGLESDeviceImageTranslate :: () -> *JDesc {
     if jdc_JcOpenGLESDeviceImageTranslate return jdc_JcOpenGLESDeviceImageTranslate;
@@ -47,12 +48,25 @@ jdisp_JcOpenGLESDeviceImageTranslate :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLESDeviceImageTranslate_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLESDeviceImageTranslate :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLESImageTranslate_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOpenGLESDeviceImageTranslate_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESDeviceImageTranslate {
+        jr_init_failed(jdesc_JcOpenGLESDeviceImageTranslate());
+        return JNULL;
+    }
     if !jci_JcOpenGLESDeviceImageTranslate {
         jci_JcOpenGLESDeviceImageTranslate = true;
-        jt1 = s_JcOpenGLESImageTranslate_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOpenGLESDeviceImageTranslate();
+        if jxp {
+            jcf_JcOpenGLESDeviceImageTranslate = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -20,6 +20,7 @@ jsv_JcProductListing: [1] JV;
 jsd_JcProductListing :: () {
 }
 jci_JcProductListing: bool;
+jcf_JcProductListing: bool;
 jdc_JcProductListing: *JDesc;
 jdesc_JcProductListing :: () -> *JDesc {
     if jdc_JcProductListing return jdc_JcProductListing;
@@ -65,9 +66,22 @@ jdisp_JcProductListing :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcProductListing :: () -> JV {
+    return JNULL;
+}
 s_JcProductListing_m_jclinit_0 :: () -> JV {
+    if jcf_JcProductListing {
+        jr_init_failed(jdesc_JcProductListing());
+        return JNULL;
+    }
     if !jci_JcProductListing {
         jci_JcProductListing = true;
+        jcb_JcProductListing();
+        if jxp {
+            jcf_JcProductListing = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

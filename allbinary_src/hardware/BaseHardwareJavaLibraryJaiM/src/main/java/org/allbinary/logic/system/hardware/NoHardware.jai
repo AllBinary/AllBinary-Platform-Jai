@@ -12,6 +12,7 @@ jsd_JcNoHardware :: () {
     jsv_JcNoHardware[0] = JNULL;
 }
 jci_JcNoHardware: bool;
+jcf_JcNoHardware: bool;
 jdc_JcNoHardware: *JDesc;
 jdesc_JcNoHardware :: () -> *JDesc {
     if jdc_JcNoHardware return jdc_JcNoHardware;
@@ -48,13 +49,26 @@ jdisp_JcNoHardware :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoHardware_m_jclinit_0 :: () -> JV {
+jcb_JcNoHardware :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNoHardware_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoHardware[X_JcNoHardware_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNoHardware_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoHardware {
+        jr_init_failed(jdesc_JcNoHardware());
+        return JNULL;
+    }
     if !jci_JcNoHardware {
         jci_JcNoHardware = true;
-        jt1 = s_JcNoHardware_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoHardware[X_JcNoHardware_f_instance] = jt1;
+        jcb_JcNoHardware();
+        if jxp {
+            jcf_JcNoHardware = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

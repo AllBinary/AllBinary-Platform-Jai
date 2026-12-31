@@ -11,6 +11,7 @@ jsd_JcInitEmulatorFactory :: () {
     jsv_JcInitEmulatorFactory[0] = JNULL;
 }
 jci_JcInitEmulatorFactory: bool;
+jcf_JcInitEmulatorFactory: bool;
 jdc_JcInitEmulatorFactory: *JDesc;
 jdesc_JcInitEmulatorFactory :: () -> *JDesc {
     if jdc_JcInitEmulatorFactory return jdc_JcInitEmulatorFactory;
@@ -43,13 +44,26 @@ jdisp_JcInitEmulatorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInitEmulatorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcInitEmulatorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitEmulatorFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInitEmulatorFactory[X_JcInitEmulatorFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcInitEmulatorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitEmulatorFactory {
+        jr_init_failed(jdesc_JcInitEmulatorFactory());
+        return JNULL;
+    }
     if !jci_JcInitEmulatorFactory {
         jci_JcInitEmulatorFactory = true;
-        jt1 = s_JcInitEmulatorFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInitEmulatorFactory[X_JcInitEmulatorFactory_f_instance] = jt1;
+        jcb_JcInitEmulatorFactory();
+        if jxp {
+            jcf_JcInitEmulatorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

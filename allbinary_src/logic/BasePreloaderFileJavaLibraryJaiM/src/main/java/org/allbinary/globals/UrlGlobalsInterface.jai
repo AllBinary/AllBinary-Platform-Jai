@@ -10,6 +10,7 @@ jsv_JcUrlGlobalsInterface: [1] JV;
 jsd_JcUrlGlobalsInterface :: () {
 }
 jci_JcUrlGlobalsInterface: bool;
+jcf_JcUrlGlobalsInterface: bool;
 jdc_JcUrlGlobalsInterface: *JDesc;
 jdesc_JcUrlGlobalsInterface :: () -> *JDesc {
     if jdc_JcUrlGlobalsInterface return jdc_JcUrlGlobalsInterface;
@@ -45,9 +46,22 @@ jdisp_JcUrlGlobalsInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUrlGlobalsInterface :: () -> JV {
+    return JNULL;
+}
 s_JcUrlGlobalsInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcUrlGlobalsInterface {
+        jr_init_failed(jdesc_JcUrlGlobalsInterface());
+        return JNULL;
+    }
     if !jci_JcUrlGlobalsInterface {
         jci_JcUrlGlobalsInterface = true;
+        jcb_JcUrlGlobalsInterface();
+        if jxp {
+            jcf_JcUrlGlobalsInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

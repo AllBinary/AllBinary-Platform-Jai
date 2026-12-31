@@ -10,6 +10,7 @@ jsv_JcBaseTouchInput: [1] JV;
 jsd_JcBaseTouchInput :: () {
 }
 jci_JcBaseTouchInput: bool;
+jcf_JcBaseTouchInput: bool;
 jdc_JcBaseTouchInput: *JDesc;
 jdesc_JcBaseTouchInput :: () -> *JDesc {
     if jdc_JcBaseTouchInput return jdc_JcBaseTouchInput;
@@ -43,9 +44,22 @@ jdisp_JcBaseTouchInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseTouchInput :: () -> JV {
+    return JNULL;
+}
 s_JcBaseTouchInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseTouchInput {
+        jr_init_failed(jdesc_JcBaseTouchInput());
+        return JNULL;
+    }
     if !jci_JcBaseTouchInput {
         jci_JcBaseTouchInput = true;
+        jcb_JcBaseTouchInput();
+        if jxp {
+            jcf_JcBaseTouchInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

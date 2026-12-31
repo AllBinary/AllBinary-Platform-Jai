@@ -12,6 +12,7 @@ jsv_JcThirdPartyStore: [1] JV;
 jsd_JcThirdPartyStore :: () {
 }
 jci_JcThirdPartyStore: bool;
+jcf_JcThirdPartyStore: bool;
 jdc_JcThirdPartyStore: *JDesc;
 jdesc_JcThirdPartyStore :: () -> *JDesc {
     if jdc_JcThirdPartyStore return jdc_JcThirdPartyStore;
@@ -46,9 +47,22 @@ jdisp_JcThirdPartyStore :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcThirdPartyStore :: () -> JV {
+    return JNULL;
+}
 s_JcThirdPartyStore_m_jclinit_0 :: () -> JV {
+    if jcf_JcThirdPartyStore {
+        jr_init_failed(jdesc_JcThirdPartyStore());
+        return JNULL;
+    }
     if !jci_JcThirdPartyStore {
         jci_JcThirdPartyStore = true;
+        jcb_JcThirdPartyStore();
+        if jxp {
+            jcf_JcThirdPartyStore = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

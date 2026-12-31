@@ -10,6 +10,7 @@ jsv_JcCapital: [1] JV;
 jsd_JcCapital :: () {
 }
 jci_JcCapital: bool;
+jcf_JcCapital: bool;
 jdc_JcCapital: *JDesc;
 jdesc_JcCapital :: () -> *JDesc {
     if jdc_JcCapital return jdc_JcCapital;
@@ -44,9 +45,22 @@ jdisp_JcCapital :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCapital :: () -> JV {
+    return JNULL;
+}
 s_JcCapital_m_jclinit_0 :: () -> JV {
+    if jcf_JcCapital {
+        jr_init_failed(jdesc_JcCapital());
+        return JNULL;
+    }
     if !jci_JcCapital {
         jci_JcCapital = true;
+        jcb_JcCapital();
+        if jxp {
+            jcf_JcCapital = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

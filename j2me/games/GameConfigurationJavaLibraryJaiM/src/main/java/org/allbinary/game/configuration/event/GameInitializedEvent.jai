@@ -12,6 +12,7 @@ jsv_JcGameInitializedEvent: [1] JV;
 jsd_JcGameInitializedEvent :: () {
 }
 jci_JcGameInitializedEvent: bool;
+jcf_JcGameInitializedEvent: bool;
 jdc_JcGameInitializedEvent: *JDesc;
 jdesc_JcGameInitializedEvent :: () -> *JDesc {
     if jdc_JcGameInitializedEvent return jdc_JcGameInitializedEvent;
@@ -46,12 +47,25 @@ jdisp_JcGameInitializedEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameInitializedEvent_m_jclinit_0 :: () -> JV {
+jcb_JcGameInitializedEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameInitializedEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInitializedEvent {
+        jr_init_failed(jdesc_JcGameInitializedEvent());
+        return JNULL;
+    }
     if !jci_JcGameInitializedEvent {
         jci_JcGameInitializedEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameInitializedEvent();
+        if jxp {
+            jcf_JcGameInitializedEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

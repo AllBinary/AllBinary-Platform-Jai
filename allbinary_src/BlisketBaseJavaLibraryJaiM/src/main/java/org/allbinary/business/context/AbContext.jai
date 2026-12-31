@@ -13,6 +13,7 @@ jsv_JcAbContext: [1] JV;
 jsd_JcAbContext :: () {
 }
 jci_JcAbContext: bool;
+jcf_JcAbContext: bool;
 jdc_JcAbContext: *JDesc;
 jdesc_JcAbContext :: () -> *JDesc {
     if jdc_JcAbContext return jdc_JcAbContext;
@@ -47,9 +48,22 @@ jdisp_JcAbContext :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbContext :: () -> JV {
+    return JNULL;
+}
 s_JcAbContext_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbContext {
+        jr_init_failed(jdesc_JcAbContext());
+        return JNULL;
+    }
     if !jci_JcAbContext {
         jci_JcAbContext = true;
+        jcb_JcAbContext();
+        if jxp {
+            jcf_JcAbContext = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcAdjustedSpriteIndexedAnimation: [1] JV;
 jsd_JcAdjustedSpriteIndexedAnimation :: () {
 }
 jci_JcAdjustedSpriteIndexedAnimation: bool;
+jcf_JcAdjustedSpriteIndexedAnimation: bool;
 jdc_JcAdjustedSpriteIndexedAnimation: *JDesc;
 jdesc_JcAdjustedSpriteIndexedAnimation :: () -> *JDesc {
     if jdc_JcAdjustedSpriteIndexedAnimation return jdc_JcAdjustedSpriteIndexedAnimation;
@@ -43,12 +44,25 @@ jdisp_JcAdjustedSpriteIndexedAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdjustedSpriteIndexedAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcAdjustedSpriteIndexedAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSpriteIndexedAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdjustedSpriteIndexedAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdjustedSpriteIndexedAnimation {
+        jr_init_failed(jdesc_JcAdjustedSpriteIndexedAnimation());
+        return JNULL;
+    }
     if !jci_JcAdjustedSpriteIndexedAnimation {
         jci_JcAdjustedSpriteIndexedAnimation = true;
-        jt1 = s_JcSpriteIndexedAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdjustedSpriteIndexedAnimation();
+        if jxp {
+            jcf_JcAdjustedSpriteIndexedAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

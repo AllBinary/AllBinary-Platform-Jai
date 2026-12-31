@@ -8,6 +8,7 @@ jsv_JcNoImageComparatorConstraints: [1] JV;
 jsd_JcNoImageComparatorConstraints :: () {
 }
 jci_JcNoImageComparatorConstraints: bool;
+jcf_JcNoImageComparatorConstraints: bool;
 jdc_JcNoImageComparatorConstraints: *JDesc;
 jdesc_JcNoImageComparatorConstraints :: () -> *JDesc {
     if jdc_JcNoImageComparatorConstraints return jdc_JcNoImageComparatorConstraints;
@@ -39,12 +40,25 @@ jdisp_JcNoImageComparatorConstraints :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoImageComparatorConstraints_m_jclinit_0 :: () -> JV {
+jcb_JcNoImageComparatorConstraints :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageComparatorConstraints_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNoImageComparatorConstraints_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoImageComparatorConstraints {
+        jr_init_failed(jdesc_JcNoImageComparatorConstraints());
+        return JNULL;
+    }
     if !jci_JcNoImageComparatorConstraints {
         jci_JcNoImageComparatorConstraints = true;
-        jt1 = s_JcImageComparatorConstraints_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNoImageComparatorConstraints();
+        if jxp {
+            jcf_JcNoImageComparatorConstraints = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

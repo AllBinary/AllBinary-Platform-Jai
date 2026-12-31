@@ -18,6 +18,7 @@ jsd_JcHorizontalScreenPatrolAI :: () {
     jsv_JcHorizontalScreenPatrolAI[0] = JNULL;
 }
 jci_JcHorizontalScreenPatrolAI: bool;
+jcf_JcHorizontalScreenPatrolAI: bool;
 jdc_JcHorizontalScreenPatrolAI: *JDesc;
 jdesc_JcHorizontalScreenPatrolAI :: () -> *JDesc {
     if jdc_JcHorizontalScreenPatrolAI return jdc_JcHorizontalScreenPatrolAI;
@@ -54,17 +55,30 @@ jdisp_JcHorizontalScreenPatrolAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHorizontalScreenPatrolAI_m_jclinit_0 :: () -> JV {
+jcb_JcHorizontalScreenPatrolAI :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(433)]);
+    if jxp return JNULL;
+    jsv_JcHorizontalScreenPatrolAI[X_JcHorizontalScreenPatrolAI_f_SOUND] = jt2;
+    return JNULL;
+}
+s_JcHorizontalScreenPatrolAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcHorizontalScreenPatrolAI {
+        jr_init_failed(jdesc_JcHorizontalScreenPatrolAI());
+        return JNULL;
+    }
     if !jci_JcHorizontalScreenPatrolAI {
         jci_JcHorizontalScreenPatrolAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(433)]);
-        if jxp return JNULL;
-        jsv_JcHorizontalScreenPatrolAI[X_JcHorizontalScreenPatrolAI_f_SOUND] = jt2;
+        jcb_JcHorizontalScreenPatrolAI();
+        if jxp {
+            jcf_JcHorizontalScreenPatrolAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

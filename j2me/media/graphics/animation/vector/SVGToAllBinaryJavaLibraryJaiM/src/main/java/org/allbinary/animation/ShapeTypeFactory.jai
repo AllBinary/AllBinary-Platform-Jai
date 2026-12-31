@@ -15,6 +15,7 @@ jsd_JcShapeTypeFactory :: () {
     jsv_JcShapeTypeFactory[0] = JNULL;
 }
 jci_JcShapeTypeFactory: bool;
+jcf_JcShapeTypeFactory: bool;
 jdc_JcShapeTypeFactory: *JDesc;
 jdesc_JcShapeTypeFactory :: () -> *JDesc {
     if jdc_JcShapeTypeFactory return jdc_JcShapeTypeFactory;
@@ -49,13 +50,26 @@ jdisp_JcShapeTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShapeTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcShapeTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShapeTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcShapeTypeFactory[X_JcShapeTypeFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcShapeTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcShapeTypeFactory {
+        jr_init_failed(jdesc_JcShapeTypeFactory());
+        return JNULL;
+    }
     if !jci_JcShapeTypeFactory {
         jci_JcShapeTypeFactory = true;
-        jt1 = s_JcShapeTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcShapeTypeFactory[X_JcShapeTypeFactory_f_instance] = jt1;
+        jcb_JcShapeTypeFactory();
+        if jxp {
+            jcf_JcShapeTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

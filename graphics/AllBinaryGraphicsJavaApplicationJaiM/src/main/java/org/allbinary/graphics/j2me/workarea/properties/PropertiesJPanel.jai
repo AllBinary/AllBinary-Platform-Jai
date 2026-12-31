@@ -21,6 +21,7 @@ jsv_JcPropertiesJPanel: [1] JV;
 jsd_JcPropertiesJPanel :: () {
 }
 jci_JcPropertiesJPanel: bool;
+jcf_JcPropertiesJPanel: bool;
 jdc_JcPropertiesJPanel: *JDesc;
 jdesc_JcPropertiesJPanel :: () -> *JDesc {
     if jdc_JcPropertiesJPanel return jdc_JcPropertiesJPanel;
@@ -65,12 +66,25 @@ jdisp_JcPropertiesJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPropertiesJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcPropertiesJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPropertiesJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcPropertiesJPanel {
+        jr_init_failed(jdesc_JcPropertiesJPanel());
+        return JNULL;
+    }
     if !jci_JcPropertiesJPanel {
         jci_JcPropertiesJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPropertiesJPanel();
+        if jxp {
+            jcf_JcPropertiesJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

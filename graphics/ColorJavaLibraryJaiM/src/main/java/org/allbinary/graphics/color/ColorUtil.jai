@@ -10,6 +10,7 @@ jsd_JcColorUtil :: () {
     jsv_JcColorUtil[0] = JNULL;
 }
 jci_JcColorUtil: bool;
+jcf_JcColorUtil: bool;
 jdc_JcColorUtil: *JDesc;
 jdesc_JcColorUtil :: () -> *JDesc {
     if jdc_JcColorUtil return jdc_JcColorUtil;
@@ -41,13 +42,26 @@ jdisp_JcColorUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorUtil_m_jclinit_0 :: () -> JV {
+jcb_JcColorUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcColorUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcColorUtil[X_JcColorUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcColorUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorUtil {
+        jr_init_failed(jdesc_JcColorUtil());
+        return JNULL;
+    }
     if !jci_JcColorUtil {
         jci_JcColorUtil = true;
-        jt1 = s_JcColorUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcColorUtil[X_JcColorUtil_f_instance] = jt1;
+        jcb_JcColorUtil();
+        if jxp {
+            jcf_JcColorUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

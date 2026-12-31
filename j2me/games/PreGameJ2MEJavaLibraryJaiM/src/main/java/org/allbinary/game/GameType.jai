@@ -8,6 +8,7 @@ jsv_JcGameType: [1] JV;
 jsd_JcGameType :: () {
 }
 jci_JcGameType: bool;
+jcf_JcGameType: bool;
 jdc_JcGameType: *JDesc;
 jdesc_JcGameType :: () -> *JDesc {
     if jdc_JcGameType return jdc_JcGameType;
@@ -35,9 +36,22 @@ jdisp_JcGameType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameType :: () -> JV {
+    return JNULL;
+}
 s_JcGameType_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameType {
+        jr_init_failed(jdesc_JcGameType());
+        return JNULL;
+    }
     if !jci_JcGameType {
         jci_JcGameType = true;
+        jcb_JcGameType();
+        if jxp {
+            jcf_JcGameType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

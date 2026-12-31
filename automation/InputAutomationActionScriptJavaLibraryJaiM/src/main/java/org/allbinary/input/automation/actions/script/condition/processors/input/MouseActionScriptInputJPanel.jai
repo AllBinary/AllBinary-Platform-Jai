@@ -35,6 +35,7 @@ jsv_JcMouseActionScriptInputJPanel: [1] JV;
 jsd_JcMouseActionScriptInputJPanel :: () {
 }
 jci_JcMouseActionScriptInputJPanel: bool;
+jcf_JcMouseActionScriptInputJPanel: bool;
 jdc_JcMouseActionScriptInputJPanel: *JDesc;
 jdesc_JcMouseActionScriptInputJPanel :: () -> *JDesc {
     if jdc_JcMouseActionScriptInputJPanel return jdc_JcMouseActionScriptInputJPanel;
@@ -97,12 +98,25 @@ jdisp_JcMouseActionScriptInputJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMouseActionScriptInputJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcMouseActionScriptInputJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMouseActionScriptInputJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcMouseActionScriptInputJPanel {
+        jr_init_failed(jdesc_JcMouseActionScriptInputJPanel());
+        return JNULL;
+    }
     if !jci_JcMouseActionScriptInputJPanel {
         jci_JcMouseActionScriptInputJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMouseActionScriptInputJPanel();
+        if jxp {
+            jcf_JcMouseActionScriptInputJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

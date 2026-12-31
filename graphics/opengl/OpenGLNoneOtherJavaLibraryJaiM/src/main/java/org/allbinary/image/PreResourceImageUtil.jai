@@ -11,6 +11,7 @@ jsd_JcPreResourceImageUtil :: () {
     jsv_JcPreResourceImageUtil[0] = JNULL;
 }
 jci_JcPreResourceImageUtil: bool;
+jcf_JcPreResourceImageUtil: bool;
 jdc_JcPreResourceImageUtil: *JDesc;
 jdesc_JcPreResourceImageUtil :: () -> *JDesc {
     if jdc_JcPreResourceImageUtil return jdc_JcPreResourceImageUtil;
@@ -44,13 +45,26 @@ jdisp_JcPreResourceImageUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPreResourceImageUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPreResourceImageUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPreResourceImageUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPreResourceImageUtil[X_JcPreResourceImageUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPreResourceImageUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreResourceImageUtil {
+        jr_init_failed(jdesc_JcPreResourceImageUtil());
+        return JNULL;
+    }
     if !jci_JcPreResourceImageUtil {
         jci_JcPreResourceImageUtil = true;
-        jt1 = s_JcPreResourceImageUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPreResourceImageUtil[X_JcPreResourceImageUtil_f_instance] = jt1;
+        jcb_JcPreResourceImageUtil();
+        if jxp {
+            jcf_JcPreResourceImageUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

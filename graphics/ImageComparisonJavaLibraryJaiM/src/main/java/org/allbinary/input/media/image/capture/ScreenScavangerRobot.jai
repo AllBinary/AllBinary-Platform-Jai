@@ -9,6 +9,7 @@ jsv_JcScreenScavangerRobot: [1] JV;
 jsd_JcScreenScavangerRobot :: () {
 }
 jci_JcScreenScavangerRobot: bool;
+jcf_JcScreenScavangerRobot: bool;
 jdc_JcScreenScavangerRobot: *JDesc;
 jdesc_JcScreenScavangerRobot :: () -> *JDesc {
     if jdc_JcScreenScavangerRobot return jdc_JcScreenScavangerRobot;
@@ -40,9 +41,22 @@ jdisp_JcScreenScavangerRobot :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcScreenScavangerRobot :: () -> JV {
+    return JNULL;
+}
 s_JcScreenScavangerRobot_m_jclinit_0 :: () -> JV {
+    if jcf_JcScreenScavangerRobot {
+        jr_init_failed(jdesc_JcScreenScavangerRobot());
+        return JNULL;
+    }
     if !jci_JcScreenScavangerRobot {
         jci_JcScreenScavangerRobot = true;
+        jcb_JcScreenScavangerRobot();
+        if jxp {
+            jcf_JcScreenScavangerRobot = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

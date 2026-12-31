@@ -9,6 +9,7 @@ jsv_JcAdvancedRTSPlayerLayerInterface: [1] JV;
 jsd_JcAdvancedRTSPlayerLayerInterface :: () {
 }
 jci_JcAdvancedRTSPlayerLayerInterface: bool;
+jcf_JcAdvancedRTSPlayerLayerInterface: bool;
 jdc_JcAdvancedRTSPlayerLayerInterface: *JDesc;
 jdesc_JcAdvancedRTSPlayerLayerInterface :: () -> *JDesc {
     if jdc_JcAdvancedRTSPlayerLayerInterface return jdc_JcAdvancedRTSPlayerLayerInterface;
@@ -40,9 +41,22 @@ jdisp_JcAdvancedRTSPlayerLayerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvancedRTSPlayerLayerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAdvancedRTSPlayerLayerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvancedRTSPlayerLayerInterface {
+        jr_init_failed(jdesc_JcAdvancedRTSPlayerLayerInterface());
+        return JNULL;
+    }
     if !jci_JcAdvancedRTSPlayerLayerInterface {
         jci_JcAdvancedRTSPlayerLayerInterface = true;
+        jcb_JcAdvancedRTSPlayerLayerInterface();
+        if jxp {
+            jcf_JcAdvancedRTSPlayerLayerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcBooleanTest: [1] JV;
 jsd_JcBooleanTest :: () {
 }
 jci_JcBooleanTest: bool;
+jcf_JcBooleanTest: bool;
 jdc_JcBooleanTest: *JDesc;
 jdesc_JcBooleanTest :: () -> *JDesc {
     if jdc_JcBooleanTest return jdc_JcBooleanTest;
@@ -33,9 +34,22 @@ jdisp_JcBooleanTest :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBooleanTest :: () -> JV {
+    return JNULL;
+}
 s_JcBooleanTest_m_jclinit_0 :: () -> JV {
+    if jcf_JcBooleanTest {
+        jr_init_failed(jdesc_JcBooleanTest());
+        return JNULL;
+    }
     if !jci_JcBooleanTest {
         jci_JcBooleanTest = true;
+        jcb_JcBooleanTest();
+        if jxp {
+            jcf_JcBooleanTest = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

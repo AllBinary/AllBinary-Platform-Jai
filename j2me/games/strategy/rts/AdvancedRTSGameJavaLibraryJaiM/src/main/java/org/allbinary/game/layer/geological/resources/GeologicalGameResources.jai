@@ -10,6 +10,7 @@ jsd_JcGeologicalGameResources :: () {
     jsv_JcGeologicalGameResources[0] = JNULL;
 }
 jci_JcGeologicalGameResources: bool;
+jcf_JcGeologicalGameResources: bool;
 jdc_JcGeologicalGameResources: *JDesc;
 jdesc_JcGeologicalGameResources :: () -> *JDesc {
     if jdc_JcGeologicalGameResources return jdc_JcGeologicalGameResources;
@@ -41,17 +42,30 @@ jdisp_JcGeologicalGameResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGeologicalGameResources_m_jclinit_0 :: () -> JV {
+jcb_JcGeologicalGameResources :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcBasicGameResources_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcGeologicalGameResources[X_JcGeologicalGameResources_f_instance] = jt2;
+    return JNULL;
+}
+s_JcGeologicalGameResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeologicalGameResources {
+        jr_init_failed(jdesc_JcGeologicalGameResources());
+        return JNULL;
+    }
     if !jci_JcGeologicalGameResources {
         jci_JcGeologicalGameResources = true;
-        jt1 = s_JcBasicGameResources_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcGeologicalGameResources[X_JcGeologicalGameResources_f_instance] = jt2;
+        jcb_JcGeologicalGameResources();
+        if jxp {
+            jcf_JcGeologicalGameResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

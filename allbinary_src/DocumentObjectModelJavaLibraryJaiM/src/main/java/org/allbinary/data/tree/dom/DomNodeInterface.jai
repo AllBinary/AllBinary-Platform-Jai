@@ -6,6 +6,7 @@ jsv_JcDomNodeInterface: [1] JV;
 jsd_JcDomNodeInterface :: () {
 }
 jci_JcDomNodeInterface: bool;
+jcf_JcDomNodeInterface: bool;
 jdc_JcDomNodeInterface: *JDesc;
 jdesc_JcDomNodeInterface :: () -> *JDesc {
     if jdc_JcDomNodeInterface return jdc_JcDomNodeInterface;
@@ -30,9 +31,22 @@ jdisp_JcDomNodeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDomNodeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDomNodeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDomNodeInterface {
+        jr_init_failed(jdesc_JcDomNodeInterface());
+        return JNULL;
+    }
     if !jci_JcDomNodeInterface {
         jci_JcDomNodeInterface = true;
+        jcb_JcDomNodeInterface();
+        if jxp {
+            jcf_JcDomNodeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

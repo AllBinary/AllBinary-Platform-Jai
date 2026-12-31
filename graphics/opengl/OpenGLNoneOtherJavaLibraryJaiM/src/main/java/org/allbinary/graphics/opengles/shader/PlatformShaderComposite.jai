@@ -6,6 +6,7 @@ jsv_JcPlatformShaderComposite: [1] JV;
 jsd_JcPlatformShaderComposite :: () {
 }
 jci_JcPlatformShaderComposite: bool;
+jcf_JcPlatformShaderComposite: bool;
 jdc_JcPlatformShaderComposite: *JDesc;
 jdesc_JcPlatformShaderComposite :: () -> *JDesc {
     if jdc_JcPlatformShaderComposite return jdc_JcPlatformShaderComposite;
@@ -30,12 +31,25 @@ jdisp_JcPlatformShaderComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlatformShaderComposite_m_jclinit_0 :: () -> JV {
+jcb_JcPlatformShaderComposite :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShaderComposite_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPlatformShaderComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlatformShaderComposite {
+        jr_init_failed(jdesc_JcPlatformShaderComposite());
+        return JNULL;
+    }
     if !jci_JcPlatformShaderComposite {
         jci_JcPlatformShaderComposite = true;
-        jt1 = s_JcShaderComposite_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPlatformShaderComposite();
+        if jxp {
+            jcf_JcPlatformShaderComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

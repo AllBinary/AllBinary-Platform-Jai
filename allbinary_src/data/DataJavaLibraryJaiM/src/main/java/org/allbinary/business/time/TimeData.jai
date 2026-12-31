@@ -11,6 +11,7 @@ jsd_JcTimeData :: () {
     jsv_JcTimeData[0] = JNULL;
 }
 jci_JcTimeData: bool;
+jcf_JcTimeData: bool;
 jdc_JcTimeData: *JDesc;
 jdesc_JcTimeData :: () -> *JDesc {
     if jdc_JcTimeData return jdc_JcTimeData;
@@ -41,13 +42,26 @@ jdisp_JcTimeData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTimeData_m_jclinit_0 :: () -> JV {
+jcb_JcTimeData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTimeData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTimeData[X_JcTimeData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTimeData_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeData {
+        jr_init_failed(jdesc_JcTimeData());
+        return JNULL;
+    }
     if !jci_JcTimeData {
         jci_JcTimeData = true;
-        jt1 = s_JcTimeData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTimeData[X_JcTimeData_f_instance] = jt1;
+        jcb_JcTimeData();
+        if jxp {
+            jcf_JcTimeData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcOpenGLESGL10Image: [1] JV;
 jsd_JcOpenGLESGL10Image :: () {
 }
 jci_JcOpenGLESGL10Image: bool;
+jcf_JcOpenGLESGL10Image: bool;
 jdc_JcOpenGLESGL10Image: *JDesc;
 jdesc_JcOpenGLESGL10Image :: () -> *JDesc {
     if jdc_JcOpenGLESGL10Image return jdc_JcOpenGLESGL10Image;
@@ -48,12 +49,25 @@ jdisp_JcOpenGLESGL10Image :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLESGL10Image_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLESGL10Image :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLESImage_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOpenGLESGL10Image_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESGL10Image {
+        jr_init_failed(jdesc_JcOpenGLESGL10Image());
+        return JNULL;
+    }
     if !jci_JcOpenGLESGL10Image {
         jci_JcOpenGLESGL10Image = true;
-        jt1 = s_JcOpenGLESImage_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOpenGLESGL10Image();
+        if jxp {
+            jcf_JcOpenGLESGL10Image = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

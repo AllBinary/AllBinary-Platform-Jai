@@ -12,6 +12,7 @@ jsv_JcEditGlobalsValidationView: [1] JV;
 jsd_JcEditGlobalsValidationView :: () {
 }
 jci_JcEditGlobalsValidationView: bool;
+jcf_JcEditGlobalsValidationView: bool;
 jdc_JcEditGlobalsValidationView: *JDesc;
 jdesc_JcEditGlobalsValidationView :: () -> *JDesc {
     if jdc_JcEditGlobalsValidationView return jdc_JcEditGlobalsValidationView;
@@ -48,12 +49,25 @@ jdisp_JcEditGlobalsValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEditGlobalsValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcEditGlobalsValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGlobalsView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEditGlobalsValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcEditGlobalsValidationView {
+        jr_init_failed(jdesc_JcEditGlobalsValidationView());
+        return JNULL;
+    }
     if !jci_JcEditGlobalsValidationView {
         jci_JcEditGlobalsValidationView = true;
-        jt1 = s_JcGlobalsView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEditGlobalsValidationView();
+        if jxp {
+            jcf_JcEditGlobalsValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

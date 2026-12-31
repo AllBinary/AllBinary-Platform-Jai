@@ -10,6 +10,7 @@ jsd_JcEmailEventHandlerUtil :: () {
     jsv_JcEmailEventHandlerUtil[0] = JNULL;
 }
 jci_JcEmailEventHandlerUtil: bool;
+jcf_JcEmailEventHandlerUtil: bool;
 jdc_JcEmailEventHandlerUtil: *JDesc;
 jdesc_JcEmailEventHandlerUtil :: () -> *JDesc {
     if jdc_JcEmailEventHandlerUtil return jdc_JcEmailEventHandlerUtil;
@@ -40,13 +41,26 @@ jdisp_JcEmailEventHandlerUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEmailEventHandlerUtil_m_jclinit_0 :: () -> JV {
+jcb_JcEmailEventHandlerUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcEmailEventHandlerUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcEmailEventHandlerUtil[X_JcEmailEventHandlerUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcEmailEventHandlerUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmailEventHandlerUtil {
+        jr_init_failed(jdesc_JcEmailEventHandlerUtil());
+        return JNULL;
+    }
     if !jci_JcEmailEventHandlerUtil {
         jci_JcEmailEventHandlerUtil = true;
-        jt1 = s_JcEmailEventHandlerUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcEmailEventHandlerUtil[X_JcEmailEventHandlerUtil_f_instance] = jt1;
+        jcb_JcEmailEventHandlerUtil();
+        if jxp {
+            jcf_JcEmailEventHandlerUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

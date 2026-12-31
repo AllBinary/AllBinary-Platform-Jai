@@ -8,6 +8,7 @@ jsv_JcSecuredNativeLibraryHelperWrapper: [1] JV;
 jsd_JcSecuredNativeLibraryHelperWrapper :: () {
 }
 jci_JcSecuredNativeLibraryHelperWrapper: bool;
+jcf_JcSecuredNativeLibraryHelperWrapper: bool;
 jdc_JcSecuredNativeLibraryHelperWrapper: *JDesc;
 jdesc_JcSecuredNativeLibraryHelperWrapper :: () -> *JDesc {
     if jdc_JcSecuredNativeLibraryHelperWrapper return jdc_JcSecuredNativeLibraryHelperWrapper;
@@ -35,12 +36,25 @@ jdisp_JcSecuredNativeLibraryHelperWrapper :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcSecuredNativeLibraryHelperWrapper_m_jclinit_0 :: () -> JV {
+jcb_JcSecuredNativeLibraryHelperWrapper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNativeLibraryHelperWrapper_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSecuredNativeLibraryHelperWrapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcSecuredNativeLibraryHelperWrapper {
+        jr_init_failed(jdesc_JcSecuredNativeLibraryHelperWrapper());
+        return JNULL;
+    }
     if !jci_JcSecuredNativeLibraryHelperWrapper {
         jci_JcSecuredNativeLibraryHelperWrapper = true;
-        jt1 = s_JcNativeLibraryHelperWrapper_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSecuredNativeLibraryHelperWrapper();
+        if jxp {
+            jcf_JcSecuredNativeLibraryHelperWrapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

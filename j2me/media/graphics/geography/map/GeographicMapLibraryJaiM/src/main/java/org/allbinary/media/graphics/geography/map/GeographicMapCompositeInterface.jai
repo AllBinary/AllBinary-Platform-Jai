@@ -8,6 +8,7 @@ jsv_JcGeographicMapCompositeInterface: [1] JV;
 jsd_JcGeographicMapCompositeInterface :: () {
 }
 jci_JcGeographicMapCompositeInterface: bool;
+jcf_JcGeographicMapCompositeInterface: bool;
 jdc_JcGeographicMapCompositeInterface: *JDesc;
 jdesc_JcGeographicMapCompositeInterface :: () -> *JDesc {
     if jdc_JcGeographicMapCompositeInterface return jdc_JcGeographicMapCompositeInterface;
@@ -36,9 +37,22 @@ jdisp_JcGeographicMapCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGeographicMapCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGeographicMapCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicMapCompositeInterface {
+        jr_init_failed(jdesc_JcGeographicMapCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcGeographicMapCompositeInterface {
         jci_JcGeographicMapCompositeInterface = true;
+        jcb_JcGeographicMapCompositeInterface();
+        if jxp {
+            jcf_JcGeographicMapCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

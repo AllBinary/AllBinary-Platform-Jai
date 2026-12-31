@@ -9,6 +9,7 @@ jsd_JcLicenseLevelUtil :: () {
     jsv_JcLicenseLevelUtil[0] = JNULL;
 }
 jci_JcLicenseLevelUtil: bool;
+jcf_JcLicenseLevelUtil: bool;
 jdc_JcLicenseLevelUtil: *JDesc;
 jdesc_JcLicenseLevelUtil :: () -> *JDesc {
     if jdc_JcLicenseLevelUtil return jdc_JcLicenseLevelUtil;
@@ -38,13 +39,26 @@ jdisp_JcLicenseLevelUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLicenseLevelUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLicenseLevelUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLicenseLevelUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLicenseLevelUtil[X_JcLicenseLevelUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLicenseLevelUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseLevelUtil {
+        jr_init_failed(jdesc_JcLicenseLevelUtil());
+        return JNULL;
+    }
     if !jci_JcLicenseLevelUtil {
         jci_JcLicenseLevelUtil = true;
-        jt1 = s_JcLicenseLevelUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLicenseLevelUtil[X_JcLicenseLevelUtil_f_instance] = jt1;
+        jcb_JcLicenseLevelUtil();
+        if jxp {
+            jcf_JcLicenseLevelUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

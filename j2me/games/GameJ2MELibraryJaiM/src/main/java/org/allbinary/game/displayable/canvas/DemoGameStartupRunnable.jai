@@ -12,6 +12,7 @@ jsd_JcDemoGameStartupRunnable :: () {
     jsv_JcDemoGameStartupRunnable[0] = jI(0);
 }
 jci_JcDemoGameStartupRunnable: bool;
+jcf_JcDemoGameStartupRunnable: bool;
 jdc_JcDemoGameStartupRunnable: *JDesc;
 jdesc_JcDemoGameStartupRunnable :: () -> *JDesc {
     if jdc_JcDemoGameStartupRunnable return jdc_JcDemoGameStartupRunnable;
@@ -42,13 +43,26 @@ jdisp_JcDemoGameStartupRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDemoGameStartupRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcDemoGameStartupRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcDemoGameStartupRunnable[X_JcDemoGameStartupRunnable_f_TYPE] = jI(4);
+    return JNULL;
+}
+s_JcDemoGameStartupRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcDemoGameStartupRunnable {
+        jr_init_failed(jdesc_JcDemoGameStartupRunnable());
+        return JNULL;
+    }
     if !jci_JcDemoGameStartupRunnable {
         jci_JcDemoGameStartupRunnable = true;
-        jt1 = s_JcABRunnable_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcDemoGameStartupRunnable[X_JcDemoGameStartupRunnable_f_TYPE] = jI(4);
+        jcb_JcDemoGameStartupRunnable();
+        if jxp {
+            jcf_JcDemoGameStartupRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -19,6 +19,7 @@ jsd_JcWaypointLogHelper :: () {
     jsv_JcWaypointLogHelper[0] = JNULL;
 }
 jci_JcWaypointLogHelper: bool;
+jcf_JcWaypointLogHelper: bool;
 jdc_JcWaypointLogHelper: *JDesc;
 jdesc_JcWaypointLogHelper :: () -> *JDesc {
     if jdc_JcWaypointLogHelper return jdc_JcWaypointLogHelper;
@@ -68,13 +69,26 @@ jdisp_JcWaypointLogHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypointLogHelper_m_jclinit_0 :: () -> JV {
+jcb_JcWaypointLogHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWaypointLogHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWaypointLogHelper[X_JcWaypointLogHelper_f_instance] = jt1;
+    return JNULL;
+}
+s_JcWaypointLogHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointLogHelper {
+        jr_init_failed(jdesc_JcWaypointLogHelper());
+        return JNULL;
+    }
     if !jci_JcWaypointLogHelper {
         jci_JcWaypointLogHelper = true;
-        jt1 = s_JcWaypointLogHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWaypointLogHelper[X_JcWaypointLogHelper_f_instance] = jt1;
+        jcb_JcWaypointLogHelper();
+        if jxp {
+            jcf_JcWaypointLogHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

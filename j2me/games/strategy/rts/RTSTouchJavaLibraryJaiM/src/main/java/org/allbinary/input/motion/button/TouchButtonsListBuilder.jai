@@ -9,6 +9,7 @@ jsv_JcTouchButtonsListBuilder: [1] JV;
 jsd_JcTouchButtonsListBuilder :: () {
 }
 jci_JcTouchButtonsListBuilder: bool;
+jcf_JcTouchButtonsListBuilder: bool;
 jdc_JcTouchButtonsListBuilder: *JDesc;
 jdesc_JcTouchButtonsListBuilder :: () -> *JDesc {
     if jdc_JcTouchButtonsListBuilder return jdc_JcTouchButtonsListBuilder;
@@ -41,12 +42,25 @@ jdisp_JcTouchButtonsListBuilder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonsListBuilder_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonsListBuilder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseTouchInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTouchButtonsListBuilder_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonsListBuilder {
+        jr_init_failed(jdesc_JcTouchButtonsListBuilder());
+        return JNULL;
+    }
     if !jci_JcTouchButtonsListBuilder {
         jci_JcTouchButtonsListBuilder = true;
-        jt1 = s_JcBaseTouchInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTouchButtonsListBuilder();
+        if jxp {
+            jcf_JcTouchButtonsListBuilder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

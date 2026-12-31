@@ -13,6 +13,7 @@ jsv_JcEditValidationUserView: [1] JV;
 jsd_JcEditValidationUserView :: () {
 }
 jci_JcEditValidationUserView: bool;
+jcf_JcEditValidationUserView: bool;
 jdc_JcEditValidationUserView: *JDesc;
 jdesc_JcEditValidationUserView :: () -> *JDesc {
     if jdc_JcEditValidationUserView return jdc_JcEditValidationUserView;
@@ -50,12 +51,25 @@ jdisp_JcEditValidationUserView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEditValidationUserView_m_jclinit_0 :: () -> JV {
+jcb_JcEditValidationUserView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUserView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEditValidationUserView_m_jclinit_0 :: () -> JV {
+    if jcf_JcEditValidationUserView {
+        jr_init_failed(jdesc_JcEditValidationUserView());
+        return JNULL;
+    }
     if !jci_JcEditValidationUserView {
         jci_JcEditValidationUserView = true;
-        jt1 = s_JcUserView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEditValidationUserView();
+        if jxp {
+            jcf_JcEditValidationUserView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

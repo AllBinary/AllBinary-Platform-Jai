@@ -8,6 +8,7 @@ jsv_JcSingleAnalogControllerVisitor: [1] JV;
 jsd_JcSingleAnalogControllerVisitor :: () {
 }
 jci_JcSingleAnalogControllerVisitor: bool;
+jcf_JcSingleAnalogControllerVisitor: bool;
 jdc_JcSingleAnalogControllerVisitor: *JDesc;
 jdesc_JcSingleAnalogControllerVisitor :: () -> *JDesc {
     if jdc_JcSingleAnalogControllerVisitor return jdc_JcSingleAnalogControllerVisitor;
@@ -35,12 +36,25 @@ jdisp_JcSingleAnalogControllerVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSingleAnalogControllerVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcSingleAnalogControllerVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnalogControllerVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSingleAnalogControllerVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSingleAnalogControllerVisitor {
+        jr_init_failed(jdesc_JcSingleAnalogControllerVisitor());
+        return JNULL;
+    }
     if !jci_JcSingleAnalogControllerVisitor {
         jci_JcSingleAnalogControllerVisitor = true;
-        jt1 = s_JcAnalogControllerVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSingleAnalogControllerVisitor();
+        if jxp {
+            jcf_JcSingleAnalogControllerVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

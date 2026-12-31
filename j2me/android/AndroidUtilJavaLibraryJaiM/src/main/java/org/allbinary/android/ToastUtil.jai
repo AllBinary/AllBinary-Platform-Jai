@@ -10,6 +10,7 @@ jsd_JcToastUtil :: () {
     jsv_JcToastUtil[0] = JNULL;
 }
 jci_JcToastUtil: bool;
+jcf_JcToastUtil: bool;
 jdc_JcToastUtil: *JDesc;
 jdesc_JcToastUtil :: () -> *JDesc {
     if jdc_JcToastUtil return jdc_JcToastUtil;
@@ -40,13 +41,26 @@ jdisp_JcToastUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcToastUtil_m_jclinit_0 :: () -> JV {
+jcb_JcToastUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcToastUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcToastUtil[X_JcToastUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcToastUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcToastUtil {
+        jr_init_failed(jdesc_JcToastUtil());
+        return JNULL;
+    }
     if !jci_JcToastUtil {
         jci_JcToastUtil = true;
-        jt1 = s_JcToastUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcToastUtil[X_JcToastUtil_f_instance] = jt1;
+        jcb_JcToastUtil();
+        if jxp {
+            jcf_JcToastUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -101,6 +115,7 @@ jsv_JcToastUtil__MakeToast: [1] JV;
 jsd_JcToastUtil__MakeToast :: () {
 }
 jci_JcToastUtil__MakeToast: bool;
+jcf_JcToastUtil__MakeToast: bool;
 jdc_JcToastUtil__MakeToast: *JDesc;
 jdesc_JcToastUtil__MakeToast :: () -> *JDesc {
     if jdc_JcToastUtil__MakeToast return jdc_JcToastUtil__MakeToast;
@@ -131,9 +146,22 @@ jdisp_JcToastUtil__MakeToast :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcToastUtil__MakeToast :: () -> JV {
+    return JNULL;
+}
 s_JcToastUtil__MakeToast_m_jclinit_0 :: () -> JV {
+    if jcf_JcToastUtil__MakeToast {
+        jr_init_failed(jdesc_JcToastUtil__MakeToast());
+        return JNULL;
+    }
     if !jci_JcToastUtil__MakeToast {
         jci_JcToastUtil__MakeToast = true;
+        jcb_JcToastUtil__MakeToast();
+        if jxp {
+            jcf_JcToastUtil__MakeToast = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

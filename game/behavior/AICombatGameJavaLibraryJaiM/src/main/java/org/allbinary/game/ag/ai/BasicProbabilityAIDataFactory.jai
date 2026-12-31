@@ -7,6 +7,7 @@ jsv_JcBasicProbabilityAIDataFactory: [1] JV;
 jsd_JcBasicProbabilityAIDataFactory :: () {
 }
 jci_JcBasicProbabilityAIDataFactory: bool;
+jcf_JcBasicProbabilityAIDataFactory: bool;
 jdc_JcBasicProbabilityAIDataFactory: *JDesc;
 jdesc_JcBasicProbabilityAIDataFactory :: () -> *JDesc {
     if jdc_JcBasicProbabilityAIDataFactory return jdc_JcBasicProbabilityAIDataFactory;
@@ -36,9 +37,22 @@ jdisp_JcBasicProbabilityAIDataFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicProbabilityAIDataFactory :: () -> JV {
+    return JNULL;
+}
 s_JcBasicProbabilityAIDataFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicProbabilityAIDataFactory {
+        jr_init_failed(jdesc_JcBasicProbabilityAIDataFactory());
+        return JNULL;
+    }
     if !jci_JcBasicProbabilityAIDataFactory {
         jci_JcBasicProbabilityAIDataFactory = true;
+        jcb_JcBasicProbabilityAIDataFactory();
+        if jxp {
+            jcf_JcBasicProbabilityAIDataFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

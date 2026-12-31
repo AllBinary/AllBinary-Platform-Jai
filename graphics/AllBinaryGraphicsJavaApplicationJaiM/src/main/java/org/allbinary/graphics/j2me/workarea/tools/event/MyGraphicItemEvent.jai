@@ -11,6 +11,7 @@ jsv_JcMyGraphicItemEvent: [1] JV;
 jsd_JcMyGraphicItemEvent :: () {
 }
 jci_JcMyGraphicItemEvent: bool;
+jcf_JcMyGraphicItemEvent: bool;
 jdc_JcMyGraphicItemEvent: *JDesc;
 jdesc_JcMyGraphicItemEvent :: () -> *JDesc {
     if jdc_JcMyGraphicItemEvent return jdc_JcMyGraphicItemEvent;
@@ -45,12 +46,25 @@ jdisp_JcMyGraphicItemEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMyGraphicItemEvent_m_jclinit_0 :: () -> JV {
+jcb_JcMyGraphicItemEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMyGraphicItemEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyGraphicItemEvent {
+        jr_init_failed(jdesc_JcMyGraphicItemEvent());
+        return JNULL;
+    }
     if !jci_JcMyGraphicItemEvent {
         jci_JcMyGraphicItemEvent = true;
-        jt1 = s_JcEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMyGraphicItemEvent();
+        if jxp {
+            jcf_JcMyGraphicItemEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

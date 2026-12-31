@@ -16,6 +16,7 @@ jsd_JcDomData :: () {
     jsv_JcDomData[4] = JNULL;
 }
 jci_JcDomData: bool;
+jcf_JcDomData: bool;
 jdc_JcDomData: *JDesc;
 jdesc_JcDomData :: () -> *JDesc {
     if jdc_JcDomData return jdc_JcDomData;
@@ -43,14 +44,27 @@ jdisp_JcDomData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDomData :: () -> JV {
+    jsv_JcDomData[X_JcDomData_f_ID] = jr_s("id");
+    jsv_JcDomData[X_JcDomData_f_CHILD] = jr_s("child");
+    jsv_JcDomData[X_JcDomData_f_NAME] = jr_s("name");
+    jsv_JcDomData[X_JcDomData_f_VALUE] = jr_s("value");
+    jsv_JcDomData[X_JcDomData_f_INDEX] = jr_s("index");
+    return JNULL;
+}
 s_JcDomData_m_jclinit_0 :: () -> JV {
+    if jcf_JcDomData {
+        jr_init_failed(jdesc_JcDomData());
+        return JNULL;
+    }
     if !jci_JcDomData {
         jci_JcDomData = true;
-        jsv_JcDomData[X_JcDomData_f_ID] = jr_s("id");
-        jsv_JcDomData[X_JcDomData_f_CHILD] = jr_s("child");
-        jsv_JcDomData[X_JcDomData_f_NAME] = jr_s("name");
-        jsv_JcDomData[X_JcDomData_f_VALUE] = jr_s("value");
-        jsv_JcDomData[X_JcDomData_f_INDEX] = jr_s("index");
+        jcb_JcDomData();
+        if jxp {
+            jcf_JcDomData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsd_JcLayerDistanceUtil :: () {
     jsv_JcLayerDistanceUtil[0] = JNULL;
 }
 jci_JcLayerDistanceUtil: bool;
+jcf_JcLayerDistanceUtil: bool;
 jdc_JcLayerDistanceUtil: *JDesc;
 jdesc_JcLayerDistanceUtil :: () -> *JDesc {
     if jdc_JcLayerDistanceUtil return jdc_JcLayerDistanceUtil;
@@ -46,13 +47,26 @@ jdisp_JcLayerDistanceUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerDistanceUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLayerDistanceUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerDistanceUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLayerDistanceUtil[X_JcLayerDistanceUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLayerDistanceUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerDistanceUtil {
+        jr_init_failed(jdesc_JcLayerDistanceUtil());
+        return JNULL;
+    }
     if !jci_JcLayerDistanceUtil {
         jci_JcLayerDistanceUtil = true;
-        jt1 = s_JcLayerDistanceUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLayerDistanceUtil[X_JcLayerDistanceUtil_f_instance] = jt1;
+        jcb_JcLayerDistanceUtil();
+        if jxp {
+            jcf_JcLayerDistanceUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcABCharacter: [1] JV;
 jsd_JcABCharacter :: () {
 }
 jci_JcABCharacter: bool;
+jcf_JcABCharacter: bool;
 jdc_JcABCharacter: *JDesc;
 jdesc_JcABCharacter :: () -> *JDesc {
     if jdc_JcABCharacter return jdc_JcABCharacter;
@@ -33,9 +34,22 @@ jdisp_JcABCharacter :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcABCharacter :: () -> JV {
+    return JNULL;
+}
 s_JcABCharacter_m_jclinit_0 :: () -> JV {
+    if jcf_JcABCharacter {
+        jr_init_failed(jdesc_JcABCharacter());
+        return JNULL;
+    }
     if !jci_JcABCharacter {
         jci_JcABCharacter = true;
+        jcb_JcABCharacter();
+        if jxp {
+            jcf_JcABCharacter = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

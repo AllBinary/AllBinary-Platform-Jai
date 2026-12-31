@@ -8,6 +8,7 @@ jsv_JcPaymentTransactionResultHelperFactory: [1] JV;
 jsd_JcPaymentTransactionResultHelperFactory :: () {
 }
 jci_JcPaymentTransactionResultHelperFactory: bool;
+jcf_JcPaymentTransactionResultHelperFactory: bool;
 jdc_JcPaymentTransactionResultHelperFactory: *JDesc;
 jdesc_JcPaymentTransactionResultHelperFactory :: () -> *JDesc {
     if jdc_JcPaymentTransactionResultHelperFactory return jdc_JcPaymentTransactionResultHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcPaymentTransactionResultHelperFactory :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentTransactionResultHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentTransactionResultHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentTransactionResultHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentTransactionResultHelperFactory {
+        jr_init_failed(jdesc_JcPaymentTransactionResultHelperFactory());
+        return JNULL;
+    }
     if !jci_JcPaymentTransactionResultHelperFactory {
         jci_JcPaymentTransactionResultHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentTransactionResultHelperFactory();
+        if jxp {
+            jcf_JcPaymentTransactionResultHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

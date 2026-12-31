@@ -7,6 +7,7 @@ jsv_JcExitCloseListener: [1] JV;
 jsd_JcExitCloseListener :: () {
 }
 jci_JcExitCloseListener: bool;
+jcf_JcExitCloseListener: bool;
 jdc_JcExitCloseListener: *JDesc;
 jdesc_JcExitCloseListener :: () -> *JDesc {
     if jdc_JcExitCloseListener return jdc_JcExitCloseListener;
@@ -37,9 +38,22 @@ jdisp_JcExitCloseListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcExitCloseListener :: () -> JV {
+    return JNULL;
+}
 s_JcExitCloseListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcExitCloseListener {
+        jr_init_failed(jdesc_JcExitCloseListener());
+        return JNULL;
+    }
     if !jci_JcExitCloseListener {
         jci_JcExitCloseListener = true;
+        jcb_JcExitCloseListener();
+        if jxp {
+            jcf_JcExitCloseListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

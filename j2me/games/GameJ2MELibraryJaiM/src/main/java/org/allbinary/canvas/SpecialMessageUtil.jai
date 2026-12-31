@@ -9,6 +9,7 @@ jsd_JcSpecialMessageUtil :: () {
     jsv_JcSpecialMessageUtil[0] = JNULL;
 }
 jci_JcSpecialMessageUtil: bool;
+jcf_JcSpecialMessageUtil: bool;
 jdc_JcSpecialMessageUtil: *JDesc;
 jdesc_JcSpecialMessageUtil :: () -> *JDesc {
     if jdc_JcSpecialMessageUtil return jdc_JcSpecialMessageUtil;
@@ -38,13 +39,26 @@ jdisp_JcSpecialMessageUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialMessageUtil_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialMessageUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSpecialMessageUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSpecialMessageUtil[X_JcSpecialMessageUtil_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcSpecialMessageUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialMessageUtil {
+        jr_init_failed(jdesc_JcSpecialMessageUtil());
+        return JNULL;
+    }
     if !jci_JcSpecialMessageUtil {
         jci_JcSpecialMessageUtil = true;
-        jt1 = s_JcSpecialMessageUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSpecialMessageUtil[X_JcSpecialMessageUtil_f_SINGLETON] = jt1;
+        jcb_JcSpecialMessageUtil();
+        if jxp {
+            jcf_JcSpecialMessageUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

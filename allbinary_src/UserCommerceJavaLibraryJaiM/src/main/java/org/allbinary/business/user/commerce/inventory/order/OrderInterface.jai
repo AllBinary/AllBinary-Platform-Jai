@@ -23,6 +23,7 @@ jsv_JcOrderInterface: [1] JV;
 jsd_JcOrderInterface :: () {
 }
 jci_JcOrderInterface: bool;
+jcf_JcOrderInterface: bool;
 jdc_JcOrderInterface: *JDesc;
 jdesc_JcOrderInterface :: () -> *JDesc {
     if jdc_JcOrderInterface return jdc_JcOrderInterface;
@@ -81,9 +82,22 @@ jdisp_JcOrderInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrderInterface :: () -> JV {
+    return JNULL;
+}
 s_JcOrderInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderInterface {
+        jr_init_failed(jdesc_JcOrderInterface());
+        return JNULL;
+    }
     if !jci_JcOrderInterface {
         jci_JcOrderInterface = true;
+        jcb_JcOrderInterface();
+        if jxp {
+            jcf_JcOrderInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

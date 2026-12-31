@@ -11,6 +11,7 @@ jsv_JcLicenseServerInitFileUtil: [1] JV;
 jsd_JcLicenseServerInitFileUtil :: () {
 }
 jci_JcLicenseServerInitFileUtil: bool;
+jcf_JcLicenseServerInitFileUtil: bool;
 jdc_JcLicenseServerInitFileUtil: *JDesc;
 jdesc_JcLicenseServerInitFileUtil :: () -> *JDesc {
     if jdc_JcLicenseServerInitFileUtil return jdc_JcLicenseServerInitFileUtil;
@@ -45,9 +46,22 @@ jdisp_JcLicenseServerInitFileUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLicenseServerInitFileUtil :: () -> JV {
+    return JNULL;
+}
 s_JcLicenseServerInitFileUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseServerInitFileUtil {
+        jr_init_failed(jdesc_JcLicenseServerInitFileUtil());
+        return JNULL;
+    }
     if !jci_JcLicenseServerInitFileUtil {
         jci_JcLicenseServerInitFileUtil = true;
+        jcb_JcLicenseServerInitFileUtil();
+        if jxp {
+            jcf_JcLicenseServerInitFileUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

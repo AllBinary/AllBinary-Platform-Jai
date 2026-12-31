@@ -22,6 +22,7 @@ jsv_JcMotionGestureRecognizer: [1] JV;
 jsd_JcMotionGestureRecognizer :: () {
 }
 jci_JcMotionGestureRecognizer: bool;
+jcf_JcMotionGestureRecognizer: bool;
 jdc_JcMotionGestureRecognizer: *JDesc;
 jdesc_JcMotionGestureRecognizer :: () -> *JDesc {
     if jdc_JcMotionGestureRecognizer return jdc_JcMotionGestureRecognizer;
@@ -68,9 +69,22 @@ jdisp_JcMotionGestureRecognizer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionGestureRecognizer :: () -> JV {
+    return JNULL;
+}
 s_JcMotionGestureRecognizer_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionGestureRecognizer {
+        jr_init_failed(jdesc_JcMotionGestureRecognizer());
+        return JNULL;
+    }
     if !jci_JcMotionGestureRecognizer {
         jci_JcMotionGestureRecognizer = true;
+        jcb_JcMotionGestureRecognizer();
+        if jxp {
+            jcf_JcMotionGestureRecognizer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

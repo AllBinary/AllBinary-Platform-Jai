@@ -12,6 +12,7 @@ jsd_JcIntermissionFactory :: () {
     jsv_JcIntermissionFactory[0] = JNULL;
 }
 jci_JcIntermissionFactory: bool;
+jcf_JcIntermissionFactory: bool;
 jdc_JcIntermissionFactory: *JDesc;
 jdesc_JcIntermissionFactory :: () -> *JDesc {
     if jdc_JcIntermissionFactory return jdc_JcIntermissionFactory;
@@ -43,13 +44,26 @@ jdisp_JcIntermissionFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcIntermissionFactory_m_jclinit_0 :: () -> JV {
+jcb_JcIntermissionFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcIntermissionFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcIntermissionFactory[X_JcIntermissionFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcIntermissionFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcIntermissionFactory {
+        jr_init_failed(jdesc_JcIntermissionFactory());
+        return JNULL;
+    }
     if !jci_JcIntermissionFactory {
         jci_JcIntermissionFactory = true;
-        jt1 = s_JcIntermissionFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcIntermissionFactory[X_JcIntermissionFactory_f_instance] = jt1;
+        jcb_JcIntermissionFactory();
+        if jxp {
+            jcf_JcIntermissionFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

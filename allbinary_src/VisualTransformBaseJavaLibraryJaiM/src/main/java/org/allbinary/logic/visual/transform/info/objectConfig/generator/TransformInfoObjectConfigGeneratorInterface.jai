@@ -6,6 +6,7 @@ jsv_JcTransformInfoObjectConfigGeneratorInterface: [1] JV;
 jsd_JcTransformInfoObjectConfigGeneratorInterface :: () {
 }
 jci_JcTransformInfoObjectConfigGeneratorInterface: bool;
+jcf_JcTransformInfoObjectConfigGeneratorInterface: bool;
 jdc_JcTransformInfoObjectConfigGeneratorInterface: *JDesc;
 jdesc_JcTransformInfoObjectConfigGeneratorInterface :: () -> *JDesc {
     if jdc_JcTransformInfoObjectConfigGeneratorInterface return jdc_JcTransformInfoObjectConfigGeneratorInterface;
@@ -30,9 +31,22 @@ jdisp_JcTransformInfoObjectConfigGeneratorInterface :: (s: s32, jthis: JV, a: []
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformInfoObjectConfigGeneratorInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTransformInfoObjectConfigGeneratorInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoObjectConfigGeneratorInterface {
+        jr_init_failed(jdesc_JcTransformInfoObjectConfigGeneratorInterface());
+        return JNULL;
+    }
     if !jci_JcTransformInfoObjectConfigGeneratorInterface {
         jci_JcTransformInfoObjectConfigGeneratorInterface = true;
+        jcb_JcTransformInfoObjectConfigGeneratorInterface();
+        if jxp {
+            jcf_JcTransformInfoObjectConfigGeneratorInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

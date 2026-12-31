@@ -8,6 +8,7 @@ jsv_JcStoreFrontsRequestHelperFactory: [1] JV;
 jsd_JcStoreFrontsRequestHelperFactory :: () {
 }
 jci_JcStoreFrontsRequestHelperFactory: bool;
+jcf_JcStoreFrontsRequestHelperFactory: bool;
 jdc_JcStoreFrontsRequestHelperFactory: *JDesc;
 jdesc_JcStoreFrontsRequestHelperFactory :: () -> *JDesc {
     if jdc_JcStoreFrontsRequestHelperFactory return jdc_JcStoreFrontsRequestHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcStoreFrontsRequestHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontsRequestHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontsRequestHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreFrontsRequestHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontsRequestHelperFactory {
+        jr_init_failed(jdesc_JcStoreFrontsRequestHelperFactory());
+        return JNULL;
+    }
     if !jci_JcStoreFrontsRequestHelperFactory {
         jci_JcStoreFrontsRequestHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreFrontsRequestHelperFactory();
+        if jxp {
+            jcf_JcStoreFrontsRequestHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

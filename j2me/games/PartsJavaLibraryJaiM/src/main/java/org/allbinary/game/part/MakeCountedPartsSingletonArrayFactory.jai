@@ -11,6 +11,7 @@ jsd_JcMakeCountedPartsSingletonArrayFactory :: () {
     jsv_JcMakeCountedPartsSingletonArrayFactory[0] = JNULL;
 }
 jci_JcMakeCountedPartsSingletonArrayFactory: bool;
+jcf_JcMakeCountedPartsSingletonArrayFactory: bool;
 jdc_JcMakeCountedPartsSingletonArrayFactory: *JDesc;
 jdesc_JcMakeCountedPartsSingletonArrayFactory :: () -> *JDesc {
     if jdc_JcMakeCountedPartsSingletonArrayFactory return jdc_JcMakeCountedPartsSingletonArrayFactory;
@@ -42,13 +43,26 @@ jdisp_JcMakeCountedPartsSingletonArrayFactory :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
-s_JcMakeCountedPartsSingletonArrayFactory_m_jclinit_0 :: () -> JV {
+jcb_JcMakeCountedPartsSingletonArrayFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMakeCountedPartsSingletonArrayFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMakeCountedPartsSingletonArrayFactory[X_JcMakeCountedPartsSingletonArrayFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMakeCountedPartsSingletonArrayFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcMakeCountedPartsSingletonArrayFactory {
+        jr_init_failed(jdesc_JcMakeCountedPartsSingletonArrayFactory());
+        return JNULL;
+    }
     if !jci_JcMakeCountedPartsSingletonArrayFactory {
         jci_JcMakeCountedPartsSingletonArrayFactory = true;
-        jt1 = s_JcMakeCountedPartsSingletonArrayFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMakeCountedPartsSingletonArrayFactory[X_JcMakeCountedPartsSingletonArrayFactory_f_instance] = jt1;
+        jcb_JcMakeCountedPartsSingletonArrayFactory();
+        if jxp {
+            jcf_JcMakeCountedPartsSingletonArrayFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

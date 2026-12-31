@@ -12,6 +12,7 @@ jsd_JcScreenListenerHandler :: () {
     jsv_JcScreenListenerHandler[0] = JNULL;
 }
 jci_JcScreenListenerHandler: bool;
+jcf_JcScreenListenerHandler: bool;
 jdc_JcScreenListenerHandler: *JDesc;
 jdesc_JcScreenListenerHandler :: () -> *JDesc {
     if jdc_JcScreenListenerHandler return jdc_JcScreenListenerHandler;
@@ -46,13 +47,26 @@ jdisp_JcScreenListenerHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScreenListenerHandler_m_jclinit_0 :: () -> JV {
+jcb_JcScreenListenerHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScreenListenerHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcScreenListenerHandler[X_JcScreenListenerHandler_f_instance] = jt1;
+    return JNULL;
+}
+s_JcScreenListenerHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcScreenListenerHandler {
+        jr_init_failed(jdesc_JcScreenListenerHandler());
+        return JNULL;
+    }
     if !jci_JcScreenListenerHandler {
         jci_JcScreenListenerHandler = true;
-        jt1 = s_JcScreenListenerHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcScreenListenerHandler[X_JcScreenListenerHandler_f_instance] = jt1;
+        jcb_JcScreenListenerHandler();
+        if jxp {
+            jcf_JcScreenListenerHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

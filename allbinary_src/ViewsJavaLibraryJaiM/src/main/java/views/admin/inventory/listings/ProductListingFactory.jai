@@ -6,6 +6,7 @@ jsv_JcProductListingFactory: [1] JV;
 jsd_JcProductListingFactory :: () {
 }
 jci_JcProductListingFactory: bool;
+jcf_JcProductListingFactory: bool;
 jdc_JcProductListingFactory: *JDesc;
 jdesc_JcProductListingFactory :: () -> *JDesc {
     if jdc_JcProductListingFactory return jdc_JcProductListingFactory;
@@ -33,9 +34,22 @@ jdisp_JcProductListingFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcProductListingFactory :: () -> JV {
+    return JNULL;
+}
 s_JcProductListingFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcProductListingFactory {
+        jr_init_failed(jdesc_JcProductListingFactory());
+        return JNULL;
+    }
     if !jci_JcProductListingFactory {
         jci_JcProductListingFactory = true;
+        jcb_JcProductListingFactory();
+        if jxp {
+            jcf_JcProductListingFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

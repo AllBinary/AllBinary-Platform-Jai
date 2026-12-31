@@ -21,6 +21,7 @@ jsd_JcGenericProfileDataWorkerType :: () {
     jsv_JcGenericProfileDataWorkerType[4] = JNULL;
 }
 jci_JcGenericProfileDataWorkerType: bool;
+jcf_JcGenericProfileDataWorkerType: bool;
 jdc_JcGenericProfileDataWorkerType: *JDesc;
 jdesc_JcGenericProfileDataWorkerType :: () -> *JDesc {
     if jdc_JcGenericProfileDataWorkerType return jdc_JcGenericProfileDataWorkerType;
@@ -55,49 +56,62 @@ jdisp_JcGenericProfileDataWorkerType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGenericProfileDataWorkerType_m_jclinit_0 :: () -> JV {
+jcb_JcGenericProfileDataWorkerType :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_hashMap] = jt2;
+    jss_JcSavedCaptureGenericProfileDataWorkerType();
+    if jxp return JNULL;
+    jt1 = jsv_JcSavedCaptureGenericProfileDataWorkerType[X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE];
+    jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE] = jt1;
+    jt1 = jr_str(jr_s("Screen "));
+    if jxp return JNULL;
+    jss_JcInputImageType();
+    if jxp return JNULL;
+    jt2 = jsv_JcInputImageType[X_JcInputImageType_f_CAPTURE];
+    jt3 = jr_send(jt2, Z_jm__getName_0, JV.[]);
+    if jxp return JNULL;
+    jt4 = jr_str(jt3);
+    if jxp return JNULL;
+    jt5 = jr_cat(jt1, jt4);
+    if jxp return JNULL;
+    jt6 = s_JcGenericProfileDataWorkerType_m_jnew_1(jt5);
+    if jxp return JNULL;
+    jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE] = jt6;
+    jss_JcInputImageType();
+    if jxp return JNULL;
+    jt1 = jsv_JcInputImageType[X_JcInputImageType_f_COMPARISON];
+    jt2 = jr_send(jt1, Z_jm__getName_0, JV.[]);
+    if jxp return JNULL;
+    jt3 = s_JcGenericProfileDataWorkerType_m_jnew_1(jt2);
+    if jxp return JNULL;
+    jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_COMPARISON] = jt3;
+    jss_JcInputImageType();
+    if jxp return JNULL;
+    jt1 = jsv_JcInputImageType[X_JcInputImageType_f_MOTION];
+    jt2 = jr_send(jt1, Z_jm__getName_0, JV.[]);
+    if jxp return JNULL;
+    jt3 = s_JcGenericProfileDataWorkerType_m_jnew_1(jt2);
+    if jxp return JNULL;
+    jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_MOTION] = jt3;
+    return JNULL;
+}
+s_JcGenericProfileDataWorkerType_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfileDataWorkerType {
+        jr_init_failed(jdesc_JcGenericProfileDataWorkerType());
+        return JNULL;
+    }
     if !jci_JcGenericProfileDataWorkerType {
         jci_JcGenericProfileDataWorkerType = true;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_hashMap] = jt2;
-        jss_JcSavedCaptureGenericProfileDataWorkerType();
-        if jxp return JNULL;
-        jt1 = jsv_JcSavedCaptureGenericProfileDataWorkerType[X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE];
-        jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE] = jt1;
-        jt1 = jr_str(jr_s("Screen "));
-        if jxp return JNULL;
-        jss_JcInputImageType();
-        if jxp return JNULL;
-        jt2 = jsv_JcInputImageType[X_JcInputImageType_f_CAPTURE];
-        jt3 = jr_send(jt2, Z_jm__getName_0, JV.[]);
-        if jxp return JNULL;
-        jt4 = jr_str(jt3);
-        if jxp return JNULL;
-        jt5 = jr_cat(jt1, jt4);
-        if jxp return JNULL;
-        jt6 = s_JcGenericProfileDataWorkerType_m_jnew_1(jt5);
-        if jxp return JNULL;
-        jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE] = jt6;
-        jss_JcInputImageType();
-        if jxp return JNULL;
-        jt1 = jsv_JcInputImageType[X_JcInputImageType_f_COMPARISON];
-        jt2 = jr_send(jt1, Z_jm__getName_0, JV.[]);
-        if jxp return JNULL;
-        jt3 = s_JcGenericProfileDataWorkerType_m_jnew_1(jt2);
-        if jxp return JNULL;
-        jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_COMPARISON] = jt3;
-        jss_JcInputImageType();
-        if jxp return JNULL;
-        jt1 = jsv_JcInputImageType[X_JcInputImageType_f_MOTION];
-        jt2 = jr_send(jt1, Z_jm__getName_0, JV.[]);
-        if jxp return JNULL;
-        jt3 = s_JcGenericProfileDataWorkerType_m_jnew_1(jt2);
-        if jxp return JNULL;
-        jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_MOTION] = jt3;
+        jcb_JcGenericProfileDataWorkerType();
+        if jxp {
+            jcf_JcGenericProfileDataWorkerType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

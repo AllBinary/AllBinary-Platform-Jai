@@ -11,6 +11,7 @@ jsd_JcDamageableBaseBehavior :: () {
     jsv_JcDamageableBaseBehavior[0] = JNULL;
 }
 jci_JcDamageableBaseBehavior: bool;
+jcf_JcDamageableBaseBehavior: bool;
 jdc_JcDamageableBaseBehavior: *JDesc;
 jdesc_JcDamageableBaseBehavior :: () -> *JDesc {
     if jdc_JcDamageableBaseBehavior return jdc_JcDamageableBaseBehavior;
@@ -45,13 +46,26 @@ jdisp_JcDamageableBaseBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDamageableBaseBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcDamageableBaseBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDamageableBaseBehavior_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDamageableBaseBehavior[X_JcDamageableBaseBehavior_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDamageableBaseBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcDamageableBaseBehavior {
+        jr_init_failed(jdesc_JcDamageableBaseBehavior());
+        return JNULL;
+    }
     if !jci_JcDamageableBaseBehavior {
         jci_JcDamageableBaseBehavior = true;
-        jt1 = s_JcDamageableBaseBehavior_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDamageableBaseBehavior[X_JcDamageableBaseBehavior_f_instance] = jt1;
+        jcb_JcDamageableBaseBehavior();
+        if jxp {
+            jcf_JcDamageableBaseBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

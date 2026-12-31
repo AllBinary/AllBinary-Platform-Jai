@@ -6,6 +6,7 @@ jsv_JcImageIOInterface: [1] JV;
 jsd_JcImageIOInterface :: () {
 }
 jci_JcImageIOInterface: bool;
+jcf_JcImageIOInterface: bool;
 jdc_JcImageIOInterface: *JDesc;
 jdesc_JcImageIOInterface :: () -> *JDesc {
     if jdc_JcImageIOInterface return jdc_JcImageIOInterface;
@@ -30,9 +31,22 @@ jdisp_JcImageIOInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageIOInterface :: () -> JV {
+    return JNULL;
+}
 s_JcImageIOInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageIOInterface {
+        jr_init_failed(jdesc_JcImageIOInterface());
+        return JNULL;
+    }
     if !jci_JcImageIOInterface {
         jci_JcImageIOInterface = true;
+        jcb_JcImageIOInterface();
+        if jxp {
+            jcf_JcImageIOInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

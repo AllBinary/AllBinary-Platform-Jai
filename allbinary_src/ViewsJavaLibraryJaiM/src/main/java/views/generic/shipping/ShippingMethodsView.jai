@@ -12,6 +12,7 @@ jsv_JcShippingMethodsView: [1] JV;
 jsd_JcShippingMethodsView :: () {
 }
 jci_JcShippingMethodsView: bool;
+jcf_JcShippingMethodsView: bool;
 jdc_JcShippingMethodsView: *JDesc;
 jdesc_JcShippingMethodsView :: () -> *JDesc {
     if jdc_JcShippingMethodsView return jdc_JcShippingMethodsView;
@@ -46,12 +47,25 @@ jdisp_JcShippingMethodsView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShippingMethodsView_m_jclinit_0 :: () -> JV {
+jcb_JcShippingMethodsView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcShippingMethodsView_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingMethodsView {
+        jr_init_failed(jdesc_JcShippingMethodsView());
+        return JNULL;
+    }
     if !jci_JcShippingMethodsView {
         jci_JcShippingMethodsView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcShippingMethodsView();
+        if jxp {
+            jcf_JcShippingMethodsView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

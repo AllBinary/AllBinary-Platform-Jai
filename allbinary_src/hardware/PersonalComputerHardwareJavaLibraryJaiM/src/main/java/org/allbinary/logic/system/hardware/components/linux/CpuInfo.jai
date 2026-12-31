@@ -44,6 +44,7 @@ jsd_JcCpuInfo :: () {
     jsv_JcCpuInfo[17] = JNULL;
 }
 jci_JcCpuInfo: bool;
+jcf_JcCpuInfo: bool;
 jdc_JcCpuInfo: *JDesc;
 jdesc_JcCpuInfo :: () -> *JDesc {
     if jdc_JcCpuInfo return jdc_JcCpuInfo;
@@ -71,64 +72,77 @@ jdisp_JcCpuInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCpuInfo_m_jclinit_0 :: () -> JV {
+jcb_JcCpuInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("processor"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_PROCESSOR] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("vendor_id"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_VENDORID] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("cpu family"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_CPUFAMILY] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("model"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_MODEL] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("model name"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_MODELNAME] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("stepping"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_STEPPING] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("cpu MHz"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_CPUMHZ] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("cache size"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_CACHESIZE] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("fdiv_bug"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_FDIVBUG] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("hlt_bug"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_HLTBUG] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("f00f_bug"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_F00FBUG] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("coma_bug"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_COMABUG] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("fpu"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_FPU] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("fpu_exception"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_FPUEXCEPTION] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("cache size"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_CPUIDLEVEL] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("yes"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_WP] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("flags"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_FLAGS] = jt1;
+    jt1 = s_JcCpuInfo_m_jnew_1(jr_s("bogomips"));
+    if jxp return JNULL;
+    jsv_JcCpuInfo[X_JcCpuInfo_f_BOGOMIPS] = jt1;
+    return JNULL;
+}
+s_JcCpuInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcCpuInfo {
+        jr_init_failed(jdesc_JcCpuInfo());
+        return JNULL;
+    }
     if !jci_JcCpuInfo {
         jci_JcCpuInfo = true;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("processor"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_PROCESSOR] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("vendor_id"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_VENDORID] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("cpu family"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_CPUFAMILY] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("model"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_MODEL] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("model name"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_MODELNAME] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("stepping"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_STEPPING] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("cpu MHz"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_CPUMHZ] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("cache size"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_CACHESIZE] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("fdiv_bug"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_FDIVBUG] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("hlt_bug"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_HLTBUG] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("f00f_bug"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_F00FBUG] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("coma_bug"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_COMABUG] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("fpu"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_FPU] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("fpu_exception"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_FPUEXCEPTION] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("cache size"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_CPUIDLEVEL] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("yes"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_WP] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("flags"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_FLAGS] = jt1;
-        jt1 = s_JcCpuInfo_m_jnew_1(jr_s("bogomips"));
-        if jxp return JNULL;
-        jsv_JcCpuInfo[X_JcCpuInfo_f_BOGOMIPS] = jt1;
+        jcb_JcCpuInfo();
+        if jxp {
+            jcf_JcCpuInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

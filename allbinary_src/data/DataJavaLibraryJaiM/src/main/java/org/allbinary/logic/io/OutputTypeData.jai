@@ -9,6 +9,7 @@ jsd_JcOutputTypeData :: () {
     jsv_JcOutputTypeData[0] = JNULL;
 }
 jci_JcOutputTypeData: bool;
+jcf_JcOutputTypeData: bool;
 jdc_JcOutputTypeData: *JDesc;
 jdesc_JcOutputTypeData :: () -> *JDesc {
     if jdc_JcOutputTypeData return jdc_JcOutputTypeData;
@@ -37,13 +38,26 @@ jdisp_JcOutputTypeData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOutputTypeData_m_jclinit_0 :: () -> JV {
+jcb_JcOutputTypeData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOutputTypeData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOutputTypeData[X_JcOutputTypeData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOutputTypeData_m_jclinit_0 :: () -> JV {
+    if jcf_JcOutputTypeData {
+        jr_init_failed(jdesc_JcOutputTypeData());
+        return JNULL;
+    }
     if !jci_JcOutputTypeData {
         jci_JcOutputTypeData = true;
-        jt1 = s_JcOutputTypeData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOutputTypeData[X_JcOutputTypeData_f_instance] = jt1;
+        jcb_JcOutputTypeData();
+        if jxp {
+            jcf_JcOutputTypeData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

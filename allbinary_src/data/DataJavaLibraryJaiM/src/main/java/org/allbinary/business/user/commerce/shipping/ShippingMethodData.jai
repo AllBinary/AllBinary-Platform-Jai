@@ -16,6 +16,7 @@ jsd_JcShippingMethodData :: () {
     jsv_JcShippingMethodData[4] = JNULL;
 }
 jci_JcShippingMethodData: bool;
+jcf_JcShippingMethodData: bool;
 jdc_JcShippingMethodData: *JDesc;
 jdesc_JcShippingMethodData :: () -> *JDesc {
     if jdc_JcShippingMethodData return jdc_JcShippingMethodData;
@@ -43,14 +44,27 @@ jdisp_JcShippingMethodData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShippingMethodData :: () -> JV {
+    jsv_JcShippingMethodData[X_JcShippingMethodData_f_DESCRIPTION] = jr_s("SHIPPINGMETHOD_DESCRIPTION");
+    jsv_JcShippingMethodData[X_JcShippingMethodData_f_DEFAULT] = jr_s("SHIPPINGMETHOD_DEFAULT");
+    jsv_JcShippingMethodData[X_JcShippingMethodData_f_NAME] = jr_s("SHIPPINGMETHOD_NAME");
+    jsv_JcShippingMethodData[X_JcShippingMethodData_f_GROUP] = jr_s("SHIPPINGMETHOD_GROUP");
+    jsv_JcShippingMethodData[X_JcShippingMethodData_f_COST] = jr_s("SHIPPINGMETHOD_COST");
+    return JNULL;
+}
 s_JcShippingMethodData_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingMethodData {
+        jr_init_failed(jdesc_JcShippingMethodData());
+        return JNULL;
+    }
     if !jci_JcShippingMethodData {
         jci_JcShippingMethodData = true;
-        jsv_JcShippingMethodData[X_JcShippingMethodData_f_DESCRIPTION] = jr_s("SHIPPINGMETHOD_DESCRIPTION");
-        jsv_JcShippingMethodData[X_JcShippingMethodData_f_DEFAULT] = jr_s("SHIPPINGMETHOD_DEFAULT");
-        jsv_JcShippingMethodData[X_JcShippingMethodData_f_NAME] = jr_s("SHIPPINGMETHOD_NAME");
-        jsv_JcShippingMethodData[X_JcShippingMethodData_f_GROUP] = jr_s("SHIPPINGMETHOD_GROUP");
-        jsv_JcShippingMethodData[X_JcShippingMethodData_f_COST] = jr_s("SHIPPINGMETHOD_COST");
+        jcb_JcShippingMethodData();
+        if jxp {
+            jcf_JcShippingMethodData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

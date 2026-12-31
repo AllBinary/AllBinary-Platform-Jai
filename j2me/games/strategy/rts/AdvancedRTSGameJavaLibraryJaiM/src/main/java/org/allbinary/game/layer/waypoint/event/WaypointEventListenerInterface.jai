@@ -6,6 +6,7 @@ jsv_JcWaypointEventListenerInterface: [1] JV;
 jsd_JcWaypointEventListenerInterface :: () {
 }
 jci_JcWaypointEventListenerInterface: bool;
+jcf_JcWaypointEventListenerInterface: bool;
 jdc_JcWaypointEventListenerInterface: *JDesc;
 jdesc_JcWaypointEventListenerInterface :: () -> *JDesc {
     if jdc_JcWaypointEventListenerInterface return jdc_JcWaypointEventListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcWaypointEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWaypointEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcWaypointEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointEventListenerInterface {
+        jr_init_failed(jdesc_JcWaypointEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcWaypointEventListenerInterface {
         jci_JcWaypointEventListenerInterface = true;
+        jcb_JcWaypointEventListenerInterface();
+        if jxp {
+            jcf_JcWaypointEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcNullCommandListener :: () {
     jsv_JcNullCommandListener[0] = JNULL;
 }
 jci_JcNullCommandListener: bool;
+jcf_JcNullCommandListener: bool;
 jdc_JcNullCommandListener: *JDesc;
 jdesc_JcNullCommandListener :: () -> *JDesc {
     if jdc_JcNullCommandListener return jdc_JcNullCommandListener;
@@ -39,13 +40,26 @@ jdisp_JcNullCommandListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullCommandListener_m_jclinit_0 :: () -> JV {
+jcb_JcNullCommandListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullCommandListener_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullCommandListener[X_JcNullCommandListener_f_NULL__COMMAND__LISTENER] = jt1;
+    return JNULL;
+}
+s_JcNullCommandListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullCommandListener {
+        jr_init_failed(jdesc_JcNullCommandListener());
+        return JNULL;
+    }
     if !jci_JcNullCommandListener {
         jci_JcNullCommandListener = true;
-        jt1 = s_JcNullCommandListener_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullCommandListener[X_JcNullCommandListener_f_NULL__COMMAND__LISTENER] = jt1;
+        jcb_JcNullCommandListener();
+        if jxp {
+            jcf_JcNullCommandListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

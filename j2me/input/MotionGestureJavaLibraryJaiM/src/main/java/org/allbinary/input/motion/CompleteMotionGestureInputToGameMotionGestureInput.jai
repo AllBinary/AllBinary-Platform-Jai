@@ -10,6 +10,7 @@ jsd_JcCompleteMotionGestureInputToGameMotionGestureInput :: () {
     jsv_JcCompleteMotionGestureInputToGameMotionGestureInput[0] = JNULL;
 }
 jci_JcCompleteMotionGestureInputToGameMotionGestureInput: bool;
+jcf_JcCompleteMotionGestureInputToGameMotionGestureInput: bool;
 jdc_JcCompleteMotionGestureInputToGameMotionGestureInput: *JDesc;
 jdesc_JcCompleteMotionGestureInputToGameMotionGestureInput :: () -> *JDesc {
     if jdc_JcCompleteMotionGestureInputToGameMotionGestureInput return jdc_JcCompleteMotionGestureInputToGameMotionGestureInput;
@@ -40,13 +41,26 @@ jdisp_JcCompleteMotionGestureInputToGameMotionGestureInput :: (s: s32, jthis: JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompleteMotionGestureInputToGameMotionGestureInput_m_jclinit_0 :: () -> JV {
+jcb_JcCompleteMotionGestureInputToGameMotionGestureInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompleteMotionGestureInputToGameMotionGestureInput_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCompleteMotionGestureInputToGameMotionGestureInput[X_JcCompleteMotionGestureInputToGameMotionGestureInput_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCompleteMotionGestureInputToGameMotionGestureInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompleteMotionGestureInputToGameMotionGestureInput {
+        jr_init_failed(jdesc_JcCompleteMotionGestureInputToGameMotionGestureInput());
+        return JNULL;
+    }
     if !jci_JcCompleteMotionGestureInputToGameMotionGestureInput {
         jci_JcCompleteMotionGestureInputToGameMotionGestureInput = true;
-        jt1 = s_JcCompleteMotionGestureInputToGameMotionGestureInput_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCompleteMotionGestureInputToGameMotionGestureInput[X_JcCompleteMotionGestureInputToGameMotionGestureInput_f_instance] = jt1;
+        jcb_JcCompleteMotionGestureInputToGameMotionGestureInput();
+        if jxp {
+            jcf_JcCompleteMotionGestureInputToGameMotionGestureInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

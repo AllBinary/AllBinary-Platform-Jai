@@ -16,6 +16,7 @@ jsd_JcTimeTypeUtil :: () {
     jsv_JcTimeTypeUtil[0] = JNULL;
 }
 jci_JcTimeTypeUtil: bool;
+jcf_JcTimeTypeUtil: bool;
 jdc_JcTimeTypeUtil: *JDesc;
 jdesc_JcTimeTypeUtil :: () -> *JDesc {
     if jdc_JcTimeTypeUtil return jdc_JcTimeTypeUtil;
@@ -57,13 +58,26 @@ jdisp_JcTimeTypeUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTimeTypeUtil_m_jclinit_0 :: () -> JV {
+jcb_JcTimeTypeUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTimeTypeUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTimeTypeUtil[X_JcTimeTypeUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTimeTypeUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeTypeUtil {
+        jr_init_failed(jdesc_JcTimeTypeUtil());
+        return JNULL;
+    }
     if !jci_JcTimeTypeUtil {
         jci_JcTimeTypeUtil = true;
-        jt1 = s_JcTimeTypeUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTimeTypeUtil[X_JcTimeTypeUtil_f_instance] = jt1;
+        jcb_JcTimeTypeUtil();
+        if jxp {
+            jcf_JcTimeTypeUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

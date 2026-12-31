@@ -47,6 +47,7 @@ jsv_JcWeaponLayer: [1] JV;
 jsd_JcWeaponLayer :: () {
 }
 jci_JcWeaponLayer: bool;
+jcf_JcWeaponLayer: bool;
 jdc_JcWeaponLayer: *JDesc;
 jdesc_JcWeaponLayer :: () -> *JDesc {
     if jdc_JcWeaponLayer return jdc_JcWeaponLayer;
@@ -142,12 +143,25 @@ jdisp_JcWeaponLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWeaponLayer_m_jclinit_0 :: () -> JV {
+jcb_JcWeaponLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWeaponLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcWeaponLayer {
+        jr_init_failed(jdesc_JcWeaponLayer());
+        return JNULL;
+    }
     if !jci_JcWeaponLayer {
         jci_JcWeaponLayer = true;
-        jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWeaponLayer();
+        if jxp {
+            jcf_JcWeaponLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcSimpleCompositeShaderUpdater: [1] JV;
 jsd_JcSimpleCompositeShaderUpdater :: () {
 }
 jci_JcSimpleCompositeShaderUpdater: bool;
+jcf_JcSimpleCompositeShaderUpdater: bool;
 jdc_JcSimpleCompositeShaderUpdater: *JDesc;
 jdesc_JcSimpleCompositeShaderUpdater :: () -> *JDesc {
     if jdc_JcSimpleCompositeShaderUpdater return jdc_JcSimpleCompositeShaderUpdater;
@@ -30,12 +31,25 @@ jdisp_JcSimpleCompositeShaderUpdater :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSimpleCompositeShaderUpdater_m_jclinit_0 :: () -> JV {
+jcb_JcSimpleCompositeShaderUpdater :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeShaderUpdater_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSimpleCompositeShaderUpdater_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimpleCompositeShaderUpdater {
+        jr_init_failed(jdesc_JcSimpleCompositeShaderUpdater());
+        return JNULL;
+    }
     if !jci_JcSimpleCompositeShaderUpdater {
         jci_JcSimpleCompositeShaderUpdater = true;
-        jt1 = s_JcCompositeShaderUpdater_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSimpleCompositeShaderUpdater();
+        if jxp {
+            jcf_JcSimpleCompositeShaderUpdater = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -33,6 +33,7 @@ jsd_JcEmail :: () {
     jsv_JcEmail[5] = JNULL;
 }
 jci_JcEmail: bool;
+jcf_JcEmail: bool;
 jdc_JcEmail: *JDesc;
 jdesc_JcEmail :: () -> *JDesc {
     if jdc_JcEmail return jdc_JcEmail;
@@ -82,15 +83,28 @@ jdisp_JcEmail :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEmail :: () -> JV {
+    jsv_JcEmail[X_JcEmail_f_DEBUG] = jr_s("mail.debug");
+    jsv_JcEmail[X_JcEmail_f_SMTP__HOST] = jr_s("mail.smtp.host");
+    jsv_JcEmail[X_JcEmail_f_SMTP__PORT] = jr_s("mail.smtp.port");
+    jsv_JcEmail[X_JcEmail_f_SMTP__USER] = jr_s("mail.smtp.user");
+    jsv_JcEmail[X_JcEmail_f_SMTP__RETURN__ADDRESS] = jr_s("mail.from");
+    jsv_JcEmail[X_JcEmail_f_SMTP__LOCAL__HOST] = jr_s("mail.smtp.localhost");
+    return JNULL;
+}
 s_JcEmail_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmail {
+        jr_init_failed(jdesc_JcEmail());
+        return JNULL;
+    }
     if !jci_JcEmail {
         jci_JcEmail = true;
-        jsv_JcEmail[X_JcEmail_f_DEBUG] = jr_s("mail.debug");
-        jsv_JcEmail[X_JcEmail_f_SMTP__HOST] = jr_s("mail.smtp.host");
-        jsv_JcEmail[X_JcEmail_f_SMTP__PORT] = jr_s("mail.smtp.port");
-        jsv_JcEmail[X_JcEmail_f_SMTP__USER] = jr_s("mail.smtp.user");
-        jsv_JcEmail[X_JcEmail_f_SMTP__RETURN__ADDRESS] = jr_s("mail.from");
-        jsv_JcEmail[X_JcEmail_f_SMTP__LOCAL__HOST] = jr_s("mail.smtp.localhost");
+        jcb_JcEmail();
+        if jxp {
+            jcf_JcEmail = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

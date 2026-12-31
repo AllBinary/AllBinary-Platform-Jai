@@ -7,6 +7,7 @@ jsv_JcThemeComparator: [1] JV;
 jsd_JcThemeComparator :: () {
 }
 jci_JcThemeComparator: bool;
+jcf_JcThemeComparator: bool;
 jdc_JcThemeComparator: *JDesc;
 jdesc_JcThemeComparator :: () -> *JDesc {
     if jdc_JcThemeComparator return jdc_JcThemeComparator;
@@ -37,9 +38,22 @@ jdisp_JcThemeComparator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcThemeComparator :: () -> JV {
+    return JNULL;
+}
 s_JcThemeComparator_m_jclinit_0 :: () -> JV {
+    if jcf_JcThemeComparator {
+        jr_init_failed(jdesc_JcThemeComparator());
+        return JNULL;
+    }
     if !jci_JcThemeComparator {
         jci_JcThemeComparator = true;
+        jcb_JcThemeComparator();
+        if jxp {
+            jcf_JcThemeComparator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

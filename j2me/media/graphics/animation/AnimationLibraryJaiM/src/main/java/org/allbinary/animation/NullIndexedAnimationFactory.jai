@@ -14,6 +14,7 @@ jsd_JcNullIndexedAnimationFactory :: () {
     jsv_JcNullIndexedAnimationFactory[1] = JNULL;
 }
 jci_JcNullIndexedAnimationFactory: bool;
+jcf_JcNullIndexedAnimationFactory: bool;
 jdc_JcNullIndexedAnimationFactory: *JDesc;
 jdesc_JcNullIndexedAnimationFactory :: () -> *JDesc {
     if jdc_JcNullIndexedAnimationFactory return jdc_JcNullIndexedAnimationFactory;
@@ -50,16 +51,29 @@ jdisp_JcNullIndexedAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullIndexedAnimationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNullIndexedAnimationFactory :: () -> JV {
     jt1: JV;
+    jt1 = jr_newarr(JV.[jI(0)], JNULL);
+    if jxp return JNULL;
+    jsv_JcNullIndexedAnimationFactory[X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__ARRAY] = jt1;
+    jt1 = s_JcNullIndexedAnimationFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullIndexedAnimationFactory[X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__FACTORY] = jt1;
+    return JNULL;
+}
+s_JcNullIndexedAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullIndexedAnimationFactory {
+        jr_init_failed(jdesc_JcNullIndexedAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcNullIndexedAnimationFactory {
         jci_JcNullIndexedAnimationFactory = true;
-        jt1 = jr_newarr(JV.[jI(0)], JNULL);
-        if jxp return JNULL;
-        jsv_JcNullIndexedAnimationFactory[X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__ARRAY] = jt1;
-        jt1 = s_JcNullIndexedAnimationFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullIndexedAnimationFactory[X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__FACTORY] = jt1;
+        jcb_JcNullIndexedAnimationFactory();
+        if jxp {
+            jcf_JcNullIndexedAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

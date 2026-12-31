@@ -7,6 +7,7 @@ jsv_JcScrollMapDownGameInputProcessor: [1] JV;
 jsd_JcScrollMapDownGameInputProcessor :: () {
 }
 jci_JcScrollMapDownGameInputProcessor: bool;
+jcf_JcScrollMapDownGameInputProcessor: bool;
 jdc_JcScrollMapDownGameInputProcessor: *JDesc;
 jdesc_JcScrollMapDownGameInputProcessor :: () -> *JDesc {
     if jdc_JcScrollMapDownGameInputProcessor return jdc_JcScrollMapDownGameInputProcessor;
@@ -33,12 +34,25 @@ jdisp_JcScrollMapDownGameInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollMapDownGameInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcScrollMapDownGameInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScrollMapGameInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollMapDownGameInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollMapDownGameInputProcessor {
+        jr_init_failed(jdesc_JcScrollMapDownGameInputProcessor());
+        return JNULL;
+    }
     if !jci_JcScrollMapDownGameInputProcessor {
         jci_JcScrollMapDownGameInputProcessor = true;
-        jt1 = s_JcScrollMapGameInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollMapDownGameInputProcessor();
+        if jxp {
+            jcf_JcScrollMapDownGameInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

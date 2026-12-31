@@ -9,6 +9,7 @@ jsd_JcBasicBuildGameInitializerFactory :: () {
     jsv_JcBasicBuildGameInitializerFactory[0] = JNULL;
 }
 jci_JcBasicBuildGameInitializerFactory: bool;
+jcf_JcBasicBuildGameInitializerFactory: bool;
 jdc_JcBasicBuildGameInitializerFactory: *JDesc;
 jdesc_JcBasicBuildGameInitializerFactory :: () -> *JDesc {
     if jdc_JcBasicBuildGameInitializerFactory return jdc_JcBasicBuildGameInitializerFactory;
@@ -39,13 +40,26 @@ jdisp_JcBasicBuildGameInitializerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicBuildGameInitializerFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBasicBuildGameInitializerFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicBuildGameInitializerFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicBuildGameInitializerFactory[X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY] = jt1;
+    return JNULL;
+}
+s_JcBasicBuildGameInitializerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicBuildGameInitializerFactory {
+        jr_init_failed(jdesc_JcBasicBuildGameInitializerFactory());
+        return JNULL;
+    }
     if !jci_JcBasicBuildGameInitializerFactory {
         jci_JcBasicBuildGameInitializerFactory = true;
-        jt1 = s_JcBasicBuildGameInitializerFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicBuildGameInitializerFactory[X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY] = jt1;
+        jcb_JcBasicBuildGameInitializerFactory();
+        if jxp {
+            jcf_JcBasicBuildGameInitializerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

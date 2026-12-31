@@ -21,6 +21,7 @@ jsd_JcRTSLayerUtil :: () {
     jsv_JcRTSLayerUtil[0] = JNULL;
 }
 jci_JcRTSLayerUtil: bool;
+jcf_JcRTSLayerUtil: bool;
 jdc_JcRTSLayerUtil: *JDesc;
 jdesc_JcRTSLayerUtil :: () -> *JDesc {
     if jdc_JcRTSLayerUtil return jdc_JcRTSLayerUtil;
@@ -71,13 +72,26 @@ jdisp_JcRTSLayerUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRTSLayerUtil_m_jclinit_0 :: () -> JV {
+jcb_JcRTSLayerUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRTSLayerUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRTSLayerUtil[X_JcRTSLayerUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcRTSLayerUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSLayerUtil {
+        jr_init_failed(jdesc_JcRTSLayerUtil());
+        return JNULL;
+    }
     if !jci_JcRTSLayerUtil {
         jci_JcRTSLayerUtil = true;
-        jt1 = s_JcRTSLayerUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRTSLayerUtil[X_JcRTSLayerUtil_f_instance] = jt1;
+        jcb_JcRTSLayerUtil();
+        if jxp {
+            jcf_JcRTSLayerUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

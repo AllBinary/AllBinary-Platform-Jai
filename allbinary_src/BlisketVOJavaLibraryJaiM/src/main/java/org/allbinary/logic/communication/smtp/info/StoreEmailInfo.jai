@@ -9,6 +9,7 @@ jsv_JcStoreEmailInfo: [1] JV;
 jsd_JcStoreEmailInfo :: () {
 }
 jci_JcStoreEmailInfo: bool;
+jcf_JcStoreEmailInfo: bool;
 jdc_JcStoreEmailInfo: *JDesc;
 jdesc_JcStoreEmailInfo :: () -> *JDesc {
     if jdc_JcStoreEmailInfo return jdc_JcStoreEmailInfo;
@@ -37,12 +38,25 @@ jdisp_JcStoreEmailInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreEmailInfo_m_jclinit_0 :: () -> JV {
+jcb_JcStoreEmailInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEmailInfo_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreEmailInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreEmailInfo {
+        jr_init_failed(jdesc_JcStoreEmailInfo());
+        return JNULL;
+    }
     if !jci_JcStoreEmailInfo {
         jci_JcStoreEmailInfo = true;
-        jt1 = s_JcBasicEmailInfo_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreEmailInfo();
+        if jxp {
+            jcf_JcStoreEmailInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

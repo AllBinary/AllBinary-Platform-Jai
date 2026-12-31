@@ -20,6 +20,7 @@ jsd_JcOrderData :: () {
     jsv_JcOrderData[6] = JNULL;
 }
 jci_JcOrderData: bool;
+jcf_JcOrderData: bool;
 jdc_JcOrderData: *JDesc;
 jdesc_JcOrderData :: () -> *JDesc {
     if jdc_JcOrderData return jdc_JcOrderData;
@@ -47,16 +48,29 @@ jdisp_JcOrderData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOrderData :: () -> JV {
+    jsv_JcOrderData[X_JcOrderData_f_ORDERS] = jr_s("ORDERS");
+    jsv_JcOrderData[X_JcOrderData_f_ORDER] = jr_s("ORDER");
+    jsv_JcOrderData[X_JcOrderData_f_ID] = jr_s("ORDER_ID");
+    jsv_JcOrderData[X_JcOrderData_f_CUSTOMERCOMMENT] = jr_s("ORDER_CUSTOMER_COMMENT");
+    jsv_JcOrderData[X_JcOrderData_f_CUSTOMERCANCELCOMMENT] = jr_s("ORDER_CUSTOMER_CANCEL_COMMENT");
+    jsv_JcOrderData[X_JcOrderData_f_STORECOMMENT] = jr_s("ORDER_STORE_COMMENT");
+    jsv_JcOrderData[X_JcOrderData_f_STORECANCELCOMMENT] = jr_s("ORDER_STORE_CANCEL_COMMENT");
+    return JNULL;
+}
 s_JcOrderData_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderData {
+        jr_init_failed(jdesc_JcOrderData());
+        return JNULL;
+    }
     if !jci_JcOrderData {
         jci_JcOrderData = true;
-        jsv_JcOrderData[X_JcOrderData_f_ORDERS] = jr_s("ORDERS");
-        jsv_JcOrderData[X_JcOrderData_f_ORDER] = jr_s("ORDER");
-        jsv_JcOrderData[X_JcOrderData_f_ID] = jr_s("ORDER_ID");
-        jsv_JcOrderData[X_JcOrderData_f_CUSTOMERCOMMENT] = jr_s("ORDER_CUSTOMER_COMMENT");
-        jsv_JcOrderData[X_JcOrderData_f_CUSTOMERCANCELCOMMENT] = jr_s("ORDER_CUSTOMER_CANCEL_COMMENT");
-        jsv_JcOrderData[X_JcOrderData_f_STORECOMMENT] = jr_s("ORDER_STORE_COMMENT");
-        jsv_JcOrderData[X_JcOrderData_f_STORECANCELCOMMENT] = jr_s("ORDER_STORE_CANCEL_COMMENT");
+        jcb_JcOrderData();
+        if jxp {
+            jcf_JcOrderData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

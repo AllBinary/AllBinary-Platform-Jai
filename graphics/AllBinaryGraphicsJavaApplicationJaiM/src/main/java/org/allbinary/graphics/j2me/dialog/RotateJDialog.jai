@@ -16,6 +16,7 @@ jsv_JcRotateJDialog: [1] JV;
 jsd_JcRotateJDialog :: () {
 }
 jci_JcRotateJDialog: bool;
+jcf_JcRotateJDialog: bool;
 jdc_JcRotateJDialog: *JDesc;
 jdesc_JcRotateJDialog :: () -> *JDesc {
     if jdc_JcRotateJDialog return jdc_JcRotateJDialog;
@@ -52,12 +53,25 @@ jdisp_JcRotateJDialog :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRotateJDialog_m_jclinit_0 :: () -> JV {
+jcb_JcRotateJDialog :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJDialog_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRotateJDialog_m_jclinit_0 :: () -> JV {
+    if jcf_JcRotateJDialog {
+        jr_init_failed(jdesc_JcRotateJDialog());
+        return JNULL;
+    }
     if !jci_JcRotateJDialog {
         jci_JcRotateJDialog = true;
-        jt1 = s_JcJDialog_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRotateJDialog();
+        if jxp {
+            jcf_JcRotateJDialog = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

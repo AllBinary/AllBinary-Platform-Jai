@@ -37,6 +37,7 @@ jsv_JcRootStoreCategoryProperties: [1] JV;
 jsd_JcRootStoreCategoryProperties :: () {
 }
 jci_JcRootStoreCategoryProperties: bool;
+jcf_JcRootStoreCategoryProperties: bool;
 jdc_JcRootStoreCategoryProperties: *JDesc;
 jdesc_JcRootStoreCategoryProperties :: () -> *JDesc {
     if jdc_JcRootStoreCategoryProperties return jdc_JcRootStoreCategoryProperties;
@@ -117,9 +118,22 @@ jdisp_JcRootStoreCategoryProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRootStoreCategoryProperties :: () -> JV {
+    return JNULL;
+}
 s_JcRootStoreCategoryProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcRootStoreCategoryProperties {
+        jr_init_failed(jdesc_JcRootStoreCategoryProperties());
+        return JNULL;
+    }
     if !jci_JcRootStoreCategoryProperties {
         jci_JcRootStoreCategoryProperties = true;
+        jcb_JcRootStoreCategoryProperties();
+        if jxp {
+            jcf_JcRootStoreCategoryProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

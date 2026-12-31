@@ -11,6 +11,7 @@ jsv_JcBaseSoundsFactory: [1] JV;
 jsd_JcBaseSoundsFactory :: () {
 }
 jci_JcBaseSoundsFactory: bool;
+jcf_JcBaseSoundsFactory: bool;
 jdc_JcBaseSoundsFactory: *JDesc;
 jdesc_JcBaseSoundsFactory :: () -> *JDesc {
     if jdc_JcBaseSoundsFactory return jdc_JcBaseSoundsFactory;
@@ -48,9 +49,22 @@ jdisp_JcBaseSoundsFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseSoundsFactory :: () -> JV {
+    return JNULL;
+}
 s_JcBaseSoundsFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseSoundsFactory {
+        jr_init_failed(jdesc_JcBaseSoundsFactory());
+        return JNULL;
+    }
     if !jci_JcBaseSoundsFactory {
         jci_JcBaseSoundsFactory = true;
+        jcb_JcBaseSoundsFactory();
+        if jxp {
+            jcf_JcBaseSoundsFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

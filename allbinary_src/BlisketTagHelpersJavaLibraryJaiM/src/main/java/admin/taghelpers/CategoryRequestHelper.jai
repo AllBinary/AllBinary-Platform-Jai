@@ -23,6 +23,7 @@ jsd_JcCategoryRequestHelper :: () {
     jsv_JcCategoryRequestHelper[0] = JNULL;
 }
 jci_JcCategoryRequestHelper: bool;
+jcf_JcCategoryRequestHelper: bool;
 jdc_JcCategoryRequestHelper: *JDesc;
 jdesc_JcCategoryRequestHelper :: () -> *JDesc {
     if jdc_JcCategoryRequestHelper return jdc_JcCategoryRequestHelper;
@@ -69,27 +70,40 @@ jdisp_JcCategoryRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCategoryRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcCategoryRequestHelper :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = s_JcModifyTable_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcStringMaker_m_jnew_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__append_1, JV.[jr_s("<")]);
+    if jxp return JNULL;
+    jt3 = s_JcCategoryData_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt4 = jr_getf(jt3, Q_f__REQUEST);
+    if jxp return JNULL;
+    jt5 = jr_send(jt2, Z_jm__append_1, JV.[jt4]);
+    if jxp return JNULL;
+    jt6 = jr_send(jt5, Z_jm__append_1, JV.[jr_s(">")]);
+    if jxp return JNULL;
+    jt7 = jr_send(jt6, Z_jm__toString_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcCategoryRequestHelper[X_JcCategoryRequestHelper_f_categoryRequest] = jt7;
+    return JNULL;
+}
+s_JcCategoryRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryRequestHelper {
+        jr_init_failed(jdesc_JcCategoryRequestHelper());
+        return JNULL;
+    }
     if !jci_JcCategoryRequestHelper {
         jci_JcCategoryRequestHelper = true;
-        jt1 = s_JcModifyTable_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStringMaker_m_jnew_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__append_1, JV.[jr_s("<")]);
-        if jxp return JNULL;
-        jt3 = s_JcCategoryData_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt4 = jr_getf(jt3, Q_f__REQUEST);
-        if jxp return JNULL;
-        jt5 = jr_send(jt2, Z_jm__append_1, JV.[jt4]);
-        if jxp return JNULL;
-        jt6 = jr_send(jt5, Z_jm__append_1, JV.[jr_s(">")]);
-        if jxp return JNULL;
-        jt7 = jr_send(jt6, Z_jm__toString_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcCategoryRequestHelper[X_JcCategoryRequestHelper_f_categoryRequest] = jt7;
+        jcb_JcCategoryRequestHelper();
+        if jxp {
+            jcf_JcCategoryRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

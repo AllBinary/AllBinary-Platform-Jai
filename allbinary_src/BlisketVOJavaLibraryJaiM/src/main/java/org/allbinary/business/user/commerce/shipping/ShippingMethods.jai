@@ -13,6 +13,7 @@ jsv_JcShippingMethods: [1] JV;
 jsd_JcShippingMethods :: () {
 }
 jci_JcShippingMethods: bool;
+jcf_JcShippingMethods: bool;
 jdc_JcShippingMethods: *JDesc;
 jdesc_JcShippingMethods :: () -> *JDesc {
     if jdc_JcShippingMethods return jdc_JcShippingMethods;
@@ -48,9 +49,22 @@ jdisp_JcShippingMethods :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShippingMethods :: () -> JV {
+    return JNULL;
+}
 s_JcShippingMethods_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingMethods {
+        jr_init_failed(jdesc_JcShippingMethods());
+        return JNULL;
+    }
     if !jci_JcShippingMethods {
         jci_JcShippingMethods = true;
+        jcb_JcShippingMethods();
+        if jxp {
+            jcf_JcShippingMethods = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

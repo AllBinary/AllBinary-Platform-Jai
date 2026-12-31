@@ -19,6 +19,7 @@ jsd_JcCommandForm :: () {
     jsv_JcCommandForm[0] = JNULL;
 }
 jci_JcCommandForm: bool;
+jcf_JcCommandForm: bool;
 jdc_JcCommandForm: *JDesc;
 jdesc_JcCommandForm :: () -> *JDesc {
     if jdc_JcCommandForm return jdc_JcCommandForm;
@@ -63,17 +64,30 @@ jdisp_JcCommandForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommandForm_m_jclinit_0 :: () -> JV {
+jcb_JcCommandForm :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcForm_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcCommandForm[X_JcCommandForm_f_NULL__COMMAND__FORM] = jt2;
+    return JNULL;
+}
+s_JcCommandForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommandForm {
+        jr_init_failed(jdesc_JcCommandForm());
+        return JNULL;
+    }
     if !jci_JcCommandForm {
         jci_JcCommandForm = true;
-        jt1 = s_JcForm_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcCommandForm[X_JcCommandForm_f_NULL__COMMAND__FORM] = jt2;
+        jcb_JcCommandForm();
+        if jxp {
+            jcf_JcCommandForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

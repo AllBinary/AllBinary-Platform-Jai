@@ -8,6 +8,7 @@ jsv_JcBaseBasicArrayListCache: [1] JV;
 jsd_JcBaseBasicArrayListCache :: () {
 }
 jci_JcBaseBasicArrayListCache: bool;
+jcf_JcBaseBasicArrayListCache: bool;
 jdc_JcBaseBasicArrayListCache: *JDesc;
 jdesc_JcBaseBasicArrayListCache :: () -> *JDesc {
     if jdc_JcBaseBasicArrayListCache return jdc_JcBaseBasicArrayListCache;
@@ -38,9 +39,22 @@ jdisp_JcBaseBasicArrayListCache :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseBasicArrayListCache :: () -> JV {
+    return JNULL;
+}
 s_JcBaseBasicArrayListCache_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseBasicArrayListCache {
+        jr_init_failed(jdesc_JcBaseBasicArrayListCache());
+        return JNULL;
+    }
     if !jci_JcBaseBasicArrayListCache {
         jci_JcBaseBasicArrayListCache = true;
+        jcb_JcBaseBasicArrayListCache();
+        if jxp {
+            jcf_JcBaseBasicArrayListCache = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

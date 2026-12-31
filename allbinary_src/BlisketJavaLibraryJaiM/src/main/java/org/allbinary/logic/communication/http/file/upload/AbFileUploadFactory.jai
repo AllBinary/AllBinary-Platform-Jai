@@ -11,6 +11,7 @@ jsd_JcAbFileUploadFactory :: () {
     jsv_JcAbFileUploadFactory[0] = JNULL;
 }
 jci_JcAbFileUploadFactory: bool;
+jcf_JcAbFileUploadFactory: bool;
 jdc_JcAbFileUploadFactory: *JDesc;
 jdesc_JcAbFileUploadFactory :: () -> *JDesc {
     if jdc_JcAbFileUploadFactory return jdc_JcAbFileUploadFactory;
@@ -43,13 +44,26 @@ jdisp_JcAbFileUploadFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbFileUploadFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAbFileUploadFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbFileUploadFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbFileUploadFactory[X_JcAbFileUploadFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAbFileUploadFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbFileUploadFactory {
+        jr_init_failed(jdesc_JcAbFileUploadFactory());
+        return JNULL;
+    }
     if !jci_JcAbFileUploadFactory {
         jci_JcAbFileUploadFactory = true;
-        jt1 = s_JcAbFileUploadFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbFileUploadFactory[X_JcAbFileUploadFactory_f_instance] = jt1;
+        jcb_JcAbFileUploadFactory();
+        if jxp {
+            jcf_JcAbFileUploadFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

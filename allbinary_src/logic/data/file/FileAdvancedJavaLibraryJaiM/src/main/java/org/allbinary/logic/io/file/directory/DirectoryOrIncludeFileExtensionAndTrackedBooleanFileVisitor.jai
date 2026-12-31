@@ -12,6 +12,7 @@ jsv_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor: [1] JV;
 jsd_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor :: () {
 }
 jci_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor: bool;
+jcf_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor: bool;
 jdc_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor: *JDesc;
 jdesc_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor :: () -> *JDesc {
     if jdc_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor return jdc_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor;
@@ -45,12 +46,25 @@ jdisp_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor :: (s: s32, 
     }
     return jr_no_method(jthis, s);
 }
-s_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcIncludeFileExtensionsBooleanFileVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {
+        jr_init_failed(jdesc_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor());
+        return JNULL;
+    }
     if !jci_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {
         jci_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor = true;
-        jt1 = s_JcIncludeFileExtensionsBooleanFileVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor();
+        if jxp {
+            jcf_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

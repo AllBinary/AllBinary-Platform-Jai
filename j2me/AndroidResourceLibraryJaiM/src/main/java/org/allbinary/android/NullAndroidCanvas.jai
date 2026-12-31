@@ -10,6 +10,7 @@ jsd_JcNullAndroidCanvas :: () {
     jsv_JcNullAndroidCanvas[1] = JNULL;
 }
 jci_JcNullAndroidCanvas: bool;
+jcf_JcNullAndroidCanvas: bool;
 jdc_JcNullAndroidCanvas: *JDesc;
 jdesc_JcNullAndroidCanvas :: () -> *JDesc {
     if jdc_JcNullAndroidCanvas return jdc_JcNullAndroidCanvas;
@@ -37,16 +38,29 @@ jdisp_JcNullAndroidCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullAndroidCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcNullAndroidCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCanvas_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__CANVAS] = jt1;
+    jt1 = s_JcMediaPlayer_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER] = jt1;
+    return JNULL;
+}
+s_JcNullAndroidCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullAndroidCanvas {
+        jr_init_failed(jdesc_JcNullAndroidCanvas());
+        return JNULL;
+    }
     if !jci_JcNullAndroidCanvas {
         jci_JcNullAndroidCanvas = true;
-        jt1 = s_JcCanvas_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__CANVAS] = jt1;
-        jt1 = s_JcMediaPlayer_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER] = jt1;
+        jcb_JcNullAndroidCanvas();
+        if jxp {
+            jcf_JcNullAndroidCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsd_JcForwardData :: () {
     jsv_JcForwardData[0] = JNULL;
 }
 jci_JcForwardData: bool;
+jcf_JcForwardData: bool;
 jdc_JcForwardData: *JDesc;
 jdesc_JcForwardData :: () -> *JDesc {
     if jdc_JcForwardData return jdc_JcForwardData;
@@ -41,13 +42,26 @@ jdisp_JcForwardData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcForwardData_m_jclinit_0 :: () -> JV {
+jcb_JcForwardData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcForwardData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcForwardData[X_JcForwardData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcForwardData_m_jclinit_0 :: () -> JV {
+    if jcf_JcForwardData {
+        jr_init_failed(jdesc_JcForwardData());
+        return JNULL;
+    }
     if !jci_JcForwardData {
         jci_JcForwardData = true;
-        jt1 = s_JcForwardData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcForwardData[X_JcForwardData_f_instance] = jt1;
+        jcb_JcForwardData();
+        if jxp {
+            jcf_JcForwardData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

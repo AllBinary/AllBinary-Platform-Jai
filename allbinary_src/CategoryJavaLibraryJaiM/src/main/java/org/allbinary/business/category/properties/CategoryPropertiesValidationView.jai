@@ -11,6 +11,7 @@ jsv_JcCategoryPropertiesValidationView: [1] JV;
 jsd_JcCategoryPropertiesValidationView :: () {
 }
 jci_JcCategoryPropertiesValidationView: bool;
+jcf_JcCategoryPropertiesValidationView: bool;
 jdc_JcCategoryPropertiesValidationView: *JDesc;
 jdesc_JcCategoryPropertiesValidationView :: () -> *JDesc {
     if jdc_JcCategoryPropertiesValidationView return jdc_JcCategoryPropertiesValidationView;
@@ -45,12 +46,25 @@ jdisp_JcCategoryPropertiesValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcCategoryPropertiesValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcCategoryPropertiesValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCategoryPropertiesView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCategoryPropertiesValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryPropertiesValidationView {
+        jr_init_failed(jdesc_JcCategoryPropertiesValidationView());
+        return JNULL;
+    }
     if !jci_JcCategoryPropertiesValidationView {
         jci_JcCategoryPropertiesValidationView = true;
-        jt1 = s_JcCategoryPropertiesView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCategoryPropertiesValidationView();
+        if jxp {
+            jcf_JcCategoryPropertiesValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

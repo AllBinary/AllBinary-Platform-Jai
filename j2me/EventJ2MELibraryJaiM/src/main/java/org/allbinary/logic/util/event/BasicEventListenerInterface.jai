@@ -5,6 +5,7 @@ jsv_JcBasicEventListenerInterface: [1] JV;
 jsd_JcBasicEventListenerInterface :: () {
 }
 jci_JcBasicEventListenerInterface: bool;
+jcf_JcBasicEventListenerInterface: bool;
 jdc_JcBasicEventListenerInterface: *JDesc;
 jdesc_JcBasicEventListenerInterface :: () -> *JDesc {
     if jdc_JcBasicEventListenerInterface return jdc_JcBasicEventListenerInterface;
@@ -24,9 +25,22 @@ jhas_JcBasicEventListenerInterface :: (s: s32) -> bool {
 jdisp_JcBasicEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBasicEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicEventListenerInterface {
+        jr_init_failed(jdesc_JcBasicEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcBasicEventListenerInterface {
         jci_JcBasicEventListenerInterface = true;
+        jcb_JcBasicEventListenerInterface();
+        if jxp {
+            jcf_JcBasicEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

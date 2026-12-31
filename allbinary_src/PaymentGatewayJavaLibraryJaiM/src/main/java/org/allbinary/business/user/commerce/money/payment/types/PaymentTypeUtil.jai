@@ -20,6 +20,7 @@ jsd_JcPaymentTypeUtil :: () {
     jsv_JcPaymentTypeUtil[0] = JNULL;
 }
 jci_JcPaymentTypeUtil: bool;
+jcf_JcPaymentTypeUtil: bool;
 jdc_JcPaymentTypeUtil: *JDesc;
 jdesc_JcPaymentTypeUtil :: () -> *JDesc {
     if jdc_JcPaymentTypeUtil return jdc_JcPaymentTypeUtil;
@@ -65,15 +66,28 @@ jdisp_JcPaymentTypeUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentTypeUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentTypeUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaymentTypeUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPaymentTypeUtil[X_JcPaymentTypeUtil_f_instance] = jt1;
+    jt1 = s_JcPaymentTypeUtil_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentTypeUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentTypeUtil {
+        jr_init_failed(jdesc_JcPaymentTypeUtil());
+        return JNULL;
+    }
     if !jci_JcPaymentTypeUtil {
         jci_JcPaymentTypeUtil = true;
-        jt1 = s_JcPaymentTypeUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPaymentTypeUtil[X_JcPaymentTypeUtil_f_instance] = jt1;
-        jt1 = s_JcPaymentTypeUtil_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcPaymentTypeUtil();
+        if jxp {
+            jcf_JcPaymentTypeUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

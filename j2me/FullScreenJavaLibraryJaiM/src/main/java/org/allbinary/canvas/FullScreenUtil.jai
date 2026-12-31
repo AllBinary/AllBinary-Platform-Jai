@@ -12,6 +12,7 @@ jsd_JcFullScreenUtil :: () {
     jsv_JcFullScreenUtil[0] = JNULL;
 }
 jci_JcFullScreenUtil: bool;
+jcf_JcFullScreenUtil: bool;
 jdc_JcFullScreenUtil: *JDesc;
 jdesc_JcFullScreenUtil :: () -> *JDesc {
     if jdc_JcFullScreenUtil return jdc_JcFullScreenUtil;
@@ -47,13 +48,26 @@ jdisp_JcFullScreenUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFullScreenUtil_m_jclinit_0 :: () -> JV {
+jcb_JcFullScreenUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFullScreenUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFullScreenUtil[X_JcFullScreenUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFullScreenUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcFullScreenUtil {
+        jr_init_failed(jdesc_JcFullScreenUtil());
+        return JNULL;
+    }
     if !jci_JcFullScreenUtil {
         jci_JcFullScreenUtil = true;
-        jt1 = s_JcFullScreenUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFullScreenUtil[X_JcFullScreenUtil_f_instance] = jt1;
+        jcb_JcFullScreenUtil();
+        if jxp {
+            jcf_JcFullScreenUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

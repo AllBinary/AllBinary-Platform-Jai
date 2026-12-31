@@ -9,6 +9,7 @@ jsd_JcColorDeltaFactory :: () {
     jsv_JcColorDeltaFactory[0] = JNULL;
 }
 jci_JcColorDeltaFactory: bool;
+jcf_JcColorDeltaFactory: bool;
 jdc_JcColorDeltaFactory: *JDesc;
 jdesc_JcColorDeltaFactory :: () -> *JDesc {
     if jdc_JcColorDeltaFactory return jdc_JcColorDeltaFactory;
@@ -37,13 +38,26 @@ jdisp_JcColorDeltaFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorDeltaFactory_m_jclinit_0 :: () -> JV {
+jcb_JcColorDeltaFactory :: () -> JV {
     jt1: JV;
+    jsv_JcColorDeltaFactory[X_JcColorDeltaFactory_f_cacheInterface] = JNULL;
+    jt1 = s_JcColorDeltaFactory_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcColorDeltaFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorDeltaFactory {
+        jr_init_failed(jdesc_JcColorDeltaFactory());
+        return JNULL;
+    }
     if !jci_JcColorDeltaFactory {
         jci_JcColorDeltaFactory = true;
-        jsv_JcColorDeltaFactory[X_JcColorDeltaFactory_f_cacheInterface] = JNULL;
-        jt1 = s_JcColorDeltaFactory_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcColorDeltaFactory();
+        if jxp {
+            jcf_JcColorDeltaFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

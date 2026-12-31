@@ -26,6 +26,7 @@ jsv_JcInputRobotInterface: [1] JV;
 jsd_JcInputRobotInterface :: () {
 }
 jci_JcInputRobotInterface: bool;
+jcf_JcInputRobotInterface: bool;
 jdc_JcInputRobotInterface: *JDesc;
 jdesc_JcInputRobotInterface :: () -> *JDesc {
     if jdc_JcInputRobotInterface return jdc_JcInputRobotInterface;
@@ -90,9 +91,22 @@ jdisp_JcInputRobotInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputRobotInterface :: () -> JV {
+    return JNULL;
+}
 s_JcInputRobotInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputRobotInterface {
+        jr_init_failed(jdesc_JcInputRobotInterface());
+        return JNULL;
+    }
     if !jci_JcInputRobotInterface {
         jci_JcInputRobotInterface = true;
+        jcb_JcInputRobotInterface();
+        if jxp {
+            jcf_JcInputRobotInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

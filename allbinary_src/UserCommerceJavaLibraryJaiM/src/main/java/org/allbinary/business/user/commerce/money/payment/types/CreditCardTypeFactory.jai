@@ -12,6 +12,7 @@ jsd_JcCreditCardTypeFactory :: () {
     jsv_JcCreditCardTypeFactory[0] = JNULL;
 }
 jci_JcCreditCardTypeFactory: bool;
+jcf_JcCreditCardTypeFactory: bool;
 jdc_JcCreditCardTypeFactory: *JDesc;
 jdesc_JcCreditCardTypeFactory :: () -> *JDesc {
     if jdc_JcCreditCardTypeFactory return jdc_JcCreditCardTypeFactory;
@@ -43,13 +44,26 @@ jdisp_JcCreditCardTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCreditCardTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCreditCardTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCreditCardTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCreditCardTypeFactory[X_JcCreditCardTypeFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCreditCardTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCreditCardTypeFactory {
+        jr_init_failed(jdesc_JcCreditCardTypeFactory());
+        return JNULL;
+    }
     if !jci_JcCreditCardTypeFactory {
         jci_JcCreditCardTypeFactory = true;
-        jt1 = s_JcCreditCardTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCreditCardTypeFactory[X_JcCreditCardTypeFactory_f_instance] = jt1;
+        jcb_JcCreditCardTypeFactory();
+        if jxp {
+            jcf_JcCreditCardTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

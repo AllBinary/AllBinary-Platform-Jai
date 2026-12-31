@@ -16,6 +16,7 @@ jsd_JcGameMode :: () {
     jsv_JcGameMode[2] = JNULL;
 }
 jci_JcGameMode: bool;
+jcf_JcGameMode: bool;
 jdc_JcGameMode: *JDesc;
 jdesc_JcGameMode :: () -> *JDesc {
     if jdc_JcGameMode return jdc_JcGameMode;
@@ -47,23 +48,36 @@ jdisp_JcGameMode :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameMode_m_jclinit_0 :: () -> JV {
+jcb_JcGameMode :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__STRING);
+    if jxp return JNULL;
+    jt3 = s_JcGameMode_m_jnew_1(jt2);
+    if jxp return JNULL;
+    jsv_JcGameMode[X_JcGameMode_f_NONE] = jt3;
+    jt1 = s_JcGameMode_m_jnew_1(jr_s("Server"));
+    if jxp return JNULL;
+    jsv_JcGameMode[X_JcGameMode_f_SERVER] = jt1;
+    jt1 = s_JcGameMode_m_jnew_1(jr_s("Client"));
+    if jxp return JNULL;
+    jsv_JcGameMode[X_JcGameMode_f_CLIENT] = jt1;
+    return JNULL;
+}
+s_JcGameMode_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameMode {
+        jr_init_failed(jdesc_JcGameMode());
+        return JNULL;
+    }
     if !jci_JcGameMode {
         jci_JcGameMode = true;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__STRING);
-        if jxp return JNULL;
-        jt3 = s_JcGameMode_m_jnew_1(jt2);
-        if jxp return JNULL;
-        jsv_JcGameMode[X_JcGameMode_f_NONE] = jt3;
-        jt1 = s_JcGameMode_m_jnew_1(jr_s("Server"));
-        if jxp return JNULL;
-        jsv_JcGameMode[X_JcGameMode_f_SERVER] = jt1;
-        jt1 = s_JcGameMode_m_jnew_1(jr_s("Client"));
-        if jxp return JNULL;
-        jsv_JcGameMode[X_JcGameMode_f_CLIENT] = jt1;
+        jcb_JcGameMode();
+        if jxp {
+            jcf_JcGameMode = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

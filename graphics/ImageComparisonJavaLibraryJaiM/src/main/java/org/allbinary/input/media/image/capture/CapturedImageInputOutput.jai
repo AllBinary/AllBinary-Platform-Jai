@@ -9,6 +9,7 @@ jsv_JcCapturedImageInputOutput: [1] JV;
 jsd_JcCapturedImageInputOutput :: () {
 }
 jci_JcCapturedImageInputOutput: bool;
+jcf_JcCapturedImageInputOutput: bool;
 jdc_JcCapturedImageInputOutput: *JDesc;
 jdesc_JcCapturedImageInputOutput :: () -> *JDesc {
     if jdc_JcCapturedImageInputOutput return jdc_JcCapturedImageInputOutput;
@@ -42,9 +43,22 @@ jdisp_JcCapturedImageInputOutput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCapturedImageInputOutput :: () -> JV {
+    return JNULL;
+}
 s_JcCapturedImageInputOutput_m_jclinit_0 :: () -> JV {
+    if jcf_JcCapturedImageInputOutput {
+        jr_init_failed(jdesc_JcCapturedImageInputOutput());
+        return JNULL;
+    }
     if !jci_JcCapturedImageInputOutput {
         jci_JcCapturedImageInputOutput = true;
+        jcb_JcCapturedImageInputOutput();
+        if jxp {
+            jcf_JcCapturedImageInputOutput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

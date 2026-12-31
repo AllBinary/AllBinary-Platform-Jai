@@ -10,6 +10,7 @@ jsv_JcInsertTemplateCustomizerTransformInfoObjectConfig: [1] JV;
 jsd_JcInsertTemplateCustomizerTransformInfoObjectConfig :: () {
 }
 jci_JcInsertTemplateCustomizerTransformInfoObjectConfig: bool;
+jcf_JcInsertTemplateCustomizerTransformInfoObjectConfig: bool;
 jdc_JcInsertTemplateCustomizerTransformInfoObjectConfig: *JDesc;
 jdesc_JcInsertTemplateCustomizerTransformInfoObjectConfig :: () -> *JDesc {
     if jdc_JcInsertTemplateCustomizerTransformInfoObjectConfig return jdc_JcInsertTemplateCustomizerTransformInfoObjectConfig;
@@ -41,12 +42,25 @@ jdisp_JcInsertTemplateCustomizerTransformInfoObjectConfig :: (s: s32, jthis: JV,
     }
     return jr_no_method(jthis, s);
 }
-s_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jclinit_0 :: () -> JV {
+jcb_JcInsertTemplateCustomizerTransformInfoObjectConfig :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNoTemplateTransformInfoObjectConfig_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jclinit_0 :: () -> JV {
+    if jcf_JcInsertTemplateCustomizerTransformInfoObjectConfig {
+        jr_init_failed(jdesc_JcInsertTemplateCustomizerTransformInfoObjectConfig());
+        return JNULL;
+    }
     if !jci_JcInsertTemplateCustomizerTransformInfoObjectConfig {
         jci_JcInsertTemplateCustomizerTransformInfoObjectConfig = true;
-        jt1 = s_JcNoTemplateTransformInfoObjectConfig_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInsertTemplateCustomizerTransformInfoObjectConfig();
+        if jxp {
+            jcf_JcInsertTemplateCustomizerTransformInfoObjectConfig = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

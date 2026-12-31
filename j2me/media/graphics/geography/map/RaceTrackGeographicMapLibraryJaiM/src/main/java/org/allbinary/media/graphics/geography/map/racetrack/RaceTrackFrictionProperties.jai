@@ -10,6 +10,7 @@ jsv_JcRaceTrackFrictionProperties: [1] JV;
 jsd_JcRaceTrackFrictionProperties :: () {
 }
 jci_JcRaceTrackFrictionProperties: bool;
+jcf_JcRaceTrackFrictionProperties: bool;
 jdc_JcRaceTrackFrictionProperties: *JDesc;
 jdesc_JcRaceTrackFrictionProperties :: () -> *JDesc {
     if jdc_JcRaceTrackFrictionProperties return jdc_JcRaceTrackFrictionProperties;
@@ -40,9 +41,22 @@ jdisp_JcRaceTrackFrictionProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRaceTrackFrictionProperties :: () -> JV {
+    return JNULL;
+}
 s_JcRaceTrackFrictionProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackFrictionProperties {
+        jr_init_failed(jdesc_JcRaceTrackFrictionProperties());
+        return JNULL;
+    }
     if !jci_JcRaceTrackFrictionProperties {
         jci_JcRaceTrackFrictionProperties = true;
+        jcb_JcRaceTrackFrictionProperties();
+        if jxp {
+            jcf_JcRaceTrackFrictionProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

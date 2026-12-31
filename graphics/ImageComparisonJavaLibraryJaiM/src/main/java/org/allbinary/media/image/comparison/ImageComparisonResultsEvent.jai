@@ -9,6 +9,7 @@ jsv_JcImageComparisonResultsEvent: [1] JV;
 jsd_JcImageComparisonResultsEvent :: () {
 }
 jci_JcImageComparisonResultsEvent: bool;
+jcf_JcImageComparisonResultsEvent: bool;
 jdc_JcImageComparisonResultsEvent: *JDesc;
 jdesc_JcImageComparisonResultsEvent :: () -> *JDesc {
     if jdc_JcImageComparisonResultsEvent return jdc_JcImageComparisonResultsEvent;
@@ -38,12 +39,25 @@ jdisp_JcImageComparisonResultsEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageComparisonResultsEvent_m_jclinit_0 :: () -> JV {
+jcb_JcImageComparisonResultsEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageComparisonResultsEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageComparisonResultsEvent {
+        jr_init_failed(jdesc_JcImageComparisonResultsEvent());
+        return JNULL;
+    }
     if !jci_JcImageComparisonResultsEvent {
         jci_JcImageComparisonResultsEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageComparisonResultsEvent();
+        if jxp {
+            jcf_JcImageComparisonResultsEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

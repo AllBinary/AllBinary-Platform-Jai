@@ -10,6 +10,7 @@ jsd_JcOpenGLStrings :: () {
     jsv_JcOpenGLStrings[0] = JNULL;
 }
 jci_JcOpenGLStrings: bool;
+jcf_JcOpenGLStrings: bool;
 jdc_JcOpenGLStrings: *JDesc;
 jdesc_JcOpenGLStrings :: () -> *JDesc {
     if jdc_JcOpenGLStrings return jdc_JcOpenGLStrings;
@@ -39,13 +40,26 @@ jdisp_JcOpenGLStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLStrings_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLStrings[X_JcOpenGLStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLStrings {
+        jr_init_failed(jdesc_JcOpenGLStrings());
+        return JNULL;
+    }
     if !jci_JcOpenGLStrings {
         jci_JcOpenGLStrings = true;
-        jt1 = s_JcOpenGLStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLStrings[X_JcOpenGLStrings_f_instance] = jt1;
+        jcb_JcOpenGLStrings();
+        if jxp {
+            jcf_JcOpenGLStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

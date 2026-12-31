@@ -30,6 +30,7 @@ jsv_JcRaceTrackInfo: [1] JV;
 jsd_JcRaceTrackInfo :: () {
 }
 jci_JcRaceTrackInfo: bool;
+jcf_JcRaceTrackInfo: bool;
 jdc_JcRaceTrackInfo: *JDesc;
 jdesc_JcRaceTrackInfo :: () -> *JDesc {
     if jdc_JcRaceTrackInfo return jdc_JcRaceTrackInfo;
@@ -94,9 +95,22 @@ jdisp_JcRaceTrackInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRaceTrackInfo :: () -> JV {
+    return JNULL;
+}
 s_JcRaceTrackInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackInfo {
+        jr_init_failed(jdesc_JcRaceTrackInfo());
+        return JNULL;
+    }
     if !jci_JcRaceTrackInfo {
         jci_JcRaceTrackInfo = true;
+        jcb_JcRaceTrackInfo();
+        if jxp {
+            jcf_JcRaceTrackInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

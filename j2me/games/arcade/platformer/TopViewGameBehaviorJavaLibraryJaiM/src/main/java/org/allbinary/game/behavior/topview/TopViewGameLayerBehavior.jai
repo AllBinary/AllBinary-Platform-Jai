@@ -16,6 +16,7 @@ jsv_JcTopViewGameLayerBehavior: [1] JV;
 jsd_JcTopViewGameLayerBehavior :: () {
 }
 jci_JcTopViewGameLayerBehavior: bool;
+jcf_JcTopViewGameLayerBehavior: bool;
 jdc_JcTopViewGameLayerBehavior: *JDesc;
 jdesc_JcTopViewGameLayerBehavior :: () -> *JDesc {
     if jdc_JcTopViewGameLayerBehavior return jdc_JcTopViewGameLayerBehavior;
@@ -55,12 +56,25 @@ jdisp_JcTopViewGameLayerBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTopViewGameLayerBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcTopViewGameLayerBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameLayerBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTopViewGameLayerBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcTopViewGameLayerBehavior {
+        jr_init_failed(jdesc_JcTopViewGameLayerBehavior());
+        return JNULL;
+    }
     if !jci_JcTopViewGameLayerBehavior {
         jci_JcTopViewGameLayerBehavior = true;
-        jt1 = s_JcGameLayerBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTopViewGameLayerBehavior();
+        if jxp {
+            jcf_JcTopViewGameLayerBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

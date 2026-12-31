@@ -10,6 +10,7 @@ jsd_JcPlatformTextureBaseFactory :: () {
     jsv_JcPlatformTextureBaseFactory[0] = JNULL;
 }
 jci_JcPlatformTextureBaseFactory: bool;
+jcf_JcPlatformTextureBaseFactory: bool;
 jdc_JcPlatformTextureBaseFactory: *JDesc;
 jdesc_JcPlatformTextureBaseFactory :: () -> *JDesc {
     if jdc_JcPlatformTextureBaseFactory return jdc_JcPlatformTextureBaseFactory;
@@ -40,13 +41,26 @@ jdisp_JcPlatformTextureBaseFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlatformTextureBaseFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPlatformTextureBaseFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlatformTextureBaseFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPlatformTextureBaseFactory[X_JcPlatformTextureBaseFactory_f_NULL__PLATFORM__TEXTURE__BASE__FACTORY] = jt1;
+    return JNULL;
+}
+s_JcPlatformTextureBaseFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlatformTextureBaseFactory {
+        jr_init_failed(jdesc_JcPlatformTextureBaseFactory());
+        return JNULL;
+    }
     if !jci_JcPlatformTextureBaseFactory {
         jci_JcPlatformTextureBaseFactory = true;
-        jt1 = s_JcPlatformTextureBaseFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPlatformTextureBaseFactory[X_JcPlatformTextureBaseFactory_f_NULL__PLATFORM__TEXTURE__BASE__FACTORY] = jt1;
+        jcb_JcPlatformTextureBaseFactory();
+        if jxp {
+            jcf_JcPlatformTextureBaseFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

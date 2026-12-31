@@ -21,6 +21,7 @@ jsv_JcOrderHistoryEntity: [1] JV;
 jsd_JcOrderHistoryEntity :: () {
 }
 jci_JcOrderHistoryEntity: bool;
+jcf_JcOrderHistoryEntity: bool;
 jdc_JcOrderHistoryEntity: *JDesc;
 jdesc_JcOrderHistoryEntity :: () -> *JDesc {
     if jdc_JcOrderHistoryEntity return jdc_JcOrderHistoryEntity;
@@ -77,12 +78,25 @@ jdisp_JcOrderHistoryEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderHistoryEntity_m_jclinit_0 :: () -> JV {
+jcb_JcOrderHistoryEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderHistoryEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderHistoryEntity {
+        jr_init_failed(jdesc_JcOrderHistoryEntity());
+        return JNULL;
+    }
     if !jci_JcOrderHistoryEntity {
         jci_JcOrderHistoryEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOrderHistoryEntity();
+        if jxp {
+            jcf_JcOrderHistoryEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

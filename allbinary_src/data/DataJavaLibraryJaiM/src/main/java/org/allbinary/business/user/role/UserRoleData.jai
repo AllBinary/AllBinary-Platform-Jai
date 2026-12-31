@@ -8,6 +8,7 @@ jsd_JcUserRoleData :: () {
     jsv_JcUserRoleData[0] = JNULL;
 }
 jci_JcUserRoleData: bool;
+jcf_JcUserRoleData: bool;
 jdc_JcUserRoleData: *JDesc;
 jdesc_JcUserRoleData :: () -> *JDesc {
     if jdc_JcUserRoleData return jdc_JcUserRoleData;
@@ -35,10 +36,23 @@ jdisp_JcUserRoleData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserRoleData :: () -> JV {
+    jsv_JcUserRoleData[X_JcUserRoleData_f_NAME] = jr_s("ROLE");
+    return JNULL;
+}
 s_JcUserRoleData_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserRoleData {
+        jr_init_failed(jdesc_JcUserRoleData());
+        return JNULL;
+    }
     if !jci_JcUserRoleData {
         jci_JcUserRoleData = true;
-        jsv_JcUserRoleData[X_JcUserRoleData_f_NAME] = jr_s("ROLE");
+        jcb_JcUserRoleData();
+        if jxp {
+            jcf_JcUserRoleData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

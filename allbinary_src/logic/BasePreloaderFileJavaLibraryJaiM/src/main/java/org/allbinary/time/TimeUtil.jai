@@ -14,6 +14,7 @@ jsd_JcTimeUtil :: () {
     jsv_JcTimeUtil[1] = JNULL;
 }
 jci_JcTimeUtil: bool;
+jcf_JcTimeUtil: bool;
 jdc_JcTimeUtil: *JDesc;
 jdesc_JcTimeUtil :: () -> *JDesc {
     if jdc_JcTimeUtil return jdc_JcTimeUtil;
@@ -49,16 +50,29 @@ jdisp_JcTimeUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTimeUtil_m_jclinit_0 :: () -> JV {
+jcb_JcTimeUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTimeUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTimeUtil[X_JcTimeUtil_f_instance] = jt1;
+    jt1 = s_JcCalendar_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jsv_JcTimeUtil[X_JcTimeUtil_f_calendar] = jt1;
+    return JNULL;
+}
+s_JcTimeUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeUtil {
+        jr_init_failed(jdesc_JcTimeUtil());
+        return JNULL;
+    }
     if !jci_JcTimeUtil {
         jci_JcTimeUtil = true;
-        jt1 = s_JcTimeUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTimeUtil[X_JcTimeUtil_f_instance] = jt1;
-        jt1 = s_JcCalendar_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jsv_JcTimeUtil[X_JcTimeUtil_f_calendar] = jt1;
+        jcb_JcTimeUtil();
+        if jxp {
+            jcf_JcTimeUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

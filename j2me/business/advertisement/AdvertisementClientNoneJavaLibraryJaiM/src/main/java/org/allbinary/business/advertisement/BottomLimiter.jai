@@ -16,6 +16,7 @@ jsd_JcBottomLimiter :: () {
     jsv_JcBottomLimiter[0] = JNULL;
 }
 jci_JcBottomLimiter: bool;
+jcf_JcBottomLimiter: bool;
 jdc_JcBottomLimiter: *JDesc;
 jdesc_JcBottomLimiter :: () -> *JDesc {
     if jdc_JcBottomLimiter return jdc_JcBottomLimiter;
@@ -55,13 +56,26 @@ jdisp_JcBottomLimiter :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBottomLimiter_m_jclinit_0 :: () -> JV {
+jcb_JcBottomLimiter :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBottomLimiter_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBottomLimiter[X_JcBottomLimiter_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBottomLimiter_m_jclinit_0 :: () -> JV {
+    if jcf_JcBottomLimiter {
+        jr_init_failed(jdesc_JcBottomLimiter());
+        return JNULL;
+    }
     if !jci_JcBottomLimiter {
         jci_JcBottomLimiter = true;
-        jt1 = s_JcBottomLimiter_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBottomLimiter[X_JcBottomLimiter_f_instance] = jt1;
+        jcb_JcBottomLimiter();
+        if jxp {
+            jcf_JcBottomLimiter = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcPaintableFactory: [1] JV;
 jsd_JcPaintableFactory :: () {
 }
 jci_JcPaintableFactory: bool;
+jcf_JcPaintableFactory: bool;
 jdc_JcPaintableFactory: *JDesc;
 jdesc_JcPaintableFactory :: () -> *JDesc {
     if jdc_JcPaintableFactory return jdc_JcPaintableFactory;
@@ -36,9 +37,22 @@ jdisp_JcPaintableFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaintableFactory :: () -> JV {
+    return JNULL;
+}
 s_JcPaintableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaintableFactory {
+        jr_init_failed(jdesc_JcPaintableFactory());
+        return JNULL;
+    }
     if !jci_JcPaintableFactory {
         jci_JcPaintableFactory = true;
+        jcb_JcPaintableFactory();
+        if jxp {
+            jcf_JcPaintableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

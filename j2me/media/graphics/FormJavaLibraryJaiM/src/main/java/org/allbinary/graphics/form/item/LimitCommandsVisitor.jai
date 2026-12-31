@@ -8,6 +8,7 @@ jsv_JcLimitCommandsVisitor: [1] JV;
 jsd_JcLimitCommandsVisitor :: () {
 }
 jci_JcLimitCommandsVisitor: bool;
+jcf_JcLimitCommandsVisitor: bool;
 jdc_JcLimitCommandsVisitor: *JDesc;
 jdesc_JcLimitCommandsVisitor :: () -> *JDesc {
     if jdc_JcLimitCommandsVisitor return jdc_JcLimitCommandsVisitor;
@@ -38,12 +39,25 @@ jdisp_JcLimitCommandsVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLimitCommandsVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcLimitCommandsVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLimitCommandsVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcLimitCommandsVisitor {
+        jr_init_failed(jdesc_JcLimitCommandsVisitor());
+        return JNULL;
+    }
     if !jci_JcLimitCommandsVisitor {
         jci_JcLimitCommandsVisitor = true;
-        jt1 = s_JcVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLimitCommandsVisitor();
+        if jxp {
+            jcf_JcLimitCommandsVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

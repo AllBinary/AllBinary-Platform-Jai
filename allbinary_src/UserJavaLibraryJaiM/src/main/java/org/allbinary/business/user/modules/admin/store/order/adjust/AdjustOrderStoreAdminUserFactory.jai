@@ -8,6 +8,7 @@ jsv_JcAdjustOrderStoreAdminUserFactory: [1] JV;
 jsd_JcAdjustOrderStoreAdminUserFactory :: () {
 }
 jci_JcAdjustOrderStoreAdminUserFactory: bool;
+jcf_JcAdjustOrderStoreAdminUserFactory: bool;
 jdc_JcAdjustOrderStoreAdminUserFactory: *JDesc;
 jdesc_JcAdjustOrderStoreAdminUserFactory :: () -> *JDesc {
     if jdc_JcAdjustOrderStoreAdminUserFactory return jdc_JcAdjustOrderStoreAdminUserFactory;
@@ -40,9 +41,22 @@ jdisp_JcAdjustOrderStoreAdminUserFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdjustOrderStoreAdminUserFactory :: () -> JV {
+    return JNULL;
+}
 s_JcAdjustOrderStoreAdminUserFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdjustOrderStoreAdminUserFactory {
+        jr_init_failed(jdesc_JcAdjustOrderStoreAdminUserFactory());
+        return JNULL;
+    }
     if !jci_JcAdjustOrderStoreAdminUserFactory {
         jci_JcAdjustOrderStoreAdminUserFactory = true;
+        jcb_JcAdjustOrderStoreAdminUserFactory();
+        if jxp {
+            jcf_JcAdjustOrderStoreAdminUserFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

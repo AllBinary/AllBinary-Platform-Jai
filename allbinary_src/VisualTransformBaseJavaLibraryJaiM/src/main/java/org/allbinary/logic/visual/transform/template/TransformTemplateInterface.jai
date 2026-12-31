@@ -6,6 +6,7 @@ jsv_JcTransformTemplateInterface: [1] JV;
 jsd_JcTransformTemplateInterface :: () {
 }
 jci_JcTransformTemplateInterface: bool;
+jcf_JcTransformTemplateInterface: bool;
 jdc_JcTransformTemplateInterface: *JDesc;
 jdesc_JcTransformTemplateInterface :: () -> *JDesc {
     if jdc_JcTransformTemplateInterface return jdc_JcTransformTemplateInterface;
@@ -30,9 +31,22 @@ jdisp_JcTransformTemplateInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformTemplateInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTransformTemplateInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformTemplateInterface {
+        jr_init_failed(jdesc_JcTransformTemplateInterface());
+        return JNULL;
+    }
     if !jci_JcTransformTemplateInterface {
         jci_JcTransformTemplateInterface = true;
+        jcb_JcTransformTemplateInterface();
+        if jxp {
+            jcf_JcTransformTemplateInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

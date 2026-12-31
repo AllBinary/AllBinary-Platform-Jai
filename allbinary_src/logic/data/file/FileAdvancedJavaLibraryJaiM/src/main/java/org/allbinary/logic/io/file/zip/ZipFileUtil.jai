@@ -12,6 +12,7 @@ jsd_JcZipFileUtil :: () {
     jsv_JcZipFileUtil[0] = JNULL;
 }
 jci_JcZipFileUtil: bool;
+jcf_JcZipFileUtil: bool;
 jdc_JcZipFileUtil: *JDesc;
 jdesc_JcZipFileUtil :: () -> *JDesc {
     if jdc_JcZipFileUtil return jdc_JcZipFileUtil;
@@ -45,13 +46,26 @@ jdisp_JcZipFileUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcZipFileUtil_m_jclinit_0 :: () -> JV {
+jcb_JcZipFileUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcZipFileUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcZipFileUtil[X_JcZipFileUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcZipFileUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcZipFileUtil {
+        jr_init_failed(jdesc_JcZipFileUtil());
+        return JNULL;
+    }
     if !jci_JcZipFileUtil {
         jci_JcZipFileUtil = true;
-        jt1 = s_JcZipFileUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcZipFileUtil[X_JcZipFileUtil_f_instance] = jt1;
+        jcb_JcZipFileUtil();
+        if jxp {
+            jcf_JcZipFileUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -17,6 +17,7 @@ jsv_JcVehicleLayerInterface: [1] JV;
 jsd_JcVehicleLayerInterface :: () {
 }
 jci_JcVehicleLayerInterface: bool;
+jcf_JcVehicleLayerInterface: bool;
 jdc_JcVehicleLayerInterface: *JDesc;
 jdesc_JcVehicleLayerInterface :: () -> *JDesc {
     if jdc_JcVehicleLayerInterface return jdc_JcVehicleLayerInterface;
@@ -65,9 +66,22 @@ jdisp_JcVehicleLayerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVehicleLayerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcVehicleLayerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcVehicleLayerInterface {
+        jr_init_failed(jdesc_JcVehicleLayerInterface());
+        return JNULL;
+    }
     if !jci_JcVehicleLayerInterface {
         jci_JcVehicleLayerInterface = true;
+        jcb_JcVehicleLayerInterface();
+        if jxp {
+            jcf_JcVehicleLayerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

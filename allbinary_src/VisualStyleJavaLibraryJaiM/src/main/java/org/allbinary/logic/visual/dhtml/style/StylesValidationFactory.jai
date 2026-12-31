@@ -10,6 +10,7 @@ jsd_JcStylesValidationFactory :: () {
     jsv_JcStylesValidationFactory[0] = JNULL;
 }
 jci_JcStylesValidationFactory: bool;
+jcf_JcStylesValidationFactory: bool;
 jdc_JcStylesValidationFactory: *JDesc;
 jdesc_JcStylesValidationFactory :: () -> *JDesc {
     if jdc_JcStylesValidationFactory return jdc_JcStylesValidationFactory;
@@ -40,13 +41,26 @@ jdisp_JcStylesValidationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStylesValidationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcStylesValidationFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStylesValidationFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStylesValidationFactory[X_JcStylesValidationFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStylesValidationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStylesValidationFactory {
+        jr_init_failed(jdesc_JcStylesValidationFactory());
+        return JNULL;
+    }
     if !jci_JcStylesValidationFactory {
         jci_JcStylesValidationFactory = true;
-        jt1 = s_JcStylesValidationFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStylesValidationFactory[X_JcStylesValidationFactory_f_instance] = jt1;
+        jcb_JcStylesValidationFactory();
+        if jxp {
+            jcf_JcStylesValidationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

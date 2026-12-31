@@ -8,6 +8,7 @@ jsv_JcResolveCompleteMotionGestureListener: [1] JV;
 jsd_JcResolveCompleteMotionGestureListener :: () {
 }
 jci_JcResolveCompleteMotionGestureListener: bool;
+jcf_JcResolveCompleteMotionGestureListener: bool;
 jdc_JcResolveCompleteMotionGestureListener: *JDesc;
 jdesc_JcResolveCompleteMotionGestureListener :: () -> *JDesc {
     if jdc_JcResolveCompleteMotionGestureListener return jdc_JcResolveCompleteMotionGestureListener;
@@ -39,9 +40,22 @@ jdisp_JcResolveCompleteMotionGestureListener :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcResolveCompleteMotionGestureListener :: () -> JV {
+    return JNULL;
+}
 s_JcResolveCompleteMotionGestureListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcResolveCompleteMotionGestureListener {
+        jr_init_failed(jdesc_JcResolveCompleteMotionGestureListener());
+        return JNULL;
+    }
     if !jci_JcResolveCompleteMotionGestureListener {
         jci_JcResolveCompleteMotionGestureListener = true;
+        jcb_JcResolveCompleteMotionGestureListener();
+        if jxp {
+            jcf_JcResolveCompleteMotionGestureListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

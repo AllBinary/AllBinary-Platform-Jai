@@ -12,6 +12,7 @@ jsd_JcNoTimeDelayHelper :: () {
     jsv_JcNoTimeDelayHelper[0] = JNULL;
 }
 jci_JcNoTimeDelayHelper: bool;
+jcf_JcNoTimeDelayHelper: bool;
 jdc_JcNoTimeDelayHelper: *JDesc;
 jdesc_JcNoTimeDelayHelper :: () -> *JDesc {
     if jdc_JcNoTimeDelayHelper return jdc_JcNoTimeDelayHelper;
@@ -47,15 +48,28 @@ jdisp_JcNoTimeDelayHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoTimeDelayHelper_m_jclinit_0 :: () -> JV {
+jcb_JcNoTimeDelayHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTimeDelayHelper_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNoTimeDelayHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoTimeDelayHelper[X_JcNoTimeDelayHelper_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcNoTimeDelayHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoTimeDelayHelper {
+        jr_init_failed(jdesc_JcNoTimeDelayHelper());
+        return JNULL;
+    }
     if !jci_JcNoTimeDelayHelper {
         jci_JcNoTimeDelayHelper = true;
-        jt1 = s_JcTimeDelayHelper_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNoTimeDelayHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoTimeDelayHelper[X_JcNoTimeDelayHelper_f_SINGLETON] = jt1;
+        jcb_JcNoTimeDelayHelper();
+        if jxp {
+            jcf_JcNoTimeDelayHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

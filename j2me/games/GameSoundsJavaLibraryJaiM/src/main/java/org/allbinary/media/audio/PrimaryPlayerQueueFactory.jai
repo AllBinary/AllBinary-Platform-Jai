@@ -8,6 +8,7 @@ jsd_JcPrimaryPlayerQueueFactory :: () {
     jsv_JcPrimaryPlayerQueueFactory[0] = JNULL;
 }
 jci_JcPrimaryPlayerQueueFactory: bool;
+jcf_JcPrimaryPlayerQueueFactory: bool;
 jdc_JcPrimaryPlayerQueueFactory: *JDesc;
 jdesc_JcPrimaryPlayerQueueFactory :: () -> *JDesc {
     if jdc_JcPrimaryPlayerQueueFactory return jdc_JcPrimaryPlayerQueueFactory;
@@ -35,13 +36,26 @@ jdisp_JcPrimaryPlayerQueueFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPrimaryPlayerQueueFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPrimaryPlayerQueueFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerQueue_m_jnew_1(jI(4));
+    if jxp return JNULL;
+    jsv_JcPrimaryPlayerQueueFactory[X_JcPrimaryPlayerQueueFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcPrimaryPlayerQueueFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPrimaryPlayerQueueFactory {
+        jr_init_failed(jdesc_JcPrimaryPlayerQueueFactory());
+        return JNULL;
+    }
     if !jci_JcPrimaryPlayerQueueFactory {
         jci_JcPrimaryPlayerQueueFactory = true;
-        jt1 = s_JcPlayerQueue_m_jnew_1(jI(4));
-        if jxp return JNULL;
-        jsv_JcPrimaryPlayerQueueFactory[X_JcPrimaryPlayerQueueFactory_f_SINGLETON] = jt1;
+        jcb_JcPrimaryPlayerQueueFactory();
+        if jxp {
+            jcf_JcPrimaryPlayerQueueFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

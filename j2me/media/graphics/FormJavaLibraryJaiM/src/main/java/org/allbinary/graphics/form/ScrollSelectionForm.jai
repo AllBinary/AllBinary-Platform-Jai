@@ -45,6 +45,7 @@ jsd_JcScrollSelectionForm :: () {
     jsv_JcScrollSelectionForm[4] = JNULL;
 }
 jci_JcScrollSelectionForm: bool;
+jcf_JcScrollSelectionForm: bool;
 jdc_JcScrollSelectionForm: *JDesc;
 jdesc_JcScrollSelectionForm :: () -> *JDesc {
     if jdc_JcScrollSelectionForm return jdc_JcScrollSelectionForm;
@@ -119,25 +120,38 @@ jdisp_JcScrollSelectionForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollSelectionForm_m_jclinit_0 :: () -> JV {
+jcb_JcScrollSelectionForm :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcPaintableForm_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__FORM] = jt2;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__HORIZONTAL__FORM] = jt2;
+    jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_INSIDE__FORM] = jr_s(" inside form");
+    jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_IS__IN__FORM] = jr_s("isInForm");
+    jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_GET__SELECTED__INDEX] = jr_s("getSelectedIndexForPoint");
+    return JNULL;
+}
+s_JcScrollSelectionForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollSelectionForm {
+        jr_init_failed(jdesc_JcScrollSelectionForm());
+        return JNULL;
+    }
     if !jci_JcScrollSelectionForm {
         jci_JcScrollSelectionForm = true;
-        jt1 = s_JcPaintableForm_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__FORM] = jt2;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__HORIZONTAL__FORM] = jt2;
-        jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_INSIDE__FORM] = jr_s(" inside form");
-        jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_IS__IN__FORM] = jr_s("isInForm");
-        jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_GET__SELECTED__INDEX] = jr_s("getSelectedIndexForPoint");
+        jcb_JcScrollSelectionForm();
+        if jxp {
+            jcf_JcScrollSelectionForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

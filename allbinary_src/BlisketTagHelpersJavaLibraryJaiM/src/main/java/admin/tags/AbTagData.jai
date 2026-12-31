@@ -8,6 +8,7 @@ jsd_JcAbTagData :: () {
     jsv_JcAbTagData[0] = JNULL;
 }
 jci_JcAbTagData: bool;
+jcf_JcAbTagData: bool;
 jdc_JcAbTagData: *JDesc;
 jdesc_JcAbTagData :: () -> *JDesc {
     if jdc_JcAbTagData return jdc_JcAbTagData;
@@ -35,10 +36,23 @@ jdisp_JcAbTagData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbTagData :: () -> JV {
+    jsv_JcAbTagData[X_JcAbTagData_f_PARENT] = jr_s("TAG_PARENT");
+    return JNULL;
+}
 s_JcAbTagData_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbTagData {
+        jr_init_failed(jdesc_JcAbTagData());
+        return JNULL;
+    }
     if !jci_JcAbTagData {
         jci_JcAbTagData = true;
-        jsv_JcAbTagData[X_JcAbTagData_f_PARENT] = jr_s("TAG_PARENT");
+        jcb_JcAbTagData();
+        if jxp {
+            jcf_JcAbTagData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

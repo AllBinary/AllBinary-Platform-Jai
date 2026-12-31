@@ -6,6 +6,7 @@ jsv_JcAnnotation: [1] JV;
 jsd_JcAnnotation :: () {
 }
 jci_JcAnnotation: bool;
+jcf_JcAnnotation: bool;
 jdc_JcAnnotation: *JDesc;
 jdesc_JcAnnotation :: () -> *JDesc {
     if jdc_JcAnnotation return jdc_JcAnnotation;
@@ -30,9 +31,22 @@ jdisp_JcAnnotation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAnnotation :: () -> JV {
+    return JNULL;
+}
 s_JcAnnotation_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnnotation {
+        jr_init_failed(jdesc_JcAnnotation());
+        return JNULL;
+    }
     if !jci_JcAnnotation {
         jci_JcAnnotation = true;
+        jcb_JcAnnotation();
+        if jxp {
+            jcf_JcAnnotation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsv_JcGatewayValidationView: [1] JV;
 jsd_JcGatewayValidationView :: () {
 }
 jci_JcGatewayValidationView: bool;
+jcf_JcGatewayValidationView: bool;
 jdc_JcGatewayValidationView: *JDesc;
 jdesc_JcGatewayValidationView :: () -> *JDesc {
     if jdc_JcGatewayValidationView return jdc_JcGatewayValidationView;
@@ -55,12 +56,25 @@ jdisp_JcGatewayValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGatewayValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcGatewayValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGatewayValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcGatewayValidationView {
+        jr_init_failed(jdesc_JcGatewayValidationView());
+        return JNULL;
+    }
     if !jci_JcGatewayValidationView {
         jci_JcGatewayValidationView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGatewayValidationView();
+        if jxp {
+            jcf_JcGatewayValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

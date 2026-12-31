@@ -8,6 +8,7 @@ jsd_JcNormalRaceTrackGeographicMapCellTypeFactory :: () {
     jsv_JcNormalRaceTrackGeographicMapCellTypeFactory[0] = JNULL;
 }
 jci_JcNormalRaceTrackGeographicMapCellTypeFactory: bool;
+jcf_JcNormalRaceTrackGeographicMapCellTypeFactory: bool;
 jdc_JcNormalRaceTrackGeographicMapCellTypeFactory: *JDesc;
 jdesc_JcNormalRaceTrackGeographicMapCellTypeFactory :: () -> *JDesc {
     if jdc_JcNormalRaceTrackGeographicMapCellTypeFactory return jdc_JcNormalRaceTrackGeographicMapCellTypeFactory;
@@ -35,15 +36,28 @@ jdisp_JcNormalRaceTrackGeographicMapCellTypeFactory :: (s: s32, jthis: JV, a: []
     }
     return jr_no_method(jthis, s);
 }
-s_JcNormalRaceTrackGeographicMapCellTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNormalRaceTrackGeographicMapCellTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRaceTrackGeographicMapCellTypeFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNormalRaceTrackGeographicMapCellTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNormalRaceTrackGeographicMapCellTypeFactory[X_JcNormalRaceTrackGeographicMapCellTypeFactory_f_instanceC] = jt1;
+    return JNULL;
+}
+s_JcNormalRaceTrackGeographicMapCellTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNormalRaceTrackGeographicMapCellTypeFactory {
+        jr_init_failed(jdesc_JcNormalRaceTrackGeographicMapCellTypeFactory());
+        return JNULL;
+    }
     if !jci_JcNormalRaceTrackGeographicMapCellTypeFactory {
         jci_JcNormalRaceTrackGeographicMapCellTypeFactory = true;
-        jt1 = s_JcRaceTrackGeographicMapCellTypeFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNormalRaceTrackGeographicMapCellTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNormalRaceTrackGeographicMapCellTypeFactory[X_JcNormalRaceTrackGeographicMapCellTypeFactory_f_instanceC] = jt1;
+        jcb_JcNormalRaceTrackGeographicMapCellTypeFactory();
+        if jxp {
+            jcf_JcNormalRaceTrackGeographicMapCellTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

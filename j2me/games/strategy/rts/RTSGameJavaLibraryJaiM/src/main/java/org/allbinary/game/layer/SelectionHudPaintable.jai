@@ -38,6 +38,7 @@ jsv_JcSelectionHudPaintable: [1] JV;
 jsd_JcSelectionHudPaintable :: () {
 }
 jci_JcSelectionHudPaintable: bool;
+jcf_JcSelectionHudPaintable: bool;
 jdc_JcSelectionHudPaintable: *JDesc;
 jdesc_JcSelectionHudPaintable :: () -> *JDesc {
     if jdc_JcSelectionHudPaintable return jdc_JcSelectionHudPaintable;
@@ -116,12 +117,25 @@ jdisp_JcSelectionHudPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSelectionHudPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcSelectionHudPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSelectionHudPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcSelectionHudPaintable {
+        jr_init_failed(jdesc_JcSelectionHudPaintable());
+        return JNULL;
+    }
     if !jci_JcSelectionHudPaintable {
         jci_JcSelectionHudPaintable = true;
-        jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSelectionHudPaintable();
+        if jxp {
+            jcf_JcSelectionHudPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

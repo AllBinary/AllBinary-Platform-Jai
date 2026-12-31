@@ -34,6 +34,7 @@ jsv_JcWaypointBehaviorBase: [1] JV;
 jsd_JcWaypointBehaviorBase :: () {
 }
 jci_JcWaypointBehaviorBase: bool;
+jcf_JcWaypointBehaviorBase: bool;
 jdc_JcWaypointBehaviorBase: *JDesc;
 jdesc_JcWaypointBehaviorBase :: () -> *JDesc {
     if jdc_JcWaypointBehaviorBase return jdc_JcWaypointBehaviorBase;
@@ -114,9 +115,22 @@ jdisp_JcWaypointBehaviorBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWaypointBehaviorBase :: () -> JV {
+    return JNULL;
+}
 s_JcWaypointBehaviorBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointBehaviorBase {
+        jr_init_failed(jdesc_JcWaypointBehaviorBase());
+        return JNULL;
+    }
     if !jci_JcWaypointBehaviorBase {
         jci_JcWaypointBehaviorBase = true;
+        jcb_JcWaypointBehaviorBase();
+        if jxp {
+            jcf_JcWaypointBehaviorBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

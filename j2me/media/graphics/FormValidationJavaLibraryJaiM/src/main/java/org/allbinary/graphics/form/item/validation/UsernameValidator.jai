@@ -6,6 +6,7 @@ jsv_JcUsernameValidator: [1] JV;
 jsd_JcUsernameValidator :: () {
 }
 jci_JcUsernameValidator: bool;
+jcf_JcUsernameValidator: bool;
 jdc_JcUsernameValidator: *JDesc;
 jdesc_JcUsernameValidator :: () -> *JDesc {
     if jdc_JcUsernameValidator return jdc_JcUsernameValidator;
@@ -30,12 +31,25 @@ jdisp_JcUsernameValidator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUsernameValidator_m_jclinit_0 :: () -> JV {
+jcb_JcUsernameValidator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTextFieldItemValidator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUsernameValidator_m_jclinit_0 :: () -> JV {
+    if jcf_JcUsernameValidator {
+        jr_init_failed(jdesc_JcUsernameValidator());
+        return JNULL;
+    }
     if !jci_JcUsernameValidator {
         jci_JcUsernameValidator = true;
-        jt1 = s_JcTextFieldItemValidator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUsernameValidator();
+        if jxp {
+            jcf_JcUsernameValidator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -16,6 +16,7 @@ jsv_JcSimpleStateTaxModule: [1] JV;
 jsd_JcSimpleStateTaxModule :: () {
 }
 jci_JcSimpleStateTaxModule: bool;
+jcf_JcSimpleStateTaxModule: bool;
 jdc_JcSimpleStateTaxModule: *JDesc;
 jdesc_JcSimpleStateTaxModule :: () -> *JDesc {
     if jdc_JcSimpleStateTaxModule return jdc_JcSimpleStateTaxModule;
@@ -56,9 +57,22 @@ jdisp_JcSimpleStateTaxModule :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSimpleStateTaxModule :: () -> JV {
+    return JNULL;
+}
 s_JcSimpleStateTaxModule_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimpleStateTaxModule {
+        jr_init_failed(jdesc_JcSimpleStateTaxModule());
+        return JNULL;
+    }
     if !jci_JcSimpleStateTaxModule {
         jci_JcSimpleStateTaxModule = true;
+        jcb_JcSimpleStateTaxModule();
+        if jxp {
+            jcf_JcSimpleStateTaxModule = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

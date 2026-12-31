@@ -30,6 +30,7 @@ jsd_JcCountedLayerInterfaceFactoryPart :: () {
     jsv_JcCountedLayerInterfaceFactoryPart[0] = JNULL;
 }
 jci_JcCountedLayerInterfaceFactoryPart: bool;
+jcf_JcCountedLayerInterfaceFactoryPart: bool;
 jdc_JcCountedLayerInterfaceFactoryPart: *JDesc;
 jdesc_JcCountedLayerInterfaceFactoryPart :: () -> *JDesc {
     if jdc_JcCountedLayerInterfaceFactoryPart return jdc_JcCountedLayerInterfaceFactoryPart;
@@ -92,16 +93,29 @@ jdisp_JcCountedLayerInterfaceFactoryPart :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcCountedLayerInterfaceFactoryPart_m_jclinit_0 :: () -> JV {
+jcb_JcCountedLayerInterfaceFactoryPart :: () -> JV {
     jt1, jt2: JV;
+    jss_JcCountedPickedUpLayerInterfaceFactory();
+    if jxp return JNULL;
+    jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
+    jt2 = s_JcCountedLayerInterfaceFactoryPart_m_jnew_2(jI(0), jt1);
+    if jxp return JNULL;
+    jsv_JcCountedLayerInterfaceFactoryPart[X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY] = jt2;
+    return JNULL;
+}
+s_JcCountedLayerInterfaceFactoryPart_m_jclinit_0 :: () -> JV {
+    if jcf_JcCountedLayerInterfaceFactoryPart {
+        jr_init_failed(jdesc_JcCountedLayerInterfaceFactoryPart());
+        return JNULL;
+    }
     if !jci_JcCountedLayerInterfaceFactoryPart {
         jci_JcCountedLayerInterfaceFactoryPart = true;
-        jss_JcCountedPickedUpLayerInterfaceFactory();
-        if jxp return JNULL;
-        jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
-        jt2 = s_JcCountedLayerInterfaceFactoryPart_m_jnew_2(jI(0), jt1);
-        if jxp return JNULL;
-        jsv_JcCountedLayerInterfaceFactoryPart[X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY] = jt2;
+        jcb_JcCountedLayerInterfaceFactoryPart();
+        if jxp {
+            jcf_JcCountedLayerInterfaceFactoryPart = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

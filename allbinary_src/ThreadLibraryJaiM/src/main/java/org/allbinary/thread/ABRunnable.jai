@@ -7,11 +7,13 @@
 //@sel Z_jm__setRunning_1
 //@sel Z_jm__run_0
 //@sel Z_jm__getType_0
+//@fld Q_f__lockObject
 //@fld Q_f__running
 jsv_JcABRunnable: [1] JV;
 jsd_JcABRunnable :: () {
 }
 jci_JcABRunnable: bool;
+jcf_JcABRunnable: bool;
 jdc_JcABRunnable: *JDesc;
 jdesc_JcABRunnable :: () -> *JDesc {
     if jdc_JcABRunnable return jdc_JcABRunnable;
@@ -19,6 +21,7 @@ jdesc_JcABRunnable :: () -> *JDesc {
     jdc_JcABRunnable = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcRunnableInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__running, jB(false));
     jr_link(d);
     return d;
@@ -51,9 +54,22 @@ jdisp_JcABRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcABRunnable :: () -> JV {
+    return JNULL;
+}
 s_JcABRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcABRunnable {
+        jr_init_failed(jdesc_JcABRunnable());
+        return JNULL;
+    }
     if !jci_JcABRunnable {
         jci_JcABRunnable = true;
+        jcb_JcABRunnable();
+        if jxp {
+            jcf_JcABRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -72,6 +88,10 @@ i_JcABRunnable_m_jinit__JcABRunnable_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, jB(false));
     if jxp return JNULL;
     return JNULL;
@@ -82,12 +102,17 @@ i_JcABRunnable_m_jm__setThread_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcABRunnable_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     return jt1;
 }
 i_JcABRunnable_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, v_l__running);
     if jxp return JNULL;
     return JNULL;

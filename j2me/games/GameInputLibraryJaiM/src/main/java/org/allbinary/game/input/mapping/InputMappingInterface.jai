@@ -6,6 +6,7 @@ jsv_JcInputMappingInterface: [1] JV;
 jsd_JcInputMappingInterface :: () {
 }
 jci_JcInputMappingInterface: bool;
+jcf_JcInputMappingInterface: bool;
 jdc_JcInputMappingInterface: *JDesc;
 jdesc_JcInputMappingInterface :: () -> *JDesc {
     if jdc_JcInputMappingInterface return jdc_JcInputMappingInterface;
@@ -30,9 +31,22 @@ jdisp_JcInputMappingInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputMappingInterface :: () -> JV {
+    return JNULL;
+}
 s_JcInputMappingInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputMappingInterface {
+        jr_init_failed(jdesc_JcInputMappingInterface());
+        return JNULL;
+    }
     if !jci_JcInputMappingInterface {
         jci_JcInputMappingInterface = true;
+        jcb_JcInputMappingInterface();
+        if jxp {
+            jcf_JcInputMappingInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

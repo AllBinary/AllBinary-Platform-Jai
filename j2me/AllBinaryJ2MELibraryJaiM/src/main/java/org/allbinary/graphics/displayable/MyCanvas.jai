@@ -30,6 +30,7 @@
 //@sel Z_jm__pointerPressed_2
 //@sel Z_jm__pointerReleased_2
 //@sel Z_jm__nextSong_3
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__canvasStrings
@@ -45,6 +46,7 @@ jsv_JcMyCanvas: [1] JV;
 jsd_JcMyCanvas :: () {
 }
 jci_JcMyCanvas: bool;
+jcf_JcMyCanvas: bool;
 jdc_JcMyCanvas: *JDesc;
 jdesc_JcMyCanvas :: () -> *JDesc {
     if jdc_JcMyCanvas return jdc_JcMyCanvas;
@@ -53,6 +55,7 @@ jdesc_JcMyCanvas :: () -> *JDesc {
     jr_set_super(d, jdesc_JcCanvas());
     jr_add_interface_name(d, "JcDisplayableInterface");
     jr_add_interface_name(d, "JcMyCommandInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__canvasStrings, JNULL);
@@ -138,12 +141,25 @@ jdisp_JcMyCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMyCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcMyCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMyCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcMyCanvas {
+        jr_init_failed(jdesc_JcMyCanvas());
+        return JNULL;
+    }
     if !jci_JcMyCanvas {
         jci_JcMyCanvas = true;
-        jt1 = s_JcCanvas_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMyCanvas();
+        if jxp {
+            jcf_JcMyCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -165,6 +181,10 @@ i_JcMyCanvas_m_jinit__JcMyCanvas_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__childNameList: JV = a2;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = i_JcCanvas_m_jinit__JcCanvas_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -277,6 +297,8 @@ i_JcMyCanvas_m_jm__getCommandStack_0 :: (jthis: JV) -> JV {
 i_JcMyCanvas_m_jm__isCommand_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__command: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__commandStack);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__contains_1, JV.[v_l__command]);
@@ -286,6 +308,8 @@ i_JcMyCanvas_m_jm__isCommand_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcMyCanvas_m_jm__addCommand_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__command: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__commandStack);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__contains_1, JV.[v_l__command]);
@@ -303,6 +327,8 @@ i_JcMyCanvas_m_jm__addCommand_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcMyCanvas_m_jm__removeCommand_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__command: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__commandStack);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__removeElement_1, JV.[v_l__command]);
@@ -316,6 +342,8 @@ i_JcMyCanvas_m_jm__removeAllCommands_0 :: (jthis: JV) -> JV {
     v_l__index: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__commandStack);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__size_0, JV.[]);
@@ -355,6 +383,8 @@ i_JcMyCanvas_m_jm__getCustomCommandListener_0 :: (jthis: JV) -> JV {
 }
 i_JcMyCanvas_m_jm__isPaused_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__paused);
     if jxp return JNULL;
     return jt1;
@@ -371,6 +401,8 @@ i_JcMyCanvas_m_jm__removePauseCommand_0 :: (jthis: JV) -> JV {
 }
 i_JcMyCanvas_m_jm__pause_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__logUtil);
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__commonStrings);
@@ -397,6 +429,8 @@ i_JcMyCanvas_m_jm__pause_0 :: (jthis: JV) -> JV {
 }
 i_JcMyCanvas_m_jm__unPause_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__logUtil);
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__commonStrings);

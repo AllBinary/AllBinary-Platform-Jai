@@ -7,6 +7,7 @@ jsv_JcInitialJumpBehavior: [1] JV;
 jsd_JcInitialJumpBehavior :: () {
 }
 jci_JcInitialJumpBehavior: bool;
+jcf_JcInitialJumpBehavior: bool;
 jdc_JcInitialJumpBehavior: *JDesc;
 jdesc_JcInitialJumpBehavior :: () -> *JDesc {
     if jdc_JcInitialJumpBehavior return jdc_JcInitialJumpBehavior;
@@ -36,9 +37,22 @@ jdisp_JcInitialJumpBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInitialJumpBehavior :: () -> JV {
+    return JNULL;
+}
 s_JcInitialJumpBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitialJumpBehavior {
+        jr_init_failed(jdesc_JcInitialJumpBehavior());
+        return JNULL;
+    }
     if !jci_JcInitialJumpBehavior {
         jci_JcInitialJumpBehavior = true;
+        jcb_JcInitialJumpBehavior();
+        if jxp {
+            jcf_JcInitialJumpBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

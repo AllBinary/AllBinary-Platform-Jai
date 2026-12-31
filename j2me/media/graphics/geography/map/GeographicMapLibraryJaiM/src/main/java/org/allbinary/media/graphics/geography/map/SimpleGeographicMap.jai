@@ -24,6 +24,7 @@ jsv_JcSimpleGeographicMap: [1] JV;
 jsd_JcSimpleGeographicMap :: () {
 }
 jci_JcSimpleGeographicMap: bool;
+jcf_JcSimpleGeographicMap: bool;
 jdc_JcSimpleGeographicMap: *JDesc;
 jdesc_JcSimpleGeographicMap :: () -> *JDesc {
     if jdc_JcSimpleGeographicMap return jdc_JcSimpleGeographicMap;
@@ -76,9 +77,22 @@ jdisp_JcSimpleGeographicMap :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSimpleGeographicMap :: () -> JV {
+    return JNULL;
+}
 s_JcSimpleGeographicMap_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimpleGeographicMap {
+        jr_init_failed(jdesc_JcSimpleGeographicMap());
+        return JNULL;
+    }
     if !jci_JcSimpleGeographicMap {
         jci_JcSimpleGeographicMap = true;
+        jcb_JcSimpleGeographicMap();
+        if jxp {
+            jcf_JcSimpleGeographicMap = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

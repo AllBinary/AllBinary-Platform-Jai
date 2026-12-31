@@ -6,6 +6,7 @@ jsv_JcEncoder: [1] JV;
 jsd_JcEncoder :: () {
 }
 jci_JcEncoder: bool;
+jcf_JcEncoder: bool;
 jdc_JcEncoder: *JDesc;
 jdesc_JcEncoder :: () -> *JDesc {
     if jdc_JcEncoder return jdc_JcEncoder;
@@ -33,9 +34,22 @@ jdisp_JcEncoder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEncoder :: () -> JV {
+    return JNULL;
+}
 s_JcEncoder_m_jclinit_0 :: () -> JV {
+    if jcf_JcEncoder {
+        jr_init_failed(jdesc_JcEncoder());
+        return JNULL;
+    }
     if !jci_JcEncoder {
         jci_JcEncoder = true;
+        jcb_JcEncoder();
+        if jxp {
+            jcf_JcEncoder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcTopBarView: [1] JV;
 jsd_JcTopBarView :: () {
 }
 jci_JcTopBarView: bool;
+jcf_JcTopBarView: bool;
 jdc_JcTopBarView: *JDesc;
 jdesc_JcTopBarView :: () -> *JDesc {
     if jdc_JcTopBarView return jdc_JcTopBarView;
@@ -44,12 +45,25 @@ jdisp_JcTopBarView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTopBarView_m_jclinit_0 :: () -> JV {
+jcb_JcTopBarView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTopBarView_m_jclinit_0 :: () -> JV {
+    if jcf_JcTopBarView {
+        jr_init_failed(jdesc_JcTopBarView());
+        return JNULL;
+    }
     if !jci_JcTopBarView {
         jci_JcTopBarView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTopBarView();
+        if jxp {
+            jcf_JcTopBarView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

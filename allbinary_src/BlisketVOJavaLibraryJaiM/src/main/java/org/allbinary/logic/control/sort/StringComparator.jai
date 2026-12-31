@@ -7,6 +7,7 @@ jsv_JcStringComparator: [1] JV;
 jsd_JcStringComparator :: () {
 }
 jci_JcStringComparator: bool;
+jcf_JcStringComparator: bool;
 jdc_JcStringComparator: *JDesc;
 jdesc_JcStringComparator :: () -> *JDesc {
     if jdc_JcStringComparator return jdc_JcStringComparator;
@@ -37,9 +38,22 @@ jdisp_JcStringComparator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStringComparator :: () -> JV {
+    return JNULL;
+}
 s_JcStringComparator_m_jclinit_0 :: () -> JV {
+    if jcf_JcStringComparator {
+        jr_init_failed(jdesc_JcStringComparator());
+        return JNULL;
+    }
     if !jci_JcStringComparator {
         jci_JcStringComparator = true;
+        jcb_JcStringComparator();
+        if jxp {
+            jcf_JcStringComparator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

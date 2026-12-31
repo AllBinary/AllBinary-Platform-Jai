@@ -17,6 +17,7 @@ jsv_JcPlatformImage: [1] JV;
 jsd_JcPlatformImage :: () {
 }
 jci_JcPlatformImage: bool;
+jcf_JcPlatformImage: bool;
 jdc_JcPlatformImage: *JDesc;
 jdesc_JcPlatformImage :: () -> *JDesc {
     if jdc_JcPlatformImage return jdc_JcPlatformImage;
@@ -66,9 +67,22 @@ jdisp_JcPlatformImage :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPlatformImage :: () -> JV {
+    return JNULL;
+}
 s_JcPlatformImage_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlatformImage {
+        jr_init_failed(jdesc_JcPlatformImage());
+        return JNULL;
+    }
     if !jci_JcPlatformImage {
         jci_JcPlatformImage = true;
+        jcb_JcPlatformImage();
+        if jxp {
+            jcf_JcPlatformImage = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

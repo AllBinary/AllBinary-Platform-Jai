@@ -14,6 +14,7 @@ jsv_JcPassword: [1] JV;
 jsd_JcPassword :: () {
 }
 jci_JcPassword: bool;
+jcf_JcPassword: bool;
 jdc_JcPassword: *JDesc;
 jdesc_JcPassword :: () -> *JDesc {
     if jdc_JcPassword return jdc_JcPassword;
@@ -52,9 +53,22 @@ jdisp_JcPassword :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPassword :: () -> JV {
+    return JNULL;
+}
 s_JcPassword_m_jclinit_0 :: () -> JV {
+    if jcf_JcPassword {
+        jr_init_failed(jdesc_JcPassword());
+        return JNULL;
+    }
     if !jci_JcPassword {
         jci_JcPassword = true;
+        jcb_JcPassword();
+        if jxp {
+            jcf_JcPassword = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

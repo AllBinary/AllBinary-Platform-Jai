@@ -13,6 +13,7 @@ jsv_JcGeologicalResource: [1] JV;
 jsd_JcGeologicalResource :: () {
 }
 jci_JcGeologicalResource: bool;
+jcf_JcGeologicalResource: bool;
 jdc_JcGeologicalResource: *JDesc;
 jdesc_JcGeologicalResource :: () -> *JDesc {
     if jdc_JcGeologicalResource return jdc_JcGeologicalResource;
@@ -49,9 +50,22 @@ jdisp_JcGeologicalResource :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGeologicalResource :: () -> JV {
+    return JNULL;
+}
 s_JcGeologicalResource_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeologicalResource {
+        jr_init_failed(jdesc_JcGeologicalResource());
+        return JNULL;
+    }
     if !jci_JcGeologicalResource {
         jci_JcGeologicalResource = true;
+        jcb_JcGeologicalResource();
+        if jxp {
+            jcf_JcGeologicalResource = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

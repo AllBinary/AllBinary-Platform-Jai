@@ -22,6 +22,7 @@ jsv_JcLinuxHardware: [1] JV;
 jsd_JcLinuxHardware :: () {
 }
 jci_JcLinuxHardware: bool;
+jcf_JcLinuxHardware: bool;
 jdc_JcLinuxHardware: *JDesc;
 jdesc_JcLinuxHardware :: () -> *JDesc {
     if jdc_JcLinuxHardware return jdc_JcLinuxHardware;
@@ -82,9 +83,22 @@ jdisp_JcLinuxHardware :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLinuxHardware :: () -> JV {
+    return JNULL;
+}
 s_JcLinuxHardware_m_jclinit_0 :: () -> JV {
+    if jcf_JcLinuxHardware {
+        jr_init_failed(jdesc_JcLinuxHardware());
+        return JNULL;
+    }
     if !jci_JcLinuxHardware {
         jci_JcLinuxHardware = true;
+        jcb_JcLinuxHardware();
+        if jxp {
+            jcf_JcLinuxHardware = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

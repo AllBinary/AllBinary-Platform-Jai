@@ -11,6 +11,7 @@ jsd_JcFeature :: () {
     jsv_JcFeature[0] = JNULL;
 }
 jci_JcFeature: bool;
+jcf_JcFeature: bool;
 jdc_JcFeature: *JDesc;
 jdesc_JcFeature :: () -> *JDesc {
     if jdc_JcFeature return jdc_JcFeature;
@@ -40,15 +41,28 @@ jdisp_JcFeature :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFeature_m_jclinit_0 :: () -> JV {
+jcb_JcFeature :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcFeature[X_JcFeature_f_hashtable] = jt2;
+    return JNULL;
+}
+s_JcFeature_m_jclinit_0 :: () -> JV {
+    if jcf_JcFeature {
+        jr_init_failed(jdesc_JcFeature());
+        return JNULL;
+    }
     if !jci_JcFeature {
         jci_JcFeature = true;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcFeature[X_JcFeature_f_hashtable] = jt2;
+        jcb_JcFeature();
+        if jxp {
+            jcf_JcFeature = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

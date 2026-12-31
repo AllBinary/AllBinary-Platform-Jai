@@ -6,6 +6,7 @@ jsv_JcChoiceGroupItem: [1] JV;
 jsd_JcChoiceGroupItem :: () {
 }
 jci_JcChoiceGroupItem: bool;
+jcf_JcChoiceGroupItem: bool;
 jdc_JcChoiceGroupItem: *JDesc;
 jdesc_JcChoiceGroupItem :: () -> *JDesc {
     if jdc_JcChoiceGroupItem return jdc_JcChoiceGroupItem;
@@ -33,9 +34,22 @@ jdisp_JcChoiceGroupItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcChoiceGroupItem :: () -> JV {
+    return JNULL;
+}
 s_JcChoiceGroupItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcChoiceGroupItem {
+        jr_init_failed(jdesc_JcChoiceGroupItem());
+        return JNULL;
+    }
     if !jci_JcChoiceGroupItem {
         jci_JcChoiceGroupItem = true;
+        jcb_JcChoiceGroupItem();
+        if jxp {
+            jcf_JcChoiceGroupItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

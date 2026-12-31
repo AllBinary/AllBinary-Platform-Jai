@@ -19,6 +19,7 @@ jsd_JcAddFileValidationView :: () {
     jsv_JcAddFileValidationView[1] = JNULL;
 }
 jci_JcAddFileValidationView: bool;
+jcf_JcAddFileValidationView: bool;
 jdc_JcAddFileValidationView: *JDesc;
 jdesc_JcAddFileValidationView :: () -> *JDesc {
     if jdc_JcAddFileValidationView return jdc_JcAddFileValidationView;
@@ -60,14 +61,27 @@ jdisp_JcAddFileValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAddFileValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcAddFileValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDownloadableInventoryItemView_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcAddFileValidationView[X_JcAddFileValidationView_f_ADDPRODUCT] = jr_s("Finish");
+    jsv_JcAddFileValidationView[X_JcAddFileValidationView_f_ADDANOTHERDOWNLOADABLE] = jr_s("Add Another");
+    return JNULL;
+}
+s_JcAddFileValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcAddFileValidationView {
+        jr_init_failed(jdesc_JcAddFileValidationView());
+        return JNULL;
+    }
     if !jci_JcAddFileValidationView {
         jci_JcAddFileValidationView = true;
-        jt1 = s_JcDownloadableInventoryItemView_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcAddFileValidationView[X_JcAddFileValidationView_f_ADDPRODUCT] = jr_s("Finish");
-        jsv_JcAddFileValidationView[X_JcAddFileValidationView_f_ADDANOTHERDOWNLOADABLE] = jr_s("Add Another");
+        jcb_JcAddFileValidationView();
+        if jxp {
+            jcf_JcAddFileValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

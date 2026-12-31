@@ -12,6 +12,7 @@ jsv_JcTimeLastModifiedView: [1] JV;
 jsd_JcTimeLastModifiedView :: () {
 }
 jci_JcTimeLastModifiedView: bool;
+jcf_JcTimeLastModifiedView: bool;
 jdc_JcTimeLastModifiedView: *JDesc;
 jdesc_JcTimeLastModifiedView :: () -> *JDesc {
     if jdc_JcTimeLastModifiedView return jdc_JcTimeLastModifiedView;
@@ -48,9 +49,22 @@ jdisp_JcTimeLastModifiedView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTimeLastModifiedView :: () -> JV {
+    return JNULL;
+}
 s_JcTimeLastModifiedView_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeLastModifiedView {
+        jr_init_failed(jdesc_JcTimeLastModifiedView());
+        return JNULL;
+    }
     if !jci_JcTimeLastModifiedView {
         jci_JcTimeLastModifiedView = true;
+        jcb_JcTimeLastModifiedView();
+        if jxp {
+            jcf_JcTimeLastModifiedView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

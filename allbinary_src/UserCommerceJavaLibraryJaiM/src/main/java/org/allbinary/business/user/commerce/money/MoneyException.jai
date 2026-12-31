@@ -6,6 +6,7 @@ jsv_JcMoneyException: [1] JV;
 jsd_JcMoneyException :: () {
 }
 jci_JcMoneyException: bool;
+jcf_JcMoneyException: bool;
 jdc_JcMoneyException: *JDesc;
 jdesc_JcMoneyException :: () -> *JDesc {
     if jdc_JcMoneyException return jdc_JcMoneyException;
@@ -33,12 +34,25 @@ jdisp_JcMoneyException :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMoneyException_m_jclinit_0 :: () -> JV {
+jcb_JcMoneyException :: () -> JV {
     jt1: JV;
+    jt1 = s_JcException_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMoneyException_m_jclinit_0 :: () -> JV {
+    if jcf_JcMoneyException {
+        jr_init_failed(jdesc_JcMoneyException());
+        return JNULL;
+    }
     if !jci_JcMoneyException {
         jci_JcMoneyException = true;
-        jt1 = s_JcException_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMoneyException();
+        if jxp {
+            jcf_JcMoneyException = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

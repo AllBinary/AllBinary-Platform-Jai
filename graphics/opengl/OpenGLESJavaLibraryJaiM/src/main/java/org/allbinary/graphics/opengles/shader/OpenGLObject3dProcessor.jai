@@ -9,6 +9,7 @@ jsv_JcOpenGLObject3dProcessor: [1] JV;
 jsd_JcOpenGLObject3dProcessor :: () {
 }
 jci_JcOpenGLObject3dProcessor: bool;
+jcf_JcOpenGLObject3dProcessor: bool;
 jdc_JcOpenGLObject3dProcessor: *JDesc;
 jdesc_JcOpenGLObject3dProcessor :: () -> *JDesc {
     if jdc_JcOpenGLObject3dProcessor return jdc_JcOpenGLObject3dProcessor;
@@ -41,9 +42,22 @@ jdisp_JcOpenGLObject3dProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOpenGLObject3dProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcOpenGLObject3dProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLObject3dProcessor {
+        jr_init_failed(jdesc_JcOpenGLObject3dProcessor());
+        return JNULL;
+    }
     if !jci_JcOpenGLObject3dProcessor {
         jci_JcOpenGLObject3dProcessor = true;
+        jcb_JcOpenGLObject3dProcessor();
+        if jxp {
+            jcf_JcOpenGLObject3dProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

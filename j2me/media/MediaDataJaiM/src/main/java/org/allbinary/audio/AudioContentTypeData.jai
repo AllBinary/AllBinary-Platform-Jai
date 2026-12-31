@@ -8,6 +8,7 @@ jsv_JcAudioContentTypeData: [1] JV;
 jsd_JcAudioContentTypeData :: () {
 }
 jci_JcAudioContentTypeData: bool;
+jcf_JcAudioContentTypeData: bool;
 jdc_JcAudioContentTypeData: *JDesc;
 jdesc_JcAudioContentTypeData :: () -> *JDesc {
     if jdc_JcAudioContentTypeData return jdc_JcAudioContentTypeData;
@@ -35,9 +36,22 @@ jdisp_JcAudioContentTypeData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAudioContentTypeData :: () -> JV {
+    return JNULL;
+}
 s_JcAudioContentTypeData_m_jclinit_0 :: () -> JV {
+    if jcf_JcAudioContentTypeData {
+        jr_init_failed(jdesc_JcAudioContentTypeData());
+        return JNULL;
+    }
     if !jci_JcAudioContentTypeData {
         jci_JcAudioContentTypeData = true;
+        jcb_JcAudioContentTypeData();
+        if jxp {
+            jcf_JcAudioContentTypeData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

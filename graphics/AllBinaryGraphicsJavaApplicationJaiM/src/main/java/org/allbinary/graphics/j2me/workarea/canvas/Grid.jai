@@ -18,6 +18,7 @@ jsv_JcGrid: [1] JV;
 jsd_JcGrid :: () {
 }
 jci_JcGrid: bool;
+jcf_JcGrid: bool;
 jdc_JcGrid: *JDesc;
 jdesc_JcGrid :: () -> *JDesc {
     if jdc_JcGrid return jdc_JcGrid;
@@ -64,9 +65,22 @@ jdisp_JcGrid :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGrid :: () -> JV {
+    return JNULL;
+}
 s_JcGrid_m_jclinit_0 :: () -> JV {
+    if jcf_JcGrid {
+        jr_init_failed(jdesc_JcGrid());
+        return JNULL;
+    }
     if !jci_JcGrid {
         jci_JcGrid = true;
+        jcb_JcGrid();
+        if jxp {
+            jcf_JcGrid = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

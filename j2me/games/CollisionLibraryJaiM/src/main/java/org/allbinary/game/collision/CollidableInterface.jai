@@ -9,6 +9,7 @@ jsv_JcCollidableInterface: [1] JV;
 jsd_JcCollidableInterface :: () {
 }
 jci_JcCollidableInterface: bool;
+jcf_JcCollidableInterface: bool;
 jdc_JcCollidableInterface: *JDesc;
 jdesc_JcCollidableInterface :: () -> *JDesc {
     if jdc_JcCollidableInterface return jdc_JcCollidableInterface;
@@ -40,9 +41,22 @@ jdisp_JcCollidableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCollidableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCollidableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableInterface {
+        jr_init_failed(jdesc_JcCollidableInterface());
+        return JNULL;
+    }
     if !jci_JcCollidableInterface {
         jci_JcCollidableInterface = true;
+        jcb_JcCollidableInterface();
+        if jxp {
+            jcf_JcCollidableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsv_JcTable: [1] JV;
 jsd_JcTable :: () {
 }
 jci_JcTable: bool;
+jcf_JcTable: bool;
 jdc_JcTable: *JDesc;
 jdesc_JcTable :: () -> *JDesc {
     if jdc_JcTable return jdc_JcTable;
@@ -57,9 +58,22 @@ jdisp_JcTable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTable :: () -> JV {
+    return JNULL;
+}
 s_JcTable_m_jclinit_0 :: () -> JV {
+    if jcf_JcTable {
+        jr_init_failed(jdesc_JcTable());
+        return JNULL;
+    }
     if !jci_JcTable {
         jci_JcTable = true;
+        jcb_JcTable();
+        if jxp {
+            jcf_JcTable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

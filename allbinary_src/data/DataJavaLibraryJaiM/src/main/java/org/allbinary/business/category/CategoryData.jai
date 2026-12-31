@@ -18,6 +18,7 @@ jsd_JcCategoryData :: () {
     jsv_JcCategoryData[0] = JNULL;
 }
 jci_JcCategoryData: bool;
+jcf_JcCategoryData: bool;
 jdc_JcCategoryData: *JDesc;
 jdesc_JcCategoryData :: () -> *JDesc {
     if jdc_JcCategoryData return jdc_JcCategoryData;
@@ -55,13 +56,26 @@ jdisp_JcCategoryData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCategoryData_m_jclinit_0 :: () -> JV {
+jcb_JcCategoryData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCategoryData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCategoryData[X_JcCategoryData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCategoryData_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryData {
+        jr_init_failed(jdesc_JcCategoryData());
+        return JNULL;
+    }
     if !jci_JcCategoryData {
         jci_JcCategoryData = true;
-        jt1 = s_JcCategoryData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCategoryData[X_JcCategoryData_f_instance] = jt1;
+        jcb_JcCategoryData();
+        if jxp {
+            jcf_JcCategoryData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

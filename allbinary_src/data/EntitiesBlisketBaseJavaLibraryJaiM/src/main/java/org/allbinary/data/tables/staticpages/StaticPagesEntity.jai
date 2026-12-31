@@ -16,6 +16,7 @@ jsv_JcStaticPagesEntity: [1] JV;
 jsd_JcStaticPagesEntity :: () {
 }
 jci_JcStaticPagesEntity: bool;
+jcf_JcStaticPagesEntity: bool;
 jdc_JcStaticPagesEntity: *JDesc;
 jdesc_JcStaticPagesEntity :: () -> *JDesc {
     if jdc_JcStaticPagesEntity return jdc_JcStaticPagesEntity;
@@ -61,12 +62,25 @@ jdisp_JcStaticPagesEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStaticPagesEntity_m_jclinit_0 :: () -> JV {
+jcb_JcStaticPagesEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStaticPagesEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcStaticPagesEntity {
+        jr_init_failed(jdesc_JcStaticPagesEntity());
+        return JNULL;
+    }
     if !jci_JcStaticPagesEntity {
         jci_JcStaticPagesEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStaticPagesEntity();
+        if jxp {
+            jcf_JcStaticPagesEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

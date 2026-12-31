@@ -21,6 +21,7 @@ jsv_JcAdvertisementArea: [1] JV;
 jsd_JcAdvertisementArea :: () {
 }
 jci_JcAdvertisementArea: bool;
+jcf_JcAdvertisementArea: bool;
 jdc_JcAdvertisementArea: *JDesc;
 jdesc_JcAdvertisementArea :: () -> *JDesc {
     if jdc_JcAdvertisementArea return jdc_JcAdvertisementArea;
@@ -71,9 +72,22 @@ jdisp_JcAdvertisementArea :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvertisementArea :: () -> JV {
+    return JNULL;
+}
 s_JcAdvertisementArea_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementArea {
+        jr_init_failed(jdesc_JcAdvertisementArea());
+        return JNULL;
+    }
     if !jci_JcAdvertisementArea {
         jci_JcAdvertisementArea = true;
+        jcb_JcAdvertisementArea();
+        if jxp {
+            jcf_JcAdvertisementArea = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

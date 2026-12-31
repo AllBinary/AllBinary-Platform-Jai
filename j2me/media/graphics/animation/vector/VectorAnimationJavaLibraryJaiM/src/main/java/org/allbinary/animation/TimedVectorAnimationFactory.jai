@@ -7,6 +7,7 @@ jsv_JcTimedVectorAnimationFactory: [1] JV;
 jsd_JcTimedVectorAnimationFactory :: () {
 }
 jci_JcTimedVectorAnimationFactory: bool;
+jcf_JcTimedVectorAnimationFactory: bool;
 jdc_JcTimedVectorAnimationFactory: *JDesc;
 jdesc_JcTimedVectorAnimationFactory :: () -> *JDesc {
     if jdc_JcTimedVectorAnimationFactory return jdc_JcTimedVectorAnimationFactory;
@@ -37,9 +38,22 @@ jdisp_JcTimedVectorAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTimedVectorAnimationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcTimedVectorAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimedVectorAnimationFactory {
+        jr_init_failed(jdesc_JcTimedVectorAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcTimedVectorAnimationFactory {
         jci_JcTimedVectorAnimationFactory = true;
+        jcb_JcTimedVectorAnimationFactory();
+        if jxp {
+            jcf_JcTimedVectorAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

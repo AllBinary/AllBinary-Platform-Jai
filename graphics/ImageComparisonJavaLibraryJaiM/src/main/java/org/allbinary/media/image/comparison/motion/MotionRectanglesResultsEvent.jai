@@ -11,6 +11,7 @@ jsv_JcMotionRectanglesResultsEvent: [1] JV;
 jsd_JcMotionRectanglesResultsEvent :: () {
 }
 jci_JcMotionRectanglesResultsEvent: bool;
+jcf_JcMotionRectanglesResultsEvent: bool;
 jdc_JcMotionRectanglesResultsEvent: *JDesc;
 jdesc_JcMotionRectanglesResultsEvent :: () -> *JDesc {
     if jdc_JcMotionRectanglesResultsEvent return jdc_JcMotionRectanglesResultsEvent;
@@ -43,12 +44,25 @@ jdisp_JcMotionRectanglesResultsEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMotionRectanglesResultsEvent_m_jclinit_0 :: () -> JV {
+jcb_JcMotionRectanglesResultsEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMotionRectanglesResultsEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionRectanglesResultsEvent {
+        jr_init_failed(jdesc_JcMotionRectanglesResultsEvent());
+        return JNULL;
+    }
     if !jci_JcMotionRectanglesResultsEvent {
         jci_JcMotionRectanglesResultsEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMotionRectanglesResultsEvent();
+        if jxp {
+            jcf_JcMotionRectanglesResultsEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

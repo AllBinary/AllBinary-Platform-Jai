@@ -7,6 +7,7 @@ jsv_JcAdvertisementTag: [1] JV;
 jsd_JcAdvertisementTag :: () {
 }
 jci_JcAdvertisementTag: bool;
+jcf_JcAdvertisementTag: bool;
 jdc_JcAdvertisementTag: *JDesc;
 jdesc_JcAdvertisementTag :: () -> *JDesc {
     if jdc_JcAdvertisementTag return jdc_JcAdvertisementTag;
@@ -36,12 +37,25 @@ jdisp_JcAdvertisementTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdvertisementTag_m_jclinit_0 :: () -> JV {
+jcb_JcAdvertisementTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdvertisementTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementTag {
+        jr_init_failed(jdesc_JcAdvertisementTag());
+        return JNULL;
+    }
     if !jci_JcAdvertisementTag {
         jci_JcAdvertisementTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdvertisementTag();
+        if jxp {
+            jcf_JcAdvertisementTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

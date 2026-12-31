@@ -16,6 +16,7 @@ jsd_JcGraphicsStrings :: () {
     jsv_JcGraphicsStrings[0] = JNULL;
 }
 jci_JcGraphicsStrings: bool;
+jcf_JcGraphicsStrings: bool;
 jdc_JcGraphicsStrings: *JDesc;
 jdesc_JcGraphicsStrings :: () -> *JDesc {
     if jdc_JcGraphicsStrings return jdc_JcGraphicsStrings;
@@ -51,13 +52,26 @@ jdisp_JcGraphicsStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGraphicsStrings_m_jclinit_0 :: () -> JV {
+jcb_JcGraphicsStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGraphicsStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGraphicsStrings[X_JcGraphicsStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGraphicsStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcGraphicsStrings {
+        jr_init_failed(jdesc_JcGraphicsStrings());
+        return JNULL;
+    }
     if !jci_JcGraphicsStrings {
         jci_JcGraphicsStrings = true;
-        jt1 = s_JcGraphicsStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGraphicsStrings[X_JcGraphicsStrings_f_instance] = jt1;
+        jcb_JcGraphicsStrings();
+        if jxp {
+            jcf_JcGraphicsStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

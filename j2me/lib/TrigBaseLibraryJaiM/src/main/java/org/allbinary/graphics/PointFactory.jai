@@ -12,6 +12,7 @@ jsd_JcPointFactory :: () {
     jsv_JcPointFactory[0] = JNULL;
 }
 jci_JcPointFactory: bool;
+jcf_JcPointFactory: bool;
 jdc_JcPointFactory: *JDesc;
 jdesc_JcPointFactory :: () -> *JDesc {
     if jdc_JcPointFactory return jdc_JcPointFactory;
@@ -46,13 +47,26 @@ jdisp_JcPointFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPointFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPointFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPointFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPointFactory[X_JcPointFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPointFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPointFactory {
+        jr_init_failed(jdesc_JcPointFactory());
+        return JNULL;
+    }
     if !jci_JcPointFactory {
         jci_JcPointFactory = true;
-        jt1 = s_JcPointFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPointFactory[X_JcPointFactory_f_instance] = jt1;
+        jcb_JcPointFactory();
+        if jxp {
+            jcf_JcPointFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

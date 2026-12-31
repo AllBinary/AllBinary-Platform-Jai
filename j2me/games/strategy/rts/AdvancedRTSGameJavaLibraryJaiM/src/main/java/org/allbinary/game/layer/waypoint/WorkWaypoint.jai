@@ -10,6 +10,7 @@ jsd_JcWorkWaypoint :: () {
     jsv_JcWorkWaypoint[0] = JNULL;
 }
 jci_JcWorkWaypoint: bool;
+jcf_JcWorkWaypoint: bool;
 jdc_JcWorkWaypoint: *JDesc;
 jdesc_JcWorkWaypoint :: () -> *JDesc {
     if jdc_JcWorkWaypoint return jdc_JcWorkWaypoint;
@@ -38,17 +39,30 @@ jdisp_JcWorkWaypoint :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkWaypoint_m_jclinit_0 :: () -> JV {
+jcb_JcWorkWaypoint :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcWaypoint_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(25)]);
+    if jxp return JNULL;
+    jsv_JcWorkWaypoint[X_JcWorkWaypoint_f_ID] = jt2;
+    return JNULL;
+}
+s_JcWorkWaypoint_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkWaypoint {
+        jr_init_failed(jdesc_JcWorkWaypoint());
+        return JNULL;
+    }
     if !jci_JcWorkWaypoint {
         jci_JcWorkWaypoint = true;
-        jt1 = s_JcWaypoint_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(25)]);
-        if jxp return JNULL;
-        jsv_JcWorkWaypoint[X_JcWorkWaypoint_f_ID] = jt2;
+        jcb_JcWorkWaypoint();
+        if jxp {
+            jcf_JcWorkWaypoint = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

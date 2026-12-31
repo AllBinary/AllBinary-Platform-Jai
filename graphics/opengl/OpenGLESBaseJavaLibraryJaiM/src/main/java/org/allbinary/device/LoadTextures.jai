@@ -7,6 +7,7 @@ jsv_JcLoadTextures: [1] JV;
 jsd_JcLoadTextures :: () {
 }
 jci_JcLoadTextures: bool;
+jcf_JcLoadTextures: bool;
 jdc_JcLoadTextures: *JDesc;
 jdesc_JcLoadTextures :: () -> *JDesc {
     if jdc_JcLoadTextures return jdc_JcLoadTextures;
@@ -36,9 +37,22 @@ jdisp_JcLoadTextures :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLoadTextures :: () -> JV {
+    return JNULL;
+}
 s_JcLoadTextures_m_jclinit_0 :: () -> JV {
+    if jcf_JcLoadTextures {
+        jr_init_failed(jdesc_JcLoadTextures());
+        return JNULL;
+    }
     if !jci_JcLoadTextures {
         jci_JcLoadTextures = true;
+        jcb_JcLoadTextures();
+        if jxp {
+            jcf_JcLoadTextures = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

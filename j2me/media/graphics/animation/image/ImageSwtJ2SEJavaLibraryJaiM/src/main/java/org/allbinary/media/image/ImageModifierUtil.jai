@@ -19,6 +19,7 @@ jsd_JcImageModifierUtil :: () {
     jsv_JcImageModifierUtil[0] = JNULL;
 }
 jci_JcImageModifierUtil: bool;
+jcf_JcImageModifierUtil: bool;
 jdc_JcImageModifierUtil: *JDesc;
 jdesc_JcImageModifierUtil :: () -> *JDesc {
     if jdc_JcImageModifierUtil return jdc_JcImageModifierUtil;
@@ -65,13 +66,26 @@ jdisp_JcImageModifierUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageModifierUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImageModifierUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageModifierUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageModifierUtil[X_JcImageModifierUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImageModifierUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageModifierUtil {
+        jr_init_failed(jdesc_JcImageModifierUtil());
+        return JNULL;
+    }
     if !jci_JcImageModifierUtil {
         jci_JcImageModifierUtil = true;
-        jt1 = s_JcImageModifierUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageModifierUtil[X_JcImageModifierUtil_f_instance] = jt1;
+        jcb_JcImageModifierUtil();
+        if jxp {
+            jcf_JcImageModifierUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -125,9 +139,10 @@ i_JcImageModifierUtil_m_jm__setColor_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4
     v_l__r: JV;
     v_l__g: JV;
     v_l__b: JV;
+    v_l__imageData: JV;
     v_l__width: JV;
     v_l__height: JV;
-    v_l__imageData: JV;
+    v_l__bytesPerPixel: JV;
     v_l__rx: JV;
     v_l__gx: JV;
     v_l__bx: JV;
@@ -159,18 +174,26 @@ i_JcImageModifierUtil_m_jm__setColor_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4
     jt1 = jr_getf(v_l__basicColor, Q_f__blue);
     if jxp return JNULL;
     v_l__b = jt1;
-    jt1 = jr_send(v_l__image, Z_jm__getWidth_0, JV.[]);
-    if jxp return JNULL;
-    v_l__width = jt1;
-    jt1 = jr_send(v_l__image, Z_jm__getHeight_0, JV.[]);
-    if jxp return JNULL;
-    v_l__height = jt1;
     jt1 = jr_send(v_l__newBufferedImage, Z_jm__getImageData_0, JV.[]);
     if jxp return JNULL;
     v_l__imageData = jt1;
     jt1 = jr_getf(v_l__imageData, Q_f__depth);
     if jxp return JNULL;
     if jr_jeq(jt1, jI(24)) {
+        jt1 = jr_getf(v_l__imageData, Q_f__width);
+        if jxp return JNULL;
+        v_l__width = jt1;
+        jt1 = jr_getf(v_l__imageData, Q_f__height);
+        if jxp return JNULL;
+        v_l__height = jt1;
+        jt1 = jr_getf(v_l__imageData, Q_f__depth);
+        if jxp return JNULL;
+        jss_JcByte();
+        if jxp return JNULL;
+        jt2 = jsv_JcByte[X_JcByte_f_SIZE];
+        jt3 = jr_op_div_i(jt1, jt2);
+        if jxp return JNULL;
+        v_l__bytesPerPixel = jt3;
         v_l__rx = jI(0);
         v_l__gx = jI(0);
         v_l__bx = jI(0);
@@ -191,7 +214,7 @@ i_JcImageModifierUtil_m_jm__setColor_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4
                 if jxp return JNULL;
                 jt2 = jr_op_mul_i(v_l__index2, jt1);
                 if jxp return JNULL;
-                jt3 = jr_op_mul_i(v_l__index, jI(4));
+                jt3 = jr_op_mul_i(v_l__index, v_l__bytesPerPixel);
                 if jxp return JNULL;
                 jt4 = jr_op_add_i(jt2, jt3);
                 if jxp return JNULL;

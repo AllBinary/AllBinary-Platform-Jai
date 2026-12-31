@@ -58,6 +58,7 @@ jsv_JcImageUnifierJPanel: [1] JV;
 jsd_JcImageUnifierJPanel :: () {
 }
 jci_JcImageUnifierJPanel: bool;
+jcf_JcImageUnifierJPanel: bool;
 jdc_JcImageUnifierJPanel: *JDesc;
 jdesc_JcImageUnifierJPanel :: () -> *JDesc {
     if jdc_JcImageUnifierJPanel return jdc_JcImageUnifierJPanel;
@@ -156,12 +157,25 @@ jdisp_JcImageUnifierJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageUnifierJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcImageUnifierJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageUnifierJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageUnifierJPanel {
+        jr_init_failed(jdesc_JcImageUnifierJPanel());
+        return JNULL;
+    }
     if !jci_JcImageUnifierJPanel {
         jci_JcImageUnifierJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageUnifierJPanel();
+        if jxp {
+            jcf_JcImageUnifierJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

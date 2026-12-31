@@ -12,6 +12,7 @@ jsv_JcNewUserView: [1] JV;
 jsd_JcNewUserView :: () {
 }
 jci_JcNewUserView: bool;
+jcf_JcNewUserView: bool;
 jdc_JcNewUserView: *JDesc;
 jdesc_JcNewUserView :: () -> *JDesc {
     if jdc_JcNewUserView return jdc_JcNewUserView;
@@ -48,12 +49,25 @@ jdisp_JcNewUserView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNewUserView_m_jclinit_0 :: () -> JV {
+jcb_JcNewUserView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUserView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNewUserView_m_jclinit_0 :: () -> JV {
+    if jcf_JcNewUserView {
+        jr_init_failed(jdesc_JcNewUserView());
+        return JNULL;
+    }
     if !jci_JcNewUserView {
         jci_JcNewUserView = true;
-        jt1 = s_JcUserView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNewUserView();
+        if jxp {
+            jcf_JcNewUserView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

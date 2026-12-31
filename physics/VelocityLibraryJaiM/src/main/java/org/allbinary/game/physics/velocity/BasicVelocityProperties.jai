@@ -27,6 +27,7 @@ jsv_JcBasicVelocityProperties: [1] JV;
 jsd_JcBasicVelocityProperties :: () {
 }
 jci_JcBasicVelocityProperties: bool;
+jcf_JcBasicVelocityProperties: bool;
 jdc_JcBasicVelocityProperties: *JDesc;
 jdesc_JcBasicVelocityProperties :: () -> *JDesc {
     if jdc_JcBasicVelocityProperties return jdc_JcBasicVelocityProperties;
@@ -91,9 +92,22 @@ jdisp_JcBasicVelocityProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicVelocityProperties :: () -> JV {
+    return JNULL;
+}
 s_JcBasicVelocityProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicVelocityProperties {
+        jr_init_failed(jdesc_JcBasicVelocityProperties());
+        return JNULL;
+    }
     if !jci_JcBasicVelocityProperties {
         jci_JcBasicVelocityProperties = true;
+        jcb_JcBasicVelocityProperties();
+        if jxp {
+            jcf_JcBasicVelocityProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

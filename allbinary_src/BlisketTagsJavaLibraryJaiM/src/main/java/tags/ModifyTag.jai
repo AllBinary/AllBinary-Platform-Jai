@@ -11,6 +11,7 @@ jsv_JcModifyTag: [1] JV;
 jsd_JcModifyTag :: () {
 }
 jci_JcModifyTag: bool;
+jcf_JcModifyTag: bool;
 jdc_JcModifyTag: *JDesc;
 jdesc_JcModifyTag :: () -> *JDesc {
     if jdc_JcModifyTag return jdc_JcModifyTag;
@@ -44,12 +45,25 @@ jdisp_JcModifyTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcModifyTag_m_jclinit_0 :: () -> JV {
+jcb_JcModifyTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHelperTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcModifyTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcModifyTag {
+        jr_init_failed(jdesc_JcModifyTag());
+        return JNULL;
+    }
     if !jci_JcModifyTag {
         jci_JcModifyTag = true;
-        jt1 = s_JcHelperTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcModifyTag();
+        if jxp {
+            jcf_JcModifyTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

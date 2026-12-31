@@ -12,6 +12,7 @@ jsd_JcWaypointRunnableSelectedLogHelper :: () {
     jsv_JcWaypointRunnableSelectedLogHelper[0] = JNULL;
 }
 jci_JcWaypointRunnableSelectedLogHelper: bool;
+jcf_JcWaypointRunnableSelectedLogHelper: bool;
 jdc_JcWaypointRunnableSelectedLogHelper: *JDesc;
 jdesc_JcWaypointRunnableSelectedLogHelper :: () -> *JDesc {
     if jdc_JcWaypointRunnableSelectedLogHelper return jdc_JcWaypointRunnableSelectedLogHelper;
@@ -45,15 +46,28 @@ jdisp_JcWaypointRunnableSelectedLogHelper :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypointRunnableSelectedLogHelper_m_jclinit_0 :: () -> JV {
+jcb_JcWaypointRunnableSelectedLogHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWaypointRunnableLogHelper_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcWaypointRunnableSelectedLogHelper_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWaypointRunnableSelectedLogHelper[X_JcWaypointRunnableSelectedLogHelper_f_instanceC] = jt1;
+    return JNULL;
+}
+s_JcWaypointRunnableSelectedLogHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointRunnableSelectedLogHelper {
+        jr_init_failed(jdesc_JcWaypointRunnableSelectedLogHelper());
+        return JNULL;
+    }
     if !jci_JcWaypointRunnableSelectedLogHelper {
         jci_JcWaypointRunnableSelectedLogHelper = true;
-        jt1 = s_JcWaypointRunnableLogHelper_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcWaypointRunnableSelectedLogHelper_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWaypointRunnableSelectedLogHelper[X_JcWaypointRunnableSelectedLogHelper_f_instanceC] = jt1;
+        jcb_JcWaypointRunnableSelectedLogHelper();
+        if jxp {
+            jcf_JcWaypointRunnableSelectedLogHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

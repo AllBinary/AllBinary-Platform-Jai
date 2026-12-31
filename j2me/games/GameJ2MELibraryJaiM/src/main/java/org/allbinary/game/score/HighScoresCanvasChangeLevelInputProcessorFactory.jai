@@ -7,6 +7,7 @@ jsv_JcHighScoresCanvasChangeLevelInputProcessorFactory: [1] JV;
 jsd_JcHighScoresCanvasChangeLevelInputProcessorFactory :: () {
 }
 jci_JcHighScoresCanvasChangeLevelInputProcessorFactory: bool;
+jcf_JcHighScoresCanvasChangeLevelInputProcessorFactory: bool;
 jdc_JcHighScoresCanvasChangeLevelInputProcessorFactory: *JDesc;
 jdesc_JcHighScoresCanvasChangeLevelInputProcessorFactory :: () -> *JDesc {
     if jdc_JcHighScoresCanvasChangeLevelInputProcessorFactory return jdc_JcHighScoresCanvasChangeLevelInputProcessorFactory;
@@ -37,9 +38,22 @@ jdisp_JcHighScoresCanvasChangeLevelInputProcessorFactory :: (s: s32, jthis: JV, 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHighScoresCanvasChangeLevelInputProcessorFactory :: () -> JV {
+    return JNULL;
+}
 s_JcHighScoresCanvasChangeLevelInputProcessorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoresCanvasChangeLevelInputProcessorFactory {
+        jr_init_failed(jdesc_JcHighScoresCanvasChangeLevelInputProcessorFactory());
+        return JNULL;
+    }
     if !jci_JcHighScoresCanvasChangeLevelInputProcessorFactory {
         jci_JcHighScoresCanvasChangeLevelInputProcessorFactory = true;
+        jcb_JcHighScoresCanvasChangeLevelInputProcessorFactory();
+        if jxp {
+            jcf_JcHighScoresCanvasChangeLevelInputProcessorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

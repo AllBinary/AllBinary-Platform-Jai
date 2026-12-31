@@ -11,6 +11,7 @@ jsd_JcPartnerIdentifierFileUtil :: () {
     jsv_JcPartnerIdentifierFileUtil[0] = JNULL;
 }
 jci_JcPartnerIdentifierFileUtil: bool;
+jcf_JcPartnerIdentifierFileUtil: bool;
 jdc_JcPartnerIdentifierFileUtil: *JDesc;
 jdesc_JcPartnerIdentifierFileUtil :: () -> *JDesc {
     if jdc_JcPartnerIdentifierFileUtil return jdc_JcPartnerIdentifierFileUtil;
@@ -42,13 +43,26 @@ jdisp_JcPartnerIdentifierFileUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPartnerIdentifierFileUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPartnerIdentifierFileUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPartnerIdentifierFileUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPartnerIdentifierFileUtil[X_JcPartnerIdentifierFileUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPartnerIdentifierFileUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPartnerIdentifierFileUtil {
+        jr_init_failed(jdesc_JcPartnerIdentifierFileUtil());
+        return JNULL;
+    }
     if !jci_JcPartnerIdentifierFileUtil {
         jci_JcPartnerIdentifierFileUtil = true;
-        jt1 = s_JcPartnerIdentifierFileUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPartnerIdentifierFileUtil[X_JcPartnerIdentifierFileUtil_f_instance] = jt1;
+        jcb_JcPartnerIdentifierFileUtil();
+        if jxp {
+            jcf_JcPartnerIdentifierFileUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -5,6 +5,7 @@ jsv_JcUsbInterface: [1] JV;
 jsd_JcUsbInterface :: () {
 }
 jci_JcUsbInterface: bool;
+jcf_JcUsbInterface: bool;
 jdc_JcUsbInterface: *JDesc;
 jdesc_JcUsbInterface :: () -> *JDesc {
     if jdc_JcUsbInterface return jdc_JcUsbInterface;
@@ -23,9 +24,22 @@ jhas_JcUsbInterface :: (s: s32) -> bool {
 jdisp_JcUsbInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcUsbInterface :: () -> JV {
+    return JNULL;
+}
 s_JcUsbInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcUsbInterface {
+        jr_init_failed(jdesc_JcUsbInterface());
+        return JNULL;
+    }
     if !jci_JcUsbInterface {
         jci_JcUsbInterface = true;
+        jcb_JcUsbInterface();
+        if jxp {
+            jcf_JcUsbInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcOverScanColorFillPaintable: [1] JV;
 jsd_JcOverScanColorFillPaintable :: () {
 }
 jci_JcOverScanColorFillPaintable: bool;
+jcf_JcOverScanColorFillPaintable: bool;
 jdc_JcOverScanColorFillPaintable: *JDesc;
 jdesc_JcOverScanColorFillPaintable :: () -> *JDesc {
     if jdc_JcOverScanColorFillPaintable return jdc_JcOverScanColorFillPaintable;
@@ -33,12 +34,25 @@ jdisp_JcOverScanColorFillPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOverScanColorFillPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcOverScanColorFillPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcColorFillPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOverScanColorFillPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcOverScanColorFillPaintable {
+        jr_init_failed(jdesc_JcOverScanColorFillPaintable());
+        return JNULL;
+    }
     if !jci_JcOverScanColorFillPaintable {
         jci_JcOverScanColorFillPaintable = true;
-        jt1 = s_JcColorFillPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOverScanColorFillPaintable();
+        if jxp {
+            jcf_JcOverScanColorFillPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

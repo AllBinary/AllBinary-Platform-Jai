@@ -11,6 +11,7 @@ jsd_JcAllBinaryEventObject :: () {
     jsv_JcAllBinaryEventObject[0] = JNULL;
 }
 jci_JcAllBinaryEventObject: bool;
+jcf_JcAllBinaryEventObject: bool;
 jdc_JcAllBinaryEventObject: *JDesc;
 jdesc_JcAllBinaryEventObject :: () -> *JDesc {
     if jdc_JcAllBinaryEventObject return jdc_JcAllBinaryEventObject;
@@ -40,17 +41,30 @@ jdisp_JcAllBinaryEventObject :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryEventObject_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryEventObject :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jt3 = s_JcAllBinaryEventObject_m_jnew_1(jt2);
+    if jxp return JNULL;
+    jsv_JcAllBinaryEventObject[X_JcAllBinaryEventObject_f_NULL__EVENT] = jt3;
+    return JNULL;
+}
+s_JcAllBinaryEventObject_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryEventObject {
+        jr_init_failed(jdesc_JcAllBinaryEventObject());
+        return JNULL;
+    }
     if !jci_JcAllBinaryEventObject {
         jci_JcAllBinaryEventObject = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jt3 = s_JcAllBinaryEventObject_m_jnew_1(jt2);
-        if jxp return JNULL;
-        jsv_JcAllBinaryEventObject[X_JcAllBinaryEventObject_f_NULL__EVENT] = jt3;
+        jcb_JcAllBinaryEventObject();
+        if jxp {
+            jcf_JcAllBinaryEventObject = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsv_JcEmulatorCustomRenderer: [1] JV;
 jsd_JcEmulatorCustomRenderer :: () {
 }
 jci_JcEmulatorCustomRenderer: bool;
+jcf_JcEmulatorCustomRenderer: bool;
 jdc_JcEmulatorCustomRenderer: *JDesc;
 jdesc_JcEmulatorCustomRenderer :: () -> *JDesc {
     if jdc_JcEmulatorCustomRenderer return jdc_JcEmulatorCustomRenderer;
@@ -42,9 +43,22 @@ jdisp_JcEmulatorCustomRenderer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEmulatorCustomRenderer :: () -> JV {
+    return JNULL;
+}
 s_JcEmulatorCustomRenderer_m_jclinit_0 :: () -> JV {
+    if jcf_JcEmulatorCustomRenderer {
+        jr_init_failed(jdesc_JcEmulatorCustomRenderer());
+        return JNULL;
+    }
     if !jci_JcEmulatorCustomRenderer {
         jci_JcEmulatorCustomRenderer = true;
+        jcb_JcEmulatorCustomRenderer();
+        if jxp {
+            jcf_JcEmulatorCustomRenderer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

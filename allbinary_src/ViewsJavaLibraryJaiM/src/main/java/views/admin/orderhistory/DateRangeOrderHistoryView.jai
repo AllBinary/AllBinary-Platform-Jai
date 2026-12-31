@@ -41,6 +41,7 @@ jsv_JcDateRangeOrderHistoryView: [1] JV;
 jsd_JcDateRangeOrderHistoryView :: () {
 }
 jci_JcDateRangeOrderHistoryView: bool;
+jcf_JcDateRangeOrderHistoryView: bool;
 jdc_JcDateRangeOrderHistoryView: *JDesc;
 jdesc_JcDateRangeOrderHistoryView :: () -> *JDesc {
     if jdc_JcDateRangeOrderHistoryView return jdc_JcDateRangeOrderHistoryView;
@@ -111,12 +112,25 @@ jdisp_JcDateRangeOrderHistoryView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDateRangeOrderHistoryView_m_jclinit_0 :: () -> JV {
+jcb_JcDateRangeOrderHistoryView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDateRangeOrderHistoryView_m_jclinit_0 :: () -> JV {
+    if jcf_JcDateRangeOrderHistoryView {
+        jr_init_failed(jdesc_JcDateRangeOrderHistoryView());
+        return JNULL;
+    }
     if !jci_JcDateRangeOrderHistoryView {
         jci_JcDateRangeOrderHistoryView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDateRangeOrderHistoryView();
+        if jxp {
+            jcf_JcDateRangeOrderHistoryView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

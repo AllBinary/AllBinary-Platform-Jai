@@ -32,6 +32,7 @@ jsv_JcTitleAnimation: [1] JV;
 jsd_JcTitleAnimation :: () {
 }
 jci_JcTitleAnimation: bool;
+jcf_JcTitleAnimation: bool;
 jdc_JcTitleAnimation: *JDesc;
 jdesc_JcTitleAnimation :: () -> *JDesc {
     if jdc_JcTitleAnimation return jdc_JcTitleAnimation;
@@ -94,12 +95,25 @@ jdisp_JcTitleAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTitleAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcTitleAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSpecialAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTitleAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcTitleAnimation {
+        jr_init_failed(jdesc_JcTitleAnimation());
+        return JNULL;
+    }
     if !jci_JcTitleAnimation {
         jci_JcTitleAnimation = true;
-        jt1 = s_JcSpecialAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTitleAnimation();
+        if jxp {
+            jcf_JcTitleAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

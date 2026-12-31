@@ -64,6 +64,7 @@ jsd_JcCollidableDestroyableDamageableLayer :: () {
     jsv_JcCollidableDestroyableDamageableLayer[1] = JNULL;
 }
 jci_JcCollidableDestroyableDamageableLayer: bool;
+jcf_JcCollidableDestroyableDamageableLayer: bool;
 jdc_JcCollidableDestroyableDamageableLayer: *JDesc;
 jdesc_JcCollidableDestroyableDamageableLayer :: () -> *JDesc {
     if jdc_JcCollidableDestroyableDamageableLayer return jdc_JcCollidableDestroyableDamageableLayer;
@@ -187,18 +188,31 @@ jdisp_JcCollidableDestroyableDamageableLayer :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableDestroyableDamageableLayer_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableDestroyableDamageableLayer :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcCollidableCompositeLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcCollidableDestroyableDamageableLayer[X_JcCollidableDestroyableDamageableLayer_f_NULL__COLLIDABLE__DESTROYABLE__DAMAGE__LAYER] = jt2;
+    jsv_JcCollidableDestroyableDamageableLayer[X_JcCollidableDestroyableDamageableLayer_f_READYFOREXPLOSION] = jr_s("ReadyForExplosion: ");
+    return JNULL;
+}
+s_JcCollidableDestroyableDamageableLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableDestroyableDamageableLayer {
+        jr_init_failed(jdesc_JcCollidableDestroyableDamageableLayer());
+        return JNULL;
+    }
     if !jci_JcCollidableDestroyableDamageableLayer {
         jci_JcCollidableDestroyableDamageableLayer = true;
-        jt1 = s_JcCollidableCompositeLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcCollidableDestroyableDamageableLayer[X_JcCollidableDestroyableDamageableLayer_f_NULL__COLLIDABLE__DESTROYABLE__DAMAGE__LAYER] = jt2;
-        jsv_JcCollidableDestroyableDamageableLayer[X_JcCollidableDestroyableDamageableLayer_f_READYFOREXPLOSION] = jr_s("ReadyForExplosion: ");
+        jcb_JcCollidableDestroyableDamageableLayer();
+        if jxp {
+            jcf_JcCollidableDestroyableDamageableLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

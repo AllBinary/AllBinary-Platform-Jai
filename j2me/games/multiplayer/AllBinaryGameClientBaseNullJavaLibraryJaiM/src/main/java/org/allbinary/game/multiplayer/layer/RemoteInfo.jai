@@ -10,6 +10,7 @@ jsd_JcRemoteInfo :: () {
     jsv_JcRemoteInfo[1] = JNULL;
 }
 jci_JcRemoteInfo: bool;
+jcf_JcRemoteInfo: bool;
 jdc_JcRemoteInfo: *JDesc;
 jdesc_JcRemoteInfo :: () -> *JDesc {
     if jdc_JcRemoteInfo return jdc_JcRemoteInfo;
@@ -34,23 +35,36 @@ jdisp_JcRemoteInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRemoteInfo_m_jclinit_0 :: () -> JV {
+jcb_JcRemoteInfo :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jsv_JcRemoteInfo[X_JcRemoteInfo_f_NEW__PLAYER__ID] = jI(0);
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jt3 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt4 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt5 = jsv_JcRemoteInfo[X_JcRemoteInfo_f_NEW__PLAYER__ID];
+    jt6 = s_JcRemoteInfo_m_jnew_4(jt2, jt3, jt4, jt5);
+    if jxp return JNULL;
+    jsv_JcRemoteInfo[X_JcRemoteInfo_f_REMOTE__INFO] = jt6;
+    return JNULL;
+}
+s_JcRemoteInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcRemoteInfo {
+        jr_init_failed(jdesc_JcRemoteInfo());
+        return JNULL;
+    }
     if !jci_JcRemoteInfo {
         jci_JcRemoteInfo = true;
-        jsv_JcRemoteInfo[X_JcRemoteInfo_f_NEW__PLAYER__ID] = jI(0);
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jt3 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt4 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt5 = jsv_JcRemoteInfo[X_JcRemoteInfo_f_NEW__PLAYER__ID];
-        jt6 = s_JcRemoteInfo_m_jnew_4(jt2, jt3, jt4, jt5);
-        if jxp return JNULL;
-        jsv_JcRemoteInfo[X_JcRemoteInfo_f_REMOTE__INFO] = jt6;
+        jcb_JcRemoteInfo();
+        if jxp {
+            jcf_JcRemoteInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

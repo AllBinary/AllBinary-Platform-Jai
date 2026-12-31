@@ -9,6 +9,7 @@ jsd_JcPointsUtil :: () {
     jsv_JcPointsUtil[0] = JNULL;
 }
 jci_JcPointsUtil: bool;
+jcf_JcPointsUtil: bool;
 jdc_JcPointsUtil: *JDesc;
 jdesc_JcPointsUtil :: () -> *JDesc {
     if jdc_JcPointsUtil return jdc_JcPointsUtil;
@@ -38,13 +39,26 @@ jdisp_JcPointsUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPointsUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPointsUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPointsUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPointsUtil[X_JcPointsUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPointsUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPointsUtil {
+        jr_init_failed(jdesc_JcPointsUtil());
+        return JNULL;
+    }
     if !jci_JcPointsUtil {
         jci_JcPointsUtil = true;
-        jt1 = s_JcPointsUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPointsUtil[X_JcPointsUtil_f_instance] = jt1;
+        jcb_JcPointsUtil();
+        if jxp {
+            jcf_JcPointsUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

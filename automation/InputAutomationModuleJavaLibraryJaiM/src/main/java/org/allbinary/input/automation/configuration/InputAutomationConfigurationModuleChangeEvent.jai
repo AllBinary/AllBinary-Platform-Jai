@@ -9,6 +9,7 @@ jsv_JcInputAutomationConfigurationModuleChangeEvent: [1] JV;
 jsd_JcInputAutomationConfigurationModuleChangeEvent :: () {
 }
 jci_JcInputAutomationConfigurationModuleChangeEvent: bool;
+jcf_JcInputAutomationConfigurationModuleChangeEvent: bool;
 jdc_JcInputAutomationConfigurationModuleChangeEvent: *JDesc;
 jdesc_JcInputAutomationConfigurationModuleChangeEvent :: () -> *JDesc {
     if jdc_JcInputAutomationConfigurationModuleChangeEvent return jdc_JcInputAutomationConfigurationModuleChangeEvent;
@@ -38,9 +39,22 @@ jdisp_JcInputAutomationConfigurationModuleChangeEvent :: (s: s32, jthis: JV, a: 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputAutomationConfigurationModuleChangeEvent :: () -> JV {
+    return JNULL;
+}
 s_JcInputAutomationConfigurationModuleChangeEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationConfigurationModuleChangeEvent {
+        jr_init_failed(jdesc_JcInputAutomationConfigurationModuleChangeEvent());
+        return JNULL;
+    }
     if !jci_JcInputAutomationConfigurationModuleChangeEvent {
         jci_JcInputAutomationConfigurationModuleChangeEvent = true;
+        jcb_JcInputAutomationConfigurationModuleChangeEvent();
+        if jxp {
+            jcf_JcInputAutomationConfigurationModuleChangeEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

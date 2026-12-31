@@ -10,6 +10,7 @@ jsd_JcXmlOptionItemData :: () {
     jsv_JcXmlOptionItemData[1] = JNULL;
 }
 jci_JcXmlOptionItemData: bool;
+jcf_JcXmlOptionItemData: bool;
 jdc_JcXmlOptionItemData: *JDesc;
 jdesc_JcXmlOptionItemData :: () -> *JDesc {
     if jdc_JcXmlOptionItemData return jdc_JcXmlOptionItemData;
@@ -37,11 +38,24 @@ jdisp_JcXmlOptionItemData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcXmlOptionItemData :: () -> JV {
+    jsv_JcXmlOptionItemData[X_JcXmlOptionItemData_f_XML__FILE__STATUS] = jr_s("XMLOPTIONITEM_XML_FILE_STATUS");
+    jsv_JcXmlOptionItemData[X_JcXmlOptionItemData_f_OPTION__XML__FILE] = jr_s("XMLOPTIONITEM_OPTION_XML_FILE");
+    return JNULL;
+}
 s_JcXmlOptionItemData_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlOptionItemData {
+        jr_init_failed(jdesc_JcXmlOptionItemData());
+        return JNULL;
+    }
     if !jci_JcXmlOptionItemData {
         jci_JcXmlOptionItemData = true;
-        jsv_JcXmlOptionItemData[X_JcXmlOptionItemData_f_XML__FILE__STATUS] = jr_s("XMLOPTIONITEM_XML_FILE_STATUS");
-        jsv_JcXmlOptionItemData[X_JcXmlOptionItemData_f_OPTION__XML__FILE] = jr_s("XMLOPTIONITEM_OPTION_XML_FILE");
+        jcb_JcXmlOptionItemData();
+        if jxp {
+            jcf_JcXmlOptionItemData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

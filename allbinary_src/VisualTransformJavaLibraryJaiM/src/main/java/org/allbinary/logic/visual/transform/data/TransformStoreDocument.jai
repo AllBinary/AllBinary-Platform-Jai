@@ -8,6 +8,7 @@ jsv_JcTransformStoreDocument: [1] JV;
 jsd_JcTransformStoreDocument :: () {
 }
 jci_JcTransformStoreDocument: bool;
+jcf_JcTransformStoreDocument: bool;
 jdc_JcTransformStoreDocument: *JDesc;
 jdesc_JcTransformStoreDocument :: () -> *JDesc {
     if jdc_JcTransformStoreDocument return jdc_JcTransformStoreDocument;
@@ -35,12 +36,25 @@ jdisp_JcTransformStoreDocument :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformStoreDocument_m_jclinit_0 :: () -> JV {
+jcb_JcTransformStoreDocument :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformHttpRequestDocument_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransformStoreDocument_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformStoreDocument {
+        jr_init_failed(jdesc_JcTransformStoreDocument());
+        return JNULL;
+    }
     if !jci_JcTransformStoreDocument {
         jci_JcTransformStoreDocument = true;
-        jt1 = s_JcTransformHttpRequestDocument_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransformStoreDocument();
+        if jxp {
+            jcf_JcTransformStoreDocument = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

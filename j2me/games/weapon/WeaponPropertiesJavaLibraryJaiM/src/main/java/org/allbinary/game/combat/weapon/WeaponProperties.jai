@@ -30,6 +30,7 @@ jsd_JcWeaponProperties :: () {
     jsv_JcWeaponProperties[4] = JNULL;
 }
 jci_JcWeaponProperties: bool;
+jcf_JcWeaponProperties: bool;
 jdc_JcWeaponProperties: *JDesc;
 jdesc_JcWeaponProperties :: () -> *JDesc {
     if jdc_JcWeaponProperties return jdc_JcWeaponProperties;
@@ -77,21 +78,34 @@ jdisp_JcWeaponProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWeaponProperties_m_jclinit_0 :: () -> JV {
+jcb_JcWeaponProperties :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcSimpleWeaponProperties_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_conv(jI(0), #char "s");
+    if jxp return JNULL;
+    jt2 = s_JcWeaponProperties_m_jnew_5(jI(0), jI(0), jI(0), jI(0), jt1);
+    if jxp return JNULL;
+    jsv_JcWeaponProperties[X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES] = jt2;
+    jsv_JcWeaponProperties[X_JcWeaponProperties_f_messageSent] = jB(false);
+    jsv_JcWeaponProperties[X_JcWeaponProperties_f_DAMAGE] = jr_s("Damage: ");
+    jsv_JcWeaponProperties[X_JcWeaponProperties_f_RANGE] = jr_s("Range: ");
+    jsv_JcWeaponProperties[X_JcWeaponProperties_f_RELOAD] = jr_s("Reload: ");
+    return JNULL;
+}
+s_JcWeaponProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcWeaponProperties {
+        jr_init_failed(jdesc_JcWeaponProperties());
+        return JNULL;
+    }
     if !jci_JcWeaponProperties {
         jci_JcWeaponProperties = true;
-        jt1 = s_JcSimpleWeaponProperties_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = jr_conv(jI(0), #char "s");
-        if jxp return JNULL;
-        jt2 = s_JcWeaponProperties_m_jnew_5(jI(0), jI(0), jI(0), jI(0), jt1);
-        if jxp return JNULL;
-        jsv_JcWeaponProperties[X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES] = jt2;
-        jsv_JcWeaponProperties[X_JcWeaponProperties_f_messageSent] = jB(false);
-        jsv_JcWeaponProperties[X_JcWeaponProperties_f_DAMAGE] = jr_s("Damage: ");
-        jsv_JcWeaponProperties[X_JcWeaponProperties_f_RANGE] = jr_s("Range: ");
-        jsv_JcWeaponProperties[X_JcWeaponProperties_f_RELOAD] = jr_s("Reload: ");
+        jcb_JcWeaponProperties();
+        if jxp {
+            jcf_JcWeaponProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

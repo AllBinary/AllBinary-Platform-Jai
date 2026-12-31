@@ -13,6 +13,7 @@ jsv_JcMotionGestureToMotionGestureActionAssociation: [1] JV;
 jsd_JcMotionGestureToMotionGestureActionAssociation :: () {
 }
 jci_JcMotionGestureToMotionGestureActionAssociation: bool;
+jcf_JcMotionGestureToMotionGestureActionAssociation: bool;
 jdc_JcMotionGestureToMotionGestureActionAssociation: *JDesc;
 jdesc_JcMotionGestureToMotionGestureActionAssociation :: () -> *JDesc {
     if jdc_JcMotionGestureToMotionGestureActionAssociation return jdc_JcMotionGestureToMotionGestureActionAssociation;
@@ -49,9 +50,22 @@ jdisp_JcMotionGestureToMotionGestureActionAssociation :: (s: s32, jthis: JV, a: 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionGestureToMotionGestureActionAssociation :: () -> JV {
+    return JNULL;
+}
 s_JcMotionGestureToMotionGestureActionAssociation_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionGestureToMotionGestureActionAssociation {
+        jr_init_failed(jdesc_JcMotionGestureToMotionGestureActionAssociation());
+        return JNULL;
+    }
     if !jci_JcMotionGestureToMotionGestureActionAssociation {
         jci_JcMotionGestureToMotionGestureActionAssociation = true;
+        jcb_JcMotionGestureToMotionGestureActionAssociation();
+        if jxp {
+            jcf_JcMotionGestureToMotionGestureActionAssociation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

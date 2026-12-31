@@ -42,6 +42,7 @@ jsd_JcStoreFrontData :: () {
     jsv_JcStoreFrontData[0] = JNULL;
 }
 jci_JcStoreFrontData: bool;
+jcf_JcStoreFrontData: bool;
 jdc_JcStoreFrontData: *JDesc;
 jdesc_JcStoreFrontData :: () -> *JDesc {
     if jdc_JcStoreFrontData return jdc_JcStoreFrontData;
@@ -103,13 +104,26 @@ jdisp_JcStoreFrontData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontData_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreFrontData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStoreFrontData[X_JcStoreFrontData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStoreFrontData_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontData {
+        jr_init_failed(jdesc_JcStoreFrontData());
+        return JNULL;
+    }
     if !jci_JcStoreFrontData {
         jci_JcStoreFrontData = true;
-        jt1 = s_JcStoreFrontData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStoreFrontData[X_JcStoreFrontData_f_instance] = jt1;
+        jcb_JcStoreFrontData();
+        if jxp {
+            jcf_JcStoreFrontData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

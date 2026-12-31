@@ -12,6 +12,7 @@ jsv_JcCreateGameRunnable: [1] JV;
 jsd_JcCreateGameRunnable :: () {
 }
 jci_JcCreateGameRunnable: bool;
+jcf_JcCreateGameRunnable: bool;
 jdc_JcCreateGameRunnable: *JDesc;
 jdesc_JcCreateGameRunnable :: () -> *JDesc {
     if jdc_JcCreateGameRunnable return jdc_JcCreateGameRunnable;
@@ -44,9 +45,22 @@ jdisp_JcCreateGameRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCreateGameRunnable :: () -> JV {
+    return JNULL;
+}
 s_JcCreateGameRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcCreateGameRunnable {
+        jr_init_failed(jdesc_JcCreateGameRunnable());
+        return JNULL;
+    }
     if !jci_JcCreateGameRunnable {
         jci_JcCreateGameRunnable = true;
+        jcb_JcCreateGameRunnable();
+        if jxp {
+            jcf_JcCreateGameRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

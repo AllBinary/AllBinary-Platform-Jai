@@ -13,6 +13,7 @@ jsv_JcSoftwareInformation: [1] JV;
 jsd_JcSoftwareInformation :: () {
 }
 jci_JcSoftwareInformation: bool;
+jcf_JcSoftwareInformation: bool;
 jdc_JcSoftwareInformation: *JDesc;
 jdesc_JcSoftwareInformation :: () -> *JDesc {
     if jdc_JcSoftwareInformation return jdc_JcSoftwareInformation;
@@ -48,9 +49,22 @@ jdisp_JcSoftwareInformation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSoftwareInformation :: () -> JV {
+    return JNULL;
+}
 s_JcSoftwareInformation_m_jclinit_0 :: () -> JV {
+    if jcf_JcSoftwareInformation {
+        jr_init_failed(jdesc_JcSoftwareInformation());
+        return JNULL;
+    }
     if !jci_JcSoftwareInformation {
         jci_JcSoftwareInformation = true;
+        jcb_JcSoftwareInformation();
+        if jxp {
+            jcf_JcSoftwareInformation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

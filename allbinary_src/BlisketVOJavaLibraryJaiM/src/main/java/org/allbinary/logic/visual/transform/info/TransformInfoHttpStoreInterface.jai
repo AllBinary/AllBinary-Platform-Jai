@@ -7,6 +7,7 @@ jsv_JcTransformInfoHttpStoreInterface: [1] JV;
 jsd_JcTransformInfoHttpStoreInterface :: () {
 }
 jci_JcTransformInfoHttpStoreInterface: bool;
+jcf_JcTransformInfoHttpStoreInterface: bool;
 jdc_JcTransformInfoHttpStoreInterface: *JDesc;
 jdesc_JcTransformInfoHttpStoreInterface :: () -> *JDesc {
     if jdc_JcTransformInfoHttpStoreInterface return jdc_JcTransformInfoHttpStoreInterface;
@@ -34,9 +35,22 @@ jdisp_JcTransformInfoHttpStoreInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformInfoHttpStoreInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTransformInfoHttpStoreInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoHttpStoreInterface {
+        jr_init_failed(jdesc_JcTransformInfoHttpStoreInterface());
+        return JNULL;
+    }
     if !jci_JcTransformInfoHttpStoreInterface {
         jci_JcTransformInfoHttpStoreInterface = true;
+        jcb_JcTransformInfoHttpStoreInterface();
+        if jxp {
+            jcf_JcTransformInfoHttpStoreInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

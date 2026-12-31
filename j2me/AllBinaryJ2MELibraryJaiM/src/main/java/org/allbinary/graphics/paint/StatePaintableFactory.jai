@@ -8,6 +8,7 @@ jsd_JcStatePaintableFactory :: () {
     jsv_JcStatePaintableFactory[0] = JNULL;
 }
 jci_JcStatePaintableFactory: bool;
+jcf_JcStatePaintableFactory: bool;
 jdc_JcStatePaintableFactory: *JDesc;
 jdesc_JcStatePaintableFactory :: () -> *JDesc {
     if jdc_JcStatePaintableFactory return jdc_JcStatePaintableFactory;
@@ -35,13 +36,26 @@ jdisp_JcStatePaintableFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStatePaintableFactory_m_jclinit_0 :: () -> JV {
+jcb_JcStatePaintableFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStatePaintable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStatePaintableFactory[X_JcStatePaintableFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStatePaintableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStatePaintableFactory {
+        jr_init_failed(jdesc_JcStatePaintableFactory());
+        return JNULL;
+    }
     if !jci_JcStatePaintableFactory {
         jci_JcStatePaintableFactory = true;
-        jt1 = s_JcStatePaintable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStatePaintableFactory[X_JcStatePaintableFactory_f_instance] = jt1;
+        jcb_JcStatePaintableFactory();
+        if jxp {
+            jcf_JcStatePaintableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

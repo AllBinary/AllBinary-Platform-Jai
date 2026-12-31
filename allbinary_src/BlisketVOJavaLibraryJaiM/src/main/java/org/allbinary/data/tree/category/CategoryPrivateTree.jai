@@ -4,18 +4,21 @@
 //@sel Z_jinit__JcCategoryPrivateTree_1
 //@sel Z_jm__save_1
 //@sel Z_jm__delete_1
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__categoryFactoryInterface
 jsv_JcCategoryPrivateTree: [1] JV;
 jsd_JcCategoryPrivateTree :: () {
 }
 jci_JcCategoryPrivateTree: bool;
+jcf_JcCategoryPrivateTree: bool;
 jdc_JcCategoryPrivateTree: *JDesc;
 jdesc_JcCategoryPrivateTree :: () -> *JDesc {
     if jdc_JcCategoryPrivateTree return jdc_JcCategoryPrivateTree;
     d := jr_desc_new("JcCategoryPrivateTree", "org.allbinary.data.tree.category", "class", jhas_JcCategoryPrivateTree, jdisp_JcCategoryPrivateTree, jr_no_new_instance);
     jdc_JcCategoryPrivateTree = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__categoryFactoryInterface, JNULL);
     jr_link(d);
@@ -40,9 +43,22 @@ jdisp_JcCategoryPrivateTree :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryPrivateTree :: () -> JV {
+    return JNULL;
+}
 s_JcCategoryPrivateTree_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryPrivateTree {
+        jr_init_failed(jdesc_JcCategoryPrivateTree());
+        return JNULL;
+    }
     if !jci_JcCategoryPrivateTree {
         jci_JcCategoryPrivateTree = true;
+        jcb_JcCategoryPrivateTree();
+        if jxp {
+            jcf_JcCategoryPrivateTree = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -63,6 +79,10 @@ i_JcCategoryPrivateTree_m_jinit__JcCategoryPrivateTree_1 :: (jthis: JV, a1: JV) 
     v_l__commonStrings: JV;
     jt1, jt2, jt3, jt4: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -97,6 +117,8 @@ i_JcCategoryPrivateTree_m_jm__save_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV;
     v_l__cryptFileWriter: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jss_JcLogConfigTypes();
     if jxp return JNULL;
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
@@ -161,6 +183,8 @@ i_JcCategoryPrivateTree_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__categoryInterface: JV = a1;
     v_l__categoryFile: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(v_l__categoryInterface, Z_jm__isLeaf_0, JV.[]);
     if jxp return JNULL;
     if jr_tb(jt1) {

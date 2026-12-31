@@ -9,6 +9,7 @@ jsd_JcRTSGameLayerPositionFinder :: () {
     jsv_JcRTSGameLayerPositionFinder[0] = JNULL;
 }
 jci_JcRTSGameLayerPositionFinder: bool;
+jcf_JcRTSGameLayerPositionFinder: bool;
 jdc_JcRTSGameLayerPositionFinder: *JDesc;
 jdesc_JcRTSGameLayerPositionFinder :: () -> *JDesc {
     if jdc_JcRTSGameLayerPositionFinder return jdc_JcRTSGameLayerPositionFinder;
@@ -39,13 +40,26 @@ jdisp_JcRTSGameLayerPositionFinder :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRTSGameLayerPositionFinder_m_jclinit_0 :: () -> JV {
+jcb_JcRTSGameLayerPositionFinder :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRTSGameLayerPositionFinder_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRTSGameLayerPositionFinder[X_JcRTSGameLayerPositionFinder_f_instance] = jt1;
+    return JNULL;
+}
+s_JcRTSGameLayerPositionFinder_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSGameLayerPositionFinder {
+        jr_init_failed(jdesc_JcRTSGameLayerPositionFinder());
+        return JNULL;
+    }
     if !jci_JcRTSGameLayerPositionFinder {
         jci_JcRTSGameLayerPositionFinder = true;
-        jt1 = s_JcRTSGameLayerPositionFinder_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRTSGameLayerPositionFinder[X_JcRTSGameLayerPositionFinder_f_instance] = jt1;
+        jcb_JcRTSGameLayerPositionFinder();
+        if jxp {
+            jcf_JcRTSGameLayerPositionFinder = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

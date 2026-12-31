@@ -14,6 +14,7 @@ jsd_JcCompleteMotionGestureInputEventHandler :: () {
     jsv_JcCompleteMotionGestureInputEventHandler[0] = JNULL;
 }
 jci_JcCompleteMotionGestureInputEventHandler: bool;
+jcf_JcCompleteMotionGestureInputEventHandler: bool;
 jdc_JcCompleteMotionGestureInputEventHandler: *JDesc;
 jdesc_JcCompleteMotionGestureInputEventHandler :: () -> *JDesc {
     if jdc_JcCompleteMotionGestureInputEventHandler return jdc_JcCompleteMotionGestureInputEventHandler;
@@ -52,15 +53,28 @@ jdisp_JcCompleteMotionGestureInputEventHandler :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompleteMotionGestureInputEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcCompleteMotionGestureInputEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcCompleteMotionGestureInputEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCompleteMotionGestureInputEventHandler[X_JcCompleteMotionGestureInputEventHandler_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcCompleteMotionGestureInputEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompleteMotionGestureInputEventHandler {
+        jr_init_failed(jdesc_JcCompleteMotionGestureInputEventHandler());
+        return JNULL;
+    }
     if !jci_JcCompleteMotionGestureInputEventHandler {
         jci_JcCompleteMotionGestureInputEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcCompleteMotionGestureInputEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCompleteMotionGestureInputEventHandler[X_JcCompleteMotionGestureInputEventHandler_f_SINGLETON] = jt1;
+        jcb_JcCompleteMotionGestureInputEventHandler();
+        if jxp {
+            jcf_JcCompleteMotionGestureInputEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

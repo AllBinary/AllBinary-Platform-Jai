@@ -8,6 +8,7 @@ jsd_JcProcessPaintableSingletonFactory :: () {
     jsv_JcProcessPaintableSingletonFactory[0] = JNULL;
 }
 jci_JcProcessPaintableSingletonFactory: bool;
+jcf_JcProcessPaintableSingletonFactory: bool;
 jdc_JcProcessPaintableSingletonFactory: *JDesc;
 jdesc_JcProcessPaintableSingletonFactory :: () -> *JDesc {
     if jdc_JcProcessPaintableSingletonFactory return jdc_JcProcessPaintableSingletonFactory;
@@ -35,13 +36,26 @@ jdisp_JcProcessPaintableSingletonFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcProcessPaintableSingletonFactory_m_jclinit_0 :: () -> JV {
+jcb_JcProcessPaintableSingletonFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessPaintable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcProcessPaintableSingletonFactory[X_JcProcessPaintableSingletonFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcProcessPaintableSingletonFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcProcessPaintableSingletonFactory {
+        jr_init_failed(jdesc_JcProcessPaintableSingletonFactory());
+        return JNULL;
+    }
     if !jci_JcProcessPaintableSingletonFactory {
         jci_JcProcessPaintableSingletonFactory = true;
-        jt1 = s_JcProcessPaintable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcProcessPaintableSingletonFactory[X_JcProcessPaintableSingletonFactory_f_SINGLETON] = jt1;
+        jcb_JcProcessPaintableSingletonFactory();
+        if jxp {
+            jcf_JcProcessPaintableSingletonFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

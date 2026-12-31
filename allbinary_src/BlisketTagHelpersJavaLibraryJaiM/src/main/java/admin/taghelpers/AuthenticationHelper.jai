@@ -28,6 +28,7 @@ jsv_JcAuthenticationHelper: [1] JV;
 jsd_JcAuthenticationHelper :: () {
 }
 jci_JcAuthenticationHelper: bool;
+jcf_JcAuthenticationHelper: bool;
 jdc_JcAuthenticationHelper: *JDesc;
 jdesc_JcAuthenticationHelper :: () -> *JDesc {
     if jdc_JcAuthenticationHelper return jdc_JcAuthenticationHelper;
@@ -89,12 +90,25 @@ jdisp_JcAuthenticationHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAuthenticationHelper_m_jclinit_0 :: () -> JV {
+jcb_JcAuthenticationHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelper_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAuthenticationHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcAuthenticationHelper {
+        jr_init_failed(jdesc_JcAuthenticationHelper());
+        return JNULL;
+    }
     if !jci_JcAuthenticationHelper {
         jci_JcAuthenticationHelper = true;
-        jt1 = s_JcTagHelper_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAuthenticationHelper();
+        if jxp {
+            jcf_JcAuthenticationHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

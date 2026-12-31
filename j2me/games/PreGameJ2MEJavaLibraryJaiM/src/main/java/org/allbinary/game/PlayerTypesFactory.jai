@@ -11,6 +11,7 @@ jsd_JcPlayerTypesFactory :: () {
     jsv_JcPlayerTypesFactory[0] = JNULL;
 }
 jci_JcPlayerTypesFactory: bool;
+jcf_JcPlayerTypesFactory: bool;
 jdc_JcPlayerTypesFactory: *JDesc;
 jdesc_JcPlayerTypesFactory :: () -> *JDesc {
     if jdc_JcPlayerTypesFactory return jdc_JcPlayerTypesFactory;
@@ -41,13 +42,26 @@ jdisp_JcPlayerTypesFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlayerTypesFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPlayerTypesFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlayerTypesFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPlayerTypesFactory[X_JcPlayerTypesFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcPlayerTypesFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlayerTypesFactory {
+        jr_init_failed(jdesc_JcPlayerTypesFactory());
+        return JNULL;
+    }
     if !jci_JcPlayerTypesFactory {
         jci_JcPlayerTypesFactory = true;
-        jt1 = s_JcPlayerTypesFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPlayerTypesFactory[X_JcPlayerTypesFactory_f_SINGLETON] = jt1;
+        jcb_JcPlayerTypesFactory();
+        if jxp {
+            jcf_JcPlayerTypesFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

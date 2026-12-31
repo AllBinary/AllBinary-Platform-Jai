@@ -7,6 +7,7 @@ jsv_JcTopUBoundBounceAIFactory: [1] JV;
 jsd_JcTopUBoundBounceAIFactory :: () {
 }
 jci_JcTopUBoundBounceAIFactory: bool;
+jcf_JcTopUBoundBounceAIFactory: bool;
 jdc_JcTopUBoundBounceAIFactory: *JDesc;
 jdesc_JcTopUBoundBounceAIFactory :: () -> *JDesc {
     if jdc_JcTopUBoundBounceAIFactory return jdc_JcTopUBoundBounceAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcTopUBoundBounceAIFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTopUBoundBounceAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcTopUBoundBounceAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTopUBoundBounceAIFactory {
+        jr_init_failed(jdesc_JcTopUBoundBounceAIFactory());
+        return JNULL;
+    }
     if !jci_JcTopUBoundBounceAIFactory {
         jci_JcTopUBoundBounceAIFactory = true;
+        jcb_JcTopUBoundBounceAIFactory();
+        if jxp {
+            jcf_JcTopUBoundBounceAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

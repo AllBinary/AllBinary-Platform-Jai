@@ -11,6 +11,7 @@ jsv_JcPositionWidget: [1] JV;
 jsd_JcPositionWidget :: () {
 }
 jci_JcPositionWidget: bool;
+jcf_JcPositionWidget: bool;
 jdc_JcPositionWidget: *JDesc;
 jdesc_JcPositionWidget :: () -> *JDesc {
     if jdc_JcPositionWidget return jdc_JcPositionWidget;
@@ -43,12 +44,25 @@ jdisp_JcPositionWidget :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPositionWidget_m_jclinit_0 :: () -> JV {
+jcb_JcPositionWidget :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicHud_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPositionWidget_m_jclinit_0 :: () -> JV {
+    if jcf_JcPositionWidget {
+        jr_init_failed(jdesc_JcPositionWidget());
+        return JNULL;
+    }
     if !jci_JcPositionWidget {
         jci_JcPositionWidget = true;
-        jt1 = s_JcBasicHud_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPositionWidget();
+        if jxp {
+            jcf_JcPositionWidget = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

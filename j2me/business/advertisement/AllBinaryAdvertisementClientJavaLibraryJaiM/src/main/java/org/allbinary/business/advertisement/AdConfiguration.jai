@@ -15,6 +15,7 @@ jsv_JcAdConfiguration: [1] JV;
 jsd_JcAdConfiguration :: () {
 }
 jci_JcAdConfiguration: bool;
+jcf_JcAdConfiguration: bool;
 jdc_JcAdConfiguration: *JDesc;
 jdesc_JcAdConfiguration :: () -> *JDesc {
     if jdc_JcAdConfiguration return jdc_JcAdConfiguration;
@@ -54,9 +55,22 @@ jdisp_JcAdConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdConfiguration :: () -> JV {
+    return JNULL;
+}
 s_JcAdConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdConfiguration {
+        jr_init_failed(jdesc_JcAdConfiguration());
+        return JNULL;
+    }
     if !jci_JcAdConfiguration {
         jci_JcAdConfiguration = true;
+        jcb_JcAdConfiguration();
+        if jxp {
+            jcf_JcAdConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

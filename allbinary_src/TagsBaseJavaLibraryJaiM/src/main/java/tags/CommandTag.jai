@@ -10,6 +10,7 @@ jsv_JcCommandTag: [1] JV;
 jsd_JcCommandTag :: () {
 }
 jci_JcCommandTag: bool;
+jcf_JcCommandTag: bool;
 jdc_JcCommandTag: *JDesc;
 jdesc_JcCommandTag :: () -> *JDesc {
     if jdc_JcCommandTag return jdc_JcCommandTag;
@@ -43,12 +44,25 @@ jdisp_JcCommandTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommandTag_m_jclinit_0 :: () -> JV {
+jcb_JcCommandTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomTagSupport_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCommandTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommandTag {
+        jr_init_failed(jdesc_JcCommandTag());
+        return JNULL;
+    }
     if !jci_JcCommandTag {
         jci_JcCommandTag = true;
-        jt1 = s_JcCustomTagSupport_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCommandTag();
+        if jxp {
+            jcf_JcCommandTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

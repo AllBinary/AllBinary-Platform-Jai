@@ -6,6 +6,7 @@ jsv_JcRTSLayerFormFactoryInterface: [1] JV;
 jsd_JcRTSLayerFormFactoryInterface :: () {
 }
 jci_JcRTSLayerFormFactoryInterface: bool;
+jcf_JcRTSLayerFormFactoryInterface: bool;
 jdc_JcRTSLayerFormFactoryInterface: *JDesc;
 jdesc_JcRTSLayerFormFactoryInterface :: () -> *JDesc {
     if jdc_JcRTSLayerFormFactoryInterface return jdc_JcRTSLayerFormFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcRTSLayerFormFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRTSLayerFormFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRTSLayerFormFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRTSLayerFormFactoryInterface {
+        jr_init_failed(jdesc_JcRTSLayerFormFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcRTSLayerFormFactoryInterface {
         jci_JcRTSLayerFormFactoryInterface = true;
+        jcb_JcRTSLayerFormFactoryInterface();
+        if jxp {
+            jcf_JcRTSLayerFormFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

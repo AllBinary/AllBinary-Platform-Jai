@@ -13,6 +13,7 @@ jsv_JcUpdateMyFontProperties: [1] JV;
 jsd_JcUpdateMyFontProperties :: () {
 }
 jci_JcUpdateMyFontProperties: bool;
+jcf_JcUpdateMyFontProperties: bool;
 jdc_JcUpdateMyFontProperties: *JDesc;
 jdesc_JcUpdateMyFontProperties :: () -> *JDesc {
     if jdc_JcUpdateMyFontProperties return jdc_JcUpdateMyFontProperties;
@@ -47,9 +48,22 @@ jdisp_JcUpdateMyFontProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUpdateMyFontProperties :: () -> JV {
+    return JNULL;
+}
 s_JcUpdateMyFontProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateMyFontProperties {
+        jr_init_failed(jdesc_JcUpdateMyFontProperties());
+        return JNULL;
+    }
     if !jci_JcUpdateMyFontProperties {
         jci_JcUpdateMyFontProperties = true;
+        jcb_JcUpdateMyFontProperties();
+        if jxp {
+            jcf_JcUpdateMyFontProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

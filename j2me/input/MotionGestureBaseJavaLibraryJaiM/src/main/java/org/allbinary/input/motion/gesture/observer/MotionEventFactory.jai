@@ -11,6 +11,7 @@ jsd_JcMotionEventFactory :: () {
     jsv_JcMotionEventFactory[0] = jI(0);
 }
 jci_JcMotionEventFactory: bool;
+jcf_JcMotionEventFactory: bool;
 jdc_JcMotionEventFactory: *JDesc;
 jdesc_JcMotionEventFactory :: () -> *JDesc {
     if jdc_JcMotionEventFactory return jdc_JcMotionEventFactory;
@@ -40,10 +41,23 @@ jdisp_JcMotionEventFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionEventFactory :: () -> JV {
+    jsv_JcMotionEventFactory[X_JcMotionEventFactory_f_index] = jI(0);
+    return JNULL;
+}
 s_JcMotionEventFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionEventFactory {
+        jr_init_failed(jdesc_JcMotionEventFactory());
+        return JNULL;
+    }
     if !jci_JcMotionEventFactory {
         jci_JcMotionEventFactory = true;
-        jsv_JcMotionEventFactory[X_JcMotionEventFactory_f_index] = jI(0);
+        jcb_JcMotionEventFactory();
+        if jxp {
+            jcf_JcMotionEventFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

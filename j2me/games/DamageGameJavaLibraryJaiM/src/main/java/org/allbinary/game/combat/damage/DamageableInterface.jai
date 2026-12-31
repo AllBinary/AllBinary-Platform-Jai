@@ -7,6 +7,7 @@ jsv_JcDamageableInterface: [1] JV;
 jsd_JcDamageableInterface :: () {
 }
 jci_JcDamageableInterface: bool;
+jcf_JcDamageableInterface: bool;
 jdc_JcDamageableInterface: *JDesc;
 jdesc_JcDamageableInterface :: () -> *JDesc {
     if jdc_JcDamageableInterface return jdc_JcDamageableInterface;
@@ -34,9 +35,22 @@ jdisp_JcDamageableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDamageableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDamageableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDamageableInterface {
+        jr_init_failed(jdesc_JcDamageableInterface());
+        return JNULL;
+    }
     if !jci_JcDamageableInterface {
         jci_JcDamageableInterface = true;
+        jcb_JcDamageableInterface();
+        if jxp {
+            jcf_JcDamageableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

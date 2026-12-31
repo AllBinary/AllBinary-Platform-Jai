@@ -11,6 +11,7 @@ jsd_JcGameLevelDisplayChangeEventListenersFactory :: () {
     jsv_JcGameLevelDisplayChangeEventListenersFactory[0] = JNULL;
 }
 jci_JcGameLevelDisplayChangeEventListenersFactory: bool;
+jcf_JcGameLevelDisplayChangeEventListenersFactory: bool;
 jdc_JcGameLevelDisplayChangeEventListenersFactory: *JDesc;
 jdesc_JcGameLevelDisplayChangeEventListenersFactory :: () -> *JDesc {
     if jdc_JcGameLevelDisplayChangeEventListenersFactory return jdc_JcGameLevelDisplayChangeEventListenersFactory;
@@ -43,13 +44,26 @@ jdisp_JcGameLevelDisplayChangeEventListenersFactory :: (s: s32, jthis: JV, a: []
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameLevelDisplayChangeEventListenersFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameLevelDisplayChangeEventListenersFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameLevelDisplayChangeEventListenersFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameLevelDisplayChangeEventListenersFactory[X_JcGameLevelDisplayChangeEventListenersFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameLevelDisplayChangeEventListenersFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameLevelDisplayChangeEventListenersFactory {
+        jr_init_failed(jdesc_JcGameLevelDisplayChangeEventListenersFactory());
+        return JNULL;
+    }
     if !jci_JcGameLevelDisplayChangeEventListenersFactory {
         jci_JcGameLevelDisplayChangeEventListenersFactory = true;
-        jt1 = s_JcGameLevelDisplayChangeEventListenersFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameLevelDisplayChangeEventListenersFactory[X_JcGameLevelDisplayChangeEventListenersFactory_f_instance] = jt1;
+        jcb_JcGameLevelDisplayChangeEventListenersFactory();
+        if jxp {
+            jcf_JcGameLevelDisplayChangeEventListenersFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,12 +8,15 @@
 //@sel Z_jm__fireEvent_1
 //@sel Z_jm__process_2
 //@fld Q_f__list
-jsv_JcDestroyedEventHandler: [1] JV;
-X_JcDestroyedEventHandler_f_instance :: 0;
+jsv_JcDestroyedEventHandler: [2] JV;
+X_JcDestroyedEventHandler_f_CLASS__LOCK__OBJECT :: 0;
+X_JcDestroyedEventHandler_f_instance :: 1;
 jsd_JcDestroyedEventHandler :: () {
     jsv_JcDestroyedEventHandler[0] = JNULL;
+    jsv_JcDestroyedEventHandler[1] = JNULL;
 }
 jci_JcDestroyedEventHandler: bool;
+jcf_JcDestroyedEventHandler: bool;
 jdc_JcDestroyedEventHandler: *JDesc;
 jdesc_JcDestroyedEventHandler :: () -> *JDesc {
     if jdc_JcDestroyedEventHandler return jdc_JcDestroyedEventHandler;
@@ -52,15 +55,31 @@ jdisp_JcDestroyedEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDestroyedEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcDestroyedEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDestroyedEventHandler[X_JcDestroyedEventHandler_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcDestroyedEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDestroyedEventHandler[X_JcDestroyedEventHandler_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDestroyedEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcDestroyedEventHandler {
+        jr_init_failed(jdesc_JcDestroyedEventHandler());
+        return JNULL;
+    }
     if !jci_JcDestroyedEventHandler {
         jci_JcDestroyedEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcDestroyedEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDestroyedEventHandler[X_JcDestroyedEventHandler_f_instance] = jt1;
+        jcb_JcDestroyedEventHandler();
+        if jxp {
+            jcf_JcDestroyedEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -68,6 +87,7 @@ s_JcDestroyedEventHandler_m_jm__getInstance_0 :: () -> JV {
     jt1: JV;
     s_JcDestroyedEventHandler_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcDestroyedEventHandler[X_JcDestroyedEventHandler_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcDestroyedEventHandler[X_JcDestroyedEventHandler_f_instance];
     return jt1;
 }
@@ -109,6 +129,8 @@ i_JcDestroyedEventHandler_m_jm__addListener_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcDestroyedEventHandler_m_jm__removeAllListeners_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__list);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__clear_0, JV.[]);
@@ -120,6 +142,8 @@ i_JcDestroyedEventHandler_m_jm__removeAllListeners_0 :: (jthis: JV) -> JV {
 i_JcDestroyedEventHandler_m_jm__removeListener_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__eventListenerInterface: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__list);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__remove_1, JV.[v_l__eventListenerInterface]);

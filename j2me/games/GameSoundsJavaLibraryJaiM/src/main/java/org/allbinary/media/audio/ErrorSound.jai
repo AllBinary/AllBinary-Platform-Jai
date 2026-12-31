@@ -8,6 +8,7 @@ jsd_JcErrorSound :: () {
     jsv_JcErrorSound[0] = JNULL;
 }
 jci_JcErrorSound: bool;
+jcf_JcErrorSound: bool;
 jdc_JcErrorSound: *JDesc;
 jdesc_JcErrorSound :: () -> *JDesc {
     if jdc_JcErrorSound return jdc_JcErrorSound;
@@ -35,15 +36,28 @@ jdisp_JcErrorSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcErrorSound_m_jclinit_0 :: () -> JV {
+jcb_JcErrorSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCompositeSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcErrorSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcErrorSound[X_JcErrorSound_f_soundInterface] = jt1;
+    return JNULL;
+}
+s_JcErrorSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcErrorSound {
+        jr_init_failed(jdesc_JcErrorSound());
+        return JNULL;
+    }
     if !jci_JcErrorSound {
         jci_JcErrorSound = true;
-        jt1 = s_JcCompositeSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcErrorSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcErrorSound[X_JcErrorSound_f_soundInterface] = jt1;
+        jcb_JcErrorSound();
+        if jxp {
+            jcf_JcErrorSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

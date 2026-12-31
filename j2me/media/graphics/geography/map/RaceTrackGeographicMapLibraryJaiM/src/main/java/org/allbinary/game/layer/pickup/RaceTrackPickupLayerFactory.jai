@@ -7,6 +7,7 @@ jsv_JcRaceTrackPickupLayerFactory: [1] JV;
 jsd_JcRaceTrackPickupLayerFactory :: () {
 }
 jci_JcRaceTrackPickupLayerFactory: bool;
+jcf_JcRaceTrackPickupLayerFactory: bool;
 jdc_JcRaceTrackPickupLayerFactory: *JDesc;
 jdesc_JcRaceTrackPickupLayerFactory :: () -> *JDesc {
     if jdc_JcRaceTrackPickupLayerFactory return jdc_JcRaceTrackPickupLayerFactory;
@@ -37,9 +38,22 @@ jdisp_JcRaceTrackPickupLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRaceTrackPickupLayerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcRaceTrackPickupLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRaceTrackPickupLayerFactory {
+        jr_init_failed(jdesc_JcRaceTrackPickupLayerFactory());
+        return JNULL;
+    }
     if !jci_JcRaceTrackPickupLayerFactory {
         jci_JcRaceTrackPickupLayerFactory = true;
+        jcb_JcRaceTrackPickupLayerFactory();
+        if jxp {
+            jcf_JcRaceTrackPickupLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

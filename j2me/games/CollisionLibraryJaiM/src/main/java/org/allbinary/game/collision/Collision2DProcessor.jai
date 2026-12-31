@@ -7,6 +7,7 @@ jsv_JcCollision2DProcessor: [1] JV;
 jsd_JcCollision2DProcessor :: () {
 }
 jci_JcCollision2DProcessor: bool;
+jcf_JcCollision2DProcessor: bool;
 jdc_JcCollision2DProcessor: *JDesc;
 jdesc_JcCollision2DProcessor :: () -> *JDesc {
     if jdc_JcCollision2DProcessor return jdc_JcCollision2DProcessor;
@@ -36,12 +37,25 @@ jdisp_JcCollision2DProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollision2DProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcCollision2DProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollisionProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollision2DProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollision2DProcessor {
+        jr_init_failed(jdesc_JcCollision2DProcessor());
+        return JNULL;
+    }
     if !jci_JcCollision2DProcessor {
         jci_JcCollision2DProcessor = true;
-        jt1 = s_JcCollisionProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollision2DProcessor();
+        if jxp {
+            jcf_JcCollision2DProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

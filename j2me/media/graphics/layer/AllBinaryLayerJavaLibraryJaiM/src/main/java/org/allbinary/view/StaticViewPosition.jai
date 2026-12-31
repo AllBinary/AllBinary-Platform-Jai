@@ -9,6 +9,7 @@ jsv_JcStaticViewPosition: [1] JV;
 jsd_JcStaticViewPosition :: () {
 }
 jci_JcStaticViewPosition: bool;
+jcf_JcStaticViewPosition: bool;
 jdc_JcStaticViewPosition: *JDesc;
 jdesc_JcStaticViewPosition :: () -> *JDesc {
     if jdc_JcStaticViewPosition return jdc_JcStaticViewPosition;
@@ -39,12 +40,25 @@ jdisp_JcStaticViewPosition :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStaticViewPosition_m_jclinit_0 :: () -> JV {
+jcb_JcStaticViewPosition :: () -> JV {
     jt1: JV;
+    jt1 = s_JcViewPosition_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStaticViewPosition_m_jclinit_0 :: () -> JV {
+    if jcf_JcStaticViewPosition {
+        jr_init_failed(jdesc_JcStaticViewPosition());
+        return JNULL;
+    }
     if !jci_JcStaticViewPosition {
         jci_JcStaticViewPosition = true;
-        jt1 = s_JcViewPosition_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStaticViewPosition();
+        if jxp {
+            jcf_JcStaticViewPosition = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcTimeLastModified: [1] JV;
 jsd_JcTimeLastModified :: () {
 }
 jci_JcTimeLastModified: bool;
+jcf_JcTimeLastModified: bool;
 jdc_JcTimeLastModified: *JDesc;
 jdesc_JcTimeLastModified :: () -> *JDesc {
     if jdc_JcTimeLastModified return jdc_JcTimeLastModified;
@@ -36,12 +37,25 @@ jdisp_JcTimeLastModified :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTimeLastModified_m_jclinit_0 :: () -> JV {
+jcb_JcTimeLastModified :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTime_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTimeLastModified_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeLastModified {
+        jr_init_failed(jdesc_JcTimeLastModified());
+        return JNULL;
+    }
     if !jci_JcTimeLastModified {
         jci_JcTimeLastModified = true;
-        jt1 = s_JcTime_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTimeLastModified();
+        if jxp {
+            jcf_JcTimeLastModified = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

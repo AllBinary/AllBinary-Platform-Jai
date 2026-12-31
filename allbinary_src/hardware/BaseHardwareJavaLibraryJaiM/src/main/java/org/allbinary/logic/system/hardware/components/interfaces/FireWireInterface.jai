@@ -5,6 +5,7 @@ jsv_JcFireWireInterface: [1] JV;
 jsd_JcFireWireInterface :: () {
 }
 jci_JcFireWireInterface: bool;
+jcf_JcFireWireInterface: bool;
 jdc_JcFireWireInterface: *JDesc;
 jdesc_JcFireWireInterface :: () -> *JDesc {
     if jdc_JcFireWireInterface return jdc_JcFireWireInterface;
@@ -23,9 +24,22 @@ jhas_JcFireWireInterface :: (s: s32) -> bool {
 jdisp_JcFireWireInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcFireWireInterface :: () -> JV {
+    return JNULL;
+}
 s_JcFireWireInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcFireWireInterface {
+        jr_init_failed(jdesc_JcFireWireInterface());
+        return JNULL;
+    }
     if !jci_JcFireWireInterface {
         jci_JcFireWireInterface = true;
+        jcb_JcFireWireInterface();
+        if jxp {
+            jcf_JcFireWireInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

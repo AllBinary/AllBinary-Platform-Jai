@@ -14,6 +14,7 @@ jsv_JcJListSwingWorker: [1] JV;
 jsd_JcJListSwingWorker :: () {
 }
 jci_JcJListSwingWorker: bool;
+jcf_JcJListSwingWorker: bool;
 jdc_JcJListSwingWorker: *JDesc;
 jdesc_JcJListSwingWorker :: () -> *JDesc {
     if jdc_JcJListSwingWorker return jdc_JcJListSwingWorker;
@@ -52,12 +53,25 @@ jdisp_JcJListSwingWorker :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcJListSwingWorker_m_jclinit_0 :: () -> JV {
+jcb_JcJListSwingWorker :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSwingWorker_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcJListSwingWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcJListSwingWorker {
+        jr_init_failed(jdesc_JcJListSwingWorker());
+        return JNULL;
+    }
     if !jci_JcJListSwingWorker {
         jci_JcJListSwingWorker = true;
-        jt1 = s_JcSwingWorker_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcJListSwingWorker();
+        if jxp {
+            jcf_JcJListSwingWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcQuoteHelperFactory: [1] JV;
 jsd_JcQuoteHelperFactory :: () {
 }
 jci_JcQuoteHelperFactory: bool;
+jcf_JcQuoteHelperFactory: bool;
 jdc_JcQuoteHelperFactory: *JDesc;
 jdesc_JcQuoteHelperFactory :: () -> *JDesc {
     if jdc_JcQuoteHelperFactory return jdc_JcQuoteHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcQuoteHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcQuoteHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcQuoteHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcQuoteHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcQuoteHelperFactory {
+        jr_init_failed(jdesc_JcQuoteHelperFactory());
+        return JNULL;
+    }
     if !jci_JcQuoteHelperFactory {
         jci_JcQuoteHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcQuoteHelperFactory();
+        if jxp {
+            jcf_JcQuoteHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

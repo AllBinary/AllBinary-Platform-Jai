@@ -8,6 +8,7 @@ jsv_JcHtmlRadioInput: [1] JV;
 jsd_JcHtmlRadioInput :: () {
 }
 jci_JcHtmlRadioInput: bool;
+jcf_JcHtmlRadioInput: bool;
 jdc_JcHtmlRadioInput: *JDesc;
 jdesc_JcHtmlRadioInput :: () -> *JDesc {
     if jdc_JcHtmlRadioInput return jdc_JcHtmlRadioInput;
@@ -35,12 +36,25 @@ jdisp_JcHtmlRadioInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlRadioInput_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlRadioInput :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlValueInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHtmlRadioInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlRadioInput {
+        jr_init_failed(jdesc_JcHtmlRadioInput());
+        return JNULL;
+    }
     if !jci_JcHtmlRadioInput {
         jci_JcHtmlRadioInput = true;
-        jt1 = s_JcHtmlValueInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHtmlRadioInput();
+        if jxp {
+            jcf_JcHtmlRadioInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

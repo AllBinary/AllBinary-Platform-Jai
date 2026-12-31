@@ -11,6 +11,7 @@ jsv_JcLockablePaintable: [1] JV;
 jsd_JcLockablePaintable :: () {
 }
 jci_JcLockablePaintable: bool;
+jcf_JcLockablePaintable: bool;
 jdc_JcLockablePaintable: *JDesc;
 jdesc_JcLockablePaintable :: () -> *JDesc {
     if jdc_JcLockablePaintable return jdc_JcLockablePaintable;
@@ -43,12 +44,25 @@ jdisp_JcLockablePaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLockablePaintable_m_jclinit_0 :: () -> JV {
+jcb_JcLockablePaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcItemPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLockablePaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcLockablePaintable {
+        jr_init_failed(jdesc_JcLockablePaintable());
+        return JNULL;
+    }
     if !jci_JcLockablePaintable {
         jci_JcLockablePaintable = true;
-        jt1 = s_JcItemPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLockablePaintable();
+        if jxp {
+            jcf_JcLockablePaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

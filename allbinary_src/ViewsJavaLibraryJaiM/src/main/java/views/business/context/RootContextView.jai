@@ -9,6 +9,7 @@ jsv_JcRootContextView: [1] JV;
 jsd_JcRootContextView :: () {
 }
 jci_JcRootContextView: bool;
+jcf_JcRootContextView: bool;
 jdc_JcRootContextView: *JDesc;
 jdesc_JcRootContextView :: () -> *JDesc {
     if jdc_JcRootContextView return jdc_JcRootContextView;
@@ -39,12 +40,25 @@ jdisp_JcRootContextView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRootContextView_m_jclinit_0 :: () -> JV {
+jcb_JcRootContextView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRootContextView_m_jclinit_0 :: () -> JV {
+    if jcf_JcRootContextView {
+        jr_init_failed(jdesc_JcRootContextView());
+        return JNULL;
+    }
     if !jci_JcRootContextView {
         jci_JcRootContextView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRootContextView();
+        if jxp {
+            jcf_JcRootContextView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

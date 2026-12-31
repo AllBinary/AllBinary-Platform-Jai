@@ -27,6 +27,7 @@ jsv_JcMirrorSpriteImageJPanel: [1] JV;
 jsd_JcMirrorSpriteImageJPanel :: () {
 }
 jci_JcMirrorSpriteImageJPanel: bool;
+jcf_JcMirrorSpriteImageJPanel: bool;
 jdc_JcMirrorSpriteImageJPanel: *JDesc;
 jdesc_JcMirrorSpriteImageJPanel :: () -> *JDesc {
     if jdc_JcMirrorSpriteImageJPanel return jdc_JcMirrorSpriteImageJPanel;
@@ -79,12 +80,25 @@ jdisp_JcMirrorSpriteImageJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMirrorSpriteImageJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcMirrorSpriteImageJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMirrorSpriteImageJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcMirrorSpriteImageJPanel {
+        jr_init_failed(jdesc_JcMirrorSpriteImageJPanel());
+        return JNULL;
+    }
     if !jci_JcMirrorSpriteImageJPanel {
         jci_JcMirrorSpriteImageJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMirrorSpriteImageJPanel();
+        if jxp {
+            jcf_JcMirrorSpriteImageJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

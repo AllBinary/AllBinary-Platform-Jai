@@ -13,6 +13,7 @@ jsv_JcWorkFlowWrapper: [1] JV;
 jsd_JcWorkFlowWrapper :: () {
 }
 jci_JcWorkFlowWrapper: bool;
+jcf_JcWorkFlowWrapper: bool;
 jdc_JcWorkFlowWrapper: *JDesc;
 jdesc_JcWorkFlowWrapper :: () -> *JDesc {
     if jdc_JcWorkFlowWrapper return jdc_JcWorkFlowWrapper;
@@ -49,9 +50,22 @@ jdisp_JcWorkFlowWrapper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWorkFlowWrapper :: () -> JV {
+    return JNULL;
+}
 s_JcWorkFlowWrapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowWrapper {
+        jr_init_failed(jdesc_JcWorkFlowWrapper());
+        return JNULL;
+    }
     if !jci_JcWorkFlowWrapper {
         jci_JcWorkFlowWrapper = true;
+        jcb_JcWorkFlowWrapper();
+        if jxp {
+            jcf_JcWorkFlowWrapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsd_JcRepaintBehavior :: () {
     jsv_JcRepaintBehavior[0] = JNULL;
 }
 jci_JcRepaintBehavior: bool;
+jcf_JcRepaintBehavior: bool;
 jdc_JcRepaintBehavior: *JDesc;
 jdesc_JcRepaintBehavior :: () -> *JDesc {
     if jdc_JcRepaintBehavior return jdc_JcRepaintBehavior;
@@ -45,13 +46,26 @@ jdisp_JcRepaintBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRepaintBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcRepaintBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRepaintBehavior_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRepaintBehavior[X_JcRepaintBehavior_f_instance] = jt1;
+    return JNULL;
+}
+s_JcRepaintBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcRepaintBehavior {
+        jr_init_failed(jdesc_JcRepaintBehavior());
+        return JNULL;
+    }
     if !jci_JcRepaintBehavior {
         jci_JcRepaintBehavior = true;
-        jt1 = s_JcRepaintBehavior_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRepaintBehavior[X_JcRepaintBehavior_f_instance] = jt1;
+        jcb_JcRepaintBehavior();
+        if jxp {
+            jcf_JcRepaintBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

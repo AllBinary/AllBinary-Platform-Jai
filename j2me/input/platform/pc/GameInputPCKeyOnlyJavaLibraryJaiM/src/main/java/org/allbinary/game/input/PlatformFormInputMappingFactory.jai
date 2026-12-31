@@ -11,6 +11,7 @@ jsd_JcPlatformFormInputMappingFactory :: () {
     jsv_JcPlatformFormInputMappingFactory[0] = JNULL;
 }
 jci_JcPlatformFormInputMappingFactory: bool;
+jcf_JcPlatformFormInputMappingFactory: bool;
 jdc_JcPlatformFormInputMappingFactory: *JDesc;
 jdesc_JcPlatformFormInputMappingFactory :: () -> *JDesc {
     if jdc_JcPlatformFormInputMappingFactory return jdc_JcPlatformFormInputMappingFactory;
@@ -42,15 +43,28 @@ jdisp_JcPlatformFormInputMappingFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPlatformFormInputMappingFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPlatformFormInputMappingFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcPlatformFormInputMappingFactory[X_JcPlatformFormInputMappingFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcPlatformFormInputMappingFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPlatformFormInputMappingFactory {
+        jr_init_failed(jdesc_JcPlatformFormInputMappingFactory());
+        return JNULL;
+    }
     if !jci_JcPlatformFormInputMappingFactory {
         jci_JcPlatformFormInputMappingFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcPlatformFormInputMappingFactory[X_JcPlatformFormInputMappingFactory_f_instance] = jt2;
+        jcb_JcPlatformFormInputMappingFactory();
+        if jxp {
+            jcf_JcPlatformFormInputMappingFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcShippingAddressesEntityFactory :: () {
     jsv_JcShippingAddressesEntityFactory[0] = JNULL;
 }
 jci_JcShippingAddressesEntityFactory: bool;
+jcf_JcShippingAddressesEntityFactory: bool;
 jdc_JcShippingAddressesEntityFactory: *JDesc;
 jdesc_JcShippingAddressesEntityFactory :: () -> *JDesc {
     if jdc_JcShippingAddressesEntityFactory return jdc_JcShippingAddressesEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcShippingAddressesEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShippingAddressesEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcShippingAddressesEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShippingAddressesEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcShippingAddressesEntityFactory[X_JcShippingAddressesEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcShippingAddressesEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingAddressesEntityFactory {
+        jr_init_failed(jdesc_JcShippingAddressesEntityFactory());
+        return JNULL;
+    }
     if !jci_JcShippingAddressesEntityFactory {
         jci_JcShippingAddressesEntityFactory = true;
-        jt1 = s_JcShippingAddressesEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcShippingAddressesEntityFactory[X_JcShippingAddressesEntityFactory_f_instance] = jt1;
+        jcb_JcShippingAddressesEntityFactory();
+        if jxp {
+            jcf_JcShippingAddressesEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

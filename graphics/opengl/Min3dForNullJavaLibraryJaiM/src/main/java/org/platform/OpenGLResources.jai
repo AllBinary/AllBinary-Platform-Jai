@@ -15,6 +15,7 @@ jsd_JcOpenGLResources :: () {
     jsv_JcOpenGLResources[0] = JNULL;
 }
 jci_JcOpenGLResources: bool;
+jcf_JcOpenGLResources: bool;
 jdc_JcOpenGLResources: *JDesc;
 jdesc_JcOpenGLResources :: () -> *JDesc {
     if jdc_JcOpenGLResources return jdc_JcOpenGLResources;
@@ -56,13 +57,26 @@ jdisp_JcOpenGLResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLResources_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLResources :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLResources_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLResources[X_JcOpenGLResources_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLResources {
+        jr_init_failed(jdesc_JcOpenGLResources());
+        return JNULL;
+    }
     if !jci_JcOpenGLResources {
         jci_JcOpenGLResources = true;
-        jt1 = s_JcOpenGLResources_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLResources[X_JcOpenGLResources_f_instance] = jt1;
+        jcb_JcOpenGLResources();
+        if jxp {
+            jcf_JcOpenGLResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

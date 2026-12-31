@@ -8,6 +8,7 @@ jsd_JcNoSound :: () {
     jsv_JcNoSound[0] = JNULL;
 }
 jci_JcNoSound: bool;
+jcf_JcNoSound: bool;
 jdc_JcNoSound: *JDesc;
 jdesc_JcNoSound :: () -> *JDesc {
     if jdc_JcNoSound return jdc_JcNoSound;
@@ -35,15 +36,28 @@ jdisp_JcNoSound :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoSound_m_jclinit_0 :: () -> JV {
+jcb_JcNoSound :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSound_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNoSound_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoSound[X_JcNoSound_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNoSound_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoSound {
+        jr_init_failed(jdesc_JcNoSound());
+        return JNULL;
+    }
     if !jci_JcNoSound {
         jci_JcNoSound = true;
-        jt1 = s_JcSound_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNoSound_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoSound[X_JcNoSound_f_instance] = jt1;
+        jcb_JcNoSound();
+        if jxp {
+            jcf_JcNoSound = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

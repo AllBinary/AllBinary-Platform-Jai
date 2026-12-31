@@ -29,6 +29,7 @@ jsd_JcAllBinaryMidlet :: () {
     jsv_JcAllBinaryMidlet[0] = JNULL;
 }
 jci_JcAllBinaryMidlet: bool;
+jcf_JcAllBinaryMidlet: bool;
 jdc_JcAllBinaryMidlet: *JDesc;
 jdesc_JcAllBinaryMidlet :: () -> *JDesc {
     if jdc_JcAllBinaryMidlet return jdc_JcAllBinaryMidlet;
@@ -91,17 +92,30 @@ jdisp_JcAllBinaryMidlet :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryMidlet_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryMidlet :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcMIDlet_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcAllBinaryMidlet[X_JcAllBinaryMidlet_f_NULL__ALLBINARY__MIDLET] = jt2;
+    return JNULL;
+}
+s_JcAllBinaryMidlet_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryMidlet {
+        jr_init_failed(jdesc_JcAllBinaryMidlet());
+        return JNULL;
+    }
     if !jci_JcAllBinaryMidlet {
         jci_JcAllBinaryMidlet = true;
-        jt1 = s_JcMIDlet_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcAllBinaryMidlet[X_JcAllBinaryMidlet_f_NULL__ALLBINARY__MIDLET] = jt2;
+        jcb_JcAllBinaryMidlet();
+        if jxp {
+            jcf_JcAllBinaryMidlet = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -186,6 +200,13 @@ i_JcAllBinaryMidlet_m_jm__setDisplay_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = jr_send(v_l__newDisplay, Z_jm__getTitle_0, JV.[]);
         if jxp return JNULL;
         v_l__title = jt1;
+        if jr_jeq(v_l__title, JNULL) {
+            jt1 = s_JcStringUtil_m_jm__getInstance_0();
+            if jxp return JNULL;
+            jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+            if jxp return JNULL;
+            v_l__title = jt2;
+        }
         jt1 = jr_getf(jthis, Q_f__logUtil);
         if jxp return JNULL;
         jt2 = s_JcStringMaker_m_jnew_0();

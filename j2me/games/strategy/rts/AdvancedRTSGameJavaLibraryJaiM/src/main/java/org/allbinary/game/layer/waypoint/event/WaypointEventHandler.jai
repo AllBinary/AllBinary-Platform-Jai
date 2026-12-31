@@ -7,6 +7,7 @@ jsv_JcWaypointEventHandler: [1] JV;
 jsd_JcWaypointEventHandler :: () {
 }
 jci_JcWaypointEventHandler: bool;
+jcf_JcWaypointEventHandler: bool;
 jdc_JcWaypointEventHandler: *JDesc;
 jdesc_JcWaypointEventHandler :: () -> *JDesc {
     if jdc_JcWaypointEventHandler return jdc_JcWaypointEventHandler;
@@ -36,12 +37,25 @@ jdisp_JcWaypointEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWaypointEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcWaypointEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWaypointEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcWaypointEventHandler {
+        jr_init_failed(jdesc_JcWaypointEventHandler());
+        return JNULL;
+    }
     if !jci_JcWaypointEventHandler {
         jci_JcWaypointEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWaypointEventHandler();
+        if jxp {
+            jcf_JcWaypointEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

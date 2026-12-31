@@ -9,6 +9,7 @@ jsv_JcTransactionType: [1] JV;
 jsd_JcTransactionType :: () {
 }
 jci_JcTransactionType: bool;
+jcf_JcTransactionType: bool;
 jdc_JcTransactionType: *JDesc;
 jdesc_JcTransactionType :: () -> *JDesc {
     if jdc_JcTransactionType return jdc_JcTransactionType;
@@ -38,9 +39,22 @@ jdisp_JcTransactionType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransactionType :: () -> JV {
+    return JNULL;
+}
 s_JcTransactionType_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransactionType {
+        jr_init_failed(jdesc_JcTransactionType());
+        return JNULL;
+    }
     if !jci_JcTransactionType {
         jci_JcTransactionType = true;
+        jcb_JcTransactionType();
+        if jxp {
+            jcf_JcTransactionType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

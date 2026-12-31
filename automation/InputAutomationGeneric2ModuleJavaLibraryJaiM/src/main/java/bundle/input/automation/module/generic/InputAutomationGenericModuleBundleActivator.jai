@@ -7,6 +7,7 @@ jsv_JcInputAutomationGenericModuleBundleActivator: [1] JV;
 jsd_JcInputAutomationGenericModuleBundleActivator :: () {
 }
 jci_JcInputAutomationGenericModuleBundleActivator: bool;
+jcf_JcInputAutomationGenericModuleBundleActivator: bool;
 jdc_JcInputAutomationGenericModuleBundleActivator: *JDesc;
 jdesc_JcInputAutomationGenericModuleBundleActivator :: () -> *JDesc {
     if jdc_JcInputAutomationGenericModuleBundleActivator return jdc_JcInputAutomationGenericModuleBundleActivator;
@@ -36,12 +37,25 @@ jdisp_JcInputAutomationGenericModuleBundleActivator :: (s: s32, jthis: JV, a: []
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputAutomationGenericModuleBundleActivator_m_jclinit_0 :: () -> JV {
+jcb_JcInputAutomationGenericModuleBundleActivator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInputAutomationModuleBundleActivator_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInputAutomationGenericModuleBundleActivator_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationGenericModuleBundleActivator {
+        jr_init_failed(jdesc_JcInputAutomationGenericModuleBundleActivator());
+        return JNULL;
+    }
     if !jci_JcInputAutomationGenericModuleBundleActivator {
         jci_JcInputAutomationGenericModuleBundleActivator = true;
-        jt1 = s_JcInputAutomationModuleBundleActivator_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInputAutomationGenericModuleBundleActivator();
+        if jxp {
+            jcf_JcInputAutomationGenericModuleBundleActivator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

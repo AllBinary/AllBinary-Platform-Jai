@@ -7,6 +7,7 @@ jsv_JcUniformTextureOpenGLProcessor: [1] JV;
 jsd_JcUniformTextureOpenGLProcessor :: () {
 }
 jci_JcUniformTextureOpenGLProcessor: bool;
+jcf_JcUniformTextureOpenGLProcessor: bool;
 jdc_JcUniformTextureOpenGLProcessor: *JDesc;
 jdesc_JcUniformTextureOpenGLProcessor :: () -> *JDesc {
     if jdc_JcUniformTextureOpenGLProcessor return jdc_JcUniformTextureOpenGLProcessor;
@@ -33,12 +34,25 @@ jdisp_JcUniformTextureOpenGLProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUniformTextureOpenGLProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcUniformTextureOpenGLProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLObject3dProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUniformTextureOpenGLProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcUniformTextureOpenGLProcessor {
+        jr_init_failed(jdesc_JcUniformTextureOpenGLProcessor());
+        return JNULL;
+    }
     if !jci_JcUniformTextureOpenGLProcessor {
         jci_JcUniformTextureOpenGLProcessor = true;
-        jt1 = s_JcOpenGLObject3dProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUniformTextureOpenGLProcessor();
+        if jxp {
+            jcf_JcUniformTextureOpenGLProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

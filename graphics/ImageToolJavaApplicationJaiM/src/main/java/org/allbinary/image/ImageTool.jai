@@ -7,6 +7,7 @@ jsv_JcImageTool: [1] JV;
 jsd_JcImageTool :: () {
 }
 jci_JcImageTool: bool;
+jcf_JcImageTool: bool;
 jdc_JcImageTool: *JDesc;
 jdesc_JcImageTool :: () -> *JDesc {
     if jdc_JcImageTool return jdc_JcImageTool;
@@ -35,9 +36,22 @@ jdisp_JcImageTool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageTool :: () -> JV {
+    return JNULL;
+}
 s_JcImageTool_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageTool {
+        jr_init_failed(jdesc_JcImageTool());
+        return JNULL;
+    }
     if !jci_JcImageTool {
         jci_JcImageTool = true;
+        jcb_JcImageTool();
+        if jxp {
+            jcf_JcImageTool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

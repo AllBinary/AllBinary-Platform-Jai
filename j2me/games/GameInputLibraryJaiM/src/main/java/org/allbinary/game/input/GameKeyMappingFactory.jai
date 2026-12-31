@@ -11,6 +11,7 @@ jsd_JcGameKeyMappingFactory :: () {
     jsv_JcGameKeyMappingFactory[0] = JNULL;
 }
 jci_JcGameKeyMappingFactory: bool;
+jcf_JcGameKeyMappingFactory: bool;
 jdc_JcGameKeyMappingFactory: *JDesc;
 jdesc_JcGameKeyMappingFactory :: () -> *JDesc {
     if jdc_JcGameKeyMappingFactory return jdc_JcGameKeyMappingFactory;
@@ -43,15 +44,28 @@ jdisp_JcGameKeyMappingFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameKeyMappingFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameKeyMappingFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcGameKeyMappingFactory[X_JcGameKeyMappingFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcGameKeyMappingFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameKeyMappingFactory {
+        jr_init_failed(jdesc_JcGameKeyMappingFactory());
+        return JNULL;
+    }
     if !jci_JcGameKeyMappingFactory {
         jci_JcGameKeyMappingFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcGameKeyMappingFactory[X_JcGameKeyMappingFactory_f_instance] = jt2;
+        jcb_JcGameKeyMappingFactory();
+        if jxp {
+            jcf_JcGameKeyMappingFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

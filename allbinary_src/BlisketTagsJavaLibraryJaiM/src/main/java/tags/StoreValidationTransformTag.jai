@@ -10,6 +10,7 @@ jsv_JcStoreValidationTransformTag: [1] JV;
 jsd_JcStoreValidationTransformTag :: () {
 }
 jci_JcStoreValidationTransformTag: bool;
+jcf_JcStoreValidationTransformTag: bool;
 jdc_JcStoreValidationTransformTag: *JDesc;
 jdesc_JcStoreValidationTransformTag :: () -> *JDesc {
     if jdc_JcStoreValidationTransformTag return jdc_JcStoreValidationTransformTag;
@@ -43,12 +44,25 @@ jdisp_JcStoreValidationTransformTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreValidationTransformTag_m_jclinit_0 :: () -> JV {
+jcb_JcStoreValidationTransformTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreValidationTransformTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreValidationTransformTag {
+        jr_init_failed(jdesc_JcStoreValidationTransformTag());
+        return JNULL;
+    }
     if !jci_JcStoreValidationTransformTag {
         jci_JcStoreValidationTransformTag = true;
-        jt1 = s_JcValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreValidationTransformTag();
+        if jxp {
+            jcf_JcStoreValidationTransformTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -17,6 +17,7 @@ jsd_JcVectorExplosionGenerator :: () {
     jsv_JcVectorExplosionGenerator[0] = JNULL;
 }
 jci_JcVectorExplosionGenerator: bool;
+jcf_JcVectorExplosionGenerator: bool;
 jdc_JcVectorExplosionGenerator: *JDesc;
 jdesc_JcVectorExplosionGenerator :: () -> *JDesc {
     if jdc_JcVectorExplosionGenerator return jdc_JcVectorExplosionGenerator;
@@ -58,13 +59,26 @@ jdisp_JcVectorExplosionGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVectorExplosionGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcVectorExplosionGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVectorExplosionGenerator_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcVectorExplosionGenerator[X_JcVectorExplosionGenerator_f_instance] = jt1;
+    return JNULL;
+}
+s_JcVectorExplosionGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorExplosionGenerator {
+        jr_init_failed(jdesc_JcVectorExplosionGenerator());
+        return JNULL;
+    }
     if !jci_JcVectorExplosionGenerator {
         jci_JcVectorExplosionGenerator = true;
-        jt1 = s_JcVectorExplosionGenerator_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcVectorExplosionGenerator[X_JcVectorExplosionGenerator_f_instance] = jt1;
+        jcb_JcVectorExplosionGenerator();
+        if jxp {
+            jcf_JcVectorExplosionGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

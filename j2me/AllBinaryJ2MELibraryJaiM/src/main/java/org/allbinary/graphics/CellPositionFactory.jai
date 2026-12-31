@@ -18,6 +18,7 @@ jsd_JcCellPositionFactory :: () {
     jsv_JcCellPositionFactory[0] = JNULL;
 }
 jci_JcCellPositionFactory: bool;
+jcf_JcCellPositionFactory: bool;
 jdc_JcCellPositionFactory: *JDesc;
 jdesc_JcCellPositionFactory :: () -> *JDesc {
     if jdc_JcCellPositionFactory return jdc_JcCellPositionFactory;
@@ -60,13 +61,26 @@ jdisp_JcCellPositionFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCellPositionFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCellPositionFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCellPositionFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCellPositionFactory[X_JcCellPositionFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcCellPositionFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCellPositionFactory {
+        jr_init_failed(jdesc_JcCellPositionFactory());
+        return JNULL;
+    }
     if !jci_JcCellPositionFactory {
         jci_JcCellPositionFactory = true;
-        jt1 = s_JcCellPositionFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCellPositionFactory[X_JcCellPositionFactory_f_SINGLETON] = jt1;
+        jcb_JcCellPositionFactory();
+        if jxp {
+            jcf_JcCellPositionFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

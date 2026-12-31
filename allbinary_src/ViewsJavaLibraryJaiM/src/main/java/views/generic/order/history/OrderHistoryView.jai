@@ -16,6 +16,7 @@ jsv_JcOrderHistoryView: [1] JV;
 jsd_JcOrderHistoryView :: () {
 }
 jci_JcOrderHistoryView: bool;
+jcf_JcOrderHistoryView: bool;
 jdc_JcOrderHistoryView: *JDesc;
 jdesc_JcOrderHistoryView :: () -> *JDesc {
     if jdc_JcOrderHistoryView return jdc_JcOrderHistoryView;
@@ -54,12 +55,25 @@ jdisp_JcOrderHistoryView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOrderHistoryView_m_jclinit_0 :: () -> JV {
+jcb_JcOrderHistoryView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderHistoryView_m_jclinit_0 :: () -> JV {
+    if jcf_JcOrderHistoryView {
+        jr_init_failed(jdesc_JcOrderHistoryView());
+        return JNULL;
+    }
     if !jci_JcOrderHistoryView {
         jci_JcOrderHistoryView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOrderHistoryView();
+        if jxp {
+            jcf_JcOrderHistoryView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

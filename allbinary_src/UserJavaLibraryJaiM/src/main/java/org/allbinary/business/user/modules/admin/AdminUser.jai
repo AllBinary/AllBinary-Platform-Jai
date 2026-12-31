@@ -9,6 +9,7 @@ jsv_JcAdminUser: [1] JV;
 jsd_JcAdminUser :: () {
 }
 jci_JcAdminUser: bool;
+jcf_JcAdminUser: bool;
 jdc_JcAdminUser: *JDesc;
 jdesc_JcAdminUser :: () -> *JDesc {
     if jdc_JcAdminUser return jdc_JcAdminUser;
@@ -42,12 +43,25 @@ jdisp_JcAdminUser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdminUser_m_jclinit_0 :: () -> JV {
+jcb_JcAdminUser :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUser_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdminUser_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdminUser {
+        jr_init_failed(jdesc_JcAdminUser());
+        return JNULL;
+    }
     if !jci_JcAdminUser {
         jci_JcAdminUser = true;
-        jt1 = s_JcUser_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdminUser();
+        if jxp {
+            jcf_JcAdminUser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

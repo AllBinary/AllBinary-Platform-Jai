@@ -10,6 +10,7 @@ jsv_JcTransformTag: [1] JV;
 jsd_JcTransformTag :: () {
 }
 jci_JcTransformTag: bool;
+jcf_JcTransformTag: bool;
 jdc_JcTransformTag: *JDesc;
 jdesc_JcTransformTag :: () -> *JDesc {
     if jdc_JcTransformTag return jdc_JcTransformTag;
@@ -44,12 +45,25 @@ jdisp_JcTransformTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformTag_m_jclinit_0 :: () -> JV {
+jcb_JcTransformTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformInfoTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTransformTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformTag {
+        jr_init_failed(jdesc_JcTransformTag());
+        return JNULL;
+    }
     if !jci_JcTransformTag {
         jci_JcTransformTag = true;
-        jt1 = s_JcTransformInfoTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTransformTag();
+        if jxp {
+            jcf_JcTransformTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

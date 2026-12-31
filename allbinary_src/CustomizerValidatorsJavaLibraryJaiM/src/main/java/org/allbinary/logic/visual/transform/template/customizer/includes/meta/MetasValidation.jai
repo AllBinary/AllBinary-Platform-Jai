@@ -16,6 +16,7 @@ jsv_JcMetasValidation: [1] JV;
 jsd_JcMetasValidation :: () {
 }
 jci_JcMetasValidation: bool;
+jcf_JcMetasValidation: bool;
 jdc_JcMetasValidation: *JDesc;
 jdesc_JcMetasValidation :: () -> *JDesc {
     if jdc_JcMetasValidation return jdc_JcMetasValidation;
@@ -58,12 +59,25 @@ jdisp_JcMetasValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMetasValidation_m_jclinit_0 :: () -> JV {
+jcb_JcMetasValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMetasValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcMetasValidation {
+        jr_init_failed(jdesc_JcMetasValidation());
+        return JNULL;
+    }
     if !jci_JcMetasValidation {
         jci_JcMetasValidation = true;
-        jt1 = s_JcValidation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMetasValidation();
+        if jxp {
+            jcf_JcMetasValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

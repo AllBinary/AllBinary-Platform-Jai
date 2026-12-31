@@ -13,6 +13,7 @@ jsv_JcScrollMapEvent: [1] JV;
 jsd_JcScrollMapEvent :: () {
 }
 jci_JcScrollMapEvent: bool;
+jcf_JcScrollMapEvent: bool;
 jdc_JcScrollMapEvent: *JDesc;
 jdesc_JcScrollMapEvent :: () -> *JDesc {
     if jdc_JcScrollMapEvent return jdc_JcScrollMapEvent;
@@ -49,12 +50,25 @@ jdisp_JcScrollMapEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollMapEvent_m_jclinit_0 :: () -> JV {
+jcb_JcScrollMapEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollMapEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollMapEvent {
+        jr_init_failed(jdesc_JcScrollMapEvent());
+        return JNULL;
+    }
     if !jci_JcScrollMapEvent {
         jci_JcScrollMapEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollMapEvent();
+        if jxp {
+            jcf_JcScrollMapEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

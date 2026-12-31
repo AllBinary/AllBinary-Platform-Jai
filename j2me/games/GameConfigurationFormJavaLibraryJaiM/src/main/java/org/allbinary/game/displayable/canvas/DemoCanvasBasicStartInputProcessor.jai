@@ -7,6 +7,7 @@ jsv_JcDemoCanvasBasicStartInputProcessor: [1] JV;
 jsd_JcDemoCanvasBasicStartInputProcessor :: () {
 }
 jci_JcDemoCanvasBasicStartInputProcessor: bool;
+jcf_JcDemoCanvasBasicStartInputProcessor: bool;
 jdc_JcDemoCanvasBasicStartInputProcessor: *JDesc;
 jdesc_JcDemoCanvasBasicStartInputProcessor :: () -> *JDesc {
     if jdc_JcDemoCanvasBasicStartInputProcessor return jdc_JcDemoCanvasBasicStartInputProcessor;
@@ -33,12 +34,25 @@ jdisp_JcDemoCanvasBasicStartInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcDemoCanvasBasicStartInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcDemoCanvasBasicStartInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicMenuInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDemoCanvasBasicStartInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcDemoCanvasBasicStartInputProcessor {
+        jr_init_failed(jdesc_JcDemoCanvasBasicStartInputProcessor());
+        return JNULL;
+    }
     if !jci_JcDemoCanvasBasicStartInputProcessor {
         jci_JcDemoCanvasBasicStartInputProcessor = true;
-        jt1 = s_JcBasicMenuInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDemoCanvasBasicStartInputProcessor();
+        if jxp {
+            jcf_JcDemoCanvasBasicStartInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

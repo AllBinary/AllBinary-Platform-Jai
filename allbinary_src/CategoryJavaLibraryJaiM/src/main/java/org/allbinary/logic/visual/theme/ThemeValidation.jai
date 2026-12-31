@@ -34,6 +34,7 @@ jsv_JcThemeValidation: [1] JV;
 jsd_JcThemeValidation :: () {
 }
 jci_JcThemeValidation: bool;
+jcf_JcThemeValidation: bool;
 jdc_JcThemeValidation: *JDesc;
 jdesc_JcThemeValidation :: () -> *JDesc {
     if jdc_JcThemeValidation return jdc_JcThemeValidation;
@@ -109,9 +110,22 @@ jdisp_JcThemeValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcThemeValidation :: () -> JV {
+    return JNULL;
+}
 s_JcThemeValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcThemeValidation {
+        jr_init_failed(jdesc_JcThemeValidation());
+        return JNULL;
+    }
     if !jci_JcThemeValidation {
         jci_JcThemeValidation = true;
+        jcb_JcThemeValidation();
+        if jxp {
+            jcf_JcThemeValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

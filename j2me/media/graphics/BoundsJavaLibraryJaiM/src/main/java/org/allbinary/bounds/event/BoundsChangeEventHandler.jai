@@ -9,6 +9,7 @@ jsd_JcBoundsChangeEventHandler :: () {
     jsv_JcBoundsChangeEventHandler[0] = JNULL;
 }
 jci_JcBoundsChangeEventHandler: bool;
+jcf_JcBoundsChangeEventHandler: bool;
 jdc_JcBoundsChangeEventHandler: *JDesc;
 jdesc_JcBoundsChangeEventHandler :: () -> *JDesc {
     if jdc_JcBoundsChangeEventHandler return jdc_JcBoundsChangeEventHandler;
@@ -38,15 +39,28 @@ jdisp_JcBoundsChangeEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBoundsChangeEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcBoundsChangeEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcBoundsChangeEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBoundsChangeEventHandler[X_JcBoundsChangeEventHandler_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcBoundsChangeEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcBoundsChangeEventHandler {
+        jr_init_failed(jdesc_JcBoundsChangeEventHandler());
+        return JNULL;
+    }
     if !jci_JcBoundsChangeEventHandler {
         jci_JcBoundsChangeEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBoundsChangeEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBoundsChangeEventHandler[X_JcBoundsChangeEventHandler_f_SINGLETON] = jt1;
+        jcb_JcBoundsChangeEventHandler();
+        if jxp {
+            jcf_JcBoundsChangeEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

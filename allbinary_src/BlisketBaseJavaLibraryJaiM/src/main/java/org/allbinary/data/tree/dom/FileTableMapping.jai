@@ -10,6 +10,7 @@ jsv_JcFileTableMapping: [1] JV;
 jsd_JcFileTableMapping :: () {
 }
 jci_JcFileTableMapping: bool;
+jcf_JcFileTableMapping: bool;
 jdc_JcFileTableMapping: *JDesc;
 jdesc_JcFileTableMapping :: () -> *JDesc {
     if jdc_JcFileTableMapping return jdc_JcFileTableMapping;
@@ -42,9 +43,22 @@ jdisp_JcFileTableMapping :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFileTableMapping :: () -> JV {
+    return JNULL;
+}
 s_JcFileTableMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileTableMapping {
+        jr_init_failed(jdesc_JcFileTableMapping());
+        return JNULL;
+    }
     if !jci_JcFileTableMapping {
         jci_JcFileTableMapping = true;
+        jcb_JcFileTableMapping();
+        if jxp {
+            jcf_JcFileTableMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

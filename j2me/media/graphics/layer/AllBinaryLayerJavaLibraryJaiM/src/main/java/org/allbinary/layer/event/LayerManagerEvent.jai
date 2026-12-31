@@ -11,6 +11,7 @@ jsv_JcLayerManagerEvent: [1] JV;
 jsd_JcLayerManagerEvent :: () {
 }
 jci_JcLayerManagerEvent: bool;
+jcf_JcLayerManagerEvent: bool;
 jdc_JcLayerManagerEvent: *JDesc;
 jdesc_JcLayerManagerEvent :: () -> *JDesc {
     if jdc_JcLayerManagerEvent return jdc_JcLayerManagerEvent;
@@ -43,12 +44,25 @@ jdisp_JcLayerManagerEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerManagerEvent_m_jclinit_0 :: () -> JV {
+jcb_JcLayerManagerEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLayerManagerEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerManagerEvent {
+        jr_init_failed(jdesc_JcLayerManagerEvent());
+        return JNULL;
+    }
     if !jci_JcLayerManagerEvent {
         jci_JcLayerManagerEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLayerManagerEvent();
+        if jxp {
+            jcf_JcLayerManagerEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

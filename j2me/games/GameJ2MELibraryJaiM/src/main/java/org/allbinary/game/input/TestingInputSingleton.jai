@@ -8,6 +8,7 @@
 //@sel Z_jm__processInput_1
 //@sel Z_jm__paint_1
 //@sel Z_jm__implmentsGameInputInterface_0
+//@fld Q_f__lockObject
 //@fld Q_f__inputProcessorArray
 //@fld Q_f__testInputPaintable
 jsv_JcTestingInputSingleton: [1] JV;
@@ -16,6 +17,7 @@ jsd_JcTestingInputSingleton :: () {
     jsv_JcTestingInputSingleton[0] = JNULL;
 }
 jci_JcTestingInputSingleton: bool;
+jcf_JcTestingInputSingleton: bool;
 jdc_JcTestingInputSingleton: *JDesc;
 jdesc_JcTestingInputSingleton :: () -> *JDesc {
     if jdc_JcTestingInputSingleton return jdc_JcTestingInputSingleton;
@@ -23,6 +25,7 @@ jdesc_JcTestingInputSingleton :: () -> *JDesc {
     jdc_JcTestingInputSingleton = d;
     jr_set_super(d, jdesc_JcAllBinaryGameLayer());
     jr_add_interface_name(d, "JcGameInputInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__inputProcessorArray, JNULL);
     jr_add_slot(d, Q_f__testInputPaintable, JNULL);
     jr_link(d);
@@ -58,15 +61,28 @@ jdisp_JcTestingInputSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTestingInputSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcTestingInputSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryGameLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTestingInputSingleton_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTestingInputSingleton[X_JcTestingInputSingleton_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTestingInputSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcTestingInputSingleton {
+        jr_init_failed(jdesc_JcTestingInputSingleton());
+        return JNULL;
+    }
     if !jci_JcTestingInputSingleton {
         jci_JcTestingInputSingleton = true;
-        jt1 = s_JcAllBinaryGameLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTestingInputSingleton_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTestingInputSingleton[X_JcTestingInputSingleton_f_instance] = jt1;
+        jcb_JcTestingInputSingleton();
+        if jxp {
+            jcf_JcTestingInputSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -100,6 +116,10 @@ i_JcTestingInputSingleton_m_jinit__JcTestingInputSingleton_0 :: (jthis: JV) -> J
     jt4 = s_JcViewPosition_m_jm__getInstanceD_0();
     if jxp return JNULL;
     jt5 = i_JcAllBinaryGameLayer_m_jinit__JcAllBinaryGameLayer_3(jthis, jt2, jt3, jt4);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcInputFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -222,6 +242,8 @@ i_JcTestingInputSingleton_m_jm__processInputList_2 :: (jthis: JV, a1: JV, a2: JV
     v_l__index: JV;
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     v_l__key = jI(0);
     v_l__gameKeyEvent = JNULL;
     jt1 = jr_send(v_l__list, Z_jm__size_0, JV.[]);
@@ -263,6 +285,8 @@ i_JcTestingInputSingleton_m_jm__processInput_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         return jt1;
     }
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
     if jxp return JNULL;
     jt2 = jr_send(jthis, Z_jm__processInputList_2, JV.[v_l__allbinaryLayerManager, jt1]);

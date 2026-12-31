@@ -7,6 +7,7 @@ jsv_JcPointsInterface: [1] JV;
 jsd_JcPointsInterface :: () {
 }
 jci_JcPointsInterface: bool;
+jcf_JcPointsInterface: bool;
 jdc_JcPointsInterface: *JDesc;
 jdesc_JcPointsInterface :: () -> *JDesc {
     if jdc_JcPointsInterface return jdc_JcPointsInterface;
@@ -33,9 +34,22 @@ jdisp_JcPointsInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPointsInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPointsInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPointsInterface {
+        jr_init_failed(jdesc_JcPointsInterface());
+        return JNULL;
+    }
     if !jci_JcPointsInterface {
         jci_JcPointsInterface = true;
+        jcb_JcPointsInterface();
+        if jxp {
+            jcf_JcPointsInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

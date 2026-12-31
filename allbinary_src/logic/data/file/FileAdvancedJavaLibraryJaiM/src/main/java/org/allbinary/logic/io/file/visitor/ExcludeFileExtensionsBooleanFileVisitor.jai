@@ -8,6 +8,7 @@ jsv_JcExcludeFileExtensionsBooleanFileVisitor: [1] JV;
 jsd_JcExcludeFileExtensionsBooleanFileVisitor :: () {
 }
 jci_JcExcludeFileExtensionsBooleanFileVisitor: bool;
+jcf_JcExcludeFileExtensionsBooleanFileVisitor: bool;
 jdc_JcExcludeFileExtensionsBooleanFileVisitor: *JDesc;
 jdesc_JcExcludeFileExtensionsBooleanFileVisitor :: () -> *JDesc {
     if jdc_JcExcludeFileExtensionsBooleanFileVisitor return jdc_JcExcludeFileExtensionsBooleanFileVisitor;
@@ -36,12 +37,25 @@ jdisp_JcExcludeFileExtensionsBooleanFileVisitor :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
-s_JcExcludeFileExtensionsBooleanFileVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcExcludeFileExtensionsBooleanFileVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBooleanFileVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcExcludeFileExtensionsBooleanFileVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcExcludeFileExtensionsBooleanFileVisitor {
+        jr_init_failed(jdesc_JcExcludeFileExtensionsBooleanFileVisitor());
+        return JNULL;
+    }
     if !jci_JcExcludeFileExtensionsBooleanFileVisitor {
         jci_JcExcludeFileExtensionsBooleanFileVisitor = true;
-        jt1 = s_JcBooleanFileVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcExcludeFileExtensionsBooleanFileVisitor();
+        if jxp {
+            jcf_JcExcludeFileExtensionsBooleanFileVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

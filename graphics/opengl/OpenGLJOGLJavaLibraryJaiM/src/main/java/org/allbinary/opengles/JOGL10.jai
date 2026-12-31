@@ -116,6 +116,7 @@ jsv_JcJOGL10: [1] JV;
 jsd_JcJOGL10 :: () {
 }
 jci_JcJOGL10: bool;
+jcf_JcJOGL10: bool;
 jdc_JcJOGL10: *JDesc;
 jdesc_JcJOGL10 :: () -> *JDesc {
     if jdc_JcJOGL10 return jdc_JcJOGL10;
@@ -346,9 +347,22 @@ jdisp_JcJOGL10 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcJOGL10 :: () -> JV {
+    return JNULL;
+}
 s_JcJOGL10_m_jclinit_0 :: () -> JV {
+    if jcf_JcJOGL10 {
+        jr_init_failed(jdesc_JcJOGL10());
+        return JNULL;
+    }
     if !jci_JcJOGL10 {
         jci_JcJOGL10 = true;
+        jcb_JcJOGL10();
+        if jxp {
+            jcf_JcJOGL10 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

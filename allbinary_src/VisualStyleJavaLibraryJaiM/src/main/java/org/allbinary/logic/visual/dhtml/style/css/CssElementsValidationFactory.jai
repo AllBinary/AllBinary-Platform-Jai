@@ -6,6 +6,7 @@ jsv_JcCssElementsValidationFactory: [1] JV;
 jsd_JcCssElementsValidationFactory :: () {
 }
 jci_JcCssElementsValidationFactory: bool;
+jcf_JcCssElementsValidationFactory: bool;
 jdc_JcCssElementsValidationFactory: *JDesc;
 jdesc_JcCssElementsValidationFactory :: () -> *JDesc {
     if jdc_JcCssElementsValidationFactory return jdc_JcCssElementsValidationFactory;
@@ -33,9 +34,22 @@ jdisp_JcCssElementsValidationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCssElementsValidationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcCssElementsValidationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCssElementsValidationFactory {
+        jr_init_failed(jdesc_JcCssElementsValidationFactory());
+        return JNULL;
+    }
     if !jci_JcCssElementsValidationFactory {
         jci_JcCssElementsValidationFactory = true;
+        jcb_JcCssElementsValidationFactory();
+        if jxp {
+            jcf_JcCssElementsValidationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

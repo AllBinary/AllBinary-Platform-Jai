@@ -14,6 +14,7 @@ jsv_JcNewPasswordEmail: [1] JV;
 jsd_JcNewPasswordEmail :: () {
 }
 jci_JcNewPasswordEmail: bool;
+jcf_JcNewPasswordEmail: bool;
 jdc_JcNewPasswordEmail: *JDesc;
 jdesc_JcNewPasswordEmail :: () -> *JDesc {
     if jdc_JcNewPasswordEmail return jdc_JcNewPasswordEmail;
@@ -49,9 +50,22 @@ jdisp_JcNewPasswordEmail :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNewPasswordEmail :: () -> JV {
+    return JNULL;
+}
 s_JcNewPasswordEmail_m_jclinit_0 :: () -> JV {
+    if jcf_JcNewPasswordEmail {
+        jr_init_failed(jdesc_JcNewPasswordEmail());
+        return JNULL;
+    }
     if !jci_JcNewPasswordEmail {
         jci_JcNewPasswordEmail = true;
+        jcb_JcNewPasswordEmail();
+        if jxp {
+            jcf_JcNewPasswordEmail = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

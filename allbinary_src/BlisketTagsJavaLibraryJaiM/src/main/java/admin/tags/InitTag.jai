@@ -6,6 +6,7 @@ jsv_JcInitTag: [1] JV;
 jsd_JcInitTag :: () {
 }
 jci_JcInitTag: bool;
+jcf_JcInitTag: bool;
 jdc_JcInitTag: *JDesc;
 jdesc_JcInitTag :: () -> *JDesc {
     if jdc_JcInitTag return jdc_JcInitTag;
@@ -33,12 +34,25 @@ jdisp_JcInitTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInitTag_m_jclinit_0 :: () -> JV {
+jcb_JcInitTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInitTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitTag {
+        jr_init_failed(jdesc_JcInitTag());
+        return JNULL;
+    }
     if !jci_JcInitTag {
         jci_JcInitTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInitTag();
+        if jxp {
+            jcf_JcInitTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -20,6 +20,7 @@ jsd_JcDemoGameBehavior :: () {
     jsv_JcDemoGameBehavior[0] = JNULL;
 }
 jci_JcDemoGameBehavior: bool;
+jcf_JcDemoGameBehavior: bool;
 jdc_JcDemoGameBehavior: *JDesc;
 jdesc_JcDemoGameBehavior :: () -> *JDesc {
     if jdc_JcDemoGameBehavior return jdc_JcDemoGameBehavior;
@@ -70,13 +71,26 @@ jdisp_JcDemoGameBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDemoGameBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcDemoGameBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDemoGameBehavior_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDemoGameBehavior[X_JcDemoGameBehavior_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDemoGameBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcDemoGameBehavior {
+        jr_init_failed(jdesc_JcDemoGameBehavior());
+        return JNULL;
+    }
     if !jci_JcDemoGameBehavior {
         jci_JcDemoGameBehavior = true;
-        jt1 = s_JcDemoGameBehavior_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDemoGameBehavior[X_JcDemoGameBehavior_f_instance] = jt1;
+        jcb_JcDemoGameBehavior();
+        if jxp {
+            jcf_JcDemoGameBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

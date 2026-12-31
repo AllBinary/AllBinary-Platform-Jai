@@ -12,6 +12,7 @@ jsv_JcEditCssValidationView: [1] JV;
 jsd_JcEditCssValidationView :: () {
 }
 jci_JcEditCssValidationView: bool;
+jcf_JcEditCssValidationView: bool;
 jdc_JcEditCssValidationView: *JDesc;
 jdesc_JcEditCssValidationView :: () -> *JDesc {
     if jdc_JcEditCssValidationView return jdc_JcEditCssValidationView;
@@ -48,12 +49,25 @@ jdisp_JcEditCssValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcEditCssValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcEditCssValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCssCustomizerView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcEditCssValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcEditCssValidationView {
+        jr_init_failed(jdesc_JcEditCssValidationView());
+        return JNULL;
+    }
     if !jci_JcEditCssValidationView {
         jci_JcEditCssValidationView = true;
-        jt1 = s_JcCssCustomizerView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcEditCssValidationView();
+        if jxp {
+            jcf_JcEditCssValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

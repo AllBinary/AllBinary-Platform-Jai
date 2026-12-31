@@ -9,6 +9,7 @@ jsv_JcColorChangeEvent: [1] JV;
 jsd_JcColorChangeEvent :: () {
 }
 jci_JcColorChangeEvent: bool;
+jcf_JcColorChangeEvent: bool;
 jdc_JcColorChangeEvent: *JDesc;
 jdesc_JcColorChangeEvent :: () -> *JDesc {
     if jdc_JcColorChangeEvent return jdc_JcColorChangeEvent;
@@ -38,12 +39,25 @@ jdisp_JcColorChangeEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorChangeEvent_m_jclinit_0 :: () -> JV {
+jcb_JcColorChangeEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcColorChangeEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorChangeEvent {
+        jr_init_failed(jdesc_JcColorChangeEvent());
+        return JNULL;
+    }
     if !jci_JcColorChangeEvent {
         jci_JcColorChangeEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcColorChangeEvent();
+        if jxp {
+            jcf_JcColorChangeEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

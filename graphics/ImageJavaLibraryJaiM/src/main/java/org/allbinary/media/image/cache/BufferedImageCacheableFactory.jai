@@ -7,6 +7,7 @@ jsv_JcBufferedImageCacheableFactory: [1] JV;
 jsd_JcBufferedImageCacheableFactory :: () {
 }
 jci_JcBufferedImageCacheableFactory: bool;
+jcf_JcBufferedImageCacheableFactory: bool;
 jdc_JcBufferedImageCacheableFactory: *JDesc;
 jdesc_JcBufferedImageCacheableFactory :: () -> *JDesc {
     if jdc_JcBufferedImageCacheableFactory return jdc_JcBufferedImageCacheableFactory;
@@ -37,9 +38,22 @@ jdisp_JcBufferedImageCacheableFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBufferedImageCacheableFactory :: () -> JV {
+    return JNULL;
+}
 s_JcBufferedImageCacheableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBufferedImageCacheableFactory {
+        jr_init_failed(jdesc_JcBufferedImageCacheableFactory());
+        return JNULL;
+    }
     if !jci_JcBufferedImageCacheableFactory {
         jci_JcBufferedImageCacheableFactory = true;
+        jcb_JcBufferedImageCacheableFactory();
+        if jxp {
+            jcf_JcBufferedImageCacheableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

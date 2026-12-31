@@ -16,6 +16,7 @@ jsv_JcFillAnimation: [1] JV;
 jsd_JcFillAnimation :: () {
 }
 jci_JcFillAnimation: bool;
+jcf_JcFillAnimation: bool;
 jdc_JcFillAnimation: *JDesc;
 jdesc_JcFillAnimation :: () -> *JDesc {
     if jdc_JcFillAnimation return jdc_JcFillAnimation;
@@ -57,12 +58,25 @@ jdisp_JcFillAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFillAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcFillAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcIndexedAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcFillAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcFillAnimation {
+        jr_init_failed(jdesc_JcFillAnimation());
+        return JNULL;
+    }
     if !jci_JcFillAnimation {
         jci_JcFillAnimation = true;
-        jt1 = s_JcIndexedAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcFillAnimation();
+        if jxp {
+            jcf_JcFillAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

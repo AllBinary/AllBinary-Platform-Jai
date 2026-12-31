@@ -16,6 +16,7 @@ jsv_JcAndroidGameStatistics: [1] JV;
 jsd_JcAndroidGameStatistics :: () {
 }
 jci_JcAndroidGameStatistics: bool;
+jcf_JcAndroidGameStatistics: bool;
 jdc_JcAndroidGameStatistics: *JDesc;
 jdesc_JcAndroidGameStatistics :: () -> *JDesc {
     if jdc_JcAndroidGameStatistics return jdc_JcAndroidGameStatistics;
@@ -58,12 +59,25 @@ jdisp_JcAndroidGameStatistics :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidGameStatistics_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidGameStatistics :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseGameStatistics_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAndroidGameStatistics_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidGameStatistics {
+        jr_init_failed(jdesc_JcAndroidGameStatistics());
+        return JNULL;
+    }
     if !jci_JcAndroidGameStatistics {
         jci_JcAndroidGameStatistics = true;
-        jt1 = s_JcBaseGameStatistics_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAndroidGameStatistics();
+        if jxp {
+            jcf_JcAndroidGameStatistics = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

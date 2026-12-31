@@ -6,6 +6,7 @@ jsv_JcIdGeneratorEntityFactory: [1] JV;
 jsd_JcIdGeneratorEntityFactory :: () {
 }
 jci_JcIdGeneratorEntityFactory: bool;
+jcf_JcIdGeneratorEntityFactory: bool;
 jdc_JcIdGeneratorEntityFactory: *JDesc;
 jdesc_JcIdGeneratorEntityFactory :: () -> *JDesc {
     if jdc_JcIdGeneratorEntityFactory return jdc_JcIdGeneratorEntityFactory;
@@ -33,9 +34,22 @@ jdisp_JcIdGeneratorEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcIdGeneratorEntityFactory :: () -> JV {
+    return JNULL;
+}
 s_JcIdGeneratorEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcIdGeneratorEntityFactory {
+        jr_init_failed(jdesc_JcIdGeneratorEntityFactory());
+        return JNULL;
+    }
     if !jci_JcIdGeneratorEntityFactory {
         jci_JcIdGeneratorEntityFactory = true;
+        jcb_JcIdGeneratorEntityFactory();
+        if jxp {
+            jcf_JcIdGeneratorEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

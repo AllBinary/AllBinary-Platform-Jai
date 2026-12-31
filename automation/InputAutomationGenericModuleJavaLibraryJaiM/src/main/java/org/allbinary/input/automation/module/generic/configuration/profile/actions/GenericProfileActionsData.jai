@@ -8,6 +8,7 @@ jsd_JcGenericProfileActionsData :: () {
     jsv_JcGenericProfileActionsData[0] = JNULL;
 }
 jci_JcGenericProfileActionsData: bool;
+jcf_JcGenericProfileActionsData: bool;
 jdc_JcGenericProfileActionsData: *JDesc;
 jdesc_JcGenericProfileActionsData :: () -> *JDesc {
     if jdc_JcGenericProfileActionsData return jdc_JcGenericProfileActionsData;
@@ -35,10 +36,23 @@ jdisp_JcGenericProfileActionsData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericProfileActionsData :: () -> JV {
+    jsv_JcGenericProfileActionsData[X_JcGenericProfileActionsData_f_NAME] = jr_s("GENERIC_CONFIGURATION_PROFILE_ACTIONS_NAME");
+    return JNULL;
+}
 s_JcGenericProfileActionsData_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfileActionsData {
+        jr_init_failed(jdesc_JcGenericProfileActionsData());
+        return JNULL;
+    }
     if !jci_JcGenericProfileActionsData {
         jci_JcGenericProfileActionsData = true;
-        jsv_JcGenericProfileActionsData[X_JcGenericProfileActionsData_f_NAME] = jr_s("GENERIC_CONFIGURATION_PROFILE_ACTIONS_NAME");
+        jcb_JcGenericProfileActionsData();
+        if jxp {
+            jcf_JcGenericProfileActionsData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

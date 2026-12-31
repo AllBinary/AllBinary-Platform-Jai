@@ -34,6 +34,7 @@ jsv_JcAllBinaryTiledLayer: [1] JV;
 jsd_JcAllBinaryTiledLayer :: () {
 }
 jci_JcAllBinaryTiledLayer: bool;
+jcf_JcAllBinaryTiledLayer: bool;
 jdc_JcAllBinaryTiledLayer: *JDesc;
 jdesc_JcAllBinaryTiledLayer :: () -> *JDesc {
     if jdc_JcAllBinaryTiledLayer return jdc_JcAllBinaryTiledLayer;
@@ -109,12 +110,25 @@ jdisp_JcAllBinaryTiledLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryTiledLayer_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryTiledLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryTiledLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryTiledLayer {
+        jr_init_failed(jdesc_JcAllBinaryTiledLayer());
+        return JNULL;
+    }
     if !jci_JcAllBinaryTiledLayer {
         jci_JcAllBinaryTiledLayer = true;
-        jt1 = s_JcLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAllBinaryTiledLayer();
+        if jxp {
+            jcf_JcAllBinaryTiledLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

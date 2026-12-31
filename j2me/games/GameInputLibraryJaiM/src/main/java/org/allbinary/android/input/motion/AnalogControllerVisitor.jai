@@ -7,6 +7,7 @@ jsv_JcAnalogControllerVisitor: [1] JV;
 jsd_JcAnalogControllerVisitor :: () {
 }
 jci_JcAnalogControllerVisitor: bool;
+jcf_JcAnalogControllerVisitor: bool;
 jdc_JcAnalogControllerVisitor: *JDesc;
 jdesc_JcAnalogControllerVisitor :: () -> *JDesc {
     if jdc_JcAnalogControllerVisitor return jdc_JcAnalogControllerVisitor;
@@ -36,9 +37,22 @@ jdisp_JcAnalogControllerVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAnalogControllerVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcAnalogControllerVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnalogControllerVisitor {
+        jr_init_failed(jdesc_JcAnalogControllerVisitor());
+        return JNULL;
+    }
     if !jci_JcAnalogControllerVisitor {
         jci_JcAnalogControllerVisitor = true;
+        jcb_JcAnalogControllerVisitor();
+        if jxp {
+            jcf_JcAnalogControllerVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

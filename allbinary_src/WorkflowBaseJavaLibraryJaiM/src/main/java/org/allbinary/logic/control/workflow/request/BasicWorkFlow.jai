@@ -24,6 +24,7 @@ jsv_JcBasicWorkFlow: [1] JV;
 jsd_JcBasicWorkFlow :: () {
 }
 jci_JcBasicWorkFlow: bool;
+jcf_JcBasicWorkFlow: bool;
 jdc_JcBasicWorkFlow: *JDesc;
 jdesc_JcBasicWorkFlow :: () -> *JDesc {
     if jdc_JcBasicWorkFlow return jdc_JcBasicWorkFlow;
@@ -82,9 +83,22 @@ jdisp_JcBasicWorkFlow :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicWorkFlow :: () -> JV {
+    return JNULL;
+}
 s_JcBasicWorkFlow_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicWorkFlow {
+        jr_init_failed(jdesc_JcBasicWorkFlow());
+        return JNULL;
+    }
     if !jci_JcBasicWorkFlow {
         jci_JcBasicWorkFlow = true;
+        jcb_JcBasicWorkFlow();
+        if jxp {
+            jcf_JcBasicWorkFlow = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

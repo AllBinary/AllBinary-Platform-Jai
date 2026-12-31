@@ -12,6 +12,7 @@ jsv_JcLurchAI: [1] JV;
 jsd_JcLurchAI :: () {
 }
 jci_JcLurchAI: bool;
+jcf_JcLurchAI: bool;
 jdc_JcLurchAI: *JDesc;
 jdesc_JcLurchAI :: () -> *JDesc {
     if jdc_JcLurchAI return jdc_JcLurchAI;
@@ -46,12 +47,25 @@ jdisp_JcLurchAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLurchAI_m_jclinit_0 :: () -> JV {
+jcb_JcLurchAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLurchAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcLurchAI {
+        jr_init_failed(jdesc_JcLurchAI());
+        return JNULL;
+    }
     if !jci_JcLurchAI {
         jci_JcLurchAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLurchAI();
+        if jxp {
+            jcf_JcLurchAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcRestGameObjectInterface: [1] JV;
 jsd_JcRestGameObjectInterface :: () {
 }
 jci_JcRestGameObjectInterface: bool;
+jcf_JcRestGameObjectInterface: bool;
 jdc_JcRestGameObjectInterface: *JDesc;
 jdesc_JcRestGameObjectInterface :: () -> *JDesc {
     if jdc_JcRestGameObjectInterface return jdc_JcRestGameObjectInterface;
@@ -33,9 +34,22 @@ jdisp_JcRestGameObjectInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcRestGameObjectInterface :: () -> JV {
+    return JNULL;
+}
 s_JcRestGameObjectInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcRestGameObjectInterface {
+        jr_init_failed(jdesc_JcRestGameObjectInterface());
+        return JNULL;
+    }
     if !jci_JcRestGameObjectInterface {
         jci_JcRestGameObjectInterface = true;
+        jcb_JcRestGameObjectInterface();
+        if jxp {
+            jcf_JcRestGameObjectInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcSpecialAnalogRightGameInputProcessor: [1] JV;
 jsd_JcSpecialAnalogRightGameInputProcessor :: () {
 }
 jci_JcSpecialAnalogRightGameInputProcessor: bool;
+jcf_JcSpecialAnalogRightGameInputProcessor: bool;
 jdc_JcSpecialAnalogRightGameInputProcessor: *JDesc;
 jdesc_JcSpecialAnalogRightGameInputProcessor :: () -> *JDesc {
     if jdc_JcSpecialAnalogRightGameInputProcessor return jdc_JcSpecialAnalogRightGameInputProcessor;
@@ -33,12 +34,25 @@ jdisp_JcSpecialAnalogRightGameInputProcessor :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialAnalogRightGameInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialAnalogRightGameInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialAnalogRightGameInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialAnalogRightGameInputProcessor {
+        jr_init_failed(jdesc_JcSpecialAnalogRightGameInputProcessor());
+        return JNULL;
+    }
     if !jci_JcSpecialAnalogRightGameInputProcessor {
         jci_JcSpecialAnalogRightGameInputProcessor = true;
-        jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpecialAnalogRightGameInputProcessor();
+        if jxp {
+            jcf_JcSpecialAnalogRightGameInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

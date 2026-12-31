@@ -7,6 +7,7 @@ jsv_JcInventoryTag: [1] JV;
 jsd_JcInventoryTag :: () {
 }
 jci_JcInventoryTag: bool;
+jcf_JcInventoryTag: bool;
 jdc_JcInventoryTag: *JDesc;
 jdesc_JcInventoryTag :: () -> *JDesc {
     if jdc_JcInventoryTag return jdc_JcInventoryTag;
@@ -36,12 +37,25 @@ jdisp_JcInventoryTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventoryTag_m_jclinit_0 :: () -> JV {
+jcb_JcInventoryTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInventoryTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryTag {
+        jr_init_failed(jdesc_JcInventoryTag());
+        return JNULL;
+    }
     if !jci_JcInventoryTag {
         jci_JcInventoryTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInventoryTag();
+        if jxp {
+            jcf_JcInventoryTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

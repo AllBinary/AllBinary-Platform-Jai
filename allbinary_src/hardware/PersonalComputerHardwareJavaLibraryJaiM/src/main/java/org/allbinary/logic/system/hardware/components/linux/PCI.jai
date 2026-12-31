@@ -9,6 +9,7 @@ jsv_JcPCI: [1] JV;
 jsd_JcPCI :: () {
 }
 jci_JcPCI: bool;
+jcf_JcPCI: bool;
 jdc_JcPCI: *JDesc;
 jdesc_JcPCI :: () -> *JDesc {
     if jdc_JcPCI return jdc_JcPCI;
@@ -40,9 +41,22 @@ jdisp_JcPCI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPCI :: () -> JV {
+    return JNULL;
+}
 s_JcPCI_m_jclinit_0 :: () -> JV {
+    if jcf_JcPCI {
+        jr_init_failed(jdesc_JcPCI());
+        return JNULL;
+    }
     if !jci_JcPCI {
         jci_JcPCI = true;
+        jcb_JcPCI();
+        if jxp {
+            jcf_JcPCI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

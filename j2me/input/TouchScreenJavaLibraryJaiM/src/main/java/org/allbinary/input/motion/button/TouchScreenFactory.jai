@@ -22,6 +22,7 @@ jsd_JcTouchScreenFactory :: () {
     jsv_JcTouchScreenFactory[0] = JNULL;
 }
 jci_JcTouchScreenFactory: bool;
+jcf_JcTouchScreenFactory: bool;
 jdc_JcTouchScreenFactory: *JDesc;
 jdesc_JcTouchScreenFactory :: () -> *JDesc {
     if jdc_JcTouchScreenFactory return jdc_JcTouchScreenFactory;
@@ -72,13 +73,26 @@ jdisp_JcTouchScreenFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchScreenFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTouchScreenFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTouchScreenFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTouchScreenFactory[X_JcTouchScreenFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcTouchScreenFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchScreenFactory {
+        jr_init_failed(jdesc_JcTouchScreenFactory());
+        return JNULL;
+    }
     if !jci_JcTouchScreenFactory {
         jci_JcTouchScreenFactory = true;
-        jt1 = s_JcTouchScreenFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTouchScreenFactory[X_JcTouchScreenFactory_f_SINGLETON] = jt1;
+        jcb_JcTouchScreenFactory();
+        if jxp {
+            jcf_JcTouchScreenFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

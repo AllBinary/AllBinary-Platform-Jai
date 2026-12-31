@@ -8,6 +8,7 @@ jsv_JcCategoryPropertiesView: [1] JV;
 jsd_JcCategoryPropertiesView :: () {
 }
 jci_JcCategoryPropertiesView: bool;
+jcf_JcCategoryPropertiesView: bool;
 jdc_JcCategoryPropertiesView: *JDesc;
 jdesc_JcCategoryPropertiesView :: () -> *JDesc {
     if jdc_JcCategoryPropertiesView return jdc_JcCategoryPropertiesView;
@@ -36,9 +37,22 @@ jdisp_JcCategoryPropertiesView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryPropertiesView :: () -> JV {
+    return JNULL;
+}
 s_JcCategoryPropertiesView_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryPropertiesView {
+        jr_init_failed(jdesc_JcCategoryPropertiesView());
+        return JNULL;
+    }
     if !jci_JcCategoryPropertiesView {
         jci_JcCategoryPropertiesView = true;
+        jcb_JcCategoryPropertiesView();
+        if jxp {
+            jcf_JcCategoryPropertiesView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

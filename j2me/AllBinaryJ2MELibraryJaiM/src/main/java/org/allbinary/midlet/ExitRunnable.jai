@@ -12,6 +12,7 @@ jsv_JcExitRunnable: [1] JV;
 jsd_JcExitRunnable :: () {
 }
 jci_JcExitRunnable: bool;
+jcf_JcExitRunnable: bool;
 jdc_JcExitRunnable: *JDesc;
 jdesc_JcExitRunnable :: () -> *JDesc {
     if jdc_JcExitRunnable return jdc_JcExitRunnable;
@@ -44,9 +45,22 @@ jdisp_JcExitRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcExitRunnable :: () -> JV {
+    return JNULL;
+}
 s_JcExitRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcExitRunnable {
+        jr_init_failed(jdesc_JcExitRunnable());
+        return JNULL;
+    }
     if !jci_JcExitRunnable {
         jci_JcExitRunnable = true;
+        jcb_JcExitRunnable();
+        if jxp {
+            jcf_JcExitRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

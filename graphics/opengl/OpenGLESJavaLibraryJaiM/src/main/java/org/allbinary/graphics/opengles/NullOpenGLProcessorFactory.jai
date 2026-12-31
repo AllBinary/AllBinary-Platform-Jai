@@ -8,6 +8,7 @@ jsd_JcNullOpenGLProcessorFactory :: () {
     jsv_JcNullOpenGLProcessorFactory[0] = JNULL;
 }
 jci_JcNullOpenGLProcessorFactory: bool;
+jcf_JcNullOpenGLProcessorFactory: bool;
 jdc_JcNullOpenGLProcessorFactory: *JDesc;
 jdesc_JcNullOpenGLProcessorFactory :: () -> *JDesc {
     if jdc_JcNullOpenGLProcessorFactory return jdc_JcNullOpenGLProcessorFactory;
@@ -35,13 +36,26 @@ jdisp_JcNullOpenGLProcessorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullOpenGLProcessorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcNullOpenGLProcessorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullOpenGLProcessorFactory[X_JcNullOpenGLProcessorFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcNullOpenGLProcessorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullOpenGLProcessorFactory {
+        jr_init_failed(jdesc_JcNullOpenGLProcessorFactory());
+        return JNULL;
+    }
     if !jci_JcNullOpenGLProcessorFactory {
         jci_JcNullOpenGLProcessorFactory = true;
-        jt1 = s_JcOpenGLProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullOpenGLProcessorFactory[X_JcNullOpenGLProcessorFactory_f_instance] = jt1;
+        jcb_JcNullOpenGLProcessorFactory();
+        if jxp {
+            jcf_JcNullOpenGLProcessorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -29,6 +29,7 @@ jsv_JcAbFileInterface: [1] JV;
 jsd_JcAbFileInterface :: () {
 }
 jci_JcAbFileInterface: bool;
+jcf_JcAbFileInterface: bool;
 jdc_JcAbFileInterface: *JDesc;
 jdesc_JcAbFileInterface :: () -> *JDesc {
     if jdc_JcAbFileInterface return jdc_JcAbFileInterface;
@@ -99,9 +100,22 @@ jdisp_JcAbFileInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbFileInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAbFileInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbFileInterface {
+        jr_init_failed(jdesc_JcAbFileInterface());
+        return JNULL;
+    }
     if !jci_JcAbFileInterface {
         jci_JcAbFileInterface = true;
+        jcb_JcAbFileInterface();
+        if jxp {
+            jcf_JcAbFileInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

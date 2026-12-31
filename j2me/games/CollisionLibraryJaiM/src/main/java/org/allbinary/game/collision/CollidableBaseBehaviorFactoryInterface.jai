@@ -6,6 +6,7 @@ jsv_JcCollidableBaseBehaviorFactoryInterface: [1] JV;
 jsd_JcCollidableBaseBehaviorFactoryInterface :: () {
 }
 jci_JcCollidableBaseBehaviorFactoryInterface: bool;
+jcf_JcCollidableBaseBehaviorFactoryInterface: bool;
 jdc_JcCollidableBaseBehaviorFactoryInterface: *JDesc;
 jdesc_JcCollidableBaseBehaviorFactoryInterface :: () -> *JDesc {
     if jdc_JcCollidableBaseBehaviorFactoryInterface return jdc_JcCollidableBaseBehaviorFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcCollidableBaseBehaviorFactoryInterface :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCollidableBaseBehaviorFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCollidableBaseBehaviorFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableBaseBehaviorFactoryInterface {
+        jr_init_failed(jdesc_JcCollidableBaseBehaviorFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcCollidableBaseBehaviorFactoryInterface {
         jci_JcCollidableBaseBehaviorFactoryInterface = true;
+        jcb_JcCollidableBaseBehaviorFactoryInterface();
+        if jxp {
+            jcf_JcCollidableBaseBehaviorFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

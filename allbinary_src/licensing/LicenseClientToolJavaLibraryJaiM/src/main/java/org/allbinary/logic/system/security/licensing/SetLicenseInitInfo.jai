@@ -11,6 +11,7 @@ jsd_JcSetLicenseInitInfo :: () {
     jsv_JcSetLicenseInitInfo[0] = JNULL;
 }
 jci_JcSetLicenseInitInfo: bool;
+jcf_JcSetLicenseInitInfo: bool;
 jdc_JcSetLicenseInitInfo: *JDesc;
 jdesc_JcSetLicenseInitInfo :: () -> *JDesc {
     if jdc_JcSetLicenseInitInfo return jdc_JcSetLicenseInitInfo;
@@ -40,18 +41,31 @@ jdisp_JcSetLicenseInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSetLicenseInitInfo_m_jclinit_0 :: () -> JV {
+jcb_JcSetLicenseInitInfo :: () -> JV {
     jt1, jt2, jt3: JV;
+    jss_JcSystem();
+    if jxp return JNULL;
+    jt1 = jsv_JcSystem[X_JcSystem_f_in];
+    jt2 = s_JcInputStreamReader_m_jnew_1(jt1);
+    if jxp return JNULL;
+    jt3 = s_JcBufferedReader_m_jnew_1(jt2);
+    if jxp return JNULL;
+    jsv_JcSetLicenseInitInfo[X_JcSetLicenseInitInfo_f_stdinput] = jt3;
+    return JNULL;
+}
+s_JcSetLicenseInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcSetLicenseInitInfo {
+        jr_init_failed(jdesc_JcSetLicenseInitInfo());
+        return JNULL;
+    }
     if !jci_JcSetLicenseInitInfo {
         jci_JcSetLicenseInitInfo = true;
-        jss_JcSystem();
-        if jxp return JNULL;
-        jt1 = jsv_JcSystem[X_JcSystem_f_in];
-        jt2 = s_JcInputStreamReader_m_jnew_1(jt1);
-        if jxp return JNULL;
-        jt3 = s_JcBufferedReader_m_jnew_1(jt2);
-        if jxp return JNULL;
-        jsv_JcSetLicenseInitInfo[X_JcSetLicenseInitInfo_f_stdinput] = jt3;
+        jcb_JcSetLicenseInitInfo();
+        if jxp {
+            jcf_JcSetLicenseInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

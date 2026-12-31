@@ -7,6 +7,7 @@ jsv_JcCustomMapGeneratorFactory: [1] JV;
 jsd_JcCustomMapGeneratorFactory :: () {
 }
 jci_JcCustomMapGeneratorFactory: bool;
+jcf_JcCustomMapGeneratorFactory: bool;
 jdc_JcCustomMapGeneratorFactory: *JDesc;
 jdesc_JcCustomMapGeneratorFactory :: () -> *JDesc {
     if jdc_JcCustomMapGeneratorFactory return jdc_JcCustomMapGeneratorFactory;
@@ -36,12 +37,25 @@ jdisp_JcCustomMapGeneratorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomMapGeneratorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCustomMapGeneratorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomMapGeneratorBaseFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomMapGeneratorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomMapGeneratorFactory {
+        jr_init_failed(jdesc_JcCustomMapGeneratorFactory());
+        return JNULL;
+    }
     if !jci_JcCustomMapGeneratorFactory {
         jci_JcCustomMapGeneratorFactory = true;
-        jt1 = s_JcCustomMapGeneratorBaseFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomMapGeneratorFactory();
+        if jxp {
+            jcf_JcCustomMapGeneratorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

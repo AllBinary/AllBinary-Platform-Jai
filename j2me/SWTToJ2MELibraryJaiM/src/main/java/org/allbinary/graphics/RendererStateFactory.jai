@@ -14,6 +14,7 @@ jsd_JcRendererStateFactory :: () {
     jsv_JcRendererStateFactory[0] = JNULL;
 }
 jci_JcRendererStateFactory: bool;
+jcf_JcRendererStateFactory: bool;
 jdc_JcRendererStateFactory: *JDesc;
 jdesc_JcRendererStateFactory :: () -> *JDesc {
     if jdc_JcRendererStateFactory return jdc_JcRendererStateFactory;
@@ -51,13 +52,26 @@ jdisp_JcRendererStateFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRendererStateFactory_m_jclinit_0 :: () -> JV {
+jcb_JcRendererStateFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRendererStateFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRendererStateFactory[X_JcRendererStateFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcRendererStateFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcRendererStateFactory {
+        jr_init_failed(jdesc_JcRendererStateFactory());
+        return JNULL;
+    }
     if !jci_JcRendererStateFactory {
         jci_JcRendererStateFactory = true;
-        jt1 = s_JcRendererStateFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRendererStateFactory[X_JcRendererStateFactory_f_instance] = jt1;
+        jcb_JcRendererStateFactory();
+        if jxp {
+            jcf_JcRendererStateFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

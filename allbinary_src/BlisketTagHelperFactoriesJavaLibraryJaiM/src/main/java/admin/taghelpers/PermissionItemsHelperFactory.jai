@@ -8,6 +8,7 @@ jsv_JcPermissionItemsHelperFactory: [1] JV;
 jsd_JcPermissionItemsHelperFactory :: () {
 }
 jci_JcPermissionItemsHelperFactory: bool;
+jcf_JcPermissionItemsHelperFactory: bool;
 jdc_JcPermissionItemsHelperFactory: *JDesc;
 jdesc_JcPermissionItemsHelperFactory :: () -> *JDesc {
     if jdc_JcPermissionItemsHelperFactory return jdc_JcPermissionItemsHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcPermissionItemsHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPermissionItemsHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPermissionItemsHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPermissionItemsHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPermissionItemsHelperFactory {
+        jr_init_failed(jdesc_JcPermissionItemsHelperFactory());
+        return JNULL;
+    }
     if !jci_JcPermissionItemsHelperFactory {
         jci_JcPermissionItemsHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPermissionItemsHelperFactory();
+        if jxp {
+            jcf_JcPermissionItemsHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

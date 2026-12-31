@@ -37,6 +37,7 @@ jsv_JcAbSqlBasic: [1] JV;
 jsd_JcAbSqlBasic :: () {
 }
 jci_JcAbSqlBasic: bool;
+jcf_JcAbSqlBasic: bool;
 jdc_JcAbSqlBasic: *JDesc;
 jdesc_JcAbSqlBasic :: () -> *JDesc {
     if jdc_JcAbSqlBasic return jdc_JcAbSqlBasic;
@@ -98,9 +99,22 @@ jdisp_JcAbSqlBasic :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbSqlBasic :: () -> JV {
+    return JNULL;
+}
 s_JcAbSqlBasic_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbSqlBasic {
+        jr_init_failed(jdesc_JcAbSqlBasic());
+        return JNULL;
+    }
     if !jci_JcAbSqlBasic {
         jci_JcAbSqlBasic = true;
+        jcb_JcAbSqlBasic();
+        if jxp {
+            jcf_JcAbSqlBasic = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

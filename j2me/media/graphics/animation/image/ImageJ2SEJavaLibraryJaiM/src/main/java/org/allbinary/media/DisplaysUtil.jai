@@ -10,6 +10,7 @@ jsd_JcDisplaysUtil :: () {
     jsv_JcDisplaysUtil[0] = JNULL;
 }
 jci_JcDisplaysUtil: bool;
+jcf_JcDisplaysUtil: bool;
 jdc_JcDisplaysUtil: *JDesc;
 jdesc_JcDisplaysUtil :: () -> *JDesc {
     if jdc_JcDisplaysUtil return jdc_JcDisplaysUtil;
@@ -41,13 +42,26 @@ jdisp_JcDisplaysUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDisplaysUtil_m_jclinit_0 :: () -> JV {
+jcb_JcDisplaysUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDisplaysUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDisplaysUtil[X_JcDisplaysUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDisplaysUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcDisplaysUtil {
+        jr_init_failed(jdesc_JcDisplaysUtil());
+        return JNULL;
+    }
     if !jci_JcDisplaysUtil {
         jci_JcDisplaysUtil = true;
-        jt1 = s_JcDisplaysUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDisplaysUtil[X_JcDisplaysUtil_f_instance] = jt1;
+        jcb_JcDisplaysUtil();
+        if jxp {
+            jcf_JcDisplaysUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

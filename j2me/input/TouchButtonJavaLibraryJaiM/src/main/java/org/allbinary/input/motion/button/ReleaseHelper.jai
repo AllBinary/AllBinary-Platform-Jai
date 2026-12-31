@@ -8,6 +8,7 @@ jsv_JcReleaseHelper: [1] JV;
 jsd_JcReleaseHelper :: () {
 }
 jci_JcReleaseHelper: bool;
+jcf_JcReleaseHelper: bool;
 jdc_JcReleaseHelper: *JDesc;
 jdesc_JcReleaseHelper :: () -> *JDesc {
     if jdc_JcReleaseHelper return jdc_JcReleaseHelper;
@@ -35,9 +36,22 @@ jdisp_JcReleaseHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcReleaseHelper :: () -> JV {
+    return JNULL;
+}
 s_JcReleaseHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcReleaseHelper {
+        jr_init_failed(jdesc_JcReleaseHelper());
+        return JNULL;
+    }
     if !jci_JcReleaseHelper {
         jci_JcReleaseHelper = true;
+        jcb_JcReleaseHelper();
+        if jxp {
+            jcf_JcReleaseHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

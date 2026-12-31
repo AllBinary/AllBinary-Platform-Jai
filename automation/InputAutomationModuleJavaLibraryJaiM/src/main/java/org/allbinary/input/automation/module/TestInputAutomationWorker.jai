@@ -12,6 +12,7 @@ jsv_JcTestInputAutomationWorker: [1] JV;
 jsd_JcTestInputAutomationWorker :: () {
 }
 jci_JcTestInputAutomationWorker: bool;
+jcf_JcTestInputAutomationWorker: bool;
 jdc_JcTestInputAutomationWorker: *JDesc;
 jdesc_JcTestInputAutomationWorker :: () -> *JDesc {
     if jdc_JcTestInputAutomationWorker return jdc_JcTestInputAutomationWorker;
@@ -45,9 +46,22 @@ jdisp_JcTestInputAutomationWorker :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTestInputAutomationWorker :: () -> JV {
+    return JNULL;
+}
 s_JcTestInputAutomationWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcTestInputAutomationWorker {
+        jr_init_failed(jdesc_JcTestInputAutomationWorker());
+        return JNULL;
+    }
     if !jci_JcTestInputAutomationWorker {
         jci_JcTestInputAutomationWorker = true;
+        jcb_JcTestInputAutomationWorker();
+        if jxp {
+            jcf_JcTestInputAutomationWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

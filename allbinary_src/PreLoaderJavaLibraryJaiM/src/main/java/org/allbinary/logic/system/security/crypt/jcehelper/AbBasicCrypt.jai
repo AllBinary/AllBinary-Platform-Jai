@@ -13,6 +13,7 @@ jsv_JcAbBasicCrypt: [1] JV;
 jsd_JcAbBasicCrypt :: () {
 }
 jci_JcAbBasicCrypt: bool;
+jcf_JcAbBasicCrypt: bool;
 jdc_JcAbBasicCrypt: *JDesc;
 jdesc_JcAbBasicCrypt :: () -> *JDesc {
     if jdc_JcAbBasicCrypt return jdc_JcAbBasicCrypt;
@@ -48,9 +49,22 @@ jdisp_JcAbBasicCrypt :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbBasicCrypt :: () -> JV {
+    return JNULL;
+}
 s_JcAbBasicCrypt_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbBasicCrypt {
+        jr_init_failed(jdesc_JcAbBasicCrypt());
+        return JNULL;
+    }
     if !jci_JcAbBasicCrypt {
         jci_JcAbBasicCrypt = true;
+        jcb_JcAbBasicCrypt();
+        if jxp {
+            jcf_JcAbBasicCrypt = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

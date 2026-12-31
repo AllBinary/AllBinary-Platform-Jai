@@ -12,6 +12,7 @@ jsv_JcAbSqlBean: [1] JV;
 jsd_JcAbSqlBean :: () {
 }
 jci_JcAbSqlBean: bool;
+jcf_JcAbSqlBean: bool;
 jdc_JcAbSqlBean: *JDesc;
 jdesc_JcAbSqlBean :: () -> *JDesc {
     if jdc_JcAbSqlBean return jdc_JcAbSqlBean;
@@ -45,12 +46,25 @@ jdisp_JcAbSqlBean :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbSqlBean_m_jclinit_0 :: () -> JV {
+jcb_JcAbSqlBean :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlRow_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbSqlBean_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbSqlBean {
+        jr_init_failed(jdesc_JcAbSqlBean());
+        return JNULL;
+    }
     if !jci_JcAbSqlBean {
         jci_JcAbSqlBean = true;
-        jt1 = s_JcAbSqlRow_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbSqlBean();
+        if jxp {
+            jcf_JcAbSqlBean = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

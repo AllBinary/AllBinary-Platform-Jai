@@ -20,6 +20,7 @@ jsv_JcCustomUriTransformView: [1] JV;
 jsd_JcCustomUriTransformView :: () {
 }
 jci_JcCustomUriTransformView: bool;
+jcf_JcCustomUriTransformView: bool;
 jdc_JcCustomUriTransformView: *JDesc;
 jdesc_JcCustomUriTransformView :: () -> *JDesc {
     if jdc_JcCustomUriTransformView return jdc_JcCustomUriTransformView;
@@ -67,9 +68,22 @@ jdisp_JcCustomUriTransformView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomUriTransformView :: () -> JV {
+    return JNULL;
+}
 s_JcCustomUriTransformView_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomUriTransformView {
+        jr_init_failed(jdesc_JcCustomUriTransformView());
+        return JNULL;
+    }
     if !jci_JcCustomUriTransformView {
         jci_JcCustomUriTransformView = true;
+        jcb_JcCustomUriTransformView();
+        if jxp {
+            jcf_JcCustomUriTransformView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcStaticPathGenerator: [1] JV;
 jsd_JcStaticPathGenerator :: () {
 }
 jci_JcStaticPathGenerator: bool;
+jcf_JcStaticPathGenerator: bool;
 jdc_JcStaticPathGenerator: *JDesc;
 jdesc_JcStaticPathGenerator :: () -> *JDesc {
     if jdc_JcStaticPathGenerator return jdc_JcStaticPathGenerator;
@@ -47,9 +48,22 @@ jdisp_JcStaticPathGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStaticPathGenerator :: () -> JV {
+    return JNULL;
+}
 s_JcStaticPathGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcStaticPathGenerator {
+        jr_init_failed(jdesc_JcStaticPathGenerator());
+        return JNULL;
+    }
     if !jci_JcStaticPathGenerator {
         jci_JcStaticPathGenerator = true;
+        jcb_JcStaticPathGenerator();
+        if jxp {
+            jcf_JcStaticPathGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

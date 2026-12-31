@@ -7,6 +7,7 @@ jsv_JcOpenGLBitmapConfig: [1] JV;
 jsd_JcOpenGLBitmapConfig :: () {
 }
 jci_JcOpenGLBitmapConfig: bool;
+jcf_JcOpenGLBitmapConfig: bool;
 jdc_JcOpenGLBitmapConfig: *JDesc;
 jdesc_JcOpenGLBitmapConfig :: () -> *JDesc {
     if jdc_JcOpenGLBitmapConfig return jdc_JcOpenGLBitmapConfig;
@@ -32,9 +33,22 @@ jdisp_JcOpenGLBitmapConfig :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOpenGLBitmapConfig :: () -> JV {
+    return JNULL;
+}
 s_JcOpenGLBitmapConfig_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLBitmapConfig {
+        jr_init_failed(jdesc_JcOpenGLBitmapConfig());
+        return JNULL;
+    }
     if !jci_JcOpenGLBitmapConfig {
         jci_JcOpenGLBitmapConfig = true;
+        jcb_JcOpenGLBitmapConfig();
+        if jxp {
+            jcf_JcOpenGLBitmapConfig = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

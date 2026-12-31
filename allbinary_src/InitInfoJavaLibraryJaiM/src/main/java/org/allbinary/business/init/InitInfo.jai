@@ -18,6 +18,7 @@
 //@sel Z_jm__isTestHtmlPathValid_1
 //@sel Z_jm__isTestingValid_1
 //@sel Z_jm__toHashMap_0
+//@fld Q_f__lockObject
 //@fld Q_f__TESTING
 //@fld Q_f__MAINPATH
 //@fld Q_f__TESTHTMLPATH
@@ -31,12 +32,14 @@ jsd_JcInitInfo :: () {
     jsv_JcInitInfo[0] = JNULL;
 }
 jci_JcInitInfo: bool;
+jcf_JcInitInfo: bool;
 jdc_JcInitInfo: *JDesc;
 jdesc_JcInitInfo :: () -> *JDesc {
     if jdc_JcInitInfo return jdc_JcInitInfo;
     d := jr_desc_new("JcInitInfo", "org.allbinary.business.init", "class", jhas_JcInitInfo, jdisp_JcInitInfo, jnewi_JcInitInfo);
     jdc_JcInitInfo = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__TESTING, JNULL);
     jr_add_slot(d, Q_f__MAINPATH, JNULL);
     jr_add_slot(d, Q_f__TESTHTMLPATH, JNULL);
@@ -97,13 +100,26 @@ jdisp_JcInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInitInfo_m_jclinit_0 :: () -> JV {
+jcb_JcInitInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitInfo_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInitInfo[X_JcInitInfo_f_instance] = jt1;
+    return JNULL;
+}
+s_JcInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitInfo {
+        jr_init_failed(jdesc_JcInitInfo());
+        return JNULL;
+    }
     if !jci_JcInitInfo {
         jci_JcInitInfo = true;
-        jt1 = s_JcInitInfo_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInitInfo[X_JcInitInfo_f_instance] = jt1;
+        jcb_JcInitInfo();
+        if jxp {
+            jcf_JcInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -129,6 +145,10 @@ i_JcInitInfo_m_jinit__JcInitInfo_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__TESTING, jr_s("TESTING"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__MAINPATH, jr_s("MAINPATH"));
@@ -150,6 +170,8 @@ i_JcInitInfo_m_jm__set_0 :: (jthis: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = s_JcInitInfoEntity_m_jnew_0();
         if jxp break jty1;
@@ -235,6 +257,8 @@ i_JcInitInfo_m_jm__set_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__TESTING);
         if jxp break jty1;
@@ -297,6 +321,8 @@ i_JcInitInfo_m_jm__get_0 :: (jthis: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jr_setf(jthis, Q_f__testing, JNULL);
         if jxp break jty1;
@@ -338,6 +364,9 @@ i_JcInitInfo_m_jm__get_0 :: (jthis: JV) -> JV {
 }
 i_JcInitInfo_m_jm__setHasRead_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__value: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__hasRead, v_l__value);
     if jxp return JNULL;
     return JNULL;
@@ -346,6 +375,8 @@ i_JcInitInfo_m_jm__updateIfNeeded_0 :: (jthis: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__hasRead);
         if jxp break jty1;

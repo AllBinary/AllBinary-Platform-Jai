@@ -38,6 +38,7 @@ jsv_JcDbConnectionInfo: [1] JV;
 jsd_JcDbConnectionInfo :: () {
 }
 jci_JcDbConnectionInfo: bool;
+jcf_JcDbConnectionInfo: bool;
 jdc_JcDbConnectionInfo: *JDesc;
 jdesc_JcDbConnectionInfo :: () -> *JDesc {
     if jdc_JcDbConnectionInfo return jdc_JcDbConnectionInfo;
@@ -118,9 +119,22 @@ jdisp_JcDbConnectionInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDbConnectionInfo :: () -> JV {
+    return JNULL;
+}
 s_JcDbConnectionInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcDbConnectionInfo {
+        jr_init_failed(jdesc_JcDbConnectionInfo());
+        return JNULL;
+    }
     if !jci_JcDbConnectionInfo {
         jci_JcDbConnectionInfo = true;
+        jcb_JcDbConnectionInfo();
+        if jxp {
+            jcf_JcDbConnectionInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

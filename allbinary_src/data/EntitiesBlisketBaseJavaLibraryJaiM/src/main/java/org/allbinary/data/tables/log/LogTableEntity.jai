@@ -12,6 +12,7 @@ jsv_JcLogTableEntity: [1] JV;
 jsd_JcLogTableEntity :: () {
 }
 jci_JcLogTableEntity: bool;
+jcf_JcLogTableEntity: bool;
 jdc_JcLogTableEntity: *JDesc;
 jdesc_JcLogTableEntity :: () -> *JDesc {
     if jdc_JcLogTableEntity return jdc_JcLogTableEntity;
@@ -51,12 +52,25 @@ jdisp_JcLogTableEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogTableEntity_m_jclinit_0 :: () -> JV {
+jcb_JcLogTableEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLogTableEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogTableEntity {
+        jr_init_failed(jdesc_JcLogTableEntity());
+        return JNULL;
+    }
     if !jci_JcLogTableEntity {
         jci_JcLogTableEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLogTableEntity();
+        if jxp {
+            jcf_JcLogTableEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

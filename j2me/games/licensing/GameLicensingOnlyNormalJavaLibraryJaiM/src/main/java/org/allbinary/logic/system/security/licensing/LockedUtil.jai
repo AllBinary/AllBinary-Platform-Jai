@@ -10,6 +10,7 @@ jsd_JcLockedUtil :: () {
     jsv_JcLockedUtil[0] = JNULL;
 }
 jci_JcLockedUtil: bool;
+jcf_JcLockedUtil: bool;
 jdc_JcLockedUtil: *JDesc;
 jdesc_JcLockedUtil :: () -> *JDesc {
     if jdc_JcLockedUtil return jdc_JcLockedUtil;
@@ -42,13 +43,26 @@ jdisp_JcLockedUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLockedUtil_m_jclinit_0 :: () -> JV {
+jcb_JcLockedUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLockedUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLockedUtil[X_JcLockedUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcLockedUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcLockedUtil {
+        jr_init_failed(jdesc_JcLockedUtil());
+        return JNULL;
+    }
     if !jci_JcLockedUtil {
         jci_JcLockedUtil = true;
-        jt1 = s_JcLockedUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLockedUtil[X_JcLockedUtil_f_instance] = jt1;
+        jcb_JcLockedUtil();
+        if jxp {
+            jcf_JcLockedUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

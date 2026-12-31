@@ -6,6 +6,7 @@ jsv_JcBasicTouchButtonCellPositionFactory: [1] JV;
 jsd_JcBasicTouchButtonCellPositionFactory :: () {
 }
 jci_JcBasicTouchButtonCellPositionFactory: bool;
+jcf_JcBasicTouchButtonCellPositionFactory: bool;
 jdc_JcBasicTouchButtonCellPositionFactory: *JDesc;
 jdesc_JcBasicTouchButtonCellPositionFactory :: () -> *JDesc {
     if jdc_JcBasicTouchButtonCellPositionFactory return jdc_JcBasicTouchButtonCellPositionFactory;
@@ -33,9 +34,22 @@ jdisp_JcBasicTouchButtonCellPositionFactory :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicTouchButtonCellPositionFactory :: () -> JV {
+    return JNULL;
+}
 s_JcBasicTouchButtonCellPositionFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTouchButtonCellPositionFactory {
+        jr_init_failed(jdesc_JcBasicTouchButtonCellPositionFactory());
+        return JNULL;
+    }
     if !jci_JcBasicTouchButtonCellPositionFactory {
         jci_JcBasicTouchButtonCellPositionFactory = true;
+        jcb_JcBasicTouchButtonCellPositionFactory();
+        if jxp {
+            jcf_JcBasicTouchButtonCellPositionFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

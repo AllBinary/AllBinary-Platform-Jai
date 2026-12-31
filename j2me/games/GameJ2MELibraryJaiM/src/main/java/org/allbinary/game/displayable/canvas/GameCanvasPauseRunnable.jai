@@ -10,6 +10,7 @@ jsv_JcGameCanvasPauseRunnable: [1] JV;
 jsd_JcGameCanvasPauseRunnable :: () {
 }
 jci_JcGameCanvasPauseRunnable: bool;
+jcf_JcGameCanvasPauseRunnable: bool;
 jdc_JcGameCanvasPauseRunnable: *JDesc;
 jdesc_JcGameCanvasPauseRunnable :: () -> *JDesc {
     if jdc_JcGameCanvasPauseRunnable return jdc_JcGameCanvasPauseRunnable;
@@ -40,12 +41,25 @@ jdisp_JcGameCanvasPauseRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameCanvasPauseRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcGameCanvasPauseRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameCanvasPauseRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameCanvasPauseRunnable {
+        jr_init_failed(jdesc_JcGameCanvasPauseRunnable());
+        return JNULL;
+    }
     if !jci_JcGameCanvasPauseRunnable {
         jci_JcGameCanvasPauseRunnable = true;
-        jt1 = s_JcGameRunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameCanvasPauseRunnable();
+        if jxp {
+            jcf_JcGameCanvasPauseRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

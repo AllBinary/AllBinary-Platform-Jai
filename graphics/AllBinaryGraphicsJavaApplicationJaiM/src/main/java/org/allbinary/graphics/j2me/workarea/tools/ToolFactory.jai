@@ -15,6 +15,7 @@ jsd_JcToolFactory :: () {
     jsv_JcToolFactory[0] = JNULL;
 }
 jci_JcToolFactory: bool;
+jcf_JcToolFactory: bool;
 jdc_JcToolFactory: *JDesc;
 jdesc_JcToolFactory :: () -> *JDesc {
     if jdc_JcToolFactory return jdc_JcToolFactory;
@@ -51,13 +52,26 @@ jdisp_JcToolFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcToolFactory_m_jclinit_0 :: () -> JV {
+jcb_JcToolFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcToolFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcToolFactory[X_JcToolFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcToolFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcToolFactory {
+        jr_init_failed(jdesc_JcToolFactory());
+        return JNULL;
+    }
     if !jci_JcToolFactory {
         jci_JcToolFactory = true;
-        jt1 = s_JcToolFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcToolFactory[X_JcToolFactory_f_instance] = jt1;
+        jcb_JcToolFactory();
+        if jxp {
+            jcf_JcToolFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

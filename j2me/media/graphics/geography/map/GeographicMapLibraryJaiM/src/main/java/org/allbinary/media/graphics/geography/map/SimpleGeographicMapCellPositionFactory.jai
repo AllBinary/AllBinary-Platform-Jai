@@ -9,6 +9,7 @@ jsd_JcSimpleGeographicMapCellPositionFactory :: () {
     jsv_JcSimpleGeographicMapCellPositionFactory[0] = JNULL;
 }
 jci_JcSimpleGeographicMapCellPositionFactory: bool;
+jcf_JcSimpleGeographicMapCellPositionFactory: bool;
 jdc_JcSimpleGeographicMapCellPositionFactory: *JDesc;
 jdesc_JcSimpleGeographicMapCellPositionFactory :: () -> *JDesc {
     if jdc_JcSimpleGeographicMapCellPositionFactory return jdc_JcSimpleGeographicMapCellPositionFactory;
@@ -39,25 +40,38 @@ jdisp_JcSimpleGeographicMapCellPositionFactory :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
-s_JcSimpleGeographicMapCellPositionFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSimpleGeographicMapCellPositionFactory :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt2 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt3 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt4 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt5 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt6 = jr_neg(jI(1), #char "i");
+    if jxp return JNULL;
+    jt7 = s_JcGeographicMapCellPosition_m_jnew_6(jt1, jt2, jt3, jt4, jt5, jt6);
+    if jxp return JNULL;
+    jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION] = jt7;
+    return JNULL;
+}
+s_JcSimpleGeographicMapCellPositionFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSimpleGeographicMapCellPositionFactory {
+        jr_init_failed(jdesc_JcSimpleGeographicMapCellPositionFactory());
+        return JNULL;
+    }
     if !jci_JcSimpleGeographicMapCellPositionFactory {
         jci_JcSimpleGeographicMapCellPositionFactory = true;
-        jt1 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt2 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt3 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt4 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt5 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt6 = jr_neg(jI(1), #char "i");
-        if jxp return JNULL;
-        jt7 = s_JcGeographicMapCellPosition_m_jnew_6(jt1, jt2, jt3, jt4, jt5, jt6);
-        if jxp return JNULL;
-        jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION] = jt7;
+        jcb_JcSimpleGeographicMapCellPositionFactory();
+        if jxp {
+            jcf_JcSimpleGeographicMapCellPositionFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

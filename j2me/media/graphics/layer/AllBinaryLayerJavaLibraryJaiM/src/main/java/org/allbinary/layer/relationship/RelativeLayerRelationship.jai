@@ -10,6 +10,7 @@ jsv_JcRelativeLayerRelationship: [1] JV;
 jsd_JcRelativeLayerRelationship :: () {
 }
 jci_JcRelativeLayerRelationship: bool;
+jcf_JcRelativeLayerRelationship: bool;
 jdc_JcRelativeLayerRelationship: *JDesc;
 jdesc_JcRelativeLayerRelationship :: () -> *JDesc {
     if jdc_JcRelativeLayerRelationship return jdc_JcRelativeLayerRelationship;
@@ -41,12 +42,25 @@ jdisp_JcRelativeLayerRelationship :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRelativeLayerRelationship_m_jclinit_0 :: () -> JV {
+jcb_JcRelativeLayerRelationship :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRelativeRelationship_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRelativeLayerRelationship_m_jclinit_0 :: () -> JV {
+    if jcf_JcRelativeLayerRelationship {
+        jr_init_failed(jdesc_JcRelativeLayerRelationship());
+        return JNULL;
+    }
     if !jci_JcRelativeLayerRelationship {
         jci_JcRelativeLayerRelationship = true;
-        jt1 = s_JcRelativeRelationship_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRelativeLayerRelationship();
+        if jxp {
+            jcf_JcRelativeLayerRelationship = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

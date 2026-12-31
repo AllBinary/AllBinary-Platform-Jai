@@ -9,6 +9,7 @@ jsv_JcScalableListener: [1] JV;
 jsd_JcScalableListener :: () {
 }
 jci_JcScalableListener: bool;
+jcf_JcScalableListener: bool;
 jdc_JcScalableListener: *JDesc;
 jdesc_JcScalableListener :: () -> *JDesc {
     if jdc_JcScalableListener return jdc_JcScalableListener;
@@ -39,9 +40,22 @@ jdisp_JcScalableListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcScalableListener :: () -> JV {
+    return JNULL;
+}
 s_JcScalableListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcScalableListener {
+        jr_init_failed(jdesc_JcScalableListener());
+        return JNULL;
+    }
     if !jci_JcScalableListener {
         jci_JcScalableListener = true;
+        jcb_JcScalableListener();
+        if jxp {
+            jcf_JcScalableListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

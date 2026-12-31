@@ -14,6 +14,7 @@ jsd_JcAndroidServicesUtil :: () {
     jsv_JcAndroidServicesUtil[0] = JNULL;
 }
 jci_JcAndroidServicesUtil: bool;
+jcf_JcAndroidServicesUtil: bool;
 jdc_JcAndroidServicesUtil: *JDesc;
 jdesc_JcAndroidServicesUtil :: () -> *JDesc {
     if jdc_JcAndroidServicesUtil return jdc_JcAndroidServicesUtil;
@@ -48,13 +49,26 @@ jdisp_JcAndroidServicesUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidServicesUtil_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidServicesUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAndroidServicesUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAndroidServicesUtil[X_JcAndroidServicesUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAndroidServicesUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidServicesUtil {
+        jr_init_failed(jdesc_JcAndroidServicesUtil());
+        return JNULL;
+    }
     if !jci_JcAndroidServicesUtil {
         jci_JcAndroidServicesUtil = true;
-        jt1 = s_JcAndroidServicesUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAndroidServicesUtil[X_JcAndroidServicesUtil_f_instance] = jt1;
+        jcb_JcAndroidServicesUtil();
+        if jxp {
+            jcf_JcAndroidServicesUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

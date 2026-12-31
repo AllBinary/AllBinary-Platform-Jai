@@ -14,6 +14,7 @@ jsd_JcImagePersistanceUtil :: () {
     jsv_JcImagePersistanceUtil[0] = JNULL;
 }
 jci_JcImagePersistanceUtil: bool;
+jcf_JcImagePersistanceUtil: bool;
 jdc_JcImagePersistanceUtil: *JDesc;
 jdesc_JcImagePersistanceUtil :: () -> *JDesc {
     if jdc_JcImagePersistanceUtil return jdc_JcImagePersistanceUtil;
@@ -51,13 +52,26 @@ jdisp_JcImagePersistanceUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImagePersistanceUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImagePersistanceUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImagePersistanceUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImagePersistanceUtil[X_JcImagePersistanceUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImagePersistanceUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImagePersistanceUtil {
+        jr_init_failed(jdesc_JcImagePersistanceUtil());
+        return JNULL;
+    }
     if !jci_JcImagePersistanceUtil {
         jci_JcImagePersistanceUtil = true;
-        jt1 = s_JcImagePersistanceUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImagePersistanceUtil[X_JcImagePersistanceUtil_f_instance] = jt1;
+        jcb_JcImagePersistanceUtil();
+        if jxp {
+            jcf_JcImagePersistanceUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

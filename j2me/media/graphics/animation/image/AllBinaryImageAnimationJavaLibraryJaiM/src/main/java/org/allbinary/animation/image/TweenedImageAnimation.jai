@@ -23,6 +23,7 @@ jsv_JcTweenedImageAnimation: [1] JV;
 jsd_JcTweenedImageAnimation :: () {
 }
 jci_JcTweenedImageAnimation: bool;
+jcf_JcTweenedImageAnimation: bool;
 jdc_JcTweenedImageAnimation: *JDesc;
 jdesc_JcTweenedImageAnimation :: () -> *JDesc {
     if jdc_JcTweenedImageAnimation return jdc_JcTweenedImageAnimation;
@@ -75,12 +76,25 @@ jdisp_JcTweenedImageAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTweenedImageAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcTweenedImageAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcIndexedAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTweenedImageAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcTweenedImageAnimation {
+        jr_init_failed(jdesc_JcTweenedImageAnimation());
+        return JNULL;
+    }
     if !jci_JcTweenedImageAnimation {
         jci_JcTweenedImageAnimation = true;
-        jt1 = s_JcIndexedAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTweenedImageAnimation();
+        if jxp {
+            jcf_JcTweenedImageAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

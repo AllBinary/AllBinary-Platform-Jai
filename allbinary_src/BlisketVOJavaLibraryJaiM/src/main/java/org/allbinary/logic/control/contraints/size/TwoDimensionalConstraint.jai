@@ -12,6 +12,7 @@ jsv_JcTwoDimensionalConstraint: [1] JV;
 jsd_JcTwoDimensionalConstraint :: () {
 }
 jci_JcTwoDimensionalConstraint: bool;
+jcf_JcTwoDimensionalConstraint: bool;
 jdc_JcTwoDimensionalConstraint: *JDesc;
 jdesc_JcTwoDimensionalConstraint :: () -> *JDesc {
     if jdc_JcTwoDimensionalConstraint return jdc_JcTwoDimensionalConstraint;
@@ -47,9 +48,22 @@ jdisp_JcTwoDimensionalConstraint :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTwoDimensionalConstraint :: () -> JV {
+    return JNULL;
+}
 s_JcTwoDimensionalConstraint_m_jclinit_0 :: () -> JV {
+    if jcf_JcTwoDimensionalConstraint {
+        jr_init_failed(jdesc_JcTwoDimensionalConstraint());
+        return JNULL;
+    }
     if !jci_JcTwoDimensionalConstraint {
         jci_JcTwoDimensionalConstraint = true;
+        jcb_JcTwoDimensionalConstraint();
+        if jxp {
+            jcf_JcTwoDimensionalConstraint = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

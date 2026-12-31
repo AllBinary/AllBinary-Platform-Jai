@@ -39,6 +39,7 @@
 //@sel Z_jm__keyPressed_1
 //@sel Z_jm__keyReleased_1
 //@sel Z_jm__keyTyped_1
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__gameInputStrings
@@ -68,6 +69,7 @@ jsd_JcLinesGraphicItem :: () {
     jsv_JcLinesGraphicItem[6] = JNULL;
 }
 jci_JcLinesGraphicItem: bool;
+jcf_JcLinesGraphicItem: bool;
 jdc_JcLinesGraphicItem: *JDesc;
 jdesc_JcLinesGraphicItem :: () -> *JDesc {
     if jdc_JcLinesGraphicItem return jdc_JcLinesGraphicItem;
@@ -75,6 +77,7 @@ jdesc_JcLinesGraphicItem :: () -> *JDesc {
     jdc_JcLinesGraphicItem = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcGraphicItemInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__gameInputStrings, JNULL);
@@ -181,16 +184,29 @@ jdisp_JcLinesGraphicItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLinesGraphicItem :: () -> JV {
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_RECT] = jr_s("rect");
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_ARC] = jr_s("arc");
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_STRING] = jr_s("string");
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_CHAR] = jr_s("char");
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_IMAGE] = jr_s("image");
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_item] = jI(0);
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_NAME] = jr_s("Line Tool");
+    return JNULL;
+}
 s_JcLinesGraphicItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcLinesGraphicItem {
+        jr_init_failed(jdesc_JcLinesGraphicItem());
+        return JNULL;
+    }
     if !jci_JcLinesGraphicItem {
         jci_JcLinesGraphicItem = true;
-        jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_RECT] = jr_s("rect");
-        jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_ARC] = jr_s("arc");
-        jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_STRING] = jr_s("string");
-        jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_CHAR] = jr_s("char");
-        jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_IMAGE] = jr_s("image");
-        jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_item] = jI(0);
-        jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_NAME] = jr_s("Line Tool");
+        jcb_JcLinesGraphicItem();
+        if jxp {
+            jcf_JcLinesGraphicItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -210,6 +226,10 @@ i_JcLinesGraphicItem_m_jinit__JcLinesGraphicItem_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -295,6 +315,10 @@ i_JcLinesGraphicItem_m_jinit__JcLinesGraphicItem_1 :: (jthis: JV, a1: JV) -> JV 
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -580,6 +604,8 @@ i_JcLinesGraphicItem_m_jm__addPoint____1_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__yInteger: JV;
     v_l__point: JV;
     jt1, jt2, jt3, jt4: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcDomHelper_m_jm__getInstance_0();
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__getWithoutTextNodes_1, JV.[v_l__pointNodes]);
@@ -631,6 +657,8 @@ i_JcLinesGraphicItem_m_jm__addPoint____1_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcLinesGraphicItem_m_jm__addPoint____2_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__point: JV = a1;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__points);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__getPoints_0, JV.[]);
@@ -673,6 +701,8 @@ i_JcLinesGraphicItem_m_jm__removePoint_0 :: (jthis: JV) -> JV {
     v_l__index: JV;
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     v_l__point = JNULL;
     jt1 = jr_getf(jthis, Q_f__points);
     if jxp return JNULL;

@@ -11,6 +11,7 @@ jsd_JcAbIOSystem :: () {
     jsv_JcAbIOSystem[0] = JNULL;
 }
 jci_JcAbIOSystem: bool;
+jcf_JcAbIOSystem: bool;
 jdc_JcAbIOSystem: *JDesc;
 jdesc_JcAbIOSystem :: () -> *JDesc {
     if jdc_JcAbIOSystem return jdc_JcAbIOSystem;
@@ -43,13 +44,26 @@ jdisp_JcAbIOSystem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbIOSystem_m_jclinit_0 :: () -> JV {
+jcb_JcAbIOSystem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbIOSystem_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbIOSystem[X_JcAbIOSystem_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAbIOSystem_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbIOSystem {
+        jr_init_failed(jdesc_JcAbIOSystem());
+        return JNULL;
+    }
     if !jci_JcAbIOSystem {
         jci_JcAbIOSystem = true;
-        jt1 = s_JcAbIOSystem_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbIOSystem[X_JcAbIOSystem_f_instance] = jt1;
+        jcb_JcAbIOSystem();
+        if jxp {
+            jcf_JcAbIOSystem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

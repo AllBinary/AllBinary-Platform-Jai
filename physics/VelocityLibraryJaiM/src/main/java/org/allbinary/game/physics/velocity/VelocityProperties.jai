@@ -31,6 +31,7 @@ jsd_JcVelocityProperties :: () {
     jsv_JcVelocityProperties[0] = JNULL;
 }
 jci_JcVelocityProperties: bool;
+jcf_JcVelocityProperties: bool;
 jdc_JcVelocityProperties: *JDesc;
 jdesc_JcVelocityProperties :: () -> *JDesc {
     if jdc_JcVelocityProperties return jdc_JcVelocityProperties;
@@ -100,15 +101,28 @@ jdisp_JcVelocityProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVelocityProperties_m_jclinit_0 :: () -> JV {
+jcb_JcVelocityProperties :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicVelocityProperties_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcVelocityProperties_m_jnew_2(jI(0), jI(0));
+    if jxp return JNULL;
+    jsv_JcVelocityProperties[X_JcVelocityProperties_f_NULL__VELOCITY__PROPERTIES] = jt1;
+    return JNULL;
+}
+s_JcVelocityProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcVelocityProperties {
+        jr_init_failed(jdesc_JcVelocityProperties());
+        return JNULL;
+    }
     if !jci_JcVelocityProperties {
         jci_JcVelocityProperties = true;
-        jt1 = s_JcBasicVelocityProperties_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcVelocityProperties_m_jnew_2(jI(0), jI(0));
-        if jxp return JNULL;
-        jsv_JcVelocityProperties[X_JcVelocityProperties_f_NULL__VELOCITY__PROPERTIES] = jt1;
+        jcb_JcVelocityProperties();
+        if jxp {
+            jcf_JcVelocityProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

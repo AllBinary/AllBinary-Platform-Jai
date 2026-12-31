@@ -12,6 +12,7 @@ jsd_JcVirtualKeyboardAPI1 :: () {
     jsv_JcVirtualKeyboardAPI1[1] = jI(0);
 }
 jci_JcVirtualKeyboardAPI1: bool;
+jcf_JcVirtualKeyboardAPI1: bool;
 jdc_JcVirtualKeyboardAPI1: *JDesc;
 jdesc_JcVirtualKeyboardAPI1 :: () -> *JDesc {
     if jdc_JcVirtualKeyboardAPI1 return jdc_JcVirtualKeyboardAPI1;
@@ -41,14 +42,27 @@ jdisp_JcVirtualKeyboardAPI1 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVirtualKeyboardAPI1_m_jclinit_0 :: () -> JV {
+jcb_JcVirtualKeyboardAPI1 :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVirtualKeyboard_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcVirtualKeyboardAPI1[X_JcVirtualKeyboardAPI1_f_MIN__API] = jI(1);
+    jsv_JcVirtualKeyboardAPI1[X_JcVirtualKeyboardAPI1_f_MAX__API] = jI(2);
+    return JNULL;
+}
+s_JcVirtualKeyboardAPI1_m_jclinit_0 :: () -> JV {
+    if jcf_JcVirtualKeyboardAPI1 {
+        jr_init_failed(jdesc_JcVirtualKeyboardAPI1());
+        return JNULL;
+    }
     if !jci_JcVirtualKeyboardAPI1 {
         jci_JcVirtualKeyboardAPI1 = true;
-        jt1 = s_JcVirtualKeyboard_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcVirtualKeyboardAPI1[X_JcVirtualKeyboardAPI1_f_MIN__API] = jI(1);
-        jsv_JcVirtualKeyboardAPI1[X_JcVirtualKeyboardAPI1_f_MAX__API] = jI(2);
+        jcb_JcVirtualKeyboardAPI1();
+        if jxp {
+            jcf_JcVirtualKeyboardAPI1 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

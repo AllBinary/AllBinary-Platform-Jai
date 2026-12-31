@@ -8,6 +8,7 @@ jsv_JcKeyFactoryInitializer: [1] JV;
 jsd_JcKeyFactoryInitializer :: () {
 }
 jci_JcKeyFactoryInitializer: bool;
+jcf_JcKeyFactoryInitializer: bool;
 jdc_JcKeyFactoryInitializer: *JDesc;
 jdesc_JcKeyFactoryInitializer :: () -> *JDesc {
     if jdc_JcKeyFactoryInitializer return jdc_JcKeyFactoryInitializer;
@@ -38,12 +39,25 @@ jdisp_JcKeyFactoryInitializer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcKeyFactoryInitializer_m_jclinit_0 :: () -> JV {
+jcb_JcKeyFactoryInitializer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInit_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcKeyFactoryInitializer_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyFactoryInitializer {
+        jr_init_failed(jdesc_JcKeyFactoryInitializer());
+        return JNULL;
+    }
     if !jci_JcKeyFactoryInitializer {
         jci_JcKeyFactoryInitializer = true;
-        jt1 = s_JcInit_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcKeyFactoryInitializer();
+        if jxp {
+            jcf_JcKeyFactoryInitializer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

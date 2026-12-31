@@ -5,6 +5,7 @@ jsv_JcBridgeInterface: [1] JV;
 jsd_JcBridgeInterface :: () {
 }
 jci_JcBridgeInterface: bool;
+jcf_JcBridgeInterface: bool;
 jdc_JcBridgeInterface: *JDesc;
 jdesc_JcBridgeInterface :: () -> *JDesc {
     if jdc_JcBridgeInterface return jdc_JcBridgeInterface;
@@ -23,9 +24,22 @@ jhas_JcBridgeInterface :: (s: s32) -> bool {
 jdisp_JcBridgeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcBridgeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBridgeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBridgeInterface {
+        jr_init_failed(jdesc_JcBridgeInterface());
+        return JNULL;
+    }
     if !jci_JcBridgeInterface {
         jci_JcBridgeInterface = true;
+        jcb_JcBridgeInterface();
+        if jxp {
+            jcf_JcBridgeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

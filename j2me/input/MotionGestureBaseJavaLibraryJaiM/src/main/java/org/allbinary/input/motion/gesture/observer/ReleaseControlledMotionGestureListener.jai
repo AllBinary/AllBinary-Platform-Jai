@@ -25,6 +25,7 @@ jsv_JcReleaseControlledMotionGestureListener: [1] JV;
 jsd_JcReleaseControlledMotionGestureListener :: () {
 }
 jci_JcReleaseControlledMotionGestureListener: bool;
+jcf_JcReleaseControlledMotionGestureListener: bool;
 jdc_JcReleaseControlledMotionGestureListener: *JDesc;
 jdesc_JcReleaseControlledMotionGestureListener :: () -> *JDesc {
     if jdc_JcReleaseControlledMotionGestureListener return jdc_JcReleaseControlledMotionGestureListener;
@@ -82,9 +83,22 @@ jdisp_JcReleaseControlledMotionGestureListener :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcReleaseControlledMotionGestureListener :: () -> JV {
+    return JNULL;
+}
 s_JcReleaseControlledMotionGestureListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcReleaseControlledMotionGestureListener {
+        jr_init_failed(jdesc_JcReleaseControlledMotionGestureListener());
+        return JNULL;
+    }
     if !jci_JcReleaseControlledMotionGestureListener {
         jci_JcReleaseControlledMotionGestureListener = true;
+        jcb_JcReleaseControlledMotionGestureListener();
+        if jxp {
+            jcf_JcReleaseControlledMotionGestureListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcDownloadableItemValidation: [1] JV;
 jsd_JcDownloadableItemValidation :: () {
 }
 jci_JcDownloadableItemValidation: bool;
+jcf_JcDownloadableItemValidation: bool;
 jdc_JcDownloadableItemValidation: *JDesc;
 jdesc_JcDownloadableItemValidation :: () -> *JDesc {
     if jdc_JcDownloadableItemValidation return jdc_JcDownloadableItemValidation;
@@ -46,12 +47,25 @@ jdisp_JcDownloadableItemValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDownloadableItemValidation_m_jclinit_0 :: () -> JV {
+jcb_JcDownloadableItemValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDownloadableItemValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownloadableItemValidation {
+        jr_init_failed(jdesc_JcDownloadableItemValidation());
+        return JNULL;
+    }
     if !jci_JcDownloadableItemValidation {
         jci_JcDownloadableItemValidation = true;
-        jt1 = s_JcValidation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDownloadableItemValidation();
+        if jxp {
+            jcf_JcDownloadableItemValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

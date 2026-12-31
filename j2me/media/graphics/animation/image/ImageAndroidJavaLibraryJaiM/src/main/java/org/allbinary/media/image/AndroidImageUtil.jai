@@ -11,6 +11,7 @@ jsd_JcAndroidImageUtil :: () {
     jsv_JcAndroidImageUtil[0] = JNULL;
 }
 jci_JcAndroidImageUtil: bool;
+jcf_JcAndroidImageUtil: bool;
 jdc_JcAndroidImageUtil: *JDesc;
 jdesc_JcAndroidImageUtil :: () -> *JDesc {
     if jdc_JcAndroidImageUtil return jdc_JcAndroidImageUtil;
@@ -44,13 +45,26 @@ jdisp_JcAndroidImageUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidImageUtil_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidImageUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAndroidImageUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAndroidImageUtil[X_JcAndroidImageUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAndroidImageUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidImageUtil {
+        jr_init_failed(jdesc_JcAndroidImageUtil());
+        return JNULL;
+    }
     if !jci_JcAndroidImageUtil {
         jci_JcAndroidImageUtil = true;
-        jt1 = s_JcAndroidImageUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAndroidImageUtil[X_JcAndroidImageUtil_f_instance] = jt1;
+        jcb_JcAndroidImageUtil();
+        if jxp {
+            jcf_JcAndroidImageUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

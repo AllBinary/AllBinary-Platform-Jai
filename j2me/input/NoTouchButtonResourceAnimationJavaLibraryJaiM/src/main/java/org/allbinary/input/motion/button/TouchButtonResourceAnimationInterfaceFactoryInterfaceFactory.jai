@@ -10,6 +10,7 @@ jsv_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory: [1] JV;
 jsd_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory :: () {
 }
 jci_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory: bool;
+jcf_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory: bool;
 jdc_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory: *JDesc;
 jdesc_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory :: () -> *JDesc {
     if jdc_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory return jdc_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory;
@@ -42,12 +43,25 @@ jdisp_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory :: (s: s32,
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseResourceAnimationInterfaceFactoryInterfaceFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
+        jr_init_failed(jdesc_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
         jci_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory = true;
-        jt1 = s_JcBaseResourceAnimationInterfaceFactoryInterfaceFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory();
+        if jxp {
+            jcf_JcTouchButtonResourceAnimationInterfaceFactoryInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcContextConfigurationInterface: [1] JV;
 jsd_JcContextConfigurationInterface :: () {
 }
 jci_JcContextConfigurationInterface: bool;
+jcf_JcContextConfigurationInterface: bool;
 jdc_JcContextConfigurationInterface: *JDesc;
 jdesc_JcContextConfigurationInterface :: () -> *JDesc {
     if jdc_JcContextConfigurationInterface return jdc_JcContextConfigurationInterface;
@@ -33,9 +34,22 @@ jdisp_JcContextConfigurationInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcContextConfigurationInterface :: () -> JV {
+    return JNULL;
+}
 s_JcContextConfigurationInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcContextConfigurationInterface {
+        jr_init_failed(jdesc_JcContextConfigurationInterface());
+        return JNULL;
+    }
     if !jci_JcContextConfigurationInterface {
         jci_JcContextConfigurationInterface = true;
+        jcb_JcContextConfigurationInterface();
+        if jxp {
+            jcf_JcContextConfigurationInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

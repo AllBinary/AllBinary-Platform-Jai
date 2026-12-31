@@ -9,6 +9,7 @@ jsd_JcPoolTypeFactory :: () {
     jsv_JcPoolTypeFactory[0] = JNULL;
 }
 jci_JcPoolTypeFactory: bool;
+jcf_JcPoolTypeFactory: bool;
 jdc_JcPoolTypeFactory: *JDesc;
 jdesc_JcPoolTypeFactory :: () -> *JDesc {
     if jdc_JcPoolTypeFactory return jdc_JcPoolTypeFactory;
@@ -37,13 +38,26 @@ jdisp_JcPoolTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPoolTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPoolTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPoolTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPoolTypeFactory[X_JcPoolTypeFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPoolTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPoolTypeFactory {
+        jr_init_failed(jdesc_JcPoolTypeFactory());
+        return JNULL;
+    }
     if !jci_JcPoolTypeFactory {
         jci_JcPoolTypeFactory = true;
-        jt1 = s_JcPoolTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPoolTypeFactory[X_JcPoolTypeFactory_f_instance] = jt1;
+        jcb_JcPoolTypeFactory();
+        if jxp {
+            jcf_JcPoolTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

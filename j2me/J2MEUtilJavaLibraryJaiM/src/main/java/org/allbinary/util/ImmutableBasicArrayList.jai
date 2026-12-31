@@ -10,6 +10,7 @@ jsv_JcImmutableBasicArrayList: [1] JV;
 jsd_JcImmutableBasicArrayList :: () {
 }
 jci_JcImmutableBasicArrayList: bool;
+jcf_JcImmutableBasicArrayList: bool;
 jdc_JcImmutableBasicArrayList: *JDesc;
 jdesc_JcImmutableBasicArrayList :: () -> *JDesc {
     if jdc_JcImmutableBasicArrayList return jdc_JcImmutableBasicArrayList;
@@ -41,12 +42,25 @@ jdisp_JcImmutableBasicArrayList :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImmutableBasicArrayList_m_jclinit_0 :: () -> JV {
+jcb_JcImmutableBasicArrayList :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicArrayListS_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImmutableBasicArrayList_m_jclinit_0 :: () -> JV {
+    if jcf_JcImmutableBasicArrayList {
+        jr_init_failed(jdesc_JcImmutableBasicArrayList());
+        return JNULL;
+    }
     if !jci_JcImmutableBasicArrayList {
         jci_JcImmutableBasicArrayList = true;
-        jt1 = s_JcBasicArrayListS_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImmutableBasicArrayList();
+        if jxp {
+            jcf_JcImmutableBasicArrayList = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

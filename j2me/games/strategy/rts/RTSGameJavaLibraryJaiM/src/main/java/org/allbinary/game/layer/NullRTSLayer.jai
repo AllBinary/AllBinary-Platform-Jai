@@ -24,6 +24,7 @@ jsd_JcNullRTSLayer :: () {
     jsv_JcNullRTSLayer[0] = JNULL;
 }
 jci_JcNullRTSLayer: bool;
+jcf_JcNullRTSLayer: bool;
 jdc_JcNullRTSLayer: *JDesc;
 jdesc_JcNullRTSLayer :: () -> *JDesc {
     if jdc_JcNullRTSLayer return jdc_JcNullRTSLayer;
@@ -84,15 +85,28 @@ jdisp_JcNullRTSLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullRTSLayer_m_jclinit_0 :: () -> JV {
+jcb_JcNullRTSLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullPathFindingLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullRTSLayer_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullRTSLayer[X_JcNullRTSLayer_f_NULL__RTS__LAYER] = jt1;
+    return JNULL;
+}
+s_JcNullRTSLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullRTSLayer {
+        jr_init_failed(jdesc_JcNullRTSLayer());
+        return JNULL;
+    }
     if !jci_JcNullRTSLayer {
         jci_JcNullRTSLayer = true;
-        jt1 = s_JcNullPathFindingLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullRTSLayer_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullRTSLayer[X_JcNullRTSLayer_f_NULL__RTS__LAYER] = jt1;
+        jcb_JcNullRTSLayer();
+        if jxp {
+            jcf_JcNullRTSLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

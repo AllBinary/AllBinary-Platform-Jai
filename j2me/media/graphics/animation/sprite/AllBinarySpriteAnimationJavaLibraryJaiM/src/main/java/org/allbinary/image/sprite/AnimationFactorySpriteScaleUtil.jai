@@ -14,6 +14,7 @@ jsd_JcAnimationFactorySpriteScaleUtil :: () {
     jsv_JcAnimationFactorySpriteScaleUtil[0] = JNULL;
 }
 jci_JcAnimationFactorySpriteScaleUtil: bool;
+jcf_JcAnimationFactorySpriteScaleUtil: bool;
 jdc_JcAnimationFactorySpriteScaleUtil: *JDesc;
 jdesc_JcAnimationFactorySpriteScaleUtil :: () -> *JDesc {
     if jdc_JcAnimationFactorySpriteScaleUtil return jdc_JcAnimationFactorySpriteScaleUtil;
@@ -48,13 +49,26 @@ jdisp_JcAnimationFactorySpriteScaleUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAnimationFactorySpriteScaleUtil_m_jclinit_0 :: () -> JV {
+jcb_JcAnimationFactorySpriteScaleUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimationFactorySpriteScaleUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAnimationFactorySpriteScaleUtil[X_JcAnimationFactorySpriteScaleUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAnimationFactorySpriteScaleUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAnimationFactorySpriteScaleUtil {
+        jr_init_failed(jdesc_JcAnimationFactorySpriteScaleUtil());
+        return JNULL;
+    }
     if !jci_JcAnimationFactorySpriteScaleUtil {
         jci_JcAnimationFactorySpriteScaleUtil = true;
-        jt1 = s_JcAnimationFactorySpriteScaleUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAnimationFactorySpriteScaleUtil[X_JcAnimationFactorySpriteScaleUtil_f_instance] = jt1;
+        jcb_JcAnimationFactorySpriteScaleUtil();
+        if jxp {
+            jcf_JcAnimationFactorySpriteScaleUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

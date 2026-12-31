@@ -55,6 +55,7 @@ jsv_JcUserInterface: [1] JV;
 jsd_JcUserInterface :: () {
 }
 jci_JcUserInterface: bool;
+jcf_JcUserInterface: bool;
 jdc_JcUserInterface: *JDesc;
 jdesc_JcUserInterface :: () -> *JDesc {
     if jdc_JcUserInterface return jdc_JcUserInterface;
@@ -179,9 +180,22 @@ jdisp_JcUserInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserInterface :: () -> JV {
+    return JNULL;
+}
 s_JcUserInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserInterface {
+        jr_init_failed(jdesc_JcUserInterface());
+        return JNULL;
+    }
     if !jci_JcUserInterface {
         jci_JcUserInterface = true;
+        jcb_JcUserInterface();
+        if jxp {
+            jcf_JcUserInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

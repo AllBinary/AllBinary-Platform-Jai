@@ -8,6 +8,7 @@ jsv_JcArtificialIntelligenceLayerProcessor: [1] JV;
 jsd_JcArtificialIntelligenceLayerProcessor :: () {
 }
 jci_JcArtificialIntelligenceLayerProcessor: bool;
+jcf_JcArtificialIntelligenceLayerProcessor: bool;
 jdc_JcArtificialIntelligenceLayerProcessor: *JDesc;
 jdesc_JcArtificialIntelligenceLayerProcessor :: () -> *JDesc {
     if jdc_JcArtificialIntelligenceLayerProcessor return jdc_JcArtificialIntelligenceLayerProcessor;
@@ -39,12 +40,25 @@ jdisp_JcArtificialIntelligenceLayerProcessor :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcArtificialIntelligenceLayerProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcArtificialIntelligenceLayerProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcArtificialIntelligenceLayerProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcArtificialIntelligenceLayerProcessor {
+        jr_init_failed(jdesc_JcArtificialIntelligenceLayerProcessor());
+        return JNULL;
+    }
     if !jci_JcArtificialIntelligenceLayerProcessor {
         jci_JcArtificialIntelligenceLayerProcessor = true;
-        jt1 = s_JcLayerProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcArtificialIntelligenceLayerProcessor();
+        if jxp {
+            jcf_JcArtificialIntelligenceLayerProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

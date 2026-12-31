@@ -12,6 +12,7 @@ jsd_JcNullPlayerGameInputComposite :: () {
     jsv_JcNullPlayerGameInputComposite[0] = JNULL;
 }
 jci_JcNullPlayerGameInputComposite: bool;
+jcf_JcNullPlayerGameInputComposite: bool;
 jdc_JcNullPlayerGameInputComposite: *JDesc;
 jdesc_JcNullPlayerGameInputComposite :: () -> *JDesc {
     if jdc_JcNullPlayerGameInputComposite return jdc_JcNullPlayerGameInputComposite;
@@ -48,13 +49,26 @@ jdisp_JcNullPlayerGameInputComposite :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullPlayerGameInputComposite_m_jclinit_0 :: () -> JV {
+jcb_JcNullPlayerGameInputComposite :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullPlayerGameInputComposite_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullPlayerGameInputComposite[X_JcNullPlayerGameInputComposite_f_NULL__PLAYER__GAME__INPUT__COMPOSITE] = jt1;
+    return JNULL;
+}
+s_JcNullPlayerGameInputComposite_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullPlayerGameInputComposite {
+        jr_init_failed(jdesc_JcNullPlayerGameInputComposite());
+        return JNULL;
+    }
     if !jci_JcNullPlayerGameInputComposite {
         jci_JcNullPlayerGameInputComposite = true;
-        jt1 = s_JcNullPlayerGameInputComposite_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullPlayerGameInputComposite[X_JcNullPlayerGameInputComposite_f_NULL__PLAYER__GAME__INPUT__COMPOSITE] = jt1;
+        jcb_JcNullPlayerGameInputComposite();
+        if jxp {
+            jcf_JcNullPlayerGameInputComposite = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

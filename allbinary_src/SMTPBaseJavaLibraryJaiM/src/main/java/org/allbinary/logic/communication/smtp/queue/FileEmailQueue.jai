@@ -7,6 +7,7 @@ jsv_JcFileEmailQueue: [1] JV;
 jsd_JcFileEmailQueue :: () {
 }
 jci_JcFileEmailQueue: bool;
+jcf_JcFileEmailQueue: bool;
 jdc_JcFileEmailQueue: *JDesc;
 jdesc_JcFileEmailQueue :: () -> *JDesc {
     if jdc_JcFileEmailQueue return jdc_JcFileEmailQueue;
@@ -35,9 +36,22 @@ jdisp_JcFileEmailQueue :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFileEmailQueue :: () -> JV {
+    return JNULL;
+}
 s_JcFileEmailQueue_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileEmailQueue {
+        jr_init_failed(jdesc_JcFileEmailQueue());
+        return JNULL;
+    }
     if !jci_JcFileEmailQueue {
         jci_JcFileEmailQueue = true;
+        jcb_JcFileEmailQueue();
+        if jxp {
+            jcf_JcFileEmailQueue = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

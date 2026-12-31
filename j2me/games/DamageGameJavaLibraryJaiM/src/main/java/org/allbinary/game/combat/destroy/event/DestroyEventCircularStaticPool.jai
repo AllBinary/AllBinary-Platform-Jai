@@ -11,6 +11,7 @@ jsd_JcDestroyEventCircularStaticPool :: () {
     jsv_JcDestroyEventCircularStaticPool[0] = JNULL;
 }
 jci_JcDestroyEventCircularStaticPool: bool;
+jcf_JcDestroyEventCircularStaticPool: bool;
 jdc_JcDestroyEventCircularStaticPool: *JDesc;
 jdesc_JcDestroyEventCircularStaticPool :: () -> *JDesc {
     if jdc_JcDestroyEventCircularStaticPool return jdc_JcDestroyEventCircularStaticPool;
@@ -43,13 +44,26 @@ jdisp_JcDestroyEventCircularStaticPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDestroyEventCircularStaticPool_m_jclinit_0 :: () -> JV {
+jcb_JcDestroyEventCircularStaticPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDestroyEventCircularStaticPool_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDestroyEventCircularStaticPool[X_JcDestroyEventCircularStaticPool_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDestroyEventCircularStaticPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcDestroyEventCircularStaticPool {
+        jr_init_failed(jdesc_JcDestroyEventCircularStaticPool());
+        return JNULL;
+    }
     if !jci_JcDestroyEventCircularStaticPool {
         jci_JcDestroyEventCircularStaticPool = true;
-        jt1 = s_JcDestroyEventCircularStaticPool_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDestroyEventCircularStaticPool[X_JcDestroyEventCircularStaticPool_f_instance] = jt1;
+        jcb_JcDestroyEventCircularStaticPool();
+        if jxp {
+            jcf_JcDestroyEventCircularStaticPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

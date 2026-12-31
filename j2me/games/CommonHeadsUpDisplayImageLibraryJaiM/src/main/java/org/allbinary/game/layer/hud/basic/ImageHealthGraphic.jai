@@ -8,6 +8,7 @@ jsv_JcImageHealthGraphic: [1] JV;
 jsd_JcImageHealthGraphic :: () {
 }
 jci_JcImageHealthGraphic: bool;
+jcf_JcImageHealthGraphic: bool;
 jdc_JcImageHealthGraphic: *JDesc;
 jdesc_JcImageHealthGraphic :: () -> *JDesc {
     if jdc_JcImageHealthGraphic return jdc_JcImageHealthGraphic;
@@ -35,12 +36,25 @@ jdisp_JcImageHealthGraphic :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageHealthGraphic_m_jclinit_0 :: () -> JV {
+jcb_JcImageHealthGraphic :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHealthGraphic_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageHealthGraphic_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageHealthGraphic {
+        jr_init_failed(jdesc_JcImageHealthGraphic());
+        return JNULL;
+    }
     if !jci_JcImageHealthGraphic {
         jci_JcImageHealthGraphic = true;
-        jt1 = s_JcHealthGraphic_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageHealthGraphic();
+        if jxp {
+            jcf_JcImageHealthGraphic = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

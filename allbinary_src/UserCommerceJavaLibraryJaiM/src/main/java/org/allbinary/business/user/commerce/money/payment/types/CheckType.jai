@@ -7,6 +7,7 @@ jsv_JcCheckType: [1] JV;
 jsd_JcCheckType :: () {
 }
 jci_JcCheckType: bool;
+jcf_JcCheckType: bool;
 jdc_JcCheckType: *JDesc;
 jdesc_JcCheckType :: () -> *JDesc {
     if jdc_JcCheckType return jdc_JcCheckType;
@@ -35,9 +36,22 @@ jdisp_JcCheckType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCheckType :: () -> JV {
+    return JNULL;
+}
 s_JcCheckType_m_jclinit_0 :: () -> JV {
+    if jcf_JcCheckType {
+        jr_init_failed(jdesc_JcCheckType());
+        return JNULL;
+    }
     if !jci_JcCheckType {
         jci_JcCheckType = true;
+        jcb_JcCheckType();
+        if jxp {
+            jcf_JcCheckType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsd_JcGameMidletStateFactory :: () {
     jsv_JcGameMidletStateFactory[0] = JNULL;
 }
 jci_JcGameMidletStateFactory: bool;
+jcf_JcGameMidletStateFactory: bool;
 jdc_JcGameMidletStateFactory: *JDesc;
 jdesc_JcGameMidletStateFactory :: () -> *JDesc {
     if jdc_JcGameMidletStateFactory return jdc_JcGameMidletStateFactory;
@@ -45,13 +46,26 @@ jdisp_JcGameMidletStateFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameMidletStateFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameMidletStateFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameMidletStateFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameMidletStateFactory[X_JcGameMidletStateFactory_f_INSTANCE] = jt1;
+    return JNULL;
+}
+s_JcGameMidletStateFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameMidletStateFactory {
+        jr_init_failed(jdesc_JcGameMidletStateFactory());
+        return JNULL;
+    }
     if !jci_JcGameMidletStateFactory {
         jci_JcGameMidletStateFactory = true;
-        jt1 = s_JcGameMidletStateFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameMidletStateFactory[X_JcGameMidletStateFactory_f_INSTANCE] = jt1;
+        jcb_JcGameMidletStateFactory();
+        if jxp {
+            jcf_JcGameMidletStateFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsd_JcAbCryptUtil :: () {
     jsv_JcAbCryptUtil[0] = JNULL;
 }
 jci_JcAbCryptUtil: bool;
+jcf_JcAbCryptUtil: bool;
 jdc_JcAbCryptUtil: *JDesc;
 jdesc_JcAbCryptUtil :: () -> *JDesc {
     if jdc_JcAbCryptUtil return jdc_JcAbCryptUtil;
@@ -40,13 +41,26 @@ jdisp_JcAbCryptUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbCryptUtil_m_jclinit_0 :: () -> JV {
+jcb_JcAbCryptUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbCryptUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbCryptUtil[X_JcAbCryptUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAbCryptUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbCryptUtil {
+        jr_init_failed(jdesc_JcAbCryptUtil());
+        return JNULL;
+    }
     if !jci_JcAbCryptUtil {
         jci_JcAbCryptUtil = true;
-        jt1 = s_JcAbCryptUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbCryptUtil[X_JcAbCryptUtil_f_instance] = jt1;
+        jcb_JcAbCryptUtil();
+        if jxp {
+            jcf_JcAbCryptUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

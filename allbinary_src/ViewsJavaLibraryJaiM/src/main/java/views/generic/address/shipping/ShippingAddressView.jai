@@ -13,6 +13,7 @@ jsv_JcShippingAddressView: [1] JV;
 jsd_JcShippingAddressView :: () {
 }
 jci_JcShippingAddressView: bool;
+jcf_JcShippingAddressView: bool;
 jdc_JcShippingAddressView: *JDesc;
 jdesc_JcShippingAddressView :: () -> *JDesc {
     if jdc_JcShippingAddressView return jdc_JcShippingAddressView;
@@ -49,12 +50,25 @@ jdisp_JcShippingAddressView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShippingAddressView_m_jclinit_0 :: () -> JV {
+jcb_JcShippingAddressView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcShippingAddressView_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingAddressView {
+        jr_init_failed(jdesc_JcShippingAddressView());
+        return JNULL;
+    }
     if !jci_JcShippingAddressView {
         jci_JcShippingAddressView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcShippingAddressView();
+        if jxp {
+            jcf_JcShippingAddressView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcStoreFrontHelperFactory: [1] JV;
 jsd_JcStoreFrontHelperFactory :: () {
 }
 jci_JcStoreFrontHelperFactory: bool;
+jcf_JcStoreFrontHelperFactory: bool;
 jdc_JcStoreFrontHelperFactory: *JDesc;
 jdesc_JcStoreFrontHelperFactory :: () -> *JDesc {
     if jdc_JcStoreFrontHelperFactory return jdc_JcStoreFrontHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcStoreFrontHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStoreFrontHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcStoreFrontHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreFrontHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcStoreFrontHelperFactory {
+        jr_init_failed(jdesc_JcStoreFrontHelperFactory());
+        return JNULL;
+    }
     if !jci_JcStoreFrontHelperFactory {
         jci_JcStoreFrontHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStoreFrontHelperFactory();
+        if jxp {
+            jcf_JcStoreFrontHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

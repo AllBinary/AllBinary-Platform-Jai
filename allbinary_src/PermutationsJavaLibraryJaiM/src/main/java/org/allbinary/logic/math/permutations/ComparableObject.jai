@@ -7,6 +7,7 @@ jsv_JcComparableObject: [1] JV;
 jsd_JcComparableObject :: () {
 }
 jci_JcComparableObject: bool;
+jcf_JcComparableObject: bool;
 jdc_JcComparableObject: *JDesc;
 jdesc_JcComparableObject :: () -> *JDesc {
     if jdc_JcComparableObject return jdc_JcComparableObject;
@@ -37,9 +38,22 @@ jdisp_JcComparableObject :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcComparableObject :: () -> JV {
+    return JNULL;
+}
 s_JcComparableObject_m_jclinit_0 :: () -> JV {
+    if jcf_JcComparableObject {
+        jr_init_failed(jdesc_JcComparableObject());
+        return JNULL;
+    }
     if !jci_JcComparableObject {
         jci_JcComparableObject = true;
+        jcb_JcComparableObject();
+        if jxp {
+            jcf_JcComparableObject = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcJ2MEGameKey: [1] JV;
 jsd_JcJ2MEGameKey :: () {
 }
 jci_JcJ2MEGameKey: bool;
+jcf_JcJ2MEGameKey: bool;
 jdc_JcJ2MEGameKey: *JDesc;
 jdesc_JcJ2MEGameKey :: () -> *JDesc {
     if jdc_JcJ2MEGameKey return jdc_JcJ2MEGameKey;
@@ -33,12 +34,25 @@ jdisp_JcJ2MEGameKey :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcJ2MEGameKey_m_jclinit_0 :: () -> JV {
+jcb_JcJ2MEGameKey :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInput_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcJ2MEGameKey_m_jclinit_0 :: () -> JV {
+    if jcf_JcJ2MEGameKey {
+        jr_init_failed(jdesc_JcJ2MEGameKey());
+        return JNULL;
+    }
     if !jci_JcJ2MEGameKey {
         jci_JcJ2MEGameKey = true;
-        jt1 = s_JcInput_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcJ2MEGameKey();
+        if jxp {
+            jcf_JcJ2MEGameKey = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcABImageStringItem: [1] JV;
 jsd_JcABImageStringItem :: () {
 }
 jci_JcABImageStringItem: bool;
+jcf_JcABImageStringItem: bool;
 jdc_JcABImageStringItem: *JDesc;
 jdesc_JcABImageStringItem :: () -> *JDesc {
     if jdc_JcABImageStringItem return jdc_JcABImageStringItem;
@@ -33,9 +34,22 @@ jdisp_JcABImageStringItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcABImageStringItem :: () -> JV {
+    return JNULL;
+}
 s_JcABImageStringItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcABImageStringItem {
+        jr_init_failed(jdesc_JcABImageStringItem());
+        return JNULL;
+    }
     if !jci_JcABImageStringItem {
         jci_JcABImageStringItem = true;
+        jcb_JcABImageStringItem();
+        if jxp {
+            jcf_JcABImageStringItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

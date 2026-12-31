@@ -21,6 +21,7 @@ jsd_JcUnitGameResources :: () {
     jsv_JcUnitGameResources[3] = JNULL;
 }
 jci_JcUnitGameResources: bool;
+jcf_JcUnitGameResources: bool;
 jdc_JcUnitGameResources: *JDesc;
 jdesc_JcUnitGameResources :: () -> *JDesc {
     if jdc_JcUnitGameResources return jdc_JcUnitGameResources;
@@ -57,23 +58,36 @@ jdisp_JcUnitGameResources :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUnitGameResources_m_jclinit_0 :: () -> JV {
+jcb_JcUnitGameResources :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcBasicGameResources_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcUnitGameResources[X_JcUnitGameResources_f_ICON] = jr_s("_icon");
+    jsv_JcUnitGameResources[X_JcUnitGameResources_f_BUILD] = jr_s("_build");
+    jsv_JcUnitGameResources[X_JcUnitGameResources_f_DESTROY] = jr_s("_destroy");
+    jt1 = jr_str(jr_s("_icon"));
+    if jxp return JNULL;
+    jt2 = jsv_JcUnitGameResources[X_JcUnitGameResources_f_BUILD];
+    jt3 = jr_str(jt2);
+    if jxp return JNULL;
+    jt4 = jr_cat(jt1, jt3);
+    if jxp return JNULL;
+    jsv_JcUnitGameResources[X_JcUnitGameResources_f_ICON__BUILD] = jt4;
+    return JNULL;
+}
+s_JcUnitGameResources_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnitGameResources {
+        jr_init_failed(jdesc_JcUnitGameResources());
+        return JNULL;
+    }
     if !jci_JcUnitGameResources {
         jci_JcUnitGameResources = true;
-        jt1 = s_JcBasicGameResources_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcUnitGameResources[X_JcUnitGameResources_f_ICON] = jr_s("_icon");
-        jsv_JcUnitGameResources[X_JcUnitGameResources_f_BUILD] = jr_s("_build");
-        jsv_JcUnitGameResources[X_JcUnitGameResources_f_DESTROY] = jr_s("_destroy");
-        jt1 = jr_str(jr_s("_icon"));
-        if jxp return JNULL;
-        jt2 = jsv_JcUnitGameResources[X_JcUnitGameResources_f_BUILD];
-        jt3 = jr_str(jt2);
-        if jxp return JNULL;
-        jt4 = jr_cat(jt1, jt3);
-        if jxp return JNULL;
-        jsv_JcUnitGameResources[X_JcUnitGameResources_f_ICON__BUILD] = jt4;
+        jcb_JcUnitGameResources();
+        if jxp {
+            jcf_JcUnitGameResources = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

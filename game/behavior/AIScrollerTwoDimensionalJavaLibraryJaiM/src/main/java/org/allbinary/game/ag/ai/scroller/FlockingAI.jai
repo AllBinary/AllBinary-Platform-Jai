@@ -9,6 +9,7 @@ jsv_JcFlockingAI: [1] JV;
 jsd_JcFlockingAI :: () {
 }
 jci_JcFlockingAI: bool;
+jcf_JcFlockingAI: bool;
 jdc_JcFlockingAI: *JDesc;
 jdesc_JcFlockingAI :: () -> *JDesc {
     if jdc_JcFlockingAI return jdc_JcFlockingAI;
@@ -38,12 +39,25 @@ jdisp_JcFlockingAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFlockingAI_m_jclinit_0 :: () -> JV {
+jcb_JcFlockingAI :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicAI_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcFlockingAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcFlockingAI {
+        jr_init_failed(jdesc_JcFlockingAI());
+        return JNULL;
+    }
     if !jci_JcFlockingAI {
         jci_JcFlockingAI = true;
-        jt1 = s_JcBasicAI_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcFlockingAI();
+        if jxp {
+            jcf_JcFlockingAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

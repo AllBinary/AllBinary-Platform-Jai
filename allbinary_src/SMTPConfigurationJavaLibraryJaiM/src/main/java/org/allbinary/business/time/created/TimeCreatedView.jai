@@ -12,6 +12,7 @@ jsv_JcTimeCreatedView: [1] JV;
 jsd_JcTimeCreatedView :: () {
 }
 jci_JcTimeCreatedView: bool;
+jcf_JcTimeCreatedView: bool;
 jdc_JcTimeCreatedView: *JDesc;
 jdesc_JcTimeCreatedView :: () -> *JDesc {
     if jdc_JcTimeCreatedView return jdc_JcTimeCreatedView;
@@ -48,9 +49,22 @@ jdisp_JcTimeCreatedView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTimeCreatedView :: () -> JV {
+    return JNULL;
+}
 s_JcTimeCreatedView_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeCreatedView {
+        jr_init_failed(jdesc_JcTimeCreatedView());
+        return JNULL;
+    }
     if !jci_JcTimeCreatedView {
         jci_JcTimeCreatedView = true;
+        jcb_JcTimeCreatedView();
+        if jxp {
+            jcf_JcTimeCreatedView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcSelectAdvancedRTSLayerVisitorFactory :: () {
     jsv_JcSelectAdvancedRTSLayerVisitorFactory[0] = JNULL;
 }
 jci_JcSelectAdvancedRTSLayerVisitorFactory: bool;
+jcf_JcSelectAdvancedRTSLayerVisitorFactory: bool;
 jdc_JcSelectAdvancedRTSLayerVisitorFactory: *JDesc;
 jdesc_JcSelectAdvancedRTSLayerVisitorFactory :: () -> *JDesc {
     if jdc_JcSelectAdvancedRTSLayerVisitorFactory return jdc_JcSelectAdvancedRTSLayerVisitorFactory;
@@ -39,13 +40,26 @@ jdisp_JcSelectAdvancedRTSLayerVisitorFactory :: (s: s32, jthis: JV, a: [] JV) ->
     }
     return jr_no_method(jthis, s);
 }
-s_JcSelectAdvancedRTSLayerVisitorFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSelectAdvancedRTSLayerVisitorFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSelectAdvancedRTSLayerVisitorFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSelectAdvancedRTSLayerVisitorFactory[X_JcSelectAdvancedRTSLayerVisitorFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSelectAdvancedRTSLayerVisitorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSelectAdvancedRTSLayerVisitorFactory {
+        jr_init_failed(jdesc_JcSelectAdvancedRTSLayerVisitorFactory());
+        return JNULL;
+    }
     if !jci_JcSelectAdvancedRTSLayerVisitorFactory {
         jci_JcSelectAdvancedRTSLayerVisitorFactory = true;
-        jt1 = s_JcSelectAdvancedRTSLayerVisitorFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSelectAdvancedRTSLayerVisitorFactory[X_JcSelectAdvancedRTSLayerVisitorFactory_f_instance] = jt1;
+        jcb_JcSelectAdvancedRTSLayerVisitorFactory();
+        if jxp {
+            jcf_JcSelectAdvancedRTSLayerVisitorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

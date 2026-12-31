@@ -12,6 +12,7 @@ jsv_JcPreGameSelectorPaintable: [1] JV;
 jsd_JcPreGameSelectorPaintable :: () {
 }
 jci_JcPreGameSelectorPaintable: bool;
+jcf_JcPreGameSelectorPaintable: bool;
 jdc_JcPreGameSelectorPaintable: *JDesc;
 jdesc_JcPreGameSelectorPaintable :: () -> *JDesc {
     if jdc_JcPreGameSelectorPaintable return jdc_JcPreGameSelectorPaintable;
@@ -45,12 +46,25 @@ jdisp_JcPreGameSelectorPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPreGameSelectorPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcPreGameSelectorPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPreGameSelectorPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreGameSelectorPaintable {
+        jr_init_failed(jdesc_JcPreGameSelectorPaintable());
+        return JNULL;
+    }
     if !jci_JcPreGameSelectorPaintable {
         jci_JcPreGameSelectorPaintable = true;
-        jt1 = s_JcInitUpdatePaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPreGameSelectorPaintable();
+        if jxp {
+            jcf_JcPreGameSelectorPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcCustomItemData :: () {
     jsv_JcCustomItemData[0] = JNULL;
 }
 jci_JcCustomItemData: bool;
+jcf_JcCustomItemData: bool;
 jdc_JcCustomItemData: *JDesc;
 jdesc_JcCustomItemData :: () -> *JDesc {
     if jdc_JcCustomItemData return jdc_JcCustomItemData;
@@ -35,10 +36,23 @@ jdisp_JcCustomItemData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCustomItemData :: () -> JV {
+    jsv_JcCustomItemData[X_JcCustomItemData_f_PACKAGE] = jr_s("CUSTOMITEM_PACKAGE");
+    return JNULL;
+}
 s_JcCustomItemData_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomItemData {
+        jr_init_failed(jdesc_JcCustomItemData());
+        return JNULL;
+    }
     if !jci_JcCustomItemData {
         jci_JcCustomItemData = true;
-        jsv_JcCustomItemData[X_JcCustomItemData_f_PACKAGE] = jr_s("CUSTOMITEM_PACKAGE");
+        jcb_JcCustomItemData();
+        if jxp {
+            jcf_JcCustomItemData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

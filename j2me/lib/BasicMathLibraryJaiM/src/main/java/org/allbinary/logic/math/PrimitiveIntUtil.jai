@@ -6,6 +6,7 @@ jsv_JcPrimitiveIntUtil: [1] JV;
 jsd_JcPrimitiveIntUtil :: () {
 }
 jci_JcPrimitiveIntUtil: bool;
+jcf_JcPrimitiveIntUtil: bool;
 jdc_JcPrimitiveIntUtil: *JDesc;
 jdesc_JcPrimitiveIntUtil :: () -> *JDesc {
     if jdc_JcPrimitiveIntUtil return jdc_JcPrimitiveIntUtil;
@@ -33,9 +34,22 @@ jdisp_JcPrimitiveIntUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPrimitiveIntUtil :: () -> JV {
+    return JNULL;
+}
 s_JcPrimitiveIntUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPrimitiveIntUtil {
+        jr_init_failed(jdesc_JcPrimitiveIntUtil());
+        return JNULL;
+    }
     if !jci_JcPrimitiveIntUtil {
         jci_JcPrimitiveIntUtil = true;
+        jcb_JcPrimitiveIntUtil();
+        if jxp {
+            jcf_JcPrimitiveIntUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

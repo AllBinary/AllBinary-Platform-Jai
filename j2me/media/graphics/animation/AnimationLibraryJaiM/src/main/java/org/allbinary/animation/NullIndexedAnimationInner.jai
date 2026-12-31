@@ -7,6 +7,7 @@ jsv_JcNullIndexedAnimationInner: [1] JV;
 jsd_JcNullIndexedAnimationInner :: () {
 }
 jci_JcNullIndexedAnimationInner: bool;
+jcf_JcNullIndexedAnimationInner: bool;
 jdc_JcNullIndexedAnimationInner: *JDesc;
 jdesc_JcNullIndexedAnimationInner :: () -> *JDesc {
     if jdc_JcNullIndexedAnimationInner return jdc_JcNullIndexedAnimationInner;
@@ -36,12 +37,25 @@ jdisp_JcNullIndexedAnimationInner :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullIndexedAnimationInner_m_jclinit_0 :: () -> JV {
+jcb_JcNullIndexedAnimationInner :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullIndexedAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcNullIndexedAnimationInner_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullIndexedAnimationInner {
+        jr_init_failed(jdesc_JcNullIndexedAnimationInner());
+        return JNULL;
+    }
     if !jci_JcNullIndexedAnimationInner {
         jci_JcNullIndexedAnimationInner = true;
-        jt1 = s_JcNullIndexedAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcNullIndexedAnimationInner();
+        if jxp {
+            jcf_JcNullIndexedAnimationInner = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

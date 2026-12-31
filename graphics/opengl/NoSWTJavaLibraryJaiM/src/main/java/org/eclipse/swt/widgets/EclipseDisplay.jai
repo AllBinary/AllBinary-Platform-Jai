@@ -7,6 +7,7 @@ jsv_JcEclipseDisplay: [1] JV;
 jsd_JcEclipseDisplay :: () {
 }
 jci_JcEclipseDisplay: bool;
+jcf_JcEclipseDisplay: bool;
 jdc_JcEclipseDisplay: *JDesc;
 jdesc_JcEclipseDisplay :: () -> *JDesc {
     if jdc_JcEclipseDisplay return jdc_JcEclipseDisplay;
@@ -36,9 +37,22 @@ jdisp_JcEclipseDisplay :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEclipseDisplay :: () -> JV {
+    return JNULL;
+}
 s_JcEclipseDisplay_m_jclinit_0 :: () -> JV {
+    if jcf_JcEclipseDisplay {
+        jr_init_failed(jdesc_JcEclipseDisplay());
+        return JNULL;
+    }
     if !jci_JcEclipseDisplay {
         jci_JcEclipseDisplay = true;
+        jcb_JcEclipseDisplay();
+        if jxp {
+            jcf_JcEclipseDisplay = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

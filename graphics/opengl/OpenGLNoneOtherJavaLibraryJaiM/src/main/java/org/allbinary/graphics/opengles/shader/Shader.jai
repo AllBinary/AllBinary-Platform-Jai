@@ -10,6 +10,7 @@ jsv_JcShader: [1] JV;
 jsd_JcShader :: () {
 }
 jci_JcShader: bool;
+jcf_JcShader: bool;
 jdc_JcShader: *JDesc;
 jdesc_JcShader :: () -> *JDesc {
     if jdc_JcShader return jdc_JcShader;
@@ -41,9 +42,22 @@ jdisp_JcShader :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcShader :: () -> JV {
+    return JNULL;
+}
 s_JcShader_m_jclinit_0 :: () -> JV {
+    if jcf_JcShader {
+        jr_init_failed(jdesc_JcShader());
+        return JNULL;
+    }
     if !jci_JcShader {
         jci_JcShader = true;
+        jcb_JcShader();
+        if jxp {
+            jcf_JcShader = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

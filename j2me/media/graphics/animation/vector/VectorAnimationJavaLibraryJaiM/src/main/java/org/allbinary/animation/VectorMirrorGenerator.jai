@@ -13,6 +13,7 @@ jsd_JcVectorMirrorGenerator :: () {
     jsv_JcVectorMirrorGenerator[0] = JNULL;
 }
 jci_JcVectorMirrorGenerator: bool;
+jcf_JcVectorMirrorGenerator: bool;
 jdc_JcVectorMirrorGenerator: *JDesc;
 jdesc_JcVectorMirrorGenerator :: () -> *JDesc {
     if jdc_JcVectorMirrorGenerator return jdc_JcVectorMirrorGenerator;
@@ -48,13 +49,26 @@ jdisp_JcVectorMirrorGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVectorMirrorGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcVectorMirrorGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVectorMirrorGenerator_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcVectorMirrorGenerator[X_JcVectorMirrorGenerator_f_instance] = jt1;
+    return JNULL;
+}
+s_JcVectorMirrorGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorMirrorGenerator {
+        jr_init_failed(jdesc_JcVectorMirrorGenerator());
+        return JNULL;
+    }
     if !jci_JcVectorMirrorGenerator {
         jci_JcVectorMirrorGenerator = true;
-        jt1 = s_JcVectorMirrorGenerator_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcVectorMirrorGenerator[X_JcVectorMirrorGenerator_f_instance] = jt1;
+        jcb_JcVectorMirrorGenerator();
+        if jxp {
+            jcf_JcVectorMirrorGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

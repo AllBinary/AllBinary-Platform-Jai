@@ -6,6 +6,7 @@ jsv_JcAllBinaryGameCanvasInterface: [1] JV;
 jsd_JcAllBinaryGameCanvasInterface :: () {
 }
 jci_JcAllBinaryGameCanvasInterface: bool;
+jcf_JcAllBinaryGameCanvasInterface: bool;
 jdc_JcAllBinaryGameCanvasInterface: *JDesc;
 jdesc_JcAllBinaryGameCanvasInterface :: () -> *JDesc {
     if jdc_JcAllBinaryGameCanvasInterface return jdc_JcAllBinaryGameCanvasInterface;
@@ -31,9 +32,22 @@ jdisp_JcAllBinaryGameCanvasInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryGameCanvasInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAllBinaryGameCanvasInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryGameCanvasInterface {
+        jr_init_failed(jdesc_JcAllBinaryGameCanvasInterface());
+        return JNULL;
+    }
     if !jci_JcAllBinaryGameCanvasInterface {
         jci_JcAllBinaryGameCanvasInterface = true;
+        jcb_JcAllBinaryGameCanvasInterface();
+        if jxp {
+            jcf_JcAllBinaryGameCanvasInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

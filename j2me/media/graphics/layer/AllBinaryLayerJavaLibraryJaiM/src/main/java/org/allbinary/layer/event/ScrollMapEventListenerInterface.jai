@@ -6,6 +6,7 @@ jsv_JcScrollMapEventListenerInterface: [1] JV;
 jsd_JcScrollMapEventListenerInterface :: () {
 }
 jci_JcScrollMapEventListenerInterface: bool;
+jcf_JcScrollMapEventListenerInterface: bool;
 jdc_JcScrollMapEventListenerInterface: *JDesc;
 jdesc_JcScrollMapEventListenerInterface :: () -> *JDesc {
     if jdc_JcScrollMapEventListenerInterface return jdc_JcScrollMapEventListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcScrollMapEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcScrollMapEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcScrollMapEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollMapEventListenerInterface {
+        jr_init_failed(jdesc_JcScrollMapEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcScrollMapEventListenerInterface {
         jci_JcScrollMapEventListenerInterface = true;
+        jcb_JcScrollMapEventListenerInterface();
+        if jxp {
+            jcf_JcScrollMapEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

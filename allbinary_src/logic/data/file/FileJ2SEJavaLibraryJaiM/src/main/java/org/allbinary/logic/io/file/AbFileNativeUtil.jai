@@ -6,6 +6,7 @@ jsv_JcAbFileNativeUtil: [1] JV;
 jsd_JcAbFileNativeUtil :: () {
 }
 jci_JcAbFileNativeUtil: bool;
+jcf_JcAbFileNativeUtil: bool;
 jdc_JcAbFileNativeUtil: *JDesc;
 jdesc_JcAbFileNativeUtil :: () -> *JDesc {
     if jdc_JcAbFileNativeUtil return jdc_JcAbFileNativeUtil;
@@ -33,9 +34,22 @@ jdisp_JcAbFileNativeUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAbFileNativeUtil :: () -> JV {
+    return JNULL;
+}
 s_JcAbFileNativeUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbFileNativeUtil {
+        jr_init_failed(jdesc_JcAbFileNativeUtil());
+        return JNULL;
+    }
     if !jci_JcAbFileNativeUtil {
         jci_JcAbFileNativeUtil = true;
+        jcb_JcAbFileNativeUtil();
+        if jxp {
+            jcf_JcAbFileNativeUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

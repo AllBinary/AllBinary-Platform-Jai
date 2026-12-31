@@ -27,6 +27,7 @@ jsv_JcRotationImageJPanel: [1] JV;
 jsd_JcRotationImageJPanel :: () {
 }
 jci_JcRotationImageJPanel: bool;
+jcf_JcRotationImageJPanel: bool;
 jdc_JcRotationImageJPanel: *JDesc;
 jdesc_JcRotationImageJPanel :: () -> *JDesc {
     if jdc_JcRotationImageJPanel return jdc_JcRotationImageJPanel;
@@ -80,12 +81,25 @@ jdisp_JcRotationImageJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRotationImageJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcRotationImageJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcRotationImageJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcRotationImageJPanel {
+        jr_init_failed(jdesc_JcRotationImageJPanel());
+        return JNULL;
+    }
     if !jci_JcRotationImageJPanel {
         jci_JcRotationImageJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcRotationImageJPanel();
+        if jxp {
+            jcf_JcRotationImageJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

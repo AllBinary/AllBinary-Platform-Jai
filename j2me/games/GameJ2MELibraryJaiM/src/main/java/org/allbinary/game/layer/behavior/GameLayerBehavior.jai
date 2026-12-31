@@ -6,6 +6,7 @@ jsv_JcGameLayerBehavior: [1] JV;
 jsd_JcGameLayerBehavior :: () {
 }
 jci_JcGameLayerBehavior: bool;
+jcf_JcGameLayerBehavior: bool;
 jdc_JcGameLayerBehavior: *JDesc;
 jdesc_JcGameLayerBehavior :: () -> *JDesc {
     if jdc_JcGameLayerBehavior return jdc_JcGameLayerBehavior;
@@ -33,9 +34,22 @@ jdisp_JcGameLayerBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameLayerBehavior :: () -> JV {
+    return JNULL;
+}
 s_JcGameLayerBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameLayerBehavior {
+        jr_init_failed(jdesc_JcGameLayerBehavior());
+        return JNULL;
+    }
     if !jci_JcGameLayerBehavior {
         jci_JcGameLayerBehavior = true;
+        jcb_JcGameLayerBehavior();
+        if jxp {
+            jcf_JcGameLayerBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

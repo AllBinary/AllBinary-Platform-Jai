@@ -16,6 +16,7 @@ jsd_JcScreenCaptureImagesWorker :: () {
     jsv_JcScreenCaptureImagesWorker[0] = jI(0);
 }
 jci_JcScreenCaptureImagesWorker: bool;
+jcf_JcScreenCaptureImagesWorker: bool;
 jdc_JcScreenCaptureImagesWorker: *JDesc;
 jdesc_JcScreenCaptureImagesWorker :: () -> *JDesc {
     if jdc_JcScreenCaptureImagesWorker return jdc_JcScreenCaptureImagesWorker;
@@ -56,12 +57,25 @@ jdisp_JcScreenCaptureImagesWorker :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScreenCaptureImagesWorker_m_jclinit_0 :: () -> JV {
+jcb_JcScreenCaptureImagesWorker :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScreenCaptureImagesWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcScreenCaptureImagesWorker {
+        jr_init_failed(jdesc_JcScreenCaptureImagesWorker());
+        return JNULL;
+    }
     if !jci_JcScreenCaptureImagesWorker {
         jci_JcScreenCaptureImagesWorker = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScreenCaptureImagesWorker();
+        if jxp {
+            jcf_JcScreenCaptureImagesWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -99,12 +113,17 @@ i_JcScreenCaptureImagesWorker_m_jinit__JcScreenCaptureImagesWorker_0 :: (jthis: 
 }
 i_JcScreenCaptureImagesWorker_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     return jt1;
 }
 i_JcScreenCaptureImagesWorker_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, v_l__running);
     if jxp return JNULL;
     return JNULL;

@@ -8,6 +8,7 @@ jsv_JcThemePropertiesView: [1] JV;
 jsd_JcThemePropertiesView :: () {
 }
 jci_JcThemePropertiesView: bool;
+jcf_JcThemePropertiesView: bool;
 jdc_JcThemePropertiesView: *JDesc;
 jdesc_JcThemePropertiesView :: () -> *JDesc {
     if jdc_JcThemePropertiesView return jdc_JcThemePropertiesView;
@@ -36,9 +37,22 @@ jdisp_JcThemePropertiesView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcThemePropertiesView :: () -> JV {
+    return JNULL;
+}
 s_JcThemePropertiesView_m_jclinit_0 :: () -> JV {
+    if jcf_JcThemePropertiesView {
+        jr_init_failed(jdesc_JcThemePropertiesView());
+        return JNULL;
+    }
     if !jci_JcThemePropertiesView {
         jci_JcThemePropertiesView = true;
+        jcb_JcThemePropertiesView();
+        if jxp {
+            jcf_JcThemePropertiesView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

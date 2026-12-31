@@ -79,6 +79,7 @@ jsd_JcDisplayInfoSingleton :: () {
     jsv_JcDisplayInfoSingleton[0] = JNULL;
 }
 jci_JcDisplayInfoSingleton: bool;
+jcf_JcDisplayInfoSingleton: bool;
 jdc_JcDisplayInfoSingleton: *JDesc;
 jdesc_JcDisplayInfoSingleton :: () -> *JDesc {
     if jdc_JcDisplayInfoSingleton return jdc_JcDisplayInfoSingleton;
@@ -210,13 +211,26 @@ jdisp_JcDisplayInfoSingleton :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDisplayInfoSingleton_m_jclinit_0 :: () -> JV {
+jcb_JcDisplayInfoSingleton :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDisplayInfoSingleton_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDisplayInfoSingleton[X_JcDisplayInfoSingleton_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcDisplayInfoSingleton_m_jclinit_0 :: () -> JV {
+    if jcf_JcDisplayInfoSingleton {
+        jr_init_failed(jdesc_JcDisplayInfoSingleton());
+        return JNULL;
+    }
     if !jci_JcDisplayInfoSingleton {
         jci_JcDisplayInfoSingleton = true;
-        jt1 = s_JcDisplayInfoSingleton_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDisplayInfoSingleton[X_JcDisplayInfoSingleton_f_SINGLETON] = jt1;
+        jcb_JcDisplayInfoSingleton();
+        if jxp {
+            jcf_JcDisplayInfoSingleton = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

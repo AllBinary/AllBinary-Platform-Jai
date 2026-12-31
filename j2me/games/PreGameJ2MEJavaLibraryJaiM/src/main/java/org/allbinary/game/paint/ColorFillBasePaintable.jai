@@ -13,6 +13,7 @@ jsv_JcColorFillBasePaintable: [1] JV;
 jsd_JcColorFillBasePaintable :: () {
 }
 jci_JcColorFillBasePaintable: bool;
+jcf_JcColorFillBasePaintable: bool;
 jdc_JcColorFillBasePaintable: *JDesc;
 jdesc_JcColorFillBasePaintable :: () -> *JDesc {
     if jdc_JcColorFillBasePaintable return jdc_JcColorFillBasePaintable;
@@ -50,12 +51,25 @@ jdisp_JcColorFillBasePaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorFillBasePaintable_m_jclinit_0 :: () -> JV {
+jcb_JcColorFillBasePaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcColorFillBasePaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorFillBasePaintable {
+        jr_init_failed(jdesc_JcColorFillBasePaintable());
+        return JNULL;
+    }
     if !jci_JcColorFillBasePaintable {
         jci_JcColorFillBasePaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcColorFillBasePaintable();
+        if jxp {
+            jcf_JcColorFillBasePaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

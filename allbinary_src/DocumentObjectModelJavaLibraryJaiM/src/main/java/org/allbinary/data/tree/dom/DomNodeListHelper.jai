@@ -6,6 +6,7 @@ jsv_JcDomNodeListHelper: [1] JV;
 jsd_JcDomNodeListHelper :: () {
 }
 jci_JcDomNodeListHelper: bool;
+jcf_JcDomNodeListHelper: bool;
 jdc_JcDomNodeListHelper: *JDesc;
 jdesc_JcDomNodeListHelper :: () -> *JDesc {
     if jdc_JcDomNodeListHelper return jdc_JcDomNodeListHelper;
@@ -33,9 +34,22 @@ jdisp_JcDomNodeListHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDomNodeListHelper :: () -> JV {
+    return JNULL;
+}
 s_JcDomNodeListHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcDomNodeListHelper {
+        jr_init_failed(jdesc_JcDomNodeListHelper());
+        return JNULL;
+    }
     if !jci_JcDomNodeListHelper {
         jci_JcDomNodeListHelper = true;
+        jcb_JcDomNodeListHelper();
+        if jxp {
+            jcf_JcDomNodeListHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

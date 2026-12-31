@@ -8,6 +8,7 @@ jsv_JcAdvertisementCampaignInternalEntityInterface: [1] JV;
 jsd_JcAdvertisementCampaignInternalEntityInterface :: () {
 }
 jci_JcAdvertisementCampaignInternalEntityInterface: bool;
+jcf_JcAdvertisementCampaignInternalEntityInterface: bool;
 jdc_JcAdvertisementCampaignInternalEntityInterface: *JDesc;
 jdesc_JcAdvertisementCampaignInternalEntityInterface :: () -> *JDesc {
     if jdc_JcAdvertisementCampaignInternalEntityInterface return jdc_JcAdvertisementCampaignInternalEntityInterface;
@@ -37,9 +38,22 @@ jdisp_JcAdvertisementCampaignInternalEntityInterface :: (s: s32, jthis: JV, a: [
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAdvertisementCampaignInternalEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAdvertisementCampaignInternalEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementCampaignInternalEntityInterface {
+        jr_init_failed(jdesc_JcAdvertisementCampaignInternalEntityInterface());
+        return JNULL;
+    }
     if !jci_JcAdvertisementCampaignInternalEntityInterface {
         jci_JcAdvertisementCampaignInternalEntityInterface = true;
+        jcb_JcAdvertisementCampaignInternalEntityInterface();
+        if jxp {
+            jcf_JcAdvertisementCampaignInternalEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

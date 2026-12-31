@@ -12,6 +12,7 @@ jsd_JcNotificationUtil :: () {
     jsv_JcNotificationUtil[0] = JNULL;
 }
 jci_JcNotificationUtil: bool;
+jcf_JcNotificationUtil: bool;
 jdc_JcNotificationUtil: *JDesc;
 jdesc_JcNotificationUtil :: () -> *JDesc {
     if jdc_JcNotificationUtil return jdc_JcNotificationUtil;
@@ -44,13 +45,26 @@ jdisp_JcNotificationUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNotificationUtil_m_jclinit_0 :: () -> JV {
+jcb_JcNotificationUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNotificationUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNotificationUtil[X_JcNotificationUtil_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcNotificationUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcNotificationUtil {
+        jr_init_failed(jdesc_JcNotificationUtil());
+        return JNULL;
+    }
     if !jci_JcNotificationUtil {
         jci_JcNotificationUtil = true;
-        jt1 = s_JcNotificationUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNotificationUtil[X_JcNotificationUtil_f_SINGLETON] = jt1;
+        jcb_JcNotificationUtil();
+        if jxp {
+            jcf_JcNotificationUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

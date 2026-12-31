@@ -13,6 +13,7 @@ jsv_JcMultipartRequestParamForwardTag: [1] JV;
 jsd_JcMultipartRequestParamForwardTag :: () {
 }
 jci_JcMultipartRequestParamForwardTag: bool;
+jcf_JcMultipartRequestParamForwardTag: bool;
 jdc_JcMultipartRequestParamForwardTag: *JDesc;
 jdesc_JcMultipartRequestParamForwardTag :: () -> *JDesc {
     if jdc_JcMultipartRequestParamForwardTag return jdc_JcMultipartRequestParamForwardTag;
@@ -51,12 +52,25 @@ jdisp_JcMultipartRequestParamForwardTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultipartRequestParamForwardTag_m_jclinit_0 :: () -> JV {
+jcb_JcMultipartRequestParamForwardTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCustomTagSupport_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultipartRequestParamForwardTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipartRequestParamForwardTag {
+        jr_init_failed(jdesc_JcMultipartRequestParamForwardTag());
+        return JNULL;
+    }
     if !jci_JcMultipartRequestParamForwardTag {
         jci_JcMultipartRequestParamForwardTag = true;
-        jt1 = s_JcCustomTagSupport_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultipartRequestParamForwardTag();
+        if jxp {
+            jcf_JcMultipartRequestParamForwardTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

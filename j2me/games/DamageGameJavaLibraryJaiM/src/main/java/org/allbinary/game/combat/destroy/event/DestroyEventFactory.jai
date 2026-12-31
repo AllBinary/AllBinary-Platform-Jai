@@ -8,6 +8,7 @@ jsv_JcDestroyEventFactory: [1] JV;
 jsd_JcDestroyEventFactory :: () {
 }
 jci_JcDestroyEventFactory: bool;
+jcf_JcDestroyEventFactory: bool;
 jdc_JcDestroyEventFactory: *JDesc;
 jdesc_JcDestroyEventFactory :: () -> *JDesc {
     if jdc_JcDestroyEventFactory return jdc_JcDestroyEventFactory;
@@ -36,9 +37,22 @@ jdisp_JcDestroyEventFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDestroyEventFactory :: () -> JV {
+    return JNULL;
+}
 s_JcDestroyEventFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcDestroyEventFactory {
+        jr_init_failed(jdesc_JcDestroyEventFactory());
+        return JNULL;
+    }
     if !jci_JcDestroyEventFactory {
         jci_JcDestroyEventFactory = true;
+        jcb_JcDestroyEventFactory();
+        if jxp {
+            jcf_JcDestroyEventFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

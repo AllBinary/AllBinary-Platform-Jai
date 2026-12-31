@@ -10,6 +10,7 @@ jsd_JcDownloadItemsEntityFactory :: () {
     jsv_JcDownloadItemsEntityFactory[0] = JNULL;
 }
 jci_JcDownloadItemsEntityFactory: bool;
+jcf_JcDownloadItemsEntityFactory: bool;
 jdc_JcDownloadItemsEntityFactory: *JDesc;
 jdesc_JcDownloadItemsEntityFactory :: () -> *JDesc {
     if jdc_JcDownloadItemsEntityFactory return jdc_JcDownloadItemsEntityFactory;
@@ -40,13 +41,26 @@ jdisp_JcDownloadItemsEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDownloadItemsEntityFactory_m_jclinit_0 :: () -> JV {
+jcb_JcDownloadItemsEntityFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDownloadItemsEntityFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDownloadItemsEntityFactory[X_JcDownloadItemsEntityFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDownloadItemsEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownloadItemsEntityFactory {
+        jr_init_failed(jdesc_JcDownloadItemsEntityFactory());
+        return JNULL;
+    }
     if !jci_JcDownloadItemsEntityFactory {
         jci_JcDownloadItemsEntityFactory = true;
-        jt1 = s_JcDownloadItemsEntityFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDownloadItemsEntityFactory[X_JcDownloadItemsEntityFactory_f_instance] = jt1;
+        jcb_JcDownloadItemsEntityFactory();
+        if jxp {
+            jcf_JcDownloadItemsEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

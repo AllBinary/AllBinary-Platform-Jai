@@ -23,6 +23,7 @@ jsv_JcTransformInfoProperties: [1] JV;
 jsd_JcTransformInfoProperties :: () {
 }
 jci_JcTransformInfoProperties: bool;
+jcf_JcTransformInfoProperties: bool;
 jdc_JcTransformInfoProperties: *JDesc;
 jdesc_JcTransformInfoProperties :: () -> *JDesc {
     if jdc_JcTransformInfoProperties return jdc_JcTransformInfoProperties;
@@ -75,9 +76,22 @@ jdisp_JcTransformInfoProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransformInfoProperties :: () -> JV {
+    return JNULL;
+}
 s_JcTransformInfoProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformInfoProperties {
+        jr_init_failed(jdesc_JcTransformInfoProperties());
+        return JNULL;
+    }
     if !jci_JcTransformInfoProperties {
         jci_JcTransformInfoProperties = true;
+        jcb_JcTransformInfoProperties();
+        if jxp {
+            jcf_JcTransformInfoProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

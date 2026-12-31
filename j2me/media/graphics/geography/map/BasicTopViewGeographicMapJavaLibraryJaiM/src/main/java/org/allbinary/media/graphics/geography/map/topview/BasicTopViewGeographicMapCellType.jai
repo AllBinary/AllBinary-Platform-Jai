@@ -14,6 +14,7 @@ jsv_JcBasicTopViewGeographicMapCellType: [1] JV;
 jsd_JcBasicTopViewGeographicMapCellType :: () {
 }
 jci_JcBasicTopViewGeographicMapCellType: bool;
+jcf_JcBasicTopViewGeographicMapCellType: bool;
 jdc_JcBasicTopViewGeographicMapCellType: *JDesc;
 jdesc_JcBasicTopViewGeographicMapCellType :: () -> *JDesc {
     if jdc_JcBasicTopViewGeographicMapCellType return jdc_JcBasicTopViewGeographicMapCellType;
@@ -50,9 +51,22 @@ jdisp_JcBasicTopViewGeographicMapCellType :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicTopViewGeographicMapCellType :: () -> JV {
+    return JNULL;
+}
 s_JcBasicTopViewGeographicMapCellType_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicTopViewGeographicMapCellType {
+        jr_init_failed(jdesc_JcBasicTopViewGeographicMapCellType());
+        return JNULL;
+    }
     if !jci_JcBasicTopViewGeographicMapCellType {
         jci_JcBasicTopViewGeographicMapCellType = true;
+        jcb_JcBasicTopViewGeographicMapCellType();
+        if jxp {
+            jcf_JcBasicTopViewGeographicMapCellType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

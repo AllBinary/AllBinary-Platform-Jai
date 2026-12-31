@@ -7,6 +7,7 @@ jsv_JcLicensedDemoSetupFactory: [1] JV;
 jsd_JcLicensedDemoSetupFactory :: () {
 }
 jci_JcLicensedDemoSetupFactory: bool;
+jcf_JcLicensedDemoSetupFactory: bool;
 jdc_JcLicensedDemoSetupFactory: *JDesc;
 jdesc_JcLicensedDemoSetupFactory :: () -> *JDesc {
     if jdc_JcLicensedDemoSetupFactory return jdc_JcLicensedDemoSetupFactory;
@@ -36,9 +37,22 @@ jdisp_JcLicensedDemoSetupFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLicensedDemoSetupFactory :: () -> JV {
+    return JNULL;
+}
 s_JcLicensedDemoSetupFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicensedDemoSetupFactory {
+        jr_init_failed(jdesc_JcLicensedDemoSetupFactory());
+        return JNULL;
+    }
     if !jci_JcLicensedDemoSetupFactory {
         jci_JcLicensedDemoSetupFactory = true;
+        jcb_JcLicensedDemoSetupFactory();
+        if jxp {
+            jcf_JcLicensedDemoSetupFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

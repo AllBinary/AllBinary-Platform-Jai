@@ -10,6 +10,7 @@ jsv_JcCollidableNeverCollideBehavior: [1] JV;
 jsd_JcCollidableNeverCollideBehavior :: () {
 }
 jci_JcCollidableNeverCollideBehavior: bool;
+jcf_JcCollidableNeverCollideBehavior: bool;
 jdc_JcCollidableNeverCollideBehavior: *JDesc;
 jdesc_JcCollidableNeverCollideBehavior :: () -> *JDesc {
     if jdc_JcCollidableNeverCollideBehavior return jdc_JcCollidableNeverCollideBehavior;
@@ -42,12 +43,25 @@ jdisp_JcCollidableNeverCollideBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableNeverCollideBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableNeverCollideBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollidableBaseBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableNeverCollideBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableNeverCollideBehavior {
+        jr_init_failed(jdesc_JcCollidableNeverCollideBehavior());
+        return JNULL;
+    }
     if !jci_JcCollidableNeverCollideBehavior {
         jci_JcCollidableNeverCollideBehavior = true;
-        jt1 = s_JcCollidableBaseBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableNeverCollideBehavior();
+        if jxp {
+            jcf_JcCollidableNeverCollideBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

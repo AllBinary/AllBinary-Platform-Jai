@@ -18,6 +18,7 @@ jsv_JcImageComparisonWorker: [1] JV;
 jsd_JcImageComparisonWorker :: () {
 }
 jci_JcImageComparisonWorker: bool;
+jcf_JcImageComparisonWorker: bool;
 jdc_JcImageComparisonWorker: *JDesc;
 jdesc_JcImageComparisonWorker :: () -> *JDesc {
     if jdc_JcImageComparisonWorker return jdc_JcImageComparisonWorker;
@@ -60,12 +61,25 @@ jdisp_JcImageComparisonWorker :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageComparisonWorker_m_jclinit_0 :: () -> JV {
+jcb_JcImageComparisonWorker :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageComparisonWorker_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageComparisonWorker {
+        jr_init_failed(jdesc_JcImageComparisonWorker());
+        return JNULL;
+    }
     if !jci_JcImageComparisonWorker {
         jci_JcImageComparisonWorker = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcImageComparisonWorker();
+        if jxp {
+            jcf_JcImageComparisonWorker = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -108,12 +122,17 @@ i_JcImageComparisonWorker_m_jinit__JcImageComparisonWorker_1 :: (jthis: JV, a1: 
 }
 i_JcImageComparisonWorker_m_jm__isRunning_0 :: (jthis: JV) -> JV {
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     return jt1;
 }
 i_JcImageComparisonWorker_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__running: JV = a1;
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jr_setf(jthis, Q_f__running, v_l__running);
     if jxp return JNULL;
     return JNULL;
@@ -122,6 +141,8 @@ i_JcImageComparisonWorker_m_jm__onCaptureEvent_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__capturedImageWorkerResultsEvent: JV = a1;
     jt1, jt2: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__bufferedImageVector);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__add_1, JV.[v_l__capturedImageWorkerResultsEvent]);
@@ -141,6 +162,8 @@ i_JcImageComparisonWorker_m_jm__onCaptureEvent_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcImageComparisonWorker_m_jm__onEvent_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__allBinaryEventObject: JV = a1;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__onCaptureEvent_1, JV.[v_l__allBinaryEventObject]);
     if jxp return JNULL;
     return JNULL;

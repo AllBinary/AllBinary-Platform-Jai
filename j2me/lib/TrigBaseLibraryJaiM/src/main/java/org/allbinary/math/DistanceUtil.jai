@@ -10,6 +10,7 @@ jsd_JcDistanceUtil :: () {
     jsv_JcDistanceUtil[0] = JNULL;
 }
 jci_JcDistanceUtil: bool;
+jcf_JcDistanceUtil: bool;
 jdc_JcDistanceUtil: *JDesc;
 jdesc_JcDistanceUtil :: () -> *JDesc {
     if jdc_JcDistanceUtil return jdc_JcDistanceUtil;
@@ -40,13 +41,26 @@ jdisp_JcDistanceUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDistanceUtil_m_jclinit_0 :: () -> JV {
+jcb_JcDistanceUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDistanceUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDistanceUtil[X_JcDistanceUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDistanceUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcDistanceUtil {
+        jr_init_failed(jdesc_JcDistanceUtil());
+        return JNULL;
+    }
     if !jci_JcDistanceUtil {
         jci_JcDistanceUtil = true;
-        jt1 = s_JcDistanceUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDistanceUtil[X_JcDistanceUtil_f_instance] = jt1;
+        jcb_JcDistanceUtil();
+        if jxp {
+            jcf_JcDistanceUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

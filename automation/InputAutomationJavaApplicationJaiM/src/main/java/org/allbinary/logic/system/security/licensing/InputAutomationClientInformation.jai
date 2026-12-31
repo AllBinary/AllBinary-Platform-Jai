@@ -6,6 +6,7 @@ jsv_JcInputAutomationClientInformation: [1] JV;
 jsd_JcInputAutomationClientInformation :: () {
 }
 jci_JcInputAutomationClientInformation: bool;
+jcf_JcInputAutomationClientInformation: bool;
 jdc_JcInputAutomationClientInformation: *JDesc;
 jdesc_JcInputAutomationClientInformation :: () -> *JDesc {
     if jdc_JcInputAutomationClientInformation return jdc_JcInputAutomationClientInformation;
@@ -33,12 +34,25 @@ jdisp_JcInputAutomationClientInformation :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputAutomationClientInformation_m_jclinit_0 :: () -> JV {
+jcb_JcInputAutomationClientInformation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbeClientInformation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInputAutomationClientInformation_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputAutomationClientInformation {
+        jr_init_failed(jdesc_JcInputAutomationClientInformation());
+        return JNULL;
+    }
     if !jci_JcInputAutomationClientInformation {
         jci_JcInputAutomationClientInformation = true;
-        jt1 = s_JcAbeClientInformation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInputAutomationClientInformation();
+        if jxp {
+            jcf_JcInputAutomationClientInformation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

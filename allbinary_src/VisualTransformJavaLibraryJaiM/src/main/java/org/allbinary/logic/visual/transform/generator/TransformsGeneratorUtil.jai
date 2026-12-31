@@ -11,6 +11,7 @@ jsd_JcTransformsGeneratorUtil :: () {
     jsv_JcTransformsGeneratorUtil[0] = JNULL;
 }
 jci_JcTransformsGeneratorUtil: bool;
+jcf_JcTransformsGeneratorUtil: bool;
 jdc_JcTransformsGeneratorUtil: *JDesc;
 jdesc_JcTransformsGeneratorUtil :: () -> *JDesc {
     if jdc_JcTransformsGeneratorUtil return jdc_JcTransformsGeneratorUtil;
@@ -43,13 +44,26 @@ jdisp_JcTransformsGeneratorUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTransformsGeneratorUtil_m_jclinit_0 :: () -> JV {
+jcb_JcTransformsGeneratorUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTransformsGeneratorUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTransformsGeneratorUtil[X_JcTransformsGeneratorUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTransformsGeneratorUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransformsGeneratorUtil {
+        jr_init_failed(jdesc_JcTransformsGeneratorUtil());
+        return JNULL;
+    }
     if !jci_JcTransformsGeneratorUtil {
         jci_JcTransformsGeneratorUtil = true;
-        jt1 = s_JcTransformsGeneratorUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTransformsGeneratorUtil[X_JcTransformsGeneratorUtil_f_instance] = jt1;
+        jcb_JcTransformsGeneratorUtil();
+        if jxp {
+            jcf_JcTransformsGeneratorUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

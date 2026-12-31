@@ -11,6 +11,7 @@ jsd_JcBasicGroupItemsHelperFactory :: () {
     jsv_JcBasicGroupItemsHelperFactory[1] = JNULL;
 }
 jci_JcBasicGroupItemsHelperFactory: bool;
+jcf_JcBasicGroupItemsHelperFactory: bool;
 jdc_JcBasicGroupItemsHelperFactory: *JDesc;
 jdesc_JcBasicGroupItemsHelperFactory :: () -> *JDesc {
     if jdc_JcBasicGroupItemsHelperFactory return jdc_JcBasicGroupItemsHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcBasicGroupItemsHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicGroupItemsHelperFactory :: () -> JV {
+    jsv_JcBasicGroupItemsHelperFactory[X_JcBasicGroupItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasicGroupItemsHelper");
+    jsv_JcBasicGroupItemsHelperFactory[X_JcBasicGroupItemsHelperFactory_f_FACTORYNAME] = jr_s("BasicGroupItemsHelperFactory");
+    return JNULL;
+}
 s_JcBasicGroupItemsHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGroupItemsHelperFactory {
+        jr_init_failed(jdesc_JcBasicGroupItemsHelperFactory());
+        return JNULL;
+    }
     if !jci_JcBasicGroupItemsHelperFactory {
         jci_JcBasicGroupItemsHelperFactory = true;
-        jsv_JcBasicGroupItemsHelperFactory[X_JcBasicGroupItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasicGroupItemsHelper");
-        jsv_JcBasicGroupItemsHelperFactory[X_JcBasicGroupItemsHelperFactory_f_FACTORYNAME] = jr_s("BasicGroupItemsHelperFactory");
+        jcb_JcBasicGroupItemsHelperFactory();
+        if jxp {
+            jcf_JcBasicGroupItemsHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

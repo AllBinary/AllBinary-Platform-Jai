@@ -15,6 +15,7 @@ jsv_JcLineReader: [1] JV;
 jsd_JcLineReader :: () {
 }
 jci_JcLineReader: bool;
+jcf_JcLineReader: bool;
 jdc_JcLineReader: *JDesc;
 jdesc_JcLineReader :: () -> *JDesc {
     if jdc_JcLineReader return jdc_JcLineReader;
@@ -50,9 +51,22 @@ jdisp_JcLineReader :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLineReader :: () -> JV {
+    return JNULL;
+}
 s_JcLineReader_m_jclinit_0 :: () -> JV {
+    if jcf_JcLineReader {
+        jr_init_failed(jdesc_JcLineReader());
+        return JNULL;
+    }
     if !jci_JcLineReader {
         jci_JcLineReader = true;
+        jcb_JcLineReader();
+        if jxp {
+            jcf_JcLineReader = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

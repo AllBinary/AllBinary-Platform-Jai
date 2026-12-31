@@ -8,6 +8,7 @@ jsv_JcOptimizedGameInputLayerProcessorForCollidableLayer: [1] JV;
 jsd_JcOptimizedGameInputLayerProcessorForCollidableLayer :: () {
 }
 jci_JcOptimizedGameInputLayerProcessorForCollidableLayer: bool;
+jcf_JcOptimizedGameInputLayerProcessorForCollidableLayer: bool;
 jdc_JcOptimizedGameInputLayerProcessorForCollidableLayer: *JDesc;
 jdesc_JcOptimizedGameInputLayerProcessorForCollidableLayer :: () -> *JDesc {
     if jdc_JcOptimizedGameInputLayerProcessorForCollidableLayer return jdc_JcOptimizedGameInputLayerProcessorForCollidableLayer;
@@ -39,12 +40,25 @@ jdisp_JcOptimizedGameInputLayerProcessorForCollidableLayer :: (s: s32, jthis: JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcOptimizedGameInputLayerProcessorForCollidableLayer_m_jclinit_0 :: () -> JV {
+jcb_JcOptimizedGameInputLayerProcessorForCollidableLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOptimizedGameInputLayerProcessorForCollidableLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcOptimizedGameInputLayerProcessorForCollidableLayer {
+        jr_init_failed(jdesc_JcOptimizedGameInputLayerProcessorForCollidableLayer());
+        return JNULL;
+    }
     if !jci_JcOptimizedGameInputLayerProcessorForCollidableLayer {
         jci_JcOptimizedGameInputLayerProcessorForCollidableLayer = true;
-        jt1 = s_JcLayerProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOptimizedGameInputLayerProcessorForCollidableLayer();
+        if jxp {
+            jcf_JcOptimizedGameInputLayerProcessorForCollidableLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

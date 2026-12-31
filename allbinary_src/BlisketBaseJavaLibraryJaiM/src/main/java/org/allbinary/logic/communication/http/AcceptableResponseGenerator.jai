@@ -10,6 +10,7 @@ jsd_JcAcceptableResponseGenerator :: () {
     jsv_JcAcceptableResponseGenerator[0] = JNULL;
 }
 jci_JcAcceptableResponseGenerator: bool;
+jcf_JcAcceptableResponseGenerator: bool;
 jdc_JcAcceptableResponseGenerator: *JDesc;
 jdesc_JcAcceptableResponseGenerator :: () -> *JDesc {
     if jdc_JcAcceptableResponseGenerator return jdc_JcAcceptableResponseGenerator;
@@ -40,13 +41,26 @@ jdisp_JcAcceptableResponseGenerator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAcceptableResponseGenerator_m_jclinit_0 :: () -> JV {
+jcb_JcAcceptableResponseGenerator :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAcceptableResponseGenerator_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAcceptableResponseGenerator[X_JcAcceptableResponseGenerator_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAcceptableResponseGenerator_m_jclinit_0 :: () -> JV {
+    if jcf_JcAcceptableResponseGenerator {
+        jr_init_failed(jdesc_JcAcceptableResponseGenerator());
+        return JNULL;
+    }
     if !jci_JcAcceptableResponseGenerator {
         jci_JcAcceptableResponseGenerator = true;
-        jt1 = s_JcAcceptableResponseGenerator_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAcceptableResponseGenerator[X_JcAcceptableResponseGenerator_f_instance] = jt1;
+        jcb_JcAcceptableResponseGenerator();
+        if jxp {
+            jcf_JcAcceptableResponseGenerator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

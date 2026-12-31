@@ -7,6 +7,7 @@ jsv_JcBasicGameInputAutomationActionInterface: [1] JV;
 jsd_JcBasicGameInputAutomationActionInterface :: () {
 }
 jci_JcBasicGameInputAutomationActionInterface: bool;
+jcf_JcBasicGameInputAutomationActionInterface: bool;
 jdc_JcBasicGameInputAutomationActionInterface: *JDesc;
 jdesc_JcBasicGameInputAutomationActionInterface :: () -> *JDesc {
     if jdc_JcBasicGameInputAutomationActionInterface return jdc_JcBasicGameInputAutomationActionInterface;
@@ -34,9 +35,22 @@ jdisp_JcBasicGameInputAutomationActionInterface :: (s: s32, jthis: JV, a: [] JV)
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicGameInputAutomationActionInterface :: () -> JV {
+    return JNULL;
+}
 s_JcBasicGameInputAutomationActionInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGameInputAutomationActionInterface {
+        jr_init_failed(jdesc_JcBasicGameInputAutomationActionInterface());
+        return JNULL;
+    }
     if !jci_JcBasicGameInputAutomationActionInterface {
         jci_JcBasicGameInputAutomationActionInterface = true;
+        jcb_JcBasicGameInputAutomationActionInterface();
+        if jxp {
+            jcf_JcBasicGameInputAutomationActionInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

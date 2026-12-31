@@ -6,6 +6,7 @@ jsv_JcUpKeyEventListenerInterface: [1] JV;
 jsd_JcUpKeyEventListenerInterface :: () {
 }
 jci_JcUpKeyEventListenerInterface: bool;
+jcf_JcUpKeyEventListenerInterface: bool;
 jdc_JcUpKeyEventListenerInterface: *JDesc;
 jdesc_JcUpKeyEventListenerInterface :: () -> *JDesc {
     if jdc_JcUpKeyEventListenerInterface return jdc_JcUpKeyEventListenerInterface;
@@ -31,9 +32,22 @@ jdisp_JcUpKeyEventListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUpKeyEventListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcUpKeyEventListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpKeyEventListenerInterface {
+        jr_init_failed(jdesc_JcUpKeyEventListenerInterface());
+        return JNULL;
+    }
     if !jci_JcUpKeyEventListenerInterface {
         jci_JcUpKeyEventListenerInterface = true;
+        jcb_JcUpKeyEventListenerInterface();
+        if jxp {
+            jcf_JcUpKeyEventListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -18,6 +18,7 @@ jsd_JcDownGameKeyEventHandlerBase :: () {
     jsv_JcDownGameKeyEventHandlerBase[1] = JNULL;
 }
 jci_JcDownGameKeyEventHandlerBase: bool;
+jcf_JcDownGameKeyEventHandlerBase: bool;
 jdc_JcDownGameKeyEventHandlerBase: *JDesc;
 jdesc_JcDownGameKeyEventHandlerBase :: () -> *JDesc {
     if jdc_JcDownGameKeyEventHandlerBase return jdc_JcDownGameKeyEventHandlerBase;
@@ -60,14 +61,27 @@ jdisp_JcDownGameKeyEventHandlerBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDownGameKeyEventHandlerBase_m_jclinit_0 :: () -> JV {
+jcb_JcDownGameKeyEventHandlerBase :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcDownGameKeyEventHandlerBase[X_JcDownGameKeyEventHandlerBase_f_TOTAL__LISTENERS] = jr_s(" Total PlayerGameInput Listeners: ");
+    jsv_JcDownGameKeyEventHandlerBase[X_JcDownGameKeyEventHandlerBase_f_LISTENER__LABEL] = jr_s(" PlayerGameInput Listener: ");
+    return JNULL;
+}
+s_JcDownGameKeyEventHandlerBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownGameKeyEventHandlerBase {
+        jr_init_failed(jdesc_JcDownGameKeyEventHandlerBase());
+        return JNULL;
+    }
     if !jci_JcDownGameKeyEventHandlerBase {
         jci_JcDownGameKeyEventHandlerBase = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcDownGameKeyEventHandlerBase[X_JcDownGameKeyEventHandlerBase_f_TOTAL__LISTENERS] = jr_s(" Total PlayerGameInput Listeners: ");
-        jsv_JcDownGameKeyEventHandlerBase[X_JcDownGameKeyEventHandlerBase_f_LISTENER__LABEL] = jr_s(" PlayerGameInput Listener: ");
+        jcb_JcDownGameKeyEventHandlerBase();
+        if jxp {
+            jcf_JcDownGameKeyEventHandlerBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -131,6 +145,8 @@ i_JcDownGameKeyEventHandlerBase_m_jm__removeListenerSingleThreaded_1 :: (jthis: 
 i_JcDownGameKeyEventHandlerBase_m_jm__removeListener_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__eventListenerInterface: JV = a1;
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__list);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__remove_1, JV.[v_l__eventListenerInterface]);

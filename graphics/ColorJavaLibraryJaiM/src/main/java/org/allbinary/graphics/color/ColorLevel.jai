@@ -16,6 +16,7 @@ jsd_JcColorLevel :: () {
     jsv_JcColorLevel[4] = jI(0);
 }
 jci_JcColorLevel: bool;
+jcf_JcColorLevel: bool;
 jdc_JcColorLevel: *JDesc;
 jdesc_JcColorLevel :: () -> *JDesc {
     if jdc_JcColorLevel return jdc_JcColorLevel;
@@ -43,17 +44,30 @@ jdisp_JcColorLevel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorLevel_m_jclinit_0 :: () -> JV {
+jcb_JcColorLevel :: () -> JV {
     jt1: JV;
+    jt1 = jr_conv(jI(16777215), #char "i");
+    if jxp return JNULL;
+    jsv_JcColorLevel[X_JcColorLevel_f_COLOR__MASK] = jt1;
+    jsv_JcColorLevel[X_JcColorLevel_f_MIN] = jI(68);
+    jsv_JcColorLevel[X_JcColorLevel_f_AVG] = jI(119);
+    jsv_JcColorLevel[X_JcColorLevel_f_LIGHT] = jI(170);
+    jsv_JcColorLevel[X_JcColorLevel_f_HIGH] = jI(238);
+    return JNULL;
+}
+s_JcColorLevel_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorLevel {
+        jr_init_failed(jdesc_JcColorLevel());
+        return JNULL;
+    }
     if !jci_JcColorLevel {
         jci_JcColorLevel = true;
-        jt1 = jr_conv(jI(16777215), #char "i");
-        if jxp return JNULL;
-        jsv_JcColorLevel[X_JcColorLevel_f_COLOR__MASK] = jt1;
-        jsv_JcColorLevel[X_JcColorLevel_f_MIN] = jI(68);
-        jsv_JcColorLevel[X_JcColorLevel_f_AVG] = jI(119);
-        jsv_JcColorLevel[X_JcColorLevel_f_LIGHT] = jI(170);
-        jsv_JcColorLevel[X_JcColorLevel_f_HIGH] = jI(238);
+        jcb_JcColorLevel();
+        if jxp {
+            jcf_JcColorLevel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

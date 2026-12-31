@@ -9,6 +9,7 @@ jsv_JcJvmStatisticsMapping: [1] JV;
 jsd_JcJvmStatisticsMapping :: () {
 }
 jci_JcJvmStatisticsMapping: bool;
+jcf_JcJvmStatisticsMapping: bool;
 jdc_JcJvmStatisticsMapping: *JDesc;
 jdesc_JcJvmStatisticsMapping :: () -> *JDesc {
     if jdc_JcJvmStatisticsMapping return jdc_JcJvmStatisticsMapping;
@@ -43,12 +44,25 @@ jdisp_JcJvmStatisticsMapping :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcJvmStatisticsMapping_m_jclinit_0 :: () -> JV {
+jcb_JcJvmStatisticsMapping :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJvmStatistics_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcJvmStatisticsMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcJvmStatisticsMapping {
+        jr_init_failed(jdesc_JcJvmStatisticsMapping());
+        return JNULL;
+    }
     if !jci_JcJvmStatisticsMapping {
         jci_JcJvmStatisticsMapping = true;
-        jt1 = s_JcJvmStatistics_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcJvmStatisticsMapping();
+        if jxp {
+            jcf_JcJvmStatisticsMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcLastFetchHighScoresFactory :: () {
     jsv_JcLastFetchHighScoresFactory[0] = JNULL;
 }
 jci_JcLastFetchHighScoresFactory: bool;
+jcf_JcLastFetchHighScoresFactory: bool;
 jdc_JcLastFetchHighScoresFactory: *JDesc;
 jdesc_JcLastFetchHighScoresFactory :: () -> *JDesc {
     if jdc_JcLastFetchHighScoresFactory return jdc_JcLastFetchHighScoresFactory;
@@ -37,15 +38,28 @@ jdisp_JcLastFetchHighScoresFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLastFetchHighScoresFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLastFetchHighScoresFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcLastFetchHighScoresFactory[X_JcLastFetchHighScoresFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcLastFetchHighScoresFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLastFetchHighScoresFactory {
+        jr_init_failed(jdesc_JcLastFetchHighScoresFactory());
+        return JNULL;
+    }
     if !jci_JcLastFetchHighScoresFactory {
         jci_JcLastFetchHighScoresFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcLastFetchHighScoresFactory[X_JcLastFetchHighScoresFactory_f_instance] = jt2;
+        jcb_JcLastFetchHighScoresFactory();
+        if jxp {
+            jcf_JcLastFetchHighScoresFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

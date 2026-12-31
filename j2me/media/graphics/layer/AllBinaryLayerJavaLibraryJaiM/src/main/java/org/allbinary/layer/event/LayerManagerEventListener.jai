@@ -9,6 +9,7 @@ jsv_JcLayerManagerEventListener: [1] JV;
 jsd_JcLayerManagerEventListener :: () {
 }
 jci_JcLayerManagerEventListener: bool;
+jcf_JcLayerManagerEventListener: bool;
 jdc_JcLayerManagerEventListener: *JDesc;
 jdesc_JcLayerManagerEventListener :: () -> *JDesc {
     if jdc_JcLayerManagerEventListener return jdc_JcLayerManagerEventListener;
@@ -43,9 +44,22 @@ jdisp_JcLayerManagerEventListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLayerManagerEventListener :: () -> JV {
+    return JNULL;
+}
 s_JcLayerManagerEventListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerManagerEventListener {
+        jr_init_failed(jdesc_JcLayerManagerEventListener());
+        return JNULL;
+    }
     if !jci_JcLayerManagerEventListener {
         jci_JcLayerManagerEventListener = true;
+        jcb_JcLayerManagerEventListener();
+        if jxp {
+            jcf_JcLayerManagerEventListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

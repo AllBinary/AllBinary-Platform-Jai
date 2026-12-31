@@ -50,6 +50,7 @@ jsd_JcSelectionTool :: () {
     jsv_JcSelectionTool[0] = JNULL;
 }
 jci_JcSelectionTool: bool;
+jcf_JcSelectionTool: bool;
 jdc_JcSelectionTool: *JDesc;
 jdesc_JcSelectionTool :: () -> *JDesc {
     if jdc_JcSelectionTool return jdc_JcSelectionTool;
@@ -151,10 +152,23 @@ jdisp_JcSelectionTool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcSelectionTool :: () -> JV {
+    jsv_JcSelectionTool[X_JcSelectionTool_f_NAME] = jr_s("Selection Tool");
+    return JNULL;
+}
 s_JcSelectionTool_m_jclinit_0 :: () -> JV {
+    if jcf_JcSelectionTool {
+        jr_init_failed(jdesc_JcSelectionTool());
+        return JNULL;
+    }
     if !jci_JcSelectionTool {
         jci_JcSelectionTool = true;
-        jsv_JcSelectionTool[X_JcSelectionTool_f_NAME] = jr_s("Selection Tool");
+        jcb_JcSelectionTool();
+        if jxp {
+            jcf_JcSelectionTool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

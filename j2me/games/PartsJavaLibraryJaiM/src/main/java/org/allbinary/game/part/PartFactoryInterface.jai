@@ -6,6 +6,7 @@ jsv_JcPartFactoryInterface: [1] JV;
 jsd_JcPartFactoryInterface :: () {
 }
 jci_JcPartFactoryInterface: bool;
+jcf_JcPartFactoryInterface: bool;
 jdc_JcPartFactoryInterface: *JDesc;
 jdesc_JcPartFactoryInterface :: () -> *JDesc {
     if jdc_JcPartFactoryInterface return jdc_JcPartFactoryInterface;
@@ -30,9 +31,22 @@ jdisp_JcPartFactoryInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPartFactoryInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPartFactoryInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPartFactoryInterface {
+        jr_init_failed(jdesc_JcPartFactoryInterface());
+        return JNULL;
+    }
     if !jci_JcPartFactoryInterface {
         jci_JcPartFactoryInterface = true;
+        jcb_JcPartFactoryInterface();
+        if jxp {
+            jcf_JcPartFactoryInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -11,6 +11,7 @@ jsv_JcContextUriResolver: [1] JV;
 jsd_JcContextUriResolver :: () {
 }
 jci_JcContextUriResolver: bool;
+jcf_JcContextUriResolver: bool;
 jdc_JcContextUriResolver: *JDesc;
 jdesc_JcContextUriResolver :: () -> *JDesc {
     if jdc_JcContextUriResolver return jdc_JcContextUriResolver;
@@ -43,9 +44,22 @@ jdisp_JcContextUriResolver :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcContextUriResolver :: () -> JV {
+    return JNULL;
+}
 s_JcContextUriResolver_m_jclinit_0 :: () -> JV {
+    if jcf_JcContextUriResolver {
+        jr_init_failed(jdesc_JcContextUriResolver());
+        return JNULL;
+    }
     if !jci_JcContextUriResolver {
         jci_JcContextUriResolver = true;
+        jcb_JcContextUriResolver();
+        if jxp {
+            jcf_JcContextUriResolver = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

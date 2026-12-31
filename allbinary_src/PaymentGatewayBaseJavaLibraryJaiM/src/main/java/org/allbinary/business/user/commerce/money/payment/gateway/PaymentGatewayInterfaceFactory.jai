@@ -11,6 +11,7 @@ jsv_JcPaymentGatewayInterfaceFactory: [1] JV;
 jsd_JcPaymentGatewayInterfaceFactory :: () {
 }
 jci_JcPaymentGatewayInterfaceFactory: bool;
+jcf_JcPaymentGatewayInterfaceFactory: bool;
 jdc_JcPaymentGatewayInterfaceFactory: *JDesc;
 jdesc_JcPaymentGatewayInterfaceFactory :: () -> *JDesc {
     if jdc_JcPaymentGatewayInterfaceFactory return jdc_JcPaymentGatewayInterfaceFactory;
@@ -48,9 +49,22 @@ jdisp_JcPaymentGatewayInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentGatewayInterfaceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcPaymentGatewayInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentGatewayInterfaceFactory {
+        jr_init_failed(jdesc_JcPaymentGatewayInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcPaymentGatewayInterfaceFactory {
         jci_JcPaymentGatewayInterfaceFactory = true;
+        jcb_JcPaymentGatewayInterfaceFactory();
+        if jxp {
+            jcf_JcPaymentGatewayInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

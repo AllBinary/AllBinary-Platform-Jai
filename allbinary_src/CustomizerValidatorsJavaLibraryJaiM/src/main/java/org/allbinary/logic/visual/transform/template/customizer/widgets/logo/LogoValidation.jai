@@ -22,6 +22,7 @@ jsv_JcLogoValidation: [1] JV;
 jsd_JcLogoValidation :: () {
 }
 jci_JcLogoValidation: bool;
+jcf_JcLogoValidation: bool;
 jdc_JcLogoValidation: *JDesc;
 jdesc_JcLogoValidation :: () -> *JDesc {
     if jdc_JcLogoValidation return jdc_JcLogoValidation;
@@ -77,12 +78,25 @@ jdisp_JcLogoValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogoValidation_m_jclinit_0 :: () -> JV {
+jcb_JcLogoValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLogoValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogoValidation {
+        jr_init_failed(jdesc_JcLogoValidation());
+        return JNULL;
+    }
     if !jci_JcLogoValidation {
         jci_JcLogoValidation = true;
-        jt1 = s_JcValidation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLogoValidation();
+        if jxp {
+            jcf_JcLogoValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

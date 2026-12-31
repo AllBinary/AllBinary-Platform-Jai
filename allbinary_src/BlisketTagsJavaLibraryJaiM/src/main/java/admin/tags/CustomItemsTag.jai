@@ -6,6 +6,7 @@ jsv_JcCustomItemsTag: [1] JV;
 jsd_JcCustomItemsTag :: () {
 }
 jci_JcCustomItemsTag: bool;
+jcf_JcCustomItemsTag: bool;
 jdc_JcCustomItemsTag: *JDesc;
 jdesc_JcCustomItemsTag :: () -> *JDesc {
     if jdc_JcCustomItemsTag return jdc_JcCustomItemsTag;
@@ -33,12 +34,25 @@ jdisp_JcCustomItemsTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomItemsTag_m_jclinit_0 :: () -> JV {
+jcb_JcCustomItemsTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomItemsTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomItemsTag {
+        jr_init_failed(jdesc_JcCustomItemsTag());
+        return JNULL;
+    }
     if !jci_JcCustomItemsTag {
         jci_JcCustomItemsTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomItemsTag();
+        if jxp {
+            jcf_JcCustomItemsTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -15,6 +15,7 @@ jsd_JcAllBinaryPreloaderActivator :: () {
     jsv_JcAllBinaryPreloaderActivator[1] = JNULL;
 }
 jci_JcAllBinaryPreloaderActivator: bool;
+jcf_JcAllBinaryPreloaderActivator: bool;
 jdc_JcAllBinaryPreloaderActivator: *JDesc;
 jdesc_JcAllBinaryPreloaderActivator :: () -> *JDesc {
     if jdc_JcAllBinaryPreloaderActivator return jdc_JcAllBinaryPreloaderActivator;
@@ -51,10 +52,23 @@ jdisp_JcAllBinaryPreloaderActivator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryPreloaderActivator :: () -> JV {
+    jsv_JcAllBinaryPreloaderActivator[X_JcAllBinaryPreloaderActivator_f_CRYPT__REGISTRY__NAME] = jr_s("bundle.abcs.logic.system.loader.CryptService");
+    return JNULL;
+}
 s_JcAllBinaryPreloaderActivator_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryPreloaderActivator {
+        jr_init_failed(jdesc_JcAllBinaryPreloaderActivator());
+        return JNULL;
+    }
     if !jci_JcAllBinaryPreloaderActivator {
         jci_JcAllBinaryPreloaderActivator = true;
-        jsv_JcAllBinaryPreloaderActivator[X_JcAllBinaryPreloaderActivator_f_CRYPT__REGISTRY__NAME] = jr_s("bundle.abcs.logic.system.loader.CryptService");
+        jcb_JcAllBinaryPreloaderActivator();
+        if jxp {
+            jcf_JcAllBinaryPreloaderActivator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsd_JcDrawStringUtil :: () {
     jsv_JcDrawStringUtil[0] = JNULL;
 }
 jci_JcDrawStringUtil: bool;
+jcf_JcDrawStringUtil: bool;
 jdc_JcDrawStringUtil: *JDesc;
 jdesc_JcDrawStringUtil :: () -> *JDesc {
     if jdc_JcDrawStringUtil return jdc_JcDrawStringUtil;
@@ -45,13 +46,26 @@ jdisp_JcDrawStringUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDrawStringUtil_m_jclinit_0 :: () -> JV {
+jcb_JcDrawStringUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDrawStringUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcDrawStringUtil[X_JcDrawStringUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcDrawStringUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcDrawStringUtil {
+        jr_init_failed(jdesc_JcDrawStringUtil());
+        return JNULL;
+    }
     if !jci_JcDrawStringUtil {
         jci_JcDrawStringUtil = true;
-        jt1 = s_JcDrawStringUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcDrawStringUtil[X_JcDrawStringUtil_f_instance] = jt1;
+        jcb_JcDrawStringUtil();
+        if jxp {
+            jcf_JcDrawStringUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

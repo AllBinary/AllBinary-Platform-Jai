@@ -7,6 +7,7 @@ jsv_JcShippingMethodsTag: [1] JV;
 jsd_JcShippingMethodsTag :: () {
 }
 jci_JcShippingMethodsTag: bool;
+jcf_JcShippingMethodsTag: bool;
 jdc_JcShippingMethodsTag: *JDesc;
 jdesc_JcShippingMethodsTag :: () -> *JDesc {
     if jdc_JcShippingMethodsTag return jdc_JcShippingMethodsTag;
@@ -36,12 +37,25 @@ jdisp_JcShippingMethodsTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcShippingMethodsTag_m_jclinit_0 :: () -> JV {
+jcb_JcShippingMethodsTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcShippingMethodsTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcShippingMethodsTag {
+        jr_init_failed(jdesc_JcShippingMethodsTag());
+        return JNULL;
+    }
     if !jci_JcShippingMethodsTag {
         jci_JcShippingMethodsTag = true;
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcShippingMethodsTag();
+        if jxp {
+            jcf_JcShippingMethodsTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

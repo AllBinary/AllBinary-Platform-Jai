@@ -7,6 +7,7 @@ jsv_JcTimeBaseInterface: [1] JV;
 jsd_JcTimeBaseInterface :: () {
 }
 jci_JcTimeBaseInterface: bool;
+jcf_JcTimeBaseInterface: bool;
 jdc_JcTimeBaseInterface: *JDesc;
 jdesc_JcTimeBaseInterface :: () -> *JDesc {
     if jdc_JcTimeBaseInterface return jdc_JcTimeBaseInterface;
@@ -33,9 +34,22 @@ jdisp_JcTimeBaseInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTimeBaseInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTimeBaseInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTimeBaseInterface {
+        jr_init_failed(jdesc_JcTimeBaseInterface());
+        return JNULL;
+    }
     if !jci_JcTimeBaseInterface {
         jci_JcTimeBaseInterface = true;
+        jcb_JcTimeBaseInterface();
+        if jxp {
+            jcf_JcTimeBaseInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

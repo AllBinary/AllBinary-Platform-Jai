@@ -8,6 +8,7 @@ jsd_JcGenericProfileDataWorkerData :: () {
     jsv_JcGenericProfileDataWorkerData[0] = JNULL;
 }
 jci_JcGenericProfileDataWorkerData: bool;
+jcf_JcGenericProfileDataWorkerData: bool;
 jdc_JcGenericProfileDataWorkerData: *JDesc;
 jdesc_JcGenericProfileDataWorkerData :: () -> *JDesc {
     if jdc_JcGenericProfileDataWorkerData return jdc_JcGenericProfileDataWorkerData;
@@ -35,10 +36,23 @@ jdisp_JcGenericProfileDataWorkerData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGenericProfileDataWorkerData :: () -> JV {
+    jsv_JcGenericProfileDataWorkerData[X_JcGenericProfileDataWorkerData_f_NAME] = jr_s("GENERIC_PROFILE_DATA_WORKER_NAME");
+    return JNULL;
+}
 s_JcGenericProfileDataWorkerData_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericProfileDataWorkerData {
+        jr_init_failed(jdesc_JcGenericProfileDataWorkerData());
+        return JNULL;
+    }
     if !jci_JcGenericProfileDataWorkerData {
         jci_JcGenericProfileDataWorkerData = true;
-        jsv_JcGenericProfileDataWorkerData[X_JcGenericProfileDataWorkerData_f_NAME] = jr_s("GENERIC_PROFILE_DATA_WORKER_NAME");
+        jcb_JcGenericProfileDataWorkerData();
+        if jxp {
+            jcf_JcGenericProfileDataWorkerData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

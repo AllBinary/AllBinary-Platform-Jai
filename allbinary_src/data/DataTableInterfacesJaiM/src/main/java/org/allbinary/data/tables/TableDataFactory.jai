@@ -10,6 +10,7 @@ jsd_JcTableDataFactory :: () {
     jsv_JcTableDataFactory[0] = JNULL;
 }
 jci_JcTableDataFactory: bool;
+jcf_JcTableDataFactory: bool;
 jdc_JcTableDataFactory: *JDesc;
 jdesc_JcTableDataFactory :: () -> *JDesc {
     if jdc_JcTableDataFactory return jdc_JcTableDataFactory;
@@ -39,13 +40,26 @@ jdisp_JcTableDataFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTableDataFactory_m_jclinit_0 :: () -> JV {
+jcb_JcTableDataFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableDataFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTableDataFactory[X_JcTableDataFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTableDataFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcTableDataFactory {
+        jr_init_failed(jdesc_JcTableDataFactory());
+        return JNULL;
+    }
     if !jci_JcTableDataFactory {
         jci_JcTableDataFactory = true;
-        jt1 = s_JcTableDataFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTableDataFactory[X_JcTableDataFactory_f_instance] = jt1;
+        jcb_JcTableDataFactory();
+        if jxp {
+            jcf_JcTableDataFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

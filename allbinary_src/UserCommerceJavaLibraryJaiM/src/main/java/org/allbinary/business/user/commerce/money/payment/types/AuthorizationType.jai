@@ -8,6 +8,7 @@ jsv_JcAuthorizationType: [1] JV;
 jsd_JcAuthorizationType :: () {
 }
 jci_JcAuthorizationType: bool;
+jcf_JcAuthorizationType: bool;
 jdc_JcAuthorizationType: *JDesc;
 jdesc_JcAuthorizationType :: () -> *JDesc {
     if jdc_JcAuthorizationType return jdc_JcAuthorizationType;
@@ -35,9 +36,22 @@ jdisp_JcAuthorizationType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAuthorizationType :: () -> JV {
+    return JNULL;
+}
 s_JcAuthorizationType_m_jclinit_0 :: () -> JV {
+    if jcf_JcAuthorizationType {
+        jr_init_failed(jdesc_JcAuthorizationType());
+        return JNULL;
+    }
     if !jci_JcAuthorizationType {
         jci_JcAuthorizationType = true;
+        jcb_JcAuthorizationType();
+        if jxp {
+            jcf_JcAuthorizationType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

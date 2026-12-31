@@ -8,6 +8,7 @@ jsv_JcHighScoreRunnable: [1] JV;
 jsd_JcHighScoreRunnable :: () {
 }
 jci_JcHighScoreRunnable: bool;
+jcf_JcHighScoreRunnable: bool;
 jdc_JcHighScoreRunnable: *JDesc;
 jdesc_JcHighScoreRunnable :: () -> *JDesc {
     if jdc_JcHighScoreRunnable return jdc_JcHighScoreRunnable;
@@ -35,12 +36,25 @@ jdisp_JcHighScoreRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHighScoreRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcHighScoreRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcARunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHighScoreRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoreRunnable {
+        jr_init_failed(jdesc_JcHighScoreRunnable());
+        return JNULL;
+    }
     if !jci_JcHighScoreRunnable {
         jci_JcHighScoreRunnable = true;
-        jt1 = s_JcARunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHighScoreRunnable();
+        if jxp {
+            jcf_JcHighScoreRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

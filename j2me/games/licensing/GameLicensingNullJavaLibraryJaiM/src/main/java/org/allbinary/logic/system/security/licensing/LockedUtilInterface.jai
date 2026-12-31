@@ -7,6 +7,7 @@ jsv_JcLockedUtilInterface: [1] JV;
 jsd_JcLockedUtilInterface :: () {
 }
 jci_JcLockedUtilInterface: bool;
+jcf_JcLockedUtilInterface: bool;
 jdc_JcLockedUtilInterface: *JDesc;
 jdesc_JcLockedUtilInterface :: () -> *JDesc {
     if jdc_JcLockedUtilInterface return jdc_JcLockedUtilInterface;
@@ -33,9 +34,22 @@ jdisp_JcLockedUtilInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLockedUtilInterface :: () -> JV {
+    return JNULL;
+}
 s_JcLockedUtilInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcLockedUtilInterface {
+        jr_init_failed(jdesc_JcLockedUtilInterface());
+        return JNULL;
+    }
     if !jci_JcLockedUtilInterface {
         jci_JcLockedUtilInterface = true;
+        jcb_JcLockedUtilInterface();
+        if jxp {
+            jcf_JcLockedUtilInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

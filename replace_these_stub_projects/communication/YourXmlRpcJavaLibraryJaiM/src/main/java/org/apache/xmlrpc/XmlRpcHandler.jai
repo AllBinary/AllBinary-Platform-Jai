@@ -6,6 +6,7 @@ jsv_JcXmlRpcHandler: [1] JV;
 jsd_JcXmlRpcHandler :: () {
 }
 jci_JcXmlRpcHandler: bool;
+jcf_JcXmlRpcHandler: bool;
 jdc_JcXmlRpcHandler: *JDesc;
 jdesc_JcXmlRpcHandler :: () -> *JDesc {
     if jdc_JcXmlRpcHandler return jdc_JcXmlRpcHandler;
@@ -30,9 +31,22 @@ jdisp_JcXmlRpcHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcXmlRpcHandler :: () -> JV {
+    return JNULL;
+}
 s_JcXmlRpcHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlRpcHandler {
+        jr_init_failed(jdesc_JcXmlRpcHandler());
+        return JNULL;
+    }
     if !jci_JcXmlRpcHandler {
         jci_JcXmlRpcHandler = true;
+        jcb_JcXmlRpcHandler();
+        if jxp {
+            jcf_JcXmlRpcHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

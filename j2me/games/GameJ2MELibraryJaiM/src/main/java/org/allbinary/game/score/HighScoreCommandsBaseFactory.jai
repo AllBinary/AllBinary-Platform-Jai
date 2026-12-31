@@ -10,6 +10,7 @@ jsv_JcHighScoreCommandsBaseFactory: [1] JV;
 jsd_JcHighScoreCommandsBaseFactory :: () {
 }
 jci_JcHighScoreCommandsBaseFactory: bool;
+jcf_JcHighScoreCommandsBaseFactory: bool;
 jdc_JcHighScoreCommandsBaseFactory: *JDesc;
 jdesc_JcHighScoreCommandsBaseFactory :: () -> *JDesc {
     if jdc_JcHighScoreCommandsBaseFactory return jdc_JcHighScoreCommandsBaseFactory;
@@ -40,9 +41,22 @@ jdisp_JcHighScoreCommandsBaseFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHighScoreCommandsBaseFactory :: () -> JV {
+    return JNULL;
+}
 s_JcHighScoreCommandsBaseFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcHighScoreCommandsBaseFactory {
+        jr_init_failed(jdesc_JcHighScoreCommandsBaseFactory());
+        return JNULL;
+    }
     if !jci_JcHighScoreCommandsBaseFactory {
         jci_JcHighScoreCommandsBaseFactory = true;
+        jcb_JcHighScoreCommandsBaseFactory();
+        if jxp {
+            jcf_JcHighScoreCommandsBaseFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

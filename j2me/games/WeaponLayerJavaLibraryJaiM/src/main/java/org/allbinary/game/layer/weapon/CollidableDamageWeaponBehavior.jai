@@ -16,6 +16,7 @@ jsv_JcCollidableDamageWeaponBehavior: [1] JV;
 jsd_JcCollidableDamageWeaponBehavior :: () {
 }
 jci_JcCollidableDamageWeaponBehavior: bool;
+jcf_JcCollidableDamageWeaponBehavior: bool;
 jdc_JcCollidableDamageWeaponBehavior: *JDesc;
 jdesc_JcCollidableDamageWeaponBehavior :: () -> *JDesc {
     if jdc_JcCollidableDamageWeaponBehavior return jdc_JcCollidableDamageWeaponBehavior;
@@ -58,12 +59,25 @@ jdisp_JcCollidableDamageWeaponBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableDamageWeaponBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableDamageWeaponBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableDamageWeaponBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableDamageWeaponBehavior {
+        jr_init_failed(jdesc_JcCollidableDamageWeaponBehavior());
+        return JNULL;
+    }
     if !jci_JcCollidableDamageWeaponBehavior {
         jci_JcCollidableDamageWeaponBehavior = true;
-        jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableDamageWeaponBehavior();
+        if jxp {
+            jcf_JcCollidableDamageWeaponBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

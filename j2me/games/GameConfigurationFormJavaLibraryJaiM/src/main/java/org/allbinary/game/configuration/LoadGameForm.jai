@@ -14,6 +14,7 @@ jsv_JcLoadGameForm: [1] JV;
 jsd_JcLoadGameForm :: () {
 }
 jci_JcLoadGameForm: bool;
+jcf_JcLoadGameForm: bool;
 jdc_JcLoadGameForm: *JDesc;
 jdesc_JcLoadGameForm :: () -> *JDesc {
     if jdc_JcLoadGameForm return jdc_JcLoadGameForm;
@@ -52,12 +53,25 @@ jdisp_JcLoadGameForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLoadGameForm_m_jclinit_0 :: () -> JV {
+jcb_JcLoadGameForm :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommandForm_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLoadGameForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcLoadGameForm {
+        jr_init_failed(jdesc_JcLoadGameForm());
+        return JNULL;
+    }
     if !jci_JcLoadGameForm {
         jci_JcLoadGameForm = true;
-        jt1 = s_JcCommandForm_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLoadGameForm();
+        if jxp {
+            jcf_JcLoadGameForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

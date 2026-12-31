@@ -64,6 +64,7 @@ jsv_JcItemInterface: [1] JV;
 jsd_JcItemInterface :: () {
 }
 jci_JcItemInterface: bool;
+jcf_JcItemInterface: bool;
 jdc_JcItemInterface: *JDesc;
 jdesc_JcItemInterface :: () -> *JDesc {
     if jdc_JcItemInterface return jdc_JcItemInterface;
@@ -205,9 +206,22 @@ jdisp_JcItemInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcItemInterface :: () -> JV {
+    return JNULL;
+}
 s_JcItemInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcItemInterface {
+        jr_init_failed(jdesc_JcItemInterface());
+        return JNULL;
+    }
     if !jci_JcItemInterface {
         jci_JcItemInterface = true;
+        jcb_JcItemInterface();
+        if jxp {
+            jcf_JcItemInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -21,6 +21,7 @@ jsv_JcPressStartMenuPaintable: [1] JV;
 jsd_JcPressStartMenuPaintable :: () {
 }
 jci_JcPressStartMenuPaintable: bool;
+jcf_JcPressStartMenuPaintable: bool;
 jdc_JcPressStartMenuPaintable: *JDesc;
 jdesc_JcPressStartMenuPaintable :: () -> *JDesc {
     if jdc_JcPressStartMenuPaintable return jdc_JcPressStartMenuPaintable;
@@ -68,12 +69,25 @@ jdisp_JcPressStartMenuPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPressStartMenuPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcPressStartMenuPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPressStartMenuPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcPressStartMenuPaintable {
+        jr_init_failed(jdesc_JcPressStartMenuPaintable());
+        return JNULL;
+    }
     if !jci_JcPressStartMenuPaintable {
         jci_JcPressStartMenuPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPressStartMenuPaintable();
+        if jxp {
+            jcf_JcPressStartMenuPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

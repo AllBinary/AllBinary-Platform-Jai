@@ -8,6 +8,7 @@ jsd_JcAffiliateSalesEntityFactory :: () {
     jsv_JcAffiliateSalesEntityFactory[0] = JNULL;
 }
 jci_JcAffiliateSalesEntityFactory: bool;
+jcf_JcAffiliateSalesEntityFactory: bool;
 jdc_JcAffiliateSalesEntityFactory: *JDesc;
 jdesc_JcAffiliateSalesEntityFactory :: () -> *JDesc {
     if jdc_JcAffiliateSalesEntityFactory return jdc_JcAffiliateSalesEntityFactory;
@@ -35,10 +36,23 @@ jdisp_JcAffiliateSalesEntityFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAffiliateSalesEntityFactory :: () -> JV {
+    jsv_JcAffiliateSalesEntityFactory[X_JcAffiliateSalesEntityFactory_f_CLASSNAME] = jr_s("org.allbinary.data.tables.AffiliatesSalesEntity");
+    return JNULL;
+}
 s_JcAffiliateSalesEntityFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAffiliateSalesEntityFactory {
+        jr_init_failed(jdesc_JcAffiliateSalesEntityFactory());
+        return JNULL;
+    }
     if !jci_JcAffiliateSalesEntityFactory {
         jci_JcAffiliateSalesEntityFactory = true;
-        jsv_JcAffiliateSalesEntityFactory[X_JcAffiliateSalesEntityFactory_f_CLASSNAME] = jr_s("org.allbinary.data.tables.AffiliatesSalesEntity");
+        jcb_JcAffiliateSalesEntityFactory();
+        if jxp {
+            jcf_JcAffiliateSalesEntityFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

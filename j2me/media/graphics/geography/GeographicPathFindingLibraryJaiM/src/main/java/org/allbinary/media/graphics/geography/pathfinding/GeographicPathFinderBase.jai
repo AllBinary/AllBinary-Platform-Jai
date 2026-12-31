@@ -11,6 +11,7 @@ jsd_JcGeographicPathFinderBase :: () {
     jsv_JcGeographicPathFinderBase[0] = JNULL;
 }
 jci_JcGeographicPathFinderBase: bool;
+jcf_JcGeographicPathFinderBase: bool;
 jdc_JcGeographicPathFinderBase: *JDesc;
 jdesc_JcGeographicPathFinderBase :: () -> *JDesc {
     if jdc_JcGeographicPathFinderBase return jdc_JcGeographicPathFinderBase;
@@ -43,13 +44,26 @@ jdisp_JcGeographicPathFinderBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGeographicPathFinderBase_m_jclinit_0 :: () -> JV {
+jcb_JcGeographicPathFinderBase :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGeographicPathFinderBase_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGeographicPathFinderBase[X_JcGeographicPathFinderBase_f_NULL__GEOGRAPHIC__PATH__FINDER__BASE] = jt1;
+    return JNULL;
+}
+s_JcGeographicPathFinderBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcGeographicPathFinderBase {
+        jr_init_failed(jdesc_JcGeographicPathFinderBase());
+        return JNULL;
+    }
     if !jci_JcGeographicPathFinderBase {
         jci_JcGeographicPathFinderBase = true;
-        jt1 = s_JcGeographicPathFinderBase_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGeographicPathFinderBase[X_JcGeographicPathFinderBase_f_NULL__GEOGRAPHIC__PATH__FINDER__BASE] = jt1;
+        jcb_JcGeographicPathFinderBase();
+        if jxp {
+            jcf_JcGeographicPathFinderBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

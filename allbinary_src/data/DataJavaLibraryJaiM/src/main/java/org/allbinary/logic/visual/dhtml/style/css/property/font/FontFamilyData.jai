@@ -10,6 +10,7 @@ jsd_JcFontFamilyData :: () {
     jsv_JcFontFamilyData[0] = JNULL;
 }
 jci_JcFontFamilyData: bool;
+jcf_JcFontFamilyData: bool;
 jdc_JcFontFamilyData: *JDesc;
 jdesc_JcFontFamilyData :: () -> *JDesc {
     if jdc_JcFontFamilyData return jdc_JcFontFamilyData;
@@ -39,13 +40,26 @@ jdisp_JcFontFamilyData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFontFamilyData_m_jclinit_0 :: () -> JV {
+jcb_JcFontFamilyData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFontFamilyData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFontFamilyData[X_JcFontFamilyData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFontFamilyData_m_jclinit_0 :: () -> JV {
+    if jcf_JcFontFamilyData {
+        jr_init_failed(jdesc_JcFontFamilyData());
+        return JNULL;
+    }
     if !jci_JcFontFamilyData {
         jci_JcFontFamilyData = true;
-        jt1 = s_JcFontFamilyData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFontFamilyData[X_JcFontFamilyData_f_instance] = jt1;
+        jcb_JcFontFamilyData();
+        if jxp {
+            jcf_JcFontFamilyData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

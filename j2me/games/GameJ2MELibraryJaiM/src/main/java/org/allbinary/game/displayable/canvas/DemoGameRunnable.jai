@@ -11,6 +11,7 @@ jsv_JcDemoGameRunnable: [1] JV;
 jsd_JcDemoGameRunnable :: () {
 }
 jci_JcDemoGameRunnable: bool;
+jcf_JcDemoGameRunnable: bool;
 jdc_JcDemoGameRunnable: *JDesc;
 jdesc_JcDemoGameRunnable :: () -> *JDesc {
     if jdc_JcDemoGameRunnable return jdc_JcDemoGameRunnable;
@@ -42,12 +43,25 @@ jdisp_JcDemoGameRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDemoGameRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcDemoGameRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDemoGameRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcDemoGameRunnable {
+        jr_init_failed(jdesc_JcDemoGameRunnable());
+        return JNULL;
+    }
     if !jci_JcDemoGameRunnable {
         jci_JcDemoGameRunnable = true;
-        jt1 = s_JcGameRunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDemoGameRunnable();
+        if jxp {
+            jcf_JcDemoGameRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsd_JcTempInputRobotNames :: () {
     jsv_JcTempInputRobotNames[2] = JNULL;
 }
 jci_JcTempInputRobotNames: bool;
+jcf_JcTempInputRobotNames: bool;
 jdc_JcTempInputRobotNames: *JDesc;
 jdesc_JcTempInputRobotNames :: () -> *JDesc {
     if jdc_JcTempInputRobotNames return jdc_JcTempInputRobotNames;
@@ -39,12 +40,25 @@ jdisp_JcTempInputRobotNames :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTempInputRobotNames :: () -> JV {
+    jsv_JcTempInputRobotNames[X_JcTempInputRobotNames_f_LOW__NAME] = jr_s("Low Level");
+    jsv_JcTempInputRobotNames[X_JcTempInputRobotNames_f_SYS__NAME] = jr_s("System Drivers");
+    jsv_JcTempInputRobotNames[X_JcTempInputRobotNames_f_DX__NAME] = jr_s("DirectX");
+    return JNULL;
+}
 s_JcTempInputRobotNames_m_jclinit_0 :: () -> JV {
+    if jcf_JcTempInputRobotNames {
+        jr_init_failed(jdesc_JcTempInputRobotNames());
+        return JNULL;
+    }
     if !jci_JcTempInputRobotNames {
         jci_JcTempInputRobotNames = true;
-        jsv_JcTempInputRobotNames[X_JcTempInputRobotNames_f_LOW__NAME] = jr_s("Low Level");
-        jsv_JcTempInputRobotNames[X_JcTempInputRobotNames_f_SYS__NAME] = jr_s("System Drivers");
-        jsv_JcTempInputRobotNames[X_JcTempInputRobotNames_f_DX__NAME] = jr_s("DirectX");
+        jcb_JcTempInputRobotNames();
+        if jxp {
+            jcf_JcTempInputRobotNames = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

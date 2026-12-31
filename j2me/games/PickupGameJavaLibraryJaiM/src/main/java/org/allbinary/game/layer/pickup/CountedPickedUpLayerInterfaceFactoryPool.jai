@@ -10,6 +10,7 @@ jsd_JcCountedPickedUpLayerInterfaceFactoryPool :: () {
     jsv_JcCountedPickedUpLayerInterfaceFactoryPool[0] = JNULL;
 }
 jci_JcCountedPickedUpLayerInterfaceFactoryPool: bool;
+jcf_JcCountedPickedUpLayerInterfaceFactoryPool: bool;
 jdc_JcCountedPickedUpLayerInterfaceFactoryPool: *JDesc;
 jdesc_JcCountedPickedUpLayerInterfaceFactoryPool :: () -> *JDesc {
     if jdc_JcCountedPickedUpLayerInterfaceFactoryPool return jdc_JcCountedPickedUpLayerInterfaceFactoryPool;
@@ -40,13 +41,26 @@ jdisp_JcCountedPickedUpLayerInterfaceFactoryPool :: (s: s32, jthis: JV, a: [] JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcCountedPickedUpLayerInterfaceFactoryPool_m_jclinit_0 :: () -> JV {
+jcb_JcCountedPickedUpLayerInterfaceFactoryPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCountedPickedUpLayerInterfaceFactoryPool_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCountedPickedUpLayerInterfaceFactoryPool[X_JcCountedPickedUpLayerInterfaceFactoryPool_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcCountedPickedUpLayerInterfaceFactoryPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcCountedPickedUpLayerInterfaceFactoryPool {
+        jr_init_failed(jdesc_JcCountedPickedUpLayerInterfaceFactoryPool());
+        return JNULL;
+    }
     if !jci_JcCountedPickedUpLayerInterfaceFactoryPool {
         jci_JcCountedPickedUpLayerInterfaceFactoryPool = true;
-        jt1 = s_JcCountedPickedUpLayerInterfaceFactoryPool_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCountedPickedUpLayerInterfaceFactoryPool[X_JcCountedPickedUpLayerInterfaceFactoryPool_f_SINGLETON] = jt1;
+        jcb_JcCountedPickedUpLayerInterfaceFactoryPool();
+        if jxp {
+            jcf_JcCountedPickedUpLayerInterfaceFactoryPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

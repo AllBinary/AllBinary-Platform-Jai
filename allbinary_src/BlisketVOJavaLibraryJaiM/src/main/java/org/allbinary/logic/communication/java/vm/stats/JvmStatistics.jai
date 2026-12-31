@@ -38,6 +38,7 @@ jsv_JcJvmStatistics: [1] JV;
 jsd_JcJvmStatistics :: () {
 }
 jci_JcJvmStatistics: bool;
+jcf_JcJvmStatistics: bool;
 jdc_JcJvmStatistics: *JDesc;
 jdesc_JcJvmStatistics :: () -> *JDesc {
     if jdc_JcJvmStatistics return jdc_JcJvmStatistics;
@@ -128,9 +129,22 @@ jdisp_JcJvmStatistics :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcJvmStatistics :: () -> JV {
+    return JNULL;
+}
 s_JcJvmStatistics_m_jclinit_0 :: () -> JV {
+    if jcf_JcJvmStatistics {
+        jr_init_failed(jdesc_JcJvmStatistics());
+        return JNULL;
+    }
     if !jci_JcJvmStatistics {
         jci_JcJvmStatistics = true;
+        jcb_JcJvmStatistics();
+        if jxp {
+            jcf_JcJvmStatistics = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

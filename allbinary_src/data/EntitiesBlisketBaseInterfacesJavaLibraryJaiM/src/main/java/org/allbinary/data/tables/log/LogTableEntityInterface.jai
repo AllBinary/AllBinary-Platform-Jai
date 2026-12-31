@@ -7,6 +7,7 @@ jsv_JcLogTableEntityInterface: [1] JV;
 jsd_JcLogTableEntityInterface :: () {
 }
 jci_JcLogTableEntityInterface: bool;
+jcf_JcLogTableEntityInterface: bool;
 jdc_JcLogTableEntityInterface: *JDesc;
 jdesc_JcLogTableEntityInterface :: () -> *JDesc {
     if jdc_JcLogTableEntityInterface return jdc_JcLogTableEntityInterface;
@@ -34,9 +35,22 @@ jdisp_JcLogTableEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLogTableEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcLogTableEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogTableEntityInterface {
+        jr_init_failed(jdesc_JcLogTableEntityInterface());
+        return JNULL;
+    }
     if !jci_JcLogTableEntityInterface {
         jci_JcLogTableEntityInterface = true;
+        jcb_JcLogTableEntityInterface();
+        if jxp {
+            jcf_JcLogTableEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

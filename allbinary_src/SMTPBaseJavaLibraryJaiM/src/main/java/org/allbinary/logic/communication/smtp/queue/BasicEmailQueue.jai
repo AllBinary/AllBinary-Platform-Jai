@@ -9,14 +9,17 @@
 //@sel Z_jm__processAllUnsent_0
 //@sel Z_jm__send_1
 //@fld Q_f__logUtil
-jsv_JcBasicEmailQueue: [2] JV;
-X_JcBasicEmailQueue_f_instance :: 0;
-X_JcBasicEmailQueue_f_basicEmailQueue :: 1;
+jsv_JcBasicEmailQueue: [3] JV;
+X_JcBasicEmailQueue_f_CLASS__LOCK__OBJECT :: 0;
+X_JcBasicEmailQueue_f_instance :: 1;
+X_JcBasicEmailQueue_f_basicEmailQueue :: 2;
 jsd_JcBasicEmailQueue :: () {
     jsv_JcBasicEmailQueue[0] = JNULL;
     jsv_JcBasicEmailQueue[1] = JNULL;
+    jsv_JcBasicEmailQueue[2] = JNULL;
 }
 jci_JcBasicEmailQueue: bool;
+jcf_JcBasicEmailQueue: bool;
 jdc_JcBasicEmailQueue: *JDesc;
 jdesc_JcBasicEmailQueue :: () -> *JDesc {
     if jdc_JcBasicEmailQueue return jdc_JcBasicEmailQueue;
@@ -58,15 +61,31 @@ jdisp_JcBasicEmailQueue :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicEmailQueue_m_jclinit_0 :: () -> JV {
+jcb_JcBasicEmailQueue :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicQueue_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicEmailQueue[X_JcBasicEmailQueue_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcBasicEmailQueue_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicEmailQueue[X_JcBasicEmailQueue_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicEmailQueue_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicEmailQueue {
+        jr_init_failed(jdesc_JcBasicEmailQueue());
+        return JNULL;
+    }
     if !jci_JcBasicEmailQueue {
         jci_JcBasicEmailQueue = true;
-        jt1 = s_JcBasicQueue_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcBasicEmailQueue_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicEmailQueue[X_JcBasicEmailQueue_f_instance] = jt1;
+        jcb_JcBasicEmailQueue();
+        if jxp {
+            jcf_JcBasicEmailQueue = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -95,6 +114,7 @@ s_JcBasicEmailQueue_m_jm__getInstance_0 :: () -> JV {
     jt1: JV;
     s_JcBasicEmailQueue_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcBasicEmailQueue[X_JcBasicEmailQueue_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcBasicEmailQueue[X_JcBasicEmailQueue_f_basicEmailQueue];
     if jr_jeq(jt1, JNULL) {
         jt1 = s_JcBasicEmailQueue_m_jnew_0();
@@ -107,6 +127,8 @@ s_JcBasicEmailQueue_m_jm__getInstance_0 :: () -> JV {
 i_JcBasicEmailQueue_m_jm__offer_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__emailInterface: JV = a1;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__offer_1, JV.[v_l__emailInterface]);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__post_1, JV.[v_l__emailInterface]);
@@ -116,16 +138,23 @@ i_JcBasicEmailQueue_m_jm__offer_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcBasicEmailQueue_m_jm__remove_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__emailInterface: JV = a1;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__remove_1, JV.[v_l__emailInterface]);
     if jxp return JNULL;
     return JNULL;
 }
 i_JcBasicEmailQueue_m_jm__remove_0 :: (jthis: JV) -> JV {
+    jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     return JNULL;
 }
 i_JcBasicEmailQueue_m_jm__post_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__emailInterface: JV = a1;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__send_1, JV.[v_l__emailInterface]);
     if jxp return JNULL;
     if jr_tb(jt1) {
@@ -142,6 +171,8 @@ i_JcBasicEmailQueue_m_jm__processAllUnsent_0 :: (jthis: JV) -> JV {
     v_l__emailInterface: JV;
     jt1, jt2: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__queueVector);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__size_0, JV.[]);
@@ -176,6 +207,8 @@ i_JcBasicEmailQueue_m_jm__send_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jss_JcLogConfigTypes();
         if jxp break jty1;

@@ -8,6 +8,7 @@ jsd_JcTitleResource :: () {
     jsv_JcTitleResource[0] = JNULL;
 }
 jci_JcTitleResource: bool;
+jcf_JcTitleResource: bool;
 jdc_JcTitleResource: *JDesc;
 jdesc_JcTitleResource :: () -> *JDesc {
     if jdc_JcTitleResource return jdc_JcTitleResource;
@@ -35,10 +36,23 @@ jdisp_JcTitleResource :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTitleResource :: () -> JV {
+    jsv_JcTitleResource[X_JcTitleResource_f_RESOURCE__TITLE] = jr_s("/title_sprite_100_by_100.png");
+    return JNULL;
+}
 s_JcTitleResource_m_jclinit_0 :: () -> JV {
+    if jcf_JcTitleResource {
+        jr_init_failed(jdesc_JcTitleResource());
+        return JNULL;
+    }
     if !jci_JcTitleResource {
         jci_JcTitleResource = true;
-        jsv_JcTitleResource[X_JcTitleResource_f_RESOURCE__TITLE] = jr_s("/title_sprite_100_by_100.png");
+        jcb_JcTitleResource();
+        if jxp {
+            jcf_JcTitleResource = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

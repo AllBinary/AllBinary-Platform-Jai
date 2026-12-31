@@ -12,6 +12,7 @@ jsd_JcOpenGLGLU :: () {
     jsv_JcOpenGLGLU[0] = JNULL;
 }
 jci_JcOpenGLGLU: bool;
+jcf_JcOpenGLGLU: bool;
 jdc_JcOpenGLGLU: *JDesc;
 jdesc_JcOpenGLGLU :: () -> *JDesc {
     if jdc_JcOpenGLGLU return jdc_JcOpenGLGLU;
@@ -47,13 +48,26 @@ jdisp_JcOpenGLGLU :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLGLU_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLGLU :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLGLU_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLGLU[X_JcOpenGLGLU_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLGLU_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLGLU {
+        jr_init_failed(jdesc_JcOpenGLGLU());
+        return JNULL;
+    }
     if !jci_JcOpenGLGLU {
         jci_JcOpenGLGLU = true;
-        jt1 = s_JcOpenGLGLU_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLGLU[X_JcOpenGLGLU_f_instance] = jt1;
+        jcb_JcOpenGLGLU();
+        if jxp {
+            jcf_JcOpenGLGLU = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

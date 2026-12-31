@@ -6,6 +6,7 @@ jsv_JcAbFilePath: [1] JV;
 jsd_JcAbFilePath :: () {
 }
 jci_JcAbFilePath: bool;
+jcf_JcAbFilePath: bool;
 jdc_JcAbFilePath: *JDesc;
 jdesc_JcAbFilePath :: () -> *JDesc {
     if jdc_JcAbFilePath return jdc_JcAbFilePath;
@@ -30,12 +31,25 @@ jdisp_JcAbFilePath :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbFilePath_m_jclinit_0 :: () -> JV {
+jcb_JcAbFilePath :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbPath_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbFilePath_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbFilePath {
+        jr_init_failed(jdesc_JcAbFilePath());
+        return JNULL;
+    }
     if !jci_JcAbFilePath {
         jci_JcAbFilePath = true;
-        jt1 = s_JcAbPath_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbFilePath();
+        if jxp {
+            jcf_JcAbFilePath = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsv_JcHealthBar: [1] JV;
 jsd_JcHealthBar :: () {
 }
 jci_JcHealthBar: bool;
+jcf_JcHealthBar: bool;
 jdc_JcHealthBar: *JDesc;
 jdesc_JcHealthBar :: () -> *JDesc {
     if jdc_JcHealthBar return jdc_JcHealthBar;
@@ -46,12 +47,25 @@ jdisp_JcHealthBar :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHealthBar_m_jclinit_0 :: () -> JV {
+jcb_JcHealthBar :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHealthBar_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealthBar {
+        jr_init_failed(jdesc_JcHealthBar());
+        return JNULL;
+    }
     if !jci_JcHealthBar {
         jci_JcHealthBar = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHealthBar();
+        if jxp {
+            jcf_JcHealthBar = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcProfileActionScriptOutputFactory: [1] JV;
 jsd_JcProfileActionScriptOutputFactory :: () {
 }
 jci_JcProfileActionScriptOutputFactory: bool;
+jcf_JcProfileActionScriptOutputFactory: bool;
 jdc_JcProfileActionScriptOutputFactory: *JDesc;
 jdesc_JcProfileActionScriptOutputFactory :: () -> *JDesc {
     if jdc_JcProfileActionScriptOutputFactory return jdc_JcProfileActionScriptOutputFactory;
@@ -33,9 +34,22 @@ jdisp_JcProfileActionScriptOutputFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcProfileActionScriptOutputFactory :: () -> JV {
+    return JNULL;
+}
 s_JcProfileActionScriptOutputFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcProfileActionScriptOutputFactory {
+        jr_init_failed(jdesc_JcProfileActionScriptOutputFactory());
+        return JNULL;
+    }
     if !jci_JcProfileActionScriptOutputFactory {
         jci_JcProfileActionScriptOutputFactory = true;
+        jcb_JcProfileActionScriptOutputFactory();
+        if jxp {
+            jcf_JcProfileActionScriptOutputFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

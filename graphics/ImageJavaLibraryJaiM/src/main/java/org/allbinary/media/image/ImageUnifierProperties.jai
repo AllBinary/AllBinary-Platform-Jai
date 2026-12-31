@@ -17,6 +17,7 @@ jsv_JcImageUnifierProperties: [1] JV;
 jsd_JcImageUnifierProperties :: () {
 }
 jci_JcImageUnifierProperties: bool;
+jcf_JcImageUnifierProperties: bool;
 jdc_JcImageUnifierProperties: *JDesc;
 jdesc_JcImageUnifierProperties :: () -> *JDesc {
     if jdc_JcImageUnifierProperties return jdc_JcImageUnifierProperties;
@@ -63,9 +64,22 @@ jdisp_JcImageUnifierProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageUnifierProperties :: () -> JV {
+    return JNULL;
+}
 s_JcImageUnifierProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageUnifierProperties {
+        jr_init_failed(jdesc_JcImageUnifierProperties());
+        return JNULL;
+    }
     if !jci_JcImageUnifierProperties {
         jci_JcImageUnifierProperties = true;
+        jcb_JcImageUnifierProperties();
+        if jxp {
+            jcf_JcImageUnifierProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

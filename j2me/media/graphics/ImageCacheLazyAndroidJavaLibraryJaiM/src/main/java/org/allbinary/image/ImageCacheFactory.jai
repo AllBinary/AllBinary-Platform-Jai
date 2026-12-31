@@ -8,6 +8,7 @@ jsd_JcImageCacheFactory :: () {
     jsv_JcImageCacheFactory[0] = JNULL;
 }
 jci_JcImageCacheFactory: bool;
+jcf_JcImageCacheFactory: bool;
 jdc_JcImageCacheFactory: *JDesc;
 jdesc_JcImageCacheFactory :: () -> *JDesc {
     if jdc_JcImageCacheFactory return jdc_JcImageCacheFactory;
@@ -35,13 +36,26 @@ jdisp_JcImageCacheFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageCacheFactory_m_jclinit_0 :: () -> JV {
+jcb_JcImageCacheFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageCache_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageCacheFactory[X_JcImageCacheFactory_f_IMAGE__CACHE] = jt1;
+    return JNULL;
+}
+s_JcImageCacheFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCacheFactory {
+        jr_init_failed(jdesc_JcImageCacheFactory());
+        return JNULL;
+    }
     if !jci_JcImageCacheFactory {
         jci_JcImageCacheFactory = true;
-        jt1 = s_JcImageCache_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageCacheFactory[X_JcImageCacheFactory_f_IMAGE__CACHE] = jt1;
+        jcb_JcImageCacheFactory();
+        if jxp {
+            jcf_JcImageCacheFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

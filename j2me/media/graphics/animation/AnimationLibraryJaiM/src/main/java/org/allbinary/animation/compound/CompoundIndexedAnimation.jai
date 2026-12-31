@@ -24,6 +24,7 @@ jsv_JcCompoundIndexedAnimation: [1] JV;
 jsd_JcCompoundIndexedAnimation :: () {
 }
 jci_JcCompoundIndexedAnimation: bool;
+jcf_JcCompoundIndexedAnimation: bool;
 jdc_JcCompoundIndexedAnimation: *JDesc;
 jdesc_JcCompoundIndexedAnimation :: () -> *JDesc {
     if jdc_JcCompoundIndexedAnimation return jdc_JcCompoundIndexedAnimation;
@@ -83,12 +84,25 @@ jdisp_JcCompoundIndexedAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompoundIndexedAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcCompoundIndexedAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcIndexedAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCompoundIndexedAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompoundIndexedAnimation {
+        jr_init_failed(jdesc_JcCompoundIndexedAnimation());
+        return JNULL;
+    }
     if !jci_JcCompoundIndexedAnimation {
         jci_JcCompoundIndexedAnimation = true;
-        jt1 = s_JcIndexedAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCompoundIndexedAnimation();
+        if jxp {
+            jcf_JcCompoundIndexedAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

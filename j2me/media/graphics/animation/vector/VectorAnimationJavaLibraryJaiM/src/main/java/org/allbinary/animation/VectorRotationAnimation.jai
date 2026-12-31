@@ -11,6 +11,7 @@ jsv_JcVectorRotationAnimation: [1] JV;
 jsd_JcVectorRotationAnimation :: () {
 }
 jci_JcVectorRotationAnimation: bool;
+jcf_JcVectorRotationAnimation: bool;
 jdc_JcVectorRotationAnimation: *JDesc;
 jdesc_JcVectorRotationAnimation :: () -> *JDesc {
     if jdc_JcVectorRotationAnimation return jdc_JcVectorRotationAnimation;
@@ -45,12 +46,25 @@ jdisp_JcVectorRotationAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcVectorRotationAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcVectorRotationAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVectorBaseRotationAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcVectorRotationAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcVectorRotationAnimation {
+        jr_init_failed(jdesc_JcVectorRotationAnimation());
+        return JNULL;
+    }
     if !jci_JcVectorRotationAnimation {
         jci_JcVectorRotationAnimation = true;
-        jt1 = s_JcVectorBaseRotationAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcVectorRotationAnimation();
+        if jxp {
+            jcf_JcVectorRotationAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

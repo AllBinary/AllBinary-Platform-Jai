@@ -13,6 +13,7 @@ jsv_JcCategoryComponent: [1] JV;
 jsd_JcCategoryComponent :: () {
 }
 jci_JcCategoryComponent: bool;
+jcf_JcCategoryComponent: bool;
 jdc_JcCategoryComponent: *JDesc;
 jdesc_JcCategoryComponent :: () -> *JDesc {
     if jdc_JcCategoryComponent return jdc_JcCategoryComponent;
@@ -51,12 +52,25 @@ jdisp_JcCategoryComponent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCategoryComponent_m_jclinit_0 :: () -> JV {
+jcb_JcCategoryComponent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCategoryView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCategoryComponent_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryComponent {
+        jr_init_failed(jdesc_JcCategoryComponent());
+        return JNULL;
+    }
     if !jci_JcCategoryComponent {
         jci_JcCategoryComponent = true;
-        jt1 = s_JcCategoryView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCategoryComponent();
+        if jxp {
+            jcf_JcCategoryComponent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

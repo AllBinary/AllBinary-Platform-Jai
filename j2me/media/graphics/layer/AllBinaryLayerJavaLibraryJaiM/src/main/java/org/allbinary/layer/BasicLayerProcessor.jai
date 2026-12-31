@@ -13,6 +13,7 @@ jsd_JcBasicLayerProcessor :: () {
     jsv_JcBasicLayerProcessor[0] = JNULL;
 }
 jci_JcBasicLayerProcessor: bool;
+jcf_JcBasicLayerProcessor: bool;
 jdc_JcBasicLayerProcessor: *JDesc;
 jdesc_JcBasicLayerProcessor :: () -> *JDesc {
     if jdc_JcBasicLayerProcessor return jdc_JcBasicLayerProcessor;
@@ -48,13 +49,26 @@ jdisp_JcBasicLayerProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicLayerProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcBasicLayerProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicLayerProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicLayerProcessor[X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR] = jt1;
+    return JNULL;
+}
+s_JcBasicLayerProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicLayerProcessor {
+        jr_init_failed(jdesc_JcBasicLayerProcessor());
+        return JNULL;
+    }
     if !jci_JcBasicLayerProcessor {
         jci_JcBasicLayerProcessor = true;
-        jt1 = s_JcBasicLayerProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicLayerProcessor[X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR] = jt1;
+        jcb_JcBasicLayerProcessor();
+        if jxp {
+            jcf_JcBasicLayerProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

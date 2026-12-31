@@ -7,6 +7,7 @@ jsv_JcDynamicInitDb: [1] JV;
 jsd_JcDynamicInitDb :: () {
 }
 jci_JcDynamicInitDb: bool;
+jcf_JcDynamicInitDb: bool;
 jdc_JcDynamicInitDb: *JDesc;
 jdesc_JcDynamicInitDb :: () -> *JDesc {
     if jdc_JcDynamicInitDb return jdc_JcDynamicInitDb;
@@ -33,12 +34,25 @@ jdisp_JcDynamicInitDb :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDynamicInitDb_m_jclinit_0 :: () -> JV {
+jcb_JcDynamicInitDb :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInitDb_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDynamicInitDb_m_jclinit_0 :: () -> JV {
+    if jcf_JcDynamicInitDb {
+        jr_init_failed(jdesc_JcDynamicInitDb());
+        return JNULL;
+    }
     if !jci_JcDynamicInitDb {
         jci_JcDynamicInitDb = true;
-        jt1 = s_JcInitDb_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDynamicInitDb();
+        if jxp {
+            jcf_JcDynamicInitDb = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -14,6 +14,7 @@ jsd_JcCommandUriAction :: () {
     jsv_JcCommandUriAction[0] = JNULL;
 }
 jci_JcCommandUriAction: bool;
+jcf_JcCommandUriAction: bool;
 jdc_JcCommandUriAction: *JDesc;
 jdesc_JcCommandUriAction :: () -> *JDesc {
     if jdc_JcCommandUriAction return jdc_JcCommandUriAction;
@@ -50,13 +51,26 @@ jdisp_JcCommandUriAction :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCommandUriAction_m_jclinit_0 :: () -> JV {
+jcb_JcCommandUriAction :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommandUriAction_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcCommandUriAction[X_JcCommandUriAction_f_instance] = jt1;
+    return JNULL;
+}
+s_JcCommandUriAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcCommandUriAction {
+        jr_init_failed(jdesc_JcCommandUriAction());
+        return JNULL;
+    }
     if !jci_JcCommandUriAction {
         jci_JcCommandUriAction = true;
-        jt1 = s_JcCommandUriAction_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcCommandUriAction[X_JcCommandUriAction_f_instance] = jt1;
+        jcb_JcCommandUriAction();
+        if jxp {
+            jcf_JcCommandUriAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

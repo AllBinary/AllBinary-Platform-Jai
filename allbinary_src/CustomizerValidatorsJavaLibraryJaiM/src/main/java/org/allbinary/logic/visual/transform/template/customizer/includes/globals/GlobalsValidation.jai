@@ -15,6 +15,7 @@ jsv_JcGlobalsValidation: [1] JV;
 jsd_JcGlobalsValidation :: () {
 }
 jci_JcGlobalsValidation: bool;
+jcf_JcGlobalsValidation: bool;
 jdc_JcGlobalsValidation: *JDesc;
 jdesc_JcGlobalsValidation :: () -> *JDesc {
     if jdc_JcGlobalsValidation return jdc_JcGlobalsValidation;
@@ -56,12 +57,25 @@ jdisp_JcGlobalsValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGlobalsValidation_m_jclinit_0 :: () -> JV {
+jcb_JcGlobalsValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGlobalsValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcGlobalsValidation {
+        jr_init_failed(jdesc_JcGlobalsValidation());
+        return JNULL;
+    }
     if !jci_JcGlobalsValidation {
         jci_JcGlobalsValidation = true;
-        jt1 = s_JcValidation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGlobalsValidation();
+        if jxp {
+            jcf_JcGlobalsValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

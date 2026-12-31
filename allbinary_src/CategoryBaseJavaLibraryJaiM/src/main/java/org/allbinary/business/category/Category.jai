@@ -27,6 +27,7 @@
 //@sel Z_jm__toHashMap_0
 //@sel Z_jm__toVector_0
 //@sel Z_jm__log_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__categoryHierarchyInterface
@@ -41,6 +42,7 @@ jsd_JcCategory :: () {
     jsv_JcCategory[0] = JNULL;
 }
 jci_JcCategory: bool;
+jcf_JcCategory: bool;
 jdc_JcCategory: *JDesc;
 jdesc_JcCategory :: () -> *JDesc {
     if jdc_JcCategory return jdc_JcCategory;
@@ -48,6 +50,7 @@ jdesc_JcCategory :: () -> *JDesc {
     jdc_JcCategory = d;
     jr_set_super(d, jdesc_JObject());
     jr_add_interface_name(d, "JcCategoryInterface");
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__categoryHierarchyInterface, JNULL);
@@ -124,10 +127,23 @@ jdisp_JcCategory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategory :: () -> JV {
+    jsv_JcCategory[X_JcCategory_f_NOT__ROOT] = jr_s("This is not the root so it has no file path.");
+    return JNULL;
+}
 s_JcCategory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategory {
+        jr_init_failed(jdesc_JcCategory());
+        return JNULL;
+    }
     if !jci_JcCategory {
         jci_JcCategory = true;
-        jsv_JcCategory[X_JcCategory_f_NOT__ROOT] = jr_s("This is not the root so it has no file path.");
+        jcb_JcCategory();
+        if jxp {
+            jcf_JcCategory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -147,6 +163,10 @@ i_JcCategory_m_jinit__JcCategory_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__categoryPropertiesFactoryInterface: JV = a1;
     jt1, jt2, jt3, jt4: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -218,6 +238,10 @@ i_JcCategory_m_jinit__JcCategory_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
@@ -270,6 +294,10 @@ i_JcCategory_m_jinit__JcCategory_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV 
     v_l__categoryPropertiesFactoryInterface: JV = a3;
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -398,6 +426,8 @@ i_JcCategory_m_jm__getPath_0 :: (jthis: JV) -> JV {
 i_JcCategory_m_jm__addChildProperty_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__categoryPropertiesInterface: JV = a1;
     jt1, jt2, jt3: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__typeVector);
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__PROPERTIES);
@@ -414,6 +444,8 @@ i_JcCategory_m_jm__addChild_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__categoryInterface: JV = a1;
     v_l__childCategoryHierarchyInterface: JV;
     jt1, jt2, jt3, jt4: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__removeDuplicateChild_1, JV.[v_l__categoryInterface]);
     if jxp return JNULL;
     jss_JcLogConfigTypes();
@@ -472,6 +504,8 @@ i_JcCategory_m_jm__removeChild_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__currentCategoryInterface: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcBasicArrayListD_m_jnew_0();
     if jxp return JNULL;
     v_l__removalVector = jt1;
@@ -572,6 +606,8 @@ i_JcCategory_m_jm__removeDuplicateChild_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__existingCategoryInterface: JV;
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcBasicArrayListD_m_jnew_0();
     if jxp return JNULL;
     v_l__removalVector = jt1;
@@ -702,6 +738,8 @@ i_JcCategory_m_jm__isValid_0 :: (jthis: JV) -> JV {
     v_l__categoryInterface: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__categoryPropertiesInterface);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__isValid_0, JV.[]);

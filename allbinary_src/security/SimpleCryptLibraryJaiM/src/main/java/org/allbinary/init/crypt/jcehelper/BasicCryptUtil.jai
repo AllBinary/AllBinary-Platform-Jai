@@ -12,6 +12,7 @@ jsd_JcBasicCryptUtil :: () {
     jsv_JcBasicCryptUtil[0] = JNULL;
 }
 jci_JcBasicCryptUtil: bool;
+jcf_JcBasicCryptUtil: bool;
 jdc_JcBasicCryptUtil: *JDesc;
 jdesc_JcBasicCryptUtil :: () -> *JDesc {
     if jdc_JcBasicCryptUtil return jdc_JcBasicCryptUtil;
@@ -44,13 +45,26 @@ jdisp_JcBasicCryptUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicCryptUtil_m_jclinit_0 :: () -> JV {
+jcb_JcBasicCryptUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicCryptUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicCryptUtil[X_JcBasicCryptUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicCryptUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicCryptUtil {
+        jr_init_failed(jdesc_JcBasicCryptUtil());
+        return JNULL;
+    }
     if !jci_JcBasicCryptUtil {
         jci_JcBasicCryptUtil = true;
-        jt1 = s_JcBasicCryptUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicCryptUtil[X_JcBasicCryptUtil_f_instance] = jt1;
+        jcb_JcBasicCryptUtil();
+        if jxp {
+            jcf_JcBasicCryptUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

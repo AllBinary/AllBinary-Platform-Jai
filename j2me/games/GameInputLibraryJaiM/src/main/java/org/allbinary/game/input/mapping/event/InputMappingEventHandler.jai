@@ -9,6 +9,7 @@ jsd_JcInputMappingEventHandler :: () {
     jsv_JcInputMappingEventHandler[0] = JNULL;
 }
 jci_JcInputMappingEventHandler: bool;
+jcf_JcInputMappingEventHandler: bool;
 jdc_JcInputMappingEventHandler: *JDesc;
 jdesc_JcInputMappingEventHandler :: () -> *JDesc {
     if jdc_JcInputMappingEventHandler return jdc_JcInputMappingEventHandler;
@@ -38,15 +39,28 @@ jdisp_JcInputMappingEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputMappingEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcInputMappingEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcInputMappingEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInputMappingEventHandler[X_JcInputMappingEventHandler_f_gameKeyEventHandler] = jt1;
+    return JNULL;
+}
+s_JcInputMappingEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputMappingEventHandler {
+        jr_init_failed(jdesc_JcInputMappingEventHandler());
+        return JNULL;
+    }
     if !jci_JcInputMappingEventHandler {
         jci_JcInputMappingEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcInputMappingEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInputMappingEventHandler[X_JcInputMappingEventHandler_f_gameKeyEventHandler] = jt1;
+        jcb_JcInputMappingEventHandler();
+        if jxp {
+            jcf_JcInputMappingEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

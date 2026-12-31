@@ -6,6 +6,7 @@ jsv_JcCanvasUtil: [1] JV;
 jsd_JcCanvasUtil :: () {
 }
 jci_JcCanvasUtil: bool;
+jcf_JcCanvasUtil: bool;
 jdc_JcCanvasUtil: *JDesc;
 jdesc_JcCanvasUtil :: () -> *JDesc {
     if jdc_JcCanvasUtil return jdc_JcCanvasUtil;
@@ -33,9 +34,22 @@ jdisp_JcCanvasUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCanvasUtil :: () -> JV {
+    return JNULL;
+}
 s_JcCanvasUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcCanvasUtil {
+        jr_init_failed(jdesc_JcCanvasUtil());
+        return JNULL;
+    }
     if !jci_JcCanvasUtil {
         jci_JcCanvasUtil = true;
+        jcb_JcCanvasUtil();
+        if jxp {
+            jcf_JcCanvasUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcGameSkillPropertyInterface: [1] JV;
 jsd_JcGameSkillPropertyInterface :: () {
 }
 jci_JcGameSkillPropertyInterface: bool;
+jcf_JcGameSkillPropertyInterface: bool;
 jdc_JcGameSkillPropertyInterface: *JDesc;
 jdesc_JcGameSkillPropertyInterface :: () -> *JDesc {
     if jdc_JcGameSkillPropertyInterface return jdc_JcGameSkillPropertyInterface;
@@ -33,9 +34,22 @@ jdisp_JcGameSkillPropertyInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameSkillPropertyInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGameSkillPropertyInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameSkillPropertyInterface {
+        jr_init_failed(jdesc_JcGameSkillPropertyInterface());
+        return JNULL;
+    }
     if !jci_JcGameSkillPropertyInterface {
         jci_JcGameSkillPropertyInterface = true;
+        jcb_JcGameSkillPropertyInterface();
+        if jxp {
+            jcf_JcGameSkillPropertyInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

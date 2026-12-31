@@ -6,6 +6,7 @@ jsv_JcAbDataOutputStream: [1] JV;
 jsd_JcAbDataOutputStream :: () {
 }
 jci_JcAbDataOutputStream: bool;
+jcf_JcAbDataOutputStream: bool;
 jdc_JcAbDataOutputStream: *JDesc;
 jdesc_JcAbDataOutputStream :: () -> *JDesc {
     if jdc_JcAbDataOutputStream return jdc_JcAbDataOutputStream;
@@ -30,12 +31,25 @@ jdisp_JcAbDataOutputStream :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbDataOutputStream_m_jclinit_0 :: () -> JV {
+jcb_JcAbDataOutputStream :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDataOutputStream_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbDataOutputStream_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbDataOutputStream {
+        jr_init_failed(jdesc_JcAbDataOutputStream());
+        return JNULL;
+    }
     if !jci_JcAbDataOutputStream {
         jci_JcAbDataOutputStream = true;
-        jt1 = s_JcDataOutputStream_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAbDataOutputStream();
+        if jxp {
+            jcf_JcAbDataOutputStream = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

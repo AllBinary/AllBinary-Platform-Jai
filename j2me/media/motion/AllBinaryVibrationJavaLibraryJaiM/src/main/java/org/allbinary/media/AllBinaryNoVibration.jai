@@ -9,6 +9,7 @@ jsd_JcAllBinaryNoVibration :: () {
     jsv_JcAllBinaryNoVibration[0] = JNULL;
 }
 jci_JcAllBinaryNoVibration: bool;
+jcf_JcAllBinaryNoVibration: bool;
 jdc_JcAllBinaryNoVibration: *JDesc;
 jdesc_JcAllBinaryNoVibration :: () -> *JDesc {
     if jdc_JcAllBinaryNoVibration return jdc_JcAllBinaryNoVibration;
@@ -38,15 +39,28 @@ jdisp_JcAllBinaryNoVibration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAllBinaryNoVibration_m_jclinit_0 :: () -> JV {
+jcb_JcAllBinaryNoVibration :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryVibrationME_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcAllBinaryNoVibration_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAllBinaryNoVibration[X_JcAllBinaryNoVibration_f_NO__VIBRATION] = jt1;
+    return JNULL;
+}
+s_JcAllBinaryNoVibration_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryNoVibration {
+        jr_init_failed(jdesc_JcAllBinaryNoVibration());
+        return JNULL;
+    }
     if !jci_JcAllBinaryNoVibration {
         jci_JcAllBinaryNoVibration = true;
-        jt1 = s_JcAllBinaryVibrationME_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcAllBinaryNoVibration_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAllBinaryNoVibration[X_JcAllBinaryNoVibration_f_NO__VIBRATION] = jt1;
+        jcb_JcAllBinaryNoVibration();
+        if jxp {
+            jcf_JcAllBinaryNoVibration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

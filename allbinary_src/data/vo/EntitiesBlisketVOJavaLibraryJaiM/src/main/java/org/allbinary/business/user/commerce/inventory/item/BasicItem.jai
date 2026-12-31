@@ -104,6 +104,7 @@ jsv_JcBasicItem: [1] JV;
 jsd_JcBasicItem :: () {
 }
 jci_JcBasicItem: bool;
+jcf_JcBasicItem: bool;
 jdc_JcBasicItem: *JDesc;
 jdesc_JcBasicItem :: () -> *JDesc {
     if jdc_JcBasicItem return jdc_JcBasicItem;
@@ -295,9 +296,22 @@ jdisp_JcBasicItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicItem :: () -> JV {
+    return JNULL;
+}
 s_JcBasicItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicItem {
+        jr_init_failed(jdesc_JcBasicItem());
+        return JNULL;
+    }
     if !jci_JcBasicItem {
         jci_JcBasicItem = true;
+        jcb_JcBasicItem();
+        if jxp {
+            jcf_JcBasicItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

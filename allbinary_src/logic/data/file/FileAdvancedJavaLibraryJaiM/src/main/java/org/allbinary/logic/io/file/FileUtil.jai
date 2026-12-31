@@ -23,6 +23,7 @@
 //@sel Z_jm__shouldSkip_2
 //@sel Z_jm__write____3_2
 //@sel Z_jm__loadFileAsList_3
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__directory
 //@fld Q_f__logConfigTypeFactory
@@ -37,12 +38,14 @@ jsd_JcFileUtil :: () {
     jsv_JcFileUtil[0] = JNULL;
 }
 jci_JcFileUtil: bool;
+jcf_JcFileUtil: bool;
 jdc_JcFileUtil: *JDesc;
 jdesc_JcFileUtil :: () -> *JDesc {
     if jdc_JcFileUtil return jdc_JcFileUtil;
     d := jr_desc_new("JcFileUtil", "org.allbinary.logic.io.file", "class", jhas_JcFileUtil, jdisp_JcFileUtil, jnewi_JcFileUtil);
     jdc_JcFileUtil = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__directory, JNULL);
     jr_add_slot(d, Q_f__logConfigTypeFactory, JNULL);
@@ -114,13 +117,26 @@ jdisp_JcFileUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileUtil_m_jclinit_0 :: () -> JV {
+jcb_JcFileUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileUtil[X_JcFileUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFileUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileUtil {
+        jr_init_failed(jdesc_JcFileUtil());
+        return JNULL;
+    }
     if !jci_JcFileUtil {
         jci_JcFileUtil = true;
-        jt1 = s_JcFileUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFileUtil[X_JcFileUtil_f_instance] = jt1;
+        jcb_JcFileUtil();
+        if jxp {
+            jcf_JcFileUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -145,6 +161,10 @@ s_JcFileUtil_m_jnew_0 :: () -> JV {
 i_JcFileUtil_m_jinit__JcFileUtil_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -1409,6 +1429,8 @@ i_JcFileUtil_m_jm__copy____2_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jb1: bool;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     v_l__COPY = jr_s("copy");
     while jty1 := true {
         jss_JcLogConfigTypes();

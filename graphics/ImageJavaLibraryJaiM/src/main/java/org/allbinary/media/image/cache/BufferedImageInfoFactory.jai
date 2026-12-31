@@ -8,6 +8,7 @@ jsd_JcBufferedImageInfoFactory :: () {
     jsv_JcBufferedImageInfoFactory[0] = JNULL;
 }
 jci_JcBufferedImageInfoFactory: bool;
+jcf_JcBufferedImageInfoFactory: bool;
 jdc_JcBufferedImageInfoFactory: *JDesc;
 jdesc_JcBufferedImageInfoFactory :: () -> *JDesc {
     if jdc_JcBufferedImageInfoFactory return jdc_JcBufferedImageInfoFactory;
@@ -35,15 +36,28 @@ jdisp_JcBufferedImageInfoFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBufferedImageInfoFactory_m_jclinit_0 :: () -> JV {
+jcb_JcBufferedImageInfoFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcBufferedImageInfoFactory[X_JcBufferedImageInfoFactory_f_hashMap] = jt2;
+    return JNULL;
+}
+s_JcBufferedImageInfoFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcBufferedImageInfoFactory {
+        jr_init_failed(jdesc_JcBufferedImageInfoFactory());
+        return JNULL;
+    }
     if !jci_JcBufferedImageInfoFactory {
         jci_JcBufferedImageInfoFactory = true;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcBufferedImageInfoFactory[X_JcBufferedImageInfoFactory_f_hashMap] = jt2;
+        jcb_JcBufferedImageInfoFactory();
+        if jxp {
+            jcf_JcBufferedImageInfoFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

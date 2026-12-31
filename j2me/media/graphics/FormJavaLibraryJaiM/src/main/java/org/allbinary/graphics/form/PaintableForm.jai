@@ -15,6 +15,7 @@ jsd_JcPaintableForm :: () {
     jsv_JcPaintableForm[0] = JNULL;
 }
 jci_JcPaintableForm: bool;
+jcf_JcPaintableForm: bool;
 jdc_JcPaintableForm: *JDesc;
 jdesc_JcPaintableForm :: () -> *JDesc {
     if jdc_JcPaintableForm return jdc_JcPaintableForm;
@@ -48,17 +49,30 @@ jdisp_JcPaintableForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaintableForm_m_jclinit_0 :: () -> JV {
+jcb_JcPaintableForm :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcABCustomForm_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcPaintableForm[X_JcPaintableForm_f_NULL__PAINTABLE__FORM] = jt2;
+    return JNULL;
+}
+s_JcPaintableForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaintableForm {
+        jr_init_failed(jdesc_JcPaintableForm());
+        return JNULL;
+    }
     if !jci_JcPaintableForm {
         jci_JcPaintableForm = true;
-        jt1 = s_JcABCustomForm_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcPaintableForm[X_JcPaintableForm_f_NULL__PAINTABLE__FORM] = jt2;
+        jcb_JcPaintableForm();
+        if jxp {
+            jcf_JcPaintableForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

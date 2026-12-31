@@ -17,6 +17,7 @@ jsd_JcHtmlInputData :: () {
     jsv_JcHtmlInputData[0] = JNULL;
 }
 jci_JcHtmlInputData: bool;
+jcf_JcHtmlInputData: bool;
 jdc_JcHtmlInputData: *JDesc;
 jdesc_JcHtmlInputData :: () -> *JDesc {
     if jdc_JcHtmlInputData return jdc_JcHtmlInputData;
@@ -53,13 +54,26 @@ jdisp_JcHtmlInputData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHtmlInputData_m_jclinit_0 :: () -> JV {
+jcb_JcHtmlInputData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHtmlInputData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcHtmlInputData[X_JcHtmlInputData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcHtmlInputData_m_jclinit_0 :: () -> JV {
+    if jcf_JcHtmlInputData {
+        jr_init_failed(jdesc_JcHtmlInputData());
+        return JNULL;
+    }
     if !jci_JcHtmlInputData {
         jci_JcHtmlInputData = true;
-        jt1 = s_JcHtmlInputData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcHtmlInputData[X_JcHtmlInputData_f_instance] = jt1;
+        jcb_JcHtmlInputData();
+        if jxp {
+            jcf_JcHtmlInputData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

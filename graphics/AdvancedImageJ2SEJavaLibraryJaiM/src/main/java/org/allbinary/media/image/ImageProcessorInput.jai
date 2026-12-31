@@ -10,6 +10,7 @@ jsv_JcImageProcessorInput: [1] JV;
 jsd_JcImageProcessorInput :: () {
 }
 jci_JcImageProcessorInput: bool;
+jcf_JcImageProcessorInput: bool;
 jdc_JcImageProcessorInput: *JDesc;
 jdesc_JcImageProcessorInput :: () -> *JDesc {
     if jdc_JcImageProcessorInput return jdc_JcImageProcessorInput;
@@ -40,9 +41,22 @@ jdisp_JcImageProcessorInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageProcessorInput :: () -> JV {
+    return JNULL;
+}
 s_JcImageProcessorInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageProcessorInput {
+        jr_init_failed(jdesc_JcImageProcessorInput());
+        return JNULL;
+    }
     if !jci_JcImageProcessorInput {
         jci_JcImageProcessorInput = true;
+        jcb_JcImageProcessorInput();
+        if jxp {
+            jcf_JcImageProcessorInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

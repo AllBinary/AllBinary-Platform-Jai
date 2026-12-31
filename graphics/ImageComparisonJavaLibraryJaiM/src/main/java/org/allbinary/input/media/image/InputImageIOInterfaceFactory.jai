@@ -6,6 +6,7 @@ jsv_JcInputImageIOInterfaceFactory: [1] JV;
 jsd_JcInputImageIOInterfaceFactory :: () {
 }
 jci_JcInputImageIOInterfaceFactory: bool;
+jcf_JcInputImageIOInterfaceFactory: bool;
 jdc_JcInputImageIOInterfaceFactory: *JDesc;
 jdesc_JcInputImageIOInterfaceFactory :: () -> *JDesc {
     if jdc_JcInputImageIOInterfaceFactory return jdc_JcInputImageIOInterfaceFactory;
@@ -33,9 +34,22 @@ jdisp_JcInputImageIOInterfaceFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputImageIOInterfaceFactory :: () -> JV {
+    return JNULL;
+}
 s_JcInputImageIOInterfaceFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputImageIOInterfaceFactory {
+        jr_init_failed(jdesc_JcInputImageIOInterfaceFactory());
+        return JNULL;
+    }
     if !jci_JcInputImageIOInterfaceFactory {
         jci_JcInputImageIOInterfaceFactory = true;
+        jcb_JcInputImageIOInterfaceFactory();
+        if jxp {
+            jcf_JcInputImageIOInterfaceFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

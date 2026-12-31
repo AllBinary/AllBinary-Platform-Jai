@@ -6,6 +6,7 @@ jsv_JcAccelerateableInterface: [1] JV;
 jsd_JcAccelerateableInterface :: () {
 }
 jci_JcAccelerateableInterface: bool;
+jcf_JcAccelerateableInterface: bool;
 jdc_JcAccelerateableInterface: *JDesc;
 jdesc_JcAccelerateableInterface :: () -> *JDesc {
     if jdc_JcAccelerateableInterface return jdc_JcAccelerateableInterface;
@@ -30,9 +31,22 @@ jdisp_JcAccelerateableInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAccelerateableInterface :: () -> JV {
+    return JNULL;
+}
 s_JcAccelerateableInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcAccelerateableInterface {
+        jr_init_failed(jdesc_JcAccelerateableInterface());
+        return JNULL;
+    }
     if !jci_JcAccelerateableInterface {
         jci_JcAccelerateableInterface = true;
+        jcb_JcAccelerateableInterface();
+        if jxp {
+            jcf_JcAccelerateableInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

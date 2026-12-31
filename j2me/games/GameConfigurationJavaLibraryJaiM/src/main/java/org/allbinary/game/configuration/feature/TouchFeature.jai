@@ -6,6 +6,7 @@ jsv_JcTouchFeature: [1] JV;
 jsd_JcTouchFeature :: () {
 }
 jci_JcTouchFeature: bool;
+jcf_JcTouchFeature: bool;
 jdc_JcTouchFeature: *JDesc;
 jdesc_JcTouchFeature :: () -> *JDesc {
     if jdc_JcTouchFeature return jdc_JcTouchFeature;
@@ -30,12 +31,25 @@ jdisp_JcTouchFeature :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchFeature_m_jclinit_0 :: () -> JV {
+jcb_JcTouchFeature :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFeature_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTouchFeature_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchFeature {
+        jr_init_failed(jdesc_JcTouchFeature());
+        return JNULL;
+    }
     if !jci_JcTouchFeature {
         jci_JcTouchFeature = true;
-        jt1 = s_JcFeature_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTouchFeature();
+        if jxp {
+            jcf_JcTouchFeature = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

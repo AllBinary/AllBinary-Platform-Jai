@@ -6,6 +6,7 @@ jsv_JcLogFactory: [1] JV;
 jsd_JcLogFactory :: () {
 }
 jci_JcLogFactory: bool;
+jcf_JcLogFactory: bool;
 jdc_JcLogFactory: *JDesc;
 jdesc_JcLogFactory :: () -> *JDesc {
     if jdc_JcLogFactory return jdc_JcLogFactory;
@@ -33,9 +34,22 @@ jdisp_JcLogFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLogFactory :: () -> JV {
+    return JNULL;
+}
 s_JcLogFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogFactory {
+        jr_init_failed(jdesc_JcLogFactory());
+        return JNULL;
+    }
     if !jci_JcLogFactory {
         jci_JcLogFactory = true;
+        jcb_JcLogFactory();
+        if jxp {
+            jcf_JcLogFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

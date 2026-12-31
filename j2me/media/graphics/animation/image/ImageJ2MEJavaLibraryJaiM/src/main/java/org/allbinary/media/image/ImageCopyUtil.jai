@@ -18,6 +18,7 @@ jsd_JcImageCopyUtil :: () {
     jsv_JcImageCopyUtil[0] = JNULL;
 }
 jci_JcImageCopyUtil: bool;
+jcf_JcImageCopyUtil: bool;
 jdc_JcImageCopyUtil: *JDesc;
 jdesc_JcImageCopyUtil :: () -> *JDesc {
     if jdc_JcImageCopyUtil return jdc_JcImageCopyUtil;
@@ -58,13 +59,26 @@ jdisp_JcImageCopyUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageCopyUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImageCopyUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageCopyUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageCopyUtil[X_JcImageCopyUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImageCopyUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCopyUtil {
+        jr_init_failed(jdesc_JcImageCopyUtil());
+        return JNULL;
+    }
     if !jci_JcImageCopyUtil {
         jci_JcImageCopyUtil = true;
-        jt1 = s_JcImageCopyUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageCopyUtil[X_JcImageCopyUtil_f_instance] = jt1;
+        jcb_JcImageCopyUtil();
+        if jxp {
+            jcf_JcImageCopyUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -20,6 +20,7 @@ jsv_JcImageArrayRotationAnimationInfo: [1] JV;
 jsd_JcImageArrayRotationAnimationInfo :: () {
 }
 jci_JcImageArrayRotationAnimationInfo: bool;
+jcf_JcImageArrayRotationAnimationInfo: bool;
 jdc_JcImageArrayRotationAnimationInfo: *JDesc;
 jdesc_JcImageArrayRotationAnimationInfo :: () -> *JDesc {
     if jdc_JcImageArrayRotationAnimationInfo return jdc_JcImageArrayRotationAnimationInfo;
@@ -67,9 +68,22 @@ jdisp_JcImageArrayRotationAnimationInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageArrayRotationAnimationInfo :: () -> JV {
+    return JNULL;
+}
 s_JcImageArrayRotationAnimationInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageArrayRotationAnimationInfo {
+        jr_init_failed(jdesc_JcImageArrayRotationAnimationInfo());
+        return JNULL;
+    }
     if !jci_JcImageArrayRotationAnimationInfo {
         jci_JcImageArrayRotationAnimationInfo = true;
+        jcb_JcImageArrayRotationAnimationInfo();
+        if jxp {
+            jcf_JcImageArrayRotationAnimationInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

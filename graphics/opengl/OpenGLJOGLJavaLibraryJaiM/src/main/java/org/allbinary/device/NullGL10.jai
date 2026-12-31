@@ -102,6 +102,7 @@ jsd_JcNullGL10 :: () {
     jsv_JcNullGL10[0] = JNULL;
 }
 jci_JcNullGL10: bool;
+jcf_JcNullGL10: bool;
 jdc_JcNullGL10: *JDesc;
 jdesc_JcNullGL10 :: () -> *JDesc {
     if jdc_JcNullGL10 return jdc_JcNullGL10;
@@ -318,13 +319,26 @@ jdisp_JcNullGL10 :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullGL10_m_jclinit_0 :: () -> JV {
+jcb_JcNullGL10 :: () -> JV {
     jt1: JV;
+    jt1 = s_JcNullGL10_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullGL10[X_JcNullGL10_f_NULL__GL10] = jt1;
+    return JNULL;
+}
+s_JcNullGL10_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullGL10 {
+        jr_init_failed(jdesc_JcNullGL10());
+        return JNULL;
+    }
     if !jci_JcNullGL10 {
         jci_JcNullGL10 = true;
-        jt1 = s_JcNullGL10_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullGL10[X_JcNullGL10_f_NULL__GL10] = jt1;
+        jcb_JcNullGL10();
+        if jxp {
+            jcf_JcNullGL10 = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

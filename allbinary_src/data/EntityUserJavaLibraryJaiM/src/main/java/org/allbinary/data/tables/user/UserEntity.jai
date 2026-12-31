@@ -29,6 +29,7 @@ jsv_JcUserEntity: [1] JV;
 jsd_JcUserEntity :: () {
 }
 jci_JcUserEntity: bool;
+jcf_JcUserEntity: bool;
 jdc_JcUserEntity: *JDesc;
 jdesc_JcUserEntity :: () -> *JDesc {
     if jdc_JcUserEntity return jdc_JcUserEntity;
@@ -94,12 +95,25 @@ jdisp_JcUserEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUserEntity_m_jclinit_0 :: () -> JV {
+jcb_JcUserEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUserEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserEntity {
+        jr_init_failed(jdesc_JcUserEntity());
+        return JNULL;
+    }
     if !jci_JcUserEntity {
         jci_JcUserEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUserEntity();
+        if jxp {
+            jcf_JcUserEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcTempExplosionWeaponLayer: [1] JV;
 jsd_JcTempExplosionWeaponLayer :: () {
 }
 jci_JcTempExplosionWeaponLayer: bool;
+jcf_JcTempExplosionWeaponLayer: bool;
 jdc_JcTempExplosionWeaponLayer: *JDesc;
 jdesc_JcTempExplosionWeaponLayer :: () -> *JDesc {
     if jdc_JcTempExplosionWeaponLayer return jdc_JcTempExplosionWeaponLayer;
@@ -37,12 +38,25 @@ jdisp_JcTempExplosionWeaponLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTempExplosionWeaponLayer_m_jclinit_0 :: () -> JV {
+jcb_JcTempExplosionWeaponLayer :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSimpleWeaponLayer_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTempExplosionWeaponLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcTempExplosionWeaponLayer {
+        jr_init_failed(jdesc_JcTempExplosionWeaponLayer());
+        return JNULL;
+    }
     if !jci_JcTempExplosionWeaponLayer {
         jci_JcTempExplosionWeaponLayer = true;
-        jt1 = s_JcSimpleWeaponLayer_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTempExplosionWeaponLayer();
+        if jxp {
+            jcf_JcTempExplosionWeaponLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

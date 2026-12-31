@@ -9,6 +9,7 @@ jsv_JcLineAnimationFactory: [1] JV;
 jsd_JcLineAnimationFactory :: () {
 }
 jci_JcLineAnimationFactory: bool;
+jcf_JcLineAnimationFactory: bool;
 jdc_JcLineAnimationFactory: *JDesc;
 jdesc_JcLineAnimationFactory :: () -> *JDesc {
     if jdc_JcLineAnimationFactory return jdc_JcLineAnimationFactory;
@@ -39,9 +40,22 @@ jdisp_JcLineAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLineAnimationFactory :: () -> JV {
+    return JNULL;
+}
 s_JcLineAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLineAnimationFactory {
+        jr_init_failed(jdesc_JcLineAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcLineAnimationFactory {
         jci_JcLineAnimationFactory = true;
+        jcb_JcLineAnimationFactory();
+        if jxp {
+            jcf_JcLineAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

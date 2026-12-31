@@ -7,6 +7,7 @@ jsv_JcAffiliateSales: [1] JV;
 jsd_JcAffiliateSales :: () {
 }
 jci_JcAffiliateSales: bool;
+jcf_JcAffiliateSales: bool;
 jdc_JcAffiliateSales: *JDesc;
 jdesc_JcAffiliateSales :: () -> *JDesc {
     if jdc_JcAffiliateSales return jdc_JcAffiliateSales;
@@ -36,9 +37,22 @@ jdisp_JcAffiliateSales :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAffiliateSales :: () -> JV {
+    return JNULL;
+}
 s_JcAffiliateSales_m_jclinit_0 :: () -> JV {
+    if jcf_JcAffiliateSales {
+        jr_init_failed(jdesc_JcAffiliateSales());
+        return JNULL;
+    }
     if !jci_JcAffiliateSales {
         jci_JcAffiliateSales = true;
+        jcb_JcAffiliateSales();
+        if jxp {
+            jcf_JcAffiliateSales = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

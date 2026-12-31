@@ -14,6 +14,7 @@ jsd_JcMathData :: () {
     jsv_JcMathData[0] = JNULL;
 }
 jci_JcMathData: bool;
+jcf_JcMathData: bool;
 jdc_JcMathData: *JDesc;
 jdesc_JcMathData :: () -> *JDesc {
     if jdc_JcMathData return jdc_JcMathData;
@@ -47,13 +48,26 @@ jdisp_JcMathData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMathData_m_jclinit_0 :: () -> JV {
+jcb_JcMathData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMathData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMathData[X_JcMathData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMathData_m_jclinit_0 :: () -> JV {
+    if jcf_JcMathData {
+        jr_init_failed(jdesc_JcMathData());
+        return JNULL;
+    }
     if !jci_JcMathData {
         jci_JcMathData = true;
-        jt1 = s_JcMathData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMathData[X_JcMathData_f_instance] = jt1;
+        jcb_JcMathData();
+        if jxp {
+            jcf_JcMathData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcLicenseLoadingType: [1] JV;
 jsd_JcLicenseLoadingType :: () {
 }
 jci_JcLicenseLoadingType: bool;
+jcf_JcLicenseLoadingType: bool;
 jdc_JcLicenseLoadingType: *JDesc;
 jdesc_JcLicenseLoadingType :: () -> *JDesc {
     if jdc_JcLicenseLoadingType return jdc_JcLicenseLoadingType;
@@ -30,9 +31,22 @@ jdisp_JcLicenseLoadingType :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLicenseLoadingType :: () -> JV {
+    return JNULL;
+}
 s_JcLicenseLoadingType_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseLoadingType {
+        jr_init_failed(jdesc_JcLicenseLoadingType());
+        return JNULL;
+    }
     if !jci_JcLicenseLoadingType {
         jci_JcLicenseLoadingType = true;
+        jcb_JcLicenseLoadingType();
+        if jxp {
+            jcf_JcLicenseLoadingType = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

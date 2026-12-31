@@ -14,6 +14,7 @@ jsd_JcImagesRatioUtil :: () {
     jsv_JcImagesRatioUtil[0] = JNULL;
 }
 jci_JcImagesRatioUtil: bool;
+jcf_JcImagesRatioUtil: bool;
 jdc_JcImagesRatioUtil: *JDesc;
 jdesc_JcImagesRatioUtil :: () -> *JDesc {
     if jdc_JcImagesRatioUtil return jdc_JcImagesRatioUtil;
@@ -51,13 +52,26 @@ jdisp_JcImagesRatioUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImagesRatioUtil_m_jclinit_0 :: () -> JV {
+jcb_JcImagesRatioUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImagesRatioUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImagesRatioUtil[X_JcImagesRatioUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcImagesRatioUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcImagesRatioUtil {
+        jr_init_failed(jdesc_JcImagesRatioUtil());
+        return JNULL;
+    }
     if !jci_JcImagesRatioUtil {
         jci_JcImagesRatioUtil = true;
-        jt1 = s_JcImagesRatioUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImagesRatioUtil[X_JcImagesRatioUtil_f_instance] = jt1;
+        jcb_JcImagesRatioUtil();
+        if jxp {
+            jcf_JcImagesRatioUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

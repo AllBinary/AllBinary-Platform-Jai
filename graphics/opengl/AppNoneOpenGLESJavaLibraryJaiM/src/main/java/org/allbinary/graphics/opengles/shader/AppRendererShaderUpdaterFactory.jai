@@ -13,6 +13,7 @@ jsd_JcAppRendererShaderUpdaterFactory :: () {
     jsv_JcAppRendererShaderUpdaterFactory[0] = JNULL;
 }
 jci_JcAppRendererShaderUpdaterFactory: bool;
+jcf_JcAppRendererShaderUpdaterFactory: bool;
 jdc_JcAppRendererShaderUpdaterFactory: *JDesc;
 jdesc_JcAppRendererShaderUpdaterFactory :: () -> *JDesc {
     if jdc_JcAppRendererShaderUpdaterFactory return jdc_JcAppRendererShaderUpdaterFactory;
@@ -47,15 +48,28 @@ jdisp_JcAppRendererShaderUpdaterFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAppRendererShaderUpdaterFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAppRendererShaderUpdaterFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcShaderUpdater_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcAppRendererShaderUpdaterFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAppRendererShaderUpdaterFactory[X_JcAppRendererShaderUpdaterFactory_f_instanceC] = jt1;
+    return JNULL;
+}
+s_JcAppRendererShaderUpdaterFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAppRendererShaderUpdaterFactory {
+        jr_init_failed(jdesc_JcAppRendererShaderUpdaterFactory());
+        return JNULL;
+    }
     if !jci_JcAppRendererShaderUpdaterFactory {
         jci_JcAppRendererShaderUpdaterFactory = true;
-        jt1 = s_JcShaderUpdater_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcAppRendererShaderUpdaterFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAppRendererShaderUpdaterFactory[X_JcAppRendererShaderUpdaterFactory_f_instanceC] = jt1;
+        jcb_JcAppRendererShaderUpdaterFactory();
+        if jxp {
+            jcf_JcAppRendererShaderUpdaterFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

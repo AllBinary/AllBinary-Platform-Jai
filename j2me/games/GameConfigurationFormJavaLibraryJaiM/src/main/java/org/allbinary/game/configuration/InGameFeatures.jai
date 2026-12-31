@@ -9,6 +9,7 @@ jsv_JcInGameFeatures: [1] JV;
 jsd_JcInGameFeatures :: () {
 }
 jci_JcInGameFeatures: bool;
+jcf_JcInGameFeatures: bool;
 jdc_JcInGameFeatures: *JDesc;
 jdesc_JcInGameFeatures :: () -> *JDesc {
     if jdc_JcInGameFeatures return jdc_JcInGameFeatures;
@@ -42,12 +43,25 @@ jdisp_JcInGameFeatures :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInGameFeatures_m_jclinit_0 :: () -> JV {
+jcb_JcInGameFeatures :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInit_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInGameFeatures_m_jclinit_0 :: () -> JV {
+    if jcf_JcInGameFeatures {
+        jr_init_failed(jdesc_JcInGameFeatures());
+        return JNULL;
+    }
     if !jci_JcInGameFeatures {
         jci_JcInGameFeatures = true;
-        jt1 = s_JcInit_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInGameFeatures();
+        if jxp {
+            jcf_JcInGameFeatures = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

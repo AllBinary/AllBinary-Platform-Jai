@@ -7,6 +7,7 @@ jsv_JcCryptInterface: [1] JV;
 jsd_JcCryptInterface :: () {
 }
 jci_JcCryptInterface: bool;
+jcf_JcCryptInterface: bool;
 jdc_JcCryptInterface: *JDesc;
 jdesc_JcCryptInterface :: () -> *JDesc {
     if jdc_JcCryptInterface return jdc_JcCryptInterface;
@@ -33,9 +34,22 @@ jdisp_JcCryptInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCryptInterface :: () -> JV {
+    return JNULL;
+}
 s_JcCryptInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcCryptInterface {
+        jr_init_failed(jdesc_JcCryptInterface());
+        return JNULL;
+    }
     if !jci_JcCryptInterface {
         jci_JcCryptInterface = true;
+        jcb_JcCryptInterface();
+        if jxp {
+            jcf_JcCryptInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

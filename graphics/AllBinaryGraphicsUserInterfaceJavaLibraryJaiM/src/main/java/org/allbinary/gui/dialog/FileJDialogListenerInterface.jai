@@ -6,6 +6,7 @@ jsv_JcFileJDialogListenerInterface: [1] JV;
 jsd_JcFileJDialogListenerInterface :: () {
 }
 jci_JcFileJDialogListenerInterface: bool;
+jcf_JcFileJDialogListenerInterface: bool;
 jdc_JcFileJDialogListenerInterface: *JDesc;
 jdesc_JcFileJDialogListenerInterface :: () -> *JDesc {
     if jdc_JcFileJDialogListenerInterface return jdc_JcFileJDialogListenerInterface;
@@ -30,9 +31,22 @@ jdisp_JcFileJDialogListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFileJDialogListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcFileJDialogListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileJDialogListenerInterface {
+        jr_init_failed(jdesc_JcFileJDialogListenerInterface());
+        return JNULL;
+    }
     if !jci_JcFileJDialogListenerInterface {
         jci_JcFileJDialogListenerInterface = true;
+        jcb_JcFileJDialogListenerInterface();
+        if jxp {
+            jcf_JcFileJDialogListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

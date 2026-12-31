@@ -18,6 +18,7 @@ jsd_JcGameConfigurationTextInput :: () {
     jsv_JcGameConfigurationTextInput[2] = JNULL;
 }
 jci_JcGameConfigurationTextInput: bool;
+jcf_JcGameConfigurationTextInput: bool;
 jdc_JcGameConfigurationTextInput: *JDesc;
 jdesc_JcGameConfigurationTextInput :: () -> *JDesc {
     if jdc_JcGameConfigurationTextInput return jdc_JcGameConfigurationTextInput;
@@ -52,21 +53,34 @@ jdisp_JcGameConfigurationTextInput :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameConfigurationTextInput_m_jclinit_0 :: () -> JV {
+jcb_JcGameConfigurationTextInput :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcGameConfigurationTextInput[X_JcGameConfigurationTextInput_f_hashtable] = jt2;
+    jt1 = s_JcGameConfigurationTextInput_m_jnew_2(jr_s("IP: "), jr_s("192.168.1.3"));
+    if jxp return JNULL;
+    jsv_JcGameConfigurationTextInput[X_JcGameConfigurationTextInput_f_SIMULATOR__IP] = jt1;
+    jt1 = s_JcGameConfigurationTextInput_m_jnew_2(jr_s("Port: "), jr_s("8010"));
+    if jxp return JNULL;
+    jsv_JcGameConfigurationTextInput[X_JcGameConfigurationTextInput_f_SIMULATOR__PORT] = jt1;
+    return JNULL;
+}
+s_JcGameConfigurationTextInput_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameConfigurationTextInput {
+        jr_init_failed(jdesc_JcGameConfigurationTextInput());
+        return JNULL;
+    }
     if !jci_JcGameConfigurationTextInput {
         jci_JcGameConfigurationTextInput = true;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcGameConfigurationTextInput[X_JcGameConfigurationTextInput_f_hashtable] = jt2;
-        jt1 = s_JcGameConfigurationTextInput_m_jnew_2(jr_s("IP: "), jr_s("192.168.1.3"));
-        if jxp return JNULL;
-        jsv_JcGameConfigurationTextInput[X_JcGameConfigurationTextInput_f_SIMULATOR__IP] = jt1;
-        jt1 = s_JcGameConfigurationTextInput_m_jnew_2(jr_s("Port: "), jr_s("8010"));
-        if jxp return JNULL;
-        jsv_JcGameConfigurationTextInput[X_JcGameConfigurationTextInput_f_SIMULATOR__PORT] = jt1;
+        jcb_JcGameConfigurationTextInput();
+        if jxp {
+            jcf_JcGameConfigurationTextInput = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

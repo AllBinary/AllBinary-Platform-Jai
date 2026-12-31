@@ -9,6 +9,7 @@ jsd_JcInventoryDbInitInfo :: () {
     jsv_JcInventoryDbInitInfo[0] = JNULL;
 }
 jci_JcInventoryDbInitInfo: bool;
+jcf_JcInventoryDbInitInfo: bool;
 jdc_JcInventoryDbInitInfo: *JDesc;
 jdesc_JcInventoryDbInitInfo :: () -> *JDesc {
     if jdc_JcInventoryDbInitInfo return jdc_JcInventoryDbInitInfo;
@@ -38,13 +39,26 @@ jdisp_JcInventoryDbInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInventoryDbInitInfo_m_jclinit_0 :: () -> JV {
+jcb_JcInventoryDbInitInfo :: () -> JV {
     jt1: JV;
+    jt1 = s_JcDbInitInfo_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcInventoryDbInitInfo[X_JcInventoryDbInitInfo_f_INITFILE] = jr_s("inventorydbinitdata.dat");
+    return JNULL;
+}
+s_JcInventoryDbInitInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcInventoryDbInitInfo {
+        jr_init_failed(jdesc_JcInventoryDbInitInfo());
+        return JNULL;
+    }
     if !jci_JcInventoryDbInitInfo {
         jci_JcInventoryDbInitInfo = true;
-        jt1 = s_JcDbInitInfo_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcInventoryDbInitInfo[X_JcInventoryDbInitInfo_f_INITFILE] = jr_s("inventorydbinitdata.dat");
+        jcb_JcInventoryDbInitInfo();
+        if jxp {
+            jcf_JcInventoryDbInitInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

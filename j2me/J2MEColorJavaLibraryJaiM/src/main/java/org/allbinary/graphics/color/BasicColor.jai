@@ -24,6 +24,7 @@ jsv_JcBasicColor: [1] JV;
 jsd_JcBasicColor :: () {
 }
 jci_JcBasicColor: bool;
+jcf_JcBasicColor: bool;
 jdc_JcBasicColor: *JDesc;
 jdesc_JcBasicColor :: () -> *JDesc {
     if jdc_JcBasicColor return jdc_JcBasicColor;
@@ -74,9 +75,22 @@ jdisp_JcBasicColor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBasicColor :: () -> JV {
+    return JNULL;
+}
 s_JcBasicColor_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicColor {
+        jr_init_failed(jdesc_JcBasicColor());
+        return JNULL;
+    }
     if !jci_JcBasicColor {
         jci_JcBasicColor = true;
+        jcb_JcBasicColor();
+        if jxp {
+            jcf_JcBasicColor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

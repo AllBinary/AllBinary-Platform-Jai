@@ -10,6 +10,7 @@ jsd_JcOpenGLTextureFactory :: () {
     jsv_JcOpenGLTextureFactory[0] = JNULL;
 }
 jci_JcOpenGLTextureFactory: bool;
+jcf_JcOpenGLTextureFactory: bool;
 jdc_JcOpenGLTextureFactory: *JDesc;
 jdesc_JcOpenGLTextureFactory :: () -> *JDesc {
     if jdc_JcOpenGLTextureFactory return jdc_JcOpenGLTextureFactory;
@@ -40,15 +41,28 @@ jdisp_JcOpenGLTextureFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLTextureFactory_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLTextureFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPlatformTextureBaseFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcOpenGLTextureFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLTextureFactory[X_JcOpenGLTextureFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLTextureFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLTextureFactory {
+        jr_init_failed(jdesc_JcOpenGLTextureFactory());
+        return JNULL;
+    }
     if !jci_JcOpenGLTextureFactory {
         jci_JcOpenGLTextureFactory = true;
-        jt1 = s_JcPlatformTextureBaseFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcOpenGLTextureFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLTextureFactory[X_JcOpenGLTextureFactory_f_instance] = jt1;
+        jcb_JcOpenGLTextureFactory();
+        if jxp {
+            jcf_JcOpenGLTextureFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

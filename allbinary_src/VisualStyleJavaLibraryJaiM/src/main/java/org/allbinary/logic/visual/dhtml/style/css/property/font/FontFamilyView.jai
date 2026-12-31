@@ -7,6 +7,7 @@ jsv_JcFontFamilyView: [1] JV;
 jsd_JcFontFamilyView :: () {
 }
 jci_JcFontFamilyView: bool;
+jcf_JcFontFamilyView: bool;
 jdc_JcFontFamilyView: *JDesc;
 jdesc_JcFontFamilyView :: () -> *JDesc {
     if jdc_JcFontFamilyView return jdc_JcFontFamilyView;
@@ -36,12 +37,25 @@ jdisp_JcFontFamilyView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFontFamilyView_m_jclinit_0 :: () -> JV {
+jcb_JcFontFamilyView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCssPropertyView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcFontFamilyView_m_jclinit_0 :: () -> JV {
+    if jcf_JcFontFamilyView {
+        jr_init_failed(jdesc_JcFontFamilyView());
+        return JNULL;
+    }
     if !jci_JcFontFamilyView {
         jci_JcFontFamilyView = true;
-        jt1 = s_JcCssPropertyView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcFontFamilyView();
+        if jxp {
+            jcf_JcFontFamilyView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcUserEmailConfigurationView: [1] JV;
 jsd_JcUserEmailConfigurationView :: () {
 }
 jci_JcUserEmailConfigurationView: bool;
+jcf_JcUserEmailConfigurationView: bool;
 jdc_JcUserEmailConfigurationView: *JDesc;
 jdesc_JcUserEmailConfigurationView :: () -> *JDesc {
     if jdc_JcUserEmailConfigurationView return jdc_JcUserEmailConfigurationView;
@@ -49,9 +50,22 @@ jdisp_JcUserEmailConfigurationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUserEmailConfigurationView :: () -> JV {
+    return JNULL;
+}
 s_JcUserEmailConfigurationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcUserEmailConfigurationView {
+        jr_init_failed(jdesc_JcUserEmailConfigurationView());
+        return JNULL;
+    }
     if !jci_JcUserEmailConfigurationView {
         jci_JcUserEmailConfigurationView = true;
+        jcb_JcUserEmailConfigurationView();
+        if jxp {
+            jcf_JcUserEmailConfigurationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

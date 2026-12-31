@@ -14,6 +14,7 @@ jsd_JcInputFeatureFactory :: () {
     jsv_JcInputFeatureFactory[0] = JNULL;
 }
 jci_JcInputFeatureFactory: bool;
+jcf_JcInputFeatureFactory: bool;
 jdc_JcInputFeatureFactory: *JDesc;
 jdesc_JcInputFeatureFactory :: () -> *JDesc {
     if jdc_JcInputFeatureFactory return jdc_JcInputFeatureFactory;
@@ -48,13 +49,26 @@ jdisp_JcInputFeatureFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputFeatureFactory_m_jclinit_0 :: () -> JV {
+jcb_JcInputFeatureFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInputFeatureFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInputFeatureFactory[X_JcInputFeatureFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcInputFeatureFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputFeatureFactory {
+        jr_init_failed(jdesc_JcInputFeatureFactory());
+        return JNULL;
+    }
     if !jci_JcInputFeatureFactory {
         jci_JcInputFeatureFactory = true;
-        jt1 = s_JcInputFeatureFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInputFeatureFactory[X_JcInputFeatureFactory_f_instance] = jt1;
+        jcb_JcInputFeatureFactory();
+        if jxp {
+            jcf_JcInputFeatureFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

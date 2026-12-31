@@ -6,6 +6,7 @@ jsv_JcHashMapJDialogListenerInterface: [1] JV;
 jsd_JcHashMapJDialogListenerInterface :: () {
 }
 jci_JcHashMapJDialogListenerInterface: bool;
+jcf_JcHashMapJDialogListenerInterface: bool;
 jdc_JcHashMapJDialogListenerInterface: *JDesc;
 jdesc_JcHashMapJDialogListenerInterface :: () -> *JDesc {
     if jdc_JcHashMapJDialogListenerInterface return jdc_JcHashMapJDialogListenerInterface;
@@ -30,9 +31,22 @@ jdisp_JcHashMapJDialogListenerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHashMapJDialogListenerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcHashMapJDialogListenerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcHashMapJDialogListenerInterface {
+        jr_init_failed(jdesc_JcHashMapJDialogListenerInterface());
+        return JNULL;
+    }
     if !jci_JcHashMapJDialogListenerInterface {
         jci_JcHashMapJDialogListenerInterface = true;
+        jcb_JcHashMapJDialogListenerInterface();
+        if jxp {
+            jcf_JcHashMapJDialogListenerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

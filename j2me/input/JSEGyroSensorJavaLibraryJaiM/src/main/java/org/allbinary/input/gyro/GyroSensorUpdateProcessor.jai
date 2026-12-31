@@ -7,6 +7,7 @@ jsv_JcGyroSensorUpdateProcessor: [1] JV;
 jsd_JcGyroSensorUpdateProcessor :: () {
 }
 jci_JcGyroSensorUpdateProcessor: bool;
+jcf_JcGyroSensorUpdateProcessor: bool;
 jdc_JcGyroSensorUpdateProcessor: *JDesc;
 jdesc_JcGyroSensorUpdateProcessor :: () -> *JDesc {
     if jdc_JcGyroSensorUpdateProcessor return jdc_JcGyroSensorUpdateProcessor;
@@ -36,12 +37,25 @@ jdisp_JcGyroSensorUpdateProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGyroSensorUpdateProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcGyroSensorUpdateProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGyroSensorUpdateProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcGyroSensorUpdateProcessor {
+        jr_init_failed(jdesc_JcGyroSensorUpdateProcessor());
+        return JNULL;
+    }
     if !jci_JcGyroSensorUpdateProcessor {
         jci_JcGyroSensorUpdateProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGyroSensorUpdateProcessor();
+        if jxp {
+            jcf_JcGyroSensorUpdateProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

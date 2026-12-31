@@ -8,6 +8,7 @@ jsd_JcCapitalEventHandlerFactory :: () {
     jsv_JcCapitalEventHandlerFactory[0] = JNULL;
 }
 jci_JcCapitalEventHandlerFactory: bool;
+jcf_JcCapitalEventHandlerFactory: bool;
 jdc_JcCapitalEventHandlerFactory: *JDesc;
 jdesc_JcCapitalEventHandlerFactory :: () -> *JDesc {
     if jdc_JcCapitalEventHandlerFactory return jdc_JcCapitalEventHandlerFactory;
@@ -35,15 +36,28 @@ jdisp_JcCapitalEventHandlerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCapitalEventHandlerFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCapitalEventHandlerFactory :: () -> JV {
     jt1: JV;
+    jt1 = jr_newarr(JV.[jI(10)], JNULL);
+    if jxp return JNULL;
+    jsv_JcCapitalEventHandlerFactory[X_JcCapitalEventHandlerFactory_f_capitalEventHandlerArray] = jt1;
+    jt1 = s_JcCapitalEventHandlerFactory_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCapitalEventHandlerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCapitalEventHandlerFactory {
+        jr_init_failed(jdesc_JcCapitalEventHandlerFactory());
+        return JNULL;
+    }
     if !jci_JcCapitalEventHandlerFactory {
         jci_JcCapitalEventHandlerFactory = true;
-        jt1 = jr_newarr(JV.[jI(10)], JNULL);
-        if jxp return JNULL;
-        jsv_JcCapitalEventHandlerFactory[X_JcCapitalEventHandlerFactory_f_capitalEventHandlerArray] = jt1;
-        jt1 = s_JcCapitalEventHandlerFactory_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcCapitalEventHandlerFactory();
+        if jxp {
+            jcf_JcCapitalEventHandlerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

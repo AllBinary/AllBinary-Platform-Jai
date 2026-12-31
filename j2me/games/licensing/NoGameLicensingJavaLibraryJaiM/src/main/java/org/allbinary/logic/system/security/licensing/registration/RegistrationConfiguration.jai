@@ -15,6 +15,7 @@ jsd_JcRegistrationConfiguration :: () {
     jsv_JcRegistrationConfiguration[0] = JNULL;
 }
 jci_JcRegistrationConfiguration: bool;
+jcf_JcRegistrationConfiguration: bool;
 jdc_JcRegistrationConfiguration: *JDesc;
 jdesc_JcRegistrationConfiguration :: () -> *JDesc {
     if jdc_JcRegistrationConfiguration return jdc_JcRegistrationConfiguration;
@@ -54,13 +55,26 @@ jdisp_JcRegistrationConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRegistrationConfiguration_m_jclinit_0 :: () -> JV {
+jcb_JcRegistrationConfiguration :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRegistrationConfiguration_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRegistrationConfiguration[X_JcRegistrationConfiguration_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcRegistrationConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcRegistrationConfiguration {
+        jr_init_failed(jdesc_JcRegistrationConfiguration());
+        return JNULL;
+    }
     if !jci_JcRegistrationConfiguration {
         jci_JcRegistrationConfiguration = true;
-        jt1 = s_JcRegistrationConfiguration_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRegistrationConfiguration[X_JcRegistrationConfiguration_f_SINGLETON] = jt1;
+        jcb_JcRegistrationConfiguration();
+        if jxp {
+            jcf_JcRegistrationConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

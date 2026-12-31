@@ -7,6 +7,7 @@ jsv_JcMenuListener: [1] JV;
 jsd_JcMenuListener :: () {
 }
 jci_JcMenuListener: bool;
+jcf_JcMenuListener: bool;
 jdc_JcMenuListener: *JDesc;
 jdesc_JcMenuListener :: () -> *JDesc {
     if jdc_JcMenuListener return jdc_JcMenuListener;
@@ -34,9 +35,22 @@ jdisp_JcMenuListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMenuListener :: () -> JV {
+    return JNULL;
+}
 s_JcMenuListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcMenuListener {
+        jr_init_failed(jdesc_JcMenuListener());
+        return JNULL;
+    }
     if !jci_JcMenuListener {
         jci_JcMenuListener = true;
+        jcb_JcMenuListener();
+        if jxp {
+            jcf_JcMenuListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

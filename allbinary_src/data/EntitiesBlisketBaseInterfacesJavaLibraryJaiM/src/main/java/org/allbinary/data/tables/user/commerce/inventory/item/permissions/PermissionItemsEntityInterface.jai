@@ -8,6 +8,7 @@ jsv_JcPermissionItemsEntityInterface: [1] JV;
 jsd_JcPermissionItemsEntityInterface :: () {
 }
 jci_JcPermissionItemsEntityInterface: bool;
+jcf_JcPermissionItemsEntityInterface: bool;
 jdc_JcPermissionItemsEntityInterface: *JDesc;
 jdesc_JcPermissionItemsEntityInterface :: () -> *JDesc {
     if jdc_JcPermissionItemsEntityInterface return jdc_JcPermissionItemsEntityInterface;
@@ -37,9 +38,22 @@ jdisp_JcPermissionItemsEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPermissionItemsEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcPermissionItemsEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcPermissionItemsEntityInterface {
+        jr_init_failed(jdesc_JcPermissionItemsEntityInterface());
+        return JNULL;
+    }
     if !jci_JcPermissionItemsEntityInterface {
         jci_JcPermissionItemsEntityInterface = true;
+        jcb_JcPermissionItemsEntityInterface();
+        if jxp {
+            jcf_JcPermissionItemsEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

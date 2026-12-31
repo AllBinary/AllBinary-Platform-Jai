@@ -17,6 +17,7 @@ jsv_JcGenericBodyValidation: [1] JV;
 jsd_JcGenericBodyValidation :: () {
 }
 jci_JcGenericBodyValidation: bool;
+jcf_JcGenericBodyValidation: bool;
 jdc_JcGenericBodyValidation: *JDesc;
 jdesc_JcGenericBodyValidation :: () -> *JDesc {
     if jdc_JcGenericBodyValidation return jdc_JcGenericBodyValidation;
@@ -65,12 +66,25 @@ jdisp_JcGenericBodyValidation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGenericBodyValidation_m_jclinit_0 :: () -> JV {
+jcb_JcGenericBodyValidation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcValidation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGenericBodyValidation_m_jclinit_0 :: () -> JV {
+    if jcf_JcGenericBodyValidation {
+        jr_init_failed(jdesc_JcGenericBodyValidation());
+        return JNULL;
+    }
     if !jci_JcGenericBodyValidation {
         jci_JcGenericBodyValidation = true;
-        jt1 = s_JcValidation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGenericBodyValidation();
+        if jxp {
+            jcf_JcGenericBodyValidation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

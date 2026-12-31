@@ -10,6 +10,7 @@ jsv_JcStraightMultiProjectileWeaponPart: [1] JV;
 jsd_JcStraightMultiProjectileWeaponPart :: () {
 }
 jci_JcStraightMultiProjectileWeaponPart: bool;
+jcf_JcStraightMultiProjectileWeaponPart: bool;
 jdc_JcStraightMultiProjectileWeaponPart: *JDesc;
 jdesc_JcStraightMultiProjectileWeaponPart :: () -> *JDesc {
     if jdc_JcStraightMultiProjectileWeaponPart return jdc_JcStraightMultiProjectileWeaponPart;
@@ -39,12 +40,25 @@ jdisp_JcStraightMultiProjectileWeaponPart :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcStraightMultiProjectileWeaponPart_m_jclinit_0 :: () -> JV {
+jcb_JcStraightMultiProjectileWeaponPart :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicWeaponPart_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcStraightMultiProjectileWeaponPart_m_jclinit_0 :: () -> JV {
+    if jcf_JcStraightMultiProjectileWeaponPart {
+        jr_init_failed(jdesc_JcStraightMultiProjectileWeaponPart());
+        return JNULL;
+    }
     if !jci_JcStraightMultiProjectileWeaponPart {
         jci_JcStraightMultiProjectileWeaponPart = true;
-        jt1 = s_JcBasicWeaponPart_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcStraightMultiProjectileWeaponPart();
+        if jxp {
+            jcf_JcStraightMultiProjectileWeaponPart = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

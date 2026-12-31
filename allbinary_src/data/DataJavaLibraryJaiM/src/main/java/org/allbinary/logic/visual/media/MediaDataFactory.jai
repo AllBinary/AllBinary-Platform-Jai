@@ -28,6 +28,7 @@ jsd_JcMediaDataFactory :: () {
     jsv_JcMediaDataFactory[0] = JNULL;
 }
 jci_JcMediaDataFactory: bool;
+jcf_JcMediaDataFactory: bool;
 jdc_JcMediaDataFactory: *JDesc;
 jdesc_JcMediaDataFactory :: () -> *JDesc {
     if jdc_JcMediaDataFactory return jdc_JcMediaDataFactory;
@@ -75,13 +76,26 @@ jdisp_JcMediaDataFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcMediaDataFactory_m_jclinit_0 :: () -> JV {
+jcb_JcMediaDataFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMediaDataFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcMediaDataFactory[X_JcMediaDataFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcMediaDataFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcMediaDataFactory {
+        jr_init_failed(jdesc_JcMediaDataFactory());
+        return JNULL;
+    }
     if !jci_JcMediaDataFactory {
         jci_JcMediaDataFactory = true;
-        jt1 = s_JcMediaDataFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcMediaDataFactory[X_JcMediaDataFactory_f_instance] = jt1;
+        jcb_JcMediaDataFactory();
+        if jxp {
+            jcf_JcMediaDataFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

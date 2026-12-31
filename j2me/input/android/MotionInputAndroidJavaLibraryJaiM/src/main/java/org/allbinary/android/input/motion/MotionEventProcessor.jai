@@ -7,6 +7,7 @@ jsv_JcMotionEventProcessor: [1] JV;
 jsd_JcMotionEventProcessor :: () {
 }
 jci_JcMotionEventProcessor: bool;
+jcf_JcMotionEventProcessor: bool;
 jdc_JcMotionEventProcessor: *JDesc;
 jdesc_JcMotionEventProcessor :: () -> *JDesc {
     if jdc_JcMotionEventProcessor return jdc_JcMotionEventProcessor;
@@ -36,9 +37,22 @@ jdisp_JcMotionEventProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMotionEventProcessor :: () -> JV {
+    return JNULL;
+}
 s_JcMotionEventProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcMotionEventProcessor {
+        jr_init_failed(jdesc_JcMotionEventProcessor());
+        return JNULL;
+    }
     if !jci_JcMotionEventProcessor {
         jci_JcMotionEventProcessor = true;
+        jcb_JcMotionEventProcessor();
+        if jxp {
+            jcf_JcMotionEventProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

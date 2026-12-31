@@ -8,6 +8,7 @@ jsv_JcReviewOrderStoreAdminUserFactory: [1] JV;
 jsd_JcReviewOrderStoreAdminUserFactory :: () {
 }
 jci_JcReviewOrderStoreAdminUserFactory: bool;
+jcf_JcReviewOrderStoreAdminUserFactory: bool;
 jdc_JcReviewOrderStoreAdminUserFactory: *JDesc;
 jdesc_JcReviewOrderStoreAdminUserFactory :: () -> *JDesc {
     if jdc_JcReviewOrderStoreAdminUserFactory return jdc_JcReviewOrderStoreAdminUserFactory;
@@ -40,9 +41,22 @@ jdisp_JcReviewOrderStoreAdminUserFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcReviewOrderStoreAdminUserFactory :: () -> JV {
+    return JNULL;
+}
 s_JcReviewOrderStoreAdminUserFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcReviewOrderStoreAdminUserFactory {
+        jr_init_failed(jdesc_JcReviewOrderStoreAdminUserFactory());
+        return JNULL;
+    }
     if !jci_JcReviewOrderStoreAdminUserFactory {
         jci_JcReviewOrderStoreAdminUserFactory = true;
+        jcb_JcReviewOrderStoreAdminUserFactory();
+        if jxp {
+            jcf_JcReviewOrderStoreAdminUserFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

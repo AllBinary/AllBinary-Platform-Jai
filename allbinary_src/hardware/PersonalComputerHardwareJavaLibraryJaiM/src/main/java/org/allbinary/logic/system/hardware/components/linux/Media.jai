@@ -9,6 +9,7 @@ jsv_JcMedia: [1] JV;
 jsd_JcMedia :: () {
 }
 jci_JcMedia: bool;
+jcf_JcMedia: bool;
 jdc_JcMedia: *JDesc;
 jdesc_JcMedia :: () -> *JDesc {
     if jdc_JcMedia return jdc_JcMedia;
@@ -40,9 +41,22 @@ jdisp_JcMedia :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMedia :: () -> JV {
+    return JNULL;
+}
 s_JcMedia_m_jclinit_0 :: () -> JV {
+    if jcf_JcMedia {
+        jr_init_failed(jdesc_JcMedia());
+        return JNULL;
+    }
     if !jci_JcMedia {
         jci_JcMedia = true;
+        jcb_JcMedia();
+        if jxp {
+            jcf_JcMedia = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

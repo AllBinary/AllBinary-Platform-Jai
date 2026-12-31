@@ -13,6 +13,7 @@ jsv_JcGameOptionsForm: [1] JV;
 jsd_JcGameOptionsForm :: () {
 }
 jci_JcGameOptionsForm: bool;
+jcf_JcGameOptionsForm: bool;
 jdc_JcGameOptionsForm: *JDesc;
 jdesc_JcGameOptionsForm :: () -> *JDesc {
     if jdc_JcGameOptionsForm return jdc_JcGameOptionsForm;
@@ -50,12 +51,25 @@ jdisp_JcGameOptionsForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameOptionsForm_m_jclinit_0 :: () -> JV {
+jcb_JcGameOptionsForm :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommandForm_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameOptionsForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameOptionsForm {
+        jr_init_failed(jdesc_JcGameOptionsForm());
+        return JNULL;
+    }
     if !jci_JcGameOptionsForm {
         jci_JcGameOptionsForm = true;
-        jt1 = s_JcCommandForm_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameOptionsForm();
+        if jxp {
+            jcf_JcGameOptionsForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

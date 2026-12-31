@@ -13,6 +13,7 @@ jsd_JcRendererStrings :: () {
     jsv_JcRendererStrings[0] = JNULL;
 }
 jci_JcRendererStrings: bool;
+jcf_JcRendererStrings: bool;
 jdc_JcRendererStrings: *JDesc;
 jdesc_JcRendererStrings :: () -> *JDesc {
     if jdc_JcRendererStrings return jdc_JcRendererStrings;
@@ -45,13 +46,26 @@ jdisp_JcRendererStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRendererStrings_m_jclinit_0 :: () -> JV {
+jcb_JcRendererStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcRendererStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRendererStrings[X_JcRendererStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcRendererStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcRendererStrings {
+        jr_init_failed(jdesc_JcRendererStrings());
+        return JNULL;
+    }
     if !jci_JcRendererStrings {
         jci_JcRendererStrings = true;
-        jt1 = s_JcRendererStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcRendererStrings[X_JcRendererStrings_f_instance] = jt1;
+        jcb_JcRendererStrings();
+        if jxp {
+            jcf_JcRendererStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

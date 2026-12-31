@@ -12,6 +12,7 @@ jsd_JcStreamUtil :: () {
     jsv_JcStreamUtil[0] = JNULL;
 }
 jci_JcStreamUtil: bool;
+jcf_JcStreamUtil: bool;
 jdc_JcStreamUtil: *JDesc;
 jdesc_JcStreamUtil :: () -> *JDesc {
     if jdc_JcStreamUtil return jdc_JcStreamUtil;
@@ -46,13 +47,26 @@ jdisp_JcStreamUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcStreamUtil_m_jclinit_0 :: () -> JV {
+jcb_JcStreamUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcStreamUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcStreamUtil[X_JcStreamUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcStreamUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcStreamUtil {
+        jr_init_failed(jdesc_JcStreamUtil());
+        return JNULL;
+    }
     if !jci_JcStreamUtil {
         jci_JcStreamUtil = true;
-        jt1 = s_JcStreamUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcStreamUtil[X_JcStreamUtil_f_instance] = jt1;
+        jcb_JcStreamUtil();
+        if jxp {
+            jcf_JcStreamUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

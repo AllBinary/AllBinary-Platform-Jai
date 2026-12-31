@@ -8,6 +8,7 @@ jsv_JcUpdateMyFontProcessor: [1] JV;
 jsd_JcUpdateMyFontProcessor :: () {
 }
 jci_JcUpdateMyFontProcessor: bool;
+jcf_JcUpdateMyFontProcessor: bool;
 jdc_JcUpdateMyFontProcessor: *JDesc;
 jdesc_JcUpdateMyFontProcessor :: () -> *JDesc {
     if jdc_JcUpdateMyFontProcessor return jdc_JcUpdateMyFontProcessor;
@@ -35,12 +36,25 @@ jdisp_JcUpdateMyFontProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpdateMyFontProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcUpdateMyFontProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcMyFontProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUpdateMyFontProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateMyFontProcessor {
+        jr_init_failed(jdesc_JcUpdateMyFontProcessor());
+        return JNULL;
+    }
     if !jci_JcUpdateMyFontProcessor {
         jci_JcUpdateMyFontProcessor = true;
-        jt1 = s_JcMyFontProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUpdateMyFontProcessor();
+        if jxp {
+            jcf_JcUpdateMyFontProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

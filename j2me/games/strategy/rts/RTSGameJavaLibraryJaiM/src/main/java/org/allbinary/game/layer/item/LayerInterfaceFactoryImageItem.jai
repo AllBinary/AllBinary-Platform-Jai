@@ -10,6 +10,7 @@ jsv_JcLayerInterfaceFactoryImageItem: [1] JV;
 jsd_JcLayerInterfaceFactoryImageItem :: () {
 }
 jci_JcLayerInterfaceFactoryImageItem: bool;
+jcf_JcLayerInterfaceFactoryImageItem: bool;
 jdc_JcLayerInterfaceFactoryImageItem: *JDesc;
 jdesc_JcLayerInterfaceFactoryImageItem :: () -> *JDesc {
     if jdc_JcLayerInterfaceFactoryImageItem return jdc_JcLayerInterfaceFactoryImageItem;
@@ -40,12 +41,25 @@ jdisp_JcLayerInterfaceFactoryImageItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLayerInterfaceFactoryImageItem_m_jclinit_0 :: () -> JV {
+jcb_JcLayerInterfaceFactoryImageItem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcABCustomImageItem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLayerInterfaceFactoryImageItem_m_jclinit_0 :: () -> JV {
+    if jcf_JcLayerInterfaceFactoryImageItem {
+        jr_init_failed(jdesc_JcLayerInterfaceFactoryImageItem());
+        return JNULL;
+    }
     if !jci_JcLayerInterfaceFactoryImageItem {
         jci_JcLayerInterfaceFactoryImageItem = true;
-        jt1 = s_JcABCustomImageItem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLayerInterfaceFactoryImageItem();
+        if jxp {
+            jcf_JcLayerInterfaceFactoryImageItem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

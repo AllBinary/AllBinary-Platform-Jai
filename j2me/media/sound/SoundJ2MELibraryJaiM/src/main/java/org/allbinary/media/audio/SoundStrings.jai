@@ -14,6 +14,7 @@ jsd_JcSoundStrings :: () {
     jsv_JcSoundStrings[0] = JNULL;
 }
 jci_JcSoundStrings: bool;
+jcf_JcSoundStrings: bool;
 jdc_JcSoundStrings: *JDesc;
 jdesc_JcSoundStrings :: () -> *JDesc {
     if jdc_JcSoundStrings return jdc_JcSoundStrings;
@@ -47,13 +48,26 @@ jdisp_JcSoundStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSoundStrings_m_jclinit_0 :: () -> JV {
+jcb_JcSoundStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSoundStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSoundStrings[X_JcSoundStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSoundStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcSoundStrings {
+        jr_init_failed(jdesc_JcSoundStrings());
+        return JNULL;
+    }
     if !jci_JcSoundStrings {
         jci_JcSoundStrings = true;
-        jt1 = s_JcSoundStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSoundStrings[X_JcSoundStrings_f_instance] = jt1;
+        jcb_JcSoundStrings();
+        if jxp {
+            jcf_JcSoundStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -28,6 +28,7 @@ jsv_JcTransactionResultInterface: [1] JV;
 jsd_JcTransactionResultInterface :: () {
 }
 jci_JcTransactionResultInterface: bool;
+jcf_JcTransactionResultInterface: bool;
 jdc_JcTransactionResultInterface: *JDesc;
 jdesc_JcTransactionResultInterface :: () -> *JDesc {
     if jdc_JcTransactionResultInterface return jdc_JcTransactionResultInterface;
@@ -96,9 +97,22 @@ jdisp_JcTransactionResultInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTransactionResultInterface :: () -> JV {
+    return JNULL;
+}
 s_JcTransactionResultInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcTransactionResultInterface {
+        jr_init_failed(jdesc_JcTransactionResultInterface());
+        return JNULL;
+    }
     if !jci_JcTransactionResultInterface {
         jci_JcTransactionResultInterface = true;
+        jcb_JcTransactionResultInterface();
+        if jxp {
+            jcf_JcTransactionResultInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

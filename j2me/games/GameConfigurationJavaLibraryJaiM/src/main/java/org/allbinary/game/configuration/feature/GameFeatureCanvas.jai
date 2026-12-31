@@ -7,6 +7,7 @@ jsv_JcGameFeatureCanvas: [1] JV;
 jsd_JcGameFeatureCanvas :: () {
 }
 jci_JcGameFeatureCanvas: bool;
+jcf_JcGameFeatureCanvas: bool;
 jdc_JcGameFeatureCanvas: *JDesc;
 jdesc_JcGameFeatureCanvas :: () -> *JDesc {
     if jdc_JcGameFeatureCanvas return jdc_JcGameFeatureCanvas;
@@ -36,12 +37,25 @@ jdisp_JcGameFeatureCanvas :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameFeatureCanvas_m_jclinit_0 :: () -> JV {
+jcb_JcGameFeatureCanvas :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCanvas_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameFeatureCanvas_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameFeatureCanvas {
+        jr_init_failed(jdesc_JcGameFeatureCanvas());
+        return JNULL;
+    }
     if !jci_JcGameFeatureCanvas {
         jci_JcGameFeatureCanvas = true;
-        jt1 = s_JcCanvas_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcGameFeatureCanvas();
+        if jxp {
+            jcf_JcGameFeatureCanvas = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

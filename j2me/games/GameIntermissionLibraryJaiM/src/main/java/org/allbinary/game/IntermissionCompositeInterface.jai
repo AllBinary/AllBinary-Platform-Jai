@@ -7,6 +7,7 @@ jsv_JcIntermissionCompositeInterface: [1] JV;
 jsd_JcIntermissionCompositeInterface :: () {
 }
 jci_JcIntermissionCompositeInterface: bool;
+jcf_JcIntermissionCompositeInterface: bool;
 jdc_JcIntermissionCompositeInterface: *JDesc;
 jdesc_JcIntermissionCompositeInterface :: () -> *JDesc {
     if jdc_JcIntermissionCompositeInterface return jdc_JcIntermissionCompositeInterface;
@@ -33,9 +34,22 @@ jdisp_JcIntermissionCompositeInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcIntermissionCompositeInterface :: () -> JV {
+    return JNULL;
+}
 s_JcIntermissionCompositeInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcIntermissionCompositeInterface {
+        jr_init_failed(jdesc_JcIntermissionCompositeInterface());
+        return JNULL;
+    }
     if !jci_JcIntermissionCompositeInterface {
         jci_JcIntermissionCompositeInterface = true;
+        jcb_JcIntermissionCompositeInterface();
+        if jxp {
+            jcf_JcIntermissionCompositeInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

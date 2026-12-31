@@ -10,6 +10,7 @@ jsv_JcPropertiesTag: [1] JV;
 jsd_JcPropertiesTag :: () {
 }
 jci_JcPropertiesTag: bool;
+jcf_JcPropertiesTag: bool;
 jdc_JcPropertiesTag: *JDesc;
 jdesc_JcPropertiesTag :: () -> *JDesc {
     if jdc_JcPropertiesTag return jdc_JcPropertiesTag;
@@ -43,12 +44,25 @@ jdisp_JcPropertiesTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPropertiesTag_m_jclinit_0 :: () -> JV {
+jcb_JcPropertiesTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCommandTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPropertiesTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcPropertiesTag {
+        jr_init_failed(jdesc_JcPropertiesTag());
+        return JNULL;
+    }
     if !jci_JcPropertiesTag {
         jci_JcPropertiesTag = true;
-        jt1 = s_JcCommandTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPropertiesTag();
+        if jxp {
+            jcf_JcPropertiesTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

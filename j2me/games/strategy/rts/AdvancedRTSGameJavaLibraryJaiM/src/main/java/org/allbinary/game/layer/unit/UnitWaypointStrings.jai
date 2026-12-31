@@ -26,6 +26,7 @@ jsd_JcUnitWaypointStrings :: () {
     jsv_JcUnitWaypointStrings[0] = JNULL;
 }
 jci_JcUnitWaypointStrings: bool;
+jcf_JcUnitWaypointStrings: bool;
 jdc_JcUnitWaypointStrings: *JDesc;
 jdesc_JcUnitWaypointStrings :: () -> *JDesc {
     if jdc_JcUnitWaypointStrings return jdc_JcUnitWaypointStrings;
@@ -71,13 +72,26 @@ jdisp_JcUnitWaypointStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUnitWaypointStrings_m_jclinit_0 :: () -> JV {
+jcb_JcUnitWaypointStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUnitWaypointStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUnitWaypointStrings[X_JcUnitWaypointStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcUnitWaypointStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcUnitWaypointStrings {
+        jr_init_failed(jdesc_JcUnitWaypointStrings());
+        return JNULL;
+    }
     if !jci_JcUnitWaypointStrings {
         jci_JcUnitWaypointStrings = true;
-        jt1 = s_JcUnitWaypointStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcUnitWaypointStrings[X_JcUnitWaypointStrings_f_instance] = jt1;
+        jcb_JcUnitWaypointStrings();
+        if jxp {
+            jcf_JcUnitWaypointStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

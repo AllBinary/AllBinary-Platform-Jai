@@ -26,6 +26,7 @@ jsv_JcScrollCurrentSelectionForm: [1] JV;
 jsd_JcScrollCurrentSelectionForm :: () {
 }
 jci_JcScrollCurrentSelectionForm: bool;
+jcf_JcScrollCurrentSelectionForm: bool;
 jdc_JcScrollCurrentSelectionForm: *JDesc;
 jdesc_JcScrollCurrentSelectionForm :: () -> *JDesc {
     if jdc_JcScrollCurrentSelectionForm return jdc_JcScrollCurrentSelectionForm;
@@ -83,12 +84,25 @@ jdisp_JcScrollCurrentSelectionForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScrollCurrentSelectionForm_m_jclinit_0 :: () -> JV {
+jcb_JcScrollCurrentSelectionForm :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScrollSelectionForm_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcScrollCurrentSelectionForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcScrollCurrentSelectionForm {
+        jr_init_failed(jdesc_JcScrollCurrentSelectionForm());
+        return JNULL;
+    }
     if !jci_JcScrollCurrentSelectionForm {
         jci_JcScrollCurrentSelectionForm = true;
-        jt1 = s_JcScrollSelectionForm_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcScrollCurrentSelectionForm();
+        if jxp {
+            jcf_JcScrollCurrentSelectionForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

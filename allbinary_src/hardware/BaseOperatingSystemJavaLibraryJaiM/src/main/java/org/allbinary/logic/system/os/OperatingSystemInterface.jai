@@ -15,6 +15,7 @@ jsv_JcOperatingSystemInterface: [1] JV;
 jsd_JcOperatingSystemInterface :: () {
 }
 jci_JcOperatingSystemInterface: bool;
+jcf_JcOperatingSystemInterface: bool;
 jdc_JcOperatingSystemInterface: *JDesc;
 jdesc_JcOperatingSystemInterface :: () -> *JDesc {
     if jdc_JcOperatingSystemInterface return jdc_JcOperatingSystemInterface;
@@ -57,9 +58,22 @@ jdisp_JcOperatingSystemInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOperatingSystemInterface :: () -> JV {
+    return JNULL;
+}
 s_JcOperatingSystemInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcOperatingSystemInterface {
+        jr_init_failed(jdesc_JcOperatingSystemInterface());
+        return JNULL;
+    }
     if !jci_JcOperatingSystemInterface {
         jci_JcOperatingSystemInterface = true;
+        jcb_JcOperatingSystemInterface();
+        if jxp {
+            jcf_JcOperatingSystemInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

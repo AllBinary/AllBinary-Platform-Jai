@@ -8,6 +8,7 @@ jsv_JcPageView: [1] JV;
 jsd_JcPageView :: () {
 }
 jci_JcPageView: bool;
+jcf_JcPageView: bool;
 jdc_JcPageView: *JDesc;
 jdesc_JcPageView :: () -> *JDesc {
     if jdc_JcPageView return jdc_JcPageView;
@@ -35,12 +36,25 @@ jdisp_JcPageView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPageView_m_jclinit_0 :: () -> JV {
+jcb_JcPageView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPageView_m_jclinit_0 :: () -> JV {
+    if jcf_JcPageView {
+        jr_init_failed(jdesc_JcPageView());
+        return JNULL;
+    }
     if !jci_JcPageView {
         jci_JcPageView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPageView();
+        if jxp {
+            jcf_JcPageView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -20,6 +20,7 @@ jsv_JcInputMapping: [1] JV;
 jsd_JcInputMapping :: () {
 }
 jci_JcInputMapping: bool;
+jcf_JcInputMapping: bool;
 jdc_JcInputMapping: *JDesc;
 jdesc_JcInputMapping :: () -> *JDesc {
     if jdc_JcInputMapping return jdc_JcInputMapping;
@@ -71,9 +72,22 @@ jdisp_JcInputMapping :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInputMapping :: () -> JV {
+    return JNULL;
+}
 s_JcInputMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputMapping {
+        jr_init_failed(jdesc_JcInputMapping());
+        return JNULL;
+    }
     if !jci_JcInputMapping {
         jci_JcInputMapping = true;
+        jcb_JcInputMapping();
+        if jxp {
+            jcf_JcInputMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

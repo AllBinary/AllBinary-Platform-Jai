@@ -22,6 +22,7 @@ jsd_JcPathUtil :: () {
     jsv_JcPathUtil[0] = JNULL;
 }
 jci_JcPathUtil: bool;
+jcf_JcPathUtil: bool;
 jdc_JcPathUtil: *JDesc;
 jdesc_JcPathUtil :: () -> *JDesc {
     if jdc_JcPathUtil return jdc_JcPathUtil;
@@ -75,13 +76,26 @@ jdisp_JcPathUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPathUtil_m_jclinit_0 :: () -> JV {
+jcb_JcPathUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPathUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPathUtil[X_JcPathUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPathUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPathUtil {
+        jr_init_failed(jdesc_JcPathUtil());
+        return JNULL;
+    }
     if !jci_JcPathUtil {
         jci_JcPathUtil = true;
-        jt1 = s_JcPathUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPathUtil[X_JcPathUtil_f_instance] = jt1;
+        jcb_JcPathUtil();
+        if jxp {
+            jcf_JcPathUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -20,6 +20,7 @@ jsd_JcFeatures :: () {
     jsv_JcFeatures[0] = JNULL;
 }
 jci_JcFeatures: bool;
+jcf_JcFeatures: bool;
 jdc_JcFeatures: *JDesc;
 jdesc_JcFeatures :: () -> *JDesc {
     if jdc_JcFeatures return jdc_JcFeatures;
@@ -67,15 +68,28 @@ jdisp_JcFeatures :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFeatures_m_jclinit_0 :: () -> JV {
+jcb_JcFeatures :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcFeatures[X_JcFeatures_f_SINGLETON] = jt2;
+    return JNULL;
+}
+s_JcFeatures_m_jclinit_0 :: () -> JV {
+    if jcf_JcFeatures {
+        jr_init_failed(jdesc_JcFeatures());
+        return JNULL;
+    }
     if !jci_JcFeatures {
         jci_JcFeatures = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcFeatures[X_JcFeatures_f_SINGLETON] = jt2;
+        jcb_JcFeatures();
+        if jxp {
+            jcf_JcFeatures = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsd_JcFullScreenPaintableFactory :: () {
     jsv_JcFullScreenPaintableFactory[0] = JNULL;
 }
 jci_JcFullScreenPaintableFactory: bool;
+jcf_JcFullScreenPaintableFactory: bool;
 jdc_JcFullScreenPaintableFactory: *JDesc;
 jdesc_JcFullScreenPaintableFactory :: () -> *JDesc {
     if jdc_JcFullScreenPaintableFactory return jdc_JcFullScreenPaintableFactory;
@@ -37,13 +38,26 @@ jdisp_JcFullScreenPaintableFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFullScreenPaintableFactory_m_jclinit_0 :: () -> JV {
+jcb_JcFullScreenPaintableFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFullScreenPaintableFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFullScreenPaintableFactory[X_JcFullScreenPaintableFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFullScreenPaintableFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcFullScreenPaintableFactory {
+        jr_init_failed(jdesc_JcFullScreenPaintableFactory());
+        return JNULL;
+    }
     if !jci_JcFullScreenPaintableFactory {
         jci_JcFullScreenPaintableFactory = true;
-        jt1 = s_JcFullScreenPaintableFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFullScreenPaintableFactory[X_JcFullScreenPaintableFactory_f_instance] = jt1;
+        jcb_JcFullScreenPaintableFactory();
+        if jxp {
+            jcf_JcFullScreenPaintableFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

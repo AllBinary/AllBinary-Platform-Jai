@@ -6,6 +6,7 @@ jsv_JcGameKeyEventSourceInterface: [1] JV;
 jsd_JcGameKeyEventSourceInterface :: () {
 }
 jci_JcGameKeyEventSourceInterface: bool;
+jcf_JcGameKeyEventSourceInterface: bool;
 jdc_JcGameKeyEventSourceInterface: *JDesc;
 jdesc_JcGameKeyEventSourceInterface :: () -> *JDesc {
     if jdc_JcGameKeyEventSourceInterface return jdc_JcGameKeyEventSourceInterface;
@@ -30,9 +31,22 @@ jdisp_JcGameKeyEventSourceInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameKeyEventSourceInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGameKeyEventSourceInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameKeyEventSourceInterface {
+        jr_init_failed(jdesc_JcGameKeyEventSourceInterface());
+        return JNULL;
+    }
     if !jci_JcGameKeyEventSourceInterface {
         jci_JcGameKeyEventSourceInterface = true;
+        jcb_JcGameKeyEventSourceInterface();
+        if jxp {
+            jcf_JcGameKeyEventSourceInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

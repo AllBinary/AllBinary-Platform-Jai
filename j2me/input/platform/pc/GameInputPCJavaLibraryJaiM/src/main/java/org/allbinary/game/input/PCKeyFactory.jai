@@ -97,6 +97,7 @@ jsd_JcPCKeyFactory :: () {
     jsv_JcPCKeyFactory[0] = JNULL;
 }
 jci_JcPCKeyFactory: bool;
+jcf_JcPCKeyFactory: bool;
 jdc_JcPCKeyFactory: *JDesc;
 jdesc_JcPCKeyFactory :: () -> *JDesc {
     if jdc_JcPCKeyFactory return jdc_JcPCKeyFactory;
@@ -221,13 +222,26 @@ jdisp_JcPCKeyFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPCKeyFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPCKeyFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPCKeyFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPCKeyFactory[X_JcPCKeyFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcPCKeyFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPCKeyFactory {
+        jr_init_failed(jdesc_JcPCKeyFactory());
+        return JNULL;
+    }
     if !jci_JcPCKeyFactory {
         jci_JcPCKeyFactory = true;
-        jt1 = s_JcPCKeyFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPCKeyFactory[X_JcPCKeyFactory_f_SINGLETON] = jt1;
+        jcb_JcPCKeyFactory();
+        if jxp {
+            jcf_JcPCKeyFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -258,9 +272,13 @@ i_JcPCKeyFactory_m_jinit__JcPCKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__UNKNOWN, jt3);
     if jxp return JNULL;
-    jt1 = s_JcPCGameKey_m_jnew_2(jI(5), jr_s("Enter"));
+    jt1 = jr_getf(jthis, Q_f__keyEventWrapper);
     if jxp return JNULL;
-    jr_setf(jthis, Q_f__ENTER, jt1);
+    jt2 = jr_getf(jt1, Q_f__VK__ENTER);
+    if jxp return JNULL;
+    jt3 = s_JcPCGameKey_m_jnew_2(jt2, jr_s("Enter"));
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__ENTER, jt3);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__keyEventWrapper);
     if jxp return JNULL;

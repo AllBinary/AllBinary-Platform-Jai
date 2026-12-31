@@ -8,6 +8,7 @@ jsv_JcDirectoryFileVisitor: [1] JV;
 jsd_JcDirectoryFileVisitor :: () {
 }
 jci_JcDirectoryFileVisitor: bool;
+jcf_JcDirectoryFileVisitor: bool;
 jdc_JcDirectoryFileVisitor: *JDesc;
 jdesc_JcDirectoryFileVisitor :: () -> *JDesc {
     if jdc_JcDirectoryFileVisitor return jdc_JcDirectoryFileVisitor;
@@ -41,9 +42,22 @@ jdisp_JcDirectoryFileVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDirectoryFileVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcDirectoryFileVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcDirectoryFileVisitor {
+        jr_init_failed(jdesc_JcDirectoryFileVisitor());
+        return JNULL;
+    }
     if !jci_JcDirectoryFileVisitor {
         jci_JcDirectoryFileVisitor = true;
+        jcb_JcDirectoryFileVisitor();
+        if jxp {
+            jcf_JcDirectoryFileVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

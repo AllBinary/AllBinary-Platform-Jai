@@ -29,6 +29,7 @@ jsd_JcInputMappingHelpPaintable :: () {
     jsv_JcInputMappingHelpPaintable[2] = JNULL;
 }
 jci_JcInputMappingHelpPaintable: bool;
+jcf_JcInputMappingHelpPaintable: bool;
 jdc_JcInputMappingHelpPaintable: *JDesc;
 jdesc_JcInputMappingHelpPaintable :: () -> *JDesc {
     if jdc_JcInputMappingHelpPaintable return jdc_JcInputMappingHelpPaintable;
@@ -74,15 +75,28 @@ jdisp_JcInputMappingHelpPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputMappingHelpPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcInputMappingHelpPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHelpPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    jsv_JcInputMappingHelpPaintable[X_JcInputMappingHelpPaintable_f_AND] = jr_s(" and ");
+    jsv_JcInputMappingHelpPaintable[X_JcInputMappingHelpPaintable_f_SEP] = jr_s(", ");
+    jsv_JcInputMappingHelpPaintable[X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND] = jr_s(", and ");
+    return JNULL;
+}
+s_JcInputMappingHelpPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputMappingHelpPaintable {
+        jr_init_failed(jdesc_JcInputMappingHelpPaintable());
+        return JNULL;
+    }
     if !jci_JcInputMappingHelpPaintable {
         jci_JcInputMappingHelpPaintable = true;
-        jt1 = s_JcHelpPaintable_m_jclinit_0();
-        if jxp return JNULL;
-        jsv_JcInputMappingHelpPaintable[X_JcInputMappingHelpPaintable_f_AND] = jr_s(" and ");
-        jsv_JcInputMappingHelpPaintable[X_JcInputMappingHelpPaintable_f_SEP] = jr_s(", ");
-        jsv_JcInputMappingHelpPaintable[X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND] = jr_s(", and ");
+        jcb_JcInputMappingHelpPaintable();
+        if jxp {
+            jcf_JcInputMappingHelpPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

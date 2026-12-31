@@ -15,6 +15,7 @@ jsd_JcAuthorizationTypeFactory :: () {
     jsv_JcAuthorizationTypeFactory[0] = JNULL;
 }
 jci_JcAuthorizationTypeFactory: bool;
+jcf_JcAuthorizationTypeFactory: bool;
 jdc_JcAuthorizationTypeFactory: *JDesc;
 jdesc_JcAuthorizationTypeFactory :: () -> *JDesc {
     if jdc_JcAuthorizationTypeFactory return jdc_JcAuthorizationTypeFactory;
@@ -49,13 +50,26 @@ jdisp_JcAuthorizationTypeFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAuthorizationTypeFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAuthorizationTypeFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAuthorizationTypeFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAuthorizationTypeFactory[X_JcAuthorizationTypeFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAuthorizationTypeFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAuthorizationTypeFactory {
+        jr_init_failed(jdesc_JcAuthorizationTypeFactory());
+        return JNULL;
+    }
     if !jci_JcAuthorizationTypeFactory {
         jci_JcAuthorizationTypeFactory = true;
-        jt1 = s_JcAuthorizationTypeFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAuthorizationTypeFactory[X_JcAuthorizationTypeFactory_f_instance] = jt1;
+        jcb_JcAuthorizationTypeFactory();
+        if jxp {
+            jcf_JcAuthorizationTypeFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsv_JcMultipleScrollSelectionFormVerticalPaintable: [1] JV;
 jsd_JcMultipleScrollSelectionFormVerticalPaintable :: () {
 }
 jci_JcMultipleScrollSelectionFormVerticalPaintable: bool;
+jcf_JcMultipleScrollSelectionFormVerticalPaintable: bool;
 jdc_JcMultipleScrollSelectionFormVerticalPaintable: *JDesc;
 jdesc_JcMultipleScrollSelectionFormVerticalPaintable :: () -> *JDesc {
     if jdc_JcMultipleScrollSelectionFormVerticalPaintable return jdc_JcMultipleScrollSelectionFormVerticalPaintable;
@@ -35,12 +36,25 @@ jdisp_JcMultipleScrollSelectionFormVerticalPaintable :: (s: s32, jthis: JV, a: [
     }
     return jr_no_method(jthis, s);
 }
-s_JcMultipleScrollSelectionFormVerticalPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcMultipleScrollSelectionFormVerticalPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcItemIndexPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultipleScrollSelectionFormVerticalPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipleScrollSelectionFormVerticalPaintable {
+        jr_init_failed(jdesc_JcMultipleScrollSelectionFormVerticalPaintable());
+        return JNULL;
+    }
     if !jci_JcMultipleScrollSelectionFormVerticalPaintable {
         jci_JcMultipleScrollSelectionFormVerticalPaintable = true;
-        jt1 = s_JcItemIndexPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcMultipleScrollSelectionFormVerticalPaintable();
+        if jxp {
+            jcf_JcMultipleScrollSelectionFormVerticalPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

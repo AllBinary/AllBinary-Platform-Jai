@@ -17,6 +17,7 @@ jsv_JcBaseChangedGameFeatureListener: [1] JV;
 jsd_JcBaseChangedGameFeatureListener :: () {
 }
 jci_JcBaseChangedGameFeatureListener: bool;
+jcf_JcBaseChangedGameFeatureListener: bool;
 jdc_JcBaseChangedGameFeatureListener: *JDesc;
 jdesc_JcBaseChangedGameFeatureListener :: () -> *JDesc {
     if jdc_JcBaseChangedGameFeatureListener return jdc_JcBaseChangedGameFeatureListener;
@@ -63,9 +64,22 @@ jdisp_JcBaseChangedGameFeatureListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcBaseChangedGameFeatureListener :: () -> JV {
+    return JNULL;
+}
 s_JcBaseChangedGameFeatureListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcBaseChangedGameFeatureListener {
+        jr_init_failed(jdesc_JcBaseChangedGameFeatureListener());
+        return JNULL;
+    }
     if !jci_JcBaseChangedGameFeatureListener {
         jci_JcBaseChangedGameFeatureListener = true;
+        jcb_JcBaseChangedGameFeatureListener();
+        if jxp {
+            jcf_JcBaseChangedGameFeatureListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

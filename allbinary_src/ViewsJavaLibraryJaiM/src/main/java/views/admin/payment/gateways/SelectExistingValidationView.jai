@@ -14,6 +14,7 @@ jsv_JcSelectExistingValidationView: [1] JV;
 jsd_JcSelectExistingValidationView :: () {
 }
 jci_JcSelectExistingValidationView: bool;
+jcf_JcSelectExistingValidationView: bool;
 jdc_JcSelectExistingValidationView: *JDesc;
 jdesc_JcSelectExistingValidationView :: () -> *JDesc {
     if jdc_JcSelectExistingValidationView return jdc_JcSelectExistingValidationView;
@@ -55,12 +56,25 @@ jdisp_JcSelectExistingValidationView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSelectExistingValidationView_m_jclinit_0 :: () -> JV {
+jcb_JcSelectExistingValidationView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSelectExistingValidationView_m_jclinit_0 :: () -> JV {
+    if jcf_JcSelectExistingValidationView {
+        jr_init_failed(jdesc_JcSelectExistingValidationView());
+        return JNULL;
+    }
     if !jci_JcSelectExistingValidationView {
         jci_JcSelectExistingValidationView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSelectExistingValidationView();
+        if jxp {
+            jcf_JcSelectExistingValidationView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

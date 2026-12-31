@@ -9,6 +9,7 @@
 //@sel Z_jm__put____1_4
 //@sel Z_jm__put____2_3
 //@sel Z_jm__put____2_4
+//@fld Q_f__lockObject
 //@fld Q_f__logFormatUtil
 //@fld Q_f__commonStrings
 jsv_JcGuiLog: [1] JV;
@@ -17,12 +18,14 @@ jsd_JcGuiLog :: () {
     jsv_JcGuiLog[0] = JNULL;
 }
 jci_JcGuiLog: bool;
+jcf_JcGuiLog: bool;
 jdc_JcGuiLog: *JDesc;
 jdesc_JcGuiLog :: () -> *JDesc {
     if jdc_JcGuiLog return jdc_JcGuiLog;
     d := jr_desc_new("JcGuiLog", "org.allbinary.logic.communication.log", "class", jhas_JcGuiLog, jdisp_JcGuiLog, jnewi_JcGuiLog);
     jdc_JcGuiLog = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logFormatUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_link(d);
@@ -60,13 +63,26 @@ jdisp_JcGuiLog :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGuiLog_m_jclinit_0 :: () -> JV {
+jcb_JcGuiLog :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGuiLog_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGuiLog[X_JcGuiLog_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGuiLog_m_jclinit_0 :: () -> JV {
+    if jcf_JcGuiLog {
+        jr_init_failed(jdesc_JcGuiLog());
+        return JNULL;
+    }
     if !jci_JcGuiLog {
         jci_JcGuiLog = true;
-        jt1 = s_JcGuiLog_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGuiLog[X_JcGuiLog_f_instance] = jt1;
+        jcb_JcGuiLog();
+        if jxp {
+            jcf_JcGuiLog = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -92,6 +108,10 @@ i_JcGuiLog_m_jinit__JcGuiLog_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jt1 = s_JcLogFormatUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logFormatUtil, jt1);
@@ -110,6 +130,8 @@ i_JcGuiLog_m_jm__showDialog_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__y: JV;
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcJDialog_m_jnew_0();
     if jxp return JNULL;
     v_l__error = jt1;
@@ -179,6 +201,8 @@ i_JcGuiLog_m_jm__put____1_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
     v_l__anyType: JV = a2;
     v_l__functionName: JV = a3;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__put_4, JV.[v_l__specialMessage, v_l__anyType, v_l__functionName, JNULL]);
     if jxp return JNULL;
     return jt1;
@@ -202,6 +226,8 @@ i_JcGuiLog_m_jm__put____1_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV
     v_l__e: JV;
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__logFormatUtil);
         if jxp break jty1;
@@ -244,6 +270,8 @@ i_JcGuiLog_m_jm__put____2_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
     v_l__className: JV = a2;
     v_l__functionName: JV = a3;
     jt1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__put_4, JV.[v_l__specialMessage, v_l__className, v_l__functionName, JNULL]);
     if jxp return JNULL;
     return jt1;
@@ -257,6 +285,8 @@ i_JcGuiLog_m_jm__put____2_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV
     v_l__e: JV;
     jt1, jt2, jt3: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__logFormatUtil);
         if jxp break jty1;

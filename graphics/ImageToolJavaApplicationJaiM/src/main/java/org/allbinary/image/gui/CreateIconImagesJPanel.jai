@@ -15,6 +15,7 @@ jsv_JcCreateIconImagesJPanel: [1] JV;
 jsd_JcCreateIconImagesJPanel :: () {
 }
 jci_JcCreateIconImagesJPanel: bool;
+jcf_JcCreateIconImagesJPanel: bool;
 jdc_JcCreateIconImagesJPanel: *JDesc;
 jdesc_JcCreateIconImagesJPanel :: () -> *JDesc {
     if jdc_JcCreateIconImagesJPanel return jdc_JcCreateIconImagesJPanel;
@@ -54,12 +55,25 @@ jdisp_JcCreateIconImagesJPanel :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCreateIconImagesJPanel_m_jclinit_0 :: () -> JV {
+jcb_JcCreateIconImagesJPanel :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCreateIconImagesJPanel_m_jclinit_0 :: () -> JV {
+    if jcf_JcCreateIconImagesJPanel {
+        jr_init_failed(jdesc_JcCreateIconImagesJPanel());
+        return JNULL;
+    }
     if !jci_JcCreateIconImagesJPanel {
         jci_JcCreateIconImagesJPanel = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCreateIconImagesJPanel();
+        if jxp {
+            jcf_JcCreateIconImagesJPanel = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

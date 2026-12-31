@@ -13,6 +13,7 @@ jsv_JcStupidTimer: [1] JV;
 jsd_JcStupidTimer :: () {
 }
 jci_JcStupidTimer: bool;
+jcf_JcStupidTimer: bool;
 jdc_JcStupidTimer: *JDesc;
 jdesc_JcStupidTimer :: () -> *JDesc {
     if jdc_JcStupidTimer return jdc_JcStupidTimer;
@@ -50,9 +51,22 @@ jdisp_JcStupidTimer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStupidTimer :: () -> JV {
+    return JNULL;
+}
 s_JcStupidTimer_m_jclinit_0 :: () -> JV {
+    if jcf_JcStupidTimer {
+        jr_init_failed(jdesc_JcStupidTimer());
+        return JNULL;
+    }
     if !jci_JcStupidTimer {
         jci_JcStupidTimer = true;
+        jcb_JcStupidTimer();
+        if jxp {
+            jcf_JcStupidTimer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

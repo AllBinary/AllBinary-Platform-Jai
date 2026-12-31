@@ -17,6 +17,7 @@ jsd_JcImageCache :: () {
     jsv_JcImageCache[0] = JNULL;
 }
 jci_JcImageCache: bool;
+jcf_JcImageCache: bool;
 jdc_JcImageCache: *JDesc;
 jdesc_JcImageCache :: () -> *JDesc {
     if jdc_JcImageCache return jdc_JcImageCache;
@@ -58,15 +59,28 @@ jdisp_JcImageCache :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcImageCache_m_jclinit_0 :: () -> JV {
+jcb_JcImageCache :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageCacheBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcImageCache_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcImageCache[X_JcImageCache_f_NULL__IMAGE__CACHE] = jt1;
+    return JNULL;
+}
+s_JcImageCache_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageCache {
+        jr_init_failed(jdesc_JcImageCache());
+        return JNULL;
+    }
     if !jci_JcImageCache {
         jci_JcImageCache = true;
-        jt1 = s_JcImageCacheBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcImageCache_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcImageCache[X_JcImageCache_f_NULL__IMAGE__CACHE] = jt1;
+        jcb_JcImageCache();
+        if jxp {
+            jcf_JcImageCache = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -12,6 +12,7 @@ jsd_JcWorkFlowData :: () {
     jsv_JcWorkFlowData[0] = JNULL;
 }
 jci_JcWorkFlowData: bool;
+jcf_JcWorkFlowData: bool;
 jdc_JcWorkFlowData: *JDesc;
 jdesc_JcWorkFlowData :: () -> *JDesc {
     if jdc_JcWorkFlowData return jdc_JcWorkFlowData;
@@ -43,13 +44,26 @@ jdisp_JcWorkFlowData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkFlowData_m_jclinit_0 :: () -> JV {
+jcb_JcWorkFlowData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcWorkFlowData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcWorkFlowData[X_JcWorkFlowData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcWorkFlowData_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowData {
+        jr_init_failed(jdesc_JcWorkFlowData());
+        return JNULL;
+    }
     if !jci_JcWorkFlowData {
         jci_JcWorkFlowData = true;
-        jt1 = s_JcWorkFlowData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcWorkFlowData[X_JcWorkFlowData_f_instance] = jt1;
+        jcb_JcWorkFlowData();
+        if jxp {
+            jcf_JcWorkFlowData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

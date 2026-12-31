@@ -5,12 +5,14 @@
 //@sel Z_jm__add_1
 //@sel Z_jm__toString_0
 //@fld Q_f__stringBuffer
+//@fld Q_f__lockObject
 jsv_JcGameStatisticsFactory: [1] JV;
 X_JcGameStatisticsFactory_f_instance :: 0;
 jsd_JcGameStatisticsFactory :: () {
     jsv_JcGameStatisticsFactory[0] = JNULL;
 }
 jci_JcGameStatisticsFactory: bool;
+jcf_JcGameStatisticsFactory: bool;
 jdc_JcGameStatisticsFactory: *JDesc;
 jdesc_JcGameStatisticsFactory :: () -> *JDesc {
     if jdc_JcGameStatisticsFactory return jdc_JcGameStatisticsFactory;
@@ -18,6 +20,7 @@ jdesc_JcGameStatisticsFactory :: () -> *JDesc {
     jdc_JcGameStatisticsFactory = d;
     jr_set_super(d, jdesc_JcBaseGameStatistics());
     jr_add_slot(d, Q_f__stringBuffer, JNULL);
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_link(d);
     return d;
 }
@@ -43,15 +46,28 @@ jdisp_JcGameStatisticsFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameStatisticsFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameStatisticsFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseGameStatistics_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcGameStatisticsFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameStatisticsFactory[X_JcGameStatisticsFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameStatisticsFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameStatisticsFactory {
+        jr_init_failed(jdesc_JcGameStatisticsFactory());
+        return JNULL;
+    }
     if !jci_JcGameStatisticsFactory {
         jci_JcGameStatisticsFactory = true;
-        jt1 = s_JcBaseGameStatistics_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcGameStatisticsFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameStatisticsFactory[X_JcGameStatisticsFactory_f_instance] = jt1;
+        jcb_JcGameStatisticsFactory();
+        if jxp {
+            jcf_JcGameStatisticsFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -74,6 +90,10 @@ i_JcGameStatisticsFactory_m_jinit__JcGameStatisticsFactory_0 :: (jthis: JV) -> J
     if jxp return JNULL;
     jr_setf(jthis, Q_f__stringBuffer, jt1);
     if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     return JNULL;
 }
 s_JcGameStatisticsFactory_m_jm__getInstance_0 :: () -> JV {
@@ -87,6 +107,8 @@ i_JcGameStatisticsFactory_m_jm__add_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__string: JV = a1;
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__stringBuffer);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__length_0, JV.[]);
@@ -115,6 +137,8 @@ i_JcGameStatisticsFactory_m_jm__add_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcGameStatisticsFactory_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     jt2 = jr_supsend(jthis, jdesc_JcBaseGameStatistics(), Z_jm__toString_0, JV.[]);

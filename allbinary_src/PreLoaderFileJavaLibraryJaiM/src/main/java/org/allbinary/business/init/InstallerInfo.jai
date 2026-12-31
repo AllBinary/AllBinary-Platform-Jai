@@ -10,29 +10,34 @@
 //@sel Z_jm__getUserName_0
 //@sel Z_jm__getPassword_0
 //@sel Z_jm__isValid_2
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
-jsv_JcInstallerInfo: [6] JV;
-X_JcInstallerInfo_f_instance :: 0;
-X_JcInstallerInfo_f_INITFILENAME :: 1;
-X_JcInstallerInfo_f_PACKAGE :: 2;
-X_JcInstallerInfo_f_userName :: 3;
-X_JcInstallerInfo_f_password :: 4;
-X_JcInstallerInfo_f_hasRead :: 5;
+jsv_JcInstallerInfo: [7] JV;
+X_JcInstallerInfo_f_CLASS__LOCK__OBJECT :: 0;
+X_JcInstallerInfo_f_instance :: 1;
+X_JcInstallerInfo_f_INITFILENAME :: 2;
+X_JcInstallerInfo_f_PACKAGE :: 3;
+X_JcInstallerInfo_f_userName :: 4;
+X_JcInstallerInfo_f_password :: 5;
+X_JcInstallerInfo_f_hasRead :: 6;
 jsd_JcInstallerInfo :: () {
     jsv_JcInstallerInfo[0] = JNULL;
     jsv_JcInstallerInfo[1] = JNULL;
     jsv_JcInstallerInfo[2] = JNULL;
     jsv_JcInstallerInfo[3] = JNULL;
     jsv_JcInstallerInfo[4] = JNULL;
-    jsv_JcInstallerInfo[5] = jB(false);
+    jsv_JcInstallerInfo[5] = JNULL;
+    jsv_JcInstallerInfo[6] = jB(false);
 }
 jci_JcInstallerInfo: bool;
+jcf_JcInstallerInfo: bool;
 jdc_JcInstallerInfo: *JDesc;
 jdesc_JcInstallerInfo :: () -> *JDesc {
     if jdc_JcInstallerInfo return jdc_JcInstallerInfo;
     d := jr_desc_new("JcInstallerInfo", "org.allbinary.business.init", "class", jhas_JcInstallerInfo, jdisp_JcInstallerInfo, jnewi_JcInstallerInfo);
     jdc_JcInstallerInfo = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_link(d);
     return d;
@@ -71,30 +76,46 @@ jdisp_JcInstallerInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInstallerInfo_m_jclinit_0 :: () -> JV {
+jcb_JcInstallerInfo :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInstallerInfo[X_JcInstallerInfo_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcInstallerInfo_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInstallerInfo[X_JcInstallerInfo_f_instance] = jt1;
+    jsv_JcInstallerInfo[X_JcInstallerInfo_f_INITFILENAME] = jr_s("installerdata.dat");
+    jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__INIT__PATH);
+    if jxp return JNULL;
+    jsv_JcInstallerInfo[X_JcInstallerInfo_f_PACKAGE] = jt2;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jsv_JcInstallerInfo[X_JcInstallerInfo_f_userName] = jt2;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jsv_JcInstallerInfo[X_JcInstallerInfo_f_password] = jt2;
+    jsv_JcInstallerInfo[X_JcInstallerInfo_f_hasRead] = jB(false);
+    return JNULL;
+}
+s_JcInstallerInfo_m_jclinit_0 :: () -> JV {
+    if jcf_JcInstallerInfo {
+        jr_init_failed(jdesc_JcInstallerInfo());
+        return JNULL;
+    }
     if !jci_JcInstallerInfo {
         jci_JcInstallerInfo = true;
-        jt1 = s_JcInstallerInfo_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInstallerInfo[X_JcInstallerInfo_f_instance] = jt1;
-        jsv_JcInstallerInfo[X_JcInstallerInfo_f_INITFILENAME] = jr_s("installerdata.dat");
-        jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__INIT__PATH);
-        if jxp return JNULL;
-        jsv_JcInstallerInfo[X_JcInstallerInfo_f_PACKAGE] = jt2;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jsv_JcInstallerInfo[X_JcInstallerInfo_f_userName] = jt2;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jsv_JcInstallerInfo[X_JcInstallerInfo_f_password] = jt2;
-        jsv_JcInstallerInfo[X_JcInstallerInfo_f_hasRead] = jB(false);
+        jcb_JcInstallerInfo();
+        if jxp {
+            jcf_JcInstallerInfo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -113,6 +134,10 @@ i_JcInstallerInfo_m_jinit__JcInstallerInfo_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
+    if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
@@ -128,6 +153,8 @@ i_JcInstallerInfo_m_jm__write_0 :: (jthis: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcURLGLOBALS_m_jm__getMainPath_0();
     if jxp return JNULL;
     jt2 = jr_str(jt1);
@@ -219,6 +246,8 @@ i_JcInstallerInfo_m_jm__read_0 :: (jthis: JV) -> JV {
     v_l__e: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
     jex1: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcURLGLOBALS_m_jm__getMainPath_0();
     if jxp return JNULL;
     jt2 = jr_str(jt1);
@@ -326,8 +355,10 @@ i_JcInstallerInfo_m_jm__read_0 :: (jthis: JV) -> JV {
 }
 s_JcInstallerInfo_m_jm__setHasRead_1 :: (a1: JV) -> JV {
     v_l__value: JV = a1;
+    jt1: JV;
     s_JcInstallerInfo_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcInstallerInfo[X_JcInstallerInfo_f_CLASS__LOCK__OBJECT];
     jsv_JcInstallerInfo[X_JcInstallerInfo_f_hasRead] = v_l__value;
     return JNULL;
 }
@@ -344,6 +375,8 @@ i_JcInstallerInfo_m_jm__setPassword_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcInstallerInfo_m_jm__updateIfNeeded_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jsv_JcInstallerInfo[X_JcInstallerInfo_f_hasRead];
     if !(jr_tb(jt1)) {
         jsv_JcInstallerInfo[X_JcInstallerInfo_f_hasRead] = jB(true);

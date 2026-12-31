@@ -9,6 +9,7 @@ jsv_JcVideo: [1] JV;
 jsd_JcVideo :: () {
 }
 jci_JcVideo: bool;
+jcf_JcVideo: bool;
 jdc_JcVideo: *JDesc;
 jdesc_JcVideo :: () -> *JDesc {
     if jdc_JcVideo return jdc_JcVideo;
@@ -40,9 +41,22 @@ jdisp_JcVideo :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVideo :: () -> JV {
+    return JNULL;
+}
 s_JcVideo_m_jclinit_0 :: () -> JV {
+    if jcf_JcVideo {
+        jr_init_failed(jdesc_JcVideo());
+        return JNULL;
+    }
     if !jci_JcVideo {
         jci_JcVideo = true;
+        jcb_JcVideo();
+        if jxp {
+            jcf_JcVideo = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

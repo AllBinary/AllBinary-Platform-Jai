@@ -6,6 +6,7 @@ jsv_JcXmlOptionItemsTag: [1] JV;
 jsd_JcXmlOptionItemsTag :: () {
 }
 jci_JcXmlOptionItemsTag: bool;
+jcf_JcXmlOptionItemsTag: bool;
 jdc_JcXmlOptionItemsTag: *JDesc;
 jdesc_JcXmlOptionItemsTag :: () -> *JDesc {
     if jdc_JcXmlOptionItemsTag return jdc_JcXmlOptionItemsTag;
@@ -33,12 +34,25 @@ jdisp_JcXmlOptionItemsTag :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcXmlOptionItemsTag_m_jclinit_0 :: () -> JV {
+jcb_JcXmlOptionItemsTag :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTableTag_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcXmlOptionItemsTag_m_jclinit_0 :: () -> JV {
+    if jcf_JcXmlOptionItemsTag {
+        jr_init_failed(jdesc_JcXmlOptionItemsTag());
+        return JNULL;
+    }
     if !jci_JcXmlOptionItemsTag {
         jci_JcXmlOptionItemsTag = true;
-        jt1 = s_JcTableTag_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcXmlOptionItemsTag();
+        if jxp {
+            jcf_JcXmlOptionItemsTag = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

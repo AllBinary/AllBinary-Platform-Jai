@@ -6,6 +6,7 @@
 //@sel Z_jm__addListenerForPlayer_2
 //@sel Z_jm__addListener_1
 //@sel Z_jm__removeListener_1
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__pressGameKeyEventHandler
@@ -17,12 +18,14 @@ jsd_JcGameKeyEventHandler :: () {
     jsv_JcGameKeyEventHandler[0] = JNULL;
 }
 jci_JcGameKeyEventHandler: bool;
+jcf_JcGameKeyEventHandler: bool;
 jdc_JcGameKeyEventHandler: *JDesc;
 jdesc_JcGameKeyEventHandler :: () -> *JDesc {
     if jdc_JcGameKeyEventHandler return jdc_JcGameKeyEventHandler;
     d := jr_desc_new("JcGameKeyEventHandler", "org.allbinary.game.input.event", "class", jhas_JcGameKeyEventHandler, jdisp_JcGameKeyEventHandler, jnewi_JcGameKeyEventHandler);
     jdc_JcGameKeyEventHandler = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__pressGameKeyEventHandler, JNULL);
@@ -57,13 +60,26 @@ jdisp_JcGameKeyEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameKeyEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcGameKeyEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameKeyEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameKeyEventHandler[X_JcGameKeyEventHandler_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameKeyEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameKeyEventHandler {
+        jr_init_failed(jdesc_JcGameKeyEventHandler());
+        return JNULL;
+    }
     if !jci_JcGameKeyEventHandler {
         jci_JcGameKeyEventHandler = true;
-        jt1 = s_JcGameKeyEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameKeyEventHandler[X_JcGameKeyEventHandler_f_instance] = jt1;
+        jcb_JcGameKeyEventHandler();
+        if jxp {
+            jcf_JcGameKeyEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -81,6 +97,10 @@ s_JcGameKeyEventHandler_m_jnew_0 :: () -> JV {
 i_JcGameKeyEventHandler_m_jinit__JcGameKeyEventHandler_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -113,6 +133,8 @@ s_JcGameKeyEventHandler_m_jm__getInstance_0 :: () -> JV {
 }
 i_JcGameKeyEventHandler_m_jm__removeAllListeners_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__pressGameKeyEventHandler);
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__removeAllListeners_0, JV.[]);

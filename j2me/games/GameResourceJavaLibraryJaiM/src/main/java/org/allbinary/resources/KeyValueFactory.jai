@@ -10,6 +10,7 @@ jsd_JcKeyValueFactory :: () {
     jsv_JcKeyValueFactory[0] = JNULL;
 }
 jci_JcKeyValueFactory: bool;
+jcf_JcKeyValueFactory: bool;
 jdc_JcKeyValueFactory: *JDesc;
 jdesc_JcKeyValueFactory :: () -> *JDesc {
     if jdc_JcKeyValueFactory return jdc_JcKeyValueFactory;
@@ -40,13 +41,26 @@ jdisp_JcKeyValueFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcKeyValueFactory_m_jclinit_0 :: () -> JV {
+jcb_JcKeyValueFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcKeyValueFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcKeyValueFactory[X_JcKeyValueFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcKeyValueFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcKeyValueFactory {
+        jr_init_failed(jdesc_JcKeyValueFactory());
+        return JNULL;
+    }
     if !jci_JcKeyValueFactory {
         jci_JcKeyValueFactory = true;
-        jt1 = s_JcKeyValueFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcKeyValueFactory[X_JcKeyValueFactory_f_instance] = jt1;
+        jcb_JcKeyValueFactory();
+        if jxp {
+            jcf_JcKeyValueFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

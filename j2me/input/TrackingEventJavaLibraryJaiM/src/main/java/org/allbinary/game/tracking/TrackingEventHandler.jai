@@ -9,6 +9,7 @@ jsd_JcTrackingEventHandler :: () {
     jsv_JcTrackingEventHandler[0] = JNULL;
 }
 jci_JcTrackingEventHandler: bool;
+jcf_JcTrackingEventHandler: bool;
 jdc_JcTrackingEventHandler: *JDesc;
 jdesc_JcTrackingEventHandler :: () -> *JDesc {
     if jdc_JcTrackingEventHandler return jdc_JcTrackingEventHandler;
@@ -38,15 +39,28 @@ jdisp_JcTrackingEventHandler :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTrackingEventHandler_m_jclinit_0 :: () -> JV {
+jcb_JcTrackingEventHandler :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicEventHandler_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTrackingEventHandler_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTrackingEventHandler[X_JcTrackingEventHandler_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTrackingEventHandler_m_jclinit_0 :: () -> JV {
+    if jcf_JcTrackingEventHandler {
+        jr_init_failed(jdesc_JcTrackingEventHandler());
+        return JNULL;
+    }
     if !jci_JcTrackingEventHandler {
         jci_JcTrackingEventHandler = true;
-        jt1 = s_JcBasicEventHandler_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTrackingEventHandler_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTrackingEventHandler[X_JcTrackingEventHandler_f_instance] = jt1;
+        jcb_JcTrackingEventHandler();
+        if jxp {
+            jcf_JcTrackingEventHandler = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

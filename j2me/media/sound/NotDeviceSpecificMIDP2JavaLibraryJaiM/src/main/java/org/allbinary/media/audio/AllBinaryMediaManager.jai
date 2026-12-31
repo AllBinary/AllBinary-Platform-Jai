@@ -2,12 +2,15 @@
 
 //@class JcAllBinaryMediaManager class
 //@sel Z_jinit__JcAllBinaryMediaManager_0
-jsv_JcAllBinaryMediaManager: [1] JV;
-X_JcAllBinaryMediaManager_f_THIS :: 0;
+jsv_JcAllBinaryMediaManager: [2] JV;
+X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT :: 0;
+X_JcAllBinaryMediaManager_f_THIS :: 1;
 jsd_JcAllBinaryMediaManager :: () {
     jsv_JcAllBinaryMediaManager[0] = JNULL;
+    jsv_JcAllBinaryMediaManager[1] = JNULL;
 }
 jci_JcAllBinaryMediaManager: bool;
+jcf_JcAllBinaryMediaManager: bool;
 jdc_JcAllBinaryMediaManager: *JDesc;
 jdesc_JcAllBinaryMediaManager :: () -> *JDesc {
     if jdc_JcAllBinaryMediaManager return jdc_JcAllBinaryMediaManager;
@@ -35,10 +38,27 @@ jdisp_JcAllBinaryMediaManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinaryMediaManager :: () -> JV {
+    jt1: JV;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT] = jt1;
+    jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS] = jr_s("AllBinaryMediaManagerNoMIPD2");
+    return JNULL;
+}
 s_JcAllBinaryMediaManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinaryMediaManager {
+        jr_init_failed(jdesc_JcAllBinaryMediaManager());
+        return JNULL;
+    }
     if !jci_JcAllBinaryMediaManager {
         jci_JcAllBinaryMediaManager = true;
-        jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS] = jr_s("AllBinaryMediaManagerNoMIPD2");
+        jcb_JcAllBinaryMediaManager();
+        if jxp {
+            jcf_JcAllBinaryMediaManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -183,6 +203,7 @@ s_JcAllBinaryMediaManager_m_jm__playTone_3 :: (a1: JV, a2: JV, a3: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     s_JcAllBinaryMediaManager_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT];
     jt1 = s_JcFeatures_m_jm__getInstance_0();
     if jxp return JNULL;
     jt2 = s_JcGameFeatureFactory_m_jm__getInstance_0();

@@ -8,6 +8,7 @@ jsd_JcTouchButtonDowngradeResource :: () {
     jsv_JcTouchButtonDowngradeResource[0] = JNULL;
 }
 jci_JcTouchButtonDowngradeResource: bool;
+jcf_JcTouchButtonDowngradeResource: bool;
 jdc_JcTouchButtonDowngradeResource: *JDesc;
 jdesc_JcTouchButtonDowngradeResource :: () -> *JDesc {
     if jdc_JcTouchButtonDowngradeResource return jdc_JcTouchButtonDowngradeResource;
@@ -35,15 +36,28 @@ jdisp_JcTouchButtonDowngradeResource :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTouchButtonDowngradeResource_m_jclinit_0 :: () -> JV {
+jcb_JcTouchButtonDowngradeResource :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTouchButtonResource_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcTouchButtonDowngradeResource_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcTouchButtonDowngradeResource[X_JcTouchButtonDowngradeResource_f_instance] = jt1;
+    return JNULL;
+}
+s_JcTouchButtonDowngradeResource_m_jclinit_0 :: () -> JV {
+    if jcf_JcTouchButtonDowngradeResource {
+        jr_init_failed(jdesc_JcTouchButtonDowngradeResource());
+        return JNULL;
+    }
     if !jci_JcTouchButtonDowngradeResource {
         jci_JcTouchButtonDowngradeResource = true;
-        jt1 = s_JcTouchButtonResource_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcTouchButtonDowngradeResource_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcTouchButtonDowngradeResource[X_JcTouchButtonDowngradeResource_f_instance] = jt1;
+        jcb_JcTouchButtonDowngradeResource();
+        if jxp {
+            jcf_JcTouchButtonDowngradeResource = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

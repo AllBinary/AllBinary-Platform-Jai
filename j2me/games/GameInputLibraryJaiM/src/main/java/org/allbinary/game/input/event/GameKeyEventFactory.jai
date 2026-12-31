@@ -16,6 +16,7 @@ jsd_JcGameKeyEventFactory :: () {
     jsv_JcGameKeyEventFactory[0] = JNULL;
 }
 jci_JcGameKeyEventFactory: bool;
+jcf_JcGameKeyEventFactory: bool;
 jdc_JcGameKeyEventFactory: *JDesc;
 jdesc_JcGameKeyEventFactory :: () -> *JDesc {
     if jdc_JcGameKeyEventFactory return jdc_JcGameKeyEventFactory;
@@ -54,15 +55,28 @@ jdisp_JcGameKeyEventFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameKeyEventFactory_m_jclinit_0 :: () -> JV {
+jcb_JcGameKeyEventFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcGameKeyEventFactory[X_JcGameKeyEventFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcGameKeyEventFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameKeyEventFactory {
+        jr_init_failed(jdesc_JcGameKeyEventFactory());
+        return JNULL;
+    }
     if !jci_JcGameKeyEventFactory {
         jci_JcGameKeyEventFactory = true;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcGameKeyEventFactory[X_JcGameKeyEventFactory_f_instance] = jt2;
+        jcb_JcGameKeyEventFactory();
+        if jxp {
+            jcf_JcGameKeyEventFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

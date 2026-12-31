@@ -10,6 +10,7 @@ jsd_JcOpenGLFeatureUtil :: () {
     jsv_JcOpenGLFeatureUtil[0] = JNULL;
 }
 jci_JcOpenGLFeatureUtil: bool;
+jcf_JcOpenGLFeatureUtil: bool;
 jdc_JcOpenGLFeatureUtil: *JDesc;
 jdesc_JcOpenGLFeatureUtil :: () -> *JDesc {
     if jdc_JcOpenGLFeatureUtil return jdc_JcOpenGLFeatureUtil;
@@ -40,13 +41,26 @@ jdisp_JcOpenGLFeatureUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLFeatureUtil_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLFeatureUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLFeatureUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLFeatureUtil[X_JcOpenGLFeatureUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLFeatureUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLFeatureUtil {
+        jr_init_failed(jdesc_JcOpenGLFeatureUtil());
+        return JNULL;
+    }
     if !jci_JcOpenGLFeatureUtil {
         jci_JcOpenGLFeatureUtil = true;
-        jt1 = s_JcOpenGLFeatureUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLFeatureUtil[X_JcOpenGLFeatureUtil_f_instance] = jt1;
+        jcb_JcOpenGLFeatureUtil();
+        if jxp {
+            jcf_JcOpenGLFeatureUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

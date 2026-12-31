@@ -8,6 +8,7 @@ jsv_JcUpdateOrderHelperFactory: [1] JV;
 jsd_JcUpdateOrderHelperFactory :: () {
 }
 jci_JcUpdateOrderHelperFactory: bool;
+jcf_JcUpdateOrderHelperFactory: bool;
 jdc_JcUpdateOrderHelperFactory: *JDesc;
 jdesc_JcUpdateOrderHelperFactory :: () -> *JDesc {
     if jdc_JcUpdateOrderHelperFactory return jdc_JcUpdateOrderHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcUpdateOrderHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpdateOrderHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcUpdateOrderHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcUpdateOrderHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpdateOrderHelperFactory {
+        jr_init_failed(jdesc_JcUpdateOrderHelperFactory());
+        return JNULL;
+    }
     if !jci_JcUpdateOrderHelperFactory {
         jci_JcUpdateOrderHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcUpdateOrderHelperFactory();
+        if jxp {
+            jcf_JcUpdateOrderHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -37,6 +37,7 @@ jsv_JcWindowsHardware: [1] JV;
 jsd_JcWindowsHardware :: () {
 }
 jci_JcWindowsHardware: bool;
+jcf_JcWindowsHardware: bool;
 jdc_JcWindowsHardware: *JDesc;
 jdesc_JcWindowsHardware :: () -> *JDesc {
     if jdc_JcWindowsHardware return jdc_JcWindowsHardware;
@@ -112,9 +113,22 @@ jdisp_JcWindowsHardware :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWindowsHardware :: () -> JV {
+    return JNULL;
+}
 s_JcWindowsHardware_m_jclinit_0 :: () -> JV {
+    if jcf_JcWindowsHardware {
+        jr_init_failed(jdesc_JcWindowsHardware());
+        return JNULL;
+    }
     if !jci_JcWindowsHardware {
         jci_JcWindowsHardware = true;
+        jcb_JcWindowsHardware();
+        if jxp {
+            jcf_JcWindowsHardware = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

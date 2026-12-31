@@ -8,6 +8,7 @@ jsd_JcNoOperatingSystem :: () {
     jsv_JcNoOperatingSystem[0] = JNULL;
 }
 jci_JcNoOperatingSystem: bool;
+jcf_JcNoOperatingSystem: bool;
 jdc_JcNoOperatingSystem: *JDesc;
 jdesc_JcNoOperatingSystem :: () -> *JDesc {
     if jdc_JcNoOperatingSystem return jdc_JcNoOperatingSystem;
@@ -35,15 +36,28 @@ jdisp_JcNoOperatingSystem :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNoOperatingSystem_m_jclinit_0 :: () -> JV {
+jcb_JcNoOperatingSystem :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGenericOperatingSystem_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcGenericOperatingSystem_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNoOperatingSystem[X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM] = jt1;
+    return JNULL;
+}
+s_JcNoOperatingSystem_m_jclinit_0 :: () -> JV {
+    if jcf_JcNoOperatingSystem {
+        jr_init_failed(jdesc_JcNoOperatingSystem());
+        return JNULL;
+    }
     if !jci_JcNoOperatingSystem {
         jci_JcNoOperatingSystem = true;
-        jt1 = s_JcGenericOperatingSystem_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcGenericOperatingSystem_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNoOperatingSystem[X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM] = jt1;
+        jcb_JcNoOperatingSystem();
+        if jxp {
+            jcf_JcNoOperatingSystem = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

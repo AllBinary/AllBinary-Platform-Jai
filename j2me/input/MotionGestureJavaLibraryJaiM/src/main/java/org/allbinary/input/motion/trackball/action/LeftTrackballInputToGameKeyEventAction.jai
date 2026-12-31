@@ -8,6 +8,7 @@ jsd_JcLeftTrackballInputToGameKeyEventAction :: () {
     jsv_JcLeftTrackballInputToGameKeyEventAction[0] = JNULL;
 }
 jci_JcLeftTrackballInputToGameKeyEventAction: bool;
+jcf_JcLeftTrackballInputToGameKeyEventAction: bool;
 jdc_JcLeftTrackballInputToGameKeyEventAction: *JDesc;
 jdesc_JcLeftTrackballInputToGameKeyEventAction :: () -> *JDesc {
     if jdc_JcLeftTrackballInputToGameKeyEventAction return jdc_JcLeftTrackballInputToGameKeyEventAction;
@@ -35,17 +36,30 @@ jdisp_JcLeftTrackballInputToGameKeyEventAction :: (s: s32, jthis: JV, a: [] JV) 
     }
     return jr_no_method(jthis, s);
 }
-s_JcLeftTrackballInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+jcb_JcLeftTrackballInputToGameKeyEventAction :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcLeftTrackballInputToGameKeyEventAction[X_JcLeftTrackballInputToGameKeyEventAction_f_instance] = jt2;
+    return JNULL;
+}
+s_JcLeftTrackballInputToGameKeyEventAction_m_jclinit_0 :: () -> JV {
+    if jcf_JcLeftTrackballInputToGameKeyEventAction {
+        jr_init_failed(jdesc_JcLeftTrackballInputToGameKeyEventAction());
+        return JNULL;
+    }
     if !jci_JcLeftTrackballInputToGameKeyEventAction {
         jci_JcLeftTrackballInputToGameKeyEventAction = true;
-        jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcLeftTrackballInputToGameKeyEventAction[X_JcLeftTrackballInputToGameKeyEventAction_f_instance] = jt2;
+        jcb_JcLeftTrackballInputToGameKeyEventAction();
+        if jxp {
+            jcf_JcLeftTrackballInputToGameKeyEventAction = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -28,6 +28,7 @@ jsd_JcGameConfiguration :: () {
     jsv_JcGameConfiguration[0] = JNULL;
 }
 jci_JcGameConfiguration: bool;
+jcf_JcGameConfiguration: bool;
 jdc_JcGameConfiguration: *JDesc;
 jdesc_JcGameConfiguration :: () -> *JDesc {
     if jdc_JcGameConfiguration return jdc_JcGameConfiguration;
@@ -86,14 +87,27 @@ jdisp_JcGameConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameConfiguration_m_jclinit_0 :: () -> JV {
+jcb_JcGameConfiguration :: () -> JV {
     jt1: JV;
+    jss_JcInteger();
+    if jxp return JNULL;
+    jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
+    jsv_JcGameConfiguration[X_JcGameConfiguration_f_MIN__VALUE] = jt1;
+    return JNULL;
+}
+s_JcGameConfiguration_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameConfiguration {
+        jr_init_failed(jdesc_JcGameConfiguration());
+        return JNULL;
+    }
     if !jci_JcGameConfiguration {
         jci_JcGameConfiguration = true;
-        jss_JcInteger();
-        if jxp return JNULL;
-        jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
-        jsv_JcGameConfiguration[X_JcGameConfiguration_f_MIN__VALUE] = jt1;
+        jcb_JcGameConfiguration();
+        if jxp {
+            jcf_JcGameConfiguration = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -32,6 +32,7 @@ jsd_JcBasicGeographicMap :: () {
     jsv_JcBasicGeographicMap[0] = JNULL;
 }
 jci_JcBasicGeographicMap: bool;
+jcf_JcBasicGeographicMap: bool;
 jdc_JcBasicGeographicMap: *JDesc;
 jdesc_JcBasicGeographicMap :: () -> *JDesc {
     if jdc_JcBasicGeographicMap return jdc_JcBasicGeographicMap;
@@ -101,15 +102,28 @@ jdisp_JcBasicGeographicMap :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicGeographicMap_m_jclinit_0 :: () -> JV {
+jcb_JcBasicGeographicMap :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSimpleGeographicMap_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = jr_newarr(JV.[jI(0)], JNULL);
+    if jxp return JNULL;
+    jsv_JcBasicGeographicMap[X_JcBasicGeographicMap_f_NULL__BASIC__GEOGRAPHIC__MAP__ARRAY] = jt1;
+    return JNULL;
+}
+s_JcBasicGeographicMap_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicGeographicMap {
+        jr_init_failed(jdesc_JcBasicGeographicMap());
+        return JNULL;
+    }
     if !jci_JcBasicGeographicMap {
         jci_JcBasicGeographicMap = true;
-        jt1 = s_JcSimpleGeographicMap_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = jr_newarr(JV.[jI(0)], JNULL);
-        if jxp return JNULL;
-        jsv_JcBasicGeographicMap[X_JcBasicGeographicMap_f_NULL__BASIC__GEOGRAPHIC__MAP__ARRAY] = jt1;
+        jcb_JcBasicGeographicMap();
+        if jxp {
+            jcf_JcBasicGeographicMap = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcDismissTitleProgressBarRunnable: [1] JV;
 jsd_JcDismissTitleProgressBarRunnable :: () {
 }
 jci_JcDismissTitleProgressBarRunnable: bool;
+jcf_JcDismissTitleProgressBarRunnable: bool;
 jdc_JcDismissTitleProgressBarRunnable: *JDesc;
 jdesc_JcDismissTitleProgressBarRunnable :: () -> *JDesc {
     if jdc_JcDismissTitleProgressBarRunnable return jdc_JcDismissTitleProgressBarRunnable;
@@ -37,12 +38,25 @@ jdisp_JcDismissTitleProgressBarRunnable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcDismissTitleProgressBarRunnable_m_jclinit_0 :: () -> JV {
+jcb_JcDismissTitleProgressBarRunnable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProgressRunnable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcDismissTitleProgressBarRunnable_m_jclinit_0 :: () -> JV {
+    if jcf_JcDismissTitleProgressBarRunnable {
+        jr_init_failed(jdesc_JcDismissTitleProgressBarRunnable());
+        return JNULL;
+    }
     if !jci_JcDismissTitleProgressBarRunnable {
         jci_JcDismissTitleProgressBarRunnable = true;
-        jt1 = s_JcProgressRunnable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcDismissTitleProgressBarRunnable();
+        if jxp {
+            jcf_JcDismissTitleProgressBarRunnable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

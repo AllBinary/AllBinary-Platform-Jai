@@ -13,6 +13,7 @@ jsd_JcPATH__GLOBALS :: () {
     jsv_JcPATH__GLOBALS[0] = JNULL;
 }
 jci_JcPATH__GLOBALS: bool;
+jcf_JcPATH__GLOBALS: bool;
 jdc_JcPATH__GLOBALS: *JDesc;
 jdesc_JcPATH__GLOBALS :: () -> *JDesc {
     if jdc_JcPATH__GLOBALS return jdc_JcPATH__GLOBALS;
@@ -45,13 +46,26 @@ jdisp_JcPATH__GLOBALS :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPATH__GLOBALS_m_jclinit_0 :: () -> JV {
+jcb_JcPATH__GLOBALS :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPATH__GLOBALS_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPATH__GLOBALS[X_JcPATH__GLOBALS_f_instance] = jt1;
+    return JNULL;
+}
+s_JcPATH__GLOBALS_m_jclinit_0 :: () -> JV {
+    if jcf_JcPATH__GLOBALS {
+        jr_init_failed(jdesc_JcPATH__GLOBALS());
+        return JNULL;
+    }
     if !jci_JcPATH__GLOBALS {
         jci_JcPATH__GLOBALS = true;
-        jt1 = s_JcPATH__GLOBALS_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPATH__GLOBALS[X_JcPATH__GLOBALS_f_instance] = jt1;
+        jcb_JcPATH__GLOBALS();
+        if jxp {
+            jcf_JcPATH__GLOBALS = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

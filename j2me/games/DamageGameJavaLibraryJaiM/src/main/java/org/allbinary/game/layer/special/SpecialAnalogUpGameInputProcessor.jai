@@ -7,6 +7,7 @@ jsv_JcSpecialAnalogUpGameInputProcessor: [1] JV;
 jsd_JcSpecialAnalogUpGameInputProcessor :: () {
 }
 jci_JcSpecialAnalogUpGameInputProcessor: bool;
+jcf_JcSpecialAnalogUpGameInputProcessor: bool;
 jdc_JcSpecialAnalogUpGameInputProcessor: *JDesc;
 jdesc_JcSpecialAnalogUpGameInputProcessor :: () -> *JDesc {
     if jdc_JcSpecialAnalogUpGameInputProcessor return jdc_JcSpecialAnalogUpGameInputProcessor;
@@ -33,12 +34,25 @@ jdisp_JcSpecialAnalogUpGameInputProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV
     }
     return jr_no_method(jthis, s);
 }
-s_JcSpecialAnalogUpGameInputProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcSpecialAnalogUpGameInputProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialAnalogUpGameInputProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSpecialAnalogUpGameInputProcessor {
+        jr_init_failed(jdesc_JcSpecialAnalogUpGameInputProcessor());
+        return JNULL;
+    }
     if !jci_JcSpecialAnalogUpGameInputProcessor {
         jci_JcSpecialAnalogUpGameInputProcessor = true;
-        jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSpecialAnalogUpGameInputProcessor();
+        if jxp {
+            jcf_JcSpecialAnalogUpGameInputProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

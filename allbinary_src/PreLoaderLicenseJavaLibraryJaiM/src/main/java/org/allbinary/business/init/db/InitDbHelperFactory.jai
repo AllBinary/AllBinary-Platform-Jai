@@ -8,6 +8,7 @@ jsd_JcInitDbHelperFactory :: () {
     jsv_JcInitDbHelperFactory[0] = JNULL;
 }
 jci_JcInitDbHelperFactory: bool;
+jcf_JcInitDbHelperFactory: bool;
 jdc_JcInitDbHelperFactory: *JDesc;
 jdesc_JcInitDbHelperFactory :: () -> *JDesc {
     if jdc_JcInitDbHelperFactory return jdc_JcInitDbHelperFactory;
@@ -35,10 +36,23 @@ jdisp_JcInitDbHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcInitDbHelperFactory :: () -> JV {
+    jsv_JcInitDbHelperFactory[X_JcInitDbHelperFactory_f_CLASSNAME] = jr_s("org.allbinary.business.installer.InitDbCrypted");
+    return JNULL;
+}
 s_JcInitDbHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcInitDbHelperFactory {
+        jr_init_failed(jdesc_JcInitDbHelperFactory());
+        return JNULL;
+    }
     if !jci_JcInitDbHelperFactory {
         jci_JcInitDbHelperFactory = true;
-        jsv_JcInitDbHelperFactory[X_JcInitDbHelperFactory_f_CLASSNAME] = jr_s("org.allbinary.business.installer.InitDbCrypted");
+        jcb_JcInitDbHelperFactory();
+        if jxp {
+            jcf_JcInitDbHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

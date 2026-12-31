@@ -9,6 +9,7 @@ jsv_JcEthernet: [1] JV;
 jsd_JcEthernet :: () {
 }
 jci_JcEthernet: bool;
+jcf_JcEthernet: bool;
 jdc_JcEthernet: *JDesc;
 jdesc_JcEthernet :: () -> *JDesc {
     if jdc_JcEthernet return jdc_JcEthernet;
@@ -40,9 +41,22 @@ jdisp_JcEthernet :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEthernet :: () -> JV {
+    return JNULL;
+}
 s_JcEthernet_m_jclinit_0 :: () -> JV {
+    if jcf_JcEthernet {
+        jr_init_failed(jdesc_JcEthernet());
+        return JNULL;
+    }
     if !jci_JcEthernet {
         jci_JcEthernet = true;
+        jcb_JcEthernet();
+        if jxp {
+            jcf_JcEthernet = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcFrictionData :: () {
     jsv_JcFrictionData[0] = jI(0);
 }
 jci_JcFrictionData: bool;
+jcf_JcFrictionData: bool;
 jdc_JcFrictionData: *JDesc;
 jdesc_JcFrictionData :: () -> *JDesc {
     if jdc_JcFrictionData return jdc_JcFrictionData;
@@ -35,10 +36,23 @@ jdisp_JcFrictionData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcFrictionData :: () -> JV {
+    jsv_JcFrictionData[X_JcFrictionData_f_FRICTION__DENOMINATOR] = jI(100);
+    return JNULL;
+}
 s_JcFrictionData_m_jclinit_0 :: () -> JV {
+    if jcf_JcFrictionData {
+        jr_init_failed(jdesc_JcFrictionData());
+        return JNULL;
+    }
     if !jci_JcFrictionData {
         jci_JcFrictionData = true;
-        jsv_JcFrictionData[X_JcFrictionData_f_FRICTION__DENOMINATOR] = jI(100);
+        jcb_JcFrictionData();
+        if jxp {
+            jcf_JcFrictionData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

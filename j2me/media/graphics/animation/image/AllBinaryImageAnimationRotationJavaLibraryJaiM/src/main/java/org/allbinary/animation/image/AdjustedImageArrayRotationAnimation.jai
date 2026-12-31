@@ -14,6 +14,7 @@ jsv_JcAdjustedImageArrayRotationAnimation: [1] JV;
 jsd_JcAdjustedImageArrayRotationAnimation :: () {
 }
 jci_JcAdjustedImageArrayRotationAnimation: bool;
+jcf_JcAdjustedImageArrayRotationAnimation: bool;
 jdc_JcAdjustedImageArrayRotationAnimation: *JDesc;
 jdesc_JcAdjustedImageArrayRotationAnimation :: () -> *JDesc {
     if jdc_JcAdjustedImageArrayRotationAnimation return jdc_JcAdjustedImageArrayRotationAnimation;
@@ -52,12 +53,25 @@ jdisp_JcAdjustedImageArrayRotationAnimation :: (s: s32, jthis: JV, a: [] JV) -> 
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdjustedImageArrayRotationAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcAdjustedImageArrayRotationAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcImageArrayRotationAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdjustedImageArrayRotationAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdjustedImageArrayRotationAnimation {
+        jr_init_failed(jdesc_JcAdjustedImageArrayRotationAnimation());
+        return JNULL;
+    }
     if !jci_JcAdjustedImageArrayRotationAnimation {
         jci_JcAdjustedImageArrayRotationAnimation = true;
-        jt1 = s_JcImageArrayRotationAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdjustedImageArrayRotationAnimation();
+        if jxp {
+            jcf_JcAdjustedImageArrayRotationAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -25,6 +25,7 @@ jsd_JcBasicAI :: () {
     jsv_JcBasicAI[1] = JNULL;
 }
 jci_JcBasicAI: bool;
+jcf_JcBasicAI: bool;
 jdc_JcBasicAI: *JDesc;
 jdesc_JcBasicAI :: () -> *JDesc {
     if jdc_JcBasicAI return jdc_JcBasicAI;
@@ -74,22 +75,35 @@ jdisp_JcBasicAI :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicAI_m_jclinit_0 :: () -> JV {
+jcb_JcBasicAI :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcArtificialIntelligence_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(2)]);
+    if jxp return JNULL;
+    jsv_JcBasicAI[X_JcBasicAI_f_AI__VISITOR] = jt2;
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(1)]);
+    if jxp return JNULL;
+    jsv_JcBasicAI[X_JcBasicAI_f_ID] = jt2;
+    return JNULL;
+}
+s_JcBasicAI_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicAI {
+        jr_init_failed(jdesc_JcBasicAI());
+        return JNULL;
+    }
     if !jci_JcBasicAI {
         jci_JcBasicAI = true;
-        jt1 = s_JcArtificialIntelligence_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(2)]);
-        if jxp return JNULL;
-        jsv_JcBasicAI[X_JcBasicAI_f_AI__VISITOR] = jt2;
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getAt_1, JV.[jI(1)]);
-        if jxp return JNULL;
-        jsv_JcBasicAI[X_JcBasicAI_f_ID] = jt2;
+        jcb_JcBasicAI();
+        if jxp {
+            jcf_JcBasicAI = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

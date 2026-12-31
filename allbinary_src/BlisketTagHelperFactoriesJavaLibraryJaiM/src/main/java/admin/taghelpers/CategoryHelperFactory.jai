@@ -8,6 +8,7 @@ jsv_JcCategoryHelperFactory: [1] JV;
 jsd_JcCategoryHelperFactory :: () {
 }
 jci_JcCategoryHelperFactory: bool;
+jcf_JcCategoryHelperFactory: bool;
 jdc_JcCategoryHelperFactory: *JDesc;
 jdesc_JcCategoryHelperFactory :: () -> *JDesc {
     if jdc_JcCategoryHelperFactory return jdc_JcCategoryHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcCategoryHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCategoryHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcCategoryHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCategoryHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryHelperFactory {
+        jr_init_failed(jdesc_JcCategoryHelperFactory());
+        return JNULL;
+    }
     if !jci_JcCategoryHelperFactory {
         jci_JcCategoryHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCategoryHelperFactory();
+        if jxp {
+            jcf_JcCategoryHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

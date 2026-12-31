@@ -10,6 +10,7 @@ jsv_JcWorkFlowEntityInterface: [1] JV;
 jsd_JcWorkFlowEntityInterface :: () {
 }
 jci_JcWorkFlowEntityInterface: bool;
+jcf_JcWorkFlowEntityInterface: bool;
 jdc_JcWorkFlowEntityInterface: *JDesc;
 jdesc_JcWorkFlowEntityInterface :: () -> *JDesc {
     if jdc_JcWorkFlowEntityInterface return jdc_JcWorkFlowEntityInterface;
@@ -43,9 +44,22 @@ jdisp_JcWorkFlowEntityInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcWorkFlowEntityInterface :: () -> JV {
+    return JNULL;
+}
 s_JcWorkFlowEntityInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowEntityInterface {
+        jr_init_failed(jdesc_JcWorkFlowEntityInterface());
+        return JNULL;
+    }
     if !jci_JcWorkFlowEntityInterface {
         jci_JcWorkFlowEntityInterface = true;
+        jcb_JcWorkFlowEntityInterface();
+        if jxp {
+            jcf_JcWorkFlowEntityInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

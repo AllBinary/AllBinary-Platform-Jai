@@ -16,6 +16,7 @@ jsd_JcUrlGlobalsData :: () {
     jsv_JcUrlGlobalsData[4] = JNULL;
 }
 jci_JcUrlGlobalsData: bool;
+jcf_JcUrlGlobalsData: bool;
 jdc_JcUrlGlobalsData: *JDesc;
 jdesc_JcUrlGlobalsData :: () -> *JDesc {
     if jdc_JcUrlGlobalsData return jdc_JcUrlGlobalsData;
@@ -43,14 +44,27 @@ jdisp_JcUrlGlobalsData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcUrlGlobalsData :: () -> JV {
+    jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_NAME] = jr_s("URLGLOBALS_NAME");
+    jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_WEBAPPPATH] = jr_s("URLGLOBALS_WEBAPPPATH");
+    jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_TESTINGMODE] = jr_s("URLGLOBALS_TESTINGMODE");
+    jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_TESTINGHTMLPATH] = jr_s("URLGLOBALS_TESTINGHTMLPATH");
+    jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_MAINPATH] = jr_s("URLGLOBALS_MAINPATH");
+    return JNULL;
+}
 s_JcUrlGlobalsData_m_jclinit_0 :: () -> JV {
+    if jcf_JcUrlGlobalsData {
+        jr_init_failed(jdesc_JcUrlGlobalsData());
+        return JNULL;
+    }
     if !jci_JcUrlGlobalsData {
         jci_JcUrlGlobalsData = true;
-        jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_NAME] = jr_s("URLGLOBALS_NAME");
-        jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_WEBAPPPATH] = jr_s("URLGLOBALS_WEBAPPPATH");
-        jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_TESTINGMODE] = jr_s("URLGLOBALS_TESTINGMODE");
-        jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_TESTINGHTMLPATH] = jr_s("URLGLOBALS_TESTINGHTMLPATH");
-        jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_MAINPATH] = jr_s("URLGLOBALS_MAINPATH");
+        jcb_JcUrlGlobalsData();
+        if jxp {
+            jcf_JcUrlGlobalsData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

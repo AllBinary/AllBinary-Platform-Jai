@@ -14,6 +14,7 @@ jsv_JcNativeLibraryHelperWrapper: [1] JV;
 jsd_JcNativeLibraryHelperWrapper :: () {
 }
 jci_JcNativeLibraryHelperWrapper: bool;
+jcf_JcNativeLibraryHelperWrapper: bool;
 jdc_JcNativeLibraryHelperWrapper: *JDesc;
 jdesc_JcNativeLibraryHelperWrapper :: () -> *JDesc {
     if jdc_JcNativeLibraryHelperWrapper return jdc_JcNativeLibraryHelperWrapper;
@@ -51,9 +52,22 @@ jdisp_JcNativeLibraryHelperWrapper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcNativeLibraryHelperWrapper :: () -> JV {
+    return JNULL;
+}
 s_JcNativeLibraryHelperWrapper_m_jclinit_0 :: () -> JV {
+    if jcf_JcNativeLibraryHelperWrapper {
+        jr_init_failed(jdesc_JcNativeLibraryHelperWrapper());
+        return JNULL;
+    }
     if !jci_JcNativeLibraryHelperWrapper {
         jci_JcNativeLibraryHelperWrapper = true;
+        jcb_JcNativeLibraryHelperWrapper();
+        if jxp {
+            jcf_JcNativeLibraryHelperWrapper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

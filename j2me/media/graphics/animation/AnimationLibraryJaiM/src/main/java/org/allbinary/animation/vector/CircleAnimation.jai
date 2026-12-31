@@ -13,6 +13,7 @@ jsv_JcCircleAnimation: [1] JV;
 jsd_JcCircleAnimation :: () {
 }
 jci_JcCircleAnimation: bool;
+jcf_JcCircleAnimation: bool;
 jdc_JcCircleAnimation: *JDesc;
 jdesc_JcCircleAnimation :: () -> *JDesc {
     if jdc_JcCircleAnimation return jdc_JcCircleAnimation;
@@ -49,12 +50,25 @@ jdisp_JcCircleAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCircleAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcCircleAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCircleAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcCircleAnimation {
+        jr_init_failed(jdesc_JcCircleAnimation());
+        return JNULL;
+    }
     if !jci_JcCircleAnimation {
         jci_JcCircleAnimation = true;
-        jt1 = s_JcAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCircleAnimation();
+        if jxp {
+            jcf_JcCircleAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

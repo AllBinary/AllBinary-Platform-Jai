@@ -2,14 +2,17 @@
 
 //@class JcLogConfigTypes class
 //@sel Z_jinit__JcLogConfigTypes_0
-jsv_JcLogConfigTypes: [2] JV;
-X_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION :: 0;
-X_JcLogConfigTypes_f_LOGGING :: 1;
+jsv_JcLogConfigTypes: [3] JV;
+X_JcLogConfigTypes_f_CLASS__LOCK__OBJECT :: 0;
+X_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION :: 1;
+X_JcLogConfigTypes_f_LOGGING :: 2;
 jsd_JcLogConfigTypes :: () {
     jsv_JcLogConfigTypes[0] = JNULL;
     jsv_JcLogConfigTypes[1] = JNULL;
+    jsv_JcLogConfigTypes[2] = JNULL;
 }
 jci_JcLogConfigTypes: bool;
+jcf_JcLogConfigTypes: bool;
 jdc_JcLogConfigTypes: *JDesc;
 jdesc_JcLogConfigTypes :: () -> *JDesc {
     if jdc_JcLogConfigTypes return jdc_JcLogConfigTypes;
@@ -37,16 +40,32 @@ jdisp_JcLogConfigTypes :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLogConfigTypes_m_jclinit_0 :: () -> JV {
+jcb_JcLogConfigTypes :: () -> JV {
     jt1: JV;
+    jt1 = s_JObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_CLASS__LOCK__OBJECT] = jt1;
+    jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION] = jr_s("in JSP Not In Function");
+    jt1 = s_JcBasicArrayListD_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING] = jt1;
+    jt1 = s_JcLogConfigTypes_m_jclinitBlock1_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLogConfigTypes_m_jclinit_0 :: () -> JV {
+    if jcf_JcLogConfigTypes {
+        jr_init_failed(jdesc_JcLogConfigTypes());
+        return JNULL;
+    }
     if !jci_JcLogConfigTypes {
         jci_JcLogConfigTypes = true;
-        jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION] = jr_s("in JSP Not In Function");
-        jt1 = s_JcBasicArrayListD_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING] = jt1;
-        jt1 = s_JcLogConfigTypes_m_jclinitBlock1_0();
-        if jxp return JNULL;
+        jcb_JcLogConfigTypes();
+        if jxp {
+            jcf_JcLogConfigTypes = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -81,6 +100,7 @@ s_JcLogConfigTypes_m_jm__init_0 :: () -> JV {
     jex1: JV;
     s_JcLogConfigTypes_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_CLASS__LOCK__OBJECT];
     while jty1 := true {
         jt1 = s_JcPreLogUtil_m_jm__put_3(jr_s("Initialize LogconfigTypes"), jr_s("LogConfigTypes"), jr_s("init()"));
         if jxp break jty1;

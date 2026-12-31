@@ -16,6 +16,7 @@ jsd_JcFileLockUtil :: () {
     jsv_JcFileLockUtil[0] = JNULL;
 }
 jci_JcFileLockUtil: bool;
+jcf_JcFileLockUtil: bool;
 jdc_JcFileLockUtil: *JDesc;
 jdesc_JcFileLockUtil :: () -> *JDesc {
     if jdc_JcFileLockUtil return jdc_JcFileLockUtil;
@@ -58,13 +59,26 @@ jdisp_JcFileLockUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFileLockUtil_m_jclinit_0 :: () -> JV {
+jcb_JcFileLockUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcFileLockUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcFileLockUtil[X_JcFileLockUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcFileLockUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcFileLockUtil {
+        jr_init_failed(jdesc_JcFileLockUtil());
+        return JNULL;
+    }
     if !jci_JcFileLockUtil {
         jci_JcFileLockUtil = true;
-        jt1 = s_JcFileLockUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcFileLockUtil[X_JcFileLockUtil_f_instance] = jt1;
+        jcb_JcFileLockUtil();
+        if jxp {
+            jcf_JcFileLockUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

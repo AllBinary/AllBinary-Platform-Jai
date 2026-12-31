@@ -8,6 +8,7 @@ jsd_JcOpenGLImageUtil :: () {
     jsv_JcOpenGLImageUtil[0] = JNULL;
 }
 jci_JcOpenGLImageUtil: bool;
+jcf_JcOpenGLImageUtil: bool;
 jdc_JcOpenGLImageUtil: *JDesc;
 jdesc_JcOpenGLImageUtil :: () -> *JDesc {
     if jdc_JcOpenGLImageUtil return jdc_JcOpenGLImageUtil;
@@ -35,15 +36,28 @@ jdisp_JcOpenGLImageUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLImageUtil_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLImageUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLImageUtilBase_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcOpenGLImageUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcOpenGLImageUtil[X_JcOpenGLImageUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcOpenGLImageUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLImageUtil {
+        jr_init_failed(jdesc_JcOpenGLImageUtil());
+        return JNULL;
+    }
     if !jci_JcOpenGLImageUtil {
         jci_JcOpenGLImageUtil = true;
-        jt1 = s_JcOpenGLImageUtilBase_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcOpenGLImageUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcOpenGLImageUtil[X_JcOpenGLImageUtil_f_instance] = jt1;
+        jcb_JcOpenGLImageUtil();
+        if jxp {
+            jcf_JcOpenGLImageUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

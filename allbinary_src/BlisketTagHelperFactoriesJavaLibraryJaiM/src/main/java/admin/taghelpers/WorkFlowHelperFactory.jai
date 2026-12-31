@@ -8,6 +8,7 @@ jsv_JcWorkFlowHelperFactory: [1] JV;
 jsd_JcWorkFlowHelperFactory :: () {
 }
 jci_JcWorkFlowHelperFactory: bool;
+jcf_JcWorkFlowHelperFactory: bool;
 jdc_JcWorkFlowHelperFactory: *JDesc;
 jdesc_JcWorkFlowHelperFactory :: () -> *JDesc {
     if jdc_JcWorkFlowHelperFactory return jdc_JcWorkFlowHelperFactory;
@@ -38,12 +39,25 @@ jdisp_JcWorkFlowHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcWorkFlowHelperFactory_m_jclinit_0 :: () -> JV {
+jcb_JcWorkFlowHelperFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelperFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcWorkFlowHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcWorkFlowHelperFactory {
+        jr_init_failed(jdesc_JcWorkFlowHelperFactory());
+        return JNULL;
+    }
     if !jci_JcWorkFlowHelperFactory {
         jci_JcWorkFlowHelperFactory = true;
-        jt1 = s_JcTagHelperFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcWorkFlowHelperFactory();
+        if jxp {
+            jcf_JcWorkFlowHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -7,6 +7,7 @@ jsv_JcLinuxOS: [1] JV;
 jsd_JcLinuxOS :: () {
 }
 jci_JcLinuxOS: bool;
+jcf_JcLinuxOS: bool;
 jdc_JcLinuxOS: *JDesc;
 jdesc_JcLinuxOS :: () -> *JDesc {
     if jdc_JcLinuxOS return jdc_JcLinuxOS;
@@ -36,12 +37,25 @@ jdisp_JcLinuxOS :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLinuxOS_m_jclinit_0 :: () -> JV {
+jcb_JcLinuxOS :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGenericOperatingSystem_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLinuxOS_m_jclinit_0 :: () -> JV {
+    if jcf_JcLinuxOS {
+        jr_init_failed(jdesc_JcLinuxOS());
+        return JNULL;
+    }
     if !jci_JcLinuxOS {
         jci_JcLinuxOS = true;
-        jt1 = s_JcGenericOperatingSystem_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLinuxOS();
+        if jxp {
+            jcf_JcLinuxOS = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

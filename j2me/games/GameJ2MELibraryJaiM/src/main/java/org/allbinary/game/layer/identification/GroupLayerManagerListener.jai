@@ -24,6 +24,7 @@ jsd_JcGroupLayerManagerListener :: () {
     jsv_JcGroupLayerManagerListener[0] = JNULL;
 }
 jci_JcGroupLayerManagerListener: bool;
+jcf_JcGroupLayerManagerListener: bool;
 jdc_JcGroupLayerManagerListener: *JDesc;
 jdesc_JcGroupLayerManagerListener :: () -> *JDesc {
     if jdc_JcGroupLayerManagerListener return jdc_JcGroupLayerManagerListener;
@@ -81,15 +82,28 @@ jdisp_JcGroupLayerManagerListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGroupLayerManagerListener_m_jclinit_0 :: () -> JV {
+jcb_JcGroupLayerManagerListener :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerManagerEventListener_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcGroupLayerManagerListener_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGroupLayerManagerListener[X_JcGroupLayerManagerListener_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcGroupLayerManagerListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcGroupLayerManagerListener {
+        jr_init_failed(jdesc_JcGroupLayerManagerListener());
+        return JNULL;
+    }
     if !jci_JcGroupLayerManagerListener {
         jci_JcGroupLayerManagerListener = true;
-        jt1 = s_JcLayerManagerEventListener_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcGroupLayerManagerListener_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGroupLayerManagerListener[X_JcGroupLayerManagerListener_f_SINGLETON] = jt1;
+        jcb_JcGroupLayerManagerListener();
+        if jxp {
+            jcf_JcGroupLayerManagerListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

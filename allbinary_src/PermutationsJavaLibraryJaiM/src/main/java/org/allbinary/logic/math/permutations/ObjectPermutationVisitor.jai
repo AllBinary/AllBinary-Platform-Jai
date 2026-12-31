@@ -11,6 +11,7 @@ jsv_JcObjectPermutationVisitor: [1] JV;
 jsd_JcObjectPermutationVisitor :: () {
 }
 jci_JcObjectPermutationVisitor: bool;
+jcf_JcObjectPermutationVisitor: bool;
 jdc_JcObjectPermutationVisitor: *JDesc;
 jdesc_JcObjectPermutationVisitor :: () -> *JDesc {
     if jdc_JcObjectPermutationVisitor return jdc_JcObjectPermutationVisitor;
@@ -43,12 +44,25 @@ jdisp_JcObjectPermutationVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcObjectPermutationVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcObjectPermutationVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcObjectPermutationVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcObjectPermutationVisitor {
+        jr_init_failed(jdesc_JcObjectPermutationVisitor());
+        return JNULL;
+    }
     if !jci_JcObjectPermutationVisitor {
         jci_JcObjectPermutationVisitor = true;
-        jt1 = s_JcVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcObjectPermutationVisitor();
+        if jxp {
+            jcf_JcObjectPermutationVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -10,6 +10,7 @@ jsv_JcImageComparator: [1] JV;
 jsd_JcImageComparator :: () {
 }
 jci_JcImageComparator: bool;
+jcf_JcImageComparator: bool;
 jdc_JcImageComparator: *JDesc;
 jdesc_JcImageComparator :: () -> *JDesc {
     if jdc_JcImageComparator return jdc_JcImageComparator;
@@ -41,9 +42,22 @@ jdisp_JcImageComparator :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcImageComparator :: () -> JV {
+    return JNULL;
+}
 s_JcImageComparator_m_jclinit_0 :: () -> JV {
+    if jcf_JcImageComparator {
+        jr_init_failed(jdesc_JcImageComparator());
+        return JNULL;
+    }
     if !jci_JcImageComparator {
         jci_JcImageComparator = true;
+        jcb_JcImageComparator();
+        if jxp {
+            jcf_JcImageComparator = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

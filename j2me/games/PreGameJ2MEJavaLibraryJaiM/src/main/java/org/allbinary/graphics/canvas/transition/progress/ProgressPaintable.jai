@@ -8,6 +8,7 @@ jsv_JcProgressPaintable: [1] JV;
 jsd_JcProgressPaintable :: () {
 }
 jci_JcProgressPaintable: bool;
+jcf_JcProgressPaintable: bool;
 jdc_JcProgressPaintable: *JDesc;
 jdesc_JcProgressPaintable :: () -> *JDesc {
     if jdc_JcProgressPaintable return jdc_JcProgressPaintable;
@@ -35,12 +36,25 @@ jdisp_JcProgressPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcProgressPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcProgressPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcProgressPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcProgressPaintable {
+        jr_init_failed(jdesc_JcProgressPaintable());
+        return JNULL;
+    }
     if !jci_JcProgressPaintable {
         jci_JcProgressPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcProgressPaintable();
+        if jxp {
+            jcf_JcProgressPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

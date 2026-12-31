@@ -7,6 +7,7 @@ jsv_JcHealLayerCircularStaticPool: [1] JV;
 jsd_JcHealLayerCircularStaticPool :: () {
 }
 jci_JcHealLayerCircularStaticPool: bool;
+jcf_JcHealLayerCircularStaticPool: bool;
 jdc_JcHealLayerCircularStaticPool: *JDesc;
 jdesc_JcHealLayerCircularStaticPool :: () -> *JDesc {
     if jdc_JcHealLayerCircularStaticPool return jdc_JcHealLayerCircularStaticPool;
@@ -33,12 +34,25 @@ jdisp_JcHealLayerCircularStaticPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHealLayerCircularStaticPool_m_jclinit_0 :: () -> JV {
+jcb_JcHealLayerCircularStaticPool :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHealLayerCircularStaticPool_m_jclinit_0 :: () -> JV {
+    if jcf_JcHealLayerCircularStaticPool {
+        jr_init_failed(jdesc_JcHealLayerCircularStaticPool());
+        return JNULL;
+    }
     if !jci_JcHealLayerCircularStaticPool {
         jci_JcHealLayerCircularStaticPool = true;
-        jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHealLayerCircularStaticPool();
+        if jxp {
+            jcf_JcHealLayerCircularStaticPool = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

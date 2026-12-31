@@ -15,6 +15,7 @@ jsv_JcMultipartRequestParamForwardHelper: [1] JV;
 jsd_JcMultipartRequestParamForwardHelper :: () {
 }
 jci_JcMultipartRequestParamForwardHelper: bool;
+jcf_JcMultipartRequestParamForwardHelper: bool;
 jdc_JcMultipartRequestParamForwardHelper: *JDesc;
 jdesc_JcMultipartRequestParamForwardHelper :: () -> *JDesc {
     if jdc_JcMultipartRequestParamForwardHelper return jdc_JcMultipartRequestParamForwardHelper;
@@ -51,9 +52,22 @@ jdisp_JcMultipartRequestParamForwardHelper :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMultipartRequestParamForwardHelper :: () -> JV {
+    return JNULL;
+}
 s_JcMultipartRequestParamForwardHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcMultipartRequestParamForwardHelper {
+        jr_init_failed(jdesc_JcMultipartRequestParamForwardHelper());
+        return JNULL;
+    }
     if !jci_JcMultipartRequestParamForwardHelper {
         jci_JcMultipartRequestParamForwardHelper = true;
+        jcb_JcMultipartRequestParamForwardHelper();
+        if jxp {
+            jcf_JcMultipartRequestParamForwardHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

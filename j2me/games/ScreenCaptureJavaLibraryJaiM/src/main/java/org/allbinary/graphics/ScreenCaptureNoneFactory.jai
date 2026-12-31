@@ -8,6 +8,7 @@ jsd_JcScreenCaptureNoneFactory :: () {
     jsv_JcScreenCaptureNoneFactory[0] = JNULL;
 }
 jci_JcScreenCaptureNoneFactory: bool;
+jcf_JcScreenCaptureNoneFactory: bool;
 jdc_JcScreenCaptureNoneFactory: *JDesc;
 jdesc_JcScreenCaptureNoneFactory :: () -> *JDesc {
     if jdc_JcScreenCaptureNoneFactory return jdc_JcScreenCaptureNoneFactory;
@@ -35,13 +36,26 @@ jdisp_JcScreenCaptureNoneFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcScreenCaptureNoneFactory_m_jclinit_0 :: () -> JV {
+jcb_JcScreenCaptureNoneFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcScreenCapture_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcScreenCaptureNoneFactory[X_JcScreenCaptureNoneFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcScreenCaptureNoneFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcScreenCaptureNoneFactory {
+        jr_init_failed(jdesc_JcScreenCaptureNoneFactory());
+        return JNULL;
+    }
     if !jci_JcScreenCaptureNoneFactory {
         jci_JcScreenCaptureNoneFactory = true;
-        jt1 = s_JcScreenCapture_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcScreenCaptureNoneFactory[X_JcScreenCaptureNoneFactory_f_instance] = jt1;
+        jcb_JcScreenCaptureNoneFactory();
+        if jxp {
+            jcf_JcScreenCaptureNoneFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

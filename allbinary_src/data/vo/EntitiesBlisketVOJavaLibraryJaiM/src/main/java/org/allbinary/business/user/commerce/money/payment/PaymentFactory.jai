@@ -6,6 +6,7 @@ jsv_JcPaymentFactory: [1] JV;
 jsd_JcPaymentFactory :: () {
 }
 jci_JcPaymentFactory: bool;
+jcf_JcPaymentFactory: bool;
 jdc_JcPaymentFactory: *JDesc;
 jdesc_JcPaymentFactory :: () -> *JDesc {
     if jdc_JcPaymentFactory return jdc_JcPaymentFactory;
@@ -33,9 +34,22 @@ jdisp_JcPaymentFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPaymentFactory :: () -> JV {
+    return JNULL;
+}
 s_JcPaymentFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentFactory {
+        jr_init_failed(jdesc_JcPaymentFactory());
+        return JNULL;
+    }
     if !jci_JcPaymentFactory {
         jci_JcPaymentFactory = true;
+        jcb_JcPaymentFactory();
+        if jxp {
+            jcf_JcPaymentFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

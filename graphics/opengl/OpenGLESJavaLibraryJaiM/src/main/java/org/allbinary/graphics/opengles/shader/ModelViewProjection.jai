@@ -9,6 +9,7 @@ jsd_JcModelViewProjection :: () {
     jsv_JcModelViewProjection[0] = JNULL;
 }
 jci_JcModelViewProjection: bool;
+jcf_JcModelViewProjection: bool;
 jdc_JcModelViewProjection: *JDesc;
 jdesc_JcModelViewProjection :: () -> *JDesc {
     if jdc_JcModelViewProjection return jdc_JcModelViewProjection;
@@ -38,13 +39,26 @@ jdisp_JcModelViewProjection :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcModelViewProjection_m_jclinit_0 :: () -> JV {
+jcb_JcModelViewProjection :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModelViewProjection_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcModelViewProjection[X_JcModelViewProjection_f_instance] = jt1;
+    return JNULL;
+}
+s_JcModelViewProjection_m_jclinit_0 :: () -> JV {
+    if jcf_JcModelViewProjection {
+        jr_init_failed(jdesc_JcModelViewProjection());
+        return JNULL;
+    }
     if !jci_JcModelViewProjection {
         jci_JcModelViewProjection = true;
-        jt1 = s_JcModelViewProjection_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcModelViewProjection[X_JcModelViewProjection_f_instance] = jt1;
+        jcb_JcModelViewProjection();
+        if jxp {
+            jcf_JcModelViewProjection = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsd_JcGameFeatureChoiceGroups :: () {
     jsv_JcGameFeatureChoiceGroups[1] = JNULL;
 }
 jci_JcGameFeatureChoiceGroups: bool;
+jcf_JcGameFeatureChoiceGroups: bool;
 jdc_JcGameFeatureChoiceGroups: *JDesc;
 jdesc_JcGameFeatureChoiceGroups :: () -> *JDesc {
     if jdc_JcGameFeatureChoiceGroups return jdc_JcGameFeatureChoiceGroups;
@@ -45,16 +46,29 @@ jdisp_JcGameFeatureChoiceGroups :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameFeatureChoiceGroups_m_jclinit_0 :: () -> JV {
+jcb_JcGameFeatureChoiceGroups :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameFeatureChoiceGroups_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameFeatureChoiceGroups[X_JcGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsExclusive] = jt1;
+    jt1 = s_JcGameFeatureChoiceGroups_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameFeatureChoiceGroups[X_JcGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsMultiple] = jt1;
+    return JNULL;
+}
+s_JcGameFeatureChoiceGroups_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameFeatureChoiceGroups {
+        jr_init_failed(jdesc_JcGameFeatureChoiceGroups());
+        return JNULL;
+    }
     if !jci_JcGameFeatureChoiceGroups {
         jci_JcGameFeatureChoiceGroups = true;
-        jt1 = s_JcGameFeatureChoiceGroups_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameFeatureChoiceGroups[X_JcGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsExclusive] = jt1;
-        jt1 = s_JcGameFeatureChoiceGroups_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameFeatureChoiceGroups[X_JcGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsMultiple] = jt1;
+        jcb_JcGameFeatureChoiceGroups();
+        if jxp {
+            jcf_JcGameFeatureChoiceGroups = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

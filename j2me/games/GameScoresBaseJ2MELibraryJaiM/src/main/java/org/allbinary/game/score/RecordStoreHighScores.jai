@@ -9,6 +9,7 @@
 //@sel Z_jm__isTooManyHighScores_0
 //@sel Z_jm__isBestScore_1
 //@sel Z_jm__toString_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 //@fld Q_f__platformRecordIdUtil
@@ -18,18 +19,22 @@
 //@fld Q_f__gameInfo
 //@fld Q_f__abeClientInformation
 //@fld Q_f__recordComparatorInterface
-jsv_JcRecordStoreHighScores: [1] JV;
-X_JcRecordStoreHighScores_f_hashTable :: 0;
+jsv_JcRecordStoreHighScores: [2] JV;
+X_JcRecordStoreHighScores_f_CLASS__LOCK__OBJECT :: 0;
+X_JcRecordStoreHighScores_f_hashTable :: 1;
 jsd_JcRecordStoreHighScores :: () {
     jsv_JcRecordStoreHighScores[0] = JNULL;
+    jsv_JcRecordStoreHighScores[1] = JNULL;
 }
 jci_JcRecordStoreHighScores: bool;
+jcf_JcRecordStoreHighScores: bool;
 jdc_JcRecordStoreHighScores: *JDesc;
 jdesc_JcRecordStoreHighScores :: () -> *JDesc {
     if jdc_JcRecordStoreHighScores return jdc_JcRecordStoreHighScores;
     d := jr_desc_new("JcRecordStoreHighScores", "org.allbinary.game.score", "class", jhas_JcRecordStoreHighScores, jdisp_JcRecordStoreHighScores, jr_no_new_instance);
     jdc_JcRecordStoreHighScores = d;
     jr_set_super(d, jdesc_JcHighScores());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__commonStrings, JNULL);
     jr_add_slot(d, Q_f__platformRecordIdUtil, JNULL);
@@ -71,17 +76,33 @@ jdisp_JcRecordStoreHighScores :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcRecordStoreHighScores_m_jclinit_0 :: () -> JV {
+jcb_JcRecordStoreHighScores :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcHighScores_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcRecordStoreHighScores[X_JcRecordStoreHighScores_f_CLASS__LOCK__OBJECT] = jt1;
+    jt1 = s_JcStdUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
+    if jxp return JNULL;
+    jsv_JcRecordStoreHighScores[X_JcRecordStoreHighScores_f_hashTable] = jt2;
+    return JNULL;
+}
+s_JcRecordStoreHighScores_m_jclinit_0 :: () -> JV {
+    if jcf_JcRecordStoreHighScores {
+        jr_init_failed(jdesc_JcRecordStoreHighScores());
+        return JNULL;
+    }
     if !jci_JcRecordStoreHighScores {
         jci_JcRecordStoreHighScores = true;
-        jt1 = s_JcHighScores_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStdUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
-        if jxp return JNULL;
-        jsv_JcRecordStoreHighScores[X_JcRecordStoreHighScores_f_hashTable] = jt2;
+        jcb_JcRecordStoreHighScores();
+        if jxp {
+            jcf_JcRecordStoreHighScores = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -111,6 +132,10 @@ i_JcRecordStoreHighScores_m_jinit__JcRecordStoreHighScores_6 :: (jthis: JV, a1: 
     v_l__recordComparatorInterface: JV = a6;
     jt1: JV;
     jt1 = i_JcHighScores_m_jinit__JcHighScores_3(jthis, v_l__name, v_l__heading, v_l__columnTwoHeading);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -154,6 +179,7 @@ s_JcRecordStoreHighScores_m_jm__getInstance_6 :: (a1: JV, a2: JV, a3: JV, a4: JV
     jt1, jt2, jt3: JV;
     s_JcRecordStoreHighScores_m_jclinit_0();
     if jxp return JNULL;
+    jt1 = jsv_JcRecordStoreHighScores[X_JcRecordStoreHighScores_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcRecordStoreHighScores[X_JcRecordStoreHighScores_f_hashTable];
     jt2 = jr_send(jt1, Z_jm__get_1, JV.[v_l__highScoreName]);
     if jxp return JNULL;
@@ -216,6 +242,8 @@ i_JcRecordStoreHighScores_m_jm__addHighScore_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         return jt1;
     }
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jss_JcNullRecordStore();
     if jxp return JNULL;
     jt1 = jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE];
@@ -890,6 +918,8 @@ i_JcRecordStoreHighScores_m_jm__isBestScore_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         return jt1;
     }
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     while jty1 := true {
         jt1 = jr_send(jthis, Z_jm__isTooManyHighScores_0, JV.[]);
         if jxp break jty1;

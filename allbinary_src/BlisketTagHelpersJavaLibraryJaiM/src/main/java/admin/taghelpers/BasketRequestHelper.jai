@@ -20,6 +20,7 @@ jsv_JcBasketRequestHelper: [1] JV;
 jsd_JcBasketRequestHelper :: () {
 }
 jci_JcBasketRequestHelper: bool;
+jcf_JcBasketRequestHelper: bool;
 jdc_JcBasketRequestHelper: *JDesc;
 jdesc_JcBasketRequestHelper :: () -> *JDesc {
     if jdc_JcBasketRequestHelper return jdc_JcBasketRequestHelper;
@@ -62,12 +63,25 @@ jdisp_JcBasketRequestHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasketRequestHelper_m_jclinit_0 :: () -> JV {
+jcb_JcBasketRequestHelper :: () -> JV {
     jt1: JV;
+    jt1 = s_JcTagHelper_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasketRequestHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasketRequestHelper {
+        jr_init_failed(jdesc_JcBasketRequestHelper());
+        return JNULL;
+    }
     if !jci_JcBasketRequestHelper {
         jci_JcBasketRequestHelper = true;
-        jt1 = s_JcTagHelper_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcBasketRequestHelper();
+        if jxp {
+            jcf_JcBasketRequestHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

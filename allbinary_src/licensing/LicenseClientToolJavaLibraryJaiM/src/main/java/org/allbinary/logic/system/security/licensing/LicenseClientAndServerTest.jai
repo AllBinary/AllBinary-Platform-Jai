@@ -3,18 +3,21 @@
 //@class JcLicenseClientAndServerTest class
 //@sel Z_jinit__JcLicenseClientAndServerTest_1
 //@sel Z_jm__test_0
+//@fld Q_f__lockObject
 //@fld Q_f__logUtil
 //@fld Q_f__vector
 jsv_JcLicenseClientAndServerTest: [1] JV;
 jsd_JcLicenseClientAndServerTest :: () {
 }
 jci_JcLicenseClientAndServerTest: bool;
+jcf_JcLicenseClientAndServerTest: bool;
 jdc_JcLicenseClientAndServerTest: *JDesc;
 jdesc_JcLicenseClientAndServerTest :: () -> *JDesc {
     if jdc_JcLicenseClientAndServerTest return jdc_JcLicenseClientAndServerTest;
     d := jr_desc_new("JcLicenseClientAndServerTest", "org.allbinary.logic.system.security.licensing", "class", jhas_JcLicenseClientAndServerTest, jdisp_JcLicenseClientAndServerTest, jr_no_new_instance);
     jdc_JcLicenseClientAndServerTest = d;
     jr_set_super(d, jdesc_JObject());
+    jr_add_slot(d, Q_f__lockObject, JNULL);
     jr_add_slot(d, Q_f__logUtil, JNULL);
     jr_add_slot(d, Q_f__vector, JNULL);
     jr_link(d);
@@ -37,9 +40,22 @@ jdisp_JcLicenseClientAndServerTest :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcLicenseClientAndServerTest :: () -> JV {
+    return JNULL;
+}
 s_JcLicenseClientAndServerTest_m_jclinit_0 :: () -> JV {
+    if jcf_JcLicenseClientAndServerTest {
+        jr_init_failed(jdesc_JcLicenseClientAndServerTest());
+        return JNULL;
+    }
     if !jci_JcLicenseClientAndServerTest {
         jci_JcLicenseClientAndServerTest = true;
+        jcb_JcLicenseClientAndServerTest();
+        if jxp {
+            jcf_JcLicenseClientAndServerTest = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -64,6 +80,10 @@ i_JcLicenseClientAndServerTest_m_jinit__JcLicenseClientAndServerTest_1 :: (jthis
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8: JV;
     jb1: bool;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
+    if jxp return JNULL;
+    jt1 = s_JcSynchObject_m_jnew_0();
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
     jt1 = s_JcLogUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -163,6 +183,8 @@ i_JcLicenseClientAndServerTest_m_jm__test_0 :: (jthis: JV) -> JV {
     jb1: bool;
     jex1: JV;
     jex3: JV;
+    jt1 = jr_getf(jthis, Q_f__lockObject);
+    if jxp return JNULL;
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__stringBuffer = jt1;

@@ -8,6 +8,7 @@ jsv_JcTickableLayerProcessor: [1] JV;
 jsd_JcTickableLayerProcessor :: () {
 }
 jci_JcTickableLayerProcessor: bool;
+jcf_JcTickableLayerProcessor: bool;
 jdc_JcTickableLayerProcessor: *JDesc;
 jdesc_JcTickableLayerProcessor :: () -> *JDesc {
     if jdc_JcTickableLayerProcessor return jdc_JcTickableLayerProcessor;
@@ -39,12 +40,25 @@ jdisp_JcTickableLayerProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcTickableLayerProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcTickableLayerProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcTickableLayerProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcTickableLayerProcessor {
+        jr_init_failed(jdesc_JcTickableLayerProcessor());
+        return JNULL;
+    }
     if !jci_JcTickableLayerProcessor {
         jci_JcTickableLayerProcessor = true;
-        jt1 = s_JcLayerProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcTickableLayerProcessor();
+        if jxp {
+            jcf_JcTickableLayerProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

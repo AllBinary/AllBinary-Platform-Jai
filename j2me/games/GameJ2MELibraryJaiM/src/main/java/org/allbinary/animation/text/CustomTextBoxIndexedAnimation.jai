@@ -21,6 +21,7 @@ jsv_JcCustomTextBoxIndexedAnimation: [1] JV;
 jsd_JcCustomTextBoxIndexedAnimation :: () {
 }
 jci_JcCustomTextBoxIndexedAnimation: bool;
+jcf_JcCustomTextBoxIndexedAnimation: bool;
 jdc_JcCustomTextBoxIndexedAnimation: *JDesc;
 jdesc_JcCustomTextBoxIndexedAnimation :: () -> *JDesc {
     if jdc_JcCustomTextBoxIndexedAnimation return jdc_JcCustomTextBoxIndexedAnimation;
@@ -74,12 +75,25 @@ jdisp_JcCustomTextBoxIndexedAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomTextBoxIndexedAnimation_m_jclinit_0 :: () -> JV {
+jcb_JcCustomTextBoxIndexedAnimation :: () -> JV {
     jt1: JV;
+    jt1 = s_JcIndexedAnimation_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomTextBoxIndexedAnimation_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomTextBoxIndexedAnimation {
+        jr_init_failed(jdesc_JcCustomTextBoxIndexedAnimation());
+        return JNULL;
+    }
     if !jci_JcCustomTextBoxIndexedAnimation {
         jci_JcCustomTextBoxIndexedAnimation = true;
-        jt1 = s_JcIndexedAnimation_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomTextBoxIndexedAnimation();
+        if jxp {
+            jcf_JcCustomTextBoxIndexedAnimation = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
@@ -170,9 +184,22 @@ i_JcCustomTextBoxIndexedAnimation_m_jm__updateMeasurement_1 :: (jthis: JV, a1: J
 i_JcCustomTextBoxIndexedAnimation_m_jm__setText_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__text: JV = a1;
     jt1, jt2, jt3: JV;
+    jb1, jb2: bool;
     jt1 = jr_getf(jthis, Q_f__lastText);
     if jxp return JNULL;
-    if !jr_jeq(jt1, v_l__text) {
+    jb2 = !jr_jeq(jt1, v_l__text);
+    if !jb2 {
+        jb1 = !jr_jeq(v_l__text, JNULL);
+        if jb1 {
+            jt2 = jr_send(jthis, Z_jm__getText_0, JV.[]);
+            if jxp return JNULL;
+            jt3 = jr_send(v_l__text, Z_jm__equals_1, JV.[jt2]);
+            if jxp return JNULL;
+            jb1 = !(jr_tb(jt3));
+        }
+        jb2 = jb1;
+    }
+    if jb2 {
         jr_setf(jthis, Q_f__hasChanged, jB(true));
         if jxp return JNULL;
         jr_setf(jthis, Q_f__lastText, v_l__text);

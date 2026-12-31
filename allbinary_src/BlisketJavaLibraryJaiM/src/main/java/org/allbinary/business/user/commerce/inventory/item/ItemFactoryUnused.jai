@@ -6,6 +6,7 @@ jsv_JcItemFactoryUnused: [1] JV;
 jsd_JcItemFactoryUnused :: () {
 }
 jci_JcItemFactoryUnused: bool;
+jcf_JcItemFactoryUnused: bool;
 jdc_JcItemFactoryUnused: *JDesc;
 jdesc_JcItemFactoryUnused :: () -> *JDesc {
     if jdc_JcItemFactoryUnused return jdc_JcItemFactoryUnused;
@@ -33,9 +34,22 @@ jdisp_JcItemFactoryUnused :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcItemFactoryUnused :: () -> JV {
+    return JNULL;
+}
 s_JcItemFactoryUnused_m_jclinit_0 :: () -> JV {
+    if jcf_JcItemFactoryUnused {
+        jr_init_failed(jdesc_JcItemFactoryUnused());
+        return JNULL;
+    }
     if !jci_JcItemFactoryUnused {
         jci_JcItemFactoryUnused = true;
+        jcb_JcItemFactoryUnused();
+        if jxp {
+            jcf_JcItemFactoryUnused = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

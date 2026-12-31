@@ -10,6 +10,7 @@ jsd_JcGameSpeed :: () {
     jsv_JcGameSpeed[0] = JNULL;
 }
 jci_JcGameSpeed: bool;
+jcf_JcGameSpeed: bool;
 jdc_JcGameSpeed: *JDesc;
 jdesc_JcGameSpeed :: () -> *JDesc {
     if jdc_JcGameSpeed return jdc_JcGameSpeed;
@@ -41,13 +42,26 @@ jdisp_JcGameSpeed :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameSpeed_m_jclinit_0 :: () -> JV {
+jcb_JcGameSpeed :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameSpeed_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameSpeed[X_JcGameSpeed_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameSpeed_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameSpeed {
+        jr_init_failed(jdesc_JcGameSpeed());
+        return JNULL;
+    }
     if !jci_JcGameSpeed {
         jci_JcGameSpeed = true;
-        jt1 = s_JcGameSpeed_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameSpeed[X_JcGameSpeed_f_instance] = jt1;
+        jcb_JcGameSpeed();
+        if jxp {
+            jcf_JcGameSpeed = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

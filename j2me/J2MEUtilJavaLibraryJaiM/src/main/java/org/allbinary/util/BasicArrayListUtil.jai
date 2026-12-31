@@ -16,6 +16,7 @@ jsd_JcBasicArrayListUtil :: () {
     jsv_JcBasicArrayListUtil[0] = JNULL;
 }
 jci_JcBasicArrayListUtil: bool;
+jcf_JcBasicArrayListUtil: bool;
 jdc_JcBasicArrayListUtil: *JDesc;
 jdesc_JcBasicArrayListUtil :: () -> *JDesc {
     if jdc_JcBasicArrayListUtil return jdc_JcBasicArrayListUtil;
@@ -56,13 +57,26 @@ jdisp_JcBasicArrayListUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcBasicArrayListUtil_m_jclinit_0 :: () -> JV {
+jcb_JcBasicArrayListUtil :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBasicArrayListUtil_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcBasicArrayListUtil[X_JcBasicArrayListUtil_f_instance] = jt1;
+    return JNULL;
+}
+s_JcBasicArrayListUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcBasicArrayListUtil {
+        jr_init_failed(jdesc_JcBasicArrayListUtil());
+        return JNULL;
+    }
     if !jci_JcBasicArrayListUtil {
         jci_JcBasicArrayListUtil = true;
-        jt1 = s_JcBasicArrayListUtil_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcBasicArrayListUtil[X_JcBasicArrayListUtil_f_instance] = jt1;
+        jcb_JcBasicArrayListUtil();
+        if jxp {
+            jcf_JcBasicArrayListUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

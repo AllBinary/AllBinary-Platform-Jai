@@ -9,6 +9,7 @@ jsv_JcFormPaintable: [1] JV;
 jsd_JcFormPaintable :: () {
 }
 jci_JcFormPaintable: bool;
+jcf_JcFormPaintable: bool;
 jdc_JcFormPaintable: *JDesc;
 jdesc_JcFormPaintable :: () -> *JDesc {
     if jdc_JcFormPaintable return jdc_JcFormPaintable;
@@ -38,12 +39,25 @@ jdisp_JcFormPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcFormPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcFormPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcFormPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcFormPaintable {
+        jr_init_failed(jdesc_JcFormPaintable());
+        return JNULL;
+    }
     if !jci_JcFormPaintable {
         jci_JcFormPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcFormPaintable();
+        if jxp {
+            jcf_JcFormPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

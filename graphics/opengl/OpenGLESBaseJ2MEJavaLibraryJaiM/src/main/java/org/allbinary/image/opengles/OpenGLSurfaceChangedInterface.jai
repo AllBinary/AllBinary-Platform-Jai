@@ -6,6 +6,7 @@ jsv_JcOpenGLSurfaceChangedInterface: [1] JV;
 jsd_JcOpenGLSurfaceChangedInterface :: () {
 }
 jci_JcOpenGLSurfaceChangedInterface: bool;
+jcf_JcOpenGLSurfaceChangedInterface: bool;
 jdc_JcOpenGLSurfaceChangedInterface: *JDesc;
 jdesc_JcOpenGLSurfaceChangedInterface :: () -> *JDesc {
     if jdc_JcOpenGLSurfaceChangedInterface return jdc_JcOpenGLSurfaceChangedInterface;
@@ -30,9 +31,22 @@ jdisp_JcOpenGLSurfaceChangedInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOpenGLSurfaceChangedInterface :: () -> JV {
+    return JNULL;
+}
 s_JcOpenGLSurfaceChangedInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLSurfaceChangedInterface {
+        jr_init_failed(jdesc_JcOpenGLSurfaceChangedInterface());
+        return JNULL;
+    }
     if !jci_JcOpenGLSurfaceChangedInterface {
         jci_JcOpenGLSurfaceChangedInterface = true;
+        jcb_JcOpenGLSurfaceChangedInterface();
+        if jxp {
+            jcf_JcOpenGLSurfaceChangedInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcValidatorFactory: [1] JV;
 jsd_JcValidatorFactory :: () {
 }
 jci_JcValidatorFactory: bool;
+jcf_JcValidatorFactory: bool;
 jdc_JcValidatorFactory: *JDesc;
 jdesc_JcValidatorFactory :: () -> *JDesc {
     if jdc_JcValidatorFactory return jdc_JcValidatorFactory;
@@ -33,9 +34,22 @@ jdisp_JcValidatorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcValidatorFactory :: () -> JV {
+    return JNULL;
+}
 s_JcValidatorFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcValidatorFactory {
+        jr_init_failed(jdesc_JcValidatorFactory());
+        return JNULL;
+    }
     if !jci_JcValidatorFactory {
         jci_JcValidatorFactory = true;
+        jcb_JcValidatorFactory();
+        if jxp {
+            jcf_JcValidatorFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

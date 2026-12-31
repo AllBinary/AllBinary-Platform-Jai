@@ -7,6 +7,7 @@ jsv_JcLeftToRightImageAnimationFactory: [1] JV;
 jsd_JcLeftToRightImageAnimationFactory :: () {
 }
 jci_JcLeftToRightImageAnimationFactory: bool;
+jcf_JcLeftToRightImageAnimationFactory: bool;
 jdc_JcLeftToRightImageAnimationFactory: *JDesc;
 jdesc_JcLeftToRightImageAnimationFactory :: () -> *JDesc {
     if jdc_JcLeftToRightImageAnimationFactory return jdc_JcLeftToRightImageAnimationFactory;
@@ -33,12 +34,25 @@ jdisp_JcLeftToRightImageAnimationFactory :: (s: s32, jthis: JV, a: [] JV) -> JV 
     }
     return jr_no_method(jthis, s);
 }
-s_JcLeftToRightImageAnimationFactory_m_jclinit_0 :: () -> JV {
+jcb_JcLeftToRightImageAnimationFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLeftToRightImageAnimationFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcLeftToRightImageAnimationFactory {
+        jr_init_failed(jdesc_JcLeftToRightImageAnimationFactory());
+        return JNULL;
+    }
     if !jci_JcLeftToRightImageAnimationFactory {
         jci_JcLeftToRightImageAnimationFactory = true;
-        jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLeftToRightImageAnimationFactory();
+        if jxp {
+            jcf_JcLeftToRightImageAnimationFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

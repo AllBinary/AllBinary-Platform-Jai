@@ -7,6 +7,7 @@ jsv_JcOpenGLESGL10ImageFactory: [1] JV;
 jsd_JcOpenGLESGL10ImageFactory :: () {
 }
 jci_JcOpenGLESGL10ImageFactory: bool;
+jcf_JcOpenGLESGL10ImageFactory: bool;
 jdc_JcOpenGLESGL10ImageFactory: *JDesc;
 jdesc_JcOpenGLESGL10ImageFactory :: () -> *JDesc {
     if jdc_JcOpenGLESGL10ImageFactory return jdc_JcOpenGLESGL10ImageFactory;
@@ -36,12 +37,25 @@ jdisp_JcOpenGLESGL10ImageFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOpenGLESGL10ImageFactory_m_jclinit_0 :: () -> JV {
+jcb_JcOpenGLESGL10ImageFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcOpenGLImageFactory_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOpenGLESGL10ImageFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLESGL10ImageFactory {
+        jr_init_failed(jdesc_JcOpenGLESGL10ImageFactory());
+        return JNULL;
+    }
     if !jci_JcOpenGLESGL10ImageFactory {
         jci_JcOpenGLESGL10ImageFactory = true;
-        jt1 = s_JcOpenGLImageFactory_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOpenGLESGL10ImageFactory();
+        if jxp {
+            jcf_JcOpenGLESGL10ImageFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

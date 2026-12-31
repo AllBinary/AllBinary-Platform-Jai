@@ -9,6 +9,7 @@ jsv_JcCollidableRTSBehavior: [1] JV;
 jsd_JcCollidableRTSBehavior :: () {
 }
 jci_JcCollidableRTSBehavior: bool;
+jcf_JcCollidableRTSBehavior: bool;
 jdc_JcCollidableRTSBehavior: *JDesc;
 jdesc_JcCollidableRTSBehavior :: () -> *JDesc {
     if jdc_JcCollidableRTSBehavior return jdc_JcCollidableRTSBehavior;
@@ -39,12 +40,25 @@ jdisp_JcCollidableRTSBehavior :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCollidableRTSBehavior_m_jclinit_0 :: () -> JV {
+jcb_JcCollidableRTSBehavior :: () -> JV {
     jt1: JV;
+    jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCollidableRTSBehavior_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollidableRTSBehavior {
+        jr_init_failed(jdesc_JcCollidableRTSBehavior());
+        return JNULL;
+    }
     if !jci_JcCollidableRTSBehavior {
         jci_JcCollidableRTSBehavior = true;
-        jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCollidableRTSBehavior();
+        if jxp {
+            jcf_JcCollidableRTSBehavior = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

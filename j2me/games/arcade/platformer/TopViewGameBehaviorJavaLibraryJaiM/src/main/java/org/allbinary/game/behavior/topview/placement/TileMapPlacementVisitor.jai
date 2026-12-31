@@ -7,6 +7,7 @@ jsv_JcTileMapPlacementVisitor: [1] JV;
 jsd_JcTileMapPlacementVisitor :: () {
 }
 jci_JcTileMapPlacementVisitor: bool;
+jcf_JcTileMapPlacementVisitor: bool;
 jdc_JcTileMapPlacementVisitor: *JDesc;
 jdesc_JcTileMapPlacementVisitor :: () -> *JDesc {
     if jdc_JcTileMapPlacementVisitor return jdc_JcTileMapPlacementVisitor;
@@ -36,9 +37,22 @@ jdisp_JcTileMapPlacementVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcTileMapPlacementVisitor :: () -> JV {
+    return JNULL;
+}
 s_JcTileMapPlacementVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcTileMapPlacementVisitor {
+        jr_init_failed(jdesc_JcTileMapPlacementVisitor());
+        return JNULL;
+    }
     if !jci_JcTileMapPlacementVisitor {
         jci_JcTileMapPlacementVisitor = true;
+        jcb_JcTileMapPlacementVisitor();
+        if jxp {
+            jcf_JcTileMapPlacementVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

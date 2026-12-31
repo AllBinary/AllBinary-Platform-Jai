@@ -9,6 +9,7 @@ jsv_JcCustomerStoreAdminUser: [1] JV;
 jsd_JcCustomerStoreAdminUser :: () {
 }
 jci_JcCustomerStoreAdminUser: bool;
+jcf_JcCustomerStoreAdminUser: bool;
 jdc_JcCustomerStoreAdminUser: *JDesc;
 jdesc_JcCustomerStoreAdminUser :: () -> *JDesc {
     if jdc_JcCustomerStoreAdminUser return jdc_JcCustomerStoreAdminUser;
@@ -42,12 +43,25 @@ jdisp_JcCustomerStoreAdminUser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCustomerStoreAdminUser_m_jclinit_0 :: () -> JV {
+jcb_JcCustomerStoreAdminUser :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUser_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomerStoreAdminUser_m_jclinit_0 :: () -> JV {
+    if jcf_JcCustomerStoreAdminUser {
+        jr_init_failed(jdesc_JcCustomerStoreAdminUser());
+        return JNULL;
+    }
     if !jci_JcCustomerStoreAdminUser {
         jci_JcCustomerStoreAdminUser = true;
-        jt1 = s_JcUser_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCustomerStoreAdminUser();
+        if jxp {
+            jcf_JcCustomerStoreAdminUser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

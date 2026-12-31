@@ -6,6 +6,7 @@ jsv_JcDomDocumentMappingInterface: [1] JV;
 jsd_JcDomDocumentMappingInterface :: () {
 }
 jci_JcDomDocumentMappingInterface: bool;
+jcf_JcDomDocumentMappingInterface: bool;
 jdc_JcDomDocumentMappingInterface: *JDesc;
 jdesc_JcDomDocumentMappingInterface :: () -> *JDesc {
     if jdc_JcDomDocumentMappingInterface return jdc_JcDomDocumentMappingInterface;
@@ -30,9 +31,22 @@ jdisp_JcDomDocumentMappingInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDomDocumentMappingInterface :: () -> JV {
+    return JNULL;
+}
 s_JcDomDocumentMappingInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcDomDocumentMappingInterface {
+        jr_init_failed(jdesc_JcDomDocumentMappingInterface());
+        return JNULL;
+    }
     if !jci_JcDomDocumentMappingInterface {
         jci_JcDomDocumentMappingInterface = true;
+        jcb_JcDomDocumentMappingInterface();
+        if jxp {
+            jcf_JcDomDocumentMappingInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

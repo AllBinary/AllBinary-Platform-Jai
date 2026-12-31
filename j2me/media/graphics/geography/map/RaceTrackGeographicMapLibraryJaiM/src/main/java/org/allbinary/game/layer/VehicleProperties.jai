@@ -11,6 +11,7 @@ jsv_JcVehicleProperties: [1] JV;
 jsd_JcVehicleProperties :: () {
 }
 jci_JcVehicleProperties: bool;
+jcf_JcVehicleProperties: bool;
 jdc_JcVehicleProperties: *JDesc;
 jdesc_JcVehicleProperties :: () -> *JDesc {
     if jdc_JcVehicleProperties return jdc_JcVehicleProperties;
@@ -43,9 +44,22 @@ jdisp_JcVehicleProperties :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcVehicleProperties :: () -> JV {
+    return JNULL;
+}
 s_JcVehicleProperties_m_jclinit_0 :: () -> JV {
+    if jcf_JcVehicleProperties {
+        jr_init_failed(jdesc_JcVehicleProperties());
+        return JNULL;
+    }
     if !jci_JcVehicleProperties {
         jci_JcVehicleProperties = true;
+        jcb_JcVehicleProperties();
+        if jxp {
+            jcf_JcVehicleProperties = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

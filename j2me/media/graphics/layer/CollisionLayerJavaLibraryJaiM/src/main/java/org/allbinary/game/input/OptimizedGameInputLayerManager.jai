@@ -6,6 +6,7 @@ jsv_JcOptimizedGameInputLayerManager: [1] JV;
 jsd_JcOptimizedGameInputLayerManager :: () {
 }
 jci_JcOptimizedGameInputLayerManager: bool;
+jcf_JcOptimizedGameInputLayerManager: bool;
 jdc_JcOptimizedGameInputLayerManager: *JDesc;
 jdesc_JcOptimizedGameInputLayerManager :: () -> *JDesc {
     if jdc_JcOptimizedGameInputLayerManager return jdc_JcOptimizedGameInputLayerManager;
@@ -33,12 +34,25 @@ jdisp_JcOptimizedGameInputLayerManager :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcOptimizedGameInputLayerManager_m_jclinit_0 :: () -> JV {
+jcb_JcOptimizedGameInputLayerManager :: () -> JV {
     jt1: JV;
+    jt1 = s_JcLayerManager_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcOptimizedGameInputLayerManager_m_jclinit_0 :: () -> JV {
+    if jcf_JcOptimizedGameInputLayerManager {
+        jr_init_failed(jdesc_JcOptimizedGameInputLayerManager());
+        return JNULL;
+    }
     if !jci_JcOptimizedGameInputLayerManager {
         jci_JcOptimizedGameInputLayerManager = true;
-        jt1 = s_JcLayerManager_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcOptimizedGameInputLayerManager();
+        if jxp {
+            jcf_JcOptimizedGameInputLayerManager = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

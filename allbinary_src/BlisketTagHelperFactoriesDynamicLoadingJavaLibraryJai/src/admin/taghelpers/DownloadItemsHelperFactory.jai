@@ -11,6 +11,7 @@ jsd_JcDownloadItemsHelperFactory :: () {
     jsv_JcDownloadItemsHelperFactory[1] = JNULL;
 }
 jci_JcDownloadItemsHelperFactory: bool;
+jcf_JcDownloadItemsHelperFactory: bool;
 jdc_JcDownloadItemsHelperFactory: *JDesc;
 jdesc_JcDownloadItemsHelperFactory :: () -> *JDesc {
     if jdc_JcDownloadItemsHelperFactory return jdc_JcDownloadItemsHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcDownloadItemsHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcDownloadItemsHelperFactory :: () -> JV {
+    jsv_JcDownloadItemsHelperFactory[X_JcDownloadItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.DownloadItemsHelper");
+    jsv_JcDownloadItemsHelperFactory[X_JcDownloadItemsHelperFactory_f_FACTORYNAME] = jr_s("DownloadItemsHelperFactory");
+    return JNULL;
+}
 s_JcDownloadItemsHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcDownloadItemsHelperFactory {
+        jr_init_failed(jdesc_JcDownloadItemsHelperFactory());
+        return JNULL;
+    }
     if !jci_JcDownloadItemsHelperFactory {
         jci_JcDownloadItemsHelperFactory = true;
-        jsv_JcDownloadItemsHelperFactory[X_JcDownloadItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.DownloadItemsHelper");
-        jsv_JcDownloadItemsHelperFactory[X_JcDownloadItemsHelperFactory_f_FACTORYNAME] = jr_s("DownloadItemsHelperFactory");
+        jcb_JcDownloadItemsHelperFactory();
+        if jxp {
+            jcf_JcDownloadItemsHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

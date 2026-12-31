@@ -9,6 +9,7 @@ jsv_JcHttpContextView: [1] JV;
 jsd_JcHttpContextView :: () {
 }
 jci_JcHttpContextView: bool;
+jcf_JcHttpContextView: bool;
 jdc_JcHttpContextView: *JDesc;
 jdesc_JcHttpContextView :: () -> *JDesc {
     if jdc_JcHttpContextView return jdc_JcHttpContextView;
@@ -37,12 +38,25 @@ jdisp_JcHttpContextView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcHttpContextView_m_jclinit_0 :: () -> JV {
+jcb_JcHttpContextView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcHttpContextView_m_jclinit_0 :: () -> JV {
+    if jcf_JcHttpContextView {
+        jr_init_failed(jdesc_JcHttpContextView());
+        return JNULL;
+    }
     if !jci_JcHttpContextView {
         jci_JcHttpContextView = true;
-        jt1 = s_JcHttpComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcHttpContextView();
+        if jxp {
+            jcf_JcHttpContextView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

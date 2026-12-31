@@ -11,6 +11,7 @@ jsd_JcCategoryHelperFactory :: () {
     jsv_JcCategoryHelperFactory[1] = JNULL;
 }
 jci_JcCategoryHelperFactory: bool;
+jcf_JcCategoryHelperFactory: bool;
 jdc_JcCategoryHelperFactory: *JDesc;
 jdesc_JcCategoryHelperFactory :: () -> *JDesc {
     if jdc_JcCategoryHelperFactory return jdc_JcCategoryHelperFactory;
@@ -41,11 +42,24 @@ jdisp_JcCategoryHelperFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCategoryHelperFactory :: () -> JV {
+    jsv_JcCategoryHelperFactory[X_JcCategoryHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.CategoryHelper");
+    jsv_JcCategoryHelperFactory[X_JcCategoryHelperFactory_f_FACTORYNAME] = jr_s("CategoryHelperFactory");
+    return JNULL;
+}
 s_JcCategoryHelperFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcCategoryHelperFactory {
+        jr_init_failed(jdesc_JcCategoryHelperFactory());
+        return JNULL;
+    }
     if !jci_JcCategoryHelperFactory {
         jci_JcCategoryHelperFactory = true;
-        jsv_JcCategoryHelperFactory[X_JcCategoryHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.CategoryHelper");
-        jsv_JcCategoryHelperFactory[X_JcCategoryHelperFactory_f_FACTORYNAME] = jr_s("CategoryHelperFactory");
+        jcb_JcCategoryHelperFactory();
+        if jxp {
+            jcf_JcCategoryHelperFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

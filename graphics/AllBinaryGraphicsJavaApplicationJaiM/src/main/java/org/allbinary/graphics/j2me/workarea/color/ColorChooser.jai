@@ -8,6 +8,7 @@ jsv_JcColorChooser: [1] JV;
 jsd_JcColorChooser :: () {
 }
 jci_JcColorChooser: bool;
+jcf_JcColorChooser: bool;
 jdc_JcColorChooser: *JDesc;
 jdesc_JcColorChooser :: () -> *JDesc {
     if jdc_JcColorChooser return jdc_JcColorChooser;
@@ -38,12 +39,25 @@ jdisp_JcColorChooser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcColorChooser_m_jclinit_0 :: () -> JV {
+jcb_JcColorChooser :: () -> JV {
     jt1: JV;
+    jt1 = s_JcJPanel_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcColorChooser_m_jclinit_0 :: () -> JV {
+    if jcf_JcColorChooser {
+        jr_init_failed(jdesc_JcColorChooser());
+        return JNULL;
+    }
     if !jci_JcColorChooser {
         jci_JcColorChooser = true;
-        jt1 = s_JcJPanel_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcColorChooser();
+        if jxp {
+            jcf_JcColorChooser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

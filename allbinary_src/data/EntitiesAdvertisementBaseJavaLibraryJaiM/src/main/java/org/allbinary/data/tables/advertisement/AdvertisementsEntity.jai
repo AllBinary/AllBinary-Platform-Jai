@@ -17,6 +17,7 @@ jsv_JcAdvertisementsEntity: [1] JV;
 jsd_JcAdvertisementsEntity :: () {
 }
 jci_JcAdvertisementsEntity: bool;
+jcf_JcAdvertisementsEntity: bool;
 jdc_JcAdvertisementsEntity: *JDesc;
 jdesc_JcAdvertisementsEntity :: () -> *JDesc {
     if jdc_JcAdvertisementsEntity return jdc_JcAdvertisementsEntity;
@@ -64,12 +65,25 @@ jdisp_JcAdvertisementsEntity :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAdvertisementsEntity_m_jclinit_0 :: () -> JV {
+jcb_JcAdvertisementsEntity :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbSqlBean_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdvertisementsEntity_m_jclinit_0 :: () -> JV {
+    if jcf_JcAdvertisementsEntity {
+        jr_init_failed(jdesc_JcAdvertisementsEntity());
+        return JNULL;
+    }
     if !jci_JcAdvertisementsEntity {
         jci_JcAdvertisementsEntity = true;
-        jt1 = s_JcAbSqlBean_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAdvertisementsEntity();
+        if jxp {
+            jcf_JcAdvertisementsEntity = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcInputMappingEvent: [1] JV;
 jsd_JcInputMappingEvent :: () {
 }
 jci_JcInputMappingEvent: bool;
+jcf_JcInputMappingEvent: bool;
 jdc_JcInputMappingEvent: *JDesc;
 jdesc_JcInputMappingEvent :: () -> *JDesc {
     if jdc_JcInputMappingEvent return jdc_JcInputMappingEvent;
@@ -38,12 +39,25 @@ jdisp_JcInputMappingEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInputMappingEvent_m_jclinit_0 :: () -> JV {
+jcb_JcInputMappingEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcInputMappingEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcInputMappingEvent {
+        jr_init_failed(jdesc_JcInputMappingEvent());
+        return JNULL;
+    }
     if !jci_JcInputMappingEvent {
         jci_JcInputMappingEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcInputMappingEvent();
+        if jxp {
+            jcf_JcInputMappingEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

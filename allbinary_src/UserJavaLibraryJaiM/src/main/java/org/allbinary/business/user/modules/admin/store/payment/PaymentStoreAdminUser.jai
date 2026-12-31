@@ -9,6 +9,7 @@ jsv_JcPaymentStoreAdminUser: [1] JV;
 jsd_JcPaymentStoreAdminUser :: () {
 }
 jci_JcPaymentStoreAdminUser: bool;
+jcf_JcPaymentStoreAdminUser: bool;
 jdc_JcPaymentStoreAdminUser: *JDesc;
 jdesc_JcPaymentStoreAdminUser :: () -> *JDesc {
     if jdc_JcPaymentStoreAdminUser return jdc_JcPaymentStoreAdminUser;
@@ -42,12 +43,25 @@ jdisp_JcPaymentStoreAdminUser :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPaymentStoreAdminUser_m_jclinit_0 :: () -> JV {
+jcb_JcPaymentStoreAdminUser :: () -> JV {
     jt1: JV;
+    jt1 = s_JcUser_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentStoreAdminUser_m_jclinit_0 :: () -> JV {
+    if jcf_JcPaymentStoreAdminUser {
+        jr_init_failed(jdesc_JcPaymentStoreAdminUser());
+        return JNULL;
+    }
     if !jci_JcPaymentStoreAdminUser {
         jci_JcPaymentStoreAdminUser = true;
-        jt1 = s_JcUser_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcPaymentStoreAdminUser();
+        if jxp {
+            jcf_JcPaymentStoreAdminUser = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

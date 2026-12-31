@@ -9,6 +9,7 @@ jsv_JcOpenGLVUtilBase: [1] JV;
 jsd_JcOpenGLVUtilBase :: () {
 }
 jci_JcOpenGLVUtilBase: bool;
+jcf_JcOpenGLVUtilBase: bool;
 jdc_JcOpenGLVUtilBase: *JDesc;
 jdesc_JcOpenGLVUtilBase :: () -> *JDesc {
     if jdc_JcOpenGLVUtilBase return jdc_JcOpenGLVUtilBase;
@@ -42,9 +43,22 @@ jdisp_JcOpenGLVUtilBase :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcOpenGLVUtilBase :: () -> JV {
+    return JNULL;
+}
 s_JcOpenGLVUtilBase_m_jclinit_0 :: () -> JV {
+    if jcf_JcOpenGLVUtilBase {
+        jr_init_failed(jdesc_JcOpenGLVUtilBase());
+        return JNULL;
+    }
     if !jci_JcOpenGLVUtilBase {
         jci_JcOpenGLVUtilBase = true;
+        jcb_JcOpenGLVUtilBase();
+        if jxp {
+            jcf_JcOpenGLVUtilBase = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcGraphicsInterface: [1] JV;
 jsd_JcGraphicsInterface :: () {
 }
 jci_JcGraphicsInterface: bool;
+jcf_JcGraphicsInterface: bool;
 jdc_JcGraphicsInterface: *JDesc;
 jdesc_JcGraphicsInterface :: () -> *JDesc {
     if jdc_JcGraphicsInterface return jdc_JcGraphicsInterface;
@@ -30,9 +31,22 @@ jdisp_JcGraphicsInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGraphicsInterface :: () -> JV {
+    return JNULL;
+}
 s_JcGraphicsInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcGraphicsInterface {
+        jr_init_failed(jdesc_JcGraphicsInterface());
+        return JNULL;
+    }
     if !jci_JcGraphicsInterface {
         jci_JcGraphicsInterface = true;
+        jcb_JcGraphicsInterface();
+        if jxp {
+            jcf_JcGraphicsInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

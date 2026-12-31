@@ -10,6 +10,7 @@ jsv_JcCollisionHelper: [1] JV;
 jsd_JcCollisionHelper :: () {
 }
 jci_JcCollisionHelper: bool;
+jcf_JcCollisionHelper: bool;
 jdc_JcCollisionHelper: *JDesc;
 jdesc_JcCollisionHelper :: () -> *JDesc {
     if jdc_JcCollisionHelper return jdc_JcCollisionHelper;
@@ -41,9 +42,22 @@ jdisp_JcCollisionHelper :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcCollisionHelper :: () -> JV {
+    return JNULL;
+}
 s_JcCollisionHelper_m_jclinit_0 :: () -> JV {
+    if jcf_JcCollisionHelper {
+        jr_init_failed(jdesc_JcCollisionHelper());
+        return JNULL;
+    }
     if !jci_JcCollisionHelper {
         jci_JcCollisionHelper = true;
+        jcb_JcCollisionHelper();
+        if jxp {
+            jcf_JcCollisionHelper = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

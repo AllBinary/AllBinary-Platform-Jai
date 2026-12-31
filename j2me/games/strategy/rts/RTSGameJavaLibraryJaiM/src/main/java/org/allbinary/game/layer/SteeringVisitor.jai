@@ -8,6 +8,7 @@ jsv_JcSteeringVisitor: [1] JV;
 jsd_JcSteeringVisitor :: () {
 }
 jci_JcSteeringVisitor: bool;
+jcf_JcSteeringVisitor: bool;
 jdc_JcSteeringVisitor: *JDesc;
 jdesc_JcSteeringVisitor :: () -> *JDesc {
     if jdc_JcSteeringVisitor return jdc_JcSteeringVisitor;
@@ -38,12 +39,25 @@ jdisp_JcSteeringVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSteeringVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcSteeringVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcSteeringVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcSteeringVisitor {
+        jr_init_failed(jdesc_JcSteeringVisitor());
+        return JNULL;
+    }
     if !jci_JcSteeringVisitor {
         jci_JcSteeringVisitor = true;
-        jt1 = s_JcVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcSteeringVisitor();
+        if jxp {
+            jcf_JcSteeringVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -5,6 +5,7 @@ jsv_JcHardDriveControllerInterface: [1] JV;
 jsd_JcHardDriveControllerInterface :: () {
 }
 jci_JcHardDriveControllerInterface: bool;
+jcf_JcHardDriveControllerInterface: bool;
 jdc_JcHardDriveControllerInterface: *JDesc;
 jdesc_JcHardDriveControllerInterface :: () -> *JDesc {
     if jdc_JcHardDriveControllerInterface return jdc_JcHardDriveControllerInterface;
@@ -23,9 +24,22 @@ jhas_JcHardDriveControllerInterface :: (s: s32) -> bool {
 jdisp_JcHardDriveControllerInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     return jr_no_method(jthis, s);
 }
+jcb_JcHardDriveControllerInterface :: () -> JV {
+    return JNULL;
+}
 s_JcHardDriveControllerInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcHardDriveControllerInterface {
+        jr_init_failed(jdesc_JcHardDriveControllerInterface());
+        return JNULL;
+    }
     if !jci_JcHardDriveControllerInterface {
         jci_JcHardDriveControllerInterface = true;
+        jcb_JcHardDriveControllerInterface();
+        if jxp {
+            jcf_JcHardDriveControllerInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsv_JcCompleteMotionGestureInputEvent: [1] JV;
 jsd_JcCompleteMotionGestureInputEvent :: () {
 }
 jci_JcCompleteMotionGestureInputEvent: bool;
+jcf_JcCompleteMotionGestureInputEvent: bool;
 jdc_JcCompleteMotionGestureInputEvent: *JDesc;
 jdesc_JcCompleteMotionGestureInputEvent :: () -> *JDesc {
     if jdc_JcCompleteMotionGestureInputEvent return jdc_JcCompleteMotionGestureInputEvent;
@@ -49,12 +50,25 @@ jdisp_JcCompleteMotionGestureInputEvent :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcCompleteMotionGestureInputEvent_m_jclinit_0 :: () -> JV {
+jcb_JcCompleteMotionGestureInputEvent :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcCompleteMotionGestureInputEvent_m_jclinit_0 :: () -> JV {
+    if jcf_JcCompleteMotionGestureInputEvent {
+        jr_init_failed(jdesc_JcCompleteMotionGestureInputEvent());
+        return JNULL;
+    }
     if !jci_JcCompleteMotionGestureInputEvent {
         jci_JcCompleteMotionGestureInputEvent = true;
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcCompleteMotionGestureInputEvent();
+        if jxp {
+            jcf_JcCompleteMotionGestureInputEvent = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -6,6 +6,7 @@ jsv_JcABHashMap: [1] JV;
 jsd_JcABHashMap :: () {
 }
 jci_JcABHashMap: bool;
+jcf_JcABHashMap: bool;
 jdc_JcABHashMap: *JDesc;
 jdesc_JcABHashMap :: () -> *JDesc {
     if jdc_JcABHashMap return jdc_JcABHashMap;
@@ -33,12 +34,25 @@ jdisp_JcABHashMap :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcABHashMap_m_jclinit_0 :: () -> JV {
+jcb_JcABHashMap :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHashMap_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcABHashMap_m_jclinit_0 :: () -> JV {
+    if jcf_JcABHashMap {
+        jr_init_failed(jdesc_JcABHashMap());
+        return JNULL;
+    }
     if !jci_JcABHashMap {
         jci_JcABHashMap = true;
-        jt1 = s_JcHashMap_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcABHashMap();
+        if jxp {
+            jcf_JcABHashMap = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

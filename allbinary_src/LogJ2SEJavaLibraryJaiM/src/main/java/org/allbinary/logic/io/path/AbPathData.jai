@@ -16,6 +16,7 @@ jsd_JcAbPathData :: () {
     jsv_JcAbPathData[0] = JNULL;
 }
 jci_JcAbPathData: bool;
+jcf_JcAbPathData: bool;
 jdc_JcAbPathData: *JDesc;
 jdesc_JcAbPathData :: () -> *JDesc {
     if jdc_JcAbPathData return jdc_JcAbPathData;
@@ -56,13 +57,26 @@ jdisp_JcAbPathData :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAbPathData_m_jclinit_0 :: () -> JV {
+jcb_JcAbPathData :: () -> JV {
     jt1: JV;
+    jt1 = s_JcAbPathData_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcAbPathData[X_JcAbPathData_f_instance] = jt1;
+    return JNULL;
+}
+s_JcAbPathData_m_jclinit_0 :: () -> JV {
+    if jcf_JcAbPathData {
+        jr_init_failed(jdesc_JcAbPathData());
+        return JNULL;
+    }
     if !jci_JcAbPathData {
         jci_JcAbPathData = true;
-        jt1 = s_JcAbPathData_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcAbPathData[X_JcAbPathData_f_instance] = jt1;
+        jcb_JcAbPathData();
+        if jxp {
+            jcf_JcAbPathData = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

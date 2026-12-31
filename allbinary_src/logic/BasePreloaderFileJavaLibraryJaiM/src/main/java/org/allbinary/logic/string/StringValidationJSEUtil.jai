@@ -6,6 +6,7 @@ jsv_JcStringValidationJSEUtil: [1] JV;
 jsd_JcStringValidationJSEUtil :: () {
 }
 jci_JcStringValidationJSEUtil: bool;
+jcf_JcStringValidationJSEUtil: bool;
 jdc_JcStringValidationJSEUtil: *JDesc;
 jdesc_JcStringValidationJSEUtil :: () -> *JDesc {
     if jdc_JcStringValidationJSEUtil return jdc_JcStringValidationJSEUtil;
@@ -33,9 +34,22 @@ jdisp_JcStringValidationJSEUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcStringValidationJSEUtil :: () -> JV {
+    return JNULL;
+}
 s_JcStringValidationJSEUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcStringValidationJSEUtil {
+        jr_init_failed(jdesc_JcStringValidationJSEUtil());
+        return JNULL;
+    }
     if !jci_JcStringValidationJSEUtil {
         jci_JcStringValidationJSEUtil = true;
+        jcb_JcStringValidationJSEUtil();
+        if jxp {
+            jcf_JcStringValidationJSEUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

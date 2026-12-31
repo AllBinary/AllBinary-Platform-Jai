@@ -7,6 +7,7 @@ jsv_JcHorizontalScreenPatrolFiringAIFactory: [1] JV;
 jsd_JcHorizontalScreenPatrolFiringAIFactory :: () {
 }
 jci_JcHorizontalScreenPatrolFiringAIFactory: bool;
+jcf_JcHorizontalScreenPatrolFiringAIFactory: bool;
 jdc_JcHorizontalScreenPatrolFiringAIFactory: *JDesc;
 jdesc_JcHorizontalScreenPatrolFiringAIFactory :: () -> *JDesc {
     if jdc_JcHorizontalScreenPatrolFiringAIFactory return jdc_JcHorizontalScreenPatrolFiringAIFactory;
@@ -37,9 +38,22 @@ jdisp_JcHorizontalScreenPatrolFiringAIFactory :: (s: s32, jthis: JV, a: [] JV) -
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcHorizontalScreenPatrolFiringAIFactory :: () -> JV {
+    return JNULL;
+}
 s_JcHorizontalScreenPatrolFiringAIFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcHorizontalScreenPatrolFiringAIFactory {
+        jr_init_failed(jdesc_JcHorizontalScreenPatrolFiringAIFactory());
+        return JNULL;
+    }
     if !jci_JcHorizontalScreenPatrolFiringAIFactory {
         jci_JcHorizontalScreenPatrolFiringAIFactory = true;
+        jcb_JcHorizontalScreenPatrolFiringAIFactory();
+        if jxp {
+            jcf_JcHorizontalScreenPatrolFiringAIFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

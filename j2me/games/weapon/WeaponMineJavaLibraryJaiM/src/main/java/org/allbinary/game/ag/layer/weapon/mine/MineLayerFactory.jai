@@ -8,6 +8,7 @@ jsv_JcMineLayerFactory: [1] JV;
 jsd_JcMineLayerFactory :: () {
 }
 jci_JcMineLayerFactory: bool;
+jcf_JcMineLayerFactory: bool;
 jdc_JcMineLayerFactory: *JDesc;
 jdesc_JcMineLayerFactory :: () -> *JDesc {
     if jdc_JcMineLayerFactory return jdc_JcMineLayerFactory;
@@ -36,9 +37,22 @@ jdisp_JcMineLayerFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMineLayerFactory :: () -> JV {
+    return JNULL;
+}
 s_JcMineLayerFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcMineLayerFactory {
+        jr_init_failed(jdesc_JcMineLayerFactory());
+        return JNULL;
+    }
     if !jci_JcMineLayerFactory {
         jci_JcMineLayerFactory = true;
+        jcb_JcMineLayerFactory();
+        if jxp {
+            jcf_JcMineLayerFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

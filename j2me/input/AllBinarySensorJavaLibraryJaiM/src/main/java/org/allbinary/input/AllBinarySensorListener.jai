@@ -6,6 +6,7 @@ jsv_JcAllBinarySensorListener: [1] JV;
 jsd_JcAllBinarySensorListener :: () {
 }
 jci_JcAllBinarySensorListener: bool;
+jcf_JcAllBinarySensorListener: bool;
 jdc_JcAllBinarySensorListener: *JDesc;
 jdesc_JcAllBinarySensorListener :: () -> *JDesc {
     if jdc_JcAllBinarySensorListener return jdc_JcAllBinarySensorListener;
@@ -30,9 +31,22 @@ jdisp_JcAllBinarySensorListener :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcAllBinarySensorListener :: () -> JV {
+    return JNULL;
+}
 s_JcAllBinarySensorListener_m_jclinit_0 :: () -> JV {
+    if jcf_JcAllBinarySensorListener {
+        jr_init_failed(jdesc_JcAllBinarySensorListener());
+        return JNULL;
+    }
     if !jci_JcAllBinarySensorListener {
         jci_JcAllBinarySensorListener = true;
+        jcb_JcAllBinarySensorListener();
+        if jxp {
+            jcf_JcAllBinarySensorListener = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

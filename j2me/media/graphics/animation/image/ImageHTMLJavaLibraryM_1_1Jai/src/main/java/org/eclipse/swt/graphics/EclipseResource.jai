@@ -8,6 +8,7 @@ jsv_JcEclipseResource: [1] JV;
 jsd_JcEclipseResource :: () {
 }
 jci_JcEclipseResource: bool;
+jcf_JcEclipseResource: bool;
 jdc_JcEclipseResource: *JDesc;
 jdesc_JcEclipseResource :: () -> *JDesc {
     if jdc_JcEclipseResource return jdc_JcEclipseResource;
@@ -39,9 +40,22 @@ jdisp_JcEclipseResource :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcEclipseResource :: () -> JV {
+    return JNULL;
+}
 s_JcEclipseResource_m_jclinit_0 :: () -> JV {
+    if jcf_JcEclipseResource {
+        jr_init_failed(jdesc_JcEclipseResource());
+        return JNULL;
+    }
     if !jci_JcEclipseResource {
         jci_JcEclipseResource = true;
+        jcb_JcEclipseResource();
+        if jxp {
+            jcf_JcEclipseResource = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -8,6 +8,7 @@ jsd_JcNullPaintable :: () {
     jsv_JcNullPaintable[0] = JNULL;
 }
 jci_JcNullPaintable: bool;
+jcf_JcNullPaintable: bool;
 jdc_JcNullPaintable: *JDesc;
 jdesc_JcNullPaintable :: () -> *JDesc {
     if jdc_JcNullPaintable return jdc_JcNullPaintable;
@@ -35,15 +36,28 @@ jdisp_JcNullPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcNullPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcNullPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullPaintable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcNullPaintable[X_JcNullPaintable_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcNullPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcNullPaintable {
+        jr_init_failed(jdesc_JcNullPaintable());
+        return JNULL;
+    }
     if !jci_JcNullPaintable {
         jci_JcNullPaintable = true;
-        jt1 = s_JcPaintable_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullPaintable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcNullPaintable[X_JcNullPaintable_f_SINGLETON] = jt1;
+        jcb_JcNullPaintable();
+        if jxp {
+            jcf_JcNullPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

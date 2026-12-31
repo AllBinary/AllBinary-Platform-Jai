@@ -14,6 +14,7 @@ jsd_JcSmallBasicColorCacheFactory :: () {
     jsv_JcSmallBasicColorCacheFactory[0] = JNULL;
 }
 jci_JcSmallBasicColorCacheFactory: bool;
+jcf_JcSmallBasicColorCacheFactory: bool;
 jdc_JcSmallBasicColorCacheFactory: *JDesc;
 jdesc_JcSmallBasicColorCacheFactory :: () -> *JDesc {
     if jdc_JcSmallBasicColorCacheFactory return jdc_JcSmallBasicColorCacheFactory;
@@ -49,13 +50,26 @@ jdisp_JcSmallBasicColorCacheFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcSmallBasicColorCacheFactory_m_jclinit_0 :: () -> JV {
+jcb_JcSmallBasicColorCacheFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSmallBasicColorCacheFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcSmallBasicColorCacheFactory[X_JcSmallBasicColorCacheFactory_f_instance] = jt1;
+    return JNULL;
+}
+s_JcSmallBasicColorCacheFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcSmallBasicColorCacheFactory {
+        jr_init_failed(jdesc_JcSmallBasicColorCacheFactory());
+        return JNULL;
+    }
     if !jci_JcSmallBasicColorCacheFactory {
         jci_JcSmallBasicColorCacheFactory = true;
-        jt1 = s_JcSmallBasicColorCacheFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcSmallBasicColorCacheFactory[X_JcSmallBasicColorCacheFactory_f_instance] = jt1;
+        jcb_JcSmallBasicColorCacheFactory();
+        if jxp {
+            jcf_JcSmallBasicColorCacheFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -9,6 +9,7 @@ jsv_JcLastKeyAIVisitor: [1] JV;
 jsd_JcLastKeyAIVisitor :: () {
 }
 jci_JcLastKeyAIVisitor: bool;
+jcf_JcLastKeyAIVisitor: bool;
 jdc_JcLastKeyAIVisitor: *JDesc;
 jdesc_JcLastKeyAIVisitor :: () -> *JDesc {
     if jdc_JcLastKeyAIVisitor return jdc_JcLastKeyAIVisitor;
@@ -40,12 +41,25 @@ jdisp_JcLastKeyAIVisitor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcLastKeyAIVisitor_m_jclinit_0 :: () -> JV {
+jcb_JcLastKeyAIVisitor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcVisitor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcLastKeyAIVisitor_m_jclinit_0 :: () -> JV {
+    if jcf_JcLastKeyAIVisitor {
+        jr_init_failed(jdesc_JcLastKeyAIVisitor());
+        return JNULL;
+    }
     if !jci_JcLastKeyAIVisitor {
         jci_JcLastKeyAIVisitor = true;
-        jt1 = s_JcVisitor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcLastKeyAIVisitor();
+        if jxp {
+            jcf_JcLastKeyAIVisitor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

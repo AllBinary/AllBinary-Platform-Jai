@@ -7,6 +7,7 @@ jsv_JcAccelerometerSensorUpdateProcessor: [1] JV;
 jsd_JcAccelerometerSensorUpdateProcessor :: () {
 }
 jci_JcAccelerometerSensorUpdateProcessor: bool;
+jcf_JcAccelerometerSensorUpdateProcessor: bool;
 jdc_JcAccelerometerSensorUpdateProcessor: *JDesc;
 jdesc_JcAccelerometerSensorUpdateProcessor :: () -> *JDesc {
     if jdc_JcAccelerometerSensorUpdateProcessor return jdc_JcAccelerometerSensorUpdateProcessor;
@@ -36,12 +37,25 @@ jdisp_JcAccelerometerSensorUpdateProcessor :: (s: s32, jthis: JV, a: [] JV) -> J
     }
     return jr_no_method(jthis, s);
 }
-s_JcAccelerometerSensorUpdateProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcAccelerometerSensorUpdateProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcProcessor_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAccelerometerSensorUpdateProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcAccelerometerSensorUpdateProcessor {
+        jr_init_failed(jdesc_JcAccelerometerSensorUpdateProcessor());
+        return JNULL;
+    }
     if !jci_JcAccelerometerSensorUpdateProcessor {
         jci_JcAccelerometerSensorUpdateProcessor = true;
-        jt1 = s_JcProcessor_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAccelerometerSensorUpdateProcessor();
+        if jxp {
+            jcf_JcAccelerometerSensorUpdateProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

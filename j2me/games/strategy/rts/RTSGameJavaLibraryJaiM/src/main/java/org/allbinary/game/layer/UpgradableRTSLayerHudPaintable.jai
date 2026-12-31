@@ -27,6 +27,7 @@ jsd_JcUpgradableRTSLayerHudPaintable :: () {
     jsv_JcUpgradableRTSLayerHudPaintable[0] = JNULL;
 }
 jci_JcUpgradableRTSLayerHudPaintable: bool;
+jcf_JcUpgradableRTSLayerHudPaintable: bool;
 jdc_JcUpgradableRTSLayerHudPaintable: *JDesc;
 jdesc_JcUpgradableRTSLayerHudPaintable :: () -> *JDesc {
     if jdc_JcUpgradableRTSLayerHudPaintable return jdc_JcUpgradableRTSLayerHudPaintable;
@@ -80,15 +81,28 @@ jdisp_JcUpgradableRTSLayerHudPaintable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcUpgradableRTSLayerHudPaintable_m_jclinit_0 :: () -> JV {
+jcb_JcUpgradableRTSLayerHudPaintable :: () -> JV {
     jt1: JV;
+    jt1 = s_JcSelectionHudPaintable_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcUpgradableRTSLayerHudPaintable_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcUpgradableRTSLayerHudPaintable[X_JcUpgradableRTSLayerHudPaintable_f_instance] = jt1;
+    return JNULL;
+}
+s_JcUpgradableRTSLayerHudPaintable_m_jclinit_0 :: () -> JV {
+    if jcf_JcUpgradableRTSLayerHudPaintable {
+        jr_init_failed(jdesc_JcUpgradableRTSLayerHudPaintable());
+        return JNULL;
+    }
     if !jci_JcUpgradableRTSLayerHudPaintable {
         jci_JcUpgradableRTSLayerHudPaintable = true;
-        jt1 = s_JcSelectionHudPaintable_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcUpgradableRTSLayerHudPaintable_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcUpgradableRTSLayerHudPaintable[X_JcUpgradableRTSLayerHudPaintable_f_instance] = jt1;
+        jcb_JcUpgradableRTSLayerHudPaintable();
+        if jxp {
+            jcf_JcUpgradableRTSLayerHudPaintable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

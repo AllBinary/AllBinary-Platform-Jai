@@ -96,6 +96,7 @@ jsd_JcPCKeyFactory :: () {
     jsv_JcPCKeyFactory[0] = JNULL;
 }
 jci_JcPCKeyFactory: bool;
+jcf_JcPCKeyFactory: bool;
 jdc_JcPCKeyFactory: *JDesc;
 jdesc_JcPCKeyFactory :: () -> *JDesc {
     if jdc_JcPCKeyFactory return jdc_JcPCKeyFactory;
@@ -219,13 +220,26 @@ jdisp_JcPCKeyFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcPCKeyFactory_m_jclinit_0 :: () -> JV {
+jcb_JcPCKeyFactory :: () -> JV {
     jt1: JV;
+    jt1 = s_JcPCKeyFactory_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcPCKeyFactory[X_JcPCKeyFactory_f_SINGLETON] = jt1;
+    return JNULL;
+}
+s_JcPCKeyFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcPCKeyFactory {
+        jr_init_failed(jdesc_JcPCKeyFactory());
+        return JNULL;
+    }
     if !jci_JcPCKeyFactory {
         jci_JcPCKeyFactory = true;
-        jt1 = s_JcPCKeyFactory_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcPCKeyFactory[X_JcPCKeyFactory_f_SINGLETON] = jt1;
+        jcb_JcPCKeyFactory();
+        if jxp {
+            jcf_JcPCKeyFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

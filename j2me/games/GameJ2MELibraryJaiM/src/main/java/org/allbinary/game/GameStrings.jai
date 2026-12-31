@@ -18,6 +18,7 @@ jsd_JcGameStrings :: () {
     jsv_JcGameStrings[0] = JNULL;
 }
 jci_JcGameStrings: bool;
+jcf_JcGameStrings: bool;
 jdc_JcGameStrings: *JDesc;
 jdesc_JcGameStrings :: () -> *JDesc {
     if jdc_JcGameStrings return jdc_JcGameStrings;
@@ -55,13 +56,26 @@ jdisp_JcGameStrings :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcGameStrings_m_jclinit_0 :: () -> JV {
+jcb_JcGameStrings :: () -> JV {
     jt1: JV;
+    jt1 = s_JcGameStrings_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcGameStrings[X_JcGameStrings_f_instance] = jt1;
+    return JNULL;
+}
+s_JcGameStrings_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameStrings {
+        jr_init_failed(jdesc_JcGameStrings());
+        return JNULL;
+    }
     if !jci_JcGameStrings {
         jci_JcGameStrings = true;
-        jt1 = s_JcGameStrings_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcGameStrings[X_JcGameStrings_f_instance] = jt1;
+        jcb_JcGameStrings();
+        if jxp {
+            jcf_JcGameStrings = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsd_JcInGameOptionsForm :: () {
     jsv_JcInGameOptionsForm[2] = JNULL;
 }
 jci_JcInGameOptionsForm: bool;
+jcf_JcInGameOptionsForm: bool;
 jdc_JcInGameOptionsForm: *JDesc;
 jdesc_JcInGameOptionsForm :: () -> *JDesc {
     if jdc_JcInGameOptionsForm return jdc_JcInGameOptionsForm;
@@ -39,42 +40,55 @@ jdisp_JcInGameOptionsForm :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInGameOptionsForm_m_jclinit_0 :: () -> JV {
+jcb_JcInGameOptionsForm :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
+    jt1 = s_JcCommandForm_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jss_JcCommand();
+    if jxp return JNULL;
+    jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
+    jt4 = s_JcCommand_m_jnew_4(jr_s("Options In Game"), jt2, jt3, jI(1));
+    if jxp return JNULL;
+    jsv_JcInGameOptionsForm[X_JcInGameOptionsForm_f_DISPLAY] = jt4;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jss_JcCommand();
+    if jxp return JNULL;
+    jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
+    jt4 = s_JcCommand_m_jnew_4(jr_s("Save"), jt2, jt3, jI(1));
+    if jxp return JNULL;
+    jsv_JcInGameOptionsForm[X_JcInGameOptionsForm_f_SAVE] = jt4;
+    jt1 = s_JcStringUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
+    if jxp return JNULL;
+    jss_JcCommand();
+    if jxp return JNULL;
+    jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
+    jt4 = s_JcCommand_m_jnew_4(jr_s("Default"), jt2, jt3, jI(1));
+    if jxp return JNULL;
+    jsv_JcInGameOptionsForm[X_JcInGameOptionsForm_f_DEFAULT] = jt4;
+    return JNULL;
+}
+s_JcInGameOptionsForm_m_jclinit_0 :: () -> JV {
+    if jcf_JcInGameOptionsForm {
+        jr_init_failed(jdesc_JcInGameOptionsForm());
+        return JNULL;
+    }
     if !jci_JcInGameOptionsForm {
         jci_JcInGameOptionsForm = true;
-        jt1 = s_JcCommandForm_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jss_JcCommand();
-        if jxp return JNULL;
-        jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
-        jt4 = s_JcCommand_m_jnew_4(jr_s("Options In Game"), jt2, jt3, jI(1));
-        if jxp return JNULL;
-        jsv_JcInGameOptionsForm[X_JcInGameOptionsForm_f_DISPLAY] = jt4;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jss_JcCommand();
-        if jxp return JNULL;
-        jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
-        jt4 = s_JcCommand_m_jnew_4(jr_s("Save"), jt2, jt3, jI(1));
-        if jxp return JNULL;
-        jsv_JcInGameOptionsForm[X_JcInGameOptionsForm_f_SAVE] = jt4;
-        jt1 = s_JcStringUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
-        if jxp return JNULL;
-        jss_JcCommand();
-        if jxp return JNULL;
-        jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
-        jt4 = s_JcCommand_m_jnew_4(jr_s("Default"), jt2, jt3, jI(1));
-        if jxp return JNULL;
-        jsv_JcInGameOptionsForm[X_JcInGameOptionsForm_f_DEFAULT] = jt4;
+        jcb_JcInGameOptionsForm();
+        if jxp {
+            jcf_JcInGameOptionsForm = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

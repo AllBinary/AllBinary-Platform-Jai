@@ -12,6 +12,7 @@ jsv_JcGameInputMapping: [1] JV;
 jsd_JcGameInputMapping :: () {
 }
 jci_JcGameInputMapping: bool;
+jcf_JcGameInputMapping: bool;
 jdc_JcGameInputMapping: *JDesc;
 jdesc_JcGameInputMapping :: () -> *JDesc {
     if jdc_JcGameInputMapping return jdc_JcGameInputMapping;
@@ -46,9 +47,22 @@ jdisp_JcGameInputMapping :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcGameInputMapping :: () -> JV {
+    return JNULL;
+}
 s_JcGameInputMapping_m_jclinit_0 :: () -> JV {
+    if jcf_JcGameInputMapping {
+        jr_init_failed(jdesc_JcGameInputMapping());
+        return JNULL;
+    }
     if !jci_JcGameInputMapping {
         jci_JcGameInputMapping = true;
+        jcb_JcGameInputMapping();
+        if jxp {
+            jcf_JcGameInputMapping = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

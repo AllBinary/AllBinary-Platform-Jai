@@ -14,6 +14,7 @@ jsv_JcAddValidationUserView: [1] JV;
 jsd_JcAddValidationUserView :: () {
 }
 jci_JcAddValidationUserView: bool;
+jcf_JcAddValidationUserView: bool;
 jdc_JcAddValidationUserView: *JDesc;
 jdesc_JcAddValidationUserView :: () -> *JDesc {
     if jdc_JcAddValidationUserView return jdc_JcAddValidationUserView;
@@ -53,12 +54,25 @@ jdisp_JcAddValidationUserView :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAddValidationUserView_m_jclinit_0 :: () -> JV {
+jcb_JcAddValidationUserView :: () -> JV {
     jt1: JV;
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
+    if jxp return JNULL;
+    return JNULL;
+}
+s_JcAddValidationUserView_m_jclinit_0 :: () -> JV {
+    if jcf_JcAddValidationUserView {
+        jr_init_failed(jdesc_JcAddValidationUserView());
+        return JNULL;
+    }
     if !jci_JcAddValidationUserView {
         jci_JcAddValidationUserView = true;
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0();
-        if jxp return JNULL;
+        jcb_JcAddValidationUserView();
+        if jxp {
+            jcf_JcAddValidationUserView = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

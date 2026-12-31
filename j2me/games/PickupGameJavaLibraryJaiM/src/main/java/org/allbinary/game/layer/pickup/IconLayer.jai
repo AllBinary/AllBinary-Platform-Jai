@@ -12,6 +12,7 @@ jsd_JcIconLayer :: () {
     jsv_JcIconLayer[0] = JNULL;
 }
 jci_JcIconLayer: bool;
+jcf_JcIconLayer: bool;
 jdc_JcIconLayer: *JDesc;
 jdesc_JcIconLayer :: () -> *JDesc {
     if jdc_JcIconLayer return jdc_JcIconLayer;
@@ -43,19 +44,32 @@ jdisp_JcIconLayer :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcIconLayer_m_jclinit_0 :: () -> JV {
+jcb_JcIconLayer :: () -> JV {
     jt1, jt2, jt3: JV;
+    jt1 = s_JcAllBinaryLayer_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getInstance_1, JV.[jI(0)]);
+    if jxp return JNULL;
+    jt3 = s_JcIconLayer_m_jnew_3(jt2, jI(0), jI(0));
+    if jxp return JNULL;
+    jsv_JcIconLayer[X_JcIconLayer_f_NULL__ICON__LAYER] = jt3;
+    return JNULL;
+}
+s_JcIconLayer_m_jclinit_0 :: () -> JV {
+    if jcf_JcIconLayer {
+        jr_init_failed(jdesc_JcIconLayer());
+        return JNULL;
+    }
     if !jci_JcIconLayer {
         jci_JcIconLayer = true;
-        jt1 = s_JcAllBinaryLayer_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_send(jt1, Z_jm__getInstance_1, JV.[jI(0)]);
-        if jxp return JNULL;
-        jt3 = s_JcIconLayer_m_jnew_3(jt2, jI(0), jI(0));
-        if jxp return JNULL;
-        jsv_JcIconLayer[X_JcIconLayer_f_NULL__ICON__LAYER] = jt3;
+        jcb_JcIconLayer();
+        if jxp {
+            jcf_JcIconLayer = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

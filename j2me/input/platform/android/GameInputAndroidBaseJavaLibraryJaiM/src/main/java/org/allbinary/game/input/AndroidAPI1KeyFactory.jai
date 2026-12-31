@@ -8,6 +8,7 @@ jsd_JcAndroidAPI1KeyFactory :: () {
     jsv_JcAndroidAPI1KeyFactory[0] = JNULL;
 }
 jci_JcAndroidAPI1KeyFactory: bool;
+jcf_JcAndroidAPI1KeyFactory: bool;
 jdc_JcAndroidAPI1KeyFactory: *JDesc;
 jdesc_JcAndroidAPI1KeyFactory :: () -> *JDesc {
     if jdc_JcAndroidAPI1KeyFactory return jdc_JcAndroidAPI1KeyFactory;
@@ -35,17 +36,30 @@ jdisp_JcAndroidAPI1KeyFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcAndroidAPI1KeyFactory_m_jclinit_0 :: () -> JV {
+jcb_JcAndroidAPI1KeyFactory :: () -> JV {
     jt1, jt2: JV;
+    jt1 = s_JcAndroidKeyFactory_m_jclinit_0();
+    if jxp return JNULL;
+    jt1 = s_JcNullUtil_m_jm__getInstance_0();
+    if jxp return JNULL;
+    jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
+    if jxp return JNULL;
+    jsv_JcAndroidAPI1KeyFactory[X_JcAndroidAPI1KeyFactory_f_instance] = jt2;
+    return JNULL;
+}
+s_JcAndroidAPI1KeyFactory_m_jclinit_0 :: () -> JV {
+    if jcf_JcAndroidAPI1KeyFactory {
+        jr_init_failed(jdesc_JcAndroidAPI1KeyFactory());
+        return JNULL;
+    }
     if !jci_JcAndroidAPI1KeyFactory {
         jci_JcAndroidAPI1KeyFactory = true;
-        jt1 = s_JcAndroidKeyFactory_m_jclinit_0();
-        if jxp return JNULL;
-        jt1 = s_JcNullUtil_m_jm__getInstance_0();
-        if jxp return JNULL;
-        jt2 = jr_getf(jt1, Q_f__NULL__OBJECT);
-        if jxp return JNULL;
-        jsv_JcAndroidAPI1KeyFactory[X_JcAndroidAPI1KeyFactory_f_instance] = jt2;
+        jcb_JcAndroidAPI1KeyFactory();
+        if jxp {
+            jcf_JcAndroidAPI1KeyFactory = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

@@ -13,6 +13,7 @@ jsd_JcInGameFeatureChoiceGroups :: () {
     jsv_JcInGameFeatureChoiceGroups[1] = JNULL;
 }
 jci_JcInGameFeatureChoiceGroups: bool;
+jcf_JcInGameFeatureChoiceGroups: bool;
 jdc_JcInGameFeatureChoiceGroups: *JDesc;
 jdesc_JcInGameFeatureChoiceGroups :: () -> *JDesc {
     if jdc_JcInGameFeatureChoiceGroups return jdc_JcInGameFeatureChoiceGroups;
@@ -45,16 +46,29 @@ jdisp_JcInGameFeatureChoiceGroups :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcInGameFeatureChoiceGroups_m_jclinit_0 :: () -> JV {
+jcb_JcInGameFeatureChoiceGroups :: () -> JV {
     jt1: JV;
+    jt1 = s_JcInGameFeatureChoiceGroups_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInGameFeatureChoiceGroups[X_JcInGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsExclusive] = jt1;
+    jt1 = s_JcInGameFeatureChoiceGroups_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcInGameFeatureChoiceGroups[X_JcInGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsMultiple] = jt1;
+    return JNULL;
+}
+s_JcInGameFeatureChoiceGroups_m_jclinit_0 :: () -> JV {
+    if jcf_JcInGameFeatureChoiceGroups {
+        jr_init_failed(jdesc_JcInGameFeatureChoiceGroups());
+        return JNULL;
+    }
     if !jci_JcInGameFeatureChoiceGroups {
         jci_JcInGameFeatureChoiceGroups = true;
-        jt1 = s_JcInGameFeatureChoiceGroups_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInGameFeatureChoiceGroups[X_JcInGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsExclusive] = jt1;
-        jt1 = s_JcInGameFeatureChoiceGroups_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcInGameFeatureChoiceGroups[X_JcInGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsMultiple] = jt1;
+        jcb_JcInGameFeatureChoiceGroups();
+        if jxp {
+            jcf_JcInGameFeatureChoiceGroups = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

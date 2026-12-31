@@ -11,6 +11,7 @@ jsv_JcModifyTable: [1] JV;
 jsd_JcModifyTable :: () {
 }
 jci_JcModifyTable: bool;
+jcf_JcModifyTable: bool;
 jdc_JcModifyTable: *JDesc;
 jdesc_JcModifyTable :: () -> *JDesc {
     if jdc_JcModifyTable return jdc_JcModifyTable;
@@ -47,9 +48,22 @@ jdisp_JcModifyTable :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcModifyTable :: () -> JV {
+    return JNULL;
+}
 s_JcModifyTable_m_jclinit_0 :: () -> JV {
+    if jcf_JcModifyTable {
+        jr_init_failed(jdesc_JcModifyTable());
+        return JNULL;
+    }
     if !jci_JcModifyTable {
         jci_JcModifyTable = true;
+        jcb_JcModifyTable();
+        if jxp {
+            jcf_JcModifyTable = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

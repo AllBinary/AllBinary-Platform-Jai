@@ -10,6 +10,7 @@ jsd_JcModifierBaseProcessor :: () {
     jsv_JcModifierBaseProcessor[0] = JNULL;
 }
 jci_JcModifierBaseProcessor: bool;
+jcf_JcModifierBaseProcessor: bool;
 jdc_JcModifierBaseProcessor: *JDesc;
 jdesc_JcModifierBaseProcessor :: () -> *JDesc {
     if jdc_JcModifierBaseProcessor return jdc_JcModifierBaseProcessor;
@@ -41,13 +42,26 @@ jdisp_JcModifierBaseProcessor :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
-s_JcModifierBaseProcessor_m_jclinit_0 :: () -> JV {
+jcb_JcModifierBaseProcessor :: () -> JV {
     jt1: JV;
+    jt1 = s_JcModifierBaseProcessor_m_jnew_0();
+    if jxp return JNULL;
+    jsv_JcModifierBaseProcessor[X_JcModifierBaseProcessor_f_instance] = jt1;
+    return JNULL;
+}
+s_JcModifierBaseProcessor_m_jclinit_0 :: () -> JV {
+    if jcf_JcModifierBaseProcessor {
+        jr_init_failed(jdesc_JcModifierBaseProcessor());
+        return JNULL;
+    }
     if !jci_JcModifierBaseProcessor {
         jci_JcModifierBaseProcessor = true;
-        jt1 = s_JcModifierBaseProcessor_m_jnew_0();
-        if jxp return JNULL;
-        jsv_JcModifierBaseProcessor[X_JcModifierBaseProcessor_f_instance] = jt1;
+        jcb_JcModifierBaseProcessor();
+        if jxp {
+            jcf_JcModifierBaseProcessor = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

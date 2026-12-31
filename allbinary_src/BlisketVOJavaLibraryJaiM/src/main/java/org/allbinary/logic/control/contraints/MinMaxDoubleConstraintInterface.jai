@@ -9,6 +9,7 @@ jsv_JcMinMaxDoubleConstraintInterface: [1] JV;
 jsd_JcMinMaxDoubleConstraintInterface :: () {
 }
 jci_JcMinMaxDoubleConstraintInterface: bool;
+jcf_JcMinMaxDoubleConstraintInterface: bool;
 jdc_JcMinMaxDoubleConstraintInterface: *JDesc;
 jdesc_JcMinMaxDoubleConstraintInterface :: () -> *JDesc {
     if jdc_JcMinMaxDoubleConstraintInterface return jdc_JcMinMaxDoubleConstraintInterface;
@@ -39,9 +40,22 @@ jdisp_JcMinMaxDoubleConstraintInterface :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcMinMaxDoubleConstraintInterface :: () -> JV {
+    return JNULL;
+}
 s_JcMinMaxDoubleConstraintInterface_m_jclinit_0 :: () -> JV {
+    if jcf_JcMinMaxDoubleConstraintInterface {
+        jr_init_failed(jdesc_JcMinMaxDoubleConstraintInterface());
+        return JNULL;
+    }
     if !jci_JcMinMaxDoubleConstraintInterface {
         jci_JcMinMaxDoubleConstraintInterface = true;
+        jcb_JcMinMaxDoubleConstraintInterface();
+        if jxp {
+            jcf_JcMinMaxDoubleConstraintInterface = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }

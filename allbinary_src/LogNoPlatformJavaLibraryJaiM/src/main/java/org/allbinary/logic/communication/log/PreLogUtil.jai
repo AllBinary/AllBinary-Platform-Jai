@@ -6,6 +6,7 @@ jsv_JcPreLogUtil: [1] JV;
 jsd_JcPreLogUtil :: () {
 }
 jci_JcPreLogUtil: bool;
+jcf_JcPreLogUtil: bool;
 jdc_JcPreLogUtil: *JDesc;
 jdesc_JcPreLogUtil :: () -> *JDesc {
     if jdc_JcPreLogUtil return jdc_JcPreLogUtil;
@@ -33,9 +34,22 @@ jdisp_JcPreLogUtil :: (s: s32, jthis: JV, a: [] JV) -> JV {
     }
     return jr_no_method(jthis, s);
 }
+jcb_JcPreLogUtil :: () -> JV {
+    return JNULL;
+}
 s_JcPreLogUtil_m_jclinit_0 :: () -> JV {
+    if jcf_JcPreLogUtil {
+        jr_init_failed(jdesc_JcPreLogUtil());
+        return JNULL;
+    }
     if !jci_JcPreLogUtil {
         jci_JcPreLogUtil = true;
+        jcb_JcPreLogUtil();
+        if jxp {
+            jcf_JcPreLogUtil = true;
+            jr_init_error();
+            return JNULL;
+        }
     }
     return JNULL;
 }
