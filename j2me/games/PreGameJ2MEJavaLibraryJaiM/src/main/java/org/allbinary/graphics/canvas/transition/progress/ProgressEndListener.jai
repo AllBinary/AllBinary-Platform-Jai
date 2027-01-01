@@ -5,6 +5,7 @@
 //@sel Z_jm__onEndEvent_0
 jsv_JcProgressEndListener: [1] JV;
 X_JcProgressEndListener_f_instance :: 0;
+jck_X_JcProgressEndListener_f_instance :: false;
 jsd_JcProgressEndListener :: () {
     jsv_JcProgressEndListener[0] = JNULL;
 }

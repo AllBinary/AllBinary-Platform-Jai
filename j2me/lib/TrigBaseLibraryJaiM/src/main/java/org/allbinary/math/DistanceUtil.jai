@@ -6,6 +6,7 @@
 //@fld Q_f__mathUtil
 jsv_JcDistanceUtil: [1] JV;
 X_JcDistanceUtil_f_instance :: 0;
+jck_X_JcDistanceUtil_f_instance :: false;
 jsd_JcDistanceUtil :: () {
     jsv_JcDistanceUtil[0] = JNULL;
 }

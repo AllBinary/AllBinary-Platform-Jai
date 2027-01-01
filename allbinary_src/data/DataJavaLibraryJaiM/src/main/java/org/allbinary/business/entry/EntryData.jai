@@ -13,6 +13,7 @@
 //@fld Q_f__NO
 jsv_JcEntryData: [1] JV;
 X_JcEntryData_f_instance :: 0;
+jck_X_JcEntryData_f_instance :: false;
 jsd_JcEntryData :: () {
     jsv_JcEntryData[0] = JNULL;
 }

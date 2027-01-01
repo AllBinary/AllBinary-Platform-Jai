@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTouchButtonReverseResource_0
 jsv_JcTouchButtonReverseResource: [1] JV;
 X_JcTouchButtonReverseResource_f_instance :: 0;
+jck_X_JcTouchButtonReverseResource_f_instance :: false;
 jsd_JcTouchButtonReverseResource :: () {
     jsv_JcTouchButtonReverseResource[0] = JNULL;
 }

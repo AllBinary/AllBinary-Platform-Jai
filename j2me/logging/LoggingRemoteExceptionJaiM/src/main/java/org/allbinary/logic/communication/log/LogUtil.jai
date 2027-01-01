@@ -13,6 +13,7 @@
 //@fld Q_f__stringBuffer
 jsv_JcLogUtil: [1] JV;
 X_JcLogUtil_f_instance :: 0;
+jck_X_JcLogUtil_f_instance :: false;
 jsd_JcLogUtil :: () {
     jsv_JcLogUtil[0] = JNULL;
 }

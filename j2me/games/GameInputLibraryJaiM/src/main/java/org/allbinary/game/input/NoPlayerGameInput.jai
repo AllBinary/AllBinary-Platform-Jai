@@ -6,6 +6,7 @@
 //@sel Z_jm__onUpGameKeyEvent_1
 jsv_JcNoPlayerGameInput: [1] JV;
 X_JcNoPlayerGameInput_f_SINGLETON :: 0;
+jck_X_JcNoPlayerGameInput_f_SINGLETON :: false;
 jsd_JcNoPlayerGameInput :: () {
     jsv_JcNoPlayerGameInput[0] = JNULL;
 }

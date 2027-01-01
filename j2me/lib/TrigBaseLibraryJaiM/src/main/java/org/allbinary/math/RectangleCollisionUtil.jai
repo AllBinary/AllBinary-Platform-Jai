@@ -6,6 +6,7 @@
 //@sel Z_jm__isInside_6
 jsv_JcRectangleCollisionUtil: [1] JV;
 X_JcRectangleCollisionUtil_f_instance :: 0;
+jck_X_JcRectangleCollisionUtil_f_instance :: false;
 jsd_JcRectangleCollisionUtil :: () {
     jsv_JcRectangleCollisionUtil[0] = JNULL;
 }

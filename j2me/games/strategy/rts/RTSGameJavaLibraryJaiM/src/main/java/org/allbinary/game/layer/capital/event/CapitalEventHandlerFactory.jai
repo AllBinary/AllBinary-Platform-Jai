@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcCapitalEventHandlerFactory_0
 jsv_JcCapitalEventHandlerFactory: [1] JV;
 X_JcCapitalEventHandlerFactory_f_capitalEventHandlerArray :: 0;
+jck_X_JcCapitalEventHandlerFactory_f_capitalEventHandlerArray :: false;
 jsd_JcCapitalEventHandlerFactory :: () {
     jsv_JcCapitalEventHandlerFactory[0] = JNULL;
 }

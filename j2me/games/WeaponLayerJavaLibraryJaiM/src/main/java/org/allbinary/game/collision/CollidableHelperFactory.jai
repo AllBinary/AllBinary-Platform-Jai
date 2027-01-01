@@ -83,15 +83,19 @@ s_JcCollidableHelperFactory_m_jm__getInstance_0 :: () -> JV {
     jt4 = jr_send(jt1, Z_jm__isFeature_1, JV.[jt3]);
     if jxp return JNULL;
     if jr_tb(jt4) {
-        jss_JcAllBinaryLayer();
-        if jxp return JNULL;
+        #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+            jss_JcAllBinaryLayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
         jt2 = s_JcCollisionHelper_m_jnew_1(jt1);
         if jxp return JNULL;
         return jt2;
     } else {
-        jss_JcAllBinaryLayer();
-        if jxp return JNULL;
+        #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+            jss_JcAllBinaryLayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
         jt2 = s_JcSourceCollisionHelper_m_jnew_1(jt1);
         if jxp return JNULL;

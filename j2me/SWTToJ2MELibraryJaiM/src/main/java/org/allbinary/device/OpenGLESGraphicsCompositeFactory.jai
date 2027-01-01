@@ -7,6 +7,7 @@
 //@fld Q_f__openGLESGraphicsFactory
 jsv_JcOpenGLESGraphicsCompositeFactory: [1] JV;
 X_JcOpenGLESGraphicsCompositeFactory_f_instance :: 0;
+jck_X_JcOpenGLESGraphicsCompositeFactory_f_instance :: false;
 jsd_JcOpenGLESGraphicsCompositeFactory :: () {
     jsv_JcOpenGLESGraphicsCompositeFactory[0] = JNULL;
 }

@@ -134,8 +134,10 @@ i_JcCapturedImageInputOutput_m_jm__save_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__filePathStringBuffer = jt1;
-    jss_JcImageOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcImageOutputData_f_SAVE__PATH {
+        jss_JcImageOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageOutputData[X_JcImageOutputData_f_SAVE__PATH];
     jt2 = jr_send(v_l__filePathStringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;

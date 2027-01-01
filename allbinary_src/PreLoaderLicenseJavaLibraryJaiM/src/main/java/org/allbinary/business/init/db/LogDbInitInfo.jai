@@ -5,8 +5,10 @@
 //@sel Z_jinit__JcLogDbInitInfo_1
 jsv_JcLogDbInitInfo: [1] JV;
 X_JcLogDbInitInfo_f_INITFILE :: 0;
+jck_X_JcLogDbInitInfo_f_INITFILE :: true;
 jsd_JcLogDbInitInfo :: () {
     jsv_JcLogDbInitInfo[0] = JNULL;
+    s_JcLogDbInitInfo_m_jclinitBlockConst_0();
 }
 jci_JcLogDbInitInfo: bool;
 jcf_JcLogDbInitInfo: bool;
@@ -98,6 +100,10 @@ i_JcLogDbInitInfo_m_jinit__JcLogDbInitInfo_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jsv_JcLogDbInitInfo[X_JcLogDbInitInfo_f_INITFILE];
     jt2 = i_JcDbInitInfo_m_jinit__JcDbInitInfo_2(jthis, jt1, v_l__read);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcLogDbInitInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcLogDbInitInfo[X_JcLogDbInitInfo_f_INITFILE] = jr_s("logdbinitdata.dat");
     return JNULL;
 }
 

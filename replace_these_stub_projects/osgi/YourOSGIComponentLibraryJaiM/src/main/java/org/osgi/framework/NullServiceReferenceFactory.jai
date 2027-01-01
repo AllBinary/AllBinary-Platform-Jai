@@ -5,6 +5,7 @@
 //@fld Q_f__NULL__SERVICE__REFERENCE
 jsv_JcNullServiceReferenceFactory: [1] JV;
 X_JcNullServiceReferenceFactory_f_instance :: 0;
+jck_X_JcNullServiceReferenceFactory_f_instance :: false;
 jsd_JcNullServiceReferenceFactory :: () {
     jsv_JcNullServiceReferenceFactory[0] = JNULL;
 }

@@ -5,6 +5,7 @@
 //@sel Z_jm__add_1
 jsv_JcDamageFloaters: [1] JV;
 X_JcDamageFloaters_f_SINGLETON :: 0;
+jck_X_JcDamageFloaters_f_SINGLETON :: false;
 jsd_JcDamageFloaters :: () {
     jsv_JcDamageFloaters[0] = JNULL;
 }

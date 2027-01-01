@@ -104,8 +104,10 @@ i_JcUserEmailConfigurationView_m_jinit__JcUserEmailConfigurationView____1_1 :: (
     if jxp return JNULL;
     jr_setf(jthis, Q_f__commonStrings, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -134,8 +136,10 @@ i_JcUserEmailConfigurationView_m_jinit__JcUserEmailConfigurationView____1_1 :: (
     jt1 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
     v_l__childNodeList = jt1;
-    jss_JcUserEmailEventsConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventsConfigurationData_f_NAME {
+        jss_JcUserEmailEventsConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventsConfigurationData[X_JcUserEmailEventsConfigurationData_f_NAME];
     jt2 = s_JcDomSearchHelper_m_jm__getNodeNoThrow_2(jt1, v_l__childNodeList);
     if jxp return JNULL;
@@ -191,8 +195,10 @@ i_JcUserEmailConfigurationView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_send(v_l__emailConfigurationMapping, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt1;
-    jss_JcUserEmailConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailConfigurationData_f_NAME {
+        jss_JcUserEmailConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailConfigurationData[X_JcUserEmailConfigurationData_f_NAME];
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, v_l__hashMap);
     if jxp return JNULL;

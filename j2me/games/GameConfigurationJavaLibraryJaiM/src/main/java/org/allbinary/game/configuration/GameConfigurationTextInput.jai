@@ -10,8 +10,11 @@
 //@fld Q_f__text
 jsv_JcGameConfigurationTextInput: [3] JV;
 X_JcGameConfigurationTextInput_f_hashtable :: 0;
+jck_X_JcGameConfigurationTextInput_f_hashtable :: false;
 X_JcGameConfigurationTextInput_f_SIMULATOR__IP :: 1;
+jck_X_JcGameConfigurationTextInput_f_SIMULATOR__IP :: false;
 X_JcGameConfigurationTextInput_f_SIMULATOR__PORT :: 2;
+jck_X_JcGameConfigurationTextInput_f_SIMULATOR__PORT :: false;
 jsd_JcGameConfigurationTextInput :: () {
     jsv_JcGameConfigurationTextInput[0] = JNULL;
     jsv_JcGameConfigurationTextInput[1] = JNULL;

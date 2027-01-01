@@ -8,6 +8,7 @@
 //@fld Q_f__ENCRYPTED__EXTENSION
 jsv_JcTransformInfoObjectConfigData: [1] JV;
 X_JcTransformInfoObjectConfigData_f_instance :: 0;
+jck_X_JcTransformInfoObjectConfigData_f_instance :: false;
 jsd_JcTransformInfoObjectConfigData :: () {
     jsv_JcTransformInfoObjectConfigData[0] = JNULL;
 }

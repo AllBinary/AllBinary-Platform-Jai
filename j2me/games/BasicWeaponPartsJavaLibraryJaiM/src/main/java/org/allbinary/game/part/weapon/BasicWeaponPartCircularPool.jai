@@ -8,6 +8,7 @@
 //@fld Q_f__basicWeaponPart
 jsv_JcBasicWeaponPartCircularPool: [1] JV;
 X_JcBasicWeaponPartCircularPool_f_NULL__BASIC__WEAPON__PART__CIRCULAR__POOL :: 0;
+jck_X_JcBasicWeaponPartCircularPool_f_NULL__BASIC__WEAPON__PART__CIRCULAR__POOL :: false;
 jsd_JcBasicWeaponPartCircularPool :: () {
     jsv_JcBasicWeaponPartCircularPool[0] = JNULL;
 }
@@ -88,8 +89,10 @@ i_JcBasicWeaponPartCircularPool_m_jinit__JcBasicWeaponPartCircularPool_0 :: (jth
     if jxp return JNULL;
     jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
-    jss_JcBasicWeaponPart();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART {
+        jss_JcBasicWeaponPart();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicWeaponPart[X_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART];
     jr_setf(jthis, Q_f__basicWeaponPart, jt1);
     if jxp return JNULL;

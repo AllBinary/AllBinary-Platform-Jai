@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcSelectSound_0
 jsv_JcSelectSound: [1] JV;
 X_JcSelectSound_f_soundInterface :: 0;
+jck_X_JcSelectSound_f_soundInterface :: false;
 jsd_JcSelectSound :: () {
     jsv_JcSelectSound[0] = JNULL;
 }

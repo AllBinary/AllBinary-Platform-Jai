@@ -115,8 +115,10 @@ i_JcStoreThemeCategoryFactory_m_jinit__JcStoreThemeCategoryFactory_1 :: (jthis: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__commonStrings, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -162,8 +164,10 @@ i_JcStoreThemeCategoryFactory_m_jm__getRootInstance_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -216,8 +220,10 @@ i_JcStoreThemeCategoryFactory_m_jm__getRootInstance_1 :: (jthis: JV, a1: JV) -> 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -280,8 +286,10 @@ i_JcStoreThemeCategoryFactory_m_jm__getRootInstanceFromNode_1 :: (jthis: JV, a1:
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -337,8 +345,10 @@ i_JcStoreThemeCategoryFactory_m_jm__getInstance____1_2 :: (jthis: JV, a1: JV, a2
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -396,8 +406,10 @@ i_JcStoreThemeCategoryFactory_m_jm__getInstance____1_3 :: (jthis: JV, a1: JV, a2
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -445,8 +457,10 @@ i_JcStoreThemeCategoryFactory_m_jm__getInstance____2_2 :: (jthis: JV, a1: JV, a2
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -495,8 +509,10 @@ i_JcStoreThemeCategoryFactory_m_jm__getInstance____2_3 :: (jthis: JV, a1: JV, a2
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -544,8 +560,10 @@ i_JcStoreThemeCategoryFactory_m_jm__getInstance____3_2 :: (jthis: JV, a1: JV, a2
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -594,8 +612,10 @@ i_JcStoreThemeCategoryFactory_m_jm__getInstance____3_3 :: (jthis: JV, a1: JV, a2
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

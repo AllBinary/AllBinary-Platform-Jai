@@ -22,6 +22,7 @@
 //@fld Q_f__RETURNING__AS__WAYPOINT__PATH__LIST
 jsv_JcUnitWaypointStrings: [1] JV;
 X_JcUnitWaypointStrings_f_instance :: 0;
+jck_X_JcUnitWaypointStrings_f_instance :: false;
 jsd_JcUnitWaypointStrings :: () {
     jsv_JcUnitWaypointStrings[0] = JNULL;
 }

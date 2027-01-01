@@ -233,8 +233,10 @@ i_JcGenericProfileActionScriptJPanel_m_jm__actionScriptJTreeMouseReleased_1 :: (
     jt1 = jr_send(v_l__evt, Z_jm__getButton_0, JV.[]);
     if jxp return JNULL;
     v_l__button = jt1;
-    jss_JcMouseEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcMouseEvent_f_BUTTON3 {
+        jss_JcMouseEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMouseEvent[X_JcMouseEvent_f_BUTTON3];
     if jr_jeq(v_l__button, jt1) {
         jt1 = jr_send(jthis, Z_jm__getActionScriptJTree_0, JV.[]);

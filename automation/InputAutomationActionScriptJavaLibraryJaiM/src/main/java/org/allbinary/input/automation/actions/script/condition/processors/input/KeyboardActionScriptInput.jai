@@ -30,8 +30,10 @@
 //@fld Q_f__delayBetweenKeys
 jsv_JcKeyboardActionScriptInput: [1] JV;
 X_JcKeyboardActionScriptInput_f_NAME :: 0;
+jck_X_JcKeyboardActionScriptInput_f_NAME :: true;
 jsd_JcKeyboardActionScriptInput :: () {
     jsv_JcKeyboardActionScriptInput[0] = JNULL;
+    s_JcKeyboardActionScriptInput_m_jclinitBlockConst_0();
 }
 jci_JcKeyboardActionScriptInput: bool;
 jcf_JcKeyboardActionScriptInput: bool;
@@ -163,8 +165,10 @@ i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1 :: (jthis: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil__KeyboardActionScriptInput, jt1);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_VK__0 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__0];
     jt2 = s_JcKeySingletonFactory_m_jm__getInstance_1(jt1);
     if jxp return JNULL;
@@ -183,8 +187,10 @@ i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1 :: (jthis: 
     if jxp return JNULL;
     jt6 = jr_send(jt1, Z_jm__putF_3, JV.[jt3, jthis, jt5]);
     if jxp return JNULL;
-    jss_JcKeyboardActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyboardActionScriptInputData_f_NAME {
+        jss_JcKeyboardActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -211,8 +217,10 @@ i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1 :: (jthis: 
             v_l__childNode = jt1;
             jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
             if jxp return JNULL;
-            jss_JcKeyboardActionScriptInputData();
-            if jxp return JNULL;
+            #if !jck_X_JcKeyboardActionScriptInputData_f_KEY {
+                jss_JcKeyboardActionScriptInputData();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_KEY];
             jt3 = jr_send(jt1, Z_jm__startsWith_1, JV.[jt2]);
             if jxp return JNULL;
@@ -227,8 +235,10 @@ i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1 :: (jthis: 
             } else {
                 jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                 if jxp return JNULL;
-                jss_JcKeyboardActionScriptInputData();
-                if jxp return JNULL;
+                #if !jck_X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS {
+                    jss_JcKeyboardActionScriptInputData();
+                    if jxp return JNULL;
+                }
                 jt2 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp return JNULL;
@@ -245,8 +255,10 @@ i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1 :: (jthis: 
                 } else {
                     jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                     if jxp return JNULL;
-                    jss_JcKeyboardActionScriptInputData();
-                    if jxp return JNULL;
+                    #if !jck_X_JcKeyboardActionScriptInputData_f_PRESS {
+                        jss_JcKeyboardActionScriptInputData();
+                        if jxp return JNULL;
+                    }
                     jt2 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_PRESS];
                     jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                     if jxp return JNULL;
@@ -259,8 +271,10 @@ i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1 :: (jthis: 
                     } else {
                         jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                         if jxp return JNULL;
-                        jss_JcKeyboardActionScriptInputData();
-                        if jxp return JNULL;
+                        #if !jck_X_JcKeyboardActionScriptInputData_f_RELEASE {
+                            jss_JcKeyboardActionScriptInputData();
+                            if jxp return JNULL;
+                        }
                         jt2 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_RELEASE];
                         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                         if jxp return JNULL;
@@ -337,8 +351,10 @@ i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_0 :: (jthis: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil__KeyboardActionScriptInput, jt1);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_VK__0 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__0];
     jt2 = s_JcKeySingletonFactory_m_jm__getInstance_1(jt1);
     if jxp return JNULL;
@@ -687,8 +703,10 @@ i_JcKeyboardActionScriptInput_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
         jb1 = jr_lt(jt1, jt3);
         if jxp return JNULL;
         if !(jb1) break jl1;
-        jss_JcKeyboardActionScriptInputData();
-        if jxp return JNULL;
+        #if !jck_X_JcKeyboardActionScriptInputData_f_KEY {
+            jss_JcKeyboardActionScriptInputData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_KEY];
         jt2 = jr_str(jt1);
         if jxp return JNULL;
@@ -707,8 +725,10 @@ i_JcKeyboardActionScriptInput_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcKeyboardActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS {
+        jss_JcKeyboardActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS];
     jt2 = jr_send(jthis, Z_jm__getDelayBetweenKeys_0, JV.[]);
     if jxp return JNULL;
@@ -716,8 +736,10 @@ i_JcKeyboardActionScriptInput_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcKeyboardActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyboardActionScriptInputData_f_PRESS {
+        jss_JcKeyboardActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_PRESS];
     jt2 = jr_send(jthis, Z_jm__isPress_0, JV.[]);
     if jxp return JNULL;
@@ -725,8 +747,10 @@ i_JcKeyboardActionScriptInput_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcKeyboardActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyboardActionScriptInputData_f_RELEASE {
+        jss_JcKeyboardActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_RELEASE];
     jt2 = jr_send(jthis, Z_jm__isRelease_0, JV.[]);
     if jxp return JNULL;
@@ -760,8 +784,10 @@ i_JcKeyboardActionScriptInput_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_supsend(jthis, jdesc_JcBasicProfileActionScriptInput(), Z_jm__toXmlNode_1, JV.[v_l__document]);
     if jxp return JNULL;
     v_l__node = jt1;
-    jss_JcKeyboardActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyboardActionScriptInputData_f_NAME {
+        jss_JcKeyboardActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_NAME];
     jt2 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
@@ -825,5 +851,9 @@ i_JcKeyboardActionScriptInput_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcKeyboardActionScriptInput_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcKeyboardActionScriptInput[X_JcKeyboardActionScriptInput_f_NAME] = jr_s("Keyboard");
+    return JNULL;
 }
 

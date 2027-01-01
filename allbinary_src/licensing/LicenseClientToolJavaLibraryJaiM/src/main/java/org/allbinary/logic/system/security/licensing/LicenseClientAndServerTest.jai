@@ -95,8 +95,10 @@ i_JcLicenseClientAndServerTest_m_jinit__JcLicenseClientAndServerTest_1 :: (jthis
     if jxp return JNULL;
     jt1 = s_JcLicenseInitInfoUtil_m_jm__getInstance_0();
     if jxp return JNULL;
-    jss_JcPrintLicenseInitInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcPrintLicenseInitInfo_f_PATH {
+        jss_JcPrintLicenseInitInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPrintLicenseInitInfo[X_JcPrintLicenseInitInfo_f_PATH];
     jt3 = jr_str(jt2);
     if jxp return JNULL;
@@ -132,8 +134,10 @@ i_JcLicenseClientAndServerTest_m_jinit__JcLicenseClientAndServerTest_1 :: (jthis
     jb1 = jr_lt(jt1, jI(2));
     if jxp return JNULL;
     if jb1 {
-        jss_JcPrintLicenseInitInfo();
-        if jxp return JNULL;
+        #if !jck_X_JcPrintLicenseInitInfo_f_PATH {
+            jss_JcPrintLicenseInitInfo();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPrintLicenseInitInfo[X_JcPrintLicenseInitInfo_f_PATH];
         jt2 = jr_str(jt1);
         if jxp return JNULL;

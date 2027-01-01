@@ -12,6 +12,7 @@
 //@fld Q_f__RESOLVE
 jsv_JcURIResolverStrings: [1] JV;
 X_JcURIResolverStrings_f_instance :: 0;
+jck_X_JcURIResolverStrings_f_instance :: false;
 jsd_JcURIResolverStrings :: () {
     jsv_JcURIResolverStrings[0] = JNULL;
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcOpenGLImageUtil_0
 jsv_JcOpenGLImageUtil: [1] JV;
 X_JcOpenGLImageUtil_f_instance :: 0;
+jck_X_JcOpenGLImageUtil_f_instance :: false;
 jsd_JcOpenGLImageUtil :: () {
     jsv_JcOpenGLImageUtil[0] = JNULL;
 }

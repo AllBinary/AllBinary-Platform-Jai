@@ -62,11 +62,15 @@ s_JcAdvancedRTSProperties_m_jm__createPropertiesSimulated_0 :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
     s_JcAdvancedRTSProperties_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcNoShakeAnimationListener();
-    if jxp return JNULL;
+    #if !jck_X_JcNoShakeAnimationListener_f_NO__SHAKE__ANIMATION__LISTENER {
+        jss_JcNoShakeAnimationListener();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNoShakeAnimationListener[X_JcNoShakeAnimationListener_f_NO__SHAKE__ANIMATION__LISTENER];
-    jss_JcAllBinaryNoVibration();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryNoVibration_f_NO__VIBRATION {
+        jss_JcAllBinaryNoVibration();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcAllBinaryNoVibration[X_JcAllBinaryNoVibration_f_NO__VIBRATION];
     jt3 = s_JcWaypointBehaviorBase_m_jnew_0();
     if jxp return JNULL;

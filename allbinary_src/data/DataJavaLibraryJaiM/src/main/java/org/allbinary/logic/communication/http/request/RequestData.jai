@@ -4,14 +4,19 @@
 //@sel Z_jinit__JcRequestData_0
 jsv_JcRequestData: [4] JV;
 X_JcRequestData_f_REQUEST :: 0;
+jck_X_JcRequestData_f_REQUEST :: true;
 X_JcRequestData_f_PARAMETER :: 1;
+jck_X_JcRequestData_f_PARAMETER :: true;
 X_JcRequestData_f_VIEWS :: 2;
+jck_X_JcRequestData_f_VIEWS :: true;
 X_JcRequestData_f_VISITORS :: 3;
+jck_X_JcRequestData_f_VISITORS :: true;
 jsd_JcRequestData :: () {
     jsv_JcRequestData[0] = JNULL;
     jsv_JcRequestData[1] = JNULL;
     jsv_JcRequestData[2] = JNULL;
     jsv_JcRequestData[3] = JNULL;
+    s_JcRequestData_m_jclinitBlockConst_0();
 }
 jci_JcRequestData: bool;
 jcf_JcRequestData: bool;
@@ -80,6 +85,13 @@ i_JcRequestData_m_jinit__JcRequestData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcRequestData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcRequestData[X_JcRequestData_f_REQUEST] = jr_s("REQUESTDATA_REQUEST");
+    jsv_JcRequestData[X_JcRequestData_f_PARAMETER] = jr_s("REQUESTDATA_PARAMETER");
+    jsv_JcRequestData[X_JcRequestData_f_VIEWS] = jr_s("REQUESTDATA_VIEWS");
+    jsv_JcRequestData[X_JcRequestData_f_VISITORS] = jr_s("REQUESTDATA_VISITORS");
     return JNULL;
 }
 

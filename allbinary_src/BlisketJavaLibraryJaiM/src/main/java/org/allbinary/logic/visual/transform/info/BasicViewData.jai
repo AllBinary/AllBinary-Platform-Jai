@@ -46,6 +46,7 @@
 //@fld Q_f__MAKEPAYMENTVIEWXSL
 jsv_JcBasicViewData: [1] JV;
 X_JcBasicViewData_f_instance :: 0;
+jck_X_JcBasicViewData_f_instance :: false;
 jsd_JcBasicViewData :: () {
     jsv_JcBasicViewData[0] = JNULL;
 }

@@ -15,6 +15,7 @@
 //@fld Q_f__DEFAULT__FRAGMENT
 jsv_JcInputOutputTypeData: [1] JV;
 X_JcInputOutputTypeData_f_instance :: 0;
+jck_X_JcInputOutputTypeData_f_instance :: false;
 jsd_JcInputOutputTypeData :: () {
     jsv_JcInputOutputTypeData[0] = JNULL;
 }

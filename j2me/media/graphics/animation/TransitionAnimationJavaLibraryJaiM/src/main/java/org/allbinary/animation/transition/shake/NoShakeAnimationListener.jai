@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNoShakeAnimationListener_0
 jsv_JcNoShakeAnimationListener: [1] JV;
 X_JcNoShakeAnimationListener_f_NO__SHAKE__ANIMATION__LISTENER :: 0;
+jck_X_JcNoShakeAnimationListener_f_NO__SHAKE__ANIMATION__LISTENER :: false;
 jsd_JcNoShakeAnimationListener :: () {
     jsv_JcNoShakeAnimationListener[0] = JNULL;
 }

@@ -10,7 +10,9 @@
 //@fld Q_f__playerInputIdFactory
 jsv_JcDownGameKeyEventHandler: [2] JV;
 X_JcDownGameKeyEventHandler_f_instance :: 0;
+jck_X_JcDownGameKeyEventHandler_f_instance :: false;
 X_JcDownGameKeyEventHandler_f_instanceArray :: 1;
+jck_X_JcDownGameKeyEventHandler_f_instanceArray :: false;
 jsd_JcDownGameKeyEventHandler :: () {
     jsv_JcDownGameKeyEventHandler[0] = JNULL;
     jsv_JcDownGameKeyEventHandler[1] = JNULL;

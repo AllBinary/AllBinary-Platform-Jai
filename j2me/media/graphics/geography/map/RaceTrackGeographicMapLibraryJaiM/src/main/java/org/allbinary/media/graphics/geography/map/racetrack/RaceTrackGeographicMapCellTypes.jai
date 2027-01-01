@@ -12,6 +12,7 @@
 //@fld Q_f__DEFAULT__FINISH__LINE__ROAD__CELL__TYPE
 jsv_JcRaceTrackGeographicMapCellTypes: [1] JV;
 X_JcRaceTrackGeographicMapCellTypes_f_instance :: 0;
+jck_X_JcRaceTrackGeographicMapCellTypes_f_instance :: false;
 jsd_JcRaceTrackGeographicMapCellTypes :: () {
     jsv_JcRaceTrackGeographicMapCellTypes[0] = JNULL;
 }

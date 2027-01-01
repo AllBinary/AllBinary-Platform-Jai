@@ -114,8 +114,10 @@ i_JcAuthenticationHelperFactory_m_jm__getInstance____1_2 :: (jthis: JV, a1: JV, 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -161,8 +163,10 @@ i_JcAuthenticationHelperFactory_m_jm__getInstance____2_2 :: (jthis: JV, a1: JV, 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

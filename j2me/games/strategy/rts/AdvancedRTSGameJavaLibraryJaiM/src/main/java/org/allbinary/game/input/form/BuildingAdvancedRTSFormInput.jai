@@ -89,8 +89,10 @@ i_JcBuildingAdvancedRTSFormInput_m_jinit__JcBuildingAdvancedRTSFormInput_2 :: (j
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = i_JcBuildingRTSFormInput_m_jinit__JcBuildingRTSFormInput_2(jthis, v_l__groupInterface, v_l__isUnitProducer);
     if jxp return JNULL;
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     jt2 = s_JcRTSLayerEvent_m_jnew_1(jt1);
     if jxp return JNULL;

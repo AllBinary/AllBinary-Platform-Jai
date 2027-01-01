@@ -7,6 +7,7 @@
 //@fld Q_f__enabled
 jsv_JcGameNotificationEventHandler: [1] JV;
 X_JcGameNotificationEventHandler_f_instance :: 0;
+jck_X_JcGameNotificationEventHandler_f_instance :: false;
 jsd_JcGameNotificationEventHandler :: () {
     jsv_JcGameNotificationEventHandler[0] = JNULL;
 }
@@ -95,8 +96,10 @@ i_JcGameNotificationEventHandler_m_jm__removeAllListeners_0 :: (jthis: JV) -> JV
     jb1: bool;
     jt1 = jr_getf(jthis, Q_f__lockObject);
     if jxp return JNULL;
-    jss_JcNullEventListener();
-    if jxp return JNULL;
+    #if !jck_X_JcNullEventListener_f_NULL__EVENT__LISTENER {
+        jss_JcNullEventListener();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullEventListener[X_JcNullEventListener_f_NULL__EVENT__LISTENER];
     v_l__eventListenerInterface = jt1;
     jt1 = jr_getf(jthis, Q_f__eventListenerInterfaceList);
@@ -115,8 +118,10 @@ i_JcGameNotificationEventHandler_m_jm__removeAllListeners_0 :: (jthis: JV) -> JV
     }
     jt1 = jr_supsend(jthis, jdesc_JcBasicEventHandler(), Z_jm__removeAllListeners_0, JV.[]);
     if jxp return JNULL;
-    jss_JcNullEventListener();
-    if jxp return JNULL;
+    #if !jck_X_JcNullEventListener_f_NULL__EVENT__LISTENER {
+        jss_JcNullEventListener();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullEventListener[X_JcNullEventListener_f_NULL__EVENT__LISTENER];
     if !jr_jeq(v_l__eventListenerInterface, jt1) {
         jt1 = jr_send(jthis, Z_jm__addListenerInterface_1, JV.[v_l__eventListenerInterface]);

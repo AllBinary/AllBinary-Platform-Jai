@@ -104,8 +104,10 @@ i_JcUserConfigurationView_m_jinit__JcUserConfigurationView____1_1 :: (jthis: JV,
     jt1 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
     v_l__childNodeList = jt1;
-    jss_JcUserEmailConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailConfigurationData_f_NAME {
+        jss_JcUserEmailConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailConfigurationData[X_JcUserEmailConfigurationData_f_NAME];
     jt2 = s_JcDomSearchHelper_m_jm__getNode_2(jt1, v_l__childNodeList);
     if jxp return JNULL;
@@ -176,8 +178,10 @@ i_JcUserConfigurationView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__timeCreatedView: JV;
     v_l__timeLastModifiedView: JV;
     jt1, jt2, jt3: JV;
-    jss_JcUserConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserConfigurationData_f_NAME {
+        jss_JcUserConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;

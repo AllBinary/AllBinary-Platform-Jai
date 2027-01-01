@@ -6,6 +6,7 @@
 //@fld Q_f__NOT__RESIZABLE__MEDIA
 jsv_JcMediaTypeData: [1] JV;
 X_JcMediaTypeData_f_instance :: 0;
+jck_X_JcMediaTypeData_f_instance :: false;
 jsd_JcMediaTypeData :: () {
     jsv_JcMediaTypeData[0] = JNULL;
 }

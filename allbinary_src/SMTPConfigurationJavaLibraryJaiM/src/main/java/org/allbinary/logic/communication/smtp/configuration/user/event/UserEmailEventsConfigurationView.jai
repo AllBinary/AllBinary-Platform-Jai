@@ -115,8 +115,10 @@ i_JcUserEmailEventsConfigurationView_m_jinit__JcUserEmailEventsConfigurationView
     jt1 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
     v_l__childNodeList = jt1;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_NAME];
     jt2 = s_JcDomSearchHelper_m_jm__getAllNodesNoThrow_2(jt1, v_l__childNodeList);
     if jxp return JNULL;
@@ -189,8 +191,10 @@ i_JcUserEmailEventsConfigurationView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) ->
     jt2 = s_JcUserEmailEventsConfigurationMapping_m_jnew_1(jt1);
     if jxp return JNULL;
     v_l__userEmailConfigurationMapping = jt2;
-    jss_JcUserEmailEventsConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventsConfigurationData_f_NAME {
+        jss_JcUserEmailEventsConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventsConfigurationData[X_JcUserEmailEventsConfigurationData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;
@@ -203,8 +207,10 @@ i_JcUserEmailEventsConfigurationView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) ->
     jt1 = jr_send(v_l__emailEventHashMap, Z_jm__keySet_0, JV.[]);
     if jxp return JNULL;
     v_l__set = jt1;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

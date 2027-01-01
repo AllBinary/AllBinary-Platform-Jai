@@ -9,6 +9,7 @@
 //@sel Z_jm__compareWithStats_4
 jsv_JcByteUtil: [1] JV;
 X_JcByteUtil_f_instance :: 0;
+jck_X_JcByteUtil_f_instance :: false;
 jsd_JcByteUtil :: () {
     jsv_JcByteUtil[0] = JNULL;
 }

@@ -12,6 +12,7 @@
 //@fld Q_f__list
 jsv_JcAllBinarySensorManager: [1] JV;
 X_JcAllBinarySensorManager_f_instance :: 0;
+jck_X_JcAllBinarySensorManager_f_instance :: false;
 jsd_JcAllBinarySensorManager :: () {
     jsv_JcAllBinarySensorManager[0] = JNULL;
 }

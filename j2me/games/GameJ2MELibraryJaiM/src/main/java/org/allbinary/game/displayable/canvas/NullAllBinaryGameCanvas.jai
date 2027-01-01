@@ -10,6 +10,7 @@
 //@sel Z_jm__setCommandListener_1
 jsv_JcNullAllBinaryGameCanvas: [1] JV;
 X_JcNullAllBinaryGameCanvas_f_NULL__ALLBINARY__GAME__CANVAS :: 0;
+jck_X_JcNullAllBinaryGameCanvas_f_NULL__ALLBINARY__GAME__CANVAS :: false;
 jsd_JcNullAllBinaryGameCanvas :: () {
     jsv_JcNullAllBinaryGameCanvas[0] = JNULL;
 }

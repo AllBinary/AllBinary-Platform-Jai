@@ -226,13 +226,17 @@ i_JcOpenGLESGL10Image_m_jm__set_1 :: (jthis: JV, a1: JV) -> JV {
     if jr_tb(jt1) {
         jt1 = jr_getf(jthis, Q_f__textureFactory);
         if jxp return JNULL;
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
         jt3 = jr_send(jt1, Z_jm__load_6, JV.[v_l__gl10, jt2, jI(0), jthis, jI(0), jB(true)]);
         if jxp return JNULL;
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
         jt2 = jr_send(v_l__gl10, Z_jm__glDisable_1, JV.[jt1]);
         if jxp return JNULL;
@@ -553,25 +557,33 @@ i_JcAnon__org__allbinary__image__opengles__OpenGLESGL10Image__1_m_jm__drawRegion
     if jxp return JNULL;
     jt3 = jr_send(jt1, Z_jm__position_2, JV.[jt2, jI(0)]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__FLOAT {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__FLOAT];
     jt2 = jr_getf(jself, Q_f__regionRectangleVertexFloatBuffer);
     if jxp return JNULL;
     jt3 = jr_send(v_l__gl, Z_jm__glVertexPointer_4, JV.[jI(3), jt1, jI(0), jt2]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__VERTEX__ARRAY {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__VERTEX__ARRAY];
     jt2 = jr_send(v_l__gl, Z_jm__glEnableClientState_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
     jt2 = jr_send(v_l__gl, Z_jm__glEnable_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
     jt2 = jr_getf(jself, Q_f__openGLESImageProperties);
     if jxp return JNULL;
@@ -579,8 +591,10 @@ i_JcAnon__org__allbinary__image__opengles__OpenGLESGL10Image__1_m_jm__drawRegion
     if jxp return JNULL;
     jt4 = jr_send(v_l__gl, Z_jm__glBindTexture_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__COORD__ARRAY {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__COORD__ARRAY];
     jt2 = jr_send(v_l__gl, Z_jm__glEnableClientState_1, JV.[jt1]);
     if jxp return JNULL;
@@ -596,30 +610,40 @@ i_JcAnon__org__allbinary__image__opengles__OpenGLESGL10Image__1_m_jm__drawRegion
     if jxp return JNULL;
     jt3 = jr_send(jt1, Z_jm__position_2, JV.[jt2, jI(0)]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__FLOAT {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__FLOAT];
     jt2 = jr_getf(jself, Q_f__regionTextureVertexFloatBuffer);
     if jxp return JNULL;
     jt3 = jr_send(v_l__gl, Z_jm__glTexCoordPointer_4, JV.[jI(2), jt1, jI(0), jt2]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TRIANGLE__STRIP {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TRIANGLE__STRIP];
     jt2 = jr_send(v_l__gl, Z_jm__glDrawArrays_3, JV.[jt1, jI(0), jI(4)]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__VERTEX__ARRAY {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__VERTEX__ARRAY];
     jt2 = jr_send(v_l__gl, Z_jm__glDisableClientState_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__COORD__ARRAY {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__COORD__ARRAY];
     jt2 = jr_send(v_l__gl, Z_jm__glDisableClientState_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
     jt2 = jr_send(v_l__gl, Z_jm__glDisable_1, JV.[jt1]);
     if jxp return JNULL;
@@ -785,25 +809,33 @@ i_JcAnon__org__allbinary__image__opengles__OpenGLESGL10Image__1_m_jm__draw_4 :: 
     if jxp return JNULL;
     jt3 = jr_send(jt1, Z_jm__position_2, JV.[jt2, jI(0)]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__FLOAT {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__FLOAT];
     jt2 = jr_getf(jself, Q_f__regionRectangleVertexFloatBuffer);
     if jxp return JNULL;
     jt3 = jr_send(v_l__gl, Z_jm__glVertexPointer_4, JV.[jI(3), jt1, jI(0), jt2]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__VERTEX__ARRAY {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__VERTEX__ARRAY];
     jt2 = jr_send(v_l__gl, Z_jm__glEnableClientState_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
     jt2 = jr_send(v_l__gl, Z_jm__glEnable_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
     jt2 = jr_getf(jself, Q_f__openGLESImageProperties);
     if jxp return JNULL;
@@ -811,8 +843,10 @@ i_JcAnon__org__allbinary__image__opengles__OpenGLESGL10Image__1_m_jm__draw_4 :: 
     if jxp return JNULL;
     jt4 = jr_send(v_l__gl, Z_jm__glBindTexture_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__COORD__ARRAY {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__COORD__ARRAY];
     jt2 = jr_send(v_l__gl, Z_jm__glEnableClientState_1, JV.[jt1]);
     if jxp return JNULL;
@@ -848,30 +882,40 @@ i_JcAnon__org__allbinary__image__opengles__OpenGLESGL10Image__1_m_jm__draw_4 :: 
     if jxp return JNULL;
     jt3 = jr_send(jt1, Z_jm__position_2, JV.[jt2, jI(0)]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__FLOAT {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__FLOAT];
     jt2 = jr_getf(jself, Q_f__textureVertexFloatBuffer);
     if jxp return JNULL;
     jt3 = jr_send(v_l__gl, Z_jm__glTexCoordPointer_4, JV.[jI(2), jt1, jI(0), jt2]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TRIANGLE__STRIP {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TRIANGLE__STRIP];
     jt2 = jr_send(v_l__gl, Z_jm__glDrawArrays_3, JV.[jt1, jI(0), jI(4)]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__VERTEX__ARRAY {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__VERTEX__ARRAY];
     jt2 = jr_send(v_l__gl, Z_jm__glDisableClientState_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__COORD__ARRAY {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__COORD__ARRAY];
     jt2 = jr_send(v_l__gl, Z_jm__glDisableClientState_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
     jt2 = jr_send(v_l__gl, Z_jm__glDisable_1, JV.[jt1]);
     if jxp return JNULL;

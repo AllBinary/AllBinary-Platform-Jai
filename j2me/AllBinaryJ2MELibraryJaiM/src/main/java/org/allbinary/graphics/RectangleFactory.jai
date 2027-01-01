@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcRectangleFactory_0
 jsv_JcRectangleFactory: [2] JV;
 X_JcRectangleFactory_f_SINGLETON :: 0;
+jck_X_JcRectangleFactory_f_SINGLETON :: false;
 X_JcRectangleFactory_f_ARRAY__OF__ARRAYS :: 1;
+jck_X_JcRectangleFactory_f_ARRAY__OF__ARRAYS :: false;
 jsd_JcRectangleFactory :: () {
     jsv_JcRectangleFactory[0] = JNULL;
     jsv_JcRectangleFactory[1] = JNULL;

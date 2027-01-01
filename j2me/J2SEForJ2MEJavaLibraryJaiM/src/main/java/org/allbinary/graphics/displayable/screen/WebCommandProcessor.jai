@@ -8,6 +8,7 @@
 //@fld Q_f__list
 jsv_JcWebCommandProcessor: [1] JV;
 X_JcWebCommandProcessor_f_instance :: 0;
+jck_X_JcWebCommandProcessor_f_instance :: false;
 jsd_JcWebCommandProcessor :: () {
     jsv_JcWebCommandProcessor[0] = JNULL;
 }
@@ -120,8 +121,10 @@ i_JcWebCommandProcessor_m_jm__process_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -
         if jb1 {
             jt2 = s_JcDesktop_m_jm__getDesktop_0();
             if jxp break jty1;
-            jss_JcDesktop();
-            if jxp break jty1;
+            #if !jck_X_JcDesktop_f_Action {
+                jss_JcDesktop();
+                if jxp break jty1;
+            }
             jt3 = jsv_JcDesktop[X_JcDesktop_f_Action];
             jt4 = jr_getf(jt3, Q_f__BROWSE);
             if jxp break jty1;

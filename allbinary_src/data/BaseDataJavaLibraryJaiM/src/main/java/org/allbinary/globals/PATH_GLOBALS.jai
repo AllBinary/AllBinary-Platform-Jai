@@ -9,6 +9,7 @@
 //@fld Q_f__BACKUP__PATH
 jsv_JcPATH__GLOBALS: [1] JV;
 X_JcPATH__GLOBALS_f_instance :: 0;
+jck_X_JcPATH__GLOBALS_f_instance :: false;
 jsd_JcPATH__GLOBALS :: () {
     jsv_JcPATH__GLOBALS[0] = JNULL;
 }

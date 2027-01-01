@@ -7,6 +7,7 @@
 //@sel Z_jm__getInstance____2_1
 jsv_JcContextConfigurationInterfaceFactory: [1] JV;
 X_JcContextConfigurationInterfaceFactory_f_instance :: 0;
+jck_X_JcContextConfigurationInterfaceFactory_f_instance :: false;
 jsd_JcContextConfigurationInterfaceFactory :: () {
     jsv_JcContextConfigurationInterfaceFactory[0] = JNULL;
 }

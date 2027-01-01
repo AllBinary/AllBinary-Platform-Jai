@@ -4,12 +4,16 @@
 //@sel Z_jinit__JcAllBinaryMediaManager_0
 jsv_JcAllBinaryMediaManager: [3] JV;
 X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT :: false;
 X_JcAllBinaryMediaManager_f_THIS :: 1;
+jck_X_JcAllBinaryMediaManager_f_THIS :: true;
 X_JcAllBinaryMediaManager_f_CREATE__PLAYER :: 2;
+jck_X_JcAllBinaryMediaManager_f_CREATE__PLAYER :: true;
 jsd_JcAllBinaryMediaManager :: () {
     jsv_JcAllBinaryMediaManager[0] = JNULL;
     jsv_JcAllBinaryMediaManager[1] = JNULL;
     jsv_JcAllBinaryMediaManager[2] = JNULL;
+    s_JcAllBinaryMediaManager_m_jclinitBlockConst_0();
 }
 jci_JcAllBinaryMediaManager: bool;
 jcf_JcAllBinaryMediaManager: bool;
@@ -161,15 +165,19 @@ s_JcAllBinaryMediaManager_m_jm__createPlayer_1 :: (a1: JV) -> JV {
     if jxp return JNULL;
     jb1 = !jr_jeq(v_l__resource, JNULL);
     if jb1 {
-        jss_JcManager();
-        if jxp return JNULL;
+        #if !jck_X_JcManager_f_TONE__DEVICE__LOCATOR {
+            jss_JcManager();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcManager[X_JcManager_f_TONE__DEVICE__LOCATOR];
         jb1 = !jr_jeq(jt1, JNULL);
     }
     jb2 = jb1;
     if jb2 {
-        jss_JcManager();
-        if jxp return JNULL;
+        #if !jck_X_JcManager_f_TONE__DEVICE__LOCATOR {
+            jss_JcManager();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcManager[X_JcManager_f_TONE__DEVICE__LOCATOR];
         jt3 = jr_send(v_l__resource, Z_jm__startsWith_1, JV.[jt2]);
         if jxp return JNULL;
@@ -233,16 +241,20 @@ s_JcAllBinaryMediaManager_m_jm__createPlayer_1 :: (a1: JV) -> JV {
                     jt3 = jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_CREATE__PLAYER];
                     jt4 = jr_send(v_l__logUtil, Z_jm__put_4, JV.[jt1, jt2, jt3, v_l__e]);
                     if jxp return JNULL;
-                    jss_JcNoPlayer();
-                    if jxp return JNULL;
+                    #if !jck_X_JcNoPlayer_f_NO__PLAYER {
+                        jss_JcNoPlayer();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER];
                     return jt1;
                 }
             }
             if jxp return JNULL;
         } else {
-            jss_JcNoPlayer();
-            if jxp return JNULL;
+            #if !jck_X_JcNoPlayer_f_NO__PLAYER {
+                jss_JcNoPlayer();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER];
             return jt1;
         }
@@ -279,5 +291,10 @@ s_JcAllBinaryMediaManager_m_jm__isInitialized_0 :: () -> JV {
     s_JcAllBinaryMediaManager_m_jclinit_0();
     if jxp return JNULL;
     return jB(true);
+}
+s_JcAllBinaryMediaManager_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS] = jr_s("AllBinaryMediaManagerPC");
+    jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_CREATE__PLAYER] = jr_s("createPlayer");
+    return JNULL;
 }
 

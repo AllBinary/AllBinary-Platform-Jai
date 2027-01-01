@@ -93,8 +93,10 @@ i_JcQuoteRequestIdGenerator_m_jinit__JcQuoteRequestIdGenerator_0 :: (jthis: JV) 
     if jxp return JNULL;
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcUniqueIdGenerator();
-    if jxp return JNULL;
+    #if !jck_X_JcUniqueIdGenerator_f_EXT {
+        jss_JcUniqueIdGenerator();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUniqueIdGenerator[X_JcUniqueIdGenerator_f_EXT];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;

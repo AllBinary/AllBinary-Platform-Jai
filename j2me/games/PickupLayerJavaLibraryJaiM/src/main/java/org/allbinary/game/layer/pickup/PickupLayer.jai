@@ -127,8 +127,10 @@ i_JcPickupLayer_m_jinit__JcPickupLayer_7 :: (jthis: JV, a1: JV, a2: JV, a3: JV, 
     if jxp return JNULL;
     jt3 = i_JcMultiPlayerGameLayer_m_jinit__JcMultiPlayerGameLayer_5(jthis, v_l__remoteInfo, jt2, v_l__name, v_l__rectangle, v_l__viewPosition);
     if jxp return JNULL;
-    jss_JcCountedPickedUpLayerInterfaceFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
+        jss_JcCountedPickedUpLayerInterfaceFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
     jr_setf(jthis, Q_f__pickedUpLayerInterfaceFactoryInterface, jt1);
     if jxp return JNULL;

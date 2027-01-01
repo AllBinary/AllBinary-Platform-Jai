@@ -8,6 +8,7 @@
 //@fld Q_f__angleFactory
 jsv_JcRandomRotationFactory: [1] JV;
 X_JcRandomRotationFactory_f_instance :: 0;
+jck_X_JcRandomRotationFactory_f_instance :: false;
 jsd_JcRandomRotationFactory :: () {
     jsv_JcRandomRotationFactory[0] = JNULL;
 }

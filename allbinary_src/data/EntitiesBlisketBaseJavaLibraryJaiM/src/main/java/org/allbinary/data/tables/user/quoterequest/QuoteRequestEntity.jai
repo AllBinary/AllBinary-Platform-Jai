@@ -122,8 +122,10 @@ i_JcQuoteRequestEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -151,8 +153,10 @@ i_JcQuoteRequestEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -188,8 +192,10 @@ i_JcQuoteRequestEntity_m_jm__get_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__row = jt2;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_send(v_l__row, Z_jm__put_2, JV.[jt1, v_l__userName]);
     if jxp return JNULL;
@@ -220,8 +226,10 @@ i_JcQuoteRequestEntity_m_jm__getIds_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__ID);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt4 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__getColumnWhere_3, JV.[jt2, jt3, v_l__userName]);
     if jxp return JNULL;
@@ -236,8 +244,10 @@ i_JcQuoteRequestEntity_m_jm__deleteWhere_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__deleteWhere_2, JV.[v_l__key, v_l__value]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -263,8 +273,10 @@ i_JcQuoteRequestEntity_m_jm__deleteWhere_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -323,8 +335,10 @@ i_JcQuoteRequestEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(jt2, Z_jm__append_1, JV.[jt4]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -450,8 +464,10 @@ i_JcQuoteRequestEntity_m_jm__update_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__userName: JV = a1;
     v_l__updatedValues: JV = a2;
     jt1, jt2: JV;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__updateWhere_3, JV.[jt1, v_l__userName, v_l__updatedValues]);
     if jxp return JNULL;

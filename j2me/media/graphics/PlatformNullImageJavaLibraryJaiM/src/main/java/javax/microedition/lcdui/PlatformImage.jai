@@ -106,8 +106,10 @@ i_JcPlatformImage_m_jinit__JcPlatformImage_0 :: (jthis: JV) -> JV {
 i_JcPlatformImage_m_jm__getImage_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__graphicsSurface2: JV = a1;
     jt1: JV;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     return jt1;
 }

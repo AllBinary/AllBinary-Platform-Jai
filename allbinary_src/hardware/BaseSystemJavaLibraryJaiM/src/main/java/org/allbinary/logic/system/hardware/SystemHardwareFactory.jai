@@ -8,6 +8,7 @@
 //@fld Q_f__hardwareInterface
 jsv_JcSystemHardwareFactory: [1] JV;
 X_JcSystemHardwareFactory_f_instance :: 0;
+jck_X_JcSystemHardwareFactory_f_instance :: false;
 jsd_JcSystemHardwareFactory :: () {
     jsv_JcSystemHardwareFactory[0] = JNULL;
 }

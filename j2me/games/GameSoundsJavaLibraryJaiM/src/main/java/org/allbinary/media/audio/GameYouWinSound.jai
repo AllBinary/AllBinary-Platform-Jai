@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGameYouWinSound_0
 jsv_JcGameYouWinSound: [1] JV;
 X_JcGameYouWinSound_f_soundInterface :: 0;
+jck_X_JcGameYouWinSound_f_soundInterface :: false;
 jsd_JcGameYouWinSound :: () {
     jsv_JcGameYouWinSound[0] = JNULL;
 }

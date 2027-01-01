@@ -8,6 +8,7 @@
 //@sel Z_jm__update_1
 jsv_JcGeographicMapCellPositionAreaBase: [1] JV;
 X_JcGeographicMapCellPositionAreaBase_f_NULL__GEOGRPAHIC__MAP__POSITION__AREA__BASE :: 0;
+jck_X_JcGeographicMapCellPositionAreaBase_f_NULL__GEOGRPAHIC__MAP__POSITION__AREA__BASE :: false;
 jsd_JcGeographicMapCellPositionAreaBase :: () {
     jsv_JcGeographicMapCellPositionAreaBase[0] = JNULL;
 }

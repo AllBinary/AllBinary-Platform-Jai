@@ -7,6 +7,7 @@
 //@fld Q_f__logUtil
 jsv_JcAbKeys: [1] JV;
 X_JcAbKeys_f_instance :: 0;
+jck_X_JcAbKeys_f_instance :: false;
 jsd_JcAbKeys :: () {
     jsv_JcAbKeys[0] = JNULL;
 }

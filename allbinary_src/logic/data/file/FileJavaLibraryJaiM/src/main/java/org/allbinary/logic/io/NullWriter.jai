@@ -12,6 +12,7 @@
 //@sel Z_jm__close_0
 jsv_JcNullWriter: [1] JV;
 X_JcNullWriter_f_NULL__WRITER :: 0;
+jck_X_JcNullWriter_f_NULL__WRITER :: false;
 jsd_JcNullWriter :: () {
     jsv_JcNullWriter[0] = JNULL;
 }

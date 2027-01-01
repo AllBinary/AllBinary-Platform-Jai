@@ -5,6 +5,7 @@
 //@sel Z_jm__setFullScreen_1
 jsv_JcActivityFractureUtilAPI16: [1] JV;
 X_JcActivityFractureUtilAPI16_f_instance16 :: 0;
+jck_X_JcActivityFractureUtilAPI16_f_instance16 :: false;
 jsd_JcActivityFractureUtilAPI16 :: () {
     jsv_JcActivityFractureUtilAPI16[0] = JNULL;
 }
@@ -98,11 +99,15 @@ i_JcActivityFractureUtilAPI16_m_jm__setFullScreen_1 :: (jthis: JV, a1: JV) -> JV
     jt2 = jr_send(jt1, Z_jm__getDecorView_0, JV.[]);
     if jxp return JNULL;
     v_l__decorView = jt2;
-    jss_JcView();
-    if jxp return JNULL;
+    #if !jck_X_JcView_f_SYSTEM__UI__FLAG__HIDE__NAVIGATION {
+        jss_JcView();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcView[X_JcView_f_SYSTEM__UI__FLAG__HIDE__NAVIGATION];
-    jss_JcView();
-    if jxp return JNULL;
+    #if !jck_X_JcView_f_SYSTEM__UI__FLAG__FULLSCREEN {
+        jss_JcView();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcView[X_JcView_f_SYSTEM__UI__FLAG__FULLSCREEN];
     jt3 = jr_op_or_i(jt1, jt2);
     if jxp return JNULL;

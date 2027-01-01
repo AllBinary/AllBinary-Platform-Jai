@@ -8,6 +8,7 @@
 //@fld Q_f__imageScaleUtil
 jsv_JcScaleProcessor: [1] JV;
 X_JcScaleProcessor_f_instanceC :: 0;
+jck_X_JcScaleProcessor_f_instanceC :: false;
 jsd_JcScaleProcessor :: () {
     jsv_JcScaleProcessor[0] = JNULL;
 }

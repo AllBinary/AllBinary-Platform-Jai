@@ -5,6 +5,7 @@
 //@sel Z_jm__getResourceAsStream_1
 jsv_JcPlatformAssetManager: [1] JV;
 X_JcPlatformAssetManager_f_instance :: 0;
+jck_X_JcPlatformAssetManager_f_instance :: false;
 jsd_JcPlatformAssetManager :: () {
     jsv_JcPlatformAssetManager[0] = JNULL;
 }

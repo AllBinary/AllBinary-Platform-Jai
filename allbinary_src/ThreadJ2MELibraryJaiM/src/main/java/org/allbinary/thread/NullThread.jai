@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullThread_0
 jsv_JcNullThread: [1] JV;
 X_JcNullThread_f_NULL__THREAD :: 0;
+jck_X_JcNullThread_f_NULL__THREAD :: false;
 jsd_JcNullThread :: () {
     jsv_JcNullThread[0] = JNULL;
 }

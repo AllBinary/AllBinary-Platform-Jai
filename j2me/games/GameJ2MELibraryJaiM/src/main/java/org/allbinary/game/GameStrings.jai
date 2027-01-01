@@ -14,6 +14,7 @@
 //@fld Q_f__STOP__GAME__CANVAS__RUNNABLE__INTERFACE
 jsv_JcGameStrings: [1] JV;
 X_JcGameStrings_f_instance :: 0;
+jck_X_JcGameStrings_f_instance :: false;
 jsd_JcGameStrings :: () {
     jsv_JcGameStrings[0] = JNULL;
 }

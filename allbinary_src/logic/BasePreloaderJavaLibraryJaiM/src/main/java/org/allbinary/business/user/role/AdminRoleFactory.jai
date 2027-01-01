@@ -26,6 +26,7 @@
 //@fld Q_f__webManagementRoles
 jsv_JcAdminRoleFactory: [1] JV;
 X_JcAdminRoleFactory_f_instance :: 0;
+jck_X_JcAdminRoleFactory_f_instance :: false;
 jsd_JcAdminRoleFactory :: () {
     jsv_JcAdminRoleFactory[0] = JNULL;
 }

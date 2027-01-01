@@ -244,10 +244,13 @@
 //@fld Q_f__YIELD__SLEEP
 jsv_JcAllBinaryGameCanvas: [2] JV;
 X_JcAllBinaryGameCanvas_f_id :: 0;
+jck_X_JcAllBinaryGameCanvas_f_id :: true;
 X_JcAllBinaryGameCanvas_f_TYPE :: 1;
+jck_X_JcAllBinaryGameCanvas_f_TYPE :: true;
 jsd_JcAllBinaryGameCanvas :: () {
     jsv_JcAllBinaryGameCanvas[0] = jI(0);
     jsv_JcAllBinaryGameCanvas[1] = jI(0);
+    s_JcAllBinaryGameCanvas_m_jclinitBlockConst_0();
 }
 jci_JcAllBinaryGameCanvas: bool;
 jcf_JcAllBinaryGameCanvas: bool;
@@ -858,8 +861,10 @@ i_JcAllBinaryGameCanvas_m_jinit__JcAllBinaryGameCanvas_5 :: (jthis: JV, a1: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__hashtable, jt2);
     if jxp return JNULL;
-    jss_JcBasicBuildGameInitializerFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY {
+        jss_JcBasicBuildGameInitializerFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicBuildGameInitializerFactory[X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY];
     jr_setf(jthis, Q_f__gameInitializationInterfaceFactoryInterface, jt1);
     if jxp return JNULL;
@@ -999,8 +1004,10 @@ i_JcAllBinaryGameCanvas_m_jinit__JcAllBinaryGameCanvas_5 :: (jthis: JV, a1: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__progressPaintable, jt1);
     if jxp return JNULL;
-    jss_JcNullDemoPaintable();
-    if jxp return JNULL;
+    #if !jck_X_JcNullDemoPaintable_f_NULL__DEMO__PAINTABLE {
+        jss_JcNullDemoPaintable();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullDemoPaintable[X_JcNullDemoPaintable_f_NULL__DEMO__PAINTABLE];
     jr_setf(jthis, Q_f__gameCanvasStartListener, jt1);
     if jxp return JNULL;
@@ -2341,8 +2348,10 @@ i_JcAllBinaryGameCanvas_m_jm__addCommands_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     if jr_tb(jt1) {
     } else {
-        jss_JcSWTUtil();
-        if jxp return JNULL;
+        #if !jck_X_JcSWTUtil_f_isSWT {
+            jss_JcSWTUtil();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT];
         if jr_tb(jt1) {
         } else {
@@ -2360,8 +2369,10 @@ i_JcAllBinaryGameCanvas_m_jm__addCommands_0 :: (jthis: JV) -> JV {
                     jb1 = jr_tb(jt4);
                 }
                 if jb1 {
-                    jss_JcInGameOptionsForm();
-                    if jxp return JNULL;
+                    #if !jck_X_JcInGameOptionsForm_f_DISPLAY {
+                        jss_JcInGameOptionsForm();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcInGameOptionsForm[X_JcInGameOptionsForm_f_DISPLAY];
                     jt2 = jr_send(jthis, Z_jm__addCommand_1, JV.[jt1]);
                     if jxp return JNULL;
@@ -2993,8 +3004,10 @@ i_JcAllBinaryGameCanvas_m_jm__buildGame_1 :: (jthis: JV, a1: JV) -> JV {
     }
     jt1 = jr_send(jthis, Z_jm__getCustomCommandListener_0, JV.[]);
     if jxp return JNULL;
-    jss_JcNullCommandListener();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+        jss_JcNullCommandListener();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcNullCommandListener[X_JcNullCommandListener_f_NULL__COMMAND__LISTENER];
     if jr_jeq(jt1, jt2) {
         jt1 = jr_getf(jthis, Q_f__logUtil);
@@ -3147,8 +3160,10 @@ i_JcAllBinaryGameCanvas_m_jm__loadState_0 :: (jthis: JV) -> JV {
         jb2 = jb1;
     }
     if jb2 {
-        jss_JcGameInfo();
-        if jxp return JNULL;
+        #if !jck_X_JcGameInfo_f_LEVEL__NAME {
+            jss_JcGameInfo();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGameInfo[X_JcGameInfo_f_LEVEL__NAME];
         jt2 = jr_send(v_l__hashtable, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;
@@ -3239,8 +3254,10 @@ i_JcAllBinaryGameCanvas_m_jm__getCurrentStateHashtable_0 :: (jthis: JV) -> JV {
     jt3 = jr_send(jt2, Z_jm__getCurrentLevel_0, JV.[]);
     if jxp return JNULL;
     v_l__level = jt3;
-    jss_JcGameInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcGameInfo_f_LEVEL__NAME {
+        jss_JcGameInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameInfo[X_JcGameInfo_f_LEVEL__NAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -3604,8 +3621,10 @@ i_JcAllBinaryGameCanvas_m_jm__run_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt1 = jr_send(jthis, Z_jm__getCustomCommandListener_0, JV.[]);
         if jxp break jty1;
-        jss_JcNullCommandListener();
-        if jxp break jty1;
+        #if !jck_X_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+            jss_JcNullCommandListener();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcNullCommandListener[X_JcNullCommandListener_f_NULL__COMMAND__LISTENER];
         if jr_jeq(jt1, jt2) {
             jt1 = jr_getf(jthis, Q_f__YIELD__SLEEP);
@@ -3619,8 +3638,10 @@ i_JcAllBinaryGameCanvas_m_jm__run_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt1 = jr_send(jthis, Z_jm__getCustomCommandListener_0, JV.[]);
         if jxp break jty1;
-        jss_JcNullCommandListener();
-        if jxp break jty1;
+        #if !jck_X_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+            jss_JcNullCommandListener();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcNullCommandListener[X_JcNullCommandListener_f_NULL__COMMAND__LISTENER];
         if jr_jeq(jt1, jt2) {
             jt1 = jr_getf(jthis, Q_f__YIELD__SLEEP);
@@ -3853,8 +3874,10 @@ i_JcAllBinaryGameCanvas_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp break jty1;
             jb1 = jr_tb(jt3);
             if !jb1 {
-                jss_JcSWTUtil();
-                if jxp break jty1;
+                #if !jck_X_JcSWTUtil_f_isSWT {
+                    jss_JcSWTUtil();
+                    if jxp break jty1;
+                }
                 jt4 = jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT];
                 jb1 = jr_tb(jt4);
             }
@@ -4433,8 +4456,10 @@ i_JcAllBinaryGameCanvas_m_jm__isSingleThread_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jb1 = jr_tb(jt2);
     if !jb1 {
-        jss_JcSWTUtil();
-        if jxp return JNULL;
+        #if !jck_X_JcSWTUtil_f_isSWT {
+            jss_JcSWTUtil();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT];
         jb1 = jr_tb(jt3);
     }
@@ -4479,5 +4504,10 @@ i_JcAllBinaryGameCanvas_m_jm__isPaused_0 :: (jthis: JV) -> JV {
     jt1 = jr_supsend(jthis, jdesc_JcRunnableCanvas(), Z_jm__isPaused_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcAllBinaryGameCanvas_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAllBinaryGameCanvas[X_JcAllBinaryGameCanvas_f_id] = jI(0);
+    jsv_JcAllBinaryGameCanvas[X_JcAllBinaryGameCanvas_f_TYPE] = jI(2);
+    return JNULL;
 }
 

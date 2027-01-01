@@ -121,8 +121,10 @@ i_JcHealthHudWidget_m_jinit__JcHealthHudWidget_4 :: (jthis: JV, a1: JV, a2: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__gameTickTimeDelayHelper, jt1);
     if jxp return JNULL;
-    jss_JcNoTimeDelayHelper();
-    if jxp return JNULL;
+    #if !jck_X_JcNoTimeDelayHelper_f_SINGLETON {
+        jss_JcNoTimeDelayHelper();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNoTimeDelayHelper[X_JcNoTimeDelayHelper_f_SINGLETON];
     jr_setf(jthis, Q_f__timeDelayHelper, jt1);
     if jxp return JNULL;
@@ -229,8 +231,10 @@ i_JcHealthHudWidget_m_jm__onHealthChange_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__max, jt4);
     if jxp return JNULL;
-    jss_JcNoTimeDelayHelper();
-    if jxp return JNULL;
+    #if !jck_X_JcNoTimeDelayHelper_f_SINGLETON {
+        jss_JcNoTimeDelayHelper();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNoTimeDelayHelper[X_JcNoTimeDelayHelper_f_SINGLETON];
     jr_setf(jthis, Q_f__timeDelayHelper, jt1);
     if jxp return JNULL;

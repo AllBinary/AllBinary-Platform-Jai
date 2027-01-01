@@ -10,6 +10,7 @@
 //@fld Q_f__COMPLETE
 jsv_JcImageCompleteUtil: [1] JV;
 X_JcImageCompleteUtil_f_instance :: 0;
+jck_X_JcImageCompleteUtil_f_instance :: false;
 jsd_JcImageCompleteUtil :: () {
     jsv_JcImageCompleteUtil[0] = JNULL;
 }

@@ -8,6 +8,7 @@
 //@fld Q_f__PREVIEW__IMAGE__PATH
 jsv_JcThemeData: [1] JV;
 X_JcThemeData_f_instance :: 0;
+jck_X_JcThemeData_f_instance :: false;
 jsd_JcThemeData :: () {
     jsv_JcThemeData[0] = JNULL;
 }

@@ -6,6 +6,7 @@
 //@sel Z_jm__scale_3
 jsv_JcImageJ2MEScaleUtil: [1] JV;
 X_JcImageJ2MEScaleUtil_f_instance :: 0;
+jck_X_JcImageJ2MEScaleUtil_f_instance :: false;
 jsd_JcImageJ2MEScaleUtil :: () {
     jsv_JcImageJ2MEScaleUtil[0] = JNULL;
 }

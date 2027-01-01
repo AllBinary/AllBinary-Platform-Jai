@@ -91,71 +91,91 @@ i_JcJvmStatisticsMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_FREE__MEMORY__BYTES {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_FREE__MEMORY__BYTES];
     jt2 = jr_send(jthis, Z_jm__getFreeMemoryBytesString_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_FREE__MEMORY__KILOBYTES {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_FREE__MEMORY__KILOBYTES];
     jt2 = jr_send(jthis, Z_jm__getFreeMemoryKilobytesString_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_FREE__MEMORY__MEGABYTES {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_FREE__MEMORY__MEGABYTES];
     jt2 = jr_send(jthis, Z_jm__getFreeMemoryMegabytesString_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_MAX__MEMORY__BYTES {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_MAX__MEMORY__BYTES];
     jt2 = jr_send(jthis, Z_jm__getMaxMemoryBytesString_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_MAX__MEMORY__KILOBYTES {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_MAX__MEMORY__KILOBYTES];
     jt2 = jr_send(jthis, Z_jm__getMaxMemoryKilobytesString_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_MAX__MEMORY__MEGABYTES {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_MAX__MEMORY__MEGABYTES];
     jt2 = jr_send(jthis, Z_jm__getMaxMemoryMegabytesString_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_NUMBER__OF__THREADS {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_NUMBER__OF__THREADS];
     jt2 = jr_send(jthis, Z_jm__getNumberOfThreadsString_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_TOTAL__MEMORY__BYTES {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_TOTAL__MEMORY__BYTES];
     jt2 = jr_send(jthis, Z_jm__getTotalMemoryBytesString_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_TOTAL__MEMORY__KILOBYTES {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_TOTAL__MEMORY__KILOBYTES];
     jt2 = jr_send(jthis, Z_jm__getTotalMemoryKilobytesString_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_TOTAL__MEMORY__MEGABYTES {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_TOTAL__MEMORY__MEGABYTES];
     jt2 = jr_send(jthis, Z_jm__getTotalMemoryMegabytesString_0, JV.[]);
     if jxp return JNULL;
@@ -165,8 +185,10 @@ i_JcJvmStatisticsMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
 }
 i_JcJvmStatisticsMapping_m_jm__getKey_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_NAME {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_NAME];
     return jt1;
 }

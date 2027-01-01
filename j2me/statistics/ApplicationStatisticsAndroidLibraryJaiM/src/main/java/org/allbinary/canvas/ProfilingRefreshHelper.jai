@@ -11,6 +11,7 @@
 //@fld Q_f__frameProcessingTimeElapsed
 jsv_JcProfilingRefreshHelper: [1] JV;
 X_JcProfilingRefreshHelper_f_instance :: 0;
+jck_X_JcProfilingRefreshHelper_f_instance :: false;
 jsd_JcProfilingRefreshHelper :: () {
     jsv_JcProfilingRefreshHelper[0] = JNULL;
 }
@@ -115,8 +116,10 @@ i_JcProfilingRefreshHelper_m_jm__initView_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__frameProcessingTimeElapsed, jt2);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jr_setf(jthis, Q_f__bestFrameProcessingTime, jt1);
     if jxp return JNULL;

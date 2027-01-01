@@ -172,8 +172,10 @@ i_JcUserEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -201,8 +203,10 @@ i_JcUserEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -255,8 +259,10 @@ i_JcUserEntity_m_jm__getStoreManagers_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = s_JcBasicArrayListD_m_jnew_0();
     if jxp return JNULL;
     v_l__usersVector = jt1;
-    jss_JcUserRoleData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -268,8 +274,10 @@ i_JcUserEntity_m_jm__getStoreManagers_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt6 = jr_send(v_l__keysAndValues, Z_jm__put_2, JV.[jt2, jt5]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PERMISSIONS {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_PERMISSIONS];
     jt2 = jr_send(v_l__storeFrontInterface, Z_jm__getName_0, JV.[]);
     if jxp return JNULL;
@@ -329,8 +337,10 @@ i_JcUserEntity_m_jm__getUsersWithRole_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = s_JcBasicArrayListD_m_jnew_0();
     if jxp return JNULL;
     v_l__usersVector = jt1;
-    jss_JcUserRoleData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -426,8 +436,10 @@ i_JcUserEntity_m_jm__getUser_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__row = jt2;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_send(v_l__row, Z_jm__put_2, JV.[jt1, v_l__userName]);
     if jxp return JNULL;
@@ -452,8 +464,10 @@ i_JcUserEntity_m_jm__deleteWhere_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__deleteWhere_2, JV.[v_l__key, v_l__value]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -479,8 +493,10 @@ i_JcUserEntity_m_jm__deleteWhere_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -516,17 +532,23 @@ i_JcUserEntity_m_jm__login_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jex1: JV;
     while jty1 := true {
         v_l__isUserNameAndPasswordCorrect = jI(0);
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_PASSWORD {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserData[X_JcUserData_f_PASSWORD];
         jt3 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__getField_3, JV.[jt1, v_l__userName, jt2]);
         if jxp break jty1;
         v_l__result = jt3;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = s_JcEntryData_m_jm__getInstance_0();
         if jxp break jty1;
@@ -556,8 +578,10 @@ i_JcUserEntity_m_jm__login_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             if jxp break jty1;
             v_l__isUserNameAndPasswordCorrect = jt4;
         } else {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -583,14 +607,18 @@ i_JcUserEntity_m_jm__login_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 jt8 = jr_send(jt1, Z_jm__putF_3, JV.[jt7, jthis, jr_s("login")]);
                 if jxp break jty1;
             }
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_LOGINFAILED {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINFAILED];
             return jt1;
         }
         if jr_jeq(v_l__isUserNameAndPasswordCorrect, jI(0)) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -627,13 +655,17 @@ i_JcUserEntity_m_jm__login_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 jt3 = jr_send(jt1, Z_jm__putF_3, JV.[jt2, jthis, jr_s("login")]);
                 if jxp break jty1;
             }
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_LOGINSUCCESS {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINSUCCESS];
             return jt1;
         } else {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -680,8 +712,10 @@ i_JcUserEntity_m_jm__login_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 jt3 = jr_send(jt1, Z_jm__putF_3, JV.[jt2, jthis, jr_s("login")]);
                 if jxp break jty1;
             }
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_LOGINFAILED {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINFAILED];
             return jt1;
         }
@@ -693,8 +727,10 @@ i_JcUserEntity_m_jm__login_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -722,8 +758,10 @@ i_JcUserEntity_m_jm__update_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__userName: JV = a1;
     v_l__updatedValues: JV = a2;
     jt1, jt2: JV;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__updateWhere_3, JV.[jt1, v_l__userName, v_l__updatedValues]);
     if jxp return JNULL;
@@ -769,8 +807,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt8 = jr_send(jt5, Z_jm__append_1, JV.[jt7]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt9 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt10 = jr_send(jt8, Z_jm__append_1, JV.[jt9]);
     if jxp return JNULL;
@@ -780,8 +820,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt13 = jr_send(jt10, Z_jm__append_1, JV.[jt12]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PREFIXNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt14 = jsv_JcUserData[X_JcUserData_f_PREFIXNAME];
     jt15 = jr_send(jt13, Z_jm__append_1, JV.[jt14]);
     if jxp return JNULL;
@@ -791,8 +833,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt18 = jr_send(jt15, Z_jm__append_1, JV.[jt17]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_FIRSTNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt19 = jsv_JcUserData[X_JcUserData_f_FIRSTNAME];
     jt20 = jr_send(jt18, Z_jm__append_1, JV.[jt19]);
     if jxp return JNULL;
@@ -802,8 +846,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt23 = jr_send(jt20, Z_jm__append_1, JV.[jt22]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_LASTNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt24 = jsv_JcUserData[X_JcUserData_f_LASTNAME];
     jt25 = jr_send(jt23, Z_jm__append_1, JV.[jt24]);
     if jxp return JNULL;
@@ -813,8 +859,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt28 = jr_send(jt25, Z_jm__append_1, JV.[jt27]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_MIDDLENAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt29 = jsv_JcUserData[X_JcUserData_f_MIDDLENAME];
     jt30 = jr_send(jt28, Z_jm__append_1, JV.[jt29]);
     if jxp return JNULL;
@@ -824,8 +872,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt33 = jr_send(jt30, Z_jm__append_1, JV.[jt32]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_SUFFIXNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt34 = jsv_JcUserData[X_JcUserData_f_SUFFIXNAME];
     jt35 = jr_send(jt33, Z_jm__append_1, JV.[jt34]);
     if jxp return JNULL;
@@ -835,8 +885,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt38 = jr_send(jt35, Z_jm__append_1, JV.[jt37]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_COMPANY {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt39 = jsv_JcUserData[X_JcUserData_f_COMPANY];
     jt40 = jr_send(jt38, Z_jm__append_1, JV.[jt39]);
     if jxp return JNULL;
@@ -846,8 +898,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt43 = jr_send(jt40, Z_jm__append_1, JV.[jt42]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_POSITIONATCOMPANY {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt44 = jsv_JcUserData[X_JcUserData_f_POSITIONATCOMPANY];
     jt45 = jr_send(jt43, Z_jm__append_1, JV.[jt44]);
     if jxp return JNULL;
@@ -857,8 +911,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt48 = jr_send(jt45, Z_jm__append_1, JV.[jt47]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_MAINEMAIL {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt49 = jsv_JcUserData[X_JcUserData_f_MAINEMAIL];
     jt50 = jr_send(jt48, Z_jm__append_1, JV.[jt49]);
     if jxp return JNULL;
@@ -868,8 +924,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt53 = jr_send(jt50, Z_jm__append_1, JV.[jt52]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_SECONDARYEMAIL {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt54 = jsv_JcUserData[X_JcUserData_f_SECONDARYEMAIL];
     jt55 = jr_send(jt53, Z_jm__append_1, JV.[jt54]);
     if jxp return JNULL;
@@ -879,8 +937,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt58 = jr_send(jt55, Z_jm__append_1, JV.[jt57]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_HOMEPHONE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt59 = jsv_JcUserData[X_JcUserData_f_HOMEPHONE];
     jt60 = jr_send(jt58, Z_jm__append_1, JV.[jt59]);
     if jxp return JNULL;
@@ -890,8 +950,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt63 = jr_send(jt60, Z_jm__append_1, JV.[jt62]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_CELLPHONE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt64 = jsv_JcUserData[X_JcUserData_f_CELLPHONE];
     jt65 = jr_send(jt63, Z_jm__append_1, JV.[jt64]);
     if jxp return JNULL;
@@ -901,8 +963,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt68 = jr_send(jt65, Z_jm__append_1, JV.[jt67]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_WORKPHONE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt69 = jsv_JcUserData[X_JcUserData_f_WORKPHONE];
     jt70 = jr_send(jt68, Z_jm__append_1, JV.[jt69]);
     if jxp return JNULL;
@@ -912,8 +976,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt73 = jr_send(jt70, Z_jm__append_1, JV.[jt72]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_OTHERCONTACT {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt74 = jsv_JcUserData[X_JcUserData_f_OTHERCONTACT];
     jt75 = jr_send(jt73, Z_jm__append_1, JV.[jt74]);
     if jxp return JNULL;
@@ -923,8 +989,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt78 = jr_send(jt75, Z_jm__append_1, JV.[jt77]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_ELECTRONICDEVICE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt79 = jsv_JcUserData[X_JcUserData_f_ELECTRONICDEVICE];
     jt80 = jr_send(jt78, Z_jm__append_1, JV.[jt79]);
     if jxp return JNULL;
@@ -934,8 +1002,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt83 = jr_send(jt80, Z_jm__append_1, JV.[jt82]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_FAX {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt84 = jsv_JcUserData[X_JcUserData_f_FAX];
     jt85 = jr_send(jt83, Z_jm__append_1, JV.[jt84]);
     if jxp return JNULL;
@@ -945,8 +1015,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt88 = jr_send(jt85, Z_jm__append_1, JV.[jt87]);
     if jxp return JNULL;
-    jss_JcUserRoleData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData();
+        if jxp return JNULL;
+    }
     jt89 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
     jt90 = jr_send(jt89, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -958,8 +1030,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt94 = jr_send(jt91, Z_jm__append_1, JV.[jt93]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_CONFIGURATION {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt95 = jsv_JcUserData[X_JcUserData_f_CONFIGURATION];
     jt96 = jr_send(jt94, Z_jm__append_1, JV.[jt95]);
     if jxp return JNULL;
@@ -969,8 +1043,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt99 = jr_send(jt96, Z_jm__append_1, JV.[jt98]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PERMISSIONS {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt100 = jsv_JcUserData[X_JcUserData_f_PERMISSIONS];
     jt101 = jr_send(jt99, Z_jm__append_1, JV.[jt100]);
     if jxp return JNULL;
@@ -990,8 +1066,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt109 = jr_send(jt106, Z_jm__append_1, JV.[jt108]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_SECRET {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt110 = jsv_JcUserData[X_JcUserData_f_SECRET];
     jt111 = jr_send(jt109, Z_jm__append_1, JV.[jt110]);
     if jxp return JNULL;
@@ -1001,8 +1079,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt114 = jr_send(jt111, Z_jm__append_1, JV.[jt113]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PASSWORD {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt115 = jsv_JcUserData[X_JcUserData_f_PASSWORD];
     jt116 = jr_send(jt114, Z_jm__append_1, JV.[jt115]);
     if jxp return JNULL;
@@ -1048,8 +1128,10 @@ i_JcUserEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt137 = jr_send(jt134, Z_jm__append_1, JV.[jt136]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt138 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt139 = jr_send(jt137, Z_jm__append_1, JV.[jt138]);
     if jxp return JNULL;

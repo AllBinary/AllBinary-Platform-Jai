@@ -95,8 +95,10 @@ i_JcRightToLeftImageAnimation_m_jinit__JcRightToLeftImageAnimation_2 :: (jthis: 
     if jxp return JNULL;
     jt2 = i_JcImageSegmentAnimation_m_jinit__JcImageSegmentAnimation_3(jthis, v_l__image, jt1, v_l__animationBehavior);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor__RightToLeftImageAnimation, jt1);
     if jxp return JNULL;
@@ -177,8 +179,10 @@ i_JcRightToLeftImageAnimation_m_jm__paintXY_3 :: (jthis: JV, a1: JV, a2: JV, a3:
     if jxp return JNULL;
     jt5 = jr_send(jthis, Z_jm__getDrawHeight_0, JV.[]);
     if jxp return JNULL;
-    jss_JcSprite();
-    if jxp return JNULL;
+    #if !jck_X_JcSprite_f_TRANS__NONE {
+        jss_JcSprite();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcSprite[X_JcSprite_f_TRANS__NONE];
     jt7 = jr_getf(jthis, Q_f__startWidth);
     if jxp return JNULL;

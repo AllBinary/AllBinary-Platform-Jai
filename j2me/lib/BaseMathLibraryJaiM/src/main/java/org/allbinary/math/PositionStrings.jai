@@ -12,6 +12,7 @@
 //@fld Q_f__DZ__LABEL
 jsv_JcPositionStrings: [1] JV;
 X_JcPositionStrings_f_instance :: 0;
+jck_X_JcPositionStrings_f_instance :: false;
 jsd_JcPositionStrings :: () {
     jsv_JcPositionStrings[0] = JNULL;
 }

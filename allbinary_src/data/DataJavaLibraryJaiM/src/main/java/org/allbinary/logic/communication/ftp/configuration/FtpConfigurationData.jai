@@ -4,16 +4,22 @@
 //@sel Z_jinit__JcFtpConfigurationData_0
 jsv_JcFtpConfigurationData: [5] JV;
 X_JcFtpConfigurationData_f_NAME :: 0;
+jck_X_JcFtpConfigurationData_f_NAME :: true;
 X_JcFtpConfigurationData_f_SERVER :: 1;
+jck_X_JcFtpConfigurationData_f_SERVER :: true;
 X_JcFtpConfigurationData_f_PATH :: 2;
+jck_X_JcFtpConfigurationData_f_PATH :: true;
 X_JcFtpConfigurationData_f_USERNAME :: 3;
+jck_X_JcFtpConfigurationData_f_USERNAME :: true;
 X_JcFtpConfigurationData_f_PASSWORD :: 4;
+jck_X_JcFtpConfigurationData_f_PASSWORD :: true;
 jsd_JcFtpConfigurationData :: () {
     jsv_JcFtpConfigurationData[0] = JNULL;
     jsv_JcFtpConfigurationData[1] = JNULL;
     jsv_JcFtpConfigurationData[2] = JNULL;
     jsv_JcFtpConfigurationData[3] = JNULL;
     jsv_JcFtpConfigurationData[4] = JNULL;
+    s_JcFtpConfigurationData_m_jclinitBlockConst_0();
 }
 jci_JcFtpConfigurationData: bool;
 jcf_JcFtpConfigurationData: bool;
@@ -83,6 +89,14 @@ i_JcFtpConfigurationData_m_jinit__JcFtpConfigurationData_0 :: (jthis: JV) -> JV 
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcFtpConfigurationData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_NAME] = jr_s("FTP_NAME");
+    jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_SERVER] = jr_s("FTP_SERVER");
+    jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PATH] = jr_s("FTP_PATH");
+    jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_USERNAME] = jr_s("FTP_USERNAME");
+    jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PASSWORD] = jr_s("FTP_PASSWORD");
     return JNULL;
 }
 

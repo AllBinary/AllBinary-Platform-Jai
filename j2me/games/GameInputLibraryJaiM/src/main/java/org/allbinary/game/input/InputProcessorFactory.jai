@@ -6,6 +6,7 @@
 //@fld Q_f__inputProcessor
 jsv_JcInputProcessorFactory: [1] JV;
 X_JcInputProcessorFactory_f_instance :: 0;
+jck_X_JcInputProcessorFactory_f_instance :: false;
 jsd_JcInputProcessorFactory :: () {
     jsv_JcInputProcessorFactory[0] = JNULL;
 }

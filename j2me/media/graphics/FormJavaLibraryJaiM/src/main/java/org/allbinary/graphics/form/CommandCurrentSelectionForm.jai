@@ -26,8 +26,10 @@
 //@fld Q_f__unSelectedAnimationArray
 jsv_JcCommandCurrentSelectionForm: [1] JV;
 X_JcCommandCurrentSelectionForm_f_BUTTON__GAP :: 0;
+jck_X_JcCommandCurrentSelectionForm_f_BUTTON__GAP :: true;
 jsd_JcCommandCurrentSelectionForm :: () {
     jsv_JcCommandCurrentSelectionForm[0] = jI(0);
+    s_JcCommandCurrentSelectionForm_m_jclinitBlockConst_0();
 }
 jci_JcCommandCurrentSelectionForm: bool;
 jcf_JcCommandCurrentSelectionForm: bool;
@@ -807,5 +809,9 @@ i_JcCommandCurrentSelectionForm_m_jm__paintUnselectedItem_5 :: (jthis: JV, a1: J
     jt1 = jr_supsend(jthis, jdesc_JcScrollCurrentSelectionForm(), Z_jm__paintUnselectedItem_5, JV.[v_l__graphics, v_l__index, v_l__item, v_l__x, v_l__y]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcCommandCurrentSelectionForm_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcCommandCurrentSelectionForm[X_JcCommandCurrentSelectionForm_f_BUTTON__GAP] = jI(3);
+    return JNULL;
 }
 

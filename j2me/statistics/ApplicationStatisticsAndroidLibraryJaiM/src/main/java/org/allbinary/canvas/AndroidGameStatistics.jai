@@ -99,8 +99,10 @@ i_JcAndroidGameStatistics_m_jinit__JcAndroidGameStatistics_0 :: (jthis: JV) -> J
     jb1: bool;
     jt1 = i_JcBaseGameStatistics_m_jinit__JcBaseGameStatistics_0(jthis);
     if jxp return JNULL;
-    jss_JcBaseViewWrapper();
-    if jxp return JNULL;
+    #if !jck_X_JcBaseViewWrapper_f_NULL__VIEW__WRAPPER {
+        jss_JcBaseViewWrapper();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBaseViewWrapper[X_JcBaseViewWrapper_f_NULL__VIEW__WRAPPER];
     jr_setf(jthis, Q_f__view, jt1);
     if jxp return JNULL;

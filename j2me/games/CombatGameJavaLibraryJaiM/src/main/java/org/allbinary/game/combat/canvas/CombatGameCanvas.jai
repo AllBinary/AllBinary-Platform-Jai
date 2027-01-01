@@ -10,6 +10,7 @@
 //@sel Z_jm__cleanupManager_0
 jsv_JcCombatGameCanvas: [1] JV;
 X_JcCombatGameCanvas_f_basicLayerProcessor :: 0;
+jck_X_JcCombatGameCanvas_f_basicLayerProcessor :: false;
 jsd_JcCombatGameCanvas :: () {
     jsv_JcCombatGameCanvas[0] = JNULL;
 }

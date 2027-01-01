@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcProgressCanvasFactory_0
 jsv_JcProgressCanvasFactory: [1] JV;
 X_JcProgressCanvasFactory_f_PROGRESS__FORM__SCREEN :: 0;
+jck_X_JcProgressCanvasFactory_f_PROGRESS__FORM__SCREEN :: false;
 jsd_JcProgressCanvasFactory :: () {
     jsv_JcProgressCanvasFactory[0] = JNULL;
 }

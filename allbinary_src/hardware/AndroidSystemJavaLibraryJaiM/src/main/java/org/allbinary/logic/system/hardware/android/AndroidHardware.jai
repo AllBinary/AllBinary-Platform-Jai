@@ -158,8 +158,10 @@ i_JcAndroidHardware_m_jm__init_1 :: (jthis: JV, a1: JV) -> JV {
     jfe1: bool;
     jfv1: JV;
     jex2: JV;
-    jss_JcNullCloseable();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCloseable_f_NULL__CLOSEABLE {
+        jss_JcNullCloseable();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullCloseable[X_JcNullCloseable_f_NULL__CLOSEABLE];
     v_l__lineNumberReader = jt1;
     jfs1 = 0;

@@ -97,8 +97,10 @@ i_JcAllBinaryFlickerAndroidImageRotationAnimationFactory_m_jinit__JcAllBinaryFli
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     jr_setf(jthis, Q_f__image, jt1);
     if jxp return JNULL;

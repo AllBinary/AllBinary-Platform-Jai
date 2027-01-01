@@ -6,6 +6,7 @@
 //@sel Z_jm__draw_4
 jsv_JcOpenGLESImageDraw: [1] JV;
 X_JcOpenGLESImageDraw_f_instance :: 0;
+jck_X_JcOpenGLESImageDraw_f_instance :: false;
 jsd_JcOpenGLESImageDraw :: () {
     jsv_JcOpenGLESImageDraw[0] = JNULL;
 }

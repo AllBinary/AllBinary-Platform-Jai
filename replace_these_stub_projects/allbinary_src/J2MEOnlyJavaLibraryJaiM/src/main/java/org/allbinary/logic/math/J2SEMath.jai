@@ -7,6 +7,7 @@
 //@sel Z_jm__absdouble_1
 jsv_JcJ2SEMath: [1] JV;
 X_JcJ2SEMath_f_instance :: 0;
+jck_X_JcJ2SEMath_f_instance :: false;
 jsd_JcJ2SEMath :: () {
     jsv_JcJ2SEMath[0] = JNULL;
 }

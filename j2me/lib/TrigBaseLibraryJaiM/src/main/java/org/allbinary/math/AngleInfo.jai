@@ -12,8 +12,10 @@
 //@fld Q_f__frameUtil
 jsv_JcAngleInfo: [1] JV;
 X_JcAngleInfo_f_ANGLE :: 0;
+jck_X_JcAngleInfo_f_ANGLE :: true;
 jsd_JcAngleInfo :: () {
     jsv_JcAngleInfo[0] = JNULL;
+    s_JcAngleInfo_m_jclinitBlockConst_0();
 }
 jci_JcAngleInfo: bool;
 jcf_JcAngleInfo: bool;
@@ -187,5 +189,9 @@ i_JcAngleInfo_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcAngleInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAngleInfo[X_JcAngleInfo_f_ANGLE] = jr_s("Angle: ");
+    return JNULL;
 }
 

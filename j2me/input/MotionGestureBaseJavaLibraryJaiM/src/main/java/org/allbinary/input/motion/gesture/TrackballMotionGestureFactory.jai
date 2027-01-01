@@ -8,6 +8,7 @@
 //@fld Q_f__DOWN
 jsv_JcTrackballMotionGestureFactory: [1] JV;
 X_JcTrackballMotionGestureFactory_f_instance :: 0;
+jck_X_JcTrackballMotionGestureFactory_f_instance :: false;
 jsd_JcTrackballMotionGestureFactory :: () {
     jsv_JcTrackballMotionGestureFactory[0] = JNULL;
 }

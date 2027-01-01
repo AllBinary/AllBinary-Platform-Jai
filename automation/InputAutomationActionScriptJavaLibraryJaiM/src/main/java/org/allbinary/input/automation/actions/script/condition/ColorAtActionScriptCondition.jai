@@ -19,8 +19,10 @@
 //@fld Q_f__colorRangeInterface
 jsv_JcColorAtActionScriptCondition: [1] JV;
 X_JcColorAtActionScriptCondition_f_NAME :: 0;
+jck_X_JcColorAtActionScriptCondition_f_NAME :: true;
 jsd_JcColorAtActionScriptCondition :: () {
     jsv_JcColorAtActionScriptCondition[0] = JNULL;
+    s_JcColorAtActionScriptCondition_m_jclinitBlockConst_0();
 }
 jci_JcColorAtActionScriptCondition: bool;
 jcf_JcColorAtActionScriptCondition: bool;
@@ -139,8 +141,10 @@ i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1 :: (j
     if jxp return JNULL;
     jr_setf(jthis, Q_f__point, jt1);
     if jxp return JNULL;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_NAME {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -164,8 +168,10 @@ i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1 :: (j
             v_l__childNode = jt1;
             jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
             if jxp return JNULL;
-            jss_JcColorAtActionScriptConditionData();
-            if jxp return JNULL;
+            #if !jck_X_JcColorAtActionScriptConditionData_f_LOCATION__X {
+                jss_JcColorAtActionScriptConditionData();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_LOCATION__X];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp return JNULL;
@@ -182,8 +188,10 @@ i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1 :: (j
             } else {
                 jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                 if jxp return JNULL;
-                jss_JcColorAtActionScriptConditionData();
-                if jxp return JNULL;
+                #if !jck_X_JcColorAtActionScriptConditionData_f_LOCATION__Y {
+                    jss_JcColorAtActionScriptConditionData();
+                    if jxp return JNULL;
+                }
                 jt2 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_LOCATION__Y];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp return JNULL;
@@ -200,8 +208,10 @@ i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1 :: (j
                 } else {
                     jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                     if jxp return JNULL;
-                    jss_JcColorAtActionScriptConditionData();
-                    if jxp return JNULL;
+                    #if !jck_X_JcColorAtActionScriptConditionData_f_MIN__RED {
+                        jss_JcColorAtActionScriptConditionData();
+                        if jxp return JNULL;
+                    }
                     jt2 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MIN__RED];
                     jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                     if jxp return JNULL;
@@ -218,8 +228,10 @@ i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1 :: (j
                     } else {
                         jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                         if jxp return JNULL;
-                        jss_JcColorAtActionScriptConditionData();
-                        if jxp return JNULL;
+                        #if !jck_X_JcColorAtActionScriptConditionData_f_MAX__RED {
+                            jss_JcColorAtActionScriptConditionData();
+                            if jxp return JNULL;
+                        }
                         jt2 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MAX__RED];
                         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                         if jxp return JNULL;
@@ -236,8 +248,10 @@ i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1 :: (j
                         } else {
                             jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                             if jxp return JNULL;
-                            jss_JcColorAtActionScriptConditionData();
-                            if jxp return JNULL;
+                            #if !jck_X_JcColorAtActionScriptConditionData_f_MIN__GREEN {
+                                jss_JcColorAtActionScriptConditionData();
+                                if jxp return JNULL;
+                            }
                             jt2 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MIN__GREEN];
                             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                             if jxp return JNULL;
@@ -254,8 +268,10 @@ i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1 :: (j
                             } else {
                                 jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                                 if jxp return JNULL;
-                                jss_JcColorAtActionScriptConditionData();
-                                if jxp return JNULL;
+                                #if !jck_X_JcColorAtActionScriptConditionData_f_MAX__GREEN {
+                                    jss_JcColorAtActionScriptConditionData();
+                                    if jxp return JNULL;
+                                }
                                 jt2 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MAX__GREEN];
                                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                                 if jxp return JNULL;
@@ -272,8 +288,10 @@ i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1 :: (j
                                 } else {
                                     jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                                     if jxp return JNULL;
-                                    jss_JcColorAtActionScriptConditionData();
-                                    if jxp return JNULL;
+                                    #if !jck_X_JcColorAtActionScriptConditionData_f_MIN__BLUE {
+                                        jss_JcColorAtActionScriptConditionData();
+                                        if jxp return JNULL;
+                                    }
                                     jt2 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MIN__BLUE];
                                     jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                                     if jxp return JNULL;
@@ -290,8 +308,10 @@ i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1 :: (j
                                     } else {
                                         jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                                         if jxp return JNULL;
-                                        jss_JcColorAtActionScriptConditionData();
-                                        if jxp return JNULL;
+                                        #if !jck_X_JcColorAtActionScriptConditionData_f_MAX__BLUE {
+                                            jss_JcColorAtActionScriptConditionData();
+                                            if jxp return JNULL;
+                                        }
                                         jt2 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MAX__BLUE];
                                         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                                         if jxp return JNULL;
@@ -396,8 +416,10 @@ i_JcColorAtActionScriptCondition_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_LOCATION__X {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_LOCATION__X];
     jt2 = jr_send(jthis, Z_jm__getPoint_0, JV.[]);
     if jxp return JNULL;
@@ -407,8 +429,10 @@ i_JcColorAtActionScriptCondition_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt4]);
     if jxp return JNULL;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_LOCATION__Y {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_LOCATION__Y];
     jt2 = jr_send(jthis, Z_jm__getPoint_0, JV.[]);
     if jxp return JNULL;
@@ -418,8 +442,10 @@ i_JcColorAtActionScriptCondition_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt4]);
     if jxp return JNULL;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_MIN__RED {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MIN__RED];
     jt2 = jr_send(jthis, Z_jm__getColorRangeInterface_0, JV.[]);
     if jxp return JNULL;
@@ -429,8 +455,10 @@ i_JcColorAtActionScriptCondition_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt4]);
     if jxp return JNULL;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_MAX__RED {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MAX__RED];
     jt2 = jr_send(jthis, Z_jm__getColorRangeInterface_0, JV.[]);
     if jxp return JNULL;
@@ -440,8 +468,10 @@ i_JcColorAtActionScriptCondition_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt4]);
     if jxp return JNULL;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_MIN__GREEN {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MIN__GREEN];
     jt2 = jr_send(jthis, Z_jm__getColorRangeInterface_0, JV.[]);
     if jxp return JNULL;
@@ -451,8 +481,10 @@ i_JcColorAtActionScriptCondition_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt4]);
     if jxp return JNULL;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_MAX__GREEN {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MAX__GREEN];
     jt2 = jr_send(jthis, Z_jm__getColorRangeInterface_0, JV.[]);
     if jxp return JNULL;
@@ -462,8 +494,10 @@ i_JcColorAtActionScriptCondition_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt4]);
     if jxp return JNULL;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_MIN__BLUE {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MIN__BLUE];
     jt2 = jr_send(jthis, Z_jm__getColorRangeInterface_0, JV.[]);
     if jxp return JNULL;
@@ -473,8 +507,10 @@ i_JcColorAtActionScriptCondition_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt4]);
     if jxp return JNULL;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_MAX__BLUE {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_MAX__BLUE];
     jt2 = jr_send(jthis, Z_jm__getColorRangeInterface_0, JV.[]);
     if jxp return JNULL;
@@ -510,8 +546,10 @@ i_JcColorAtActionScriptCondition_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV 
     jt1 = jr_supsend(jthis, jdesc_JcBasicProfileActionScriptCondition(), Z_jm__toXmlNode_1, JV.[v_l__document]);
     if jxp return JNULL;
     v_l__node = jt1;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_NAME {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_NAME];
     jt2 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
@@ -613,6 +651,10 @@ i_JcColorAtActionScriptCondition_m_jm__setColorRangeInterface_1 :: (jthis: JV, a
     v_l__colorRangeInterface: JV = a1;
     jr_setf(jthis, Q_f__colorRangeInterface, v_l__colorRangeInterface);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcColorAtActionScriptCondition_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcColorAtActionScriptCondition[X_JcColorAtActionScriptCondition_f_NAME] = jr_s("If Color At");
     return JNULL;
 }
 

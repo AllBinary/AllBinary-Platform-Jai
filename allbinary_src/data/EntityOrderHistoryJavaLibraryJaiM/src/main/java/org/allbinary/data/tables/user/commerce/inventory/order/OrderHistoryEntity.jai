@@ -271,8 +271,10 @@ i_JcOrderHistoryEntity_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         if jxp break jty1;
         jt1 = jr_send(v_l__vector, Z_jm__add_1, JV.[v_l__ZERO]);
         if jxp break jty1;
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_PREPROCESSING {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PREPROCESSING];
         jt2 = jr_send(v_l__vector, Z_jm__add_1, JV.[jt1]);
         if jxp break jty1;
@@ -295,8 +297,10 @@ i_JcOrderHistoryEntity_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             if jxp break jty1;
             jt1 = s_JcRandom_m_jnew_0();
             if jxp break jty1;
-            jss_JcSuperCrypt();
-            if jxp break jty1;
+            #if !jck_X_JcSuperCrypt_f_KEYMAX {
+                jss_JcSuperCrypt();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcSuperCrypt[X_JcSuperCrypt_f_KEYMAX];
             jt3 = jr_send(jt1, Z_jm__nextInt_1, JV.[jt2]);
             if jxp break jty1;
@@ -445,8 +449,10 @@ i_JcOrderHistoryEntity_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         if jxp break jty1;
         jt1 = jr_send(jthis, Z_jm__insert_1, JV.[v_l__vector]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -474,8 +480,10 @@ i_JcOrderHistoryEntity_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -510,8 +518,10 @@ i_JcOrderHistoryEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -539,8 +549,10 @@ i_JcOrderHistoryEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -590,38 +602,50 @@ i_JcOrderHistoryEntity_m_jm__setStatus_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__updateHashMap = jt2;
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_STATUS {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_STATUS];
         jt2 = jr_send(v_l__updateHashMap, Z_jm__put_2, JV.[jt1, v_l__status]);
         if jxp break jty1;
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_CANCELLED {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELLED];
         jt2 = jr_send(v_l__status, Z_jm__compareTo_1, JV.[jt1]);
         if jxp break jty1;
         if jr_jeq(jt2, jI(0)) {
-            jss_JcOrderHistoryData();
-            if jxp break jty1;
+            #if !jck_X_JcOrderHistoryData_f_CANCELDATE {
+                jss_JcOrderHistoryData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELDATE];
             jt2 = jr_send(v_l__updateHashMap, Z_jm__put_2, JV.[jt1, v_l__time]);
             if jxp break jty1;
         } else {
-            jss_JcOrderHistoryData();
-            if jxp break jty1;
+            #if !jck_X_JcOrderHistoryData_f_SHIPPED {
+                jss_JcOrderHistoryData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPED];
             jt2 = jr_send(v_l__status, Z_jm__compareTo_1, JV.[jt1]);
             if jxp break jty1;
             if jr_jeq(jt2, jI(0)) {
-                jss_JcOrderHistoryData();
-                if jxp break jty1;
+                #if !jck_X_JcOrderHistoryData_f_SHIPPEDDATE {
+                    jss_JcOrderHistoryData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPEDDATE];
                 jt2 = jr_send(v_l__updateHashMap, Z_jm__put_2, JV.[jt1, v_l__time]);
                 if jxp break jty1;
             }
         }
-        jss_JcOrderData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderData_f_ID {
+            jss_JcOrderData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderData[X_JcOrderData_f_ID];
         jt2 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__updateWhere_3, JV.[jt1, v_l__orderId, v_l__updateHashMap]);
         if jxp break jty1;
@@ -633,8 +657,10 @@ i_JcOrderHistoryEntity_m_jm__setStatus_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -682,18 +708,24 @@ i_JcOrderHistoryEntity_m_jm__setPaymentMethod_2 :: (jthis: JV, a1: JV, a2: JV) -
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__updateHashMap = jt2;
-        jss_JcPaymentData();
-        if jxp break jty1;
+        #if !jck_X_JcPaymentData_f_METHOD {
+            jss_JcPaymentData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcPaymentData[X_JcPaymentData_f_METHOD];
         jt2 = jr_send(v_l__updateHashMap, Z_jm__put_2, JV.[jt1, v_l__paymentMethod]);
         if jxp break jty1;
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_TRANSDATE {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TRANSDATE];
         jt2 = jr_send(v_l__updateHashMap, Z_jm__put_2, JV.[jt1, v_l__time]);
         if jxp break jty1;
-        jss_JcOrderData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderData_f_ID {
+            jss_JcOrderData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderData[X_JcOrderData_f_ID];
         jt2 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__updateWhere_3, JV.[jt1, v_l__orderId, v_l__updateHashMap]);
         if jxp break jty1;
@@ -705,8 +737,10 @@ i_JcOrderHistoryEntity_m_jm__setPaymentMethod_2 :: (jthis: JV, a1: JV, a2: JV) -
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -802,8 +836,10 @@ i_JcOrderHistoryEntity_m_jm__getOrders_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__whereHashMap = jt2;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_send(v_l__whereHashMap, Z_jm__put_2, JV.[jt1, v_l__userName]);
     if jxp return JNULL;
@@ -855,13 +891,17 @@ i_JcOrderHistoryEntity_m_jm__getOrders_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) 
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__whereHashMap = jt2;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_STATUS {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_STATUS];
     jt2 = jr_send(v_l__whereHashMap, Z_jm__put_2, JV.[jt1, v_l__status]);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_ORDERDATE {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_ORDERDATE];
     jt2 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__getRowsWhereBetween_4, JV.[v_l__whereHashMap, jt1, v_l__fromDate, v_l__toDate]);
     if jxp return JNULL;
@@ -904,8 +944,10 @@ i_JcOrderHistoryEntity_m_jm__getOrders_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1 = s_JcBasicArrayListD_m_jnew_0();
     if jxp return JNULL;
     v_l__orderReviewVector = jt1;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_ORDERDATE {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_ORDERDATE];
     jt2 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__getRowsWhereBetween_3, JV.[jt1, v_l__fromDate, v_l__toDate]);
     if jxp return JNULL;
@@ -945,8 +987,10 @@ i_JcOrderHistoryEntity_m_jm__getOrder_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__whereHashMap = jt2;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_ID {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_ID];
     jt2 = jr_send(v_l__whereHashMap, Z_jm__put_2, JV.[jt1, v_l__id]);
     if jxp return JNULL;
@@ -993,8 +1037,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_ID {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_ID];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1004,8 +1050,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1027,15 +1075,19 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_SHIPPEDDATE {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPEDDATE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
     jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s(" BIGINT(19) UNSIGNED ,")]);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_ORDERDATE {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_ORDERDATE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1045,22 +1097,28 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_TRANSDATE {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TRANSDATE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
     jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s(" BIGINT(19) UNSIGNED ,")]);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_CANCELDATE {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELDATE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
     jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s(" BIGINT(19) UNSIGNED ,")]);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_STATUS {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_STATUS];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1070,8 +1128,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_METHOD {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_METHOD];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1081,29 +1141,37 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_NAME {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_NAME];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
     jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s(" VARCHAR(255) ,")]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_TYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TYPE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
     jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s(" VARCHAR(255) ,")]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_EXPIRATION {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_EXPIRATION];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
     jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s(" VARCHAR(255) ,")]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_NUMBER {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_NUMBER];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1115,8 +1183,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s(" BIGINT(19) UNSIGNED ,")]);
     if jxp return JNULL;
-    jss_JcBillingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcBillingAddressData_f_NAME {
+        jss_JcBillingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBillingAddressData[X_JcBillingAddressData_f_NAME];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1126,8 +1196,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBillingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcBillingAddressData_f_STREET {
+        jss_JcBillingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBillingAddressData[X_JcBillingAddressData_f_STREET];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1137,8 +1209,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBillingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcBillingAddressData_f_CITY {
+        jss_JcBillingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBillingAddressData[X_JcBillingAddressData_f_CITY];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1148,8 +1222,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBillingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcBillingAddressData_f_STATE {
+        jss_JcBillingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBillingAddressData[X_JcBillingAddressData_f_STATE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1159,8 +1235,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBillingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcBillingAddressData_f_CODE {
+        jss_JcBillingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBillingAddressData[X_JcBillingAddressData_f_CODE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1170,8 +1248,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBillingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcBillingAddressData_f_COUNTRY {
+        jss_JcBillingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBillingAddressData[X_JcBillingAddressData_f_COUNTRY];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1181,8 +1261,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShippingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingAddressData_f_NAME {
+        jss_JcShippingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcShippingAddressData[X_JcShippingAddressData_f_NAME];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1192,8 +1274,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShippingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingAddressData_f_STREET {
+        jss_JcShippingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcShippingAddressData[X_JcShippingAddressData_f_STREET];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1203,8 +1287,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShippingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingAddressData_f_CITY {
+        jss_JcShippingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcShippingAddressData[X_JcShippingAddressData_f_CITY];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1214,8 +1300,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShippingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingAddressData_f_STATE {
+        jss_JcShippingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcShippingAddressData[X_JcShippingAddressData_f_STATE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1225,8 +1313,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShippingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingAddressData_f_CODE {
+        jss_JcShippingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcShippingAddressData[X_JcShippingAddressData_f_CODE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1236,8 +1326,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShippingAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingAddressData_f_COUNTRY {
+        jss_JcShippingAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcShippingAddressData[X_JcShippingAddressData_f_COUNTRY];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1247,8 +1339,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShippingMethodData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingMethodData_f_NAME {
+        jss_JcShippingMethodData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcShippingMethodData[X_JcShippingMethodData_f_NAME];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1258,8 +1352,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_SUBTOTAL {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SUBTOTAL];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1269,8 +1365,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_SHIPPINGCOST {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPINGCOST];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1280,8 +1378,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_TAX {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TAX];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1291,8 +1391,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_TOTAL {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_TOTAL];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1308,8 +1410,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s(" VARCHAR(255) ,")]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_CUSTOMERCOMMENT {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_CUSTOMERCOMMENT];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1319,8 +1423,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_CUSTOMERCANCELCOMMENT {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_CUSTOMERCANCELCOMMENT];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1330,8 +1436,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_STORECOMMENT {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_STORECOMMENT];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -1341,8 +1449,10 @@ i_JcOrderHistoryEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_STORECANCELCOMMENT {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_STORECANCELCOMMENT];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;

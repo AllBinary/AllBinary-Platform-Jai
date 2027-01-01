@@ -31,6 +31,7 @@
 //@fld Q_f__BUY__COMMAND
 jsv_JcGameCommandsFactory: [1] JV;
 X_JcGameCommandsFactory_f_instance :: 0;
+jck_X_JcGameCommandsFactory_f_instance :: false;
 jsd_JcGameCommandsFactory :: () {
     jsv_JcGameCommandsFactory[0] = JNULL;
 }
@@ -151,8 +152,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Toggle FullScreen"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -162,8 +165,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Keyboard"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -173,8 +178,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Set Menu Displayable"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -188,8 +195,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_getf(jt3, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt5 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt6 = s_JcCommand_m_jnew_4(jt2, jt4, jt5, jI(1));
     if jxp return JNULL;
@@ -203,8 +212,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_getf(jt3, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt5 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt6 = s_JcCommand_m_jnew_4(jt2, jt4, jt5, jI(2));
     if jxp return JNULL;
@@ -214,8 +225,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Open Web URL"), jt2, jt3, jI(2));
     if jxp return JNULL;
@@ -225,8 +238,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Back"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -240,8 +255,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_getf(jt3, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt5 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt6 = s_JcCommand_m_jnew_4(jt2, jt4, jt5, jI(2));
     if jxp return JNULL;
@@ -251,8 +268,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Start Trace"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -262,8 +281,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Stop Trace"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -273,8 +294,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Default"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -284,8 +307,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Back to Game"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -295,8 +320,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Back"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -306,8 +333,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_STOP {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_STOP];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Quit"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -317,8 +346,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Restart"), jt2, jt3, jI(0));
     if jxp return JNULL;
@@ -328,8 +359,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Save To"), jt2, jt3, jI(3));
     if jxp return JNULL;
@@ -339,8 +372,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Save"), jt2, jt3, jI(3));
     if jxp return JNULL;
@@ -350,8 +385,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Load"), jt2, jt3, jI(3));
     if jxp return JNULL;
@@ -361,8 +398,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Load File"), jt2, jt3, jI(3));
     if jxp return JNULL;
@@ -372,8 +411,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Delete File"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -383,8 +424,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_EXIT {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_EXIT];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Exit"), jt2, jt3, jI(2));
     if jxp return JNULL;
@@ -394,8 +437,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_EXIT {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_EXIT];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Exit Without Progress"), jt2, jt3, jI(2));
     if jxp return JNULL;
@@ -409,8 +454,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_getf(jt3, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt5 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt6 = s_JcCommand_m_jnew_4(jt2, jt4, jt5, jI(1));
     if jxp return JNULL;
@@ -420,8 +467,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Continue"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -431,8 +480,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Select"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -442,8 +493,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Feature Update"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -453,8 +506,10 @@ i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("BUY"), jt2, jt3, jI(1));
     if jxp return JNULL;

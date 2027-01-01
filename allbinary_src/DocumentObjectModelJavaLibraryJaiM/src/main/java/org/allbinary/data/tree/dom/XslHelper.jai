@@ -17,6 +17,7 @@
 //@fld Q_f__processor
 jsv_JcXslHelper: [1] JV;
 X_JcXslHelper_f_instance :: 0;
+jck_X_JcXslHelper_f_instance :: false;
 jsd_JcXslHelper :: () {
     jsv_JcXslHelper[0] = JNULL;
 }
@@ -142,8 +143,10 @@ i_JcXslHelper_m_jinit__JcXslHelper_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcXslHelper__Processor();
-    if jxp return JNULL;
+    #if !jck_X_JcXslHelper__Processor_f_JAXP {
+        jss_JcXslHelper__Processor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_JAXP];
     jr_setf(jthis, Q_f__processor, jt1);
     if jxp return JNULL;
@@ -432,12 +435,19 @@ i_JcXslHelper_m_jm__export_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
 //@fld Q_f__factory
 jsv_JcXslHelper__Processor: [7] JV;
 X_JcXslHelper__Processor_f_QUIXSLT__FACTORY__PROPERTY :: 0;
+jck_X_JcXslHelper__Processor_f_QUIXSLT__FACTORY__PROPERTY :: true;
 X_JcXslHelper__Processor_f_GAE :: 1;
+jck_X_JcXslHelper__Processor_f_GAE :: false;
 X_JcXslHelper__Processor_f_JAXP :: 2;
+jck_X_JcXslHelper__Processor_f_JAXP :: false;
 X_JcXslHelper__Processor_f_JDK__XSLTC :: 3;
+jck_X_JcXslHelper__Processor_f_JDK__XSLTC :: false;
 X_JcXslHelper__Processor_f_SAXON :: 4;
+jck_X_JcXslHelper__Processor_f_SAXON :: false;
 X_JcXslHelper__Processor_f_XALAN :: 5;
+jck_X_JcXslHelper__Processor_f_XALAN :: false;
 X_JcXslHelper__Processor_f_QUIXSLT :: 6;
+jck_X_JcXslHelper__Processor_f_QUIXSLT :: false;
 jsd_JcXslHelper__Processor :: () {
     jsv_JcXslHelper__Processor[0] = JNULL;
     jsv_JcXslHelper__Processor[1] = JNULL;
@@ -446,6 +456,7 @@ jsd_JcXslHelper__Processor :: () {
     jsv_JcXslHelper__Processor[4] = JNULL;
     jsv_JcXslHelper__Processor[5] = JNULL;
     jsv_JcXslHelper__Processor[6] = JNULL;
+    s_JcXslHelper__Processor_m_jclinitBlockConst_0();
 }
 jci_JcXslHelper__Processor: bool;
 jcf_JcXslHelper__Processor: bool;
@@ -618,6 +629,10 @@ i_JcXslHelper__Processor_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__name);
     if jxp return JNULL;
     return jt1;
+}
+s_JcXslHelper__Processor_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcXslHelper__Processor[X_JcXslHelper__Processor_f_QUIXSLT__FACTORY__PROPERTY] = jr_s("allbinary.xslt.quixslt.factory");
+    return JNULL;
 }
 
 //@class JcXslHelper_TemplatesCache class

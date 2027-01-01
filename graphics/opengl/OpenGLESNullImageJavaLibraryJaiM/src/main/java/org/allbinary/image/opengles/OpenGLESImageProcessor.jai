@@ -8,6 +8,7 @@
 //@sel Z_jm__colorMask_5
 jsv_JcOpenGLESImageProcessor: [1] JV;
 X_JcOpenGLESImageProcessor_f_instance :: 0;
+jck_X_JcOpenGLESImageProcessor_f_instance :: false;
 jsd_JcOpenGLESImageProcessor :: () {
     jsv_JcOpenGLESImageProcessor[0] = JNULL;
 }

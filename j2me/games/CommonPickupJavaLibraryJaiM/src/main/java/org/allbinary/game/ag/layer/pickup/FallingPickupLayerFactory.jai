@@ -76,8 +76,10 @@ i_JcFallingPickupLayerFactory_m_jinit__JcFallingPickupLayerFactory_0 :: (jthis: 
 }
 i_JcFallingPickupLayerFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
-    jss_JcRemoteInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcRemoteInfo_f_REMOTE__INFO {
+        jss_JcRemoteInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcRemoteInfo[X_JcRemoteInfo_f_REMOTE__INFO];
     jt2 = s_JcFallingPickupLayer_m_jnew_1(jt1);
     if jxp return JNULL;

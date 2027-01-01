@@ -5,6 +5,7 @@
 //@sel Z_jm__getOrCreateInstance_0
 jsv_JcAnimationBehaviorFactory: [1] JV;
 X_JcAnimationBehaviorFactory_f_instance :: 0;
+jck_X_JcAnimationBehaviorFactory_f_instance :: false;
 jsd_JcAnimationBehaviorFactory :: () {
     jsv_JcAnimationBehaviorFactory[0] = JNULL;
 }

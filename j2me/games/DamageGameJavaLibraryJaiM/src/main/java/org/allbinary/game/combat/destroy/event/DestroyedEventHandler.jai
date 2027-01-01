@@ -10,7 +10,9 @@
 //@fld Q_f__list
 jsv_JcDestroyedEventHandler: [2] JV;
 X_JcDestroyedEventHandler_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcDestroyedEventHandler_f_CLASS__LOCK__OBJECT :: false;
 X_JcDestroyedEventHandler_f_instance :: 1;
+jck_X_JcDestroyedEventHandler_f_instance :: false;
 jsd_JcDestroyedEventHandler :: () {
     jsv_JcDestroyedEventHandler[0] = JNULL;
     jsv_JcDestroyedEventHandler[1] = JNULL;

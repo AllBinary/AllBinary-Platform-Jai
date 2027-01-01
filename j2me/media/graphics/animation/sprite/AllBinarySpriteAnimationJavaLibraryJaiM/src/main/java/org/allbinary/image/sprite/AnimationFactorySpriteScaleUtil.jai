@@ -10,6 +10,7 @@
 //@fld Q_f__openGLESImageExclusionUtil
 jsv_JcAnimationFactorySpriteScaleUtil: [1] JV;
 X_JcAnimationFactorySpriteScaleUtil_f_instance :: 0;
+jck_X_JcAnimationFactorySpriteScaleUtil_f_instance :: false;
 jsd_JcAnimationFactorySpriteScaleUtil :: () {
     jsv_JcAnimationFactorySpriteScaleUtil[0] = JNULL;
 }

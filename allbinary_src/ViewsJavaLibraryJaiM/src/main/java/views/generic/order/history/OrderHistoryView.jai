@@ -106,8 +106,10 @@ i_JcOrderHistoryView_m_jinit__JcOrderHistoryView_1 :: (jthis: JV, a1: JV) -> JV 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_PREPROCESSINGNAME {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PREPROCESSINGNAME];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -115,8 +117,10 @@ i_JcOrderHistoryView_m_jinit__JcOrderHistoryView_1 :: (jthis: JV, a1: JV) -> JV 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_SHIPPEDNAME {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPEDNAME];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -124,8 +128,10 @@ i_JcOrderHistoryView_m_jinit__JcOrderHistoryView_1 :: (jthis: JV, a1: JV) -> JV 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_PARTIALLYSHIPPEDNAME {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PARTIALLYSHIPPEDNAME];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -133,8 +139,10 @@ i_JcOrderHistoryView_m_jinit__JcOrderHistoryView_1 :: (jthis: JV, a1: JV) -> JV 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_PROCESSINGNAME {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PROCESSINGNAME];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -142,8 +150,10 @@ i_JcOrderHistoryView_m_jinit__JcOrderHistoryView_1 :: (jthis: JV, a1: JV) -> JV 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_CANCELLEDNAME {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELLEDNAME];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -166,8 +176,10 @@ i_JcOrderHistoryView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jb1: bool;
     jex1: JV;
     while jty1 := true {
-        jss_JcOrderData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderData_f_ORDERS {
+            jss_JcOrderData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderData[X_JcOrderData_f_ORDERS];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -209,8 +221,10 @@ i_JcOrderHistoryView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             v_l__index = jr_inc(v_l__index, #char "i", jI(1));
             if jxp break jty1;
         }
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -224,61 +238,85 @@ i_JcOrderHistoryView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jt2 = jr_send(jt1, Z_jm__putF_3, JV.[jr_s("Attempt to View a users order history"), jthis, jr_s("view")]);
             if jxp break jty1;
         }
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_PREPROCESSINGNAME {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PREPROCESSINGNAME];
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_PREPROCESSING {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PREPROCESSING];
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, jt2);
         if jxp break jty1;
         jt4 = jr_send(v_l__node, Z_jm__appendChild_1, JV.[jt3]);
         if jxp break jty1;
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_PROCESSINGNAME {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PROCESSINGNAME];
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_PROCESSING {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PROCESSING];
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, jt2);
         if jxp break jty1;
         jt4 = jr_send(v_l__node, Z_jm__appendChild_1, JV.[jt3]);
         if jxp break jty1;
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_CANCELLEDNAME {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELLEDNAME];
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_CANCELLED {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELLED];
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, jt2);
         if jxp break jty1;
         jt4 = jr_send(v_l__node, Z_jm__appendChild_1, JV.[jt3]);
         if jxp break jty1;
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_PARTIALLYSHIPPEDNAME {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PARTIALLYSHIPPEDNAME];
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_PARTIALLYSHIPPED {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PARTIALLYSHIPPED];
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, jt2);
         if jxp break jty1;
         jt4 = jr_send(v_l__node, Z_jm__appendChild_1, JV.[jt3]);
         if jxp break jty1;
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_SHIPPEDNAME {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPEDNAME];
-        jss_JcOrderHistoryData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderHistoryData_f_SHIPPED {
+            jss_JcOrderHistoryData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPED];
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, jt2);
         if jxp break jty1;
         jt4 = jr_send(v_l__node, Z_jm__appendChild_1, JV.[jt3]);
         if jxp break jty1;
-        jss_JcGLOBALS2();
-        if jxp break jty1;
+        #if !jck_X_JcGLOBALS2_f_VIEWNAME {
+            jss_JcGLOBALS2();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_VIEWNAME];
-        jss_JcGLOBALS2();
-        if jxp break jty1;
+        #if !jck_X_JcGLOBALS2_f_VIEW {
+            jss_JcGLOBALS2();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_VIEW];
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, jt2);
         if jxp break jty1;
@@ -293,8 +331,10 @@ i_JcOrderHistoryView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -343,8 +383,10 @@ i_JcOrderHistoryView_m_jm__view_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

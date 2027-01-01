@@ -85,8 +85,10 @@ s_JcLongUtil_m_jm__fillIn_1 :: (a1: JV) -> JV {
     v_l__frameStringBuffer = jt1;
     jt1 = jr_send(v_l__frameStringBuffer, Z_jm__length_0, JV.[]);
     if jxp return JNULL;
-    jss_JcLongData();
-    if jxp return JNULL;
+    #if !jck_X_JcLongData_f_MAX__LONG__LENGTH {
+        jss_JcLongData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcLongData[X_JcLongData_f_MAX__LONG__LENGTH];
     jb1 = jr_lt(jt1, jt2);
     if jxp return JNULL;
@@ -94,8 +96,10 @@ s_JcLongUtil_m_jm__fillIn_1 :: (a1: JV) -> JV {
         jt1 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
         if jxp return JNULL;
         v_l__commonPhoneStrings = jt1;
-        jss_JcLongData();
-        if jxp return JNULL;
+        #if !jck_X_JcLongData_f_MAX__LONG__LENGTH {
+            jss_JcLongData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLongData[X_JcLongData_f_MAX__LONG__LENGTH];
         jt2 = jr_send(v_l__frameStringBuffer, Z_jm__length_0, JV.[]);
         if jxp return JNULL;

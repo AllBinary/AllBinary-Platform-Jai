@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcAndroidUtil_0
 jsv_JcAndroidUtil: [2] JV;
 X_JcAndroidUtil_f_NULL__ACTIVITY :: 0;
+jck_X_JcAndroidUtil_f_NULL__ACTIVITY :: false;
 X_JcAndroidUtil_f_version :: 1;
+jck_X_JcAndroidUtil_f_version :: false;
 jsd_JcAndroidUtil :: () {
     jsv_JcAndroidUtil[0] = JNULL;
     jsv_JcAndroidUtil[1] = jI(0);
@@ -43,8 +45,10 @@ jcb_JcAndroidUtil :: () -> JV {
     jt1 = s_JcActivity_m_jnew_0();
     if jxp return JNULL;
     jsv_JcAndroidUtil[X_JcAndroidUtil_f_NULL__ACTIVITY] = jt1;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_VERSION {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_VERSION];
     jt2 = jr_getf(jt1, Q_f__SDK);
     if jxp return JNULL;

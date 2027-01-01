@@ -14,6 +14,7 @@
 //@fld Q_f__gameKeyFactory
 jsv_JcJ2MEKeyFactory: [1] JV;
 X_JcJ2MEKeyFactory_f_instance :: 0;
+jck_X_JcJ2MEKeyFactory_f_instance :: false;
 jsd_JcJ2MEKeyFactory :: () {
     jsv_JcJ2MEKeyFactory[0] = JNULL;
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcOpenGLImageCacheFactory_0
 jsv_JcOpenGLImageCacheFactory: [1] JV;
 X_JcOpenGLImageCacheFactory_f_IMAGE__CACHE :: 0;
+jck_X_JcOpenGLImageCacheFactory_f_IMAGE__CACHE :: false;
 jsd_JcOpenGLImageCacheFactory :: () {
     jsv_JcOpenGLImageCacheFactory[0] = JNULL;
 }

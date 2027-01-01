@@ -6,6 +6,7 @@
 //@sel Z_jm__generateFileName_1
 jsv_JcHttpRequestUtil: [1] JV;
 X_JcHttpRequestUtil_f_instance :: 0;
+jck_X_JcHttpRequestUtil_f_instance :: false;
 jsd_JcHttpRequestUtil :: () {
     jsv_JcHttpRequestUtil[0] = JNULL;
 }

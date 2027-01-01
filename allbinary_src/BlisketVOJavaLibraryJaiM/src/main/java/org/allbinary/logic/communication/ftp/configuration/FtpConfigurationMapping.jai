@@ -91,8 +91,10 @@ i_JcFtpConfigurationMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_SERVER {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_SERVER];
     jt2 = jr_getf(jthis, Q_f__ftpConfigurationInterface);
     if jxp return JNULL;
@@ -100,8 +102,10 @@ i_JcFtpConfigurationMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_USERNAME {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_USERNAME];
     jt2 = jr_getf(jthis, Q_f__ftpConfigurationInterface);
     if jxp return JNULL;
@@ -109,8 +113,10 @@ i_JcFtpConfigurationMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_PASSWORD {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PASSWORD];
     jt2 = jr_getf(jthis, Q_f__ftpConfigurationInterface);
     if jxp return JNULL;
@@ -118,8 +124,10 @@ i_JcFtpConfigurationMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_PATH {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PATH];
     jt2 = jr_getf(jthis, Q_f__ftpConfigurationInterface);
     if jxp return JNULL;
@@ -131,8 +139,10 @@ i_JcFtpConfigurationMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
 }
 i_JcFtpConfigurationMapping_m_jm__getKey_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_NAME {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_NAME];
     return jt1;
 }

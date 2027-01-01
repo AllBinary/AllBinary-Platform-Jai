@@ -81,8 +81,10 @@ i_JcBasicRandomAIFactory_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: JV, a3: 
     v_l__visitor: JV;
     v_l__inputProbability: JV;
     jt1, jt2: JV;
-    jss_JcBasicAI();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicAI_f_AI__VISITOR {
+        jss_JcBasicAI();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicAI[X_JcBasicAI_f_AI__VISITOR];
     jt2 = jr_send(v_l__hashtable, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -93,8 +95,10 @@ i_JcBasicRandomAIFactory_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: JV, a3: 
         jr_throw(jt1);
         if jxp return JNULL;
     }
-    jss_JcInputProbability();
-    if jxp return JNULL;
+    #if !jck_X_JcInputProbability_f_INPUT__PROBABILITY {
+        jss_JcInputProbability();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInputProbability[X_JcInputProbability_f_INPUT__PROBABILITY];
     jt2 = jr_send(v_l__hashtable, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;

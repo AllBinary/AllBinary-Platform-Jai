@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTouchScreenTypeFactory_0
 jsv_JcTouchScreenTypeFactory: [1] JV;
 X_JcTouchScreenTypeFactory_f_instance :: 0;
+jck_X_JcTouchScreenTypeFactory_f_instance :: false;
 jsd_JcTouchScreenTypeFactory :: () {
     jsv_JcTouchScreenTypeFactory[0] = JNULL;
 }

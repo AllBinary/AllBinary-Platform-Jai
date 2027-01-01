@@ -8,6 +8,7 @@
 //@sel Z_jm__hide_0
 jsv_JcVirtualKeyboard: [1] JV;
 X_JcVirtualKeyboard_f_NULL__VIRTUAL__KEYBOARD :: 0;
+jck_X_JcVirtualKeyboard_f_NULL__VIRTUAL__KEYBOARD :: false;
 jsd_JcVirtualKeyboard :: () {
     jsv_JcVirtualKeyboard[0] = JNULL;
 }

@@ -192,8 +192,10 @@ i_JcProgressCanvas_m_jinit__JcProgressCanvas_3 :: (jthis: JV, a1: JV, a2: JV, a3
     v_l__foregroundBasicColor: JV = a3;
     v_ja_1: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
-    jss_JcNullCommandListener();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+        jss_JcNullCommandListener();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullCommandListener[X_JcNullCommandListener_f_NULL__COMMAND__LISTENER];
     jt2 = s_JcCanvasStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -254,8 +256,10 @@ i_JcProgressCanvas_m_jinit__JcProgressCanvas_3 :: (jthis: JV, a1: JV, a2: JV, a3
     if jxp return JNULL;
     jr_setf(jthis, Q_f__inGameProcessor, jt1);
     if jxp return JNULL;
-    jss_JcProgressEndListener();
-    if jxp return JNULL;
+    #if !jck_X_JcProgressEndListener_f_instance {
+        jss_JcProgressEndListener();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProgressEndListener[X_JcProgressEndListener_f_instance];
     jr_setf(jthis, Q_f__progressEndListener, jt1);
     if jxp return JNULL;
@@ -419,8 +423,10 @@ i_JcProgressCanvas_m_jm__endActual_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_getf(jt2, Q_f__SHOW__GAME__CANVAS);
     if jxp return JNULL;
-    jss_JcNullCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCanvas_f_NULL__CANVAS {
+        jss_JcNullCanvas();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcNullCanvas[X_JcNullCanvas_f_NULL__CANVAS];
     jt5 = jr_send(jt1, Z_jm__commandAction_2, JV.[jt3, jt4]);
     if jxp return JNULL;

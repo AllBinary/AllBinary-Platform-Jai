@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAttackSound_0
 jsv_JcAttackSound: [1] JV;
 X_JcAttackSound_f_soundInterface :: 0;
+jck_X_JcAttackSound_f_soundInterface :: false;
 jsd_JcAttackSound :: () {
     jsv_JcAttackSound[0] = JNULL;
 }

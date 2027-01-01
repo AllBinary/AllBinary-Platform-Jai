@@ -249,8 +249,10 @@ i_JcBasicPaymentType_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_NAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -258,8 +260,10 @@ i_JcBasicPaymentType_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_VALUE {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_VALUE];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;

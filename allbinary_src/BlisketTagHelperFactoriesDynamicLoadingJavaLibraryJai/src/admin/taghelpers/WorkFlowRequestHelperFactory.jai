@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcWorkFlowRequestHelperFactory: [2] JV;
 X_JcWorkFlowRequestHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcWorkFlowRequestHelperFactory_f_CLASSNAME :: true;
 X_JcWorkFlowRequestHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcWorkFlowRequestHelperFactory_f_FACTORYNAME :: true;
 jsd_JcWorkFlowRequestHelperFactory :: () {
     jsv_JcWorkFlowRequestHelperFactory[0] = JNULL;
     jsv_JcWorkFlowRequestHelperFactory[1] = JNULL;
+    s_JcWorkFlowRequestHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcWorkFlowRequestHelperFactory: bool;
 jcf_JcWorkFlowRequestHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcWorkFlowRequestHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: 
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcWorkFlowRequestHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcWorkFlowRequestHelperFactory[X_JcWorkFlowRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.WorkFlowHelper");
+    jsv_JcWorkFlowRequestHelperFactory[X_JcWorkFlowRequestHelperFactory_f_FACTORYNAME] = jr_s("WorkFlowHelperFactory");
+    return JNULL;
 }
 

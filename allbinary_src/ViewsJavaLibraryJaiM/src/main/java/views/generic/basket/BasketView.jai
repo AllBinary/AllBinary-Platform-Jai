@@ -137,8 +137,10 @@ i_JcBasketView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
         jt3 = jr_send(jt2, Z_jm__getBasket_0, JV.[]);
         if jxp break jty1;
         v_l__basketInterface = jt3;
-        jss_JcBasketData();
-        if jxp break jty1;
+        #if !jck_X_JcBasketData_f_BASKET {
+            jss_JcBasketData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcBasketData[X_JcBasketData_f_BASKET];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -184,8 +186,10 @@ i_JcBasketView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
                 jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
                 if jxp break jty1;
                 v_l__numberInBasket = jt2;
-                jss_JcBasketData();
-                if jxp break jty1;
+                #if !jck_X_JcBasketData_f_ITEMTOTALINBASKET {
+                    jss_JcBasketData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcBasketData[X_JcBasketData_f_ITEMTOTALINBASKET];
                 jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, v_l__numberInBasket);
                 if jxp break jty1;
@@ -203,8 +207,10 @@ i_JcBasketView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
                 if jxp break jty1;
                 jt3 = jr_send(v_l__itemTotal, Z_jm__multiply_1, JV.[jt2]);
                 if jxp break jty1;
-                jss_JcBasketData();
-                if jxp break jty1;
+                #if !jck_X_JcBasketData_f_ITEMTOTAL {
+                    jss_JcBasketData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcBasketData[X_JcBasketData_f_ITEMTOTAL];
                 jt2 = jr_send(v_l__itemTotal, Z_jm__toString_0, JV.[]);
                 if jxp break jty1;
@@ -231,8 +237,10 @@ i_JcBasketView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             v_l__index = jr_inc(v_l__index, #char "i", jI(1));
             if jxp break jty1;
         }
-        jss_JcSearchData();
-        if jxp break jty1;
+        #if !jck_X_JcSearchData_f_TOTAL__NUMBER__ITEMS {
+            jss_JcSearchData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__ITEMS];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -246,8 +254,10 @@ i_JcBasketView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__totalNumberTextNode = jt3;
         jt1 = jr_send(v_l__totalNumberNode, Z_jm__appendChild_1, JV.[v_l__totalNumberTextNode]);
         if jxp break jty1;
-        jss_JcBasketData();
-        if jxp break jty1;
+        #if !jck_X_JcBasketData_f_TOTALWEIGHT {
+            jss_JcBasketData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcBasketData[X_JcBasketData_f_TOTALWEIGHT];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -261,8 +271,10 @@ i_JcBasketView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__totalWeightTextNode = jt3;
         jt1 = jr_send(v_l__totalWeightNode, Z_jm__appendChild_1, JV.[v_l__totalWeightTextNode]);
         if jxp break jty1;
-        jss_JcBasketData();
-        if jxp break jty1;
+        #if !jck_X_JcBasketData_f_SUBTOTAL {
+            jss_JcBasketData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcBasketData[X_JcBasketData_f_SUBTOTAL];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -291,8 +303,10 @@ i_JcBasketView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -341,8 +355,10 @@ i_JcBasketView_m_jm__view_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

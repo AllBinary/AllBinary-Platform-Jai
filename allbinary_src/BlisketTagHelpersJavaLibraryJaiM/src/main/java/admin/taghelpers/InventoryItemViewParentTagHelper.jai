@@ -8,6 +8,7 @@
 //@sel Z_jm__checkForValidationViewHelper_1
 jsv_JcInventoryItemViewParentTagHelper: [1] JV;
 X_JcInventoryItemViewParentTagHelper_f_instance :: 0;
+jck_X_JcInventoryItemViewParentTagHelper_f_instance :: false;
 jsd_JcInventoryItemViewParentTagHelper :: () {
     jsv_JcInventoryItemViewParentTagHelper[0] = JNULL;
 }
@@ -114,8 +115,10 @@ i_JcInventoryItemViewParentTagHelper_m_jm__getInventoryItemView_1 :: (jthis: JV,
         v_l__viewObject = jt1;
         jt1 = jr_send(v_l__viewObject, Z_jm__getTypeId_0, JV.[]);
         if jxp return JNULL;
-        jss_JcInventoryItemView();
-        if jxp return JNULL;
+        #if !jck_X_JcInventoryItemView_f_TYPE__ID {
+            jss_JcInventoryItemView();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcInventoryItemView[X_JcInventoryItemView_f_TYPE__ID];
         if !jr_jeq(jt1, jt2) {
             jt1 = s_JcStringMaker_m_jnew_0();
@@ -168,8 +171,10 @@ i_JcInventoryItemViewParentTagHelper_m_jm__getDownloadableInventoryItemView_1 ::
         v_l__viewObject = jt1;
         jt1 = jr_send(v_l__viewObject, Z_jm__getTypeId_0, JV.[]);
         if jxp return JNULL;
-        jss_JcDownloadableInventoryItemView();
-        if jxp return JNULL;
+        #if !jck_X_JcDownloadableInventoryItemView_f_TYPE__ID {
+            jss_JcDownloadableInventoryItemView();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcDownloadableInventoryItemView[X_JcDownloadableInventoryItemView_f_TYPE__ID];
         if !jr_jeq(jt1, jt2) {
             jt1 = s_JcStringMaker_m_jnew_0();
@@ -223,15 +228,19 @@ i_JcInventoryItemViewParentTagHelper_m_jm__getRequestMapInterface_1 :: (jthis: J
         v_l__viewObject = jt1;
         jt1 = jr_send(v_l__viewObject, Z_jm__getTypeId_0, JV.[]);
         if jxp return JNULL;
-        jss_JcInventoryItemView();
-        if jxp return JNULL;
+        #if !jck_X_JcInventoryItemView_f_TYPE__ID {
+            jss_JcInventoryItemView();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcInventoryItemView[X_JcInventoryItemView_f_TYPE__ID];
         jb1 = !jr_jeq(jt1, jt2);
         if jb1 {
             jt3 = jr_send(v_l__viewObject, Z_jm__getTypeId_0, JV.[]);
             if jxp return JNULL;
-            jss_JcDownloadableInventoryItemView();
-            if jxp return JNULL;
+            #if !jck_X_JcDownloadableInventoryItemView_f_TYPE__ID {
+                jss_JcDownloadableInventoryItemView();
+                if jxp return JNULL;
+            }
             jt4 = jsv_JcDownloadableInventoryItemView[X_JcDownloadableInventoryItemView_f_TYPE__ID];
             jb1 = !jr_jeq(jt3, jt4);
         }

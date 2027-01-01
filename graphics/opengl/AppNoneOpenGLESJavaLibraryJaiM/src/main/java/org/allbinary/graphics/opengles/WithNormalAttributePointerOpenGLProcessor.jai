@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcWithNormalAttributePointerOpenGLProcessor: [1] JV;
 X_JcWithNormalAttributePointerOpenGLProcessor_f_instance :: 0;
+jck_X_JcWithNormalAttributePointerOpenGLProcessor_f_instance :: false;
 jsd_JcWithNormalAttributePointerOpenGLProcessor :: () {
     jsv_JcWithNormalAttributePointerOpenGLProcessor[0] = JNULL;
 }

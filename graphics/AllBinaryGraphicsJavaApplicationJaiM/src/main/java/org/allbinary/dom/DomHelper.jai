@@ -15,6 +15,7 @@
 //@fld Q_f__logUtil
 jsv_JcDomHelper: [1] JV;
 X_JcDomHelper_f_instance :: 0;
+jck_X_JcDomHelper_f_instance :: false;
 jsd_JcDomHelper :: () {
     jsv_JcDomHelper[0] = JNULL;
 }
@@ -347,8 +348,10 @@ i_JcDomHelper_m_jm__getChildrenWithoutTextNodes_2 :: (jthis: JV, a1: JV, a2: JV)
         v_l__node = jt1;
         jt1 = jr_send(v_l__node, Z_jm__getNodeType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcNode();
-        if jxp return JNULL;
+        #if !jck_X_JcNode_f_TEXT__NODE {
+            jss_JcNode();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcNode[X_JcNode_f_TEXT__NODE];
         if !jr_jeq(jt1, jt2) {
             jt1 = jr_send(v_l__list, Z_jm__add_1, JV.[v_l__node]);
@@ -384,8 +387,10 @@ i_JcDomHelper_m_jm__getWithoutTextNodes_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__node = jt1;
         jt1 = jr_send(v_l__node, Z_jm__getNodeType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcNode();
-        if jxp return JNULL;
+        #if !jck_X_JcNode_f_TEXT__NODE {
+            jss_JcNode();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcNode[X_JcNode_f_TEXT__NODE];
         if !jr_jeq(jt1, jt2) {
             jt1 = jr_send(v_l__list, Z_jm__add_1, JV.[v_l__node]);

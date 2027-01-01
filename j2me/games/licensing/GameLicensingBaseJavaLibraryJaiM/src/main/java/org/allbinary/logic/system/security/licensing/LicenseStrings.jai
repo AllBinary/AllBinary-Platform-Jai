@@ -5,6 +5,7 @@
 //@fld Q_f__LOCKED
 jsv_JcLicenseStrings: [1] JV;
 X_JcLicenseStrings_f_instance :: 0;
+jck_X_JcLicenseStrings_f_instance :: false;
 jsd_JcLicenseStrings :: () {
     jsv_JcLicenseStrings[0] = JNULL;
 }

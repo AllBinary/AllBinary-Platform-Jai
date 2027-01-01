@@ -18,6 +18,7 @@
 //@fld Q_f__frameUtil
 jsv_JcAngleFactory: [1] JV;
 X_JcAngleFactory_f_instance :: 0;
+jck_X_JcAngleFactory_f_instance :: false;
 jsd_JcAngleFactory :: () {
     jsv_JcAngleFactory[0] = JNULL;
 }

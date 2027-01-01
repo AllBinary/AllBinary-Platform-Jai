@@ -5,6 +5,7 @@
 //@sel Z_jm__commandAction_2
 jsv_JcNullCommandListener: [1] JV;
 X_JcNullCommandListener_f_NULL__COMMAND__LISTENER :: 0;
+jck_X_JcNullCommandListener_f_NULL__COMMAND__LISTENER :: false;
 jsd_JcNullCommandListener :: () {
     jsv_JcNullCommandListener[0] = JNULL;
 }

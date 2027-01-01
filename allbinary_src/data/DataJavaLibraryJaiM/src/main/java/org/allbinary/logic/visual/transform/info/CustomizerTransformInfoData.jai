@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcCustomizerTransformInfoData_0
 jsv_JcCustomizerTransformInfoData: [1] JV;
 X_JcCustomizerTransformInfoData_f_NAME :: 0;
+jck_X_JcCustomizerTransformInfoData_f_NAME :: true;
 jsd_JcCustomizerTransformInfoData :: () {
     jsv_JcCustomizerTransformInfoData[0] = JNULL;
+    s_JcCustomizerTransformInfoData_m_jclinitBlockConst_0();
 }
 jci_JcCustomizerTransformInfoData: bool;
 jcf_JcCustomizerTransformInfoData: bool;
@@ -71,6 +73,10 @@ i_JcCustomizerTransformInfoData_m_jinit__JcCustomizerTransformInfoData_0 :: (jth
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomizerTransformInfoData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcCustomizerTransformInfoData[X_JcCustomizerTransformInfoData_f_NAME] = jr_s("CUSTOMIZER_TRANSFORM_INFO_NAME");
     return JNULL;
 }
 

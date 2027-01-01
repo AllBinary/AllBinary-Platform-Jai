@@ -10,6 +10,7 @@
 //@sel Z_jm__process_0
 jsv_JcSpecialAnimation: [1] JV;
 X_JcSpecialAnimation_f_NULL__SPECIAL__ANIMATION :: 0;
+jck_X_JcSpecialAnimation_f_NULL__SPECIAL__ANIMATION :: false;
 jsd_JcSpecialAnimation :: () {
     jsv_JcSpecialAnimation[0] = JNULL;
 }

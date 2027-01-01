@@ -5,8 +5,10 @@
 //@sel Z_jinit__JcInventoryDbInitInfo_1
 jsv_JcInventoryDbInitInfo: [1] JV;
 X_JcInventoryDbInitInfo_f_INITFILE :: 0;
+jck_X_JcInventoryDbInitInfo_f_INITFILE :: true;
 jsd_JcInventoryDbInitInfo :: () {
     jsv_JcInventoryDbInitInfo[0] = JNULL;
+    s_JcInventoryDbInitInfo_m_jclinitBlockConst_0();
 }
 jci_JcInventoryDbInitInfo: bool;
 jcf_JcInventoryDbInitInfo: bool;
@@ -98,6 +100,10 @@ i_JcInventoryDbInitInfo_m_jinit__JcInventoryDbInitInfo_1 :: (jthis: JV, a1: JV) 
     jt1 = jsv_JcInventoryDbInitInfo[X_JcInventoryDbInitInfo_f_INITFILE];
     jt2 = i_JcDbInitInfo_m_jinit__JcDbInitInfo_2(jthis, jt1, v_l__read);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcInventoryDbInitInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInventoryDbInitInfo[X_JcInventoryDbInitInfo_f_INITFILE] = jr_s("inventorydbinitdata.dat");
     return JNULL;
 }
 

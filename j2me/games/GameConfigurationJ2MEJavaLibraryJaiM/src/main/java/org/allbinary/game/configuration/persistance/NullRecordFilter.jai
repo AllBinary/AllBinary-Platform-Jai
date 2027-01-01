@@ -5,6 +5,7 @@
 //@sel Z_jm__matches_1
 jsv_JcNullRecordFilter: [1] JV;
 X_JcNullRecordFilter_f_NULL__RECORD__FILTER :: 0;
+jck_X_JcNullRecordFilter_f_NULL__RECORD__FILTER :: false;
 jsd_JcNullRecordFilter :: () {
     jsv_JcNullRecordFilter[0] = JNULL;
 }

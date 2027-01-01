@@ -10,6 +10,7 @@
 //@fld Q_f__SINGLE__KEY__PRESS
 jsv_JcInputFeatureFactory: [1] JV;
 X_JcInputFeatureFactory_f_instance :: 0;
+jck_X_JcInputFeatureFactory_f_instance :: false;
 jsd_JcInputFeatureFactory :: () {
     jsv_JcInputFeatureFactory[0] = JNULL;
 }

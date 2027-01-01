@@ -73,6 +73,7 @@
 //@fld Q_f__STATICPAGEGENERATIONLOGGINGERROR
 jsv_JcLogConfigTypeFactory: [1] JV;
 X_JcLogConfigTypeFactory_f_instance :: 0;
+jck_X_JcLogConfigTypeFactory_f_instance :: false;
 jsd_JcLogConfigTypeFactory :: () {
     jsv_JcLogConfigTypeFactory[0] = JNULL;
 }

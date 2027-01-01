@@ -85,8 +85,10 @@ i_JcMultiGeographicMapBehavior_m_jm__getCellTypeAt_3 :: (jthis: JV, a1: JV, a2: 
     jt1 = jr_alen(v_l__geographicMapInterfaceArray);
     if jxp return JNULL;
     v_l__size = jt1;
-    jss_JcGeographicMapCellType();
-    if jxp return JNULL;
+    #if !jck_X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE {
+        jss_JcGeographicMapCellType();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGeographicMapCellType[X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE];
     v_l__cellType = jt1;
     v_l__index = v_l__size;

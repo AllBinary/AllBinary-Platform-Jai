@@ -8,6 +8,7 @@
 //@fld Q_f__logUtil__ImageThreadPool
 jsv_JcImageThreadPool: [1] JV;
 X_JcImageThreadPool_f_instance :: 0;
+jck_X_JcImageThreadPool_f_instance :: false;
 jsd_JcImageThreadPool :: () {
     jsv_JcImageThreadPool[0] = JNULL;
 }
@@ -48,8 +49,10 @@ jcb_JcImageThreadPool :: () -> JV {
     jt1, jt2: JV;
     jt1 = s_JcThreadPool_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcThreadPool();
-    if jxp return JNULL;
+    #if !jck_X_JcThreadPool_f_NORMAL__PRIORITY {
+        jss_JcThreadPool();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
     jt2 = s_JcImageThreadPool_m_jnew_3(jr_s("ImageLoader"), jI(1), jt1);
     if jxp return JNULL;

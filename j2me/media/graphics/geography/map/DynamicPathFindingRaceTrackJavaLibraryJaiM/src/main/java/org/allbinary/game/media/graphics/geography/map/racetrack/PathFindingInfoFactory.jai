@@ -13,6 +13,7 @@
 //@fld Q_f__pathFinderGraphVisitorFactoryInterface
 jsv_JcPathFindingInfoFactory: [1] JV;
 X_JcPathFindingInfoFactory_f_instance :: 0;
+jck_X_JcPathFindingInfoFactory_f_instance :: false;
 jsd_JcPathFindingInfoFactory :: () {
     jsv_JcPathFindingInfoFactory[0] = JNULL;
 }
@@ -89,8 +90,10 @@ s_JcPathFindingInfoFactory_m_jm__initMax_1 :: (a1: JV) -> JV {
     jt1, jt2, jt3: JV;
     s_JcPathFindingInfoFactory_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = s_JcSimplePathFinderGraphVisitorFactory_m_jnew_3(jI(1), jI(1), jt1);
     if jxp return JNULL;

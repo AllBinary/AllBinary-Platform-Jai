@@ -7,6 +7,7 @@
 //@fld Q_f__gameOptionsForm
 jsv_JcGameFeatureItemStateListener: [1] JV;
 X_JcGameFeatureItemStateListener_f_toggleList :: 0;
+jck_X_JcGameFeatureItemStateListener_f_toggleList :: false;
 jsd_JcGameFeatureItemStateListener :: () {
     jsv_JcGameFeatureItemStateListener[0] = JNULL;
 }

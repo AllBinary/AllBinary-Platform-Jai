@@ -21,6 +21,7 @@
 //@fld Q_f__FIRE
 jsv_JcCommonPhoneStrings: [1] JV;
 X_JcCommonPhoneStrings_f_instance :: 0;
+jck_X_JcCommonPhoneStrings_f_instance :: false;
 jsd_JcCommonPhoneStrings :: () {
     jsv_JcCommonPhoneStrings[0] = JNULL;
 }

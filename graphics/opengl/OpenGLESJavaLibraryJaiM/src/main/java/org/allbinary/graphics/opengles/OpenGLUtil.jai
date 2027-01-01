@@ -24,6 +24,7 @@
 //@fld Q_f__surfaceCreatedAndInitialized
 jsv_JcOpenGLUtil: [1] JV;
 X_JcOpenGLUtil_f_instance :: 0;
+jck_X_JcOpenGLUtil_f_instance :: false;
 jsd_JcOpenGLUtil :: () {
     jsv_JcOpenGLUtil[0] = JNULL;
 }

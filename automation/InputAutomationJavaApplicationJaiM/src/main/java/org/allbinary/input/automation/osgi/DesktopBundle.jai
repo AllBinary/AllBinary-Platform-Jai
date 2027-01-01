@@ -6,8 +6,10 @@
 //@fld Q_f__bundle
 jsv_JcDesktopBundle: [1] JV;
 X_JcDesktopBundle_f_DESKTOP__SYMBOLIC__NAME :: 0;
+jck_X_JcDesktopBundle_f_DESKTOP__SYMBOLIC__NAME :: true;
 jsd_JcDesktopBundle :: () {
     jsv_JcDesktopBundle[0] = JNULL;
+    s_JcDesktopBundle_m_jclinitBlockConst_0();
 }
 jci_JcDesktopBundle: bool;
 jcf_JcDesktopBundle: bool;
@@ -129,6 +131,10 @@ i_JcDesktopBundle_m_jm__start_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__start_0, JV.[]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcDesktopBundle_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcDesktopBundle[X_JcDesktopBundle_f_DESKTOP__SYMBOLIC__NAME] = jr_s("org.knopflerfish.bundle.desktop");
     return JNULL;
 }
 

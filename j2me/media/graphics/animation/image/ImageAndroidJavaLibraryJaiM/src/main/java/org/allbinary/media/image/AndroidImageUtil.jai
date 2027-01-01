@@ -7,6 +7,7 @@
 //@sel Z_jm__rotate_4
 jsv_JcAndroidImageUtil: [1] JV;
 X_JcAndroidImageUtil_f_instance :: 0;
+jck_X_JcAndroidImageUtil_f_instance :: false;
 jsd_JcAndroidImageUtil :: () {
     jsv_JcAndroidImageUtil[0] = JNULL;
 }
@@ -98,8 +99,10 @@ i_JcAndroidImageUtil_m_jm__paintBitmap_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) 
     v_l__paint: JV = a3;
     v_l__canvas: JV;
     jt1, jt2: JV;
-    jss_JcColor();
-    if jxp return JNULL;
+    #if !jck_X_JcColor_f_TRANSPARENT {
+        jss_JcColor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColor[X_JcColor_f_TRANSPARENT];
     jt2 = jr_send(v_l__bitmap, Z_jm__eraseColor_1, JV.[jt1]);
     if jxp return JNULL;
@@ -123,8 +126,10 @@ i_JcAndroidImageUtil_m_jm__paint_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV 
     v_l__androidImage = v_l__image;
     jt1 = jr_send(v_l__androidImage, Z_jm__getBitmap_0, JV.[]);
     if jxp return JNULL;
-    jss_JcColor();
-    if jxp return JNULL;
+    #if !jck_X_JcColor_f_TRANSPARENT {
+        jss_JcColor();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcColor[X_JcColor_f_TRANSPARENT];
     jt3 = jr_send(jt1, Z_jm__eraseColor_1, JV.[jt2]);
     if jxp return JNULL;
@@ -150,8 +155,10 @@ i_JcAndroidImageUtil_m_jm__rotate_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: J
     v_l__androidImage = v_l__image;
     jt1 = jr_send(v_l__androidImage, Z_jm__getBitmap_0, JV.[]);
     if jxp return JNULL;
-    jss_JcColor();
-    if jxp return JNULL;
+    #if !jck_X_JcColor_f_TRANSPARENT {
+        jss_JcColor();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcColor[X_JcColor_f_TRANSPARENT];
     jt3 = jr_send(jt1, Z_jm__eraseColor_1, JV.[jt2]);
     if jxp return JNULL;

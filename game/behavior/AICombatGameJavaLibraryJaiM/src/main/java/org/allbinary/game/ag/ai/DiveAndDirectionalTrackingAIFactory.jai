@@ -82,8 +82,10 @@ i_JcDiveAndDirectionalTrackingAIFactory_m_jm__getInstance_3 :: (jthis: JV, a1: J
     v_l__hashtable2: JV;
     v_l__artificialIntelligenceInterface: JV;
     jt1, jt2, jt3: JV;
-    jss_JcBasicAI();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicAI_f_AI__VISITOR {
+        jss_JcBasicAI();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicAI[X_JcBasicAI_f_AI__VISITOR];
     jt2 = jr_send(v_l__hashtable, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -98,8 +100,10 @@ i_JcDiveAndDirectionalTrackingAIFactory_m_jm__getInstance_3 :: (jthis: JV, a1: J
     jt2 = jr_send(jt1, Z_jm__getInstance_0, JV.[]);
     if jxp return JNULL;
     v_l__hashtable2 = jt2;
-    jss_JcBasicAI();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicAI_f_AI__VISITOR {
+        jss_JcBasicAI();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicAI[X_JcBasicAI_f_AI__VISITOR];
     jt2 = s_JcLastKeyAIVisitorFactory_m_jm__getInstance_0();
     if jxp return JNULL;

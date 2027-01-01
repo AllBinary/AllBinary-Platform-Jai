@@ -6,6 +6,7 @@
 //@fld Q_f__instance
 jsv_JcCollidableAlwaysPickupNeverCollideBehaviorFactory: [1] JV;
 X_JcCollidableAlwaysPickupNeverCollideBehaviorFactory_f_instanceC :: 0;
+jck_X_JcCollidableAlwaysPickupNeverCollideBehaviorFactory_f_instanceC :: false;
 jsd_JcCollidableAlwaysPickupNeverCollideBehaviorFactory :: () {
     jsv_JcCollidableAlwaysPickupNeverCollideBehaviorFactory[0] = JNULL;
 }

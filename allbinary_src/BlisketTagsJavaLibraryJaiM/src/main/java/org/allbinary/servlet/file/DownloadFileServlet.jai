@@ -137,8 +137,10 @@ i_JcDownloadFileServlet_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) ->
             if jxp break jty2;
             v_l__requestPath = jt1;
             if jr_jeq(v_l__requestPath, JNULL) {
-                jss_JcHttpServletResponse();
-                if jxp break jty2;
+                #if !jck_X_JcHttpServletResponse_f_SC__NOT__FOUND {
+                    jss_JcHttpServletResponse();
+                    if jxp break jty2;
+                }
                 jt1 = jsv_JcHttpServletResponse[X_JcHttpServletResponse_f_SC__NOT__FOUND];
                 jt2 = jr_send(v_l__response, Z_jm__sendError_1, JV.[jt1]);
                 if jxp break jty2;
@@ -169,8 +171,10 @@ i_JcDownloadFileServlet_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) ->
                 if jxp break jty2;
                 v_l__filePath = jt4;
             } else {
-                jss_JcHttpServletResponse();
-                if jxp break jty2;
+                #if !jck_X_JcHttpServletResponse_f_SC__NOT__FOUND {
+                    jss_JcHttpServletResponse();
+                    if jxp break jty2;
+                }
                 jt1 = jsv_JcHttpServletResponse[X_JcHttpServletResponse_f_SC__NOT__FOUND];
                 jt2 = jr_send(v_l__response, Z_jm__sendError_1, JV.[jt1]);
                 if jxp break jty2;
@@ -189,8 +193,10 @@ i_JcDownloadFileServlet_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) ->
             jt1 = jr_send(v_l__file, Z_jm__exists_0, JV.[]);
             if jxp break jty2;
             if !(jr_tb(jt1)) {
-                jss_JcHttpServletResponse();
-                if jxp break jty2;
+                #if !jck_X_JcHttpServletResponse_f_SC__NOT__FOUND {
+                    jss_JcHttpServletResponse();
+                    if jxp break jty2;
+                }
                 jt1 = jsv_JcHttpServletResponse[X_JcHttpServletResponse_f_SC__NOT__FOUND];
                 jt2 = jr_send(v_l__response, Z_jm__sendError_1, JV.[jt1]);
                 if jxp break jty2;
@@ -273,15 +279,19 @@ i_JcDownloadFileServlet_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) ->
                     jt4 = jr_send(jt1, Z_jm__get_3, JV.[v_l__inputStream, jt2, jt3]);
                     if jxp break jty2;
                 } else {
-                    jss_JcHttpServletResponse();
-                    if jxp break jty2;
+                    #if !jck_X_JcHttpServletResponse_f_SC__UNAUTHORIZED {
+                        jss_JcHttpServletResponse();
+                        if jxp break jty2;
+                    }
                     jt1 = jsv_JcHttpServletResponse[X_JcHttpServletResponse_f_SC__UNAUTHORIZED];
                     jt2 = jr_send(v_l__response, Z_jm__sendError_2, JV.[jt1, jr_s("You are not Authorized")]);
                     if jxp break jty2;
                 }
             } else {
-                jss_JcHttpServletResponse();
-                if jxp break jty2;
+                #if !jck_X_JcHttpServletResponse_f_SC__UNAUTHORIZED {
+                    jss_JcHttpServletResponse();
+                    if jxp break jty2;
+                }
                 jt1 = jsv_JcHttpServletResponse[X_JcHttpServletResponse_f_SC__UNAUTHORIZED];
                 jt2 = jr_send(v_l__response, Z_jm__sendError_2, JV.[jt1, jr_s("Please Login")]);
                 if jxp break jty2;
@@ -294,8 +304,10 @@ i_JcDownloadFileServlet_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) ->
                 jxp = false;
                 jxv = JNULL;
                 v_l__e = jex2;
-                jss_JcLogConfigTypes();
-                if jxp break jf1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jf1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jf1;
@@ -313,8 +325,10 @@ i_JcDownloadFileServlet_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) ->
                     jt4 = jr_send(jt1, Z_jm__put_4, JV.[jt3, jthis, jr_s("processRequest()"), v_l__e]);
                     if jxp break jf1;
                 }
-                jss_JcHttpServletResponse();
-                if jxp break jf1;
+                #if !jck_X_JcHttpServletResponse_f_SC__NOT__FOUND {
+                    jss_JcHttpServletResponse();
+                    if jxp break jf1;
+                }
                 jt1 = jsv_JcHttpServletResponse[X_JcHttpServletResponse_f_SC__NOT__FOUND];
                 jt2 = jr_send(v_l__response, Z_jm__sendError_1, JV.[jt1]);
                 if jxp break jf1;

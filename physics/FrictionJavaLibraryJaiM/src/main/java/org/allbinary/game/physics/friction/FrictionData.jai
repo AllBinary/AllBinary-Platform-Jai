@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcFrictionData_0
 jsv_JcFrictionData: [1] JV;
 X_JcFrictionData_f_FRICTION__DENOMINATOR :: 0;
+jck_X_JcFrictionData_f_FRICTION__DENOMINATOR :: true;
 jsd_JcFrictionData :: () {
     jsv_JcFrictionData[0] = jI(0);
+    s_JcFrictionData_m_jclinitBlockConst_0();
 }
 jci_JcFrictionData: bool;
 jcf_JcFrictionData: bool;
@@ -79,5 +81,9 @@ s_JcFrictionData_m_jm__getFrictionDenominator_0 :: () -> JV {
     if jxp return JNULL;
     jt1 = jsv_JcFrictionData[X_JcFrictionData_f_FRICTION__DENOMINATOR];
     return jt1;
+}
+s_JcFrictionData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcFrictionData[X_JcFrictionData_f_FRICTION__DENOMINATOR] = jI(100);
+    return JNULL;
 }
 

@@ -89,8 +89,10 @@ i_JcHealthBarFactory_m_jm__getInstance_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, 
         jt1 = s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jm__getInstance_0();
         if jxp return JNULL;
         v_l__featuredAnimationInterfaceFactoryInterfaceFactory = jt1;
-        jss_JcHealth();
-        if jxp return JNULL;
+        #if !jck_X_JcHealth_f_NAME {
+            jss_JcHealth();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcHealth[X_JcHealth_f_NAME];
         jt2 = jr_send(v_l__featuredAnimationInterfaceFactoryInterfaceFactory, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;

@@ -3,6 +3,7 @@
 //@class JcConstants interface
 jsv_JcConstants: [1] JV;
 X_JcConstants_f_BUNDLE__SYMBOLICNAME :: 0;
+jck_X_JcConstants_f_BUNDLE__SYMBOLICNAME :: false;
 jsd_JcConstants :: () {
     jsv_JcConstants[0] = JNULL;
 }

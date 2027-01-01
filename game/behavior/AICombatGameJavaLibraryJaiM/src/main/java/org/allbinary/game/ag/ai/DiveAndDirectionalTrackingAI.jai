@@ -195,17 +195,25 @@ i_JcDiveAndDirectionalTrackingAI_m_jinit__JcDiveAndDirectionalTrackingAI_4 :: (j
     if jxp return JNULL;
     jr_setf(jthis, Q_f__list, jt1);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_UP];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     jt5 = jr_arr(JV.[jt1, jt2, jt3, jt4]);
     jr_setf(jthis, Q_f__directionToKeyMap, jt5);
@@ -216,8 +224,10 @@ i_JcDiveAndDirectionalTrackingAI_m_jinit__JcDiveAndDirectionalTrackingAI_4 :: (j
     if jxp return JNULL;
     jr_setf(jthis, Q_f__MIN__DISTANCE, jI(40));
     if jxp return JNULL;
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
     jr_setf(jthis, Q_f__lastTrackingLayerInterface, jt1);
     if jxp return JNULL;
@@ -699,8 +709,10 @@ i_JcDiveAndDirectionalTrackingAI_m_jm__dive_0 :: (jthis: JV) -> JV {
 }
 i_JcDiveAndDirectionalTrackingAI_m_jm__attack_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
     jt2 = jr_supsend(jthis, jdesc_JcBasicAI(), Z_jm__processKeyAI_1, JV.[jt1]);
     if jxp return JNULL;
@@ -918,8 +930,10 @@ i_JcDiveAndDirectionalTrackingAI_m_jm__setLastKey_1 :: (jthis: JV, a1: JV) -> JV
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__getLastKey_0, JV.[]);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     if jr_jeq(jt1, jt2) {
         jt1 = s_JcDirectionFactory_m_jm__getInstance_0();
@@ -931,8 +945,10 @@ i_JcDiveAndDirectionalTrackingAI_m_jm__setLastKey_1 :: (jthis: JV, a1: JV) -> JV
     } else {
         jt1 = jr_send(jthis, Z_jm__getLastKey_0, JV.[]);
         if jxp return JNULL;
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_DOWN {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
         if jr_jeq(jt1, jt2) {
             jt1 = s_JcDirectionFactory_m_jm__getInstance_0();
@@ -944,8 +960,10 @@ i_JcDiveAndDirectionalTrackingAI_m_jm__setLastKey_1 :: (jthis: JV, a1: JV) -> JV
         } else {
             jt1 = jr_send(jthis, Z_jm__getLastKey_0, JV.[]);
             if jxp return JNULL;
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_UP {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcCanvas[X_JcCanvas_f_UP];
             if jr_jeq(jt1, jt2) {
                 jt1 = s_JcDirectionFactory_m_jm__getInstance_0();
@@ -957,8 +975,10 @@ i_JcDiveAndDirectionalTrackingAI_m_jm__setLastKey_1 :: (jthis: JV, a1: JV) -> JV
             } else {
                 jt1 = jr_send(jthis, Z_jm__getLastKey_0, JV.[]);
                 if jxp return JNULL;
-                jss_JcCanvas();
-                if jxp return JNULL;
+                #if !jck_X_JcCanvas_f_RIGHT {
+                    jss_JcCanvas();
+                    if jxp return JNULL;
+                }
                 jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
                 if jr_jeq(jt1, jt2) {
                     jt1 = s_JcDirectionFactory_m_jm__getInstance_0();

@@ -15,6 +15,7 @@
 //@fld Q_f__commandStack
 jsv_JcCommandForm: [1] JV;
 X_JcCommandForm_f_NULL__COMMAND__FORM :: 0;
+jck_X_JcCommandForm_f_NULL__COMMAND__FORM :: false;
 jsd_JcCommandForm :: () {
     jsv_JcCommandForm[0] = JNULL;
 }
@@ -101,8 +102,10 @@ s_JcCommandForm_m_jm__getNullCommandForm_0 :: () -> JV {
     jt3 = jr_getf(jt2, Q_f__NULL__OBJECT);
     if jxp return JNULL;
     if jr_jeq(jt1, jt3) {
-        jss_JcNullCommandListener();
-        if jxp return JNULL;
+        #if !jck_X_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+            jss_JcNullCommandListener();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcNullCommandListener[X_JcNullCommandListener_f_NULL__COMMAND__LISTENER];
         jt2 = s_JcStringUtil_m_jm__getInstance_0();
         if jxp return JNULL;

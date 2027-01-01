@@ -9,6 +9,7 @@
 //@fld Q_f__RESUME__COMMAND
 jsv_JcMyCommandsFactory: [1] JV;
 X_JcMyCommandsFactory_f_instance :: 0;
+jck_X_JcMyCommandsFactory_f_instance :: false;
 jsd_JcMyCommandsFactory :: () {
     jsv_JcMyCommandsFactory[0] = JNULL;
 }
@@ -111,8 +112,10 @@ i_JcMyCommandsFactory_m_jinit__JcMyCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_ITEM {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_ITEM];
     jt4 = s_JcCommand_m_jnew_4(jr_s("GAUGE_CHANGE"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -122,8 +125,10 @@ i_JcMyCommandsFactory_m_jinit__JcMyCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Display"), jt2, jt3, jI(2));
     if jxp return JNULL;
@@ -133,8 +138,10 @@ i_JcMyCommandsFactory_m_jinit__JcMyCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Pause"), jt2, jt3, jI(0));
     if jxp return JNULL;
@@ -144,8 +151,10 @@ i_JcMyCommandsFactory_m_jinit__JcMyCommandsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Resume"), jt2, jt3, jI(0));
     if jxp return JNULL;

@@ -22,6 +22,7 @@
 //@fld Q_f__requestHashMap
 jsv_JcDownloadableInventoryItemView: [1] JV;
 X_JcDownloadableInventoryItemView_f_TYPE__ID :: 0;
+jck_X_JcDownloadableInventoryItemView_f_TYPE__ID :: false;
 jsd_JcDownloadableInventoryItemView :: () {
     jsv_JcDownloadableInventoryItemView[0] = jI(0);
 }
@@ -243,8 +244,10 @@ i_JcDownloadableInventoryItemView_m_jm__view_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

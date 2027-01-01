@@ -120,8 +120,10 @@ i_JcAffiliateSalesEntity_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp break jty1;
         jt3 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__deleteWhere_2, JV.[jt2, v_l__value]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -151,8 +153,10 @@ i_JcAffiliateSalesEntity_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -229,8 +233,10 @@ i_JcAffiliateSalesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt11 = jr_send(jt8, Z_jm__append_1, JV.[jt10]);
     if jxp return JNULL;
-    jss_JcGroupData();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupData_f_NAME {
+        jss_JcGroupData();
+        if jxp return JNULL;
+    }
     jt12 = jsv_JcGroupData[X_JcGroupData_f_NAME];
     jt13 = jr_send(jt11, Z_jm__append_1, JV.[jt12]);
     if jxp return JNULL;
@@ -240,8 +246,10 @@ i_JcAffiliateSalesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt16 = jr_send(jt13, Z_jm__append_1, JV.[jt15]);
     if jxp return JNULL;
-    jss_JcDynamicObjectData();
-    if jxp return JNULL;
+    #if !jck_X_JcDynamicObjectData_f_NAME {
+        jss_JcDynamicObjectData();
+        if jxp return JNULL;
+    }
     jt17 = jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME];
     jt18 = jr_send(jt16, Z_jm__append_1, JV.[jt17]);
     if jxp return JNULL;

@@ -7,6 +7,7 @@
 //@sel Z_jm__setInitialScale_1
 jsv_JcNullSpecialAnimationFactory: [1] JV;
 X_JcNullSpecialAnimationFactory_f_NULL__SPECIAL__ANIMATION__FACTORY :: 0;
+jck_X_JcNullSpecialAnimationFactory_f_NULL__SPECIAL__ANIMATION__FACTORY :: false;
 jsd_JcNullSpecialAnimationFactory :: () {
     jsv_JcNullSpecialAnimationFactory[0] = JNULL;
 }

@@ -7,6 +7,7 @@
 //@fld Q_f__pool
 jsv_JcPoints20kPickedUpLayerInterfaceFactory: [1] JV;
 X_JcPoints20kPickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface :: 0;
+jck_X_JcPoints20kPickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface :: false;
 jsd_JcPoints20kPickedUpLayerInterfaceFactory :: () {
     jsv_JcPoints20kPickedUpLayerInterfaceFactory[0] = JNULL;
 }
@@ -49,8 +50,10 @@ jcb_JcPoints20kPickedUpLayerInterfaceFactory :: () -> JV {
     jt1: JV;
     jt1 = s_JcPickedUpLayerInterfaceFactory_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcCountedPickedUpLayerInterfaceFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
+        jss_JcCountedPickedUpLayerInterfaceFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
     jsv_JcPoints20kPickedUpLayerInterfaceFactory[X_JcPoints20kPickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface] = jt1;
     return JNULL;

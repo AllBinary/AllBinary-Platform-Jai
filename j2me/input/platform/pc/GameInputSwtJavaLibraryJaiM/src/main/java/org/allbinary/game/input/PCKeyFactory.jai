@@ -92,6 +92,7 @@
 //@fld Q_f__BACK__SPACE
 jsv_JcPCKeyFactory: [1] JV;
 X_JcPCKeyFactory_f_SINGLETON :: 0;
+jck_X_JcPCKeyFactory_f_SINGLETON :: false;
 jsd_JcPCKeyFactory :: () {
     jsv_JcPCKeyFactory[0] = JNULL;
 }

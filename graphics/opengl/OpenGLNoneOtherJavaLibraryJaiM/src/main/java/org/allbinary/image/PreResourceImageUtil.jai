@@ -7,6 +7,7 @@
 //@sel Z_jm__update_2
 jsv_JcPreResourceImageUtil: [1] JV;
 X_JcPreResourceImageUtil_f_instance :: 0;
+jck_X_JcPreResourceImageUtil_f_instance :: false;
 jsd_JcPreResourceImageUtil :: () {
     jsv_JcPreResourceImageUtil[0] = JNULL;
 }

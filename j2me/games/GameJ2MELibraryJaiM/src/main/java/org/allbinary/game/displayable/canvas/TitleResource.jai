@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcTitleResource_0
 jsv_JcTitleResource: [1] JV;
 X_JcTitleResource_f_RESOURCE__TITLE :: 0;
+jck_X_JcTitleResource_f_RESOURCE__TITLE :: true;
 jsd_JcTitleResource :: () {
     jsv_JcTitleResource[0] = JNULL;
+    s_JcTitleResource_m_jclinitBlockConst_0();
 }
 jci_JcTitleResource: bool;
 jcf_JcTitleResource: bool;
@@ -71,6 +73,10 @@ i_JcTitleResource_m_jinit__JcTitleResource_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcTitleResource_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcTitleResource[X_JcTitleResource_f_RESOURCE__TITLE] = jr_s("/title_sprite_100_by_100.png");
     return JNULL;
 }
 

@@ -5,6 +5,7 @@
 //@sel Z_jm__getLayerInterface_1
 jsv_JcNullRTSGameLayerPositionFinder: [1] JV;
 X_JcNullRTSGameLayerPositionFinder_f_instance :: 0;
+jck_X_JcNullRTSGameLayerPositionFinder_f_instance :: false;
 jsd_JcNullRTSGameLayerPositionFinder :: () {
     jsv_JcNullRTSGameLayerPositionFinder[0] = JNULL;
 }

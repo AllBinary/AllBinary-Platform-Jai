@@ -102,8 +102,10 @@ i_JcInventoryView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jb1: bool;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -122,8 +124,10 @@ i_JcInventoryView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__getInventoryEntityInstance_0, JV.[]);
         if jxp break jty1;
         v_l__inventoryEntityInterface = jt2;
-        jss_JcInventoryData();
-        if jxp break jty1;
+        #if !jck_X_JcInventoryData_f_INVENTORY {
+            jss_JcInventoryData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcInventoryData[X_JcInventoryData_f_INVENTORY];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -137,8 +141,10 @@ i_JcInventoryView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
         jt4 = jr_send(v_l__inventoryEntityInterface, Z_jm__getItems_1, JV.[jt3]);
         if jxp break jty1;
         v_l__itemVector = jt4;
-        jss_JcSearchData();
-        if jxp break jty1;
+        #if !jck_X_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE {
+            jss_JcSearchData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE];
         jt2 = jr_send(v_l__itemVector, Z_jm__size_0, JV.[]);
         if jxp break jty1;
@@ -188,8 +194,10 @@ i_JcInventoryView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -240,8 +248,10 @@ i_JcInventoryView_m_jm__view_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to view Inventory");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

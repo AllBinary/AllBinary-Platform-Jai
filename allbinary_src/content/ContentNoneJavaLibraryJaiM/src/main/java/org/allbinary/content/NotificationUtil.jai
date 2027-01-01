@@ -5,6 +5,7 @@
 //@sel Z_jm__notify_3
 jsv_JcNotificationUtil: [1] JV;
 X_JcNotificationUtil_f_SINGLETON :: 0;
+jck_X_JcNotificationUtil_f_SINGLETON :: false;
 jsd_JcNotificationUtil :: () {
     jsv_JcNotificationUtil[0] = JNULL;
 }

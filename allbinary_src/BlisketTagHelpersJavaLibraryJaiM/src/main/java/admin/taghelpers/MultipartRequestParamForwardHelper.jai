@@ -157,8 +157,10 @@ i_JcMultipartRequestParamForwardHelper_m_jm__forward_0 :: (jthis: JV) -> JV {
             jt1 = s_JcCommonStrings_m_jm__getInstance_0();
             if jxp return JNULL;
             v_l__commonStrings = jt1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -261,8 +263,10 @@ i_JcMultipartRequestParamForwardHelper_m_jm__shouldForward_0 :: (jthis: JV) -> J
     jt2 = jr_send(jt1, Z_jm__getRequestHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcGLOBALS2();
-    if jxp return JNULL;
+    #if !jck_X_JcGLOBALS2_f_ADMINCOMMAND {
+        jss_JcGLOBALS2();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_ADMINCOMMAND];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;

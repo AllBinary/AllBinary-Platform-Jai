@@ -5,10 +5,13 @@
 //@sel Z_jm__toHashtable_0
 jsv_JcMobileClientInformation: [2] JV;
 X_JcMobileClientInformation_f_DESC :: 0;
+jck_X_JcMobileClientInformation_f_DESC :: true;
 X_JcMobileClientInformation_f_ANDROID__DESC :: 1;
+jck_X_JcMobileClientInformation_f_ANDROID__DESC :: false;
 jsd_JcMobileClientInformation :: () {
     jsv_JcMobileClientInformation[0] = JNULL;
     jsv_JcMobileClientInformation[1] = JNULL;
+    s_JcMobileClientInformation_m_jclinitBlockConst_0();
 }
 jci_JcMobileClientInformation: bool;
 jcf_JcMobileClientInformation: bool;
@@ -168,5 +171,9 @@ i_JcMobileClientInformation_m_jm__toHashtable_0 :: (jthis: JV) -> JV {
     jt3 = jr_send(v_l__hashtable, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
     return v_l__hashtable;
+}
+s_JcMobileClientInformation_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcMobileClientInformation[X_JcMobileClientInformation_f_DESC] = jr_s("Mobile");
+    return JNULL;
 }
 

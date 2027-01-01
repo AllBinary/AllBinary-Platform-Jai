@@ -12,6 +12,7 @@
 //@fld Q_f__DAY
 jsv_JcTimeTypeUtil: [1] JV;
 X_JcTimeTypeUtil_f_instance :: 0;
+jck_X_JcTimeTypeUtil_f_instance :: false;
 jsd_JcTimeTypeUtil :: () {
     jsv_JcTimeTypeUtil[0] = JNULL;
 }
@@ -132,8 +133,10 @@ i_JcTimeTypeUtil_m_jm__getHourOfDay_0 :: (jthis: JV) -> JV {
     jt1 = s_JcCalendar_m_jm__getInstance_0();
     if jxp return JNULL;
     v_l__calendar = jt1;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_HOUR__OF__DAY {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_HOUR__OF__DAY];
     jt2 = jr_send(v_l__calendar, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -163,8 +166,10 @@ i_JcTimeTypeUtil_m_jm__getHourOfDay_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__calendar = jt1;
     jt1 = jr_send(v_l__calendar, Z_jm__setTimeInMillis_1, JV.[v_l__timeInMillis]);
     if jxp return JNULL;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_HOUR__OF__DAY {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_HOUR__OF__DAY];
     jt2 = jr_send(v_l__calendar, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;

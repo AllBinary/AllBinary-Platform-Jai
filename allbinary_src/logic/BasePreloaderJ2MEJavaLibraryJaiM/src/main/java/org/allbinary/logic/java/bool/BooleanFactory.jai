@@ -11,6 +11,7 @@
 //@fld Q_f__NO
 jsv_JcBooleanFactory: [1] JV;
 X_JcBooleanFactory_f_instance :: 0;
+jck_X_JcBooleanFactory_f_instance :: false;
 jsd_JcBooleanFactory :: () {
     jsv_JcBooleanFactory[0] = JNULL;
 }

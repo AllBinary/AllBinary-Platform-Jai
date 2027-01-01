@@ -8,12 +8,16 @@
 //@fld Q_f__canvasNodeList
 jsv_JcWorkAreaDom: [3] JV;
 X_JcWorkAreaDom_f_WORKAREA :: 0;
+jck_X_JcWorkAreaDom_f_WORKAREA :: true;
 X_JcWorkAreaDom_f_NAME :: 1;
+jck_X_JcWorkAreaDom_f_NAME :: true;
 X_JcWorkAreaDom_f_FRAMES :: 2;
+jck_X_JcWorkAreaDom_f_FRAMES :: true;
 jsd_JcWorkAreaDom :: () {
     jsv_JcWorkAreaDom[0] = JNULL;
     jsv_JcWorkAreaDom[1] = JNULL;
     jsv_JcWorkAreaDom[2] = JNULL;
+    s_JcWorkAreaDom_m_jclinitBlockConst_0();
 }
 jci_JcWorkAreaDom: bool;
 jcf_JcWorkAreaDom: bool;
@@ -162,5 +166,11 @@ i_JcWorkAreaDom_m_jm__getCanvasNodes_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__canvasNodeList);
     if jxp return JNULL;
     return jt1;
+}
+s_JcWorkAreaDom_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_WORKAREA] = jr_s("workArea");
+    jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_NAME] = jr_s("name");
+    jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_FRAMES] = jr_s("frames");
+    return JNULL;
 }
 

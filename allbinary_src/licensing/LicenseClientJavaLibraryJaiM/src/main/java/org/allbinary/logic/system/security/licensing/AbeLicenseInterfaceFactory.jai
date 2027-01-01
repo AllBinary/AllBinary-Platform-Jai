@@ -15,6 +15,7 @@
 //@fld Q_f__abeLicenseInterface
 jsv_JcAbeLicenseInterfaceFactory: [1] JV;
 X_JcAbeLicenseInterfaceFactory_f_SINGLETON :: 0;
+jck_X_JcAbeLicenseInterfaceFactory_f_SINGLETON :: false;
 jsd_JcAbeLicenseInterfaceFactory :: () {
     jsv_JcAbeLicenseInterfaceFactory[0] = JNULL;
 }

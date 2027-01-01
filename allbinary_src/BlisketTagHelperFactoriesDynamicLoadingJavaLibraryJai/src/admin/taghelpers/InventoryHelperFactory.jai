@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcInventoryHelperFactory: [2] JV;
 X_JcInventoryHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcInventoryHelperFactory_f_CLASSNAME :: true;
 X_JcInventoryHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcInventoryHelperFactory_f_FACTORYNAME :: true;
 jsd_JcInventoryHelperFactory :: () {
     jsv_JcInventoryHelperFactory[0] = JNULL;
     jsv_JcInventoryHelperFactory[1] = JNULL;
+    s_JcInventoryHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcInventoryHelperFactory: bool;
 jcf_JcInventoryHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcInventoryHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) ->
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcInventoryHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInventoryHelperFactory[X_JcInventoryHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.InventoryHelper");
+    jsv_JcInventoryHelperFactory[X_JcInventoryHelperFactory_f_FACTORYNAME] = jr_s("InventoryHelperFactory");
+    return JNULL;
 }
 

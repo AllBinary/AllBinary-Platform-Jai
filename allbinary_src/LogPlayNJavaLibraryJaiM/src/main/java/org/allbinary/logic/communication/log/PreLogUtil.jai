@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcPreLogUtil_0
 jsv_JcPreLogUtil: [1] JV;
 X_JcPreLogUtil_f_LOG__SUCCESS :: 0;
+jck_X_JcPreLogUtil_f_LOG__SUCCESS :: true;
 jsd_JcPreLogUtil :: () {
     jsv_JcPreLogUtil[0] = JNULL;
+    s_JcPreLogUtil_m_jclinitBlockConst_0();
 }
 jci_JcPreLogUtil: bool;
 jcf_JcPreLogUtil: bool;
@@ -247,5 +249,9 @@ s_JcPreLogUtil_m_jm__getClassName_1 :: (a1: JV) -> JV {
     jt1 = jr_native_method("JcPreLogUtil.getClassName");
     if jxp return JNULL;
     return jt1;
+}
+s_JcPreLogUtil_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcPreLogUtil[X_JcPreLogUtil_f_LOG__SUCCESS] = jr_s("org.allbinary: ");
+    return JNULL;
 }
 

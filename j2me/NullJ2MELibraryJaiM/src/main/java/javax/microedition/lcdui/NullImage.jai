@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcNullImage_0
 jsv_JcNullImage: [2] JV;
 X_JcNullImage_f_NULL__IMAGE__ARRAY :: 0;
+jck_X_JcNullImage_f_NULL__IMAGE__ARRAY :: false;
 X_JcNullImage_f_NULL__IMAGE :: 1;
+jck_X_JcNullImage_f_NULL__IMAGE :: false;
 jsd_JcNullImage :: () {
     jsv_JcNullImage[0] = JNULL;
     jsv_JcNullImage[1] = JNULL;

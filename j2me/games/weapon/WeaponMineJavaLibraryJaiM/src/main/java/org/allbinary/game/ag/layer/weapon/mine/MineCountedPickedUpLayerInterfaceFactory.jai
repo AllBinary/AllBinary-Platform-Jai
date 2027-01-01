@@ -9,6 +9,7 @@
 //@fld Q_f__smallIntegerSingletonFactory
 jsv_JcMineCountedPickedUpLayerInterfaceFactory: [1] JV;
 X_JcMineCountedPickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface :: 0;
+jck_X_JcMineCountedPickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface :: false;
 jsd_JcMineCountedPickedUpLayerInterfaceFactory :: () {
     jsv_JcMineCountedPickedUpLayerInterfaceFactory[0] = JNULL;
 }
@@ -52,8 +53,10 @@ jcb_JcMineCountedPickedUpLayerInterfaceFactory :: () -> JV {
     jt1: JV;
     jt1 = s_JcCountedPickedUpLayerInterfaceFactory_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcCountedPickedUpLayerInterfaceFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
+        jss_JcCountedPickedUpLayerInterfaceFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
     jsv_JcMineCountedPickedUpLayerInterfaceFactory[X_JcMineCountedPickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface] = jt1;
     return JNULL;

@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcStoreTagWorkFlowHelperFactory: [2] JV;
 X_JcStoreTagWorkFlowHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcStoreTagWorkFlowHelperFactory_f_CLASSNAME :: true;
 X_JcStoreTagWorkFlowHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcStoreTagWorkFlowHelperFactory_f_FACTORYNAME :: true;
 jsd_JcStoreTagWorkFlowHelperFactory :: () {
     jsv_JcStoreTagWorkFlowHelperFactory[0] = JNULL;
     jsv_JcStoreTagWorkFlowHelperFactory[1] = JNULL;
+    s_JcStoreTagWorkFlowHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcStoreTagWorkFlowHelperFactory: bool;
 jcf_JcStoreTagWorkFlowHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcStoreTagWorkFlowHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2:
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__propertiesHashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcStoreTagWorkFlowHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcStoreTagWorkFlowHelperFactory[X_JcStoreTagWorkFlowHelperFactory_f_CLASSNAME] = jr_s("taghelpers.StoreTagWorkFlowHelper");
+    jsv_JcStoreTagWorkFlowHelperFactory[X_JcStoreTagWorkFlowHelperFactory_f_FACTORYNAME] = jr_s("taghelpers.StoreTagWorkFlowHelperFactory");
+    return JNULL;
 }
 

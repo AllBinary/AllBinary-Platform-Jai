@@ -122,8 +122,10 @@ i_JcBasicOptionItemsEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -151,8 +153,10 @@ i_JcBasicOptionItemsEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -189,8 +193,10 @@ i_JcBasicOptionItemsEntity_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp break jty1;
         jt3 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__deleteWhere_2, JV.[jt2, v_l__value]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -220,8 +226,10 @@ i_JcBasicOptionItemsEntity_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -288,8 +296,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt14 = jr_send(jt11, Z_jm__append_1, JV.[jt13]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__TITLE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TITLE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -299,8 +309,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(jt2, Z_jm__append_1, JV.[jt4]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM];
     jt7 = jr_send(jt5, Z_jm__append_1, JV.[jt6]);
     if jxp return JNULL;
@@ -310,8 +322,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt10 = jr_send(jt7, Z_jm__append_1, JV.[jt9]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt11 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE];
     jt12 = jr_send(jt10, Z_jm__append_1, JV.[jt11]);
     if jxp return JNULL;
@@ -321,8 +335,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt15 = jr_send(jt12, Z_jm__append_1, JV.[jt14]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -332,8 +348,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(jt2, Z_jm__append_1, JV.[jt4]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE];
     jt7 = jr_send(jt5, Z_jm__append_1, JV.[jt6]);
     if jxp return JNULL;
@@ -343,8 +361,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt10 = jr_send(jt7, Z_jm__append_1, JV.[jt9]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt11 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM];
     jt12 = jr_send(jt10, Z_jm__append_1, JV.[jt11]);
     if jxp return JNULL;
@@ -354,8 +374,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt15 = jr_send(jt12, Z_jm__append_1, JV.[jt14]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt16 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE];
     jt17 = jr_send(jt15, Z_jm__append_1, JV.[jt16]);
     if jxp return JNULL;
@@ -365,8 +387,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt20 = jr_send(jt17, Z_jm__append_1, JV.[jt19]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt21 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM];
     jt22 = jr_send(jt20, Z_jm__append_1, JV.[jt21]);
     if jxp return JNULL;
@@ -376,8 +400,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt25 = jr_send(jt22, Z_jm__append_1, JV.[jt24]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt26 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE];
     jt27 = jr_send(jt25, Z_jm__append_1, JV.[jt26]);
     if jxp return JNULL;
@@ -387,8 +413,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt30 = jr_send(jt27, Z_jm__append_1, JV.[jt29]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt31 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM];
     jt32 = jr_send(jt30, Z_jm__append_1, JV.[jt31]);
     if jxp return JNULL;
@@ -398,8 +426,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt35 = jr_send(jt32, Z_jm__append_1, JV.[jt34]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt36 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE];
     jt37 = jr_send(jt35, Z_jm__append_1, JV.[jt36]);
     if jxp return JNULL;
@@ -409,8 +439,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt40 = jr_send(jt37, Z_jm__append_1, JV.[jt39]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt41 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM];
     jt42 = jr_send(jt40, Z_jm__append_1, JV.[jt41]);
     if jxp return JNULL;
@@ -420,8 +452,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt45 = jr_send(jt42, Z_jm__append_1, JV.[jt44]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt46 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE];
     jt47 = jr_send(jt45, Z_jm__append_1, JV.[jt46]);
     if jxp return JNULL;
@@ -431,8 +465,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt50 = jr_send(jt47, Z_jm__append_1, JV.[jt49]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt51 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM];
     jt52 = jr_send(jt50, Z_jm__append_1, JV.[jt51]);
     if jxp return JNULL;
@@ -442,8 +478,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt55 = jr_send(jt52, Z_jm__append_1, JV.[jt54]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt56 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE];
     jt57 = jr_send(jt55, Z_jm__append_1, JV.[jt56]);
     if jxp return JNULL;
@@ -453,8 +491,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt60 = jr_send(jt57, Z_jm__append_1, JV.[jt59]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt61 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM];
     jt62 = jr_send(jt60, Z_jm__append_1, JV.[jt61]);
     if jxp return JNULL;
@@ -464,8 +504,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt65 = jr_send(jt62, Z_jm__append_1, JV.[jt64]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt66 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE];
     jt67 = jr_send(jt65, Z_jm__append_1, JV.[jt66]);
     if jxp return JNULL;
@@ -475,8 +517,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt70 = jr_send(jt67, Z_jm__append_1, JV.[jt69]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt71 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM];
     jt72 = jr_send(jt70, Z_jm__append_1, JV.[jt71]);
     if jxp return JNULL;
@@ -486,8 +530,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt75 = jr_send(jt72, Z_jm__append_1, JV.[jt74]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt76 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE];
     jt77 = jr_send(jt75, Z_jm__append_1, JV.[jt76]);
     if jxp return JNULL;
@@ -497,8 +543,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt80 = jr_send(jt77, Z_jm__append_1, JV.[jt79]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt81 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM];
     jt82 = jr_send(jt80, Z_jm__append_1, JV.[jt81]);
     if jxp return JNULL;
@@ -508,8 +556,10 @@ i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt85 = jr_send(jt82, Z_jm__append_1, JV.[jt84]);
     if jxp return JNULL;
-    jss_JcBasicOptionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE {
+        jss_JcBasicOptionItemData();
+        if jxp return JNULL;
+    }
     jt86 = jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE];
     jt87 = jr_send(jt85, Z_jm__append_1, JV.[jt86]);
     if jxp return JNULL;

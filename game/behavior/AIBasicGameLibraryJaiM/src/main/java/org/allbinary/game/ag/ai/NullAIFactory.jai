@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstance_3
 jsv_JcNullAIFactory: [1] JV;
 X_JcNullAIFactory_f_NULL__AI :: 0;
+jck_X_JcNullAIFactory_f_NULL__AI :: false;
 jsd_JcNullAIFactory :: () {
     jsv_JcNullAIFactory[0] = JNULL;
 }

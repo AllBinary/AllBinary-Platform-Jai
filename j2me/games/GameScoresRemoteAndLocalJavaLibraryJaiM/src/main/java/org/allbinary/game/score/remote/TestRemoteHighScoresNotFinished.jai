@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcTestRemoteHighScoresNotFinished_0
 jsv_JcTestRemoteHighScoresNotFinished: [1] JV;
 X_JcTestRemoteHighScoresNotFinished_f_PATH :: 0;
+jck_X_JcTestRemoteHighScoresNotFinished_f_PATH :: true;
 jsd_JcTestRemoteHighScoresNotFinished :: () {
     jsv_JcTestRemoteHighScoresNotFinished[0] = JNULL;
+    s_JcTestRemoteHighScoresNotFinished_m_jclinitBlockConst_0();
 }
 jci_JcTestRemoteHighScoresNotFinished: bool;
 jcf_JcTestRemoteHighScoresNotFinished: bool;
@@ -80,6 +82,10 @@ s_JcTestRemoteHighScoresNotFinished_m_jm__main_1 :: (a1: JV) -> JV {
     if jxp return JNULL;
     jt1 = s_JcTestRemoteHighScoresNotFinished_m_jnew_0();
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcTestRemoteHighScoresNotFinished_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcTestRemoteHighScoresNotFinished[X_JcTestRemoteHighScoresNotFinished_f_PATH] = jr_s("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\");
     return JNULL;
 }
 

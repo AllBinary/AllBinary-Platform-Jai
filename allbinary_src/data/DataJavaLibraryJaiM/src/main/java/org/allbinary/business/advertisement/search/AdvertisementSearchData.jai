@@ -8,6 +8,7 @@
 //@fld Q_f__POPULARITY
 jsv_JcAdvertisementSearchData: [1] JV;
 X_JcAdvertisementSearchData_f_instance :: 0;
+jck_X_JcAdvertisementSearchData_f_instance :: false;
 jsd_JcAdvertisementSearchData :: () {
     jsv_JcAdvertisementSearchData[0] = JNULL;
 }

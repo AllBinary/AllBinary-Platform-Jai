@@ -15,6 +15,7 @@
 //@sel Z_jm__setHighScore_6
 jsv_JcBaseGameBehavior: [1] JV;
 X_JcBaseGameBehavior_f_instanceC :: 0;
+jck_X_JcBaseGameBehavior_f_instanceC :: false;
 jsd_JcBaseGameBehavior :: () {
     jsv_JcBaseGameBehavior[0] = JNULL;
 }

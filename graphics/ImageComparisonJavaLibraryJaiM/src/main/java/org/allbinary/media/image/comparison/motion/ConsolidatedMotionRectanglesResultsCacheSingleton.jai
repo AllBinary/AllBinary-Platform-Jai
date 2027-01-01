@@ -5,6 +5,7 @@
 //@fld Q_f__logUtil
 jsv_JcConsolidatedMotionRectanglesResultsCacheSingleton: [1] JV;
 X_JcConsolidatedMotionRectanglesResultsCacheSingleton_f_cacheInterface :: 0;
+jck_X_JcConsolidatedMotionRectanglesResultsCacheSingleton_f_cacheInterface :: false;
 jsd_JcConsolidatedMotionRectanglesResultsCacheSingleton :: () {
     jsv_JcConsolidatedMotionRectanglesResultsCacheSingleton[0] = JNULL;
 }

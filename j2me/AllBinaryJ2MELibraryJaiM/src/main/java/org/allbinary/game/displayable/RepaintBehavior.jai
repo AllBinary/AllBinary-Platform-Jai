@@ -8,6 +8,7 @@
 //@fld Q_f__NAME
 jsv_JcRepaintBehavior: [1] JV;
 X_JcRepaintBehavior_f_instance :: 0;
+jck_X_JcRepaintBehavior_f_instance :: false;
 jsd_JcRepaintBehavior :: () {
     jsv_JcRepaintBehavior[0] = JNULL;
 }

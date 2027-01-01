@@ -9,6 +9,7 @@
 //@fld Q_f__hasDetected
 jsv_JcOperatingSystemFactory: [1] JV;
 X_JcOperatingSystemFactory_f_instance :: 0;
+jck_X_JcOperatingSystemFactory_f_instance :: false;
 jsd_JcOperatingSystemFactory :: () {
     jsv_JcOperatingSystemFactory[0] = JNULL;
 }
@@ -100,8 +101,10 @@ i_JcOperatingSystemFactory_m_jinit__JcOperatingSystemFactory_0 :: (jthis: JV) ->
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcNoOperatingSystem();
-    if jxp return JNULL;
+    #if !jck_X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM {
+        jss_JcNoOperatingSystem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNoOperatingSystem[X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM];
     jr_setf(jthis, Q_f__genericOperatingSystem, jt1);
     if jxp return JNULL;
@@ -237,8 +240,10 @@ i_JcOperatingSystemFactory_m_jm__getOperatingSystemInstance_0 :: (jthis: JV) -> 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcNoOperatingSystem();
-            if jxp return JNULL;
+            #if !jck_X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM {
+                jss_JcNoOperatingSystem();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcNoOperatingSystem[X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM];
             jr_setf(jthis, Q_f__genericOperatingSystem, jt1);
             if jxp return JNULL;

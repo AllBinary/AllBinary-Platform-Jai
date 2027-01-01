@@ -4,13 +4,21 @@
 //@sel Z_jinit__JcWeblisketSessionData_0
 jsv_JcWeblisketSessionData: [8] JV;
 X_JcWeblisketSessionData_f_INVALIDATESESSION :: 0;
+jck_X_JcWeblisketSessionData_f_INVALIDATESESSION :: true;
 X_JcWeblisketSessionData_f_ATTEMPTS :: 1;
+jck_X_JcWeblisketSessionData_f_ATTEMPTS :: true;
 X_JcWeblisketSessionData_f_TIMEOUT :: 2;
+jck_X_JcWeblisketSessionData_f_TIMEOUT :: true;
 X_JcWeblisketSessionData_f_REMOVABLEUSERNAME :: 3;
+jck_X_JcWeblisketSessionData_f_REMOVABLEUSERNAME :: true;
 X_JcWeblisketSessionData_f_REMOVABLEPASSWORD :: 4;
+jck_X_JcWeblisketSessionData_f_REMOVABLEPASSWORD :: true;
 X_JcWeblisketSessionData_f_REMOVABLENEWPASSWORD :: 5;
+jck_X_JcWeblisketSessionData_f_REMOVABLENEWPASSWORD :: true;
 X_JcWeblisketSessionData_f_REMOVABLEREENTERNEWPASSWORD :: 6;
+jck_X_JcWeblisketSessionData_f_REMOVABLEREENTERNEWPASSWORD :: true;
 X_JcWeblisketSessionData_f_AUTHENTICATED :: 7;
+jck_X_JcWeblisketSessionData_f_AUTHENTICATED :: true;
 jsd_JcWeblisketSessionData :: () {
     jsv_JcWeblisketSessionData[0] = JNULL;
     jsv_JcWeblisketSessionData[1] = JNULL;
@@ -20,6 +28,7 @@ jsd_JcWeblisketSessionData :: () {
     jsv_JcWeblisketSessionData[5] = JNULL;
     jsv_JcWeblisketSessionData[6] = JNULL;
     jsv_JcWeblisketSessionData[7] = JNULL;
+    s_JcWeblisketSessionData_m_jclinitBlockConst_0();
 }
 jci_JcWeblisketSessionData: bool;
 jcf_JcWeblisketSessionData: bool;
@@ -92,6 +101,17 @@ i_JcWeblisketSessionData_m_jinit__JcWeblisketSessionData_0 :: (jthis: JV) -> JV 
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcWeblisketSessionData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_INVALIDATESESSION] = jr_s("SESSION_INVALIDATE_SESSION");
+    jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_ATTEMPTS] = jr_s("SESSION_ATTEMPTS");
+    jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_TIMEOUT] = jr_s("SESSION_TIMEOUT");
+    jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEUSERNAME] = jr_s("SESSION_REMOVABLE_USER_NAME");
+    jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEPASSWORD] = jr_s("SESSION_REMOVABLE_PASSWORD");
+    jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLENEWPASSWORD] = jr_s("SESSION_REMOVABLE_NEW_PASSWORD");
+    jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEREENTERNEWPASSWORD] = jr_s("SESSION_REMOVABLE_REENTER_NEW_PASSWORD");
+    jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_AUTHENTICATED] = jr_s("SESSION_AUTHENTICATED");
     return JNULL;
 }
 

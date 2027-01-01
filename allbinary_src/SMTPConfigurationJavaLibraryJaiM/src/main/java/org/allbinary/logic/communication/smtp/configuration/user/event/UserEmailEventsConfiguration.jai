@@ -139,8 +139,10 @@ i_JcUserEmailEventsConfiguration_m_jm__init_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__emailEventHashMap, jt2);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -169,8 +171,10 @@ i_JcUserEmailEventsConfiguration_m_jm__getEventConfigurationHashMap_0 :: (jthis:
 i_JcUserEmailEventsConfiguration_m_jm__addUserEmailEventConfiguration_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__userEmailEventConfigurationInterface: JV = a1;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

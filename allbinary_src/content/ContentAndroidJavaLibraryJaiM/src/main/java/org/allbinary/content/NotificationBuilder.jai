@@ -5,6 +5,7 @@
 //@sel Z_jm__build_5
 jsv_JcNotificationBuilder: [1] JV;
 X_JcNotificationBuilder_f_NULL__NOTIFICATION__BUILDER :: 0;
+jck_X_JcNotificationBuilder_f_NULL__NOTIFICATION__BUILDER :: false;
 jsd_JcNotificationBuilder :: () {
     jsv_JcNotificationBuilder[0] = JNULL;
 }
@@ -86,8 +87,10 @@ i_JcNotificationBuilder_m_jm__build_5 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4:
     v_l__integer: JV = a4;
     v_l__pendingIntent: JV = a5;
     jt1: JV;
-    jss_JcNullParcelable();
-    if jxp return JNULL;
+    #if !jck_X_JcNullParcelable_f_NULL__PARCELABLE {
+        jss_JcNullParcelable();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullParcelable[X_JcNullParcelable_f_NULL__PARCELABLE];
     return jt1;
 }

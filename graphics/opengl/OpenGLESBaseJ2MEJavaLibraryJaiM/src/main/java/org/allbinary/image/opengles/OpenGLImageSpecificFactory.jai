@@ -8,6 +8,7 @@
 //@fld Q_f__updating
 jsv_JcOpenGLImageSpecificFactory: [1] JV;
 X_JcOpenGLImageSpecificFactory_f_instance :: 0;
+jck_X_JcOpenGLImageSpecificFactory_f_instance :: false;
 jsd_JcOpenGLImageSpecificFactory :: () {
     jsv_JcOpenGLImageSpecificFactory[0] = JNULL;
 }
@@ -84,8 +85,10 @@ i_JcOpenGLImageSpecificFactory_m_jinit__JcOpenGLImageSpecificFactory_0 :: (jthis
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcOpenGLImageFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcOpenGLImageFactory_f_NULL__OPENGL__IMAGE__FACTORY {
+        jss_JcOpenGLImageFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOpenGLImageFactory[X_JcOpenGLImageFactory_f_NULL__OPENGL__IMAGE__FACTORY];
     jr_setf(jthis, Q_f__imageFactory, jt1);
     if jxp return JNULL;

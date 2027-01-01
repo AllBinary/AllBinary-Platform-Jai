@@ -79,8 +79,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     v_l__repeatLikelyhoodIntegerArray: JV;
     v_l__inputProbability: JV;
     jt1, jt2, jt3: JV;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jt2 = jr_op_add_i(jt1, jI(1));
     if jxp return JNULL;
@@ -90,8 +92,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
     if jxp return JNULL;
     v_l__smallIntegerSingletonFactory = jt1;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -99,8 +103,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(0), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -108,8 +114,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(1), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -117,8 +125,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(0), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -126,8 +136,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(1), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -135,8 +147,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(0), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -144,8 +158,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(1), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -153,8 +169,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(0), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -162,8 +180,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(1), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM7];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -171,8 +191,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(0), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM7];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -180,8 +202,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(1), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -189,8 +213,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(0), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -198,8 +224,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(1), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -207,8 +235,10 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(0), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
     jt2 = jr_aget(v_l__likelyhoodIntegerArray, jt1);
     if jxp return JNULL;
@@ -216,65 +246,83 @@ i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_aset(jt2, jI(1), jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jt2 = jr_op_add_i(jt1, jI(1));
     if jxp return JNULL;
     jt3 = jr_newarr(JV.[jt2], JNULL);
     if jxp return JNULL;
     v_l__repeatLikelyhoodIntegerArray = jt3;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
     jt2 = jr_send(v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, JV.[jI(0)]);
     if jxp return JNULL;
     jr_aset(v_l__repeatLikelyhoodIntegerArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
     jt2 = jr_send(v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, JV.[jI(0)]);
     if jxp return JNULL;
     jr_aset(v_l__repeatLikelyhoodIntegerArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     jt2 = jr_send(v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, JV.[jI(0)]);
     if jxp return JNULL;
     jr_aset(v_l__repeatLikelyhoodIntegerArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     jt2 = jr_send(v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, JV.[jI(0)]);
     if jxp return JNULL;
     jr_aset(v_l__repeatLikelyhoodIntegerArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM7];
     jt2 = jr_send(v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, JV.[jI(0)]);
     if jxp return JNULL;
     jr_aset(v_l__repeatLikelyhoodIntegerArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jt2 = jr_send(v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, JV.[jI(0)]);
     if jxp return JNULL;
     jr_aset(v_l__repeatLikelyhoodIntegerArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
     jt2 = jr_send(v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, JV.[jI(10)]);
     if jxp return JNULL;
     jr_aset(v_l__repeatLikelyhoodIntegerArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcNoTimeDelayHelper();
-    if jxp return JNULL;
+    #if !jck_X_JcNoTimeDelayHelper_f_SINGLETON {
+        jss_JcNoTimeDelayHelper();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNoTimeDelayHelper[X_JcNoTimeDelayHelper_f_SINGLETON];
     jt2 = s_JcInputProbability_m_jnew_4(v_l__likelyhoodIntegerArray, v_l__repeatLikelyhoodIntegerArray, jI(42), jt1);
     if jxp return JNULL;

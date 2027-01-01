@@ -9,6 +9,7 @@
 //@fld Q_f__BOT
 jsv_JcGameTypeFactory: [1] JV;
 X_JcGameTypeFactory_f_instance :: 0;
+jck_X_JcGameTypeFactory_f_instance :: false;
 jsd_JcGameTypeFactory :: () {
     jsv_JcGameTypeFactory[0] = JNULL;
 }

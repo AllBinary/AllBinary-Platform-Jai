@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcUpTrackballInputToGameKeyEventAction_0
 jsv_JcUpTrackballInputToGameKeyEventAction: [1] JV;
 X_JcUpTrackballInputToGameKeyEventAction_f_instance :: 0;
+jck_X_JcUpTrackballInputToGameKeyEventAction_f_instance :: false;
 jsd_JcUpTrackballInputToGameKeyEventAction :: () {
     jsv_JcUpTrackballInputToGameKeyEventAction[0] = JNULL;
 }

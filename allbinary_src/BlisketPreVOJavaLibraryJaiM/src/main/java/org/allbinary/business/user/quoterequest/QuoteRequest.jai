@@ -188,8 +188,10 @@ i_JcQuoteRequest_m_jinit__JcQuoteRequest_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__setComments_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -252,8 +254,10 @@ i_JcQuoteRequest_m_jinit__JcQuoteRequest_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__id, jt2);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -289,8 +293,10 @@ i_JcQuoteRequest_m_jinit__JcQuoteRequest_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__setComments_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -369,8 +375,10 @@ i_JcQuoteRequest_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt6 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt5, jt6);
             if jxp break jty1;
@@ -397,8 +405,10 @@ i_JcQuoteRequest_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt6 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt5, jt6);
             if jxp break jty1;
@@ -425,8 +435,10 @@ i_JcQuoteRequest_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt6 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt5, jt6);
             if jxp break jty1;
@@ -453,8 +465,10 @@ i_JcQuoteRequest_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt6 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt5, jt6);
             if jxp break jty1;
@@ -481,8 +495,10 @@ i_JcQuoteRequest_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt6 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt5, jt6);
             if jxp break jty1;
@@ -500,8 +516,10 @@ i_JcQuoteRequest_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -579,8 +597,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt6 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt5, jt6);
             if jxp break jty1;
@@ -589,8 +609,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_str(jr_s("Please enter Project Info with less than "));
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jt3 = jr_str(jt2);
             if jxp break jty1;
@@ -623,8 +645,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt6 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt5, jt6);
             if jxp break jty1;
@@ -633,8 +657,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_str(jr_s("Please enter User Comments with less than "));
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jt3 = jr_str(jt2);
             if jxp break jty1;
@@ -667,8 +693,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt6 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt5, jt6);
             if jxp break jty1;
@@ -677,8 +705,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_str(jr_s("Please enter Budget with less than "));
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jt3 = jr_str(jt2);
             if jxp break jty1;
@@ -711,8 +741,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt6 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt5, jt6);
             if jxp break jty1;
@@ -721,8 +753,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_str(jr_s("Please enter time frame with less than "));
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jt3 = jr_str(jt2);
             if jxp break jty1;
@@ -755,8 +789,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt6 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt5, jt6);
             if jxp break jty1;
@@ -765,8 +801,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_str(jr_s("Please enter comments with less than "));
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jt3 = jr_str(jt2);
             if jxp break jty1;
@@ -792,8 +830,10 @@ i_JcQuoteRequest_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -879,8 +919,10 @@ i_JcQuoteRequest_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__values = jt2;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_getf(jthis, Q_f__userName);
     if jxp return JNULL;

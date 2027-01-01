@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcWorkSound_0
 jsv_JcWorkSound: [1] JV;
 X_JcWorkSound_f_soundInterface :: 0;
+jck_X_JcWorkSound_f_soundInterface :: false;
 jsd_JcWorkSound :: () {
     jsv_JcWorkSound[0] = JNULL;
 }

@@ -7,6 +7,7 @@
 //@fld Q_f__MAX__GAME__VELOCITY
 jsv_JcGravityUtil: [1] JV;
 X_JcGravityUtil_f_instance :: 0;
+jck_X_JcGravityUtil_f_instance :: false;
 jsd_JcGravityUtil :: () {
     jsv_JcGravityUtil[0] = JNULL;
 }

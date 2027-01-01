@@ -6,6 +6,7 @@
 //@fld Q_f__commonSeps
 jsv_JcCamelCaseUtil: [1] JV;
 X_JcCamelCaseUtil_f_instance :: 0;
+jck_X_JcCamelCaseUtil_f_instance :: false;
 jsd_JcCamelCaseUtil :: () {
     jsv_JcCamelCaseUtil[0] = JNULL;
 }

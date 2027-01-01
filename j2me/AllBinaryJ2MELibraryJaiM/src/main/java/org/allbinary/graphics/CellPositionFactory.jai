@@ -14,6 +14,7 @@
 //@fld Q_f__rows
 jsv_JcCellPositionFactory: [1] JV;
 X_JcCellPositionFactory_f_SINGLETON :: 0;
+jck_X_JcCellPositionFactory_f_SINGLETON :: false;
 jsd_JcCellPositionFactory :: () {
     jsv_JcCellPositionFactory[0] = JNULL;
 }

@@ -7,6 +7,7 @@
 //@sel Z_jm__completedTask_1
 jsv_JcMusicThreadPool: [1] JV;
 X_JcMusicThreadPool_f_THREAD__POOL :: 0;
+jck_X_JcMusicThreadPool_f_THREAD__POOL :: false;
 jsd_JcMusicThreadPool :: () {
     jsv_JcMusicThreadPool[0] = JNULL;
 }
@@ -46,8 +47,10 @@ jcb_JcMusicThreadPool :: () -> JV {
     jt1, jt2: JV;
     jt1 = s_JcThreadPool_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcThreadPool();
-    if jxp return JNULL;
+    #if !jck_X_JcThreadPool_f_NORMAL__PRIORITY {
+        jss_JcThreadPool();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
     jt2 = s_JcThreadPool_m_jnew_3(jr_s("Music"), jI(2), jt1);
     if jxp return JNULL;

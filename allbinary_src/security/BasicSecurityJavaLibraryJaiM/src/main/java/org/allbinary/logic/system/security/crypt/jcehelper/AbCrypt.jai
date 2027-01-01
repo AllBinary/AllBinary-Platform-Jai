@@ -87,8 +87,10 @@ i_JcAbCrypt_m_jinit__JcAbCrypt_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__tsUtil, jt1);
     if jxp return JNULL;
-    jss_JcBaseSecretComposite();
-    if jxp return JNULL;
+    #if !jck_X_JcBaseSecretComposite_f_NULL__SECRET__COMPOSITE {
+        jss_JcBaseSecretComposite();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBaseSecretComposite[X_JcBaseSecretComposite_f_NULL__SECRET__COMPOSITE];
     jr_setf(jthis, Q_f__secretComposite, jt1);
     if jxp return JNULL;

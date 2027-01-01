@@ -8,6 +8,7 @@
 //@fld Q_f__UNDEFINED
 jsv_JcTouchScreenTypesFactory: [1] JV;
 X_JcTouchScreenTypesFactory_f_instance :: 0;
+jck_X_JcTouchScreenTypesFactory_f_instance :: false;
 jsd_JcTouchScreenTypesFactory :: () {
     jsv_JcTouchScreenTypesFactory[0] = JNULL;
 }

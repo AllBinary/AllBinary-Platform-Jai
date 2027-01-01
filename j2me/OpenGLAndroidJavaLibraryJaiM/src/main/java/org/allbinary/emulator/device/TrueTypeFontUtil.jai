@@ -11,6 +11,7 @@
 //@fld Q_f__fontImage
 jsv_JcTrueTypeFontUtil: [1] JV;
 X_JcTrueTypeFontUtil_f_instance :: 0;
+jck_X_JcTrueTypeFontUtil_f_instance :: false;
 jsd_JcTrueTypeFontUtil :: () {
     jsv_JcTrueTypeFontUtil[0] = JNULL;
 }
@@ -110,8 +111,10 @@ i_JcTrueTypeFontUtil_m_jinit__JcTrueTypeFontUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__realFontSize, jI(18));
     if jxp return JNULL;
-    jss_JcOpenGLESImage();
-    if jxp return JNULL;
+    #if !jck_X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+        jss_JcOpenGLESImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE];
     jr_setf(jthis, Q_f__fontImage, jt1);
     if jxp return JNULL;
@@ -168,8 +171,10 @@ i_JcTrueTypeFontUtil_m_jm__saveFontAtlasAsFile_0 :: (jthis: JV) -> JV {
         jt4 = jr_send(jt3, Z_jm__getBitmap_0, JV.[]);
         if jxp break jty1;
         v_l__bitmap = jt4;
-        jss_JcBitmap();
-        if jxp break jty1;
+        #if !jck_X_JcBitmap_f_CompressFormat {
+            jss_JcBitmap();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcBitmap[X_JcBitmap_f_CompressFormat];
         jt2 = jr_getf(jt1, Q_f__PNG);
         if jxp break jty1;
@@ -223,8 +228,10 @@ i_JcTrueTypeFontUtil_m_jm__getFontBitmapGL_4 :: (jthis: JV, a1: JV, a2: JV, a3: 
     jb1: bool;
     jt1 = jr_getf(jthis, Q_f__fontImage);
     if jxp return JNULL;
-    jss_JcOpenGLESImage();
-    if jxp return JNULL;
+    #if !jck_X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+        jss_JcOpenGLESImage();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE];
     if jr_jeq(jt1, jt2) {
         jt1 = jr_getf(jthis, Q_f__CELLS__PER__ROW);
@@ -257,8 +264,10 @@ i_JcTrueTypeFontUtil_m_jm__getFontBitmapGL_4 :: (jthis: JV, a1: JV, a2: JV, a3: 
         jt2 = jr_op_mul_i(jt1, jI(7));
         if jxp return JNULL;
         v_l__cellsPerRow7 = jt2;
-        jss_JcTypeface();
-        if jxp return JNULL;
+        #if !jck_X_JcTypeface_f_DEFAULT {
+            jss_JcTypeface();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcTypeface[X_JcTypeface_f_DEFAULT];
         v_l__typeface = jt1;
         jt1 = jr_getf(jthis, Q_f__CELLS__PER__ROW);
@@ -268,8 +277,10 @@ i_JcTrueTypeFontUtil_m_jm__getFontBitmapGL_4 :: (jthis: JV, a1: JV, a2: JV, a3: 
         jt3 = jr_send(jthis, Z_jm__getAsTextureSize_1, JV.[jt2]);
         if jxp return JNULL;
         v_l__textureSize = jt3;
-        jss_JcBitmap();
-        if jxp return JNULL;
+        #if !jck_X_JcBitmap_f_Config {
+            jss_JcBitmap();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcBitmap[X_JcBitmap_f_Config];
         jt2 = jr_getf(jt1, Q_f__ARGB__8888);
         if jxp return JNULL;
@@ -475,8 +486,10 @@ i_JcTrueTypeFontUtil_m_jm__getFontWidths_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
     v_l__index: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14: JV;
     jb1, jb2, jb3, jb4, jb5, jb6: bool;
-    jss_JcTypeface();
-    if jxp return JNULL;
+    #if !jck_X_JcTypeface_f_DEFAULT {
+        jss_JcTypeface();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcTypeface[X_JcTypeface_f_DEFAULT];
     v_l__typeface = jt1;
     jt1 = s_JcPaint_m_jnew_0();

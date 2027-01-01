@@ -93,8 +93,10 @@ i_JcTopToBottomImageAnimation_m_jinit__JcTopToBottomImageAnimation_3 :: (jthis: 
     jt1, jt2, jt3: JV;
     jt1 = i_JcImageSegmentAnimation_m_jinit__JcImageSegmentAnimation_3(jthis, v_l__image, v_l__sequenceArray, v_l__animationBehavior);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor__TopToBottomImageAnimation, jt1);
     if jxp return JNULL;
@@ -199,8 +201,10 @@ i_JcTopToBottomImageAnimation_m_jm__paintXY_3 :: (jthis: JV, a1: JV, a2: JV, a3:
     if jxp return JNULL;
     jt5 = jr_getf(jthis, Q_f__currentHeight);
     if jxp return JNULL;
-    jss_JcSprite();
-    if jxp return JNULL;
+    #if !jck_X_JcSprite_f_TRANS__NONE {
+        jss_JcSprite();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcSprite[X_JcSprite_f_TRANS__NONE];
     jt7 = jr_getf(jthis, Q_f__anchor__TopToBottomImageAnimation);
     if jxp return JNULL;

@@ -17,10 +17,13 @@
 //@fld Q_f__commonLabels
 jsv_JcMotionGestureEvent: [2] JV;
 X_JcMotionGestureEvent_f_PREVIOUS :: 0;
+jck_X_JcMotionGestureEvent_f_PREVIOUS :: true;
 X_JcMotionGestureEvent_f_HASHCODE :: 1;
+jck_X_JcMotionGestureEvent_f_HASHCODE :: true;
 jsd_JcMotionGestureEvent :: () {
     jsv_JcMotionGestureEvent[0] = JNULL;
     jsv_JcMotionGestureEvent[1] = JNULL;
+    s_JcMotionGestureEvent_m_jclinitBlockConst_0();
 }
 jci_JcMotionGestureEvent: bool;
 jcf_JcMotionGestureEvent: bool;
@@ -233,5 +236,10 @@ i_JcMotionGestureEvent_m_jm__getId_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__id);
     if jxp return JNULL;
     return jt1;
+}
+s_JcMotionGestureEvent_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcMotionGestureEvent[X_JcMotionGestureEvent_f_PREVIOUS] = jr_s(" Previous: ");
+    jsv_JcMotionGestureEvent[X_JcMotionGestureEvent_f_HASHCODE] = jr_s(" hashcode: ");
+    return JNULL;
 }
 

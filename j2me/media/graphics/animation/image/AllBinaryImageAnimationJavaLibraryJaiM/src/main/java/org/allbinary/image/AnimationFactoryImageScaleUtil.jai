@@ -7,6 +7,7 @@
 //@fld Q_f__imageScaleUtil
 jsv_JcAnimationFactoryImageScaleUtil: [1] JV;
 X_JcAnimationFactoryImageScaleUtil_f_instance :: 0;
+jck_X_JcAnimationFactoryImageScaleUtil_f_instance :: false;
 jsd_JcAnimationFactoryImageScaleUtil :: () {
     jsv_JcAnimationFactoryImageScaleUtil[0] = JNULL;
 }

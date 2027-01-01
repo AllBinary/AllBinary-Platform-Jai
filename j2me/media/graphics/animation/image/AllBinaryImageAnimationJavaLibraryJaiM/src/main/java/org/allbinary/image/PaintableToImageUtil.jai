@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPaintableToImageUtil_0
 jsv_JcPaintableToImageUtil: [1] JV;
 X_JcPaintableToImageUtil_f_instance :: 0;
+jck_X_JcPaintableToImageUtil_f_instance :: false;
 jsd_JcPaintableToImageUtil :: () {
     jsv_JcPaintableToImageUtil[0] = JNULL;
 }

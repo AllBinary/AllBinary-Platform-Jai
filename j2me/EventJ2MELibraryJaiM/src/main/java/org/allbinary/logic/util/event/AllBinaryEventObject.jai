@@ -7,6 +7,7 @@
 //@fld Q_f__source
 jsv_JcAllBinaryEventObject: [1] JV;
 X_JcAllBinaryEventObject_f_NULL__EVENT :: 0;
+jck_X_JcAllBinaryEventObject_f_NULL__EVENT :: false;
 jsd_JcAllBinaryEventObject :: () {
     jsv_JcAllBinaryEventObject[0] = JNULL;
 }

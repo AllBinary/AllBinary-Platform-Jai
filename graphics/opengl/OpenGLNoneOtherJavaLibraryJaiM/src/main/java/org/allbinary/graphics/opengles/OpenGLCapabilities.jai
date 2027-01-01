@@ -22,6 +22,7 @@
 //@fld Q_f__maxTextureSize
 jsv_JcOpenGLCapabilities: [1] JV;
 X_JcOpenGLCapabilities_f_instance :: 0;
+jck_X_JcOpenGLCapabilities_f_instance :: false;
 jsd_JcOpenGLCapabilities :: () {
     jsv_JcOpenGLCapabilities[0] = JNULL;
 }

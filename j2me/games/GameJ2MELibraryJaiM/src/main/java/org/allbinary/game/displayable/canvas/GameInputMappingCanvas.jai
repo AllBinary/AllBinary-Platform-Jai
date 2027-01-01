@@ -28,12 +28,16 @@
 //@fld Q_f__inputFactory
 jsv_JcGameInputMappingCanvas: [3] JV;
 X_JcGameInputMappingCanvas_f_NAME :: 0;
+jck_X_JcGameInputMappingCanvas_f_NAME :: true;
 X_JcGameInputMappingCanvas_f_DISPLAY :: 1;
+jck_X_JcGameInputMappingCanvas_f_DISPLAY :: false;
 X_JcGameInputMappingCanvas_f_DEFAULT :: 2;
+jck_X_JcGameInputMappingCanvas_f_DEFAULT :: false;
 jsd_JcGameInputMappingCanvas :: () {
     jsv_JcGameInputMappingCanvas[0] = JNULL;
     jsv_JcGameInputMappingCanvas[1] = JNULL;
     jsv_JcGameInputMappingCanvas[2] = JNULL;
+    s_JcGameInputMappingCanvas_m_jclinitBlockConst_0();
 }
 jci_JcGameInputMappingCanvas: bool;
 jcf_JcGameInputMappingCanvas: bool;
@@ -110,8 +114,10 @@ jcb_JcGameInputMappingCanvas :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Controls"), jt2, jt3, jI(2));
     if jxp return JNULL;
@@ -120,8 +126,10 @@ jcb_JcGameInputMappingCanvas :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Default"), jt2, jt3, jI(2));
     if jxp return JNULL;
@@ -266,8 +274,10 @@ i_JcGameInputMappingCanvas_m_jm__initCommands_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jsv_JcGameInputMappingCanvas[X_JcGameInputMappingCanvas_f_DEFAULT];
     jt2 = jr_send(jthis, Z_jm__addCommand_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGameInputMappingInstructionsCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcGameInputMappingInstructionsCanvas_f_DISPLAY {
+        jss_JcGameInputMappingInstructionsCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameInputMappingInstructionsCanvas[X_JcGameInputMappingInstructionsCanvas_f_DISPLAY];
     jt2 = jr_send(jthis, Z_jm__addCommand_1, JV.[jt1]);
     if jxp return JNULL;
@@ -781,6 +791,10 @@ i_JcGameInputMappingCanvas_m_jm__paint_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcGameCommandCanvas(), Z_jm__paint_1, JV.[v_l__graphics]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameInputMappingCanvas_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGameInputMappingCanvas[X_JcGameInputMappingCanvas_f_NAME] = jr_s("GameInputMappingCanvas");
     return JNULL;
 }
 

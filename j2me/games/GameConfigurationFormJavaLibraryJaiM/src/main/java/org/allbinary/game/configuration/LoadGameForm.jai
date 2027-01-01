@@ -161,8 +161,10 @@ i_JcLoadGameForm_m_jm__update_0 :: (jthis: JV) -> JV {
     jb1 = jr_gt(jt1, jI(0));
     if jxp return JNULL;
     if jb1 {
-        jss_JcChoice();
-        if jxp return JNULL;
+        #if !jck_X_JcChoice_f_EXCLUSIVE {
+            jss_JcChoice();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcChoice[X_JcChoice_f_EXCLUSIVE];
         jt2 = jr_send(jthis, Z_jm__add_3, JV.[v_l__list, jr_s("Select A Saved Game"), jt1]);
         if jxp return JNULL;
@@ -175,8 +177,10 @@ i_JcLoadGameForm_m_jm__update_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jt3 = jr_getf(jt2, Q_f__EMPTY__STRING);
         if jxp return JNULL;
-        jss_JcLcduiItem();
-        if jxp return JNULL;
+        #if !jck_X_JcLcduiItem_f_PLAIN {
+            jss_JcLcduiItem();
+            if jxp return JNULL;
+        }
         jt4 = jsv_JcLcduiItem[X_JcLcduiItem_f_PLAIN];
         jt5 = s_JcStringItem_m_jnew_3(jr_s("No Saved Games"), jt3, jt4);
         if jxp return JNULL;
@@ -231,8 +235,10 @@ i_JcLoadGameForm_m_jm__getChoiceGroup_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__getArrayInstance_0, JV.[]);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE__ARRAY {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE__ARRAY];
     jt4 = s_JcChoiceGroup_m_jnew_4(v_l__name, v_l__option, jt2, jt3);
     if jxp return JNULL;
@@ -267,8 +273,10 @@ i_JcLoadGameForm_m_jm__getChoiceGroup_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -
         if jxp return JNULL;
         jt1 = jr_send(v_l__anyType, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
-        jss_JcNullImage();
-        if jxp return JNULL;
+        #if !jck_X_JcNullImage_f_NULL__IMAGE {
+            jss_JcNullImage();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
         jt3 = jr_send(v_l__choiceGroup, Z_jm__append_2, JV.[jt1, jt2]);
         if jxp return JNULL;

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcLongData_0
 jsv_JcLongData: [1] JV;
 X_JcLongData_f_MAX__LONG__LENGTH :: 0;
+jck_X_JcLongData_f_MAX__LONG__LENGTH :: false;
 jsd_JcLongData :: () {
     jsv_JcLongData[0] = jI(0);
 }
@@ -38,8 +39,10 @@ jdisp_JcLongData :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcLongData :: () -> JV {
     jt1, jt2, jt3: JV;
-    jss_JcLong();
-    if jxp return JNULL;
+    #if !jck_X_JcLong_f_MAX__VALUE {
+        jss_JcLong();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLong[X_JcLong_f_MAX__VALUE];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;

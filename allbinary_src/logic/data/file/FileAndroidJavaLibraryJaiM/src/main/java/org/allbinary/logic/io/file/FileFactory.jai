@@ -9,6 +9,7 @@
 //@fld Q_f__context
 jsv_JcFileFactory: [1] JV;
 X_JcFileFactory_f_SINGLETON :: 0;
+jck_X_JcFileFactory_f_SINGLETON :: false;
 jsd_JcFileFactory :: () {
     jsv_JcFileFactory[0] = JNULL;
 }

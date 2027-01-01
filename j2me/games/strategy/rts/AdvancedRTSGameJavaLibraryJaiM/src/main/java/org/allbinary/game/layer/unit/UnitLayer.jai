@@ -90,12 +90,16 @@
 //@fld Q_f__CAPITAL__EVENT
 jsv_JcUnitLayer: [3] JV;
 X_JcUnitLayer_f_partialPositionList :: 0;
+jck_X_JcUnitLayer_f_partialPositionList :: false;
 X_JcUnitLayer_f_SENSOR__RANGE__MULTIPLIER :: 1;
+jck_X_JcUnitLayer_f_SENSOR__RANGE__MULTIPLIER :: true;
 X_JcUnitLayer_f_MOVE :: 2;
+jck_X_JcUnitLayer_f_MOVE :: true;
 jsd_JcUnitLayer :: () {
     jsv_JcUnitLayer[0] = JNULL;
     jsv_JcUnitLayer[1] = jI(0);
     jsv_JcUnitLayer[2] = JNULL;
+    s_JcUnitLayer_m_jclinitBlockConst_0();
 }
 jci_JcUnitLayer: bool;
 jcf_JcUnitLayer: bool;
@@ -437,8 +441,10 @@ i_JcUnitLayer_m_jinit__JcUnitLayer_25 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4:
     if jxp return JNULL;
     jr_setf(jthis, Q_f__movementAngle, jt2);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__steeringInsideGeographicMapCellPosition, jt1);
     if jxp return JNULL;
@@ -593,13 +599,17 @@ i_JcUnitLayer_m_jm__updateWaypointBehavior_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashtable, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcLayer_f_ID {
+        jss_JcLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLayer[X_JcLayer_f_ID];
     jt2 = jr_send(v_l__hashtable, Z_jm__put_2, JV.[jt1, jthis]);
     if jxp return JNULL;
-    jss_JcAllBinaryGameLayerManager();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryGameLayerManager_f_ID {
+        jss_JcAllBinaryGameLayerManager();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryGameLayerManager[X_JcAllBinaryGameLayerManager_f_ID];
     jt2 = jr_getf(jthis, Q_f__allBinaryGameLayerManagerP);
     if jxp return JNULL;
@@ -914,12 +924,16 @@ i_JcUnitLayer_m_jm__setClosestGeographicMapCellHistory_1 :: (jthis: JV, a1: JV) 
     jt1 = jr_neg(jI(1), #char "i");
     if jxp return JNULL;
     v_l__closestIndex = jt1;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     v_l__shortestDistance = jt1;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     v_l__currentDistance = jt1;
     jt1 = jr_send(v_l__pathsList, Z_jm__size_0, JV.[]);
@@ -1357,8 +1371,10 @@ i_JcUnitLayer_m_jm__initInputProcessors_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     jt3 = s_JcSpecialRightGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -1366,8 +1382,10 @@ i_JcUnitLayer_m_jm__initInputProcessors_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     jt3 = s_JcSpecialLeftGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -1375,8 +1393,10 @@ i_JcUnitLayer_m_jm__initInputProcessors_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM0 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM0];
     jt3 = s_JcSpecialFireGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -1384,13 +1404,17 @@ i_JcUnitLayer_m_jm__initInputProcessors_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__POUND {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_KEY__POUND];
     jt3 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM0 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM0];
     jt5 = jr_aget(jt3, jt4);
     if jxp return JNULL;
@@ -1398,8 +1422,10 @@ i_JcUnitLayer_m_jm__initInputProcessors_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
     jt3 = s_JcSpecialDownGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -1407,8 +1433,10 @@ i_JcUnitLayer_m_jm__initInputProcessors_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_UP];
     jt3 = s_JcSpecialUpGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -1449,8 +1477,10 @@ i_JcUnitLayer_m_jm__processInput_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt2 = jr_aget(jt1, v_l__key);
         if jxp return JNULL;
-        jss_JcGameKeyEvent();
-        if jxp return JNULL;
+        #if !jck_X_JcGameKeyEvent_f_NONE {
+            jss_JcGameKeyEvent();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
         jt4 = jr_send(jt2, Z_jm__processEvent_2, JV.[v_l__layerManager, jt3]);
         if jxp return JNULL;
@@ -1839,8 +1869,10 @@ i_JcUnitLayer_m_jm__turnTo_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
             }
             return jB(true);
         } else {
-            jss_JcSimpleGeographicMapCellPositionFactory();
-            if jxp return JNULL;
+            #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                jss_JcSimpleGeographicMapCellPositionFactory();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
             if !jr_jeq(v_l__nextUnvisitedPathGeographicMapCellPosition, jt1) {
                 jt1 = jr_getf(jthis, Q_f__steeringInsideGeographicMapCellPosition);
@@ -1881,8 +1913,10 @@ i_JcUnitLayer_m_jm__turnTo_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
                     if jxp return JNULL;
                     jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
                     if jxp return JNULL;
-                    jss_JcCanvas();
-                    if jxp return JNULL;
+                    #if !jck_X_JcCanvas_f_RIGHT {
+                        jss_JcCanvas();
+                        if jxp return JNULL;
+                    }
                     jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
                     jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
                     if jxp return JNULL;
@@ -1895,8 +1929,10 @@ i_JcUnitLayer_m_jm__turnTo_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
                     if jxp return JNULL;
                     jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
                     if jxp return JNULL;
-                    jss_JcCanvas();
-                    if jxp return JNULL;
+                    #if !jck_X_JcCanvas_f_LEFT {
+                        jss_JcCanvas();
+                        if jxp return JNULL;
+                    }
                     jt2 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
                     jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
                     if jxp return JNULL;
@@ -2093,8 +2129,10 @@ i_JcUnitLayer_m_jm__fireOrMove_0 :: (jthis: JV) -> JV {
         }
         jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
         if jxp return JNULL;
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_UP {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcCanvas[X_JcCanvas_f_UP];
         jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
         if jxp return JNULL;
@@ -2121,8 +2159,10 @@ i_JcUnitLayer_m_jm__fireOrMove_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
         if jxp return JNULL;
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_KEY__NUM0 {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM0];
         jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
         if jxp return JNULL;
@@ -2684,5 +2724,10 @@ s_JcUnitLayer_m_jm__getPartialpositionlist_0 :: () -> JV {
     if jxp return JNULL;
     jt1 = jsv_JcUnitLayer[X_JcUnitLayer_f_partialPositionList];
     return jt1;
+}
+s_JcUnitLayer_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUnitLayer[X_JcUnitLayer_f_SENSOR__RANGE__MULTIPLIER] = jI(6);
+    jsv_JcUnitLayer[X_JcUnitLayer_f_MOVE] = jr_s("Moving");
+    return JNULL;
 }
 

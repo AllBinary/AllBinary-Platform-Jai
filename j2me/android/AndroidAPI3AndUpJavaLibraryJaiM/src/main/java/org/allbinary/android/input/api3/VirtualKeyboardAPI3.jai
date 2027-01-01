@@ -14,7 +14,9 @@
 //@fld Q_f__hideVirtualKeyboardRunnable
 jsv_JcVirtualKeyboardAPI3: [2] JV;
 X_JcVirtualKeyboardAPI3_f_MAX__API :: 0;
+jck_X_JcVirtualKeyboardAPI3_f_MAX__API :: false;
 X_JcVirtualKeyboardAPI3_f_MIN__API :: 1;
+jck_X_JcVirtualKeyboardAPI3_f_MIN__API :: false;
 jsd_JcVirtualKeyboardAPI3 :: () {
     jsv_JcVirtualKeyboardAPI3[0] = jI(0);
     jsv_JcVirtualKeyboardAPI3[1] = jI(0);
@@ -66,8 +68,10 @@ jcb_JcVirtualKeyboardAPI3 :: () -> JV {
     jt1: JV;
     jt1 = s_JcVirtualKeyboard_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jsv_JcVirtualKeyboardAPI3[X_JcVirtualKeyboardAPI3_f_MAX__API] = jt1;
     jsv_JcVirtualKeyboardAPI3[X_JcVirtualKeyboardAPI3_f_MIN__API] = jI(3);

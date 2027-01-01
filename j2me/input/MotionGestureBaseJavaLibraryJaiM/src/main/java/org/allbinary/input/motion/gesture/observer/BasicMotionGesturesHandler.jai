@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcBasicMotionGesturesHandler: [1] JV;
 X_JcBasicMotionGesturesHandler_f_SINGLETON :: 0;
+jck_X_JcBasicMotionGesturesHandler_f_SINGLETON :: false;
 jsd_JcBasicMotionGesturesHandler :: () {
     jsv_JcBasicMotionGesturesHandler[0] = JNULL;
 }

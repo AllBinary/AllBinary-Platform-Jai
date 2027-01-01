@@ -5,6 +5,7 @@
 //@sel Z_jm__update_8
 jsv_JcScaleBaseProcessor: [1] JV;
 X_JcScaleBaseProcessor_f_instance :: 0;
+jck_X_JcScaleBaseProcessor_f_instance :: false;
 jsd_JcScaleBaseProcessor :: () {
     jsv_JcScaleBaseProcessor[0] = JNULL;
 }

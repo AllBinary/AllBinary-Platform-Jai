@@ -240,105 +240,139 @@ i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0 :: (jthis: JV) -> JV {
                 if jxp break jty1;
                 jt1 = jr_send(v_l__inputRobotInterface, Z_jm__getName_0, JV.[]);
                 if jxp break jty1;
-                jss_JcTempInputRobotNames();
-                if jxp break jty1;
+                #if !jck_X_JcTempInputRobotNames_f_DX__NAME {
+                    jss_JcTempInputRobotNames();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcTempInputRobotNames[X_JcTempInputRobotNames_f_DX__NAME];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp break jty1;
                 if jr_jeq(jt3, jI(0)) {
-                    jss_JcInputEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcInputEvent_f_BUTTON1__MASK {
+                        jss_JcInputEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcInputEvent[X_JcInputEvent_f_BUTTON1__MASK];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__mousePress_1, JV.[jt1]);
                     if jxp break jty1;
                     jt1 = s_JcThread_m_jm__sleep_1(jI(300));
                     if jxp break jty1;
-                    jss_JcInputEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcInputEvent_f_BUTTON1__MASK {
+                        jss_JcInputEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcInputEvent[X_JcInputEvent_f_BUTTON1__MASK];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__mouseRelease_1, JV.[jt1]);
                     if jxp break jty1;
-                    jss_JcInputEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcInputEvent_f_BUTTON2__MASK {
+                        jss_JcInputEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcInputEvent[X_JcInputEvent_f_BUTTON2__MASK];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__mousePress_1, JV.[jt1]);
                     if jxp break jty1;
                     jt1 = s_JcThread_m_jm__sleep_1(jI(300));
                     if jxp break jty1;
-                    jss_JcInputEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcInputEvent_f_BUTTON2__MASK {
+                        jss_JcInputEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcInputEvent[X_JcInputEvent_f_BUTTON2__MASK];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__mouseRelease_1, JV.[jt1]);
                     if jxp break jty1;
-                    jss_JcInputEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcInputEvent_f_BUTTON3__MASK {
+                        jss_JcInputEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcInputEvent[X_JcInputEvent_f_BUTTON3__MASK];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__mousePress_1, JV.[jt1]);
                     if jxp break jty1;
                     jt1 = s_JcThread_m_jm__sleep_1(jI(300));
                     if jxp break jty1;
-                    jss_JcInputEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcInputEvent_f_BUTTON3__MASK {
+                        jss_JcInputEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcInputEvent[X_JcInputEvent_f_BUTTON3__MASK];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__mouseRelease_1, JV.[jt1]);
                     if jxp break jty1;
-                    jss_JcKeyEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcKeyEvent_f_VK__1 {
+                        jss_JcKeyEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__1];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__keyPress_1, JV.[jt1]);
                     if jxp break jty1;
                     jt1 = s_JcThread_m_jm__sleep_1(jI(300));
                     if jxp break jty1;
-                    jss_JcKeyEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcKeyEvent_f_VK__1 {
+                        jss_JcKeyEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__1];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__keyRelease_1, JV.[jt1]);
                     if jxp break jty1;
-                    jss_JcKeyEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcKeyEvent_f_VK__2 {
+                        jss_JcKeyEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__2];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__keyPress_1, JV.[jt1]);
                     if jxp break jty1;
                     jt1 = s_JcThread_m_jm__sleep_1(jI(300));
                     if jxp break jty1;
-                    jss_JcKeyEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcKeyEvent_f_VK__2 {
+                        jss_JcKeyEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__2];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__keyRelease_1, JV.[jt1]);
                     if jxp break jty1;
-                    jss_JcKeyEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcKeyEvent_f_VK__3 {
+                        jss_JcKeyEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__3];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__keyPress_1, JV.[jt1]);
                     if jxp break jty1;
                     jt1 = s_JcThread_m_jm__sleep_1(jI(300));
                     if jxp break jty1;
-                    jss_JcKeyEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcKeyEvent_f_VK__3 {
+                        jss_JcKeyEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__3];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__keyRelease_1, JV.[jt1]);
                     if jxp break jty1;
-                    jss_JcKeyEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcKeyEvent_f_VK__4 {
+                        jss_JcKeyEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__4];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__keyPress_1, JV.[jt1]);
                     if jxp break jty1;
                     jt1 = s_JcThread_m_jm__sleep_1(jI(300));
                     if jxp break jty1;
-                    jss_JcKeyEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcKeyEvent_f_VK__4 {
+                        jss_JcKeyEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__4];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__keyRelease_1, JV.[jt1]);
                     if jxp break jty1;
-                    jss_JcKeyEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcKeyEvent_f_VK__F1 {
+                        jss_JcKeyEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__F1];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__keyPress_1, JV.[jt1]);
                     if jxp break jty1;
                     jt1 = s_JcThread_m_jm__sleep_1(jI(300));
                     if jxp break jty1;
-                    jss_JcKeyEvent();
-                    if jxp break jty1;
+                    #if !jck_X_JcKeyEvent_f_VK__F1 {
+                        jss_JcKeyEvent();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_VK__F1];
                     jt2 = jr_send(v_l__inputRobotInterface, Z_jm__keyRelease_1, JV.[jt1]);
                     if jxp break jty1;

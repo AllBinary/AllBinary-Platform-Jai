@@ -155,8 +155,10 @@ i_JcStaticPagesRequestHelper_m_jm__email_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -201,29 +203,37 @@ i_JcStaticPagesRequestHelper_m_jm__email_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_getf(jthis, Q_f__abeClientInformation);
         if jxp break jty1;
-        jss_JcUserEmailEventNameData();
-        if jxp break jty1;
+        #if !jck_X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES {
+            jss_JcUserEmailEventNameData();
+            if jxp break jty1;
+        }
         jt3 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES];
         jt4 = jr_send(jt1, Z_jm__getInstance_2, JV.[jt2, jt3]);
         if jxp break jty1;
         v_l__adminUserEmailEventHandler = jt4;
         jt1 = s_JcStoreAdminUserEmailEventHandlerSingletons_m_jm__getInstance_0();
         if jxp break jty1;
-        jss_JcUserEmailEventNameData();
-        if jxp break jty1;
+        #if !jck_X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES {
+            jss_JcUserEmailEventNameData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES];
         jt3 = jr_getf(jthis, Q_f__abeClientInformation);
         if jxp break jty1;
         jt4 = jr_send(jt1, Z_jm__getInstance_3, JV.[jt2, jt3, v_l__storeFrontInterface]);
         if jxp break jty1;
         v_l__storeAdminUserEmailEventHandler = jt4;
-        jss_JcUserEmailEventNameData();
-        if jxp break jty1;
+        #if !jck_X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES {
+            jss_JcUserEmailEventNameData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES];
         jt2 = jr_send(v_l__storeAdminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, JV.[jt1, v_l__storeAdminEmailInfo]);
         if jxp break jty1;
-        jss_JcUserEmailEventNameData();
-        if jxp break jty1;
+        #if !jck_X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES {
+            jss_JcUserEmailEventNameData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES];
         jt2 = jr_send(v_l__adminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, JV.[jt1, v_l__adminEmailInfo]);
         if jxp break jty1;
@@ -235,8 +245,10 @@ i_JcStaticPagesRequestHelper_m_jm__email_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -295,8 +307,10 @@ i_JcStaticPagesRequestHelper_m_jm__generateStaticPages_0 :: (jthis: JV) -> JV {
         v_l__success = jt3;
         jt1 = jr_send(jthis, Z_jm__email_0, JV.[]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -320,8 +334,10 @@ i_JcStaticPagesRequestHelper_m_jm__generateStaticPages_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to generate staticpages table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -418,8 +434,10 @@ i_JcStaticPagesRequestHelper_m_jm__makePublic_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__copy_2, JV.[v_l__fromAbPath, v_l__toAbPath]);
         if jxp break jty1;
         v_l__success = jr_s("Made Public");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -443,8 +461,10 @@ i_JcStaticPagesRequestHelper_m_jm__makePublic_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to makePublic");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

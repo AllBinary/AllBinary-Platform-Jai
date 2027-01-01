@@ -6,6 +6,7 @@
 //@sel Z_jm__decrypt_1
 jsv_JcBaseSecretComposite: [1] JV;
 X_JcBaseSecretComposite_f_NULL__SECRET__COMPOSITE :: 0;
+jck_X_JcBaseSecretComposite_f_NULL__SECRET__COMPOSITE :: false;
 jsd_JcBaseSecretComposite :: () {
     jsv_JcBaseSecretComposite[0] = JNULL;
 }

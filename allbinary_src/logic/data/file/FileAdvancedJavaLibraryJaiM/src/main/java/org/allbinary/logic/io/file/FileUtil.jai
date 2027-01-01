@@ -34,6 +34,7 @@
 //@fld Q_f__WRITE__METHOD
 jsv_JcFileUtil: [1] JV;
 X_JcFileUtil_f_instance :: 0;
+jck_X_JcFileUtil_f_instance :: false;
 jsd_JcFileUtil :: () {
     jsv_JcFileUtil[0] = JNULL;
 }
@@ -387,8 +388,10 @@ i_JcFileUtil_m_jm__fixPath_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> J
     jt1 = jr_send(v_l__fixedPath, Z_jm__toFileSystemString_0, JV.[]);
     if jxp return JNULL;
     v_l__string = jt1;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
     if jxp return JNULL;
@@ -456,8 +459,10 @@ i_JcFileUtil_m_jm__copyToCloud_6 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, 
         if !(jr_tb(jt1)) {
             return JNULL;
         } else {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
             if jxp break jty1;
@@ -511,8 +516,10 @@ i_JcFileUtil_m_jm__copyToCloud_6 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
             if jxp return JNULL;
@@ -576,8 +583,10 @@ i_JcFileUtil_m_jm__copyToCloud____2_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4:
         if !(jr_tb(jt1)) {
             return JNULL;
         } else {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
             if jxp break jty1;
@@ -632,8 +641,10 @@ i_JcFileUtil_m_jm__copyToCloud____2_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4:
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
             if jxp return JNULL;
@@ -684,8 +695,10 @@ i_JcFileUtil_m_jm__copyPrepare_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) 
         if jxp return JNULL;
         v_l__stringBuffer = jt1;
         if jr_tb(v_l__overwriteAll) {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
             if jxp return JNULL;
@@ -725,8 +738,10 @@ i_JcFileUtil_m_jm__copyPrepare_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) 
             jb1 = jr_lt(jt1, jt2);
             if jxp return JNULL;
             if (jb1 && jr_tb(v_l__overwriteNewer)) {
-                jss_JcLogConfigTypes();
-                if jxp return JNULL;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
                 if jxp return JNULL;
@@ -771,8 +786,10 @@ i_JcFileUtil_m_jm__copyPrepare_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) 
                 jt1 = jr_send(v_l__toFile, Z_jm__createNewFile_0, JV.[]);
                 if jxp return JNULL;
             } else {
-                jss_JcLogConfigTypes();
-                if jxp return JNULL;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
                 if jxp return JNULL;
@@ -842,8 +859,10 @@ i_JcFileUtil_m_jm__copyFile_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> 
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
         if jxp break jty1;
@@ -907,8 +926,10 @@ i_JcFileUtil_m_jm__copyFile_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
             if jxp return JNULL;
@@ -1087,8 +1108,10 @@ i_JcFileUtil_m_jm__copyDirectoryPortion_6 :: (jthis: JV, a1: JV, a2: JV, a3: JV,
     if jxp return JNULL;
     jt1 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[v_l__end]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
     if jxp return JNULL;
@@ -1202,8 +1225,10 @@ i_JcFileUtil_m_jm__copyDirectory_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jb1: bool;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
         if jxp break jty1;
@@ -1288,8 +1313,10 @@ i_JcFileUtil_m_jm__copyDirectory_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         jt1 = jr_alen(v_l__fileArray);
         if jxp break jty1;
         v_l__size = jt1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
         if jxp break jty1;
@@ -1373,8 +1400,10 @@ i_JcFileUtil_m_jm__copyDirectory_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
             if jxp return JNULL;
@@ -1433,8 +1462,10 @@ i_JcFileUtil_m_jm__copy____2_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     if jxp return JNULL;
     v_l__COPY = jr_s("copy");
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
         if jxp break jty1;
@@ -1498,8 +1529,10 @@ i_JcFileUtil_m_jm__copy____2_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 v_l__file = jt2;
                 jt1 = jr_send(jthis, Z_jm__copyFile_2, JV.[v_l__fromLocationFile, v_l__file]);
                 if jxp break jty1;
-                jss_JcLogConfigTypes();
-                if jxp break jty1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
                 if jxp break jty1;
@@ -1541,8 +1574,10 @@ i_JcFileUtil_m_jm__copy____2_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             } else {
                 jt1 = jr_send(jthis, Z_jm__copyFile_2, JV.[v_l__fromLocationFile, v_l__toLocationFile]);
                 if jxp break jty1;
-                jss_JcLogConfigTypes();
-                if jxp break jty1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
                 if jxp break jty1;
@@ -1598,12 +1633,16 @@ i_JcFileUtil_m_jm__copy____2_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 if jxp break jty1;
                 jt5 = jr_send(jt1, Z_jm__charAt_1, JV.[jt4]);
                 if jxp break jty1;
-                jss_JcFile();
-                if jxp break jty1;
+                #if !jck_X_JcFile_f_separatorChar {
+                    jss_JcFile();
+                    if jxp break jty1;
+                }
                 jt6 = jsv_JcFile[X_JcFile_f_separatorChar];
                 if jr_jeq(jt5, jt6) {
-                    jss_JcLogConfigTypes();
-                    if jxp break jty1;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
                     if jxp break jty1;
@@ -1661,8 +1700,10 @@ i_JcFileUtil_m_jm__copy____2_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
                         if jxp break jty1;
                     }
-                    jss_JcLogConfigTypes();
-                    if jxp break jty1;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
                     if jxp break jty1;
@@ -1679,8 +1720,10 @@ i_JcFileUtil_m_jm__copy____2_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                         if jxp break jty1;
                     }
                 } else {
-                    jss_JcLogConfigTypes();
-                    if jxp break jty1;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
                     if jxp break jty1;
@@ -1698,8 +1741,10 @@ i_JcFileUtil_m_jm__copy____2_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     }
                     jt1 = jr_send(jthis, Z_jm__copyDirectory_2, JV.[v_l__fromLocationFile, v_l__toLocationFile]);
                     if jxp break jty1;
-                    jss_JcLogConfigTypes();
-                    if jxp break jty1;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
                     if jxp break jty1;
@@ -1727,8 +1772,10 @@ i_JcFileUtil_m_jm__copy____2_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = jr_getf(jthis, Q_f__logConfigTypeFactory);
             if jxp return JNULL;

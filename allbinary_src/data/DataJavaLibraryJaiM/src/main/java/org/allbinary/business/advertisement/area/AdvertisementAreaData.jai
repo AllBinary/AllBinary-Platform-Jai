@@ -7,6 +7,7 @@
 //@fld Q_f__CONSTRAINTS
 jsv_JcAdvertisementAreaData: [1] JV;
 X_JcAdvertisementAreaData_f_instance :: 0;
+jck_X_JcAdvertisementAreaData_f_instance :: false;
 jsd_JcAdvertisementAreaData :: () {
     jsv_JcAdvertisementAreaData[0] = JNULL;
 }

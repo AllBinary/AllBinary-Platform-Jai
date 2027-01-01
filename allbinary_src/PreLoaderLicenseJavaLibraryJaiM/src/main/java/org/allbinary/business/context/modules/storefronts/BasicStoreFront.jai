@@ -253,8 +253,10 @@ i_JcBasicStoreFront_m_jinit__JcBasicStoreFront_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__name, jt2);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_send(v_l__storeHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;

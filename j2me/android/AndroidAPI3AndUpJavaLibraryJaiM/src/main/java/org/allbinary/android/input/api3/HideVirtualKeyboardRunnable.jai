@@ -98,8 +98,10 @@ i_JcHideVirtualKeyboardRunnable_m_jm__run_0 :: (jthis: JV) -> JV {
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__activity);
         if jxp break jty1;
-        jss_JcContext();
-        if jxp break jty1;
+        #if !jck_X_JcContext_f_INPUT__METHOD__SERVICE {
+            jss_JcContext();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcContext[X_JcContext_f_INPUT__METHOD__SERVICE];
         jt3 = jr_send(jt1, Z_jm__getSystemService_1, JV.[jt2]);
         if jxp break jty1;

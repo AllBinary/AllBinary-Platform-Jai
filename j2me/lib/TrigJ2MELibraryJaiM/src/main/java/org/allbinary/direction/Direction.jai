@@ -13,6 +13,7 @@
 //@fld Q_f__frameFactor
 jsv_JcDirection: [1] JV;
 X_JcDirection_f_directionArray :: 0;
+jck_X_JcDirection_f_directionArray :: false;
 jsd_JcDirection :: () {
     jsv_JcDirection[0] = JNULL;
 }

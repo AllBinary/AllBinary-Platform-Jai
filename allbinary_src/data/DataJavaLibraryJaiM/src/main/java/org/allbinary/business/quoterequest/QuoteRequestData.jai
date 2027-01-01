@@ -10,6 +10,7 @@
 //@fld Q_f__COMMENTS
 jsv_JcQuoteRequestData: [1] JV;
 X_JcQuoteRequestData_f_instance :: 0;
+jck_X_JcQuoteRequestData_f_instance :: false;
 jsd_JcQuoteRequestData :: () {
     jsv_JcQuoteRequestData[0] = JNULL;
 }

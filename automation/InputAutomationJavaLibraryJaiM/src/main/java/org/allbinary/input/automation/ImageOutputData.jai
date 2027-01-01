@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcImageOutputData_0
 jsv_JcImageOutputData: [1] JV;
 X_JcImageOutputData_f_SAVE__PATH :: 0;
+jck_X_JcImageOutputData_f_SAVE__PATH :: false;
 jsd_JcImageOutputData :: () {
     jsv_JcImageOutputData[0] = JNULL;
 }

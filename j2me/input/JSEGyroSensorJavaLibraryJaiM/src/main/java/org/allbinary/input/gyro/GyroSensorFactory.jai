@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGyroSensorFactory_0
 jsv_JcGyroSensorFactory: [1] JV;
 X_JcGyroSensorFactory_f_allBinaryGyroSensor :: 0;
+jck_X_JcGyroSensorFactory_f_allBinaryGyroSensor :: false;
 jsd_JcGyroSensorFactory :: () {
     jsv_JcGyroSensorFactory[0] = JNULL;
 }

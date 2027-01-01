@@ -191,8 +191,10 @@ i_JcPathAnimation_m_jm__paintXY_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
                 jt1 = jr_send(v_l__geographicMapInterface, Z_jm__getAllBinaryTiledLayer_0, JV.[]);
                 if jxp break jty1;
                 v_l__tiledLayer = jt1;
-                jss_JcSimpleGeographicMapCellPositionFactory();
-                if jxp break jty1;
+                #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                    jss_JcSimpleGeographicMapCellPositionFactory();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
                 v_l__geographicMapCellPosition = jt1;
                 v_l__nextPoint = JNULL;

@@ -4,11 +4,17 @@
 //@sel Z_jinit__JcNameSpaceRequestParamData_0
 jsv_JcNameSpaceRequestParamData: [6] JV;
 X_JcNameSpaceRequestParamData_f_NAME :: 0;
+jck_X_JcNameSpaceRequestParamData_f_NAME :: true;
 X_JcNameSpaceRequestParamData_f_VALUE :: 1;
+jck_X_JcNameSpaceRequestParamData_f_VALUE :: true;
 X_JcNameSpaceRequestParamData_f_PROPERTIES :: 2;
+jck_X_JcNameSpaceRequestParamData_f_PROPERTIES :: true;
 X_JcNameSpaceRequestParamData_f_SEP :: 3;
+jck_X_JcNameSpaceRequestParamData_f_SEP :: true;
 X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR :: 4;
+jck_X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR :: true;
 X_JcNameSpaceRequestParamData_f_DOCUMENT :: 5;
+jck_X_JcNameSpaceRequestParamData_f_DOCUMENT :: true;
 jsd_JcNameSpaceRequestParamData :: () {
     jsv_JcNameSpaceRequestParamData[0] = JNULL;
     jsv_JcNameSpaceRequestParamData[1] = JNULL;
@@ -16,6 +22,7 @@ jsd_JcNameSpaceRequestParamData :: () {
     jsv_JcNameSpaceRequestParamData[3] = JNULL;
     jsv_JcNameSpaceRequestParamData[4] = JNULL;
     jsv_JcNameSpaceRequestParamData[5] = JNULL;
+    s_JcNameSpaceRequestParamData_m_jclinitBlockConst_0();
 }
 jci_JcNameSpaceRequestParamData: bool;
 jcf_JcNameSpaceRequestParamData: bool;
@@ -86,6 +93,15 @@ i_JcNameSpaceRequestParamData_m_jinit__JcNameSpaceRequestParamData_0 :: (jthis: 
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcNameSpaceRequestParamData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_NAME] = jr_s("NAMESPACE_REQUESTDATA_NAME");
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_VALUE] = jr_s("INPUT_VALUE");
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_PROPERTIES] = jr_s("_PROPERTIES_");
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_SEP] = jr_s("_DOT_");
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR] = jr_s("_PROPDOT_");
+    jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_DOCUMENT] = jr_s("NAMESPACE_REQUESTDATA_DOCUMENT");
     return JNULL;
 }
 

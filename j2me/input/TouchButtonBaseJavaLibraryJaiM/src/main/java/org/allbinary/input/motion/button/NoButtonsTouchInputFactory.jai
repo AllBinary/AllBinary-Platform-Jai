@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNoButtonsTouchInputFactory_0
 jsv_JcNoButtonsTouchInputFactory: [1] JV;
 X_JcNoButtonsTouchInputFactory_f_instance :: 0;
+jck_X_JcNoButtonsTouchInputFactory_f_instance :: false;
 jsd_JcNoButtonsTouchInputFactory :: () {
     jsv_JcNoButtonsTouchInputFactory[0] = JNULL;
 }

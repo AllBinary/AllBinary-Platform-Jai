@@ -128,8 +128,10 @@ i_JcDownloadItemsEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -157,8 +159,10 @@ i_JcDownloadItemsEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -189,13 +193,17 @@ i_JcDownloadItemsEntity_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcDownloadItemData();
-        if jxp break jty1;
+        #if !jck_X_JcDownloadItemData_f_ID {
+            jss_JcDownloadItemData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID];
         jt2 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__deleteWhere_2, JV.[jt1, v_l__value]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -225,8 +233,10 @@ i_JcDownloadItemsEntity_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -256,11 +266,15 @@ i_JcDownloadItemsEntity_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcDownloadItemsEntity_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__updatedValues: JV = a1;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID];
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID];
     jt3 = jr_send(v_l__updatedValues, Z_jm__get_1, JV.[jt2]);
     if jxp return JNULL;
@@ -314,8 +328,10 @@ i_JcDownloadItemsEntity_m_jm__getForItem_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -362,8 +378,10 @@ i_JcDownloadItemsEntity_m_jm__getForItem_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
     if jxp return JNULL;
     jt3 = jr_send(v_l__keysAndValues, Z_jm__put_2, JV.[jt2, v_l__id]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID];
     jt2 = jr_send(v_l__keysAndValues, Z_jm__put_2, JV.[jt1, v_l__downloadItemId]);
     if jxp return JNULL;
@@ -389,8 +407,10 @@ i_JcDownloadItemsEntity_m_jm__getForItem_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -437,8 +457,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt8 = jr_send(jt5, Z_jm__append_1, JV.[jt7]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt9 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID];
     jt10 = jr_send(jt8, Z_jm__append_1, JV.[jt9]);
     if jxp return JNULL;
@@ -472,8 +494,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt25 = jr_send(jt22, Z_jm__append_1, JV.[jt24]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_SPECIAL__NAME {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt26 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_SPECIAL__NAME];
     jt27 = jr_send(jt25, Z_jm__append_1, JV.[jt26]);
     if jxp return JNULL;
@@ -483,8 +507,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt30 = jr_send(jt27, Z_jm__append_1, JV.[jt29]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_VERSION {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt31 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VERSION];
     jt32 = jr_send(jt30, Z_jm__append_1, JV.[jt31]);
     if jxp return JNULL;
@@ -494,8 +520,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt35 = jr_send(jt32, Z_jm__append_1, JV.[jt34]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_CHANGES {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt36 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_CHANGES];
     jt37 = jr_send(jt35, Z_jm__append_1, JV.[jt36]);
     if jxp return JNULL;
@@ -505,8 +533,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt40 = jr_send(jt37, Z_jm__append_1, JV.[jt39]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_SYSTEM {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt41 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_SYSTEM];
     jt42 = jr_send(jt40, Z_jm__append_1, JV.[jt41]);
     if jxp return JNULL;
@@ -516,8 +546,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt45 = jr_send(jt42, Z_jm__append_1, JV.[jt44]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_PLATFORM {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt46 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_PLATFORM];
     jt47 = jr_send(jt45, Z_jm__append_1, JV.[jt46]);
     if jxp return JNULL;
@@ -527,8 +559,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt50 = jr_send(jt47, Z_jm__append_1, JV.[jt49]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_LICENSE__FILE {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt51 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_LICENSE__FILE];
     jt52 = jr_send(jt50, Z_jm__append_1, JV.[jt51]);
     if jxp return JNULL;
@@ -538,8 +572,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt55 = jr_send(jt52, Z_jm__append_1, JV.[jt54]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_FILE {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_FILE];
     jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -549,8 +585,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(jt2, Z_jm__append_1, JV.[jt4]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_SIZE {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_SIZE];
     jt7 = jr_send(jt5, Z_jm__append_1, JV.[jt6]);
     if jxp return JNULL;
@@ -560,8 +598,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt10 = jr_send(jt7, Z_jm__append_1, JV.[jt9]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_VALID__TIME {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt11 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME];
     jt12 = jr_send(jt10, Z_jm__append_1, JV.[jt11]);
     if jxp return JNULL;
@@ -571,8 +611,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt15 = jr_send(jt12, Z_jm__append_1, JV.[jt14]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_RETRIES {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt16 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_RETRIES];
     jt17 = jr_send(jt15, Z_jm__append_1, JV.[jt16]);
     if jxp return JNULL;
@@ -612,8 +654,10 @@ i_JcDownloadItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt35 = jr_send(jt32, Z_jm__append_1, JV.[jt34]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt36 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID];
     jt37 = jr_send(jt35, Z_jm__append_1, JV.[jt36]);
     if jxp return JNULL;

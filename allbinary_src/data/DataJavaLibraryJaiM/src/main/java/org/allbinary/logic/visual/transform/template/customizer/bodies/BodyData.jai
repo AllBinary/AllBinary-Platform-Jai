@@ -7,6 +7,7 @@
 //@fld Q_f__MIN
 jsv_JcBodyData: [1] JV;
 X_JcBodyData_f_instance :: 0;
+jck_X_JcBodyData_f_instance :: false;
 jsd_JcBodyData :: () {
     jsv_JcBodyData[0] = JNULL;
 }

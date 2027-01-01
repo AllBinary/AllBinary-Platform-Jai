@@ -14,6 +14,7 @@
 //@fld Q_f__NO__COPY
 jsv_JcImageCopyUtil: [1] JV;
 X_JcImageCopyUtil_f_instance :: 0;
+jck_X_JcImageCopyUtil_f_instance :: false;
 jsd_JcImageCopyUtil :: () {
     jsv_JcImageCopyUtil[0] = JNULL;
 }
@@ -116,8 +117,10 @@ i_JcImageCopyUtil_m_jinit__JcImageCopyUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__imageCreationUtil, jt1);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;

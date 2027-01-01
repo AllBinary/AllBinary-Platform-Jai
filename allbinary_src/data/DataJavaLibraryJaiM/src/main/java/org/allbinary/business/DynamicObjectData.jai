@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcDynamicObjectData_0
 jsv_JcDynamicObjectData: [1] JV;
 X_JcDynamicObjectData_f_NAME :: 0;
+jck_X_JcDynamicObjectData_f_NAME :: true;
 jsd_JcDynamicObjectData :: () {
     jsv_JcDynamicObjectData[0] = JNULL;
+    s_JcDynamicObjectData_m_jclinitBlockConst_0();
 }
 jci_JcDynamicObjectData: bool;
 jcf_JcDynamicObjectData: bool;
@@ -71,6 +73,10 @@ i_JcDynamicObjectData_m_jinit__JcDynamicObjectData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcDynamicObjectData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME] = jr_s("DYNAMICCOMPONENT_NAME");
     return JNULL;
 }
 

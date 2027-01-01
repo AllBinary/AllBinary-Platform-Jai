@@ -9,6 +9,7 @@
 //@fld Q_f__list
 jsv_JcWebCommandProcessor: [1] JV;
 X_JcWebCommandProcessor_f_instance :: 0;
+jck_X_JcWebCommandProcessor_f_instance :: false;
 jsd_JcWebCommandProcessor :: () {
     jsv_JcWebCommandProcessor[0] = JNULL;
 }
@@ -145,8 +146,10 @@ i_JcWebCommandProcessor_m_jm__process_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -
         if jxp break jty1;
         jt5 = jr_send(v_l__intent, Z_jm__putExtra_2, JV.[jt2, jt4]);
         if jxp break jty1;
-        jss_JcIntent();
-        if jxp break jty1;
+        #if !jck_X_JcIntent_f_FLAG__ACTIVITY__NEW__TASK {
+            jss_JcIntent();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcIntent[X_JcIntent_f_FLAG__ACTIVITY__NEW__TASK];
         jt2 = jr_send(v_l__intent, Z_jm__setFlags_1, JV.[jt1]);
         if jxp break jty1;

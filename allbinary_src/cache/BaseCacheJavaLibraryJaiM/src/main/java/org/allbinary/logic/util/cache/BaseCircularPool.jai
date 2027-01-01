@@ -87,8 +87,10 @@ i_JcBaseCircularPool_m_jinit__JcBaseCircularPool_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__lockObject, jt1);
     if jxp return JNULL;
-    jss_JcCircularIndexUtil();
-    if jxp return JNULL;
+    #if !jck_X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL {
+        jss_JcCircularIndexUtil();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCircularIndexUtil[X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL];
     jr_setf(jthis, Q_f__circularIndexUtil, jt1);
     if jxp return JNULL;

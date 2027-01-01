@@ -105,8 +105,10 @@ i_JcViewPosition_m_jinit__JcViewPosition_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     jt1: JV;
     jt1 = i_JcViewPositionBase_m_jinit__JcViewPositionBase_3(jthis, v_l__x, v_l__y, v_l__z);
     if jxp return JNULL;
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
     jr_setf(jthis, Q_f__allbinaryLayer, jt1);
     if jxp return JNULL;

@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcGraphicsAnalysisUtil_0
 jsv_JcGraphicsAnalysisUtil: [1] JV;
 X_JcGraphicsAnalysisUtil_f_MAX :: 0;
+jck_X_JcGraphicsAnalysisUtil_f_MAX :: true;
 jsd_JcGraphicsAnalysisUtil :: () {
     jsv_JcGraphicsAnalysisUtil[0] = jI(0);
+    s_JcGraphicsAnalysisUtil_m_jclinitBlockConst_0();
 }
 jci_JcGraphicsAnalysisUtil: bool;
 jcf_JcGraphicsAnalysisUtil: bool;
@@ -148,5 +150,9 @@ s_JcGraphicsAnalysisUtil_m_jm__getNominator_4 :: (a1: JV, a2: JV, a3: JV, a4: JV
         v_l__index = jt1;
     }
     return jD(0.0);
+}
+s_JcGraphicsAnalysisUtil_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGraphicsAnalysisUtil[X_JcGraphicsAnalysisUtil_f_MAX] = jI(122);
+    return JNULL;
 }
 

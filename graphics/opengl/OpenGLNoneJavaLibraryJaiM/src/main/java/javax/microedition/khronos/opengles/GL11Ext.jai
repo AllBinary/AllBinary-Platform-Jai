@@ -26,21 +26,37 @@
 //@sel Z_jm__glWeightPointerOES____2_4
 jsv_JcGL11Ext: [16] JV;
 X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__BUFFER__BINDING__OES :: 0;
+jck_X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__BUFFER__BINDING__OES :: true;
 X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__OES :: 1;
+jck_X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__OES :: true;
 X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__POINTER__OES :: 2;
+jck_X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__POINTER__OES :: true;
 X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__SIZE__OES :: 3;
+jck_X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__SIZE__OES :: true;
 X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__STRIDE__OES :: 4;
+jck_X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__STRIDE__OES :: true;
 X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__TYPE__OES :: 5;
+jck_X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__TYPE__OES :: true;
 X_JcGL11Ext_f_GL__MATRIX__PALETTE__OES :: 6;
+jck_X_JcGL11Ext_f_GL__MATRIX__PALETTE__OES :: true;
 X_JcGL11Ext_f_GL__MAX__PALETTE__MATRICES__OES :: 7;
+jck_X_JcGL11Ext_f_GL__MAX__PALETTE__MATRICES__OES :: true;
 X_JcGL11Ext_f_GL__MAX__VERTEX__UNITS__OES :: 8;
+jck_X_JcGL11Ext_f_GL__MAX__VERTEX__UNITS__OES :: true;
 X_JcGL11Ext_f_GL__TEXTURE__CROP__RECT__OES :: 9;
+jck_X_JcGL11Ext_f_GL__TEXTURE__CROP__RECT__OES :: true;
 X_JcGL11Ext_f_GL__WEIGHT__ARRAY__BUFFER__BINDING__OES :: 10;
+jck_X_JcGL11Ext_f_GL__WEIGHT__ARRAY__BUFFER__BINDING__OES :: true;
 X_JcGL11Ext_f_GL__WEIGHT__ARRAY__OES :: 11;
+jck_X_JcGL11Ext_f_GL__WEIGHT__ARRAY__OES :: true;
 X_JcGL11Ext_f_GL__WEIGHT__ARRAY__POINTER__OES :: 12;
+jck_X_JcGL11Ext_f_GL__WEIGHT__ARRAY__POINTER__OES :: true;
 X_JcGL11Ext_f_GL__WEIGHT__ARRAY__SIZE__OES :: 13;
+jck_X_JcGL11Ext_f_GL__WEIGHT__ARRAY__SIZE__OES :: true;
 X_JcGL11Ext_f_GL__WEIGHT__ARRAY__STRIDE__OES :: 14;
+jck_X_JcGL11Ext_f_GL__WEIGHT__ARRAY__STRIDE__OES :: true;
 X_JcGL11Ext_f_GL__WEIGHT__ARRAY__TYPE__OES :: 15;
+jck_X_JcGL11Ext_f_GL__WEIGHT__ARRAY__TYPE__OES :: true;
 jsd_JcGL11Ext :: () {
     jsv_JcGL11Ext[0] = jI(0);
     jsv_JcGL11Ext[1] = jI(0);
@@ -58,6 +74,7 @@ jsd_JcGL11Ext :: () {
     jsv_JcGL11Ext[13] = jI(0);
     jsv_JcGL11Ext[14] = jI(0);
     jsv_JcGL11Ext[15] = jI(0);
+    s_JcGL11Ext_m_jclinitBlockConst_0();
 }
 jci_JcGL11Ext: bool;
 jcf_JcGL11Ext: bool;
@@ -365,5 +382,24 @@ i_JcGL11Ext_m_jm__glWeightPointerOES____2_4 :: (jthis: JV, a1: JV, a2: JV, a3: J
     jt1 = jr_abstract_method("JcGL11Ext.glWeightPointerOES");
     if jxp return JNULL;
     return jt1;
+}
+s_JcGL11Ext_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__BUFFER__BINDING__OES] = jI(35742);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__OES] = jI(34884);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__POINTER__OES] = jI(34889);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__SIZE__OES] = jI(34886);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__STRIDE__OES] = jI(34888);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__INDEX__ARRAY__TYPE__OES] = jI(34887);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MATRIX__PALETTE__OES] = jI(34880);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MAX__PALETTE__MATRICES__OES] = jI(34882);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__MAX__VERTEX__UNITS__OES] = jI(34468);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__TEXTURE__CROP__RECT__OES] = jI(35741);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__BUFFER__BINDING__OES] = jI(34974);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__OES] = jI(34477);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__POINTER__OES] = jI(34476);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__SIZE__OES] = jI(34475);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__STRIDE__OES] = jI(34474);
+    jsv_JcGL11Ext[X_JcGL11Ext_f_GL__WEIGHT__ARRAY__TYPE__OES] = jI(34473);
+    return JNULL;
 }
 

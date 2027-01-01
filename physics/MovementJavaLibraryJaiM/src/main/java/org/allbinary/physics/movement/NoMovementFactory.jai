@@ -6,6 +6,7 @@
 //@fld Q_f__movement
 jsv_JcNoMovementFactory: [1] JV;
 X_JcNoMovementFactory_f_instance :: 0;
+jck_X_JcNoMovementFactory_f_instance :: false;
 jsd_JcNoMovementFactory :: () {
     jsv_JcNoMovementFactory[0] = JNULL;
 }

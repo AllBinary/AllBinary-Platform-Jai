@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstance_3
 jsv_JcTransformInfoHttpStoreFactory: [1] JV;
 X_JcTransformInfoHttpStoreFactory_f_instance :: 0;
+jck_X_JcTransformInfoHttpStoreFactory_f_instance :: false;
 jsd_JcTransformInfoHttpStoreFactory :: () {
     jsv_JcTransformInfoHttpStoreFactory[0] = JNULL;
 }

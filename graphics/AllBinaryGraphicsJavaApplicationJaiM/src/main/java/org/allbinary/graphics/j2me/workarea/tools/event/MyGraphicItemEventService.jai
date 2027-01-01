@@ -4,12 +4,19 @@
 //@sel Z_jinit__JcMyGraphicItemEventService_0
 jsv_JcMyGraphicItemEventService: [7] JV;
 X_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT :: false;
 X_JcMyGraphicItemEventService_f_listenerList :: 1;
+jck_X_JcMyGraphicItemEventService_f_listenerList :: false;
 X_JcMyGraphicItemEventService_f_DELETE :: 2;
+jck_X_JcMyGraphicItemEventService_f_DELETE :: false;
 X_JcMyGraphicItemEventService_f_DESELECT :: 3;
+jck_X_JcMyGraphicItemEventService_f_DESELECT :: false;
 X_JcMyGraphicItemEventService_f_SELECT :: 4;
+jck_X_JcMyGraphicItemEventService_f_SELECT :: false;
 X_JcMyGraphicItemEventService_f_DUPLICATE :: 5;
+jck_X_JcMyGraphicItemEventService_f_DUPLICATE :: false;
 X_JcMyGraphicItemEventService_f_ROTATE :: 6;
+jck_X_JcMyGraphicItemEventService_f_ROTATE :: false;
 jsd_JcMyGraphicItemEventService :: () {
     jsv_JcMyGraphicItemEventService[0] = JNULL;
     jsv_JcMyGraphicItemEventService[1] = JNULL;

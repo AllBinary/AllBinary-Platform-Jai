@@ -105,8 +105,10 @@ i_JcGeologicalResource_m_jm__add_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__max: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     v_l__max = jt1;
     jt1 = jr_send(jthis, Z_jm__getTotal_0, JV.[]);

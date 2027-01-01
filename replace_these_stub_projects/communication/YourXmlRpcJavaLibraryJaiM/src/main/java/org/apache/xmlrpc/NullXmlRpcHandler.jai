@@ -5,6 +5,7 @@
 //@sel Z_jm__execute_2
 jsv_JcNullXmlRpcHandler: [1] JV;
 X_JcNullXmlRpcHandler_f_NULL__XML__RPC__HANDLER :: 0;
+jck_X_JcNullXmlRpcHandler_f_NULL__XML__RPC__HANDLER :: false;
 jsd_JcNullXmlRpcHandler :: () {
     jsv_JcNullXmlRpcHandler[0] = JNULL;
 }

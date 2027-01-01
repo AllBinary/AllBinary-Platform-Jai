@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcBasicGroupItemsRequestHelperFactory: [2] JV;
 X_JcBasicGroupItemsRequestHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcBasicGroupItemsRequestHelperFactory_f_CLASSNAME :: true;
 X_JcBasicGroupItemsRequestHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcBasicGroupItemsRequestHelperFactory_f_FACTORYNAME :: true;
 jsd_JcBasicGroupItemsRequestHelperFactory :: () {
     jsv_JcBasicGroupItemsRequestHelperFactory[0] = JNULL;
     jsv_JcBasicGroupItemsRequestHelperFactory[1] = JNULL;
+    s_JcBasicGroupItemsRequestHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcBasicGroupItemsRequestHelperFactory: bool;
 jcf_JcBasicGroupItemsRequestHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcBasicGroupItemsRequestHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: J
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcBasicGroupItemsRequestHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcBasicGroupItemsRequestHelperFactory[X_JcBasicGroupItemsRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasicGroupItemsRequestHelper");
+    jsv_JcBasicGroupItemsRequestHelperFactory[X_JcBasicGroupItemsRequestHelperFactory_f_FACTORYNAME] = jr_s("BasicGroupItemsRequestHelperFactory");
+    return JNULL;
 }
 

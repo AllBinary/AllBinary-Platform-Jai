@@ -7,6 +7,7 @@
 //@fld Q_f__NAME__AlwaysRepaintBehavior
 jsv_JcAlwaysRepaintBehavior: [1] JV;
 X_JcAlwaysRepaintBehavior_f_instanceC :: 0;
+jck_X_JcAlwaysRepaintBehavior_f_instanceC :: false;
 jsd_JcAlwaysRepaintBehavior :: () {
     jsv_JcAlwaysRepaintBehavior[0] = JNULL;
 }

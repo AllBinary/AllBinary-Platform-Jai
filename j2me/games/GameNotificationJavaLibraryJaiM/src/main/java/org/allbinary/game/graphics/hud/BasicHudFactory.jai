@@ -14,6 +14,7 @@
 //@fld Q_f__ABSOLUTE
 jsv_JcBasicHudFactory: [1] JV;
 X_JcBasicHudFactory_f_instance :: 0;
+jck_X_JcBasicHudFactory_f_instance :: false;
 jsd_JcBasicHudFactory :: () {
     jsv_JcBasicHudFactory[0] = JNULL;
 }

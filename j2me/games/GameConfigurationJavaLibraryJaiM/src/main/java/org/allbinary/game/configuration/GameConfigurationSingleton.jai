@@ -10,6 +10,7 @@
 //@fld Q_f__hashtable
 jsv_JcGameConfigurationSingleton: [1] JV;
 X_JcGameConfigurationSingleton_f_SINGLETON :: 0;
+jck_X_JcGameConfigurationSingleton_f_SINGLETON :: false;
 jsd_JcGameConfigurationSingleton :: () {
     jsv_JcGameConfigurationSingleton[0] = JNULL;
 }

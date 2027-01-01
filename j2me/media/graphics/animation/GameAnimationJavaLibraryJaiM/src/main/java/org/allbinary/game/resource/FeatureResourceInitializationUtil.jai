@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcFeatureResourceInitializationUtil: [1] JV;
 X_JcFeatureResourceInitializationUtil_f_instance :: 0;
+jck_X_JcFeatureResourceInitializationUtil_f_instance :: false;
 jsd_JcFeatureResourceInitializationUtil :: () {
     jsv_JcFeatureResourceInitializationUtil[0] = JNULL;
 }

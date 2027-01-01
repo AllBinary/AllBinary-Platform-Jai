@@ -6,6 +6,7 @@
 //@fld Q_f__ZERO__STRING
 jsv_JcTableDataFactory: [1] JV;
 X_JcTableDataFactory_f_instance :: 0;
+jck_X_JcTableDataFactory_f_instance :: false;
 jsd_JcTableDataFactory :: () {
     jsv_JcTableDataFactory[0] = JNULL;
 }
@@ -78,8 +79,10 @@ i_JcTableDataFactory_m_jinit__JcTableDataFactory_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_str(jt1);
     if jxp return JNULL;

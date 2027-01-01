@@ -130,8 +130,10 @@ i_JcBasicUriResolver_m_jm__resolve_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         jt2 = s_JcAbFilePath_m_jnew_1(jt1);
         if jxp break jty1;
         v_l__abPath = jt2;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;

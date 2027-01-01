@@ -151,8 +151,10 @@ i_JcShippingAddressTag_m_jm__set_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to set Shipping Address");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -220,8 +222,10 @@ i_JcShippingAddressTag_m_jm__setToBillingAddress_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed Setting Shipping address to Billing Address");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -258,8 +262,10 @@ i_JcShippingAddressTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if !jr_jeq(jt1, JNULL) {
                 jt1 = jr_send(jthis, Z_jm__getCommand_0, JV.[]);
                 if jxp break jty1;
-                jss_JcShippingAddressData();
-                if jxp break jty1;
+                #if !jck_X_JcShippingAddressData_f_SELECT {
+                    jss_JcShippingAddressData();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcShippingAddressData[X_JcShippingAddressData_f_SELECT];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp break jty1;
@@ -272,8 +278,10 @@ i_JcShippingAddressTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                 } else {
                     jt1 = jr_send(jthis, Z_jm__getCommand_0, JV.[]);
                     if jxp break jty1;
-                    jss_JcShippingAddressData();
-                    if jxp break jty1;
+                    #if !jck_X_JcShippingAddressData_f_SETTOBILLINGADDRESS {
+                        jss_JcShippingAddressData();
+                        if jxp break jty1;
+                    }
                     jt2 = jsv_JcShippingAddressData[X_JcShippingAddressData_f_SETTOBILLINGADDRESS];
                     jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                     if jxp break jty1;
@@ -288,8 +296,10 @@ i_JcShippingAddressTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                 }
             }
         }
-        jss_JcTableTag();
-        if jxp break jty1;
+        #if !jck_X_JcTableTag_f_SKIP__BODY {
+            jss_JcTableTag();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcTableTag[X_JcTableTag_f_SKIP__BODY];
         return jt1;
         break jty1;
@@ -304,8 +314,10 @@ i_JcShippingAddressTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTableTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTableTag_f_SKIP__BODY {
+                jss_JcTableTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTableTag[X_JcTableTag_f_SKIP__BODY];
             return jt1;
         } else if jr_catch_match(jex1, string.["JcException"]) {
@@ -316,8 +328,10 @@ i_JcShippingAddressTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTableTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTableTag_f_SKIP__BODY {
+                jss_JcTableTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTableTag[X_JcTableTag_f_SKIP__BODY];
             return jt1;
         }

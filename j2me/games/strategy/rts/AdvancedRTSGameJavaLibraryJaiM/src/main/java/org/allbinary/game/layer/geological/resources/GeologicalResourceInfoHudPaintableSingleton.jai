@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGeologicalResourceInfoHudPaintableSingleton_0
 jsv_JcGeologicalResourceInfoHudPaintableSingleton: [1] JV;
 X_JcGeologicalResourceInfoHudPaintableSingleton_f_instance :: 0;
+jck_X_JcGeologicalResourceInfoHudPaintableSingleton_f_instance :: false;
 jsd_JcGeologicalResourceInfoHudPaintableSingleton :: () {
     jsv_JcGeologicalResourceInfoHudPaintableSingleton[0] = JNULL;
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAllBinaryMediaManagerShutdown_0
 jsv_JcAllBinaryMediaManagerShutdown: [1] JV;
 X_JcAllBinaryMediaManagerShutdown_f_instance :: 0;
+jck_X_JcAllBinaryMediaManagerShutdown_f_instance :: false;
 jsd_JcAllBinaryMediaManagerShutdown :: () {
     jsv_JcAllBinaryMediaManagerShutdown[0] = JNULL;
 }

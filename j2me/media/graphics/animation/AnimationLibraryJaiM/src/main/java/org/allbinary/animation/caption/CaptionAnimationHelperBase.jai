@@ -8,6 +8,7 @@
 //@sel Z_jm__paintXY_3
 jsv_JcCaptionAnimationHelperBase: [1] JV;
 X_JcCaptionAnimationHelperBase_f_INSTANCE :: 0;
+jck_X_JcCaptionAnimationHelperBase_f_INSTANCE :: false;
 jsd_JcCaptionAnimationHelperBase :: () {
     jsv_JcCaptionAnimationHelperBase[0] = JNULL;
 }

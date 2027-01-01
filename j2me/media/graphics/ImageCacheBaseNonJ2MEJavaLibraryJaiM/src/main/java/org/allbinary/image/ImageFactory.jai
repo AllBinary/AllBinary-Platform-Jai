@@ -8,6 +8,7 @@
 //@sel Z_jm__createImageFromInputStream_1
 jsv_JcImageFactory: [1] JV;
 X_JcImageFactory_f_instance :: 0;
+jck_X_JcImageFactory_f_instance :: false;
 jsd_JcImageFactory :: () {
     jsv_JcImageFactory[0] = JNULL;
 }

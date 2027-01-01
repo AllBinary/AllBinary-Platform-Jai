@@ -5,6 +5,7 @@
 //@sel Z_jm__compare_2
 jsv_JcNullRecordComparator: [1] JV;
 X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR :: 0;
+jck_X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR :: false;
 jsd_JcNullRecordComparator :: () {
     jsv_JcNullRecordComparator[0] = JNULL;
 }

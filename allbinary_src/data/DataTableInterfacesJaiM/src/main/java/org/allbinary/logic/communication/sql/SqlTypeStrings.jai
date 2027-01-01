@@ -35,6 +35,7 @@
 //@fld Q_f__BLOB__NOT__NULL
 jsv_JcSqlTypeStrings: [1] JV;
 X_JcSqlTypeStrings_f_instance :: 0;
+jck_X_JcSqlTypeStrings_f_instance :: false;
 jsd_JcSqlTypeStrings :: () {
     jsv_JcSqlTypeStrings[0] = JNULL;
 }

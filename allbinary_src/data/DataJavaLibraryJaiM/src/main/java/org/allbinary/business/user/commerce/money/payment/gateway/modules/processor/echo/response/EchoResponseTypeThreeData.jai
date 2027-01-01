@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcEchoResponseTypeThreeData_0
 jsv_JcEchoResponseTypeThreeData: [1] JV;
 X_JcEchoResponseTypeThreeData_f_NAME :: 0;
+jck_X_JcEchoResponseTypeThreeData_f_NAME :: false;
 jsd_JcEchoResponseTypeThreeData :: () {
     jsv_JcEchoResponseTypeThreeData[0] = JNULL;
 }

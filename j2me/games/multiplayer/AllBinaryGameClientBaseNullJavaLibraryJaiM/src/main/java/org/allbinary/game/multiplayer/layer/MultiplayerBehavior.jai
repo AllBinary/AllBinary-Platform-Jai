@@ -7,6 +7,7 @@
 //@sel Z_jm__getApproximateElapsed_0
 jsv_JcMultiplayerBehavior: [1] JV;
 X_JcMultiplayerBehavior_f_NULL__MULTIPLAYER__BEHAVIOR :: 0;
+jck_X_JcMultiplayerBehavior_f_NULL__MULTIPLAYER__BEHAVIOR :: false;
 jsd_JcMultiplayerBehavior :: () {
     jsv_JcMultiplayerBehavior[0] = JNULL;
 }

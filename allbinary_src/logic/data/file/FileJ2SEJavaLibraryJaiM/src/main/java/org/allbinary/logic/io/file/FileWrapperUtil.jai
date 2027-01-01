@@ -145,8 +145,10 @@ s_JcFileWrapperUtil_m_jm__wrapFile_1 :: (a1: JV) -> JV {
             v_l__e = jex1;
             jt1 = s_JcPreLogUtil_m_jm__putSE_4(jr_s("Exception Wrapping File"), jr_s("FileWrapperUtil"), jr_s("wrapFile"), v_l__e);
             if jxp return JNULL;
-            jss_JcAbFile();
-            if jxp return JNULL;
+            #if !jck_X_JcAbFile_f_NULL__FILE {
+                jss_JcAbFile();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcAbFile[X_JcAbFile_f_NULL__FILE];
             return jt1;
         }

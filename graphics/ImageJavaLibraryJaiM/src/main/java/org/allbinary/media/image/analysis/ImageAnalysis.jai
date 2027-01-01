@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcImageAnalysis: [1] JV;
 X_JcImageAnalysis_f_instance :: 0;
+jck_X_JcImageAnalysis_f_instance :: false;
 jsd_JcImageAnalysis :: () {
     jsv_JcImageAnalysis[0] = JNULL;
 }

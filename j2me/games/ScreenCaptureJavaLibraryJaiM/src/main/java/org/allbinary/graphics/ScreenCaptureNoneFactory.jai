@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcScreenCaptureNoneFactory_0
 jsv_JcScreenCaptureNoneFactory: [1] JV;
 X_JcScreenCaptureNoneFactory_f_instance :: 0;
+jck_X_JcScreenCaptureNoneFactory_f_instance :: false;
 jsd_JcScreenCaptureNoneFactory :: () {
     jsv_JcScreenCaptureNoneFactory[0] = JNULL;
 }

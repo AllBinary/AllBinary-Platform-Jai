@@ -133,8 +133,10 @@ i_JcBasicTransformer_m_jm__setEncryptedTemplateFileAsInputStream_1 :: (jthis: JV
             jt3 = jr_send(jt1, Z_jm__get_3, JV.[v_l__inputStream, v_l__outputStream, jt2]);
             if jxp break jty2;
             v_l__outputStream = jt3;
-            jss_JcKeySpecFactory();
-            if jxp break jty2;
+            #if !jck_X_JcKeySpecFactory_f_DESEDE {
+                jss_JcKeySpecFactory();
+                if jxp break jty2;
+            }
             jt1 = jsv_JcKeySpecFactory[X_JcKeySpecFactory_f_DESEDE];
             jt2 = s_JcAbKeys_m_jm__getInstance_0();
             if jxp break jty2;
@@ -152,8 +154,10 @@ i_JcBasicTransformer_m_jm__setEncryptedTemplateFileAsInputStream_1 :: (jthis: JV
             jt2 = jr_send(v_l__abCrypt, Z_jm__decrypt_1, JV.[jt1]);
             if jxp break jty2;
             v_l__decrypted = jt2;
-            jss_JcLogConfigTypes();
-            if jxp break jty2;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty2;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty2;
@@ -195,8 +199,10 @@ i_JcBasicTransformer_m_jm__setEncryptedTemplateFileAsInputStream_1 :: (jthis: JV
                 jxp = false;
                 jxv = JNULL;
                 v_l__e = jex2;
-                jss_JcLogConfigTypes();
-                if jxp break jf1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jf1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jf1;
@@ -288,8 +294,10 @@ i_JcBasicTransformer_m_jm__setEncryptedTemplateAsInputStream_0 :: (jthis: JV) ->
             jt3 = jr_send(jt1, Z_jm__get_3, JV.[v_l__inputStream, v_l__outputStream, jt2]);
             if jxp break jty2;
             v_l__outputStream = jt3;
-            jss_JcKeySpecFactory();
-            if jxp break jty2;
+            #if !jck_X_JcKeySpecFactory_f_DESEDE {
+                jss_JcKeySpecFactory();
+                if jxp break jty2;
+            }
             jt1 = jsv_JcKeySpecFactory[X_JcKeySpecFactory_f_DESEDE];
             jt2 = s_JcAbKeys_m_jm__getInstance_0();
             if jxp break jty2;
@@ -309,8 +317,10 @@ i_JcBasicTransformer_m_jm__setEncryptedTemplateAsInputStream_0 :: (jthis: JV) ->
             jt2 = jr_send(v_l__abCrypt, Z_jm__decrypt_1, JV.[jt1]);
             if jxp break jty2;
             v_l__decrypted = jt2;
-            jss_JcLogConfigTypes();
-            if jxp break jty2;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty2;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty2;
@@ -352,8 +362,10 @@ i_JcBasicTransformer_m_jm__setEncryptedTemplateAsInputStream_0 :: (jthis: JV) ->
                 jxp = false;
                 jxv = JNULL;
                 v_l__e = jex2;
-                jss_JcLogConfigTypes();
-                if jxp break jf1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jf1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jf1;
@@ -424,8 +436,10 @@ i_JcBasicTransformer_m_jm__setTemplateAsInputStream_0 :: (jthis: JV) -> JV {
     jfs1 = 0;
     while jf1 := true {
         while jty2 := true {
-            jss_JcLogConfigTypes();
-            if jxp break jty2;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty2;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty2;
@@ -468,8 +482,10 @@ i_JcBasicTransformer_m_jm__setTemplateAsInputStream_0 :: (jthis: JV) -> JV {
                 jt3 = jr_send(v_l__pathUtil, Z_jm__getWithoutExtensionWithAbPath_1, JV.[jt2]);
                 if jxp break jty2;
                 v_l__filePath = jt3;
-                jss_JcLogConfigTypes();
-                if jxp break jty2;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty2;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jty2;
@@ -512,8 +528,10 @@ i_JcBasicTransformer_m_jm__setTemplateAsInputStream_0 :: (jthis: JV) -> JV {
                     jt2 = s_JcAbFile_m_jm__createAbFile_1(jt1);
                     if jxp break jty2;
                     v_l__encFile = jt2;
-                    jss_JcLogConfigTypes();
-                    if jxp break jty2;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty2;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                     if jxp break jty2;
@@ -531,8 +549,10 @@ i_JcBasicTransformer_m_jm__setTemplateAsInputStream_0 :: (jthis: JV) -> JV {
                         jt4 = jr_send(jt1, Z_jm__putF_3, JV.[jt3, jthis, jr_s("setTemplateAsInputStream()")]);
                         if jxp break jty2;
                     }
-                    jss_JcLogConfigTypes();
-                    if jxp break jty2;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty2;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                     if jxp break jty2;
@@ -579,8 +599,10 @@ i_JcBasicTransformer_m_jm__setTemplateAsInputStream_0 :: (jthis: JV) -> JV {
                         jt3 = s_JcAbFile_m_jm__createAbFileFromAbPath_1(jt2);
                         if jxp break jty2;
                         v_l__file = jt3;
-                        jss_JcLogConfigTypes();
-                        if jxp break jty2;
+                        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                            jss_JcLogConfigTypes();
+                            if jxp break jty2;
+                        }
                         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                         if jxp break jty2;
@@ -598,8 +620,10 @@ i_JcBasicTransformer_m_jm__setTemplateAsInputStream_0 :: (jthis: JV) -> JV {
                             jt4 = jr_send(jt1, Z_jm__putF_3, JV.[jt3, jthis, jr_s("setTemplateAsInputStream()")]);
                             if jxp break jty2;
                         }
-                        jss_JcLogConfigTypes();
-                        if jxp break jty2;
+                        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                            jss_JcLogConfigTypes();
+                            if jxp break jty2;
+                        }
                         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                         if jxp break jty2;
@@ -637,8 +661,10 @@ i_JcBasicTransformer_m_jm__setTemplateAsInputStream_0 :: (jthis: JV) -> JV {
                             jt3 = jr_send(jt1, Z_jm__get_3, JV.[v_l__inputStream, v_l__outputStream, jt2]);
                             if jxp break jty2;
                             v_l__outputStream = jt3;
-                            jss_JcLogConfigTypes();
-                            if jxp break jty2;
+                            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                                jss_JcLogConfigTypes();
+                                if jxp break jty2;
+                            }
                             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                             if jxp break jty2;
@@ -738,8 +764,10 @@ i_JcBasicTransformer_m_jm__setTemplateAsInputStream_0 :: (jthis: JV) -> JV {
                 jxp = false;
                 jxv = JNULL;
                 v_l__e = jex2;
-                jss_JcLogConfigTypes();
-                if jxp break jf1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jf1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jf1;

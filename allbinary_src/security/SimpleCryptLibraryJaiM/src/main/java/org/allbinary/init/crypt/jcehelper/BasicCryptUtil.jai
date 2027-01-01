@@ -8,6 +8,7 @@
 //@fld Q_f__XML__START
 jsv_JcBasicCryptUtil: [1] JV;
 X_JcBasicCryptUtil_f_instance :: 0;
+jck_X_JcBasicCryptUtil_f_instance :: false;
 jsd_JcBasicCryptUtil :: () {
     jsv_JcBasicCryptUtil[0] = JNULL;
 }

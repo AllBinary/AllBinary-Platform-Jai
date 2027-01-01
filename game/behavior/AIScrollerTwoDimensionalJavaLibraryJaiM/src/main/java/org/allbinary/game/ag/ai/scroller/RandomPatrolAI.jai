@@ -117,8 +117,10 @@ i_JcRandomPatrolAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__changedDirection);
     if jxp return JNULL;
     if jr_tb(jt1) {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_KEY__NUM1 {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
         jt2 = jr_supsend(jthis, jdesc_JcBasePatrolAI(), Z_jm__processKeyAI_1, JV.[jt1]);
         if jxp return JNULL;

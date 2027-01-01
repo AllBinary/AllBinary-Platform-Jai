@@ -8,6 +8,7 @@
 //@fld Q_f__imageUtil
 jsv_JcImageUnifierUtil: [1] JV;
 X_JcImageUnifierUtil_f_instance :: 0;
+jck_X_JcImageUnifierUtil_f_instance :: false;
 jsd_JcImageUnifierUtil :: () {
     jsv_JcImageUnifierUtil[0] = JNULL;
 }

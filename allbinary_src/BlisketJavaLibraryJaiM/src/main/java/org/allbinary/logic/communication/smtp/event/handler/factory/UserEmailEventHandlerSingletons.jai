@@ -8,6 +8,7 @@
 //@fld Q_f__userEmailEventHandlerHashMap
 jsv_JcUserEmailEventHandlerSingletons: [1] JV;
 X_JcUserEmailEventHandlerSingletons_f_instance :: 0;
+jck_X_JcUserEmailEventHandlerSingletons_f_instance :: false;
 jsd_JcUserEmailEventHandlerSingletons :: () {
     jsv_JcUserEmailEventHandlerSingletons[0] = JNULL;
 }
@@ -104,8 +105,10 @@ i_JcUserEmailEventHandlerSingletons_m_jinit__JcUserEmailEventHandlerSingletons_0
     if jxp return JNULL;
     jr_setf(jthis, Q_f__userEmailEventHandlerHashMap, jt2);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -137,8 +140,10 @@ i_JcUserEmailEventHandlerSingletons_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a
     v_l__newUserEmailEventHandler: JV;
     v_l__vector: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -166,8 +171,10 @@ i_JcUserEmailEventHandlerSingletons_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a
     if jxp return JNULL;
     v_l__userEmailEventHandler = jt2;
     if jr_jeq(v_l__userEmailEventHandler, JNULL) {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -203,8 +210,10 @@ i_JcUserEmailEventHandlerSingletons_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a
         if jxp return JNULL;
         return v_l__newUserEmailEventHandler;
     } else {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;

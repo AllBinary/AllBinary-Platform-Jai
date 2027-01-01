@@ -4,10 +4,13 @@
 //@sel Z_jinit__JcXmlOptionItemData_0
 jsv_JcXmlOptionItemData: [2] JV;
 X_JcXmlOptionItemData_f_XML__FILE__STATUS :: 0;
+jck_X_JcXmlOptionItemData_f_XML__FILE__STATUS :: true;
 X_JcXmlOptionItemData_f_OPTION__XML__FILE :: 1;
+jck_X_JcXmlOptionItemData_f_OPTION__XML__FILE :: true;
 jsd_JcXmlOptionItemData :: () {
     jsv_JcXmlOptionItemData[0] = JNULL;
     jsv_JcXmlOptionItemData[1] = JNULL;
+    s_JcXmlOptionItemData_m_jclinitBlockConst_0();
 }
 jci_JcXmlOptionItemData: bool;
 jcf_JcXmlOptionItemData: bool;
@@ -74,6 +77,11 @@ i_JcXmlOptionItemData_m_jinit__JcXmlOptionItemData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcXmlOptionItemData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcXmlOptionItemData[X_JcXmlOptionItemData_f_XML__FILE__STATUS] = jr_s("XMLOPTIONITEM_XML_FILE_STATUS");
+    jsv_JcXmlOptionItemData[X_JcXmlOptionItemData_f_OPTION__XML__FILE] = jr_s("XMLOPTIONITEM_OPTION_XML_FILE");
     return JNULL;
 }
 

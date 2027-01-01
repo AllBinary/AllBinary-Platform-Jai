@@ -106,8 +106,10 @@ i_JcHighScoresCanvasLevelChangeInputProcessor_m_jinit__JcHighScoresCanvasLevelCh
     if jxp return JNULL;
     jr_setf(jthis, Q_f__myFontProcessor, jt1);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;
@@ -178,8 +180,10 @@ i_JcHighScoresCanvasLevelChangeInputProcessor_m_jm__update_0 :: (jthis: JV) -> J
         jt1 = s_JcGameKeyEventUtil_m_jm__getKey_1(v_l__anyType);
         if jxp return JNULL;
         v_l__key = jt1;
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_RIGHT {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
         if jr_jeq(v_l__key, jt1) {
             jt1 = jr_send(jthis, Z_jm__getHighScoresCanvas_0, JV.[]);
@@ -189,8 +193,10 @@ i_JcHighScoresCanvasLevelChangeInputProcessor_m_jm__update_0 :: (jthis: JV) -> J
             jt3 = jr_send(jt2, Z_jm__nextGameLevel_0, JV.[]);
             if jxp return JNULL;
         } else {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_LEFT {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
             if jr_jeq(v_l__key, jt1) {
                 jt1 = jr_send(jthis, Z_jm__getHighScoresCanvas_0, JV.[]);

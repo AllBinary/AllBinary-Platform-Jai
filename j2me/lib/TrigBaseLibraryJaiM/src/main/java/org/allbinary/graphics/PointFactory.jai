@@ -8,6 +8,7 @@
 //@fld Q_f__ZERO__ZERO
 jsv_JcPointFactory: [1] JV;
 X_JcPointFactory_f_instance :: 0;
+jck_X_JcPointFactory_f_instance :: false;
 jsd_JcPointFactory :: () {
     jsv_JcPointFactory[0] = JNULL;
 }

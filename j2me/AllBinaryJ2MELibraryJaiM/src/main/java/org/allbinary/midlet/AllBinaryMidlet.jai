@@ -25,6 +25,7 @@
 //@fld Q_f__midletDestroyed
 jsv_JcAllBinaryMidlet: [1] JV;
 X_JcAllBinaryMidlet_f_NULL__ALLBINARY__MIDLET :: 0;
+jck_X_JcAllBinaryMidlet_f_NULL__ALLBINARY__MIDLET :: false;
 jsd_JcAllBinaryMidlet :: () {
     jsv_JcAllBinaryMidlet[0] = JNULL;
 }
@@ -193,8 +194,10 @@ i_JcAllBinaryMidlet_m_jm__setDisplay_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
     v_l__title = jt2;
-    jss_JcNullCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCanvas_f_NULL__CANVAS {
+        jss_JcNullCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullCanvas[X_JcNullCanvas_f_NULL__CANVAS];
     if !jr_jeq(v_l__newDisplay, jt1) {
         jt1 = jr_send(v_l__newDisplay, Z_jm__getTitle_0, JV.[]);

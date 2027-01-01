@@ -9,6 +9,7 @@
 //@fld Q_f__SMALL__PREVIEW
 jsv_JcTransformInfosData: [1] JV;
 X_JcTransformInfosData_f_instance :: 0;
+jck_X_JcTransformInfosData_f_instance :: false;
 jsd_JcTransformInfosData :: () {
     jsv_JcTransformInfosData[0] = JNULL;
 }

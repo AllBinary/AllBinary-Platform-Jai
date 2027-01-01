@@ -15,6 +15,7 @@
 //@fld Q_f__pathFindingNodeCostInfoFactoryInterface
 jsv_JcPathFindingInfo: [1] JV;
 X_JcPathFindingInfo_f_NULL__PATH__FINDING__INFO :: 0;
+jck_X_JcPathFindingInfo_f_NULL__PATH__FINDING__INFO :: false;
 jsd_JcPathFindingInfo :: () {
     jsv_JcPathFindingInfo[0] = JNULL;
 }
@@ -65,8 +66,10 @@ jdisp_JcPathFindingInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcPathFindingInfo :: () -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcPathFindingNodeCostInfoFactoryBase();
-    if jxp return JNULL;
+    #if !jck_X_JcPathFindingNodeCostInfoFactoryBase_f_NULL__PATH__FINDING__NODE__COST__INFO__FACTORY__BASE {
+        jss_JcPathFindingNodeCostInfoFactoryBase();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPathFindingNodeCostInfoFactoryBase[X_JcPathFindingNodeCostInfoFactoryBase_f_NULL__PATH__FINDING__NODE__COST__INFO__FACTORY__BASE];
     jt2 = s_JcBasicArrayListUtil_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -118,8 +121,10 @@ i_JcPathFindingInfo_m_jinit__JcPathFindingInfo_3 :: (jthis: JV, a1: JV, a2: JV, 
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcGeographicPathFinderBase();
-    if jxp return JNULL;
+    #if !jck_X_JcGeographicPathFinderBase_f_NULL__GEOGRAPHIC__PATH__FINDER__BASE {
+        jss_JcGeographicPathFinderBase();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGeographicPathFinderBase[X_JcGeographicPathFinderBase_f_NULL__GEOGRAPHIC__PATH__FINDER__BASE];
     jr_setf(jthis, Q_f__pathFinder, jt1);
     if jxp return JNULL;

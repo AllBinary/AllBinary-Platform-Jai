@@ -125,8 +125,10 @@ i_JcPaymentProcessTag_m_jm__process_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -150,8 +152,10 @@ i_JcPaymentProcessTag_m_jm__process_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -188,8 +192,10 @@ i_JcPaymentProcessTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
     while jty1 := true {
         jt1 = jr_send(jthis, Z_jm__getCommand_0, JV.[]);
         if jxp break jty1;
-        jss_JcGLOBALS2();
-        if jxp break jty1;
+        #if !jck_X_JcGLOBALS2_f_AUTHORIZEORDEREVALBODYONERROR {
+            jss_JcGLOBALS2();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEORDEREVALBODYONERROR];
         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
         if jxp break jty1;
@@ -197,8 +203,10 @@ i_JcPaymentProcessTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         if !jb1 {
             jt4 = jr_send(jthis, Z_jm__getCommand_0, JV.[]);
             if jxp break jty1;
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_AUTHORIZEORDERANDEVALBODY {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt5 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEORDERANDEVALBODY];
             jt6 = jr_send(jt4, Z_jm__compareTo_1, JV.[jt5]);
             if jxp break jty1;
@@ -208,8 +216,10 @@ i_JcPaymentProcessTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         if !jb2 {
             jt7 = jr_send(jthis, Z_jm__getCommand_0, JV.[]);
             if jxp break jty1;
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_AUTHORIZEFORMEVALBODYONERROR {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt8 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEFORMEVALBODYONERROR];
             jt9 = jr_send(jt7, Z_jm__compareTo_1, JV.[jt8]);
             if jxp break jty1;
@@ -232,8 +242,10 @@ i_JcPaymentProcessTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt1 = jr_send(jthis, Z_jm__getCommand_0, JV.[]);
             if jxp break jty1;
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_AUTHORIZEORDEREVALBODYONERROR {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEORDEREVALBODYONERROR];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp break jty1;
@@ -264,8 +276,10 @@ i_JcPaymentProcessTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcStoreValidationTransformTag();
-            if jxp return JNULL;
+            #if !jck_X_JcStoreValidationTransformTag_f_SKIP__BODY {
+                jss_JcStoreValidationTransformTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcStoreValidationTransformTag[X_JcStoreValidationTransformTag_f_SKIP__BODY];
             return jt1;
         }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcRightOrientationInputToGameKeyEventAction_0
 jsv_JcRightOrientationInputToGameKeyEventAction: [1] JV;
 X_JcRightOrientationInputToGameKeyEventAction_f_instance :: 0;
+jck_X_JcRightOrientationInputToGameKeyEventAction_f_instance :: false;
 jsd_JcRightOrientationInputToGameKeyEventAction :: () {
     jsv_JcRightOrientationInputToGameKeyEventAction[0] = JNULL;
 }

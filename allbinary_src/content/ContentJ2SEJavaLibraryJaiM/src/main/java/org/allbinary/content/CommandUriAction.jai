@@ -10,6 +10,7 @@
 //@fld Q_f__hashtable
 jsv_JcCommandUriAction: [1] JV;
 X_JcCommandUriAction_f_instance :: 0;
+jck_X_JcCommandUriAction_f_instance :: false;
 jsd_JcCommandUriAction :: () {
     jsv_JcCommandUriAction[0] = JNULL;
 }

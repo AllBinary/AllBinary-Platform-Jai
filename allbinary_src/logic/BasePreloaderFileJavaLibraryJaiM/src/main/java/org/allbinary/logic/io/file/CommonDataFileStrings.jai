@@ -193,6 +193,7 @@
 //@fld Q_f__ENCRYPTED__EXTENSION
 jsv_JcCommonDataFileStrings: [1] JV;
 X_JcCommonDataFileStrings_f_instance :: 0;
+jck_X_JcCommonDataFileStrings_f_instance :: false;
 jsd_JcCommonDataFileStrings :: () {
     jsv_JcCommonDataFileStrings[0] = JNULL;
 }

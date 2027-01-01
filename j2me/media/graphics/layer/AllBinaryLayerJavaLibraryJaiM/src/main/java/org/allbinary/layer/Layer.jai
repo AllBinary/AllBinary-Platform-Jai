@@ -26,6 +26,7 @@
 //@fld Q_f__visible
 jsv_JcLayer: [1] JV;
 X_JcLayer_f_ID :: 0;
+jck_X_JcLayer_f_ID :: false;
 jsd_JcLayer :: () {
     jsv_JcLayer[0] = JNULL;
 }

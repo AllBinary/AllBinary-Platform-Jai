@@ -17,6 +17,7 @@
 //@fld Q_f__currentHealth
 jsv_JcBuildingInfoHudPaintable: [1] JV;
 X_JcBuildingInfoHudPaintable_f_instance :: 0;
+jck_X_JcBuildingInfoHudPaintable_f_instance :: false;
 jsd_JcBuildingInfoHudPaintable :: () {
     jsv_JcBuildingInfoHudPaintable[0] = JNULL;
 }
@@ -132,8 +133,10 @@ i_JcBuildingInfoHudPaintable_m_jinit__JcBuildingInfoHudPaintable_0 :: (jthis: JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__HEALTH, jr_s("Health:"));
     if jxp return JNULL;
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     jr_setf(jthis, Q_f__rtsLayer, jt1);
     if jxp return JNULL;

@@ -77,8 +77,10 @@ i_JcFrictionProperties_m_jm__friction_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__velocityProperties: JV = a1;
     v_l__nominator: JV = a2;
     jt1, jt2, jt3: JV;
-    jss_JcDragVelocityBehavior();
-    if jxp return JNULL;
+    #if !jck_X_JcDragVelocityBehavior_f_instance {
+        jss_JcDragVelocityBehavior();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDragVelocityBehavior[X_JcDragVelocityBehavior_f_instance];
     jt2 = s_JcFrictionData_m_jm__getFrictionDenominator_0();
     if jxp return JNULL;

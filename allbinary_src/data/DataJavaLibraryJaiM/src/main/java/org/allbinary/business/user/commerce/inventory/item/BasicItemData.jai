@@ -33,6 +33,7 @@
 //@fld Q_f__SPECIALS
 jsv_JcBasicItemData: [1] JV;
 X_JcBasicItemData_f_instance :: 0;
+jck_X_JcBasicItemData_f_instance :: false;
 jsd_JcBasicItemData :: () {
     jsv_JcBasicItemData[0] = JNULL;
 }

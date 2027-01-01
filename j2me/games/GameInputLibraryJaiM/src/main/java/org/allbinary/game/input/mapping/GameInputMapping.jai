@@ -91,8 +91,10 @@ i_JcGameInputMapping_m_jinit__JcGameInputMapping_2 :: (jthis: JV, a1: JV, a2: JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__name, jt2);
     if jxp return JNULL;
-    jss_JcGameKey();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKey_f_NULL__GAME__KEY {
+        jss_JcGameKey();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKey[X_JcGameKey_f_NULL__GAME__KEY];
     jr_setf(jthis, Q_f__gameKey, jt1);
     if jxp return JNULL;

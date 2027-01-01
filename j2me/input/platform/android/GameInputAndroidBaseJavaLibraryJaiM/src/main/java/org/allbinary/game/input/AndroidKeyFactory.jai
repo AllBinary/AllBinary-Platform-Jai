@@ -336,8 +336,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__UNKNOWN {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__UNKNOWN];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("UNKNOWN"));
     if jxp return JNULL;
@@ -467,50 +469,64 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__9, jt1);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__SOFT__LEFT {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__SOFT__LEFT];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("SOFT_LEFT"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__SOFT__LEFT, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__SOFT__RIGHT {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__SOFT__RIGHT];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("SOFT_RIGHT"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__SOFT__RIGHT, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__HOME {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__HOME];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("HOME"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__HOME, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BACK {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BACK];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BACK"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__BACK, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__CALL {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__CALL];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("CALL"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__CALL, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__ENDCALL {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__ENDCALL];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("ENDCALL"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ENDCALL, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__0 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__0];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -520,8 +536,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ZERO, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__1 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__1];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -531,8 +549,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ONE, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__2 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__2];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -542,8 +562,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__TWO, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__3 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__3];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -553,8 +575,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__THREE, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__4 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__4];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -564,8 +588,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__FOUR, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__5 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__5];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -575,8 +601,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__FIVE, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__6 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__6];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -586,8 +614,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__SIX, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__7 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__7];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -597,8 +627,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__SEVEN, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__8 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__8];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -608,8 +640,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__EIGHT, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__9 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__9];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -619,8 +653,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__NINE, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__STAR {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__STAR];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -630,8 +666,10 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__STAR, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__POUND {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__POUND];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -641,267 +679,343 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__POUND, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__DPAD__UP {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__DPAD__UP];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("UP"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__DPAD__UP, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__DPAD__DOWN {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__DPAD__DOWN];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("DOWN"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__DPAD__DOWN, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__DPAD__LEFT {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__DPAD__LEFT];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("LEFT"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__DPAD__LEFT, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__DPAD__RIGHT {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__DPAD__RIGHT];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("RIGHT"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__DPAD__RIGHT, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__DPAD__CENTER {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__DPAD__CENTER];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("CENTER"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__DPAD__CENTER, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__VOLUME__UP {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__VOLUME__UP];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("VOLUME_UP"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__VOLUME__UP, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__VOLUME__DOWN {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__VOLUME__DOWN];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("VOLUME_DOWN"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__VOLUME__DOWN, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__POWER {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__POWER];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("POWER"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__POWER, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__CAMERA {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__CAMERA];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("CAMERA"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__CAMERA, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__CLEAR {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__CLEAR];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("CLEAR"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__CLEAR, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__A {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__A];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("A"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__A, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__B {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__B];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("B"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__B, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__C {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__C];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("C"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__C, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__D {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__D];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("D"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__D, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__E {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__E];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("E"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__E, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__F {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__F];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("F"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__F, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__G {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__G];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("G"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__G, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__H {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__H];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("H"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__H, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__I {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__I];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("I"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__I, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__J {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__J];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("J"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__J, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__K {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__K];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("K"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__K, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__L {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__L];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("L"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__L, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__M {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__M];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("M"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__M, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__N {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__N];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("N"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__N, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__O {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__O];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("O"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__O, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__P {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__P];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("P"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__P, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__Q {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__Q];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("Q"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__Q, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__R {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__R];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("R"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__R, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__S {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__S];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("S"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__S, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__T {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__T];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("T"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__T, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__U {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__U];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("U"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__U, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__V {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__V];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("V"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__V, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__W {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__W];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("W"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__W, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__X {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__X];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("X"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__X, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__Y {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__Y];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("Y"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__Y, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__Z {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__Z];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("Z"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__Z, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__COMMA {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__COMMA];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("COMMA"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__COMMA, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__PERIOD {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__PERIOD];
     jt2 = s_JcAbPathData_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -911,197 +1025,253 @@ i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__PERIOD, jt4);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__ALT__LEFT {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__ALT__LEFT];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("ALT_LEFT"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ALT__LEFT, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__ALT__RIGHT {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__ALT__RIGHT];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("ALT_RIGHT"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ALT__RIGHT, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__SHIFT__LEFT {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__SHIFT__LEFT];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("SHIFT_LEFT"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__SHIFT__LEFT, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__SHIFT__RIGHT {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__SHIFT__RIGHT];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("SHIFT_RIGHT"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__SHIFT__RIGHT, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__TAB {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__TAB];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("TAB"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__TAB, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__SPACE {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__SPACE];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("SPACE"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__SPACE, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__SYM {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__SYM];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("SYM"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__SYM, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__EXPLORER {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__EXPLORER];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("EXPLORER"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__EXPLORER, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__ENVELOPE {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__ENVELOPE];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("ENVELOPE"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ENVELOPE, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__ENTER {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__ENTER];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("ENTER"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ENTER, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__DEL {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__DEL];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("DEL"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__DEL, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__GRAVE {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__GRAVE];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("GRAVE"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__GRAVE, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__MINUS {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__MINUS];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("MINUS"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__MINUS, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__EQUALS {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__EQUALS];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("EQUALS"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__EQUALS, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__LEFT__BRACKET {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__LEFT__BRACKET];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("LEFT_BRACKET"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__LEFT__BRACKET, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__RIGHT__BRACKET {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__RIGHT__BRACKET];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("RIGHT_BRACKET"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__RIGHT__BRACKET, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BACKSLASH {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BACKSLASH];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BACKSLASH"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__BACKSLASH, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__SEMICOLON {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__SEMICOLON];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("SEMICOLON"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__SEMICOLON, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__APOSTROPHE {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__APOSTROPHE];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("APOSTROPHE"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__APOSTROPHE, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__SLASH {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__SLASH];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("SLASH"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__SLASH, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__AT {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__AT];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("AT"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__AT, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__NUM {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__NUM];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("NUM"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__NUM, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__HEADSETHOOK {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__HEADSETHOOK];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("HEADSETHOOK"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__HEADSETHOOK, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__FOCUS {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__FOCUS];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("FOCUS"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__FOCUS, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__PLUS {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__PLUS];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("PLUS"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__PLUS, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__MENU {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__MENU];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("MENU"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__MENU, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__NOTIFICATION {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__NOTIFICATION];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("NOTIFICATION"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__NOTIFICATION, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__SEARCH {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__SEARCH];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("SEARCH"));
     if jxp return JNULL;

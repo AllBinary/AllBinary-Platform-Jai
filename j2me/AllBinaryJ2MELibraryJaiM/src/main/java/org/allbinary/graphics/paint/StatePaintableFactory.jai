@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcStatePaintableFactory_0
 jsv_JcStatePaintableFactory: [1] JV;
 X_JcStatePaintableFactory_f_instance :: 0;
+jck_X_JcStatePaintableFactory_f_instance :: false;
 jsd_JcStatePaintableFactory :: () {
     jsv_JcStatePaintableFactory[0] = JNULL;
 }

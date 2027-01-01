@@ -6,6 +6,7 @@
 //@fld Q_f__allBinaryGameLayerManager
 jsv_JcABToGBUtil: [1] JV;
 X_JcABToGBUtil_f_instance :: 0;
+jck_X_JcABToGBUtil_f_instance :: false;
 jsd_JcABToGBUtil :: () {
     jsv_JcABToGBUtil[0] = JNULL;
 }
@@ -78,8 +79,10 @@ i_JcABToGBUtil_m_jinit__JcABToGBUtil_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcNullCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCanvas_f_NULL__CANVAS {
+        jss_JcNullCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullCanvas[X_JcNullCanvas_f_NULL__CANVAS];
     jr_setf(jthis, Q_f__abCanvas, jt1);
     if jxp return JNULL;

@@ -104,25 +104,33 @@ i_JcUserEmailEventConfigurationView_m_jinit__JcUserEmailEventConfigurationView__
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_NAME];
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(jt1, v_l__childNodeList);
     if jxp return JNULL;
     v_l__name = jt2;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_NAME];
     jt2 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, v_l__name]);
     if jxp return JNULL;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH];
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(jt1, v_l__childNodeList);
     if jxp return JNULL;
     v_l__eventListenerClassPath = jt2;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH];
     jt2 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, v_l__eventListenerClassPath]);
     if jxp return JNULL;
@@ -155,8 +163,10 @@ i_JcUserEmailEventConfigurationView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> 
     jt1 = jr_send(v_l__userEmailEventConfigurationMapping, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt1;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_NAME];
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, v_l__hashMap);
     if jxp return JNULL;

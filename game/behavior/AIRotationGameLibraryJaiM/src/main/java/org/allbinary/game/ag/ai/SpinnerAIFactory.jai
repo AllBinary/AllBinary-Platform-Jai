@@ -80,8 +80,10 @@ i_JcSpinnerAIFactory_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) 
     v_l__gameInput: JV = a3;
     v_l__direction: JV;
     jt1, jt2: JV;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     jt2 = jr_arr(JV.[jt1]);
     v_l__direction = jt2;

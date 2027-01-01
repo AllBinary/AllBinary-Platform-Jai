@@ -110,15 +110,19 @@ i_JcWaypointRTSFormInput_m_jinit__JcWaypointRTSFormInput_2 :: (jthis: JV, a1: JV
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
     jt1 = i_JcRTSFormInput_m_jinit__JcRTSFormInput_1(jthis, v_l__groupInterface);
     if jxp return JNULL;
-    jss_JcNullRTSLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRTSLayer_f_NULL__RTS__LAYER {
+        jss_JcNullRTSLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRTSLayer[X_JcNullRTSLayer_f_NULL__RTS__LAYER];
     jt2 = s_JcRTSLayerEvent_m_jnew_1(jt1);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__WAYPOINT__EVENT, jt2);
     if jxp return JNULL;
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     jr_setf(jthis, Q_f__stickyAssociatedRtsLayer, jt1);
     if jxp return JNULL;
@@ -474,8 +478,10 @@ i_JcWaypointRTSFormInput_m_jm__processStickyGameSpecific_5 :: (jthis: JV, a1: JV
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__getHashtable_0, JV.[]);
     if jxp return JNULL;
-    jss_JcLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcLayer_f_ID {
+        jss_JcLayer();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcLayer[X_JcLayer_f_ID];
     jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__associatedRtsLayer]);
     if jxp return JNULL;

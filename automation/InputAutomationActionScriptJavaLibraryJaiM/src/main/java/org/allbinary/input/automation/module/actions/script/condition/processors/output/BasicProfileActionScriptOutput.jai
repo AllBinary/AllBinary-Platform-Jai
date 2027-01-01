@@ -109,8 +109,10 @@ i_JcBasicProfileActionScriptOutput_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> J
         if jxp return JNULL;
         return jt1;
     }
-    jss_JcGenericProfileActionScriptOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionScriptOutputData_f_NAME {
+        jss_JcGenericProfileActionScriptOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionScriptOutputData[X_JcGenericProfileActionScriptOutputData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;

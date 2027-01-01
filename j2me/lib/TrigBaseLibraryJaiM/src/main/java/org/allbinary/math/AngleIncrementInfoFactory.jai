@@ -6,6 +6,7 @@
 //@fld Q_f__angleIncrementInfo
 jsv_JcAngleIncrementInfoFactory: [1] JV;
 X_JcAngleIncrementInfoFactory_f_instance :: 0;
+jck_X_JcAngleIncrementInfoFactory_f_instance :: false;
 jsd_JcAngleIncrementInfoFactory :: () {
     jsv_JcAngleIncrementInfoFactory[0] = JNULL;
 }

@@ -163,8 +163,10 @@ i_JcWorkFlowRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
         jt16 = jr_cat(jt14, jt15);
         if jxp break jty1;
         v_l__success = jt16;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -221,8 +223,10 @@ i_JcWorkFlowRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
                 jt16 = jr_cat(jt14, jt15);
                 if jxp break jty2;
                 v_l__error = jt16;
-                jss_JcLogConfigTypes();
-                if jxp break jty2;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty2;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jty2;
@@ -253,8 +257,10 @@ i_JcWorkFlowRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
                     jxv = JNULL;
                     v_l__e2 = jex2;
                     v_l__error = jr_s("Failed to get data from workflowinterface to set error string");
-                    jss_JcLogConfigTypes();
-                    if jxp return JNULL;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                     if jxp return JNULL;
@@ -289,8 +295,10 @@ i_JcWorkFlowRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
     jex1: JV;
     while jty1 := true {
         v_l__success = jr_s("New User Successfully added to the Users Table");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -314,8 +322,10 @@ i_JcWorkFlowRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to add User");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -347,8 +357,10 @@ i_JcWorkFlowRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
     jex1: JV;
     while jty1 := true {
         v_l__success = jr_s("Updated WorkFlow Successfully");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -372,8 +384,10 @@ i_JcWorkFlowRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to update WorkFlow");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

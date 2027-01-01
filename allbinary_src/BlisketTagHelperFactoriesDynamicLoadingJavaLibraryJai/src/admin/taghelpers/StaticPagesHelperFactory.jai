@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcStaticPagesHelperFactory: [2] JV;
 X_JcStaticPagesHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcStaticPagesHelperFactory_f_CLASSNAME :: true;
 X_JcStaticPagesHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcStaticPagesHelperFactory_f_FACTORYNAME :: true;
 jsd_JcStaticPagesHelperFactory :: () {
     jsv_JcStaticPagesHelperFactory[0] = JNULL;
     jsv_JcStaticPagesHelperFactory[1] = JNULL;
+    s_JcStaticPagesHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcStaticPagesHelperFactory: bool;
 jcf_JcStaticPagesHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcStaticPagesHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) 
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcStaticPagesHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcStaticPagesHelperFactory[X_JcStaticPagesHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.StaticPagesHelper");
+    jsv_JcStaticPagesHelperFactory[X_JcStaticPagesHelperFactory_f_FACTORYNAME] = jr_s("StaticPagesHelperFactory");
+    return JNULL;
 }
 

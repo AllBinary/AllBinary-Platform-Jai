@@ -11,8 +11,10 @@
 //@sel Z_jm__keyReleasedByDevice_2
 //@sel Z_jm__paint_1
 //@sel Z_jm__paintXY_3
+//@sel Z_jm__getCaretPositionAt_1
 //@sel Z_jm__getTextFieldItem_0
 //@fld Q_f__textFieldItem
+//@fld Q_f__textFont
 //@fld Q_f__inputFactory
 jsv_JcCustomTextBox: [1] JV;
 jsd_JcCustomTextBox :: () {
@@ -27,6 +29,7 @@ jdesc_JcCustomTextBox :: () -> *JDesc {
     jr_set_super(d, jdesc_JcGameCommandCanvas());
     jr_add_interface_name(d, "JcRawKeyEventListener");
     jr_add_slot(d, Q_f__textFieldItem, JNULL);
+    jr_add_slot(d, Q_f__textFont, JNULL);
     jr_add_slot(d, Q_f__inputFactory, JNULL);
     jr_link(d);
     return d;
@@ -46,6 +49,7 @@ jhas_JcCustomTextBox :: (s: s32) -> bool {
         case Z_jm__keyReleasedByDevice_2; return true;
         case Z_jm__paint_1; return true;
         case Z_jm__paintXY_3; return true;
+        case Z_jm__getCaretPositionAt_1; return true;
         case Z_jm__getTextFieldItem_0; return true;
     }
     return false;
@@ -62,6 +66,7 @@ jdisp_JcCustomTextBox :: (s: s32, jthis: JV, a: [] JV) -> JV {
         case Z_jm__keyReleasedByDevice_2; return i_JcCustomTextBox_m_jm__keyReleasedByDevice_2(jthis, a[0], a[1]);
         case Z_jm__paint_1; return i_JcCustomTextBox_m_jm__paint_1(jthis, a[0]);
         case Z_jm__paintXY_3; return i_JcCustomTextBox_m_jm__paintXY_3(jthis, a[0], a[1], a[2]);
+        case Z_jm__getCaretPositionAt_1; return i_JcCustomTextBox_m_jm__getCaretPositionAt_1(jthis, a[0]);
         case Z_jm__getTextFieldItem_0; return i_JcCustomTextBox_m_jm__getTextFieldItem_0(jthis);
     }
     return jr_no_method(jthis, s);
@@ -142,6 +147,8 @@ i_JcCustomTextBox_m_jinit__JcCustomTextBox_8 :: (jthis: JV, a1: JV, a2: JV, a3: 
     jt1 = jr_send(v_l__textFieldItem, Z_jm__setString_1, JV.[v_l__text]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__textFieldItem, v_l__textFieldItem);
+    if jxp return JNULL;
+    jr_setf(jthis, Q_f__textFont, v_l__font);
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__setTitle_1, JV.[v_l__label]);
     if jxp return JNULL;
@@ -330,6 +337,54 @@ i_JcCustomTextBox_m_jm__paintXY_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__paintXY_3, JV.[v_l__graphics, v_l__x, v_l__y]);
     if jxp return JNULL;
     return JNULL;
+}
+i_JcCustomTextBox_m_jm__getCaretPositionAt_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__x: JV = a1;
+    v_l__text: JV;
+    v_l__width: JV;
+    v_l__index: JV;
+    v_l__nextWidth: JV;
+    jt1, jt2, jt3: JV;
+    jb1: bool;
+    jt1 = jr_getf(jthis, Q_f__textFieldItem);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getString_0, JV.[]);
+    if jxp return JNULL;
+    v_l__text = jt2;
+    v_l__width = jI(0);
+    v_l__index = jI(1);
+    while jl1 := true {
+        jt1 = v_l__index;
+        jt2 = jr_send(v_l__text, Z_jm__length_0, JV.[]);
+        if jxp return JNULL;
+        jb1 = jr_le(jt1, jt2);
+        if jxp return JNULL;
+        if !(jb1) break jl1;
+        jt1 = jr_getf(jthis, Q_f__textFont);
+        if jxp return JNULL;
+        jt2 = jr_send(v_l__text, Z_jm__substring_2, JV.[jI(0), v_l__index]);
+        if jxp return JNULL;
+        jt3 = jr_send(jt1, Z_jm__stringWidth_1, JV.[jt2]);
+        if jxp return JNULL;
+        v_l__nextWidth = jt3;
+        jt1 = jr_op_add_i(v_l__width, v_l__nextWidth);
+        if jxp return JNULL;
+        jt2 = jr_op_div_i(jt1, jI(2));
+        if jxp return JNULL;
+        jb1 = jr_lt(v_l__x, jt2);
+        if jxp return JNULL;
+        if jb1 {
+            jt1 = jr_op_sub_i(v_l__index, jI(1));
+            if jxp return JNULL;
+            return jt1;
+        }
+        v_l__width = v_l__nextWidth;
+        v_l__index = jr_inc(v_l__index, #char "i", jI(1));
+        if jxp return JNULL;
+    }
+    jt1 = jr_send(v_l__text, Z_jm__length_0, JV.[]);
+    if jxp return JNULL;
+    return jt1;
 }
 i_JcCustomTextBox_m_jm__getTextFieldItem_0 :: (jthis: JV) -> JV {
     jt1: JV;

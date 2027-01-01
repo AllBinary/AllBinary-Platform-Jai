@@ -105,8 +105,10 @@ i_JcHorizontaRotationManeuverAI_m_jinit__JcHorizontaRotationManeuverAI_2 :: (jth
     jt1, jt2, jt3: JV;
     jt1 = i_JcBasicAI_m_jinit__JcBasicAI_2(jthis, v_l__ownerLayerInterface, v_l__gameInput);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = s_JcCircularIndexUtil_m_jm__createInstanceAt_2(jI(10), jt1);
     if jxp return JNULL;
@@ -280,8 +282,10 @@ i_JcHorizontaRotationManeuverAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
         jb1 = jr_jeq(jt3, jI(0));
     }
     if jb1 {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_UP {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
         jt2 = jr_supsend(jthis, jdesc_JcBasicAI(), Z_jm__processKeyAI_1, JV.[jt1]);
         if jxp return JNULL;
@@ -307,8 +311,10 @@ i_JcHorizontaRotationManeuverAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__intValue_0, JV.[]);
     if jxp return JNULL;
     if jr_jeq(v_l__frame, jt2) {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_KEY__NUM0 {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM0];
         jt2 = jr_supsend(jthis, jdesc_JcBasicAI(), Z_jm__processKeyAI_1, JV.[jt1]);
         if jxp return JNULL;
@@ -318,8 +324,10 @@ i_JcHorizontaRotationManeuverAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__intValue_0, JV.[]);
         if jxp return JNULL;
         if jr_jeq(v_l__frame, jt2) {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_KEY__POUND {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__POUND];
             jt2 = jr_supsend(jthis, jdesc_JcBasicAI(), Z_jm__processKeyAI_1, JV.[jt1]);
             if jxp return JNULL;
@@ -446,8 +454,10 @@ i_JcHorizontaRotationManeuverAI_m_jm__drop_0 :: (jthis: JV) -> JV {
 }
 i_JcHorizontaRotationManeuverAI_m_jm__getId_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcArtificialIntelligence();
-    if jxp return JNULL;
+    #if !jck_X_JcArtificialIntelligence_f_AI__ID {
+        jss_JcArtificialIntelligence();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcArtificialIntelligence[X_JcArtificialIntelligence_f_AI__ID];
     return jt1;
 }

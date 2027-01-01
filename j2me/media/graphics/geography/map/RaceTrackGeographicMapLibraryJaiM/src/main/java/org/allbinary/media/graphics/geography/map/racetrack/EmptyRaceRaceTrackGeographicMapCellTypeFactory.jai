@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcEmptyRaceRaceTrackGeographicMapCellTypeFactory_0
 jsv_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory: [1] JV;
 X_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory_f_instanceC :: 0;
+jck_X_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory_f_instanceC :: false;
 jsd_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory :: () {
     jsv_JcEmptyRaceRaceTrackGeographicMapCellTypeFactory[0] = JNULL;
 }

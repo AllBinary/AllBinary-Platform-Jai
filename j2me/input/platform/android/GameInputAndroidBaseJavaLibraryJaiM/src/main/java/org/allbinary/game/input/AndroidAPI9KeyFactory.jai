@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAndroidAPI9KeyFactory_0
 jsv_JcAndroidAPI9KeyFactory: [1] JV;
 X_JcAndroidAPI9KeyFactory_f_instance :: 0;
+jck_X_JcAndroidAPI9KeyFactory_f_instance :: false;
 jsd_JcAndroidAPI9KeyFactory :: () {
     jsv_JcAndroidAPI9KeyFactory[0] = JNULL;
 }
@@ -95,106 +96,136 @@ i_JcAndroidAPI9KeyFactory_m_jinit__JcAndroidAPI9KeyFactory_0 :: (jthis: JV) -> J
     jt1, jt2: JV;
     jt1 = i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0(jthis);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__L1 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__L1];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON L1"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__L1, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__R1 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__R1];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON R1"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__R1, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__THUMBR {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__THUMBR];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON THUMBR"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__THUMBR, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__THUMBL {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__THUMBL];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON THUMBL"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__THUMBL, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__START {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__START];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON START"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__START, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__MODE {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__MODE];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON MODE"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__MODE, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__B {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__B];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON B"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__B, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__A {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__A];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON A"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__A, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__X {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__X];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON X"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__X, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__Y {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__Y];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON Y"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__Y, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__L2 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__L2];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON L2"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__L2, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__R2 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__R2];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON R2"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__R2, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__SELECT {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__SELECT];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON SELECT"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__SELECT, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__C {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__C];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON C"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEYCODE__BUTTON__C, jt2);
     if jxp return JNULL;
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__BUTTON__Z {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__BUTTON__Z];
     jt2 = s_JcAndroidGameKey_m_jnew_2(jt1, jr_s("BUTTON Z"));
     if jxp return JNULL;

@@ -162,14 +162,18 @@ i_JcBasicProfileActionScriptCondition_m_jinit__JcBasicProfileActionScriptConditi
         v_l__actionItemNode = jt1;
         jt1 = jr_send(v_l__actionItemNode, Z_jm__getNodeType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcNode();
-        if jxp return JNULL;
+        #if !jck_X_JcNode_f_ELEMENT__NODE {
+            jss_JcNode();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcNode[X_JcNode_f_ELEMENT__NODE];
         if jr_jeq(jt1, jt2) {
             jt1 = jr_send(v_l__actionItemNode, Z_jm__getNodeName_0, JV.[]);
             if jxp return JNULL;
-            jss_JcGenericProfileActionScriptConditionData();
-            if jxp return JNULL;
+            #if !jck_X_JcGenericProfileActionScriptConditionData_f_NAME {
+                jss_JcGenericProfileActionScriptConditionData();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcGenericProfileActionScriptConditionData[X_JcGenericProfileActionScriptConditionData_f_NAME];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp return JNULL;
@@ -181,8 +185,10 @@ i_JcBasicProfileActionScriptCondition_m_jinit__JcBasicProfileActionScriptConditi
             } else {
                 jt1 = jr_send(v_l__actionItemNode, Z_jm__getNodeName_0, JV.[]);
                 if jxp return JNULL;
-                jss_JcGenericProfileActionScriptInputData();
-                if jxp return JNULL;
+                #if !jck_X_JcGenericProfileActionScriptInputData_f_NAME {
+                    jss_JcGenericProfileActionScriptInputData();
+                    if jxp return JNULL;
+                }
                 jt2 = jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_NAME];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp return JNULL;
@@ -194,8 +200,10 @@ i_JcBasicProfileActionScriptCondition_m_jinit__JcBasicProfileActionScriptConditi
                 } else {
                     jt1 = jr_send(v_l__actionItemNode, Z_jm__getNodeName_0, JV.[]);
                     if jxp return JNULL;
-                    jss_JcGenericProfileActionScriptOutputData();
-                    if jxp return JNULL;
+                    #if !jck_X_JcGenericProfileActionScriptOutputData_f_NAME {
+                        jss_JcGenericProfileActionScriptOutputData();
+                        if jxp return JNULL;
+                    }
                     jt2 = jsv_JcGenericProfileActionScriptOutputData[X_JcGenericProfileActionScriptOutputData_f_NAME];
                     jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                     if jxp return JNULL;
@@ -236,8 +244,10 @@ i_JcBasicProfileActionScriptCondition_m_jm__addProcessorNodes_1 :: (jthis: JV, a
         v_l__processorActionItemNode = jt1;
         jt1 = jr_send(v_l__processorActionItemNode, Z_jm__getNodeName_0, JV.[]);
         if jxp return JNULL;
-        jss_JcGenericProfileActionScriptInputData();
-        if jxp return JNULL;
+        #if !jck_X_JcGenericProfileActionScriptInputData_f_NAME {
+            jss_JcGenericProfileActionScriptInputData();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_NAME];
         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
         if jxp return JNULL;
@@ -249,8 +259,10 @@ i_JcBasicProfileActionScriptCondition_m_jm__addProcessorNodes_1 :: (jthis: JV, a
         } else {
             jt1 = jr_send(v_l__processorActionItemNode, Z_jm__getNodeName_0, JV.[]);
             if jxp return JNULL;
-            jss_JcGenericProfileActionScriptOutputData();
-            if jxp return JNULL;
+            #if !jck_X_JcGenericProfileActionScriptOutputData_f_NAME {
+                jss_JcGenericProfileActionScriptOutputData();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcGenericProfileActionScriptOutputData[X_JcGenericProfileActionScriptOutputData_f_NAME];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp return JNULL;
@@ -327,26 +339,34 @@ i_JcBasicProfileActionScriptCondition_m_jm__getConditionJPopupMenu_0 :: (jthis: 
     v_l__jMenuItemAlways: JV;
     v_l__jMenuItemTimeInterval: JV;
     jt1, jt2: JV;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_NEW__CONDITION {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__CONDITION];
     jt2 = s_JcJMenu_m_jnew_1(jt1);
     if jxp return JNULL;
     v_l__jMenu = jt2;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_NEW__COLOR__AT {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__COLOR__AT];
     jt2 = s_JcJMenuItem_m_jnew_1(jt1);
     if jxp return JNULL;
     v_l__jMenuItemColorAt = jt2;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_NEW__ALWAYS {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__ALWAYS];
     jt2 = s_JcJMenuItem_m_jnew_1(jt1);
     if jxp return JNULL;
     v_l__jMenuItemAlways = jt2;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL];
     jt2 = s_JcJMenuItem_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -371,26 +391,34 @@ i_JcBasicProfileActionScriptCondition_m_jm__getInputJPopupMenu_0 :: (jthis: JV) 
     v_l__jMenuItemMouse: JV;
     v_l__jMenuItemJoystick: JV;
     jt1, jt2: JV;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_NEW__INPUT {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__INPUT];
     jt2 = s_JcJMenu_m_jnew_1(jt1);
     if jxp return JNULL;
     v_l__jMenu = jt2;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_NEW__KEY__INPUT {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__KEY__INPUT];
     jt2 = s_JcJMenuItem_m_jnew_1(jt1);
     if jxp return JNULL;
     v_l__jMenuItemKey = jt2;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT];
     jt2 = s_JcJMenuItem_m_jnew_1(jt1);
     if jxp return JNULL;
     v_l__jMenuItemMouse = jt2;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT];
     jt2 = s_JcJMenuItem_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -413,14 +441,18 @@ i_JcBasicProfileActionScriptCondition_m_jm__getOutputJPopupMenu_0 :: (jthis: JV)
     v_l__jMenu: JV;
     v_l__jMenuItemImage: JV;
     jt1, jt2: JV;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_NEW__OUTPUT {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__OUTPUT];
     jt2 = s_JcJMenu_m_jnew_1(jt1);
     if jxp return JNULL;
     v_l__jMenu = jt2;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT];
     jt2 = s_JcJMenuItem_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -519,8 +551,10 @@ i_JcBasicProfileActionScriptCondition_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -
     v_l__profileActionProcessorInterface: JV;
     jt1, jt2: JV;
     jb1: bool;
-    jss_JcGenericProfileActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionScriptConditionData_f_NAME {
+        jss_JcGenericProfileActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionScriptConditionData[X_JcGenericProfileActionScriptConditionData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;
@@ -594,8 +628,10 @@ i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1 :: (jthis: JV, a1:
         if jxp break jty1;
         jt1 = jr_send(v_l__actionEvent, Z_jm__getActionCommand_0, JV.[]);
         if jxp break jty1;
-        jss_JcProfileActionScriptItem();
-        if jxp break jty1;
+        #if !jck_X_JcProfileActionScriptItem_f_DELETE {
+            jss_JcProfileActionScriptItem();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_DELETE];
         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
         if jxp break jty1;
@@ -618,8 +654,10 @@ i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1 :: (jthis: JV, a1:
         } else {
             jt1 = jr_send(v_l__actionEvent, Z_jm__getActionCommand_0, JV.[]);
             if jxp break jty1;
-            jss_JcProfileActionScriptItem();
-            if jxp break jty1;
+            #if !jck_X_JcProfileActionScriptItem_f_NEW__COLOR__AT {
+                jss_JcProfileActionScriptItem();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__COLOR__AT];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp break jty1;
@@ -633,8 +671,10 @@ i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1 :: (jthis: JV, a1:
             } else {
                 jt1 = jr_send(v_l__actionEvent, Z_jm__getActionCommand_0, JV.[]);
                 if jxp break jty1;
-                jss_JcProfileActionScriptItem();
-                if jxp break jty1;
+                #if !jck_X_JcProfileActionScriptItem_f_NEW__ALWAYS {
+                    jss_JcProfileActionScriptItem();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__ALWAYS];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp break jty1;
@@ -648,8 +688,10 @@ i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1 :: (jthis: JV, a1:
                 } else {
                     jt1 = jr_send(v_l__actionEvent, Z_jm__getActionCommand_0, JV.[]);
                     if jxp break jty1;
-                    jss_JcProfileActionScriptItem();
-                    if jxp break jty1;
+                    #if !jck_X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL {
+                        jss_JcProfileActionScriptItem();
+                        if jxp break jty1;
+                    }
                     jt2 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL];
                     jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                     if jxp break jty1;
@@ -663,8 +705,10 @@ i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1 :: (jthis: JV, a1:
                     } else {
                         jt1 = jr_send(v_l__actionEvent, Z_jm__getActionCommand_0, JV.[]);
                         if jxp break jty1;
-                        jss_JcProfileActionScriptItem();
-                        if jxp break jty1;
+                        #if !jck_X_JcProfileActionScriptItem_f_NEW__KEY__INPUT {
+                            jss_JcProfileActionScriptItem();
+                            if jxp break jty1;
+                        }
                         jt2 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__KEY__INPUT];
                         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                         if jxp break jty1;
@@ -678,8 +722,10 @@ i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1 :: (jthis: JV, a1:
                         } else {
                             jt1 = jr_send(v_l__actionEvent, Z_jm__getActionCommand_0, JV.[]);
                             if jxp break jty1;
-                            jss_JcProfileActionScriptItem();
-                            if jxp break jty1;
+                            #if !jck_X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT {
+                                jss_JcProfileActionScriptItem();
+                                if jxp break jty1;
+                            }
                             jt2 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT];
                             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                             if jxp break jty1;
@@ -693,8 +739,10 @@ i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1 :: (jthis: JV, a1:
                             } else {
                                 jt1 = jr_send(v_l__actionEvent, Z_jm__getActionCommand_0, JV.[]);
                                 if jxp break jty1;
-                                jss_JcProfileActionScriptItem();
-                                if jxp break jty1;
+                                #if !jck_X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT {
+                                    jss_JcProfileActionScriptItem();
+                                    if jxp break jty1;
+                                }
                                 jt2 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT];
                                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                                 if jxp break jty1;

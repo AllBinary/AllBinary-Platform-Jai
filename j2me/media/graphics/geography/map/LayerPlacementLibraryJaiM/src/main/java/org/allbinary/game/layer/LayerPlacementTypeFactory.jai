@@ -9,6 +9,7 @@
 //@fld Q_f__RIGHT
 jsv_JcLayerPlacementTypeFactory: [1] JV;
 X_JcLayerPlacementTypeFactory_f_instance :: 0;
+jck_X_JcLayerPlacementTypeFactory_f_instance :: false;
 jsd_JcLayerPlacementTypeFactory :: () {
     jsv_JcLayerPlacementTypeFactory[0] = JNULL;
 }
@@ -84,8 +85,10 @@ i_JcLayerPlacementTypeFactory_m_jinit__JcLayerPlacementTypeFactory_0 :: (jthis: 
     jt1, jt2, jt3, jt4: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = s_JcLayerPlacementType_m_jnew_1(jt1);
     if jxp return JNULL;

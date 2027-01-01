@@ -7,6 +7,7 @@
 //@fld Q_f__list
 jsv_JcMakeCountedPartsSingletonArrayFactory: [1] JV;
 X_JcMakeCountedPartsSingletonArrayFactory_f_instance :: 0;
+jck_X_JcMakeCountedPartsSingletonArrayFactory_f_instance :: false;
 jsd_JcMakeCountedPartsSingletonArrayFactory :: () {
     jsv_JcMakeCountedPartsSingletonArrayFactory[0] = JNULL;
 }

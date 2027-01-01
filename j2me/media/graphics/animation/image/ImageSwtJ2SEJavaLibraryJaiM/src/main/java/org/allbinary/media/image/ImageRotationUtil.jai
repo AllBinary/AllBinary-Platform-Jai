@@ -8,6 +8,7 @@
 //@fld Q_f__features
 jsv_JcImageRotationUtil: [1] JV;
 X_JcImageRotationUtil_f_instance :: 0;
+jck_X_JcImageRotationUtil_f_instance :: false;
 jsd_JcImageRotationUtil :: () {
     jsv_JcImageRotationUtil[0] = JNULL;
 }
@@ -125,8 +126,10 @@ i_JcImageRotationUtil_m_jm__rotateImage_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV)
     if jr_tb(jt4) {
         jt1 = jr_send(v_l__image, Z_jm__getType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcOpenGLESImage();
-        if jxp return JNULL;
+        #if !jck_X_JcOpenGLESImage_f_TYPE {
+            jss_JcOpenGLESImage();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_TYPE];
         jb1 = jr_ge(jt1, jt2);
         if jxp return JNULL;

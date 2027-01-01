@@ -166,8 +166,10 @@ i_JcTransformInfoObjectConfig_m_jinit__JcTransformInfoObjectConfig_1 :: (jthis: 
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__createDocument_0, JV.[]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -259,8 +261,10 @@ i_JcTransformInfoObjectConfig_m_jinit__JcTransformInfoObjectConfig_2 :: (jthis: 
         jt2 = jr_send(jthis, Z_jm__setOutputTypeName_1, JV.[jt1]);
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -362,8 +366,10 @@ i_JcTransformInfoObjectConfig_m_jinit__JcTransformInfoObjectConfig_3 :: (jthis: 
     v_l__objectConfigNode = jt5;
     jt1 = jr_send(v_l__objectConfigNode, Z_jm__appendChild_1, JV.[v_l__configNameAttr]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -593,8 +599,10 @@ i_JcTransformInfoObjectConfig_m_jm__getNodeVector_1 :: (jthis: JV, a1: JV) -> JV
         jt1 = jr_send(v_l__viewNodeVector, Z_jm__size_0, JV.[]);
         if jxp return JNULL;
         v_l__numberOfViews = jt1;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -719,8 +727,10 @@ i_JcTransformInfoObjectConfig_m_jm__getTransformsGroup_1 :: (jthis: JV, a1: JV) 
     v_l__viewNode: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
     jb1, jb2: bool;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -807,8 +817,10 @@ i_JcTransformInfoObjectConfig_m_jm__getTransformsGroup_1 :: (jthis: JV, a1: JV) 
         jt1 = jr_send(v_l__viewNodeVector, Z_jm__size_0, JV.[]);
         if jxp return JNULL;
         v_l__numberOfViews = jt1;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -848,8 +860,10 @@ i_JcTransformInfoObjectConfig_m_jm__getTransformsGroup_1 :: (jthis: JV, a1: JV) 
             if jxp return JNULL;
         }
     } else {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -1017,8 +1031,10 @@ i_JcTransformInfoObjectConfig_m_jm__toString_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

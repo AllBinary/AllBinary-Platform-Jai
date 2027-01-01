@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcCloseLoopRaceTrackGeographicMapCellTypeFactory_0
 jsv_JcCloseLoopRaceTrackGeographicMapCellTypeFactory: [1] JV;
 X_JcCloseLoopRaceTrackGeographicMapCellTypeFactory_f_instanceC :: 0;
+jck_X_JcCloseLoopRaceTrackGeographicMapCellTypeFactory_f_instanceC :: false;
 jsd_JcCloseLoopRaceTrackGeographicMapCellTypeFactory :: () {
     jsv_JcCloseLoopRaceTrackGeographicMapCellTypeFactory[0] = JNULL;
 }

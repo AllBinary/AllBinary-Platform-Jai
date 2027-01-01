@@ -12,6 +12,7 @@
 //@fld Q_f__ROLL
 jsv_JcSensorFeatureFactory: [1] JV;
 X_JcSensorFeatureFactory_f_instance :: 0;
+jck_X_JcSensorFeatureFactory_f_instance :: false;
 jsd_JcSensorFeatureFactory :: () {
     jsv_JcSensorFeatureFactory[0] = JNULL;
 }

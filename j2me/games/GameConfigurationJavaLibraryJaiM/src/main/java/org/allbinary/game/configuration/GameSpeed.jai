@@ -6,6 +6,7 @@
 //@sel Z_jm__getDelay_0
 jsv_JcGameSpeed: [1] JV;
 X_JcGameSpeed_f_instance :: 0;
+jck_X_JcGameSpeed_f_instance :: false;
 jsd_JcGameSpeed :: () {
     jsv_JcGameSpeed[0] = JNULL;
 }

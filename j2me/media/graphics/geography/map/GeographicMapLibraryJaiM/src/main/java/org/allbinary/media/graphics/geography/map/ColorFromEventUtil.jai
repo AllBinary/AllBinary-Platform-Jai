@@ -7,6 +7,7 @@
 //@fld Q_f__COLOR__INT
 jsv_JcColorFromEventUtil: [1] JV;
 X_JcColorFromEventUtil_f_instance :: 0;
+jck_X_JcColorFromEventUtil_f_instance :: false;
 jsd_JcColorFromEventUtil :: () {
     jsv_JcColorFromEventUtil[0] = JNULL;
 }

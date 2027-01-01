@@ -10,6 +10,7 @@
 //@fld Q_f__colorList
 jsv_JcGameNotification: [1] JV;
 X_JcGameNotification_f_NULL__GAME__NOTIFICATION__EVENT :: 0;
+jck_X_JcGameNotification_f_NULL__GAME__NOTIFICATION__EVENT :: false;
 jsd_JcGameNotification :: () {
     jsv_JcGameNotification[0] = JNULL;
 }

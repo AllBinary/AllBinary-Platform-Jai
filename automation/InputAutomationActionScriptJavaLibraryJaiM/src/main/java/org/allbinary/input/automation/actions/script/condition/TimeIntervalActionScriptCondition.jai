@@ -16,8 +16,10 @@
 //@fld Q_f__timeHelper
 jsv_JcTimeIntervalActionScriptCondition: [1] JV;
 X_JcTimeIntervalActionScriptCondition_f_NAME :: 0;
+jck_X_JcTimeIntervalActionScriptCondition_f_NAME :: true;
 jsd_JcTimeIntervalActionScriptCondition :: () {
     jsv_JcTimeIntervalActionScriptCondition[0] = JNULL;
+    s_JcTimeIntervalActionScriptCondition_m_jclinitBlockConst_0();
 }
 jci_JcTimeIntervalActionScriptCondition: bool;
 jcf_JcTimeIntervalActionScriptCondition: bool;
@@ -121,8 +123,10 @@ i_JcTimeIntervalActionScriptCondition_m_jinit__JcTimeIntervalActionScriptConditi
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil__TimeIntervalActionScriptCondition, jt1);
     if jxp return JNULL;
-    jss_JcTimeIntervalActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcTimeIntervalActionScriptConditionData_f_NAME {
+        jss_JcTimeIntervalActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcTimeIntervalActionScriptConditionData[X_JcTimeIntervalActionScriptConditionData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -146,8 +150,10 @@ i_JcTimeIntervalActionScriptCondition_m_jinit__JcTimeIntervalActionScriptConditi
             v_l__childNode = jt1;
             jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
             if jxp return JNULL;
-            jss_JcTimeIntervalActionScriptConditionData();
-            if jxp return JNULL;
+            #if !jck_X_JcTimeIntervalActionScriptConditionData_f_TIME {
+                jss_JcTimeIntervalActionScriptConditionData();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcTimeIntervalActionScriptConditionData[X_JcTimeIntervalActionScriptConditionData_f_TIME];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp return JNULL;
@@ -234,8 +240,10 @@ i_JcTimeIntervalActionScriptCondition_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcTimeIntervalActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcTimeIntervalActionScriptConditionData_f_TIME {
+        jss_JcTimeIntervalActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcTimeIntervalActionScriptConditionData[X_JcTimeIntervalActionScriptConditionData_f_TIME];
     jt2 = jr_getf(jthis, Q_f__timeHelper);
     if jxp return JNULL;
@@ -271,8 +279,10 @@ i_JcTimeIntervalActionScriptCondition_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -
     jt1 = jr_supsend(jthis, jdesc_JcBasicProfileActionScriptCondition(), Z_jm__toXmlNode_1, JV.[v_l__document]);
     if jxp return JNULL;
     v_l__node = jt1;
-    jss_JcTimeIntervalActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcTimeIntervalActionScriptConditionData_f_NAME {
+        jss_JcTimeIntervalActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcTimeIntervalActionScriptConditionData[X_JcTimeIntervalActionScriptConditionData_f_NAME];
     jt2 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
@@ -334,5 +344,9 @@ i_JcTimeIntervalActionScriptCondition_m_jm__shouldProcess_1 :: (jthis: JV, a1: J
         return jt1;
     }
     return jB(false);
+}
+s_JcTimeIntervalActionScriptCondition_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcTimeIntervalActionScriptCondition[X_JcTimeIntervalActionScriptCondition_f_NAME] = jr_s("Time Interval");
+    return JNULL;
 }
 

@@ -6,6 +6,7 @@
 //@fld Q_f__meUtil
 jsv_JcSaveGameForm: [1] JV;
 X_JcSaveGameForm_f_FORM :: 0;
+jck_X_JcSaveGameForm_f_FORM :: false;
 jsd_JcSaveGameForm :: () {
     jsv_JcSaveGameForm[0] = JNULL;
 }
@@ -133,8 +134,10 @@ i_JcSaveGameForm_m_jinit__JcSaveGameForm_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     v_l__timeString = jt3;
     jt1 = jr_getf(jthis, Q_f__meUtil);
     if jxp return JNULL;
-    jss_JcTextField();
-    if jxp return JNULL;
+    #if !jck_X_JcTextField_f_ANY {
+        jss_JcTextField();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcTextField[X_JcTextField_f_ANY];
     jt3 = s_JcTextField_m_jnew_4(jr_s("Name: "), v_l__timeString, jI(30), jt2);
     if jxp return JNULL;

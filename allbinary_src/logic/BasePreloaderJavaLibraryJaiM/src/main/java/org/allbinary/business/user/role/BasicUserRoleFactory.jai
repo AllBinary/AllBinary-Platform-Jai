@@ -25,6 +25,7 @@
 //@fld Q_f__VIEWEDITOR
 jsv_JcBasicUserRoleFactory: [1] JV;
 X_JcBasicUserRoleFactory_f_instance :: 0;
+jck_X_JcBasicUserRoleFactory_f_instance :: false;
 jsd_JcBasicUserRoleFactory :: () {
     jsv_JcBasicUserRoleFactory[0] = JNULL;
 }

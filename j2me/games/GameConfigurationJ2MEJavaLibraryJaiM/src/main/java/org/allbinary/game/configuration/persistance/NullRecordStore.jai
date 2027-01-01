@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullRecordStore_0
 jsv_JcNullRecordStore: [1] JV;
 X_JcNullRecordStore_f_NULL__RECORD__STORE :: 0;
+jck_X_JcNullRecordStore_f_NULL__RECORD__STORE :: false;
 jsd_JcNullRecordStore :: () {
     jsv_JcNullRecordStore[0] = JNULL;
 }

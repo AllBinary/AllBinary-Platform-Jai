@@ -14,6 +14,7 @@
 //@fld Q_f__fontHeight
 jsv_JcRTSLayerHudPaintable: [1] JV;
 X_JcRTSLayerHudPaintable_f_instance :: 0;
+jck_X_JcRTSLayerHudPaintable_f_instance :: false;
 jsd_JcRTSLayerHudPaintable :: () {
     jsv_JcRTSLayerHudPaintable[0] = JNULL;
 }

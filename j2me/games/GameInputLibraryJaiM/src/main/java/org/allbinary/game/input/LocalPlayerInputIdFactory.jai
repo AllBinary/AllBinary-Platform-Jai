@@ -18,6 +18,7 @@
 //@fld Q_f__totalDevicesMapped
 jsv_JcLocalPlayerInputIdFactory: [1] JV;
 X_JcLocalPlayerInputIdFactory_f_instance :: 0;
+jck_X_JcLocalPlayerInputIdFactory_f_instance :: false;
 jsd_JcLocalPlayerInputIdFactory :: () {
     jsv_JcLocalPlayerInputIdFactory[0] = JNULL;
 }

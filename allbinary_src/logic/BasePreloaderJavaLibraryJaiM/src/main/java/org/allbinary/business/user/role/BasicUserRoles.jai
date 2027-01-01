@@ -7,6 +7,7 @@
 //@fld Q_f__roleVector
 jsv_JcBasicUserRoles: [1] JV;
 X_JcBasicUserRoles_f_instance :: 0;
+jck_X_JcBasicUserRoles_f_instance :: false;
 jsd_JcBasicUserRoles :: () {
     jsv_JcBasicUserRoles[0] = JNULL;
 }

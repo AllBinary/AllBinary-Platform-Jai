@@ -12,7 +12,9 @@
 //@fld Q_f__paintable
 jsv_JcLicenseRegistrationTextBox: [2] JV;
 X_JcLicenseRegistrationTextBox_f_DISPLAY__COMMAND :: 0;
+jck_X_JcLicenseRegistrationTextBox_f_DISPLAY__COMMAND :: false;
 X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND :: 1;
+jck_X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND :: false;
 jsd_JcLicenseRegistrationTextBox :: () {
     jsv_JcLicenseRegistrationTextBox[0] = JNULL;
     jsv_JcLicenseRegistrationTextBox[1] = JNULL;
@@ -64,8 +66,10 @@ jcb_JcLicenseRegistrationTextBox :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Register"), jt2, jt3, jI(3));
     if jxp return JNULL;
@@ -74,8 +78,10 @@ jcb_JcLicenseRegistrationTextBox :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Submit"), jt2, jt3, jI(3));
     if jxp return JNULL;
@@ -121,8 +127,10 @@ i_JcLicenseRegistrationTextBox_m_jinit__JcLicenseRegistrationTextBox_3 :: (jthis
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcTextField();
-    if jxp return JNULL;
+    #if !jck_X_JcTextField_f_ANY {
+        jss_JcTextField();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcTextField[X_JcTextField_f_ANY];
     jt4 = s_JcFont_m_jm__getDefaultFont_0();
     if jxp return JNULL;

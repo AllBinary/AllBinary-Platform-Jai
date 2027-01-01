@@ -130,8 +130,10 @@ i_JcBaseImageAnimationFactory_m_jinit__JcBaseImageAnimationFactory_7 :: (jthis: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__animationFactoryImageScaleUtil, jt1);
     if jxp return JNULL;
-    jss_JcScaleProperties();
-    if jxp return JNULL;
+    #if !jck_X_JcScaleProperties_f_instance {
+        jss_JcScaleProperties();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcScaleProperties[X_JcScaleProperties_f_instance];
     jr_setf(jthis, Q_f__scaleProperties, jt1);
     if jxp return JNULL;

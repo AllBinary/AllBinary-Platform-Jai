@@ -5,6 +5,7 @@
 //@sel Z_jm__add_0
 jsv_JcThreedResources: [1] JV;
 X_JcThreedResources_f_threedResources :: 0;
+jck_X_JcThreedResources_f_threedResources :: false;
 jsd_JcThreedResources :: () {
     jsv_JcThreedResources[0] = JNULL;
 }

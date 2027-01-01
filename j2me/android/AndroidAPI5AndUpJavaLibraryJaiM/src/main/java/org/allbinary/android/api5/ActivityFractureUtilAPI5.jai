@@ -12,6 +12,7 @@
 //@fld Q_f__FEATURE__TOUCHSCREEN__MULTITOUCH__DISTINCT
 jsv_JcActivityFractureUtilAPI5: [1] JV;
 X_JcActivityFractureUtilAPI5_f_instance5 :: 0;
+jck_X_JcActivityFractureUtilAPI5_f_instance5 :: false;
 jsd_JcActivityFractureUtilAPI5 :: () {
     jsv_JcActivityFractureUtilAPI5[0] = JNULL;
 }

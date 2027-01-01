@@ -13,6 +13,7 @@
 //@fld Q_f__tsUtil
 jsv_JcImageCache: [1] JV;
 X_JcImageCache_f_NULL__IMAGE__CACHE :: 0;
+jck_X_JcImageCache_f_NULL__IMAGE__CACHE :: false;
 jsd_JcImageCache :: () {
     jsv_JcImageCache[0] = JNULL;
 }
@@ -131,8 +132,10 @@ i_JcImageCache_m_jm__get_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
     jt1 = jr_send(jthis, Z_jm__getFromAvailable_3, JV.[v_l__foundIndex, v_l__width, v_l__height]);
     if jxp return JNULL;
     v_l__image = jt1;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     if jr_jeq(v_l__image, jt1) {
         jt1 = jr_getf(jthis, Q_f__volume);
@@ -206,8 +209,10 @@ i_JcImageCache_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_send(jthis, Z_jm__getImage_1, JV.[v_l__resourceId]);
     if jxp return JNULL;
     v_l__image = jt1;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     if jr_jeq(v_l__image, jt1) {
         v_l__inputStream = JNULL;

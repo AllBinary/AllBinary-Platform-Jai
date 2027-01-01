@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcLogFactory_0
 jsv_JcLogFactory: [1] JV;
 X_JcLogFactory_f_LOG :: 0;
+jck_X_JcLogFactory_f_LOG :: false;
 jsd_JcLogFactory :: () {
     jsv_JcLogFactory[0] = JNULL;
 }

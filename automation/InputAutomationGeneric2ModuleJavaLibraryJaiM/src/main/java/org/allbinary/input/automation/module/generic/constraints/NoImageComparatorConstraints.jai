@@ -77,8 +77,10 @@ i_JcNoImageComparatorConstraints_m_jinit__JcNoImageComparatorConstraints_0 :: (j
     jt1, jt2: JV;
     jt1 = i_JcImageComparatorConstraints_m_jinit__JcImageComparatorConstraints_1(jthis, jI(1));
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_send(jthis, Z_jm__setMaxNonMatchingPixelDeltas_1, JV.[jt1]);
     if jxp return JNULL;

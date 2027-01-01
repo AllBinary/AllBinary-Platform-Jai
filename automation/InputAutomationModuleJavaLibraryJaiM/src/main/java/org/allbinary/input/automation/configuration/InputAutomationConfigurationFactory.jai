@@ -7,6 +7,7 @@
 //@fld Q_f__inputAutomationConfiguration
 jsv_JcInputAutomationConfigurationFactory: [1] JV;
 X_JcInputAutomationConfigurationFactory_f_instance :: 0;
+jck_X_JcInputAutomationConfigurationFactory_f_instance :: false;
 jsd_JcInputAutomationConfigurationFactory :: () {
     jsv_JcInputAutomationConfigurationFactory[0] = JNULL;
 }

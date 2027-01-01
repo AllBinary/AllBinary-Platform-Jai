@@ -97,8 +97,10 @@ i_JcScoreComparator_m_jm__getBestScore_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__isHighestBest);
     if jxp return JNULL;
     if jr_tb(jt1) {
-        jss_JcLong();
-        if jxp return JNULL;
+        #if !jck_X_JcLong_f_MAX__VALUE {
+            jss_JcLong();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcLong[X_JcLong_f_MAX__VALUE];
         jt2 = jt3;
     } else {
@@ -211,21 +213,27 @@ i_JcScoreComparator_m_jm__getHighTooLow_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jb1 = jr_gt(v_l__scoreOne, v_l__scoreTwo);
     if jxp return JNULL;
     if jb1 {
-        jss_JcRecordComparator();
-        if jxp return JNULL;
+        #if !jck_X_JcRecordComparator_f_PRECEDES {
+            jss_JcRecordComparator();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcRecordComparator[X_JcRecordComparator_f_PRECEDES];
         return jt1;
     } else {
         jb1 = jr_lt(v_l__scoreOne, v_l__scoreTwo);
         if jxp return JNULL;
         if jb1 {
-            jss_JcRecordComparator();
-            if jxp return JNULL;
+            #if !jck_X_JcRecordComparator_f_FOLLOWS {
+                jss_JcRecordComparator();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcRecordComparator[X_JcRecordComparator_f_FOLLOWS];
             return jt1;
         } else {
-            jss_JcRecordComparator();
-            if jxp return JNULL;
+            #if !jck_X_JcRecordComparator_f_EQUIVALENT {
+                jss_JcRecordComparator();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcRecordComparator[X_JcRecordComparator_f_EQUIVALENT];
             return jt1;
         }
@@ -240,21 +248,27 @@ i_JcScoreComparator_m_jm__getLowTooHigh_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jb1 = jr_lt(v_l__scoreOne, v_l__scoreTwo);
     if jxp return JNULL;
     if jb1 {
-        jss_JcRecordComparator();
-        if jxp return JNULL;
+        #if !jck_X_JcRecordComparator_f_PRECEDES {
+            jss_JcRecordComparator();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcRecordComparator[X_JcRecordComparator_f_PRECEDES];
         return jt1;
     } else {
         jb1 = jr_gt(v_l__scoreOne, v_l__scoreTwo);
         if jxp return JNULL;
         if jb1 {
-            jss_JcRecordComparator();
-            if jxp return JNULL;
+            #if !jck_X_JcRecordComparator_f_FOLLOWS {
+                jss_JcRecordComparator();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcRecordComparator[X_JcRecordComparator_f_FOLLOWS];
             return jt1;
         } else {
-            jss_JcRecordComparator();
-            if jxp return JNULL;
+            #if !jck_X_JcRecordComparator_f_EQUIVALENT {
+                jss_JcRecordComparator();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcRecordComparator[X_JcRecordComparator_f_EQUIVALENT];
             return jt1;
         }

@@ -122,8 +122,10 @@ i_JcGameOptionsForm_m_jinit__JcGameOptionsForm_4 :: (jthis: JV, a1: JV, a2: JV, 
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__get_0, JV.[]);
     if jxp return JNULL;
-    jss_JcChoice();
-    if jxp return JNULL;
+    #if !jck_X_JcChoice_f_EXCLUSIVE {
+        jss_JcChoice();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcChoice[X_JcChoice_f_EXCLUSIVE];
     jt4 = jr_send(v_l__gameFeatureFormUtil, Z_jm__addChoiceGroup_3, JV.[jthis, jt2, jt3]);
     if jxp return JNULL;
@@ -131,8 +133,10 @@ i_JcGameOptionsForm_m_jinit__JcGameOptionsForm_4 :: (jthis: JV, a1: JV, a2: JV, 
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__get_0, JV.[]);
     if jxp return JNULL;
-    jss_JcChoice();
-    if jxp return JNULL;
+    #if !jck_X_JcChoice_f_MULTIPLE {
+        jss_JcChoice();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcChoice[X_JcChoice_f_MULTIPLE];
     jt4 = jr_send(v_l__gameFeatureFormUtil, Z_jm__addChoiceGroup_3, JV.[jthis, jt2, jt3]);
     if jxp return JNULL;
@@ -228,8 +232,10 @@ i_JcGameOptionsForm_m_jm__addTextFields_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jt2 = jr_send(v_l__gameConfigurationTextInput, Z_jm__getText_0, JV.[]);
         if jxp return JNULL;
-        jss_JcTextField();
-        if jxp return JNULL;
+        #if !jck_X_JcTextField_f_ANY {
+            jss_JcTextField();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcTextField[X_JcTextField_f_ANY];
         jt4 = s_JcTextField_m_jnew_4(jt1, jt2, jI(30), jt3);
         if jxp return JNULL;

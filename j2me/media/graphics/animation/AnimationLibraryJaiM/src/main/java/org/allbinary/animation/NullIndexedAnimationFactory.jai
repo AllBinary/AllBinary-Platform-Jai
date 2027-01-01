@@ -8,7 +8,9 @@
 //@fld Q_f__NULL__ANIMATION
 jsv_JcNullIndexedAnimationFactory: [2] JV;
 X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__ARRAY :: 0;
+jck_X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__ARRAY :: false;
 X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__FACTORY :: 1;
+jck_X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__FACTORY :: false;
 jsd_JcNullIndexedAnimationFactory :: () {
     jsv_JcNullIndexedAnimationFactory[0] = JNULL;
     jsv_JcNullIndexedAnimationFactory[1] = JNULL;

@@ -96,8 +96,10 @@ i_JcAndroidDebug_m_jinit__JcAndroidDebug_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcLong();
-    if jxp return JNULL;
+    #if !jck_X_JcLong_f_MAX__VALUE {
+        jss_JcLong();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLong[X_JcLong_f_MAX__VALUE];
     jr_setf(jthis, Q_f__startTime, jt1);
     if jxp return JNULL;
@@ -127,8 +129,10 @@ i_JcAndroidDebug_m_jm__start_0 :: (jthis: JV) -> JV {
 }
 i_JcAndroidDebug_m_jm__stop_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcLong();
-    if jxp return JNULL;
+    #if !jck_X_JcLong_f_MAX__VALUE {
+        jss_JcLong();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLong[X_JcLong_f_MAX__VALUE];
     jr_setf(jthis, Q_f__startTime, jt1);
     if jxp return JNULL;

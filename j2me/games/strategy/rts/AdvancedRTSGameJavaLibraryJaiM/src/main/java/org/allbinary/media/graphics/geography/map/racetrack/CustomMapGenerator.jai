@@ -236,8 +236,10 @@ i_JcCustomMapGenerator_m_jm__getCustomType_3 :: (jthis: JV, a1: JV, a2: JV, a3: 
         jt2 = jr_send(jt1, Z_jm__getLayerInterface_1, JV.[v_l__cellPosition]);
         if jxp return JNULL;
         v_l__layer = jt2;
-        jss_JcAllBinaryLayer();
-        if jxp return JNULL;
+        #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+            jss_JcAllBinaryLayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
         if jr_jeq(v_l__layer, jt1) {
             return v_l__emptyType;

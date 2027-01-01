@@ -16,6 +16,7 @@
 //@sel Z_jm__isEnabled_0
 jsv_JcInApplicationPurchaseFactory: [1] JV;
 X_JcInApplicationPurchaseFactory_f_instance :: 0;
+jck_X_JcInApplicationPurchaseFactory_f_instance :: false;
 jsd_JcInApplicationPurchaseFactory :: () {
     jsv_JcInApplicationPurchaseFactory[0] = JNULL;
 }

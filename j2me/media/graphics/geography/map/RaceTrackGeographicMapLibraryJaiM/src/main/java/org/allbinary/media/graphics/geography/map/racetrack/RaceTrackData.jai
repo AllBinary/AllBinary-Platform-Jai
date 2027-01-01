@@ -161,13 +161,17 @@ i_JcRaceTrackData_m_jinit__JcRaceTrackData_7 :: (jthis: JV, a1: JV, a2: JV, a3: 
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     jr_setf(jthis, Q_f__tileSetImage, jt1);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     jr_setf(jthis, Q_f__miniTileSetImage, jt1);
     if jxp return JNULL;

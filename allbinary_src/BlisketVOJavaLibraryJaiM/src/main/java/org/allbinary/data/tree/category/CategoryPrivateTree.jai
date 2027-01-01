@@ -88,8 +88,10 @@ i_JcCategoryPrivateTree_m_jinit__JcCategoryPrivateTree_1 :: (jthis: JV, a1: JV) 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -119,8 +121,10 @@ i_JcCategoryPrivateTree_m_jm__save_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = jr_getf(jthis, Q_f__lockObject);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -162,8 +166,10 @@ i_JcCategoryPrivateTree_m_jm__save_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(v_l__cryptFileWriter, Z_jm__write_2, JV.[jt1, v_l__document]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -196,8 +202,10 @@ i_JcCategoryPrivateTree_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = jr_send(v_l__categoryFile, Z_jm__delete_0, JV.[]);
         if jxp return JNULL;
         if jr_tb(jt1) {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -221,8 +229,10 @@ i_JcCategoryPrivateTree_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
             }
         }
     } else {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;

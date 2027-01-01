@@ -21,16 +21,27 @@
 //@fld Q_f__grid
 jsv_JcCanvasDom: [11] JV;
 X_JcCanvasDom_f_FRAME :: 0;
+jck_X_JcCanvasDom_f_FRAME :: true;
 X_JcCanvasDom_f_ROTATE :: 1;
+jck_X_JcCanvasDom_f_ROTATE :: true;
 X_JcCanvasDom_f_SIZE :: 2;
+jck_X_JcCanvasDom_f_SIZE :: true;
 X_JcCanvasDom_f_X :: 3;
+jck_X_JcCanvasDom_f_X :: true;
 X_JcCanvasDom_f_Y :: 4;
+jck_X_JcCanvasDom_f_Y :: true;
 X_JcCanvasDom_f_ZOOM :: 5;
+jck_X_JcCanvasDom_f_ZOOM :: true;
 X_JcCanvasDom_f_GRID :: 6;
+jck_X_JcCanvasDom_f_GRID :: true;
 X_JcCanvasDom_f_ENABLED :: 7;
+jck_X_JcCanvasDom_f_ENABLED :: true;
 X_JcCanvasDom_f_POSSIBLE :: 8;
+jck_X_JcCanvasDom_f_POSSIBLE :: true;
 X_JcCanvasDom_f_GRAPHICITEMS :: 9;
+jck_X_JcCanvasDom_f_GRAPHICITEMS :: true;
 X_JcCanvasDom_f_REAL__SIZE :: 10;
+jck_X_JcCanvasDom_f_REAL__SIZE :: true;
 jsd_JcCanvasDom :: () {
     jsv_JcCanvasDom[0] = JNULL;
     jsv_JcCanvasDom[1] = JNULL;
@@ -43,6 +54,7 @@ jsd_JcCanvasDom :: () {
     jsv_JcCanvasDom[8] = JNULL;
     jsv_JcCanvasDom[9] = JNULL;
     jsv_JcCanvasDom[10] = JNULL;
+    s_JcCanvasDom_m_jclinitBlockConst_0();
 }
 jci_JcCanvasDom: bool;
 jcf_JcCanvasDom: bool;
@@ -780,5 +792,19 @@ i_JcCanvasDom_m_jm__getGrid_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__grid);
     if jxp return JNULL;
     return jt1;
+}
+s_JcCanvasDom_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcCanvasDom[X_JcCanvasDom_f_FRAME] = jr_s("frame");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_ROTATE] = jr_s("rotate");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_SIZE] = jr_s("size");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_X] = jr_s("X");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_Y] = jr_s("Y");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_ZOOM] = jr_s("zoom");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_GRID] = jr_s("grid");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_ENABLED] = jr_s("enabled");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_POSSIBLE] = jr_s("possible");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_GRAPHICITEMS] = jr_s("graphicItems");
+    jsv_JcCanvasDom[X_JcCanvasDom_f_REAL__SIZE] = jr_s("realSize");
+    return JNULL;
 }
 

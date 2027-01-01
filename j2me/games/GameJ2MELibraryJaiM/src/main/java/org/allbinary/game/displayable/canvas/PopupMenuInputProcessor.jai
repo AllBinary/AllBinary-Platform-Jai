@@ -125,8 +125,10 @@ i_JcPopupMenuInputProcessor_m_jm__processInput_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__key: JV = a1;
     v_l__gameCanvas: JV;
     jt1: JV;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__STAR {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__STAR];
     if jr_jeq(v_l__key, jt1) {
         jt1 = jr_send(jthis, Z_jm__getCanvas_0, JV.[]);

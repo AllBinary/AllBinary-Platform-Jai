@@ -11,6 +11,7 @@
 //@fld Q_f__NULL__MAP
 jsv_JcStdUtil: [1] JV;
 X_JcStdUtil_f_instance :: 0;
+jck_X_JcStdUtil_f_instance :: false;
 jsd_JcStdUtil :: () {
     jsv_JcStdUtil[0] = JNULL;
 }

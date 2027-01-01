@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcSimpleShaderInitializer_0
 jsv_JcSimpleShaderInitializer: [1] JV;
 X_JcSimpleShaderInitializer_f_instanceC :: 0;
+jck_X_JcSimpleShaderInitializer_f_instanceC :: false;
 jsd_JcSimpleShaderInitializer :: () {
     jsv_JcSimpleShaderInitializer[0] = JNULL;
 }

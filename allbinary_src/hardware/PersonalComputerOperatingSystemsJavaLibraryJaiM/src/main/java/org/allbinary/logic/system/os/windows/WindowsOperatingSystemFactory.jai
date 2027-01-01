@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcWindowsOperatingSystemFactory: [1] JV;
 X_JcWindowsOperatingSystemFactory_f_instance :: 0;
+jck_X_JcWindowsOperatingSystemFactory_f_instance :: false;
 jsd_JcWindowsOperatingSystemFactory :: () {
     jsv_JcWindowsOperatingSystemFactory[0] = JNULL;
 }
@@ -197,8 +198,10 @@ i_JcWindowsOperatingSystemFactory_m_jm__getOperatingSystemInstance_0 :: (jthis: 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -219,8 +222,10 @@ i_JcWindowsOperatingSystemFactory_m_jm__getOperatingSystemInstance_0 :: (jthis: 
                 jt4 = jr_send(jt1, Z_jm__put_4, JV.[jt2, jthis, jt3, v_l__e]);
                 if jxp return JNULL;
             }
-            jss_JcNoOperatingSystem();
-            if jxp return JNULL;
+            #if !jck_X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM {
+                jss_JcNoOperatingSystem();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcNoOperatingSystem[X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM];
             return jt1;
         }

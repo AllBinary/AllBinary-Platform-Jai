@@ -8,6 +8,7 @@
 //@sel Z_jm__completedTask_1
 jsv_JcPathFindingThreadPool: [1] JV;
 X_JcPathFindingThreadPool_f_instance :: 0;
+jck_X_JcPathFindingThreadPool_f_instance :: false;
 jsd_JcPathFindingThreadPool :: () {
     jsv_JcPathFindingThreadPool[0] = JNULL;
 }
@@ -96,8 +97,10 @@ i_JcPathFindingThreadPool_m_jinit__JcPathFindingThreadPool_3 :: (jthis: JV, a1: 
     v_l__numThreads: JV = a2;
     v_l__priority: JV = a3;
     jt1, jt2: JV;
-    jss_JcThreadPool();
-    if jxp return JNULL;
+    #if !jck_X_JcThreadPool_f_NORMAL__PRIORITY {
+        jss_JcThreadPool();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
     jt2 = i_JcThreadPool_m_jinit__JcThreadPool_3(jthis, v_l__poolName, v_l__numThreads, jt1);
     if jxp return JNULL;

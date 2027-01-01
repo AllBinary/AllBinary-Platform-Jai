@@ -105,8 +105,10 @@ i_JcTouchButtonInput_m_jinit__JcTouchButtonInput_2 :: (jthis: JV, a1: JV, a2: JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__TOUCH__BUTTON__SOURCE__ID, jt2);
     if jxp return JNULL;
-    jss_JcGameKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
     jr_setf(jthis, Q_f__gameKeyEvent, jt1);
     if jxp return JNULL;

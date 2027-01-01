@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPropertyInitUtil_0
 jsv_JcPropertyInitUtil: [1] JV;
 X_JcPropertyInitUtil_f_instance :: 0;
+jck_X_JcPropertyInitUtil_f_instance :: false;
 jsd_JcPropertyInitUtil :: () {
     jsv_JcPropertyInitUtil[0] = JNULL;
 }

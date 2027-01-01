@@ -122,8 +122,10 @@ i_JcShippingAddressesView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jb1: bool;
     jex1: JV;
     while jty1 := true {
-        jss_JcShippingAddressData();
-        if jxp break jty1;
+        #if !jck_X_JcShippingAddressData_f_MULTIPLE {
+            jss_JcShippingAddressData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcShippingAddressData[X_JcShippingAddressData_f_MULTIPLE];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -151,8 +153,10 @@ i_JcShippingAddressesView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             v_l__index = jr_inc(v_l__index, #char "i", jI(1));
             if jxp break jty1;
         }
-        jss_JcStreetAddressData();
-        if jxp break jty1;
+        #if !jck_X_JcStreetAddressData_f_NUMBEROFADDRESSES {
+            jss_JcStreetAddressData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_NUMBEROFADDRESSES];
         jt2 = jr_getf(jthis, Q_f__streetAddressList);
         if jxp break jty1;
@@ -173,8 +177,10 @@ i_JcShippingAddressesView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -223,8 +229,10 @@ i_JcShippingAddressesView_m_jm__view_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

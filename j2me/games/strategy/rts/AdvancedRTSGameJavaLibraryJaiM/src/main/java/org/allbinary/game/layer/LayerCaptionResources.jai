@@ -5,6 +5,7 @@
 //@fld Q_f__RESOURCE
 jsv_JcLayerCaptionResources: [1] JV;
 X_JcLayerCaptionResources_f_instance :: 0;
+jck_X_JcLayerCaptionResources_f_instance :: false;
 jsd_JcLayerCaptionResources :: () {
     jsv_JcLayerCaptionResources[0] = JNULL;
 }

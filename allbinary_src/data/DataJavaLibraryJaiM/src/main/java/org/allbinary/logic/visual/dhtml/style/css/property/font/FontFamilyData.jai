@@ -6,6 +6,7 @@
 //@fld Q_f__VALUE
 jsv_JcFontFamilyData: [1] JV;
 X_JcFontFamilyData_f_instance :: 0;
+jck_X_JcFontFamilyData_f_instance :: false;
 jsd_JcFontFamilyData :: () {
     jsv_JcFontFamilyData[0] = JNULL;
 }

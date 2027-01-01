@@ -164,8 +164,10 @@ i_JcImageHealthGraphic_m_jm__paint_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_getf(jthis, Q_f__y);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jt7 = jr_send(v_l__graphics, Z_jm__drawImage_4, JV.[jt3, jt4, jt5, jt6]);
     if jxp return JNULL;

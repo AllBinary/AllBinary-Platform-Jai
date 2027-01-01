@@ -36,6 +36,7 @@
 //@fld Q_f__sqlStrings
 jsv_JcAbSqlTableUtil: [1] JV;
 X_JcAbSqlTableUtil_f_instance :: 0;
+jck_X_JcAbSqlTableUtil_f_instance :: false;
 jsd_JcAbSqlTableUtil :: () {
     jsv_JcAbSqlTableUtil[0] = JNULL;
 }
@@ -241,8 +242,10 @@ i_JcAbSqlTableUtil_m_jm__getOutputStream_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
         jt4 = jr_cat(jt1, jt3);
         if jxp break jty1;
         v_l__fileName = jt4;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -294,8 +297,10 @@ i_JcAbSqlTableUtil_m_jm__getOutputStream_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -370,8 +375,10 @@ i_JcAbSqlTableUtil_m_jm__backupFile_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> 
         jt2 = s_JcAbPath_m_jnew_1(jt1);
         if jxp break jty1;
         v_l__backupAbPath = jt2;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -429,8 +436,10 @@ i_JcAbSqlTableUtil_m_jm__backupFile_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -574,8 +583,10 @@ i_JcAbSqlTableUtil_m_jm__backupTable_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = s_JcDirectory_m_jm__create_1(jt1);
         if jxp break jty1;
         if !(jr_tb(jt2)) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -677,8 +688,10 @@ i_JcAbSqlTableUtil_m_jm__backupTable_1 :: (jthis: JV, a1: JV) -> JV {
             jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
             if jxp break jty1;
             v_l__sqlStatementLine = jt1;
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -736,8 +749,10 @@ i_JcAbSqlTableUtil_m_jm__backupTable_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -821,8 +836,10 @@ i_JcAbSqlTableUtil_m_jm__restoreTable_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jt2 = s_JcDirectory_m_jm__create_1(jt1);
             if jxp break jty1;
             if jr_tb(jt2) {
-                jss_JcLogConfigTypes();
-                if jxp break jty1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jty1;
@@ -910,8 +927,10 @@ i_JcAbSqlTableUtil_m_jm__restoreTable_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         if jxp break jty1;
         jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[v_l__end]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -989,8 +1008,10 @@ i_JcAbSqlTableUtil_m_jm__restoreTable_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

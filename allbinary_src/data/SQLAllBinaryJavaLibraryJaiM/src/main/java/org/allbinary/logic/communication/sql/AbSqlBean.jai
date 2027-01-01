@@ -168,8 +168,10 @@ i_JcAbSqlBean_m_jm__getField_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
             jt1 = jr_send(v_l__rset, Z_jm__getString_1, JV.[v_l__requestedField]);
             if jxp break jty1;
             v_l__field = jt1;
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -218,8 +220,10 @@ i_JcAbSqlBean_m_jm__getField_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -376,8 +380,10 @@ i_JcAbSqlBean_m_jm__getField_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jt1 = jr_send(v_l__rset, Z_jm__getString_1, JV.[v_l__requestedField]);
             if jxp break jty1;
             v_l__field = jt1;
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -429,8 +435,10 @@ i_JcAbSqlBean_m_jm__getField_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
             if jxp return JNULL;
             v_l__sqlStatement = jt1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -606,8 +614,10 @@ i_JcAbSqlBean_m_jm__isSubsetOfEntry_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> 
                 jt2 = jr_send(v_l__field, Z_jm__compareTo_1, JV.[jt1]);
                 if jxp break jty1;
                 if !jr_jeq(jt2, jI(0)) {
-                    jss_JcGLOBALS2();
-                    if jxp break jty1;
+                    #if !jck_X_JcGLOBALS2_f_NOTASUBSET {
+                        jss_JcGLOBALS2();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_NOTASUBSET];
                     return jt1;
                 }
@@ -618,13 +628,17 @@ i_JcAbSqlBean_m_jm__isSubsetOfEntry_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> 
         jt1 = jr_send(v_l__rset, Z_jm__getRow_0, JV.[]);
         if jxp break jty1;
         if !jr_jeq(jt1, jI(1)) {
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_NOTASUBSET {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_NOTASUBSET];
             return jt1;
         } else {
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_ISASUBSET {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_ISASUBSET];
             return jt1;
         }
@@ -639,8 +653,10 @@ i_JcAbSqlBean_m_jm__isSubsetOfEntry_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> 
             jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
             if jxp return JNULL;
             v_l__sqlStatement = jt1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

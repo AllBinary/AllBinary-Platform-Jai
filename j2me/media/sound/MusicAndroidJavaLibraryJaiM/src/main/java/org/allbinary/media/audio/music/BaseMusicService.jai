@@ -132,8 +132,10 @@ i_JcBaseMusicService_m_jinit__JcBaseMusicService_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__WAITING__FOR__MUSIC__TO__END, jr_s("Waiting for music to end"));
     if jxp return JNULL;
-    jss_JcNullAndroidCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+        jss_JcNullAndroidCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER];
     jr_setf(jthis, Q_f__player, jt1);
     if jxp return JNULL;
@@ -200,8 +202,10 @@ i_JcBaseMusicService_m_jm__onDestroy_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__player);
     if jxp return JNULL;
-    jss_JcNullAndroidCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+        jss_JcNullAndroidCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER];
     if !jr_jeq(jt1, jt2) {
         jt1 = jr_getf(jthis, Q_f__logUtil);
@@ -235,8 +239,10 @@ i_JcBaseMusicService_m_jm__pause_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = jr_getf(jthis, Q_f__player);
     if jxp return JNULL;
-    jss_JcNullAndroidCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+        jss_JcNullAndroidCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER];
     if !jr_jeq(jt1, jt2) {
         jt1 = jr_getf(jthis, Q_f__logUtil);
@@ -263,8 +269,10 @@ i_JcBaseMusicService_m_jm__resume_0 :: (jthis: JV) -> JV {
     jb1: bool;
     jt1 = jr_getf(jthis, Q_f__player);
     if jxp return JNULL;
-    jss_JcNullAndroidCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+        jss_JcNullAndroidCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER];
     jb1 = !jr_jeq(jt1, jt2);
     if jb1 {
@@ -355,8 +363,10 @@ i_JcBaseMusicService_m_jm__onStartCommand_3 :: (jthis: JV, a1: JV, a2: JV, a3: J
     jt1: JV;
     jt1 = jr_send(jthis, Z_jm__onStartCommandIntent_1, JV.[v_l__intent]);
     if jxp return JNULL;
-    jss_JcService();
-    if jxp return JNULL;
+    #if !jck_X_JcService_f_START__STICKY {
+        jss_JcService();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcService[X_JcService_f_START__STICKY];
     return jt1;
 }
@@ -463,8 +473,10 @@ i_JcBaseMusicService_m_jm__onStartCommandIntent_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt1 = jr_getf(jthis, Q_f__player);
         if jxp return JNULL;
-        jss_JcNullAndroidCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+            jss_JcNullAndroidCanvas();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER];
         jb1 = !jr_jeq(jt1, jt2);
         if jb1 {

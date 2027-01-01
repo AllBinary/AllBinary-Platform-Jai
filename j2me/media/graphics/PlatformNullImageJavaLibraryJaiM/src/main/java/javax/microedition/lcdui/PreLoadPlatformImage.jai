@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPreLoadPlatformImage_0
 jsv_JcPreLoadPlatformImage: [1] JV;
 X_JcPreLoadPlatformImage_f_instance :: 0;
+jck_X_JcPreLoadPlatformImage_f_instance :: false;
 jsd_JcPreLoadPlatformImage :: () {
     jsv_JcPreLoadPlatformImage[0] = JNULL;
 }

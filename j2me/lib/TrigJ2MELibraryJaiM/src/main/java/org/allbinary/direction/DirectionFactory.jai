@@ -18,6 +18,7 @@
 //@fld Q_f__ALL__DIRECTION
 jsv_JcDirectionFactory: [1] JV;
 X_JcDirectionFactory_f_instance :: 0;
+jck_X_JcDirectionFactory_f_instance :: false;
 jsd_JcDirectionFactory :: () {
     jsv_JcDirectionFactory[0] = JNULL;
 }

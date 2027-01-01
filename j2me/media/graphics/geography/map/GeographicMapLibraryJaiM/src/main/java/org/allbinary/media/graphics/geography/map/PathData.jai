@@ -5,6 +5,7 @@
 //@fld Q_f__OFFSET
 jsv_JcPathData: [1] JV;
 X_JcPathData_f_instance :: 0;
+jck_X_JcPathData_f_instance :: false;
 jsd_JcPathData :: () {
     jsv_JcPathData[0] = JNULL;
 }

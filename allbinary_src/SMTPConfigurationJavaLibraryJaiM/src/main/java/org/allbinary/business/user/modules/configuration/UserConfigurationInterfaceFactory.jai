@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcUserConfigurationInterfaceFactory_0
 jsv_JcUserConfigurationInterfaceFactory: [1] JV;
 X_JcUserConfigurationInterfaceFactory_f_configurationName :: 0;
+jck_X_JcUserConfigurationInterfaceFactory_f_configurationName :: true;
 jsd_JcUserConfigurationInterfaceFactory :: () {
     jsv_JcUserConfigurationInterfaceFactory[0] = JNULL;
+    s_JcUserConfigurationInterfaceFactory_m_jclinitBlockConst_0();
 }
 jci_JcUserConfigurationInterfaceFactory: bool;
 jcf_JcUserConfigurationInterfaceFactory: bool;
@@ -95,8 +97,10 @@ s_JcUserConfigurationInterfaceFactory_m_jm__getInstance____1_1 :: (a1: JV) -> JV
     jt1, jt2, jt3: JV;
     s_JcUserConfigurationInterfaceFactory_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcUserConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserConfigurationData_f_NAME {
+        jss_JcUserConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -151,8 +155,10 @@ s_JcUserConfigurationInterfaceFactory_m_jm__getInstance____2_1 :: (a1: JV) -> JV
     if jxp return JNULL;
     jt17 = jr_str(jt16);
     if jxp return JNULL;
-    jss_JcUserConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserConfigurationData_f_UNCRYPTED__EXTENSION {
+        jss_JcUserConfigurationData();
+        if jxp return JNULL;
+    }
     jt18 = jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_UNCRYPTED__EXTENSION];
     jt19 = jr_str(jt18);
     if jxp return JNULL;
@@ -161,11 +167,15 @@ s_JcUserConfigurationInterfaceFactory_m_jm__getInstance____2_1 :: (a1: JV) -> JV
     jt21 = s_JcAbPath_m_jnew_2(jt6, jt20);
     if jxp return JNULL;
     v_l__abPath = jt21;
-    jss_JcUserConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserConfigurationData_f_UNCRYPTED__EXTENSION {
+        jss_JcUserConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_UNCRYPTED__EXTENSION];
-    jss_JcUserConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserConfigurationData_f_ENCRYPTED__EXTENSION {
+        jss_JcUserConfigurationData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_ENCRYPTED__EXTENSION];
     jt3 = s_JcCryptFileReader_m_jnew_2(jt1, jt2);
     if jxp return JNULL;
@@ -186,5 +196,9 @@ s_JcUserConfigurationInterfaceFactory_m_jm__getInstance_0 :: () -> JV {
     jt1 = s_JcUserConfiguration_m_jnew_0();
     if jxp return JNULL;
     return jt1;
+}
+s_JcUserConfigurationInterfaceFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUserConfigurationInterfaceFactory[X_JcUserConfigurationInterfaceFactory_f_configurationName] = jr_s("DefaultUserConfiguration");
+    return JNULL;
 }
 

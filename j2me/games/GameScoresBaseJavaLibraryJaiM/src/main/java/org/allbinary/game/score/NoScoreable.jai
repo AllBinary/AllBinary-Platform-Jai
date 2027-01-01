@@ -6,6 +6,7 @@
 //@sel Z_jm__removePoints_1
 jsv_JcNoScoreable: [1] JV;
 X_JcNoScoreable_f_SINGLETON :: 0;
+jck_X_JcNoScoreable_f_SINGLETON :: false;
 jsd_JcNoScoreable :: () {
     jsv_JcNoScoreable[0] = JNULL;
 }

@@ -7,6 +7,7 @@
 //@fld Q_f__initEmulator
 jsv_JcInitEmulatorFactory: [1] JV;
 X_JcInitEmulatorFactory_f_instance :: 0;
+jck_X_JcInitEmulatorFactory_f_instance :: false;
 jsd_JcInitEmulatorFactory :: () {
     jsv_JcInitEmulatorFactory[0] = JNULL;
 }

@@ -8,6 +8,7 @@
 //@fld Q_f__currentGameState
 jsv_JcGameMidletStateFactory: [1] JV;
 X_JcGameMidletStateFactory_f_INSTANCE :: 0;
+jck_X_JcGameMidletStateFactory_f_INSTANCE :: false;
 jsd_JcGameMidletStateFactory :: () {
     jsv_JcGameMidletStateFactory[0] = JNULL;
 }

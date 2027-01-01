@@ -7,6 +7,7 @@
 //@fld Q_f__commonStrings
 jsv_JcDisposalUtil: [1] JV;
 X_JcDisposalUtil_f_instance :: 0;
+jck_X_JcDisposalUtil_f_instance :: false;
 jsd_JcDisposalUtil :: () {
     jsv_JcDisposalUtil[0] = JNULL;
 }

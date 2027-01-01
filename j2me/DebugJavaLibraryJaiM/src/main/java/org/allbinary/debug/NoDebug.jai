@@ -9,6 +9,7 @@
 //@sel Z_jm__isRunning_0
 jsv_JcNoDebug: [1] JV;
 X_JcNoDebug_f_SINGLETON :: 0;
+jck_X_JcNoDebug_f_SINGLETON :: false;
 jsd_JcNoDebug :: () {
     jsv_JcNoDebug[0] = JNULL;
 }

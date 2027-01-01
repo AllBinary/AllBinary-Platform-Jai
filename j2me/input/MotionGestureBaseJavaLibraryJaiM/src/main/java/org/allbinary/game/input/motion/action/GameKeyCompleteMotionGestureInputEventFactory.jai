@@ -8,6 +8,7 @@
 //@fld Q_f__eventList
 jsv_JcGameKeyCompleteMotionGestureInputEventFactory: [1] JV;
 X_JcGameKeyCompleteMotionGestureInputEventFactory_f_SINGLETON :: 0;
+jck_X_JcGameKeyCompleteMotionGestureInputEventFactory_f_SINGLETON :: false;
 jsd_JcGameKeyCompleteMotionGestureInputEventFactory :: () {
     jsv_JcGameKeyCompleteMotionGestureInputEventFactory[0] = JNULL;
 }

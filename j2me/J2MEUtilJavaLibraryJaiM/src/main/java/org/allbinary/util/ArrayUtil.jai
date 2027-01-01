@@ -20,6 +20,7 @@
 //@fld Q_f__mathUtil
 jsv_JcArrayUtil: [1] JV;
 X_JcArrayUtil_f_instance :: 0;
+jck_X_JcArrayUtil_f_instance :: false;
 jsd_JcArrayUtil :: () {
     jsv_JcArrayUtil[0] = JNULL;
 }

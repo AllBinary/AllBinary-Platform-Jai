@@ -91,26 +91,40 @@ i_JcBasicRandomAI_m_jinit__JcBasicRandomAI_4 :: (jthis: JV, a1: JV, a2: JV, a3: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__i__random, jI(0));
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt5 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM7];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jt8 = jr_arr(JV.[jt1, jt2, jt3, jt4, jt5, jt6, jt7]);
     jr_setf(jthis, Q_f__keyArray, jt8);

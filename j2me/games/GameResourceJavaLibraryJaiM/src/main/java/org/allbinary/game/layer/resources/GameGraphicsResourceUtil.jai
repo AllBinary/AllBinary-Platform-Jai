@@ -11,6 +11,7 @@
 //@fld Q_f__name
 jsv_JcGameGraphicsResourceUtil: [1] JV;
 X_JcGameGraphicsResourceUtil_f_instance :: 0;
+jck_X_JcGameGraphicsResourceUtil_f_instance :: false;
 jsd_JcGameGraphicsResourceUtil :: () {
     jsv_JcGameGraphicsResourceUtil[0] = JNULL;
 }

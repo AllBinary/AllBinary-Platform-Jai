@@ -47,12 +47,16 @@
 //@fld Q_f__buildingSteeringVisitor
 jsv_JcUnitWaypointBehavior2: [3] JV;
 X_JcUnitWaypointBehavior2_f_runningWaypointPathList :: 0;
+jck_X_JcUnitWaypointBehavior2_f_runningWaypointPathList :: false;
 X_JcUnitWaypointBehavior2_f_TARGET__DISTANCE :: 1;
+jck_X_JcUnitWaypointBehavior2_f_TARGET__DISTANCE :: true;
 X_JcUnitWaypointBehavior2_f_TARGET__LAYER :: 2;
+jck_X_JcUnitWaypointBehavior2_f_TARGET__LAYER :: true;
 jsd_JcUnitWaypointBehavior2 :: () {
     jsv_JcUnitWaypointBehavior2[0] = JNULL;
     jsv_JcUnitWaypointBehavior2[1] = JNULL;
     jsv_JcUnitWaypointBehavior2[2] = JNULL;
+    s_JcUnitWaypointBehavior2_m_jclinitBlockConst_0();
 }
 jci_JcUnitWaypointBehavior2: bool;
 jcf_JcUnitWaypointBehavior2: bool;
@@ -221,13 +225,17 @@ i_JcUnitWaypointBehavior2_m_jinit__JcUnitWaypointBehavior2_2 :: (jthis: JV, a1: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__closeRange, jI(0));
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__nextUnvisitedPathGeographicMapCellPosition, jt1);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__afterNextUnvisitedPathGeographicMapCellPosition, jt1);
     if jxp return JNULL;
@@ -503,8 +511,10 @@ i_JcUnitWaypointBehavior2_m_jm__teleportIfNoProgress_0 :: (jthis: JV) -> JV {
         if jb1 {
             jt3 = jr_getf(jthis, Q_f__nextUnvisitedPathGeographicMapCellPosition);
             if jxp return JNULL;
-            jss_JcSimpleGeographicMapCellPositionFactory();
-            if jxp return JNULL;
+            #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                jss_JcSimpleGeographicMapCellPositionFactory();
+                if jxp return JNULL;
+            }
             jt4 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
             jb1 = !jr_jeq(jt3, jt4);
         }
@@ -709,13 +719,17 @@ i_JcUnitWaypointBehavior2_m_jm__setGeographicMapCellHistoryPath_1 :: (jthis: JV,
         if jxp return JNULL;
         return jt1;
     }
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jt2 = jr_send(jthis, Z_jm__setCurrentPathGeographicMapCellPosition_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__nextUnvisitedPathGeographicMapCellPosition, jt1);
     if jxp return JNULL;
@@ -974,8 +988,10 @@ i_JcUnitWaypointBehavior2_m_jm__visitIfAtMidPoint_1 :: (jthis: JV, a1: JV) -> JV
     jt1 = jr_getf(jthis, Q_f__associatedAdvancedRTSGameLayer);
     if jxp return JNULL;
     v_l__unitLayer = jt1;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jb1 = !jr_jeq(v_l__geographicMapCellPosition, jt1);
     if jb1 {
@@ -1417,8 +1433,10 @@ i_JcUnitWaypointBehavior2_m_jm__setWaypointPath_1 :: (jthis: JV, a1: JV) -> JV {
     if !jr_jeq(jt2, jI(0)) {
         jt1 = jr_send(jthis, Z_jm__setCurrentTargetLayerInterface_1, JV.[v_l__waypointLayer]);
         if jxp return JNULL;
-        jss_JcInteger();
-        if jxp return JNULL;
+        #if !jck_X_JcInteger_f_MAX__VALUE {
+            jss_JcInteger();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
         v_l__MAX = jt1;
         jt1 = jr_send(jthis, Z_jm__setCurrentTargetDistance_1, JV.[v_l__MAX]);
@@ -1556,8 +1574,10 @@ i_JcUnitWaypointBehavior2_m_jm__clearTarget_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__setTrackingWaypoint_1, JV.[jB(false)]);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     v_l__MAX = jt1;
     jt1 = jr_send(jthis, Z_jm__setCurrentTargetDistance_1, JV.[v_l__MAX]);
@@ -1781,6 +1801,11 @@ i_JcUnitWaypointBehavior2_m_jm__buildingChase_2 :: (jthis: JV, a1: JV, a2: JV) -
     jt2 = jr_send(jt1, Z_jm__buildingChase_2, JV.[v_l__allbinaryLayer, v_l__cellPosition]);
     if jxp return JNULL;
     return jt2;
+}
+s_JcUnitWaypointBehavior2_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUnitWaypointBehavior2[X_JcUnitWaypointBehavior2_f_TARGET__DISTANCE] = jr_s("Target Distance");
+    jsv_JcUnitWaypointBehavior2[X_JcUnitWaypointBehavior2_f_TARGET__LAYER] = jr_s("Target Layer");
+    return JNULL;
 }
 
 //@class JcUnitWaypointBehavior2_BuildingSteeringVisitor class

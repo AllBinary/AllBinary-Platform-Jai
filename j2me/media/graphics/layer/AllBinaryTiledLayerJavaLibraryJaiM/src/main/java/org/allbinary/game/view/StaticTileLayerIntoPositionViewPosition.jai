@@ -7,7 +7,9 @@
 //@sel Z_jm__getZ_0
 jsv_JcStaticTileLayerIntoPositionViewPosition: [2] JV;
 X_JcStaticTileLayerIntoPositionViewPosition_f_tiledLayer :: 0;
+jck_X_JcStaticTileLayerIntoPositionViewPosition_f_tiledLayer :: false;
 X_JcStaticTileLayerIntoPositionViewPosition_f_layer :: 1;
+jck_X_JcStaticTileLayerIntoPositionViewPosition_f_layer :: false;
 jsd_JcStaticTileLayerIntoPositionViewPosition :: () {
     jsv_JcStaticTileLayerIntoPositionViewPosition[0] = JNULL;
     jsv_JcStaticTileLayerIntoPositionViewPosition[1] = JNULL;
@@ -54,8 +56,10 @@ jcb_JcStaticTileLayerIntoPositionViewPosition :: () -> JV {
     jt1 = s_JcNullLayer_m_jm__getInstance_0();
     if jxp return JNULL;
     jsv_JcStaticTileLayerIntoPositionViewPosition[X_JcStaticTileLayerIntoPositionViewPosition_f_tiledLayer] = jt1;
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
     jsv_JcStaticTileLayerIntoPositionViewPosition[X_JcStaticTileLayerIntoPositionViewPosition_f_layer] = jt1;
     return JNULL;

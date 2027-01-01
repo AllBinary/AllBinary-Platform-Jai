@@ -11,6 +11,7 @@
 //@fld Q_f__formType
 jsv_JcPaintableForm: [1] JV;
 X_JcPaintableForm_f_NULL__PAINTABLE__FORM :: 0;
+jck_X_JcPaintableForm_f_NULL__PAINTABLE__FORM :: false;
 jsd_JcPaintableForm :: () {
     jsv_JcPaintableForm[0] = JNULL;
 }
@@ -134,8 +135,10 @@ i_JcPaintableForm_m_jinit__JcPaintableForm_4 :: (jthis: JV, a1: JV, a2: JV, a3: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__canvasStrings, jt1);
     if jxp return JNULL;
-    jss_JcRectangleFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
     jr_setf(jthis, Q_f__rectangle, jt1);
     if jxp return JNULL;

@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcAdminConfigurationData_0
 jsv_JcAdminConfigurationData: [1] JV;
 X_JcAdminConfigurationData_f_CONTEXTNAME :: 0;
+jck_X_JcAdminConfigurationData_f_CONTEXTNAME :: true;
 jsd_JcAdminConfigurationData :: () {
     jsv_JcAdminConfigurationData[0] = JNULL;
+    s_JcAdminConfigurationData_m_jclinitBlockConst_0();
 }
 jci_JcAdminConfigurationData: bool;
 jcf_JcAdminConfigurationData: bool;
@@ -71,6 +73,10 @@ i_JcAdminConfigurationData_m_jinit__JcAdminConfigurationData_0 :: (jthis: JV) ->
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcAdminConfigurationData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAdminConfigurationData[X_JcAdminConfigurationData_f_CONTEXTNAME] = jr_s("Admin");
     return JNULL;
 }
 

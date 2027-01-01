@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcWebappClassLoaderInfo_0
 jsv_JcWebappClassLoaderInfo: [2] JV;
 X_JcWebappClassLoaderInfo_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcWebappClassLoaderInfo_f_CLASS__LOCK__OBJECT :: false;
 X_JcWebappClassLoaderInfo_f_classLoader :: 1;
+jck_X_JcWebappClassLoaderInfo_f_classLoader :: false;
 jsd_JcWebappClassLoaderInfo :: () {
     jsv_JcWebappClassLoaderInfo[0] = JNULL;
     jsv_JcWebappClassLoaderInfo[1] = JNULL;

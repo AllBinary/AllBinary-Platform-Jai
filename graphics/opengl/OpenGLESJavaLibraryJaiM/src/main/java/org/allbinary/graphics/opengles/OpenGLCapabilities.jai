@@ -49,6 +49,7 @@
 //@fld Q_f__vertexBufferObjectSupport
 jsv_JcOpenGLCapabilities: [1] JV;
 X_JcOpenGLCapabilities_f_instance :: 0;
+jck_X_JcOpenGLCapabilities_f_instance :: false;
 jsd_JcOpenGLCapabilities :: () {
     jsv_JcOpenGLCapabilities[0] = JNULL;
 }
@@ -309,8 +310,10 @@ i_JcOpenGLCapabilities_m_jm__initCapabilities_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = s_JcStringMaker_m_jnew_0();
         if jxp break jty1;
         v_l__stringBuffer = jt1;
-        jss_JcGL10();
-        if jxp break jty1;
+        #if !jck_X_JcGL10_f_GL__VERSION {
+            jss_JcGL10();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__VERSION];
         jt2 = jr_send(v_l__gl, Z_jm__glGetString_1, JV.[jt1]);
         if jxp break jty1;
@@ -431,22 +434,28 @@ i_JcOpenGLCapabilities_m_jm__initCapabilities_1 :: (jthis: JV, a1: JV) -> JV {
             }
         }
         if jxp break jty1;
-        jss_JcGL10();
-        if jxp break jty1;
+        #if !jck_X_JcGL10_f_GL__RENDERER {
+            jss_JcGL10();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__RENDERER];
         jt2 = jr_send(v_l__gl, Z_jm__glGetString_1, JV.[jt1]);
         if jxp break jty1;
         jr_setf(jthis, Q_f__glRenderer, jt2);
         if jxp break jty1;
-        jss_JcGL10();
-        if jxp break jty1;
+        #if !jck_X_JcGL10_f_GL__VENDOR {
+            jss_JcGL10();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__VENDOR];
         jt2 = jr_send(v_l__gl, Z_jm__glGetString_1, JV.[jt1]);
         if jxp break jty1;
         jr_setf(jthis, Q_f__glVendor, jt2);
         if jxp break jty1;
-        jss_JcGL10();
-        if jxp break jty1;
+        #if !jck_X_JcGL10_f_GL__EXTENSIONS {
+            jss_JcGL10();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__EXTENSIONS];
         jt2 = jr_send(v_l__gl, Z_jm__glGetString_1, JV.[jt1]);
         if jxp break jty1;
@@ -756,8 +765,10 @@ i_JcOpenGLCapabilities_m_jm__initCapabilities_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = jr_newarr(JV.[jI(1)], jI(0));
         if jxp break jty1;
         v_l__maxTextureSizeArray = jt1;
-        jss_JcGL10();
-        if jxp break jty1;
+        #if !jck_X_JcGL10_f_GL__MAX__TEXTURE__SIZE {
+            jss_JcGL10();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__MAX__TEXTURE__SIZE];
         jt2 = jr_send(v_l__gl, Z_jm__glGetIntegerv_3, JV.[jt1, v_l__maxTextureSizeArray, jI(0)]);
         if jxp break jty1;

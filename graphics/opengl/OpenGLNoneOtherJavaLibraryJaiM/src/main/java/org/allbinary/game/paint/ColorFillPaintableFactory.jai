@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstance_2
 jsv_JcColorFillPaintableFactory: [1] JV;
 X_JcColorFillPaintableFactory_f_instance :: 0;
+jck_X_JcColorFillPaintableFactory_f_instance :: false;
 jsd_JcColorFillPaintableFactory :: () {
     jsv_JcColorFillPaintableFactory[0] = JNULL;
 }

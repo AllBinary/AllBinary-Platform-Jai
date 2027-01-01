@@ -12,6 +12,7 @@
 //@fld Q_f__LINE
 jsv_JcPointsDomUtil: [1] JV;
 X_JcPointsDomUtil_f_instance :: 0;
+jck_X_JcPointsDomUtil_f_instance :: false;
 jsd_JcPointsDomUtil :: () {
     jsv_JcPointsDomUtil[0] = JNULL;
 }

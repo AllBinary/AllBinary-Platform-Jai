@@ -15,6 +15,7 @@
 //@fld Q_f__height
 jsv_JcCountedLayersHudPaintable: [1] JV;
 X_JcCountedLayersHudPaintable_f_XXStringWidth :: 0;
+jck_X_JcCountedLayersHudPaintable_f_XXStringWidth :: false;
 jsd_JcCountedLayersHudPaintable :: () {
     jsv_JcCountedLayersHudPaintable[0] = jI(0);
 }

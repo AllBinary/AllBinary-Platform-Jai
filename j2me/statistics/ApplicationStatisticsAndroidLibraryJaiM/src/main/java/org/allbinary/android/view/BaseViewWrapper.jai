@@ -6,6 +6,7 @@
 //@sel Z_jm__postInvalidate_0
 jsv_JcBaseViewWrapper: [1] JV;
 X_JcBaseViewWrapper_f_NULL__VIEW__WRAPPER :: 0;
+jck_X_JcBaseViewWrapper_f_NULL__VIEW__WRAPPER :: false;
 jsd_JcBaseViewWrapper :: () {
     jsv_JcBaseViewWrapper[0] = JNULL;
 }

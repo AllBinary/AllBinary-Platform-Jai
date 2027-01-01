@@ -14,6 +14,7 @@
 //@fld Q_f__lastHalfHeight
 jsv_JcGameTickDisplayInfoSingleton: [1] JV;
 X_JcGameTickDisplayInfoSingleton_f_instance :: 0;
+jck_X_JcGameTickDisplayInfoSingleton_f_instance :: false;
 jsd_JcGameTickDisplayInfoSingleton :: () {
     jsv_JcGameTickDisplayInfoSingleton[0] = JNULL;
 }

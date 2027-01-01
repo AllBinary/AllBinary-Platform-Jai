@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcBillingAddressHelperFactory: [2] JV;
 X_JcBillingAddressHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcBillingAddressHelperFactory_f_CLASSNAME :: true;
 X_JcBillingAddressHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcBillingAddressHelperFactory_f_FACTORYNAME :: true;
 jsd_JcBillingAddressHelperFactory :: () {
     jsv_JcBillingAddressHelperFactory[0] = JNULL;
     jsv_JcBillingAddressHelperFactory[1] = JNULL;
+    s_JcBillingAddressHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcBillingAddressHelperFactory: bool;
 jcf_JcBillingAddressHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcBillingAddressHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: J
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcBillingAddressHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcBillingAddressHelperFactory[X_JcBillingAddressHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BillingAddressHelper");
+    jsv_JcBillingAddressHelperFactory[X_JcBillingAddressHelperFactory_f_FACTORYNAME] = jr_s("BillingAddressHelperFactory");
+    return JNULL;
 }
 

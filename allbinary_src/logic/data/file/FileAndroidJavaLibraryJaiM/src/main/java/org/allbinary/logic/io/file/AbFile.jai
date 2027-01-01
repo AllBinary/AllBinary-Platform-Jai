@@ -41,6 +41,7 @@
 //@fld Q_f__file
 jsv_JcAbFile: [1] JV;
 X_JcAbFile_f_NULL__FILE :: 0;
+jck_X_JcAbFile_f_NULL__FILE :: false;
 jsd_JcAbFile :: () {
     jsv_JcAbFile[0] = JNULL;
 }

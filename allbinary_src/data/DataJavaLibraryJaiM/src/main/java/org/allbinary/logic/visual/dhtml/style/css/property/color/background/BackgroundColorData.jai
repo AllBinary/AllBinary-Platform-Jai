@@ -5,6 +5,7 @@
 //@fld Q_f__VALUE
 jsv_JcBackgroundColorData: [1] JV;
 X_JcBackgroundColorData_f_instance :: 0;
+jck_X_JcBackgroundColorData_f_instance :: false;
 jsd_JcBackgroundColorData :: () {
     jsv_JcBackgroundColorData[0] = JNULL;
 }

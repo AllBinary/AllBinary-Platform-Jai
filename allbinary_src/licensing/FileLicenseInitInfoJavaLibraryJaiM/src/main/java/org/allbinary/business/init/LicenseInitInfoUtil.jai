@@ -16,6 +16,7 @@
 //@fld Q_f__filePath
 jsv_JcLicenseInitInfoUtil: [1] JV;
 X_JcLicenseInitInfoUtil_f_instance :: 0;
+jck_X_JcLicenseInitInfoUtil_f_instance :: false;
 jsd_JcLicenseInitInfoUtil :: () {
     jsv_JcLicenseInitInfoUtil[0] = JNULL;
 }

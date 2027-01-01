@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAndroidAPI1KeyFactory_0
 jsv_JcAndroidAPI1KeyFactory: [1] JV;
 X_JcAndroidAPI1KeyFactory_f_instance :: 0;
+jck_X_JcAndroidAPI1KeyFactory_f_instance :: false;
 jsd_JcAndroidAPI1KeyFactory :: () {
     jsv_JcAndroidAPI1KeyFactory[0] = JNULL;
 }

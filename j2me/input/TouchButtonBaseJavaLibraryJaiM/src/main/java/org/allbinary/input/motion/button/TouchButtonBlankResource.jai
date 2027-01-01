@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTouchButtonBlankResource_0
 jsv_JcTouchButtonBlankResource: [1] JV;
 X_JcTouchButtonBlankResource_f_instance :: 0;
+jck_X_JcTouchButtonBlankResource_f_instance :: false;
 jsd_JcTouchButtonBlankResource :: () {
     jsv_JcTouchButtonBlankResource[0] = JNULL;
 }

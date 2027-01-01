@@ -133,13 +133,17 @@ i_JcImageArrayBaseRotationAnimation_m_jinit__JcImageArrayBaseRotationAnimation_3
     if jxp return JNULL;
     jr_setf(jthis, Q_f__imageModifierUtil, jt1);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE__ARRAY {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE__ARRAY];
     jr_setf(jthis, Q_f__imageArray, jt1);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;

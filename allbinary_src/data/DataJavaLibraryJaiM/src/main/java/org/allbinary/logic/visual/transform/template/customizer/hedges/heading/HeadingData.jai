@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcHeadingData_0
 jsv_JcHeadingData: [1] JV;
 X_JcHeadingData_f_NAME :: 0;
+jck_X_JcHeadingData_f_NAME :: true;
 jsd_JcHeadingData :: () {
     jsv_JcHeadingData[0] = JNULL;
+    s_JcHeadingData_m_jclinitBlockConst_0();
 }
 jci_JcHeadingData: bool;
 jcf_JcHeadingData: bool;
@@ -71,6 +73,10 @@ i_JcHeadingData_m_jinit__JcHeadingData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcHeadingData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcHeadingData[X_JcHeadingData_f_NAME] = jr_s("HEADER_NAME");
     return JNULL;
 }
 

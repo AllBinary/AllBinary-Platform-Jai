@@ -12,8 +12,11 @@
 //@fld Q_f__actionsStringBuffer
 jsv_JcFrameLog: [3] JV;
 X_JcFrameLog_f_frameBytes :: 0;
+jck_X_JcFrameLog_f_frameBytes :: false;
 X_JcFrameLog_f_info :: 1;
+jck_X_JcFrameLog_f_info :: false;
 X_JcFrameLog_f_actions :: 2;
+jck_X_JcFrameLog_f_actions :: false;
 jsd_JcFrameLog :: () {
     jsv_JcFrameLog[0] = JNULL;
     jsv_JcFrameLog[1] = JNULL;
@@ -180,8 +183,10 @@ i_JcFrameLog_m_jm__write_0 :: (jthis: JV) -> JV {
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__filePathStringBuffer = jt1;
-    jss_JcImageOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcImageOutputData_f_SAVE__PATH {
+        jss_JcImageOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageOutputData[X_JcImageOutputData_f_SAVE__PATH];
     jt2 = jr_send(v_l__filePathStringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;

@@ -20,6 +20,7 @@
 //@fld Q_f__PARTIAL
 jsv_JcTransformInfoData: [1] JV;
 X_JcTransformInfoData_f_instance :: 0;
+jck_X_JcTransformInfoData_f_instance :: false;
 jsd_JcTransformInfoData :: () {
     jsv_JcTransformInfoData[0] = JNULL;
 }

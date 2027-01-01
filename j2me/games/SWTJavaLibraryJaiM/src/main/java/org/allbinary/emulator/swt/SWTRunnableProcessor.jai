@@ -5,6 +5,7 @@
 //@sel Z_jm__process_1
 jsv_JcSWTRunnableProcessor: [1] JV;
 X_JcSWTRunnableProcessor_f_instanceR :: 0;
+jck_X_JcSWTRunnableProcessor_f_instanceR :: false;
 jsd_JcSWTRunnableProcessor :: () {
     jsv_JcSWTRunnableProcessor[0] = JNULL;
 }

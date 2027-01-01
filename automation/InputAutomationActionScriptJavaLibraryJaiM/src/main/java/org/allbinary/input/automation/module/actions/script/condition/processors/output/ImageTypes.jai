@@ -130,8 +130,10 @@ i_JcImageTypes_m_jinit__JcImageTypes_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__childNode = jt1;
         jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
         if jxp return JNULL;
-        jss_JcImageActionScriptOutputData();
-        if jxp return JNULL;
+        #if !jck_X_JcImageActionScriptOutputData_f_TYPE {
+            jss_JcImageActionScriptOutputData();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_TYPE];
         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
         if jxp return JNULL;
@@ -204,8 +206,10 @@ i_JcImageTypes_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__imageType: JV;
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
-    jss_JcImageActionScriptOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcImageActionScriptOutputData_f_TYPES {
+        jss_JcImageActionScriptOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_TYPES];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;
@@ -226,8 +230,10 @@ i_JcImageTypes_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__get_1, JV.[v_l__index]);
         if jxp return JNULL;
         v_l__imageType = jt2;
-        jss_JcImageActionScriptOutputData();
-        if jxp return JNULL;
+        #if !jck_X_JcImageActionScriptOutputData_f_TYPE {
+            jss_JcImageActionScriptOutputData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_TYPE];
         jt2 = jr_send(v_l__imageType, Z_jm__getName_0, JV.[]);
         if jxp return JNULL;

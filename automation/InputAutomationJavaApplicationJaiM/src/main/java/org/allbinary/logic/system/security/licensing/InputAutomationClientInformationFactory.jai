@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcInputAutomationClientInformationFactory_0
 jsv_JcInputAutomationClientInformationFactory: [1] JV;
 X_JcInputAutomationClientInformationFactory_f_instance :: 0;
+jck_X_JcInputAutomationClientInformationFactory_f_instance :: false;
 jsd_JcInputAutomationClientInformationFactory :: () {
     jsv_JcInputAutomationClientInformationFactory[0] = JNULL;
 }

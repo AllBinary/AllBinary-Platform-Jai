@@ -8,6 +8,7 @@
 //@fld Q_f__START__INPUT__MAPPING
 jsv_JcDemoGameMidletStateFactory: [1] JV;
 X_JcDemoGameMidletStateFactory_f_STATE :: 0;
+jck_X_JcDemoGameMidletStateFactory_f_STATE :: false;
 jsd_JcDemoGameMidletStateFactory :: () {
     jsv_JcDemoGameMidletStateFactory[0] = JNULL;
 }

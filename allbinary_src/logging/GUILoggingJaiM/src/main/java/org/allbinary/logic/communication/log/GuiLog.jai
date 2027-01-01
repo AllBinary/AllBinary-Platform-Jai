@@ -14,6 +14,7 @@
 //@fld Q_f__commonStrings
 jsv_JcGuiLog: [1] JV;
 X_JcGuiLog_f_instance :: 0;
+jck_X_JcGuiLog_f_instance :: false;
 jsd_JcGuiLog :: () {
     jsv_JcGuiLog[0] = JNULL;
 }

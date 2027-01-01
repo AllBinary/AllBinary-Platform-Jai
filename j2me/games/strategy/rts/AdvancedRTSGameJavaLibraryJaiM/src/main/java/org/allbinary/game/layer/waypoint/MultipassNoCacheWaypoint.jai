@@ -149,8 +149,10 @@ i_JcMultipassNoCacheWaypoint_m_jm__getPathFindingInfo_1 :: (jthis: JV, a1: JV) -
     if jxp return JNULL;
     v_l__endGeographicMapCellPosition = jt1;
     if jr_jeq(v_l__endGeographicMapCellPosition, JNULL) {
-        jss_JcPathFindingInfo();
-        if jxp return JNULL;
+        #if !jck_X_JcPathFindingInfo_f_NULL__PATH__FINDING__INFO {
+            jss_JcPathFindingInfo();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPathFindingInfo[X_JcPathFindingInfo_f_NULL__PATH__FINDING__INFO];
         return jt1;
     }
@@ -160,8 +162,10 @@ i_JcMultipassNoCacheWaypoint_m_jm__getPathFindingInfo_1 :: (jthis: JV, a1: JV) -
         jt2 = jr_send(jt1, Z_jm__shouldHandleStartSameAsEnd_0, JV.[]);
         if jxp return JNULL;
         if jr_tb(jt2) {
-            jss_JcPathFindingInfo();
-            if jxp return JNULL;
+            #if !jck_X_JcPathFindingInfo_f_NULL__PATH__FINDING__INFO {
+                jss_JcPathFindingInfo();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcPathFindingInfo[X_JcPathFindingInfo_f_NULL__PATH__FINDING__INFO];
             return jt1;
         } else {

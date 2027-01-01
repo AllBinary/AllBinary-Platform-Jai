@@ -12,6 +12,7 @@
 //@fld Q_f__geographicMapDirectionUtil
 jsv_JcRaceTrackAdjacentDropCellPositionGenerator: [1] JV;
 X_JcRaceTrackAdjacentDropCellPositionGenerator_f_SINGLETON :: 0;
+jck_X_JcRaceTrackAdjacentDropCellPositionGenerator_f_SINGLETON :: false;
 jsd_JcRaceTrackAdjacentDropCellPositionGenerator :: () {
     jsv_JcRaceTrackAdjacentDropCellPositionGenerator[0] = JNULL;
 }
@@ -138,8 +139,10 @@ i_JcRaceTrackAdjacentDropCellPositionGenerator_m_jm__getFirstNonRoadAdjacentCell
     v_l__index: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     v_l__nonRoadGeographicMapCellPosition = jt1;
     jt1 = jr_getf(jthis, Q_f__raceTrackGeographicMap);
@@ -229,8 +232,10 @@ i_JcRaceTrackAdjacentDropCellPositionGenerator_m_jm__update_2 :: (jthis: JV, a1:
     }
     jt1 = jr_getf(jthis, Q_f__hashtable);
     if jxp return JNULL;
-    jss_JcAllBinaryGameLayerManager();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryGameLayerManager_f_ID {
+        jss_JcAllBinaryGameLayerManager();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcAllBinaryGameLayerManager[X_JcAllBinaryGameLayerManager_f_ID];
     jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__allBinaryGameLayerManager]);
     if jxp return JNULL;

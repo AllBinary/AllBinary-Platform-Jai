@@ -7,6 +7,7 @@
 //@fld Q_f__LARGE__BUTTON
 jsv_JcCommonButtons: [1] JV;
 X_JcCommonButtons_f_instance :: 0;
+jck_X_JcCommonButtons_f_instance :: false;
 jsd_JcCommonButtons :: () {
     jsv_JcCommonButtons[0] = JNULL;
 }

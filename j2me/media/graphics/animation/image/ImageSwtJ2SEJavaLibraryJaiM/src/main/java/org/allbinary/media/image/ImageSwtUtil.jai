@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcImageSwtUtil_0
 jsv_JcImageSwtUtil: [1] JV;
 X_JcImageSwtUtil_f_instance :: 0;
+jck_X_JcImageSwtUtil_f_instance :: false;
 jsd_JcImageSwtUtil :: () {
     jsv_JcImageSwtUtil[0] = JNULL;
 }

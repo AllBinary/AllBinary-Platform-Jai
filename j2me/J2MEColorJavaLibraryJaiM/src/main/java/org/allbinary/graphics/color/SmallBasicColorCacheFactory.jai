@@ -10,6 +10,7 @@
 //@fld Q_f__colorIndex
 jsv_JcSmallBasicColorCacheFactory: [1] JV;
 X_JcSmallBasicColorCacheFactory_f_instance :: 0;
+jck_X_JcSmallBasicColorCacheFactory_f_instance :: false;
 jsd_JcSmallBasicColorCacheFactory :: () {
     jsv_JcSmallBasicColorCacheFactory[0] = JNULL;
 }

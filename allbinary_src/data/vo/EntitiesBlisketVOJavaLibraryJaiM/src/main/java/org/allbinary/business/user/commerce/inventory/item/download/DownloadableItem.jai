@@ -201,8 +201,10 @@ i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1 :: (jthis: JV, a1: JV) -
     jt1, jt2, jt3: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -224,57 +226,73 @@ i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1 :: (jthis: JV, a1: JV) -
     if jxp return JNULL;
     jr_setf(jthis, Q_f__enabled, jt3);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_SYSTEM {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_SYSTEM];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__system, jt2);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_PLATFORM {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_PLATFORM];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__platform, jt2);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_SPECIAL__NAME {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_SPECIAL__NAME];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__specialName, jt2);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_VERSION {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VERSION];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__version, jt2);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_CHANGES {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_CHANGES];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__changes, jt2);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_LICENSE__FILE {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_LICENSE__FILE];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__licenseFile, jt2);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_FILE {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_FILE];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__file, jt2);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_SIZE {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_SIZE];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -292,8 +310,10 @@ i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1 :: (jthis: JV, a1: JV) -
         jr_setf(jthis, Q_f__size, jI(0));
         if jxp return JNULL;
     }
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_VALID__TIME {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -308,38 +328,50 @@ i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1 :: (jthis: JV, a1: JV) -
         jr_setf(jthis, Q_f__validTime, jt1);
         if jxp return JNULL;
     } else {
-        jss_JcDownloadItemData();
-        if jxp return JNULL;
+        #if !jck_X_JcDownloadItemData_f_VALID__TIME__YEARS {
+            jss_JcDownloadItemData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__YEARS];
         jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;
         v_l__totalYears = jt2;
-        jss_JcDownloadItemData();
-        if jxp return JNULL;
+        #if !jck_X_JcDownloadItemData_f_VALID__TIME__MONTHS {
+            jss_JcDownloadItemData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__MONTHS];
         jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;
         v_l__totalMonths = jt2;
-        jss_JcDownloadItemData();
-        if jxp return JNULL;
+        #if !jck_X_JcDownloadItemData_f_VALID__TIME__DAYS {
+            jss_JcDownloadItemData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__DAYS];
         jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;
         v_l__totalDays = jt2;
-        jss_JcDownloadItemData();
-        if jxp return JNULL;
+        #if !jck_X_JcDownloadItemData_f_VALID__TIME__HOURS {
+            jss_JcDownloadItemData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__HOURS];
         jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;
         v_l__totalHours = jt2;
-        jss_JcDownloadItemData();
-        if jxp return JNULL;
+        #if !jck_X_JcDownloadItemData_f_VALID__TIME__MINUTES {
+            jss_JcDownloadItemData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__MINUTES];
         jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;
         v_l__totalMinutes = jt2;
-        jss_JcDownloadItemData();
-        if jxp return JNULL;
+        #if !jck_X_JcDownloadItemData_f_VALID__TIME__SECONDS {
+            jss_JcDownloadItemData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME__SECONDS];
         jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;
@@ -352,8 +384,10 @@ i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1 :: (jthis: JV, a1: JV) -
         jr_setf(jthis, Q_f__validTime, v_l__totalTime);
         if jxp return JNULL;
     }
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_RETRIES {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_RETRIES];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -449,8 +483,10 @@ i_JcDownloadableItem_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__values = jt2;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID];
     jt2 = jr_send(jthis, Z_jm__getId_0, JV.[]);
     if jxp return JNULL;
@@ -472,57 +508,73 @@ i_JcDownloadableItem_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__values, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_SYSTEM {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_SYSTEM];
     jt2 = jr_send(jthis, Z_jm__getSystem_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_PLATFORM {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_PLATFORM];
     jt2 = jr_send(jthis, Z_jm__getPlatform_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_SPECIAL__NAME {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_SPECIAL__NAME];
     jt2 = jr_send(jthis, Z_jm__getSpecialName_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_VERSION {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VERSION];
     jt2 = jr_send(jthis, Z_jm__getVersion_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_CHANGES {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_CHANGES];
     jt2 = jr_send(jthis, Z_jm__getChanges_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_LICENSE__FILE {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_LICENSE__FILE];
     jt2 = jr_send(jthis, Z_jm__getLicenseFile_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_FILE {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_FILE];
     jt2 = jr_send(jthis, Z_jm__getFile_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_SIZE {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_SIZE];
     jt2 = jr_send(jthis, Z_jm__getSize_0, JV.[]);
     if jxp return JNULL;
@@ -530,8 +582,10 @@ i_JcDownloadableItem_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_VALID__TIME {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_VALID__TIME];
     jt2 = jr_send(jthis, Z_jm__getValidTime_0, JV.[]);
     if jxp return JNULL;
@@ -539,8 +593,10 @@ i_JcDownloadableItem_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_RETRIES {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_RETRIES];
     jt2 = jr_send(jthis, Z_jm__getRetries_0, JV.[]);
     if jxp return JNULL;

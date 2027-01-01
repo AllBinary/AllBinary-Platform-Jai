@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcDownloadItemsHelperFactory: [2] JV;
 X_JcDownloadItemsHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcDownloadItemsHelperFactory_f_CLASSNAME :: true;
 X_JcDownloadItemsHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcDownloadItemsHelperFactory_f_FACTORYNAME :: true;
 jsd_JcDownloadItemsHelperFactory :: () {
     jsv_JcDownloadItemsHelperFactory[0] = JNULL;
     jsv_JcDownloadItemsHelperFactory[1] = JNULL;
+    s_JcDownloadItemsHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcDownloadItemsHelperFactory: bool;
 jcf_JcDownloadItemsHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcDownloadItemsHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcDownloadItemsHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcDownloadItemsHelperFactory[X_JcDownloadItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.DownloadItemsHelper");
+    jsv_JcDownloadItemsHelperFactory[X_JcDownloadItemsHelperFactory_f_FACTORYNAME] = jr_s("DownloadItemsHelperFactory");
+    return JNULL;
 }
 

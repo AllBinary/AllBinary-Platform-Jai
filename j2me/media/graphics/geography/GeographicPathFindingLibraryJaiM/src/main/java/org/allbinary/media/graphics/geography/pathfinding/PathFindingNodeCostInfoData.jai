@@ -6,6 +6,7 @@
 //@fld Q_f__MAX__NODE__COST
 jsv_JcPathFindingNodeCostInfoData: [1] JV;
 X_JcPathFindingNodeCostInfoData_f_instance :: 0;
+jck_X_JcPathFindingNodeCostInfoData_f_instance :: false;
 jsd_JcPathFindingNodeCostInfoData :: () {
     jsv_JcPathFindingNodeCostInfoData[0] = JNULL;
 }
@@ -85,13 +86,17 @@ i_JcPathFindingNodeCostInfoData_m_jinit__JcPathFindingNodeCostInfoData_0 :: (jth
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jr_setf(jthis, Q_f__MAX__TOTAL__COST, jt1);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_op_div_i(jt1, jI(10000));
     if jxp return JNULL;

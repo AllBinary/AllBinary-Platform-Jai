@@ -7,6 +7,7 @@
 //@sel Z_jm__setDestroyed_1
 jsv_JcDestroyableBaseBehavior: [1] JV;
 X_JcDestroyableBaseBehavior_f_instance :: 0;
+jck_X_JcDestroyableBaseBehavior_f_instance :: false;
 jsd_JcDestroyableBaseBehavior :: () {
     jsv_JcDestroyableBaseBehavior[0] = JNULL;
 }

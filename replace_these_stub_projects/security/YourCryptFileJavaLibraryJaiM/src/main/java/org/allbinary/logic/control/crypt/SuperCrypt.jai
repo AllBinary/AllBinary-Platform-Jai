@@ -6,6 +6,7 @@
 //@sel Z_jm__decrypt_1
 jsv_JcSuperCrypt: [1] JV;
 X_JcSuperCrypt_f_KEYMAX :: 0;
+jck_X_JcSuperCrypt_f_KEYMAX :: false;
 jsd_JcSuperCrypt :: () {
     jsv_JcSuperCrypt[0] = jI(0);
 }

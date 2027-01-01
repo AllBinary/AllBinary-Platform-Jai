@@ -6,6 +6,7 @@
 //@fld Q_f__baseGameStatistics
 jsv_JcNullDisplayable: [1] JV;
 X_JcNullDisplayable_f_SINGLETON :: 0;
+jck_X_JcNullDisplayable_f_SINGLETON :: false;
 jsd_JcNullDisplayable :: () {
     jsv_JcNullDisplayable[0] = JNULL;
 }

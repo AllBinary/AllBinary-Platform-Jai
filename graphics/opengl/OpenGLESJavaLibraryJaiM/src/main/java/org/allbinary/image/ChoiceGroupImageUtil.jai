@@ -8,6 +8,7 @@
 //@sel Z_jm__update____2_1
 jsv_JcChoiceGroupImageUtil: [1] JV;
 X_JcChoiceGroupImageUtil_f_instance :: 0;
+jck_X_JcChoiceGroupImageUtil_f_instance :: false;
 jsd_JcChoiceGroupImageUtil :: () {
     jsv_JcChoiceGroupImageUtil[0] = JNULL;
 }

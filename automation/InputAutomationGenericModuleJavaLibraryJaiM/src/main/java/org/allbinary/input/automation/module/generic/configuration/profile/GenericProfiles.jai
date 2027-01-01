@@ -16,12 +16,16 @@
 //@fld Q_f__fileName
 jsv_JcGenericProfiles: [3] JV;
 X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH :: 0;
+jck_X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH :: true;
 X_JcGenericProfiles_f_DEFAULT__PROFILE__ACTIONS__PATH :: 1;
+jck_X_JcGenericProfiles_f_DEFAULT__PROFILE__ACTIONS__PATH :: false;
 X_JcGenericProfiles_f_DEFAULT__FILE :: 2;
+jck_X_JcGenericProfiles_f_DEFAULT__FILE :: false;
 jsd_JcGenericProfiles :: () {
     jsv_JcGenericProfiles[0] = JNULL;
     jsv_JcGenericProfiles[1] = JNULL;
     jsv_JcGenericProfiles[2] = JNULL;
+    s_JcGenericProfiles_m_jclinitBlockConst_0();
 }
 jci_JcGenericProfiles: bool;
 jcf_JcGenericProfiles: bool;
@@ -175,8 +179,10 @@ i_JcGenericProfiles_m_jinit__JcGenericProfiles_1 :: (jthis: JV, a1: JV) -> JV {
         jt3 = s_JcDomDocumentHelper_m_jm__create_1(jt2);
         if jxp return JNULL;
         v_l__document = jt3;
-        jss_JcGenericProfilesData();
-        if jxp return JNULL;
+        #if !jck_X_JcGenericProfilesData_f_NAME {
+            jss_JcGenericProfilesData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGenericProfilesData[X_JcGenericProfilesData_f_NAME];
         jt2 = jr_send(v_l__document, Z_jm__getElementsByTagName_1, JV.[jt1]);
         if jxp return JNULL;
@@ -199,8 +205,10 @@ i_JcGenericProfiles_m_jinit__JcGenericProfiles_1 :: (jthis: JV, a1: JV) -> JV {
             jt2 = jr_send(jthis, Z_jm__initProfiles_1, JV.[jt1]);
             if jxp return JNULL;
         } else {
-            jss_JcGenericProfileActionData();
-            if jxp return JNULL;
+            #if !jck_X_JcGenericProfileActionData_f_NAME {
+                jss_JcGenericProfileActionData();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcGenericProfileActionData[X_JcGenericProfileActionData_f_NAME];
             jt2 = jr_str(jt1);
             if jxp return JNULL;
@@ -275,8 +283,10 @@ i_JcGenericProfiles_m_jm__initProfiles_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__profileNameNode = jt1;
         jt1 = jr_send(v_l__profileNameNode, Z_jm__getNodeName_0, JV.[]);
         if jxp return JNULL;
-        jss_JcGenericProfileData();
-        if jxp return JNULL;
+        #if !jck_X_JcGenericProfileData_f_NAME {
+            jss_JcGenericProfileData();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcGenericProfileData[X_JcGenericProfileData_f_NAME];
         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
         if jxp return JNULL;
@@ -401,8 +411,10 @@ i_JcGenericProfiles_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__genericProfile: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
-    jss_JcGenericProfilesData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfilesData_f_NAME {
+        jss_JcGenericProfilesData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfilesData[X_JcGenericProfilesData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;
@@ -474,6 +486,10 @@ i_JcGenericProfiles_m_jm__save_0 :: (jthis: JV) -> JV {
     v_l__documentString = jt2;
     jt1 = jr_send(v_l__idOutData, Z_jm__writeBytes_1, JV.[v_l__documentString]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcGenericProfiles_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH] = jr_s("./modules/configs/profiles/");
     return JNULL;
 }
 

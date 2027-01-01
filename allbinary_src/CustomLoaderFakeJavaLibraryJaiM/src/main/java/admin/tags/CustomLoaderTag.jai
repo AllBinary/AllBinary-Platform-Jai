@@ -130,8 +130,10 @@ i_JcCustomLoaderTag_m_jm__setCustomLoaderWebappPath_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -159,8 +161,10 @@ i_JcCustomLoaderTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -187,8 +191,10 @@ i_JcCustomLoaderTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         if !jr_jeq(jt1, JNULL) {
             jt1 = jr_getf(jthis, Q_f__command);
             if jxp break jty1;
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_SET {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_SET];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp break jty1;
@@ -197,8 +203,10 @@ i_JcCustomLoaderTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                 if jxp break jty1;
             }
         }
-        jss_JcCustomTagSupport();
-        if jxp break jty1;
+        #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+            jss_JcCustomTagSupport();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
         return jt1;
         break jty1;
@@ -213,8 +221,10 @@ i_JcCustomLoaderTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcCustomTagSupport();
-            if jxp return JNULL;
+            #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                jss_JcCustomTagSupport();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
             return jt1;
         } else if jr_catch_match(jex1, string.["JcException"]) {
@@ -225,8 +235,10 @@ i_JcCustomLoaderTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcCustomTagSupport();
-            if jxp return JNULL;
+            #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                jss_JcCustomTagSupport();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
             return jt1;
         }

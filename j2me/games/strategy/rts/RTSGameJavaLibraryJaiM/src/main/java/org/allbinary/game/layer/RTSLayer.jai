@@ -117,12 +117,16 @@
 //@fld Q_f__layerDistanceUtil
 jsv_JcRTSLayer: [3] JV;
 X_JcRTSLayer_f_id :: 0;
+jck_X_JcRTSLayer_f_id :: true;
 X_JcRTSLayer_f_MAIN__INDEX :: 1;
+jck_X_JcRTSLayer_f_MAIN__INDEX :: true;
 X_JcRTSLayer_f_SECONDARY__INDEX :: 2;
+jck_X_JcRTSLayer_f_SECONDARY__INDEX :: true;
 jsd_JcRTSLayer :: () {
     jsv_JcRTSLayer[0] = jI(0);
     jsv_JcRTSLayer[1] = jI(0);
     jsv_JcRTSLayer[2] = jI(0);
+    s_JcRTSLayer_m_jclinitBlockConst_0();
 }
 jci_JcRTSLayer: bool;
 jcf_JcRTSLayer: bool;
@@ -383,8 +387,10 @@ s_JcRTSLayer_m_jm__createSimulatedInstance_1 :: (a1: JV) -> JV {
     jt1 = s_JcNullIndexedAnimationFactory_m_jm__getFactoryInstance_0();
     if jxp return JNULL;
     v_l__nullIndexedAnimationInterfaceFactoryInterface = jt1;
-    jss_JcRemoteInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcRemoteInfo_f_REMOTE__INFO {
+        jss_JcRemoteInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcRemoteInfo[X_JcRemoteInfo_f_REMOTE__INFO];
     jt2 = s_JcGroupFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -398,15 +404,19 @@ s_JcRTSLayer_m_jm__createSimulatedInstance_1 :: (a1: JV) -> JV {
     if jxp return JNULL;
     jt7 = jr_getf(jt6, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcHealth();
-    if jxp return JNULL;
+    #if !jck_X_JcHealth_f_NULL__HEALTH {
+        jss_JcHealth();
+        if jxp return JNULL;
+    }
     jt8 = jsv_JcHealth[X_JcHealth_f_NULL__HEALTH];
     jt9 = s_JcNullRTSFormInputFactory_m_jm__getInstance_0();
     if jxp return JNULL;
     jt10 = s_JcNullIndexedAnimationFactory_m_jm__getFactoryInstance_0();
     if jxp return JNULL;
-    jss_JcRectangleFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory();
+        if jxp return JNULL;
+    }
     jt11 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
     jt12 = s_JcTileLayerPositionIntoViewPosition_m_jnew_0();
     if jxp return JNULL;
@@ -508,8 +518,10 @@ i_JcRTSLayer_m_jinit__JcRTSLayer_16 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: J
     if jxp return JNULL;
     jr_setf(jthis, Q_f__BUILD__VALUE, jI(63));
     if jxp return JNULL;
-    jss_JcHealth();
-    if jxp return JNULL;
+    #if !jck_X_JcHealth_f_NULL__HEALTH {
+        jss_JcHealth();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcHealth[X_JcHealth_f_NULL__HEALTH];
     jr_setf(jthis, Q_f__healthInterface, jt1);
     if jxp return JNULL;
@@ -1278,6 +1290,12 @@ i_JcRTSLayer_m_jm__setRotationAnimationInterface_1 :: (jthis: JV, a1: JV) -> JV 
     v_l__rotationAnimationInterface: JV = a1;
     jr_setf(jthis, Q_f__indexedButShouldBeRotationAnimationInterface, v_l__rotationAnimationInterface);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcRTSLayer_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcRTSLayer[X_JcRTSLayer_f_id] = jI(0);
+    jsv_JcRTSLayer[X_JcRTSLayer_f_MAIN__INDEX] = jI(0);
+    jsv_JcRTSLayer[X_JcRTSLayer_f_SECONDARY__INDEX] = jI(1);
     return JNULL;
 }
 

@@ -32,6 +32,7 @@
 //@fld Q_f__hashMap
 jsv_JcGenericProfileActions: [1] JV;
 X_JcGenericProfileActions_f_DEFAULT__PROFILE__ACTIONS__PATH :: 0;
+jck_X_JcGenericProfileActions_f_DEFAULT__PROFILE__ACTIONS__PATH :: false;
 jsd_JcGenericProfileActions :: () {
     jsv_JcGenericProfileActions[0] = JNULL;
 }
@@ -115,8 +116,10 @@ jdisp_JcGenericProfileActions :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcGenericProfileActions :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
-    jss_JcGenericProfiles();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH {
+        jss_JcGenericProfiles();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfiles[X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH];
     jt2 = jr_str(jt1);
     if jxp return JNULL;
@@ -390,8 +393,10 @@ i_JcGenericProfileActions_m_jm__fileInit_1 :: (jthis: JV, a1: JV) -> JV {
     jt3 = s_JcDomDocumentHelper_m_jm__create_1(jt2);
     if jxp return JNULL;
     v_l__document = jt3;
-    jss_JcGenericProfileActionsData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionsData_f_NAME {
+        jss_JcGenericProfileActionsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionsData[X_JcGenericProfileActionsData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__getElementsByTagName_1, JV.[jt1]);
     if jxp return JNULL;
@@ -426,8 +431,10 @@ i_JcGenericProfileActions_m_jm__fileInit_1 :: (jthis: JV, a1: JV) -> JV {
             jt1 = jr_send(jthis, Z_jm__initActions_1, JV.[v_l__nodeList]);
             if jxp return JNULL;
         } else {
-            jss_JcGenericProfileActionData();
-            if jxp return JNULL;
+            #if !jck_X_JcGenericProfileActionData_f_NAME {
+                jss_JcGenericProfileActionData();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcGenericProfileActionData[X_JcGenericProfileActionData_f_NAME];
             jt2 = jr_str(jt1);
             if jxp return JNULL;
@@ -508,8 +515,10 @@ i_JcGenericProfileActions_m_jm__initActions_1 :: (jthis: JV, a1: JV) -> JV {
             jt3 = jr_send(jt1, Z_jm__add_1, JV.[jt2]);
             if jxp return JNULL;
         } else {
-            jss_JcGenericProfileActionData();
-            if jxp return JNULL;
+            #if !jck_X_JcGenericProfileActionData_f_NAME {
+                jss_JcGenericProfileActionData();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcGenericProfileActionData[X_JcGenericProfileActionData_f_NAME];
             jt2 = jr_str(jt1);
             if jxp return JNULL;
@@ -621,8 +630,10 @@ i_JcGenericProfileActions_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__nextGenericProfileAction: JV;
     jt1, jt2: JV;
     jb1: bool;
-    jss_JcGenericProfileActionsData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionsData_f_NAME {
+        jss_JcGenericProfileActionsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionsData[X_JcGenericProfileActionsData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;

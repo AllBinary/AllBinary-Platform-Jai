@@ -122,8 +122,10 @@ i_JcBasicGroupItemsEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -151,8 +153,10 @@ i_JcBasicGroupItemsEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -189,8 +193,10 @@ i_JcBasicGroupItemsEntity_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp break jty1;
         jt3 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__deleteWhere_2, JV.[jt2, v_l__value]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -220,8 +226,10 @@ i_JcBasicGroupItemsEntity_m_jm__delete_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -287,8 +295,10 @@ i_JcBasicGroupItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt14 = jr_send(jt11, Z_jm__append_1, JV.[jt13]);
     if jxp return JNULL;
-    jss_JcBasicGroupItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGroupItemData_f_ITEM__ONE {
+        jss_JcBasicGroupItemData();
+        if jxp return JNULL;
+    }
     jt15 = jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__ONE];
     jt16 = jr_send(jt14, Z_jm__append_1, JV.[jt15]);
     if jxp return JNULL;
@@ -298,8 +308,10 @@ i_JcBasicGroupItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt19 = jr_send(jt16, Z_jm__append_1, JV.[jt18]);
     if jxp return JNULL;
-    jss_JcBasicGroupItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGroupItemData_f_ITEM__TWO {
+        jss_JcBasicGroupItemData();
+        if jxp return JNULL;
+    }
     jt20 = jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__TWO];
     jt21 = jr_send(jt19, Z_jm__append_1, JV.[jt20]);
     if jxp return JNULL;
@@ -309,8 +321,10 @@ i_JcBasicGroupItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt24 = jr_send(jt21, Z_jm__append_1, JV.[jt23]);
     if jxp return JNULL;
-    jss_JcBasicGroupItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGroupItemData_f_ITEM__THREE {
+        jss_JcBasicGroupItemData();
+        if jxp return JNULL;
+    }
     jt25 = jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__THREE];
     jt26 = jr_send(jt24, Z_jm__append_1, JV.[jt25]);
     if jxp return JNULL;
@@ -320,8 +334,10 @@ i_JcBasicGroupItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt29 = jr_send(jt26, Z_jm__append_1, JV.[jt28]);
     if jxp return JNULL;
-    jss_JcBasicGroupItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGroupItemData_f_ITEM__FOUR {
+        jss_JcBasicGroupItemData();
+        if jxp return JNULL;
+    }
     jt30 = jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__FOUR];
     jt31 = jr_send(jt29, Z_jm__append_1, JV.[jt30]);
     if jxp return JNULL;
@@ -331,8 +347,10 @@ i_JcBasicGroupItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt34 = jr_send(jt31, Z_jm__append_1, JV.[jt33]);
     if jxp return JNULL;
-    jss_JcBasicGroupItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGroupItemData_f_ITEM__FIVE {
+        jss_JcBasicGroupItemData();
+        if jxp return JNULL;
+    }
     jt35 = jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__FIVE];
     jt36 = jr_send(jt34, Z_jm__append_1, JV.[jt35]);
     if jxp return JNULL;
@@ -342,8 +360,10 @@ i_JcBasicGroupItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt39 = jr_send(jt36, Z_jm__append_1, JV.[jt38]);
     if jxp return JNULL;
-    jss_JcBasicGroupItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGroupItemData_f_ITEM__SIX {
+        jss_JcBasicGroupItemData();
+        if jxp return JNULL;
+    }
     jt40 = jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__SIX];
     jt41 = jr_send(jt39, Z_jm__append_1, JV.[jt40]);
     if jxp return JNULL;
@@ -353,8 +373,10 @@ i_JcBasicGroupItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt44 = jr_send(jt41, Z_jm__append_1, JV.[jt43]);
     if jxp return JNULL;
-    jss_JcBasicGroupItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGroupItemData_f_ITEM__SEVEN {
+        jss_JcBasicGroupItemData();
+        if jxp return JNULL;
+    }
     jt45 = jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__SEVEN];
     jt46 = jr_send(jt44, Z_jm__append_1, JV.[jt45]);
     if jxp return JNULL;
@@ -364,8 +386,10 @@ i_JcBasicGroupItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt49 = jr_send(jt46, Z_jm__append_1, JV.[jt48]);
     if jxp return JNULL;
-    jss_JcBasicGroupItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGroupItemData_f_ITEM__EIGHT {
+        jss_JcBasicGroupItemData();
+        if jxp return JNULL;
+    }
     jt50 = jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__EIGHT];
     jt51 = jr_send(jt49, Z_jm__append_1, JV.[jt50]);
     if jxp return JNULL;
@@ -375,8 +399,10 @@ i_JcBasicGroupItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt54 = jr_send(jt51, Z_jm__append_1, JV.[jt53]);
     if jxp return JNULL;
-    jss_JcBasicGroupItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGroupItemData_f_ITEM__NINE {
+        jss_JcBasicGroupItemData();
+        if jxp return JNULL;
+    }
     jt55 = jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__NINE];
     jt56 = jr_send(jt54, Z_jm__append_1, JV.[jt55]);
     if jxp return JNULL;
@@ -386,8 +412,10 @@ i_JcBasicGroupItemsEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt59 = jr_send(jt56, Z_jm__append_1, JV.[jt58]);
     if jxp return JNULL;
-    jss_JcBasicGroupItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGroupItemData_f_ITEM__TEN {
+        jss_JcBasicGroupItemData();
+        if jxp return JNULL;
+    }
     jt60 = jsv_JcBasicGroupItemData[X_JcBasicGroupItemData_f_ITEM__TEN];
     jt61 = jr_send(jt59, Z_jm__append_1, JV.[jt60]);
     if jxp return JNULL;

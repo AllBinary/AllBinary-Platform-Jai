@@ -29,8 +29,10 @@
 //@fld Q_f__currentIndex
 jsv_JcBasicArrayList: [1] JV;
 X_JcBasicArrayList_f_SIZE :: 0;
+jck_X_JcBasicArrayList_f_SIZE :: true;
 jsd_JcBasicArrayList :: () {
     jsv_JcBasicArrayList[0] = JNULL;
+    s_JcBasicArrayList_m_jclinitBlockConst_0();
 }
 jci_JcBasicArrayList: bool;
 jcf_JcBasicArrayList: bool;
@@ -946,5 +948,9 @@ i_JcBasicArrayList_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcBasicArrayList_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcBasicArrayList[X_JcBasicArrayList_f_SIZE] = jr_s(", Size: ");
+    return JNULL;
 }
 

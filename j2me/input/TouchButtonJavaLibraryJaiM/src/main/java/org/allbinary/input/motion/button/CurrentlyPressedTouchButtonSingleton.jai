@@ -11,6 +11,7 @@
 //@fld Q_f__list
 jsv_JcCurrentlyPressedTouchButtonSingleton: [1] JV;
 X_JcCurrentlyPressedTouchButtonSingleton_f_instance :: 0;
+jck_X_JcCurrentlyPressedTouchButtonSingleton_f_instance :: false;
 jsd_JcCurrentlyPressedTouchButtonSingleton :: () {
     jsv_JcCurrentlyPressedTouchButtonSingleton[0] = JNULL;
 }

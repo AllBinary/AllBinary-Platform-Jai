@@ -7,6 +7,7 @@
 //@fld Q_f__vector
 jsv_JcSetLicenseInitInfo: [1] JV;
 X_JcSetLicenseInitInfo_f_stdinput :: 0;
+jck_X_JcSetLicenseInitInfo_f_stdinput :: false;
 jsd_JcSetLicenseInitInfo :: () {
     jsv_JcSetLicenseInitInfo[0] = JNULL;
 }
@@ -43,8 +44,10 @@ jdisp_JcSetLicenseInitInfo :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcSetLicenseInitInfo :: () -> JV {
     jt1, jt2, jt3: JV;
-    jss_JcSystem();
-    if jxp return JNULL;
+    #if !jck_X_JcSystem_f_in {
+        jss_JcSystem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSystem[X_JcSystem_f_in];
     jt2 = s_JcInputStreamReader_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -94,8 +97,10 @@ i_JcSetLicenseInitInfo_m_jinit__JcSetLicenseInitInfo_1 :: (jthis: JV, a1: JV) ->
     if jxp return JNULL;
     jt1 = s_JcLicenseInitInfoUtil_m_jm__getInstance_0();
     if jxp return JNULL;
-    jss_JcPrintLicenseInitInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcPrintLicenseInitInfo_f_PATH {
+        jss_JcPrintLicenseInitInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPrintLicenseInitInfo[X_JcPrintLicenseInitInfo_f_PATH];
     jt3 = jr_str(jt2);
     if jxp return JNULL;
@@ -176,8 +181,10 @@ i_JcSetLicenseInitInfo_m_jm__createNewLicenseInitInfo_1 :: (jthis: JV, a1: JV) -
         if jxp break jty1;
         jt1 = jr_send(v_l__licenseInitInfo, Z_jm__clearServers_0, JV.[]);
         if jxp break jty1;
-        jss_JcPrintLicenseInitInfo();
-        if jxp break jty1;
+        #if !jck_X_JcPrintLicenseInitInfo_f_PATH {
+            jss_JcPrintLicenseInitInfo();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcPrintLicenseInitInfo[X_JcPrintLicenseInitInfo_f_PATH];
         jt2 = jr_str(jt1);
         if jxp break jty1;

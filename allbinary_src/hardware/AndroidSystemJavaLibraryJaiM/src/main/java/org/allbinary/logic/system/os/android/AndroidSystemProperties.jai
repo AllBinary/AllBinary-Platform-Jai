@@ -32,6 +32,7 @@
 //@fld Q_f__commonStrings
 jsv_JcAndroidSystemProperties: [1] JV;
 X_JcAndroidSystemProperties_f_SINGLETON :: 0;
+jck_X_JcAndroidSystemProperties_f_SINGLETON :: false;
 jsd_JcAndroidSystemProperties :: () {
     jsv_JcAndroidSystemProperties[0] = JNULL;
 }
@@ -291,85 +292,109 @@ i_JcAndroidSystemProperties_m_jm__getPhoneType_0 :: (jthis: JV) -> JV {
 }
 i_JcAndroidSystemProperties_m_jm__getBoard_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_BOARD {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_BOARD];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getBrand_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_BRAND {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_BRAND];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getDevice_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_DEVICE {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_DEVICE];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getFingerprint_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_FINGERPRINT {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_FINGERPRINT];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getHost_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_HOST {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_HOST];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getId_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_ID {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_ID];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getModel_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_MODEL {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_MODEL];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getProduct_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_PRODUCT {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_PRODUCT];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getTags_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_TAGS {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_TAGS];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getTime_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_TIME {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_TIME];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getType_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_TYPE {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_TYPE];
     return jt1;
 }
 i_JcAndroidSystemProperties_m_jm__getUser_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_USER {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_USER];
     return jt1;
 }

@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstance_0
 jsv_JcTouchButtonsBuilderFactory: [1] JV;
 X_JcTouchButtonsBuilderFactory_f_NO__TOUCH__BUTTON__BUILDER__FACTORY :: 0;
+jck_X_JcTouchButtonsBuilderFactory_f_NO__TOUCH__BUTTON__BUILDER__FACTORY :: false;
 jsd_JcTouchButtonsBuilderFactory :: () {
     jsv_JcTouchButtonsBuilderFactory[0] = JNULL;
 }

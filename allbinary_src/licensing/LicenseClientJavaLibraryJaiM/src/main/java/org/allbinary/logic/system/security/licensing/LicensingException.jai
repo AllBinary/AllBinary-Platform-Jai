@@ -5,8 +5,10 @@
 //@sel Z_jinit__JcLicensingException_1
 jsv_JcLicensingException: [1] JV;
 X_JcLicensingException_f_serialVersionUID :: 0;
+jck_X_JcLicensingException_f_serialVersionUID :: true;
 jsd_JcLicensingException :: () {
     jsv_JcLicensingException[0] = jI(0);
+    s_JcLicensingException_m_jclinitBlockConst_0();
 }
 jci_JcLicensingException: bool;
 jcf_JcLicensingException: bool;
@@ -96,6 +98,10 @@ i_JcLicensingException_m_jinit__JcLicensingException_1 :: (jthis: JV, a1: JV) ->
     jt1: JV;
     jt1 = i_JcException_m_jinit__JcException_1(jthis, v_l__msg);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcLicensingException_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcLicensingException[X_JcLicensingException_f_serialVersionUID] = jI(1);
     return JNULL;
 }
 

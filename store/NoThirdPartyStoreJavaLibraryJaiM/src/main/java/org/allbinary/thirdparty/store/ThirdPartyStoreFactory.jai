@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcThirdPartyStoreFactory_0
 jsv_JcThirdPartyStoreFactory: [1] JV;
 X_JcThirdPartyStoreFactory_f_instance :: 0;
+jck_X_JcThirdPartyStoreFactory_f_instance :: false;
 jsd_JcThirdPartyStoreFactory :: () {
     jsv_JcThirdPartyStoreFactory[0] = JNULL;
 }

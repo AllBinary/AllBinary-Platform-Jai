@@ -16,6 +16,7 @@
 //@fld Q_f__NO__COPY
 jsv_JcImageSwtRotationUtil: [1] JV;
 X_JcImageSwtRotationUtil_f_instance :: 0;
+jck_X_JcImageSwtRotationUtil_f_instance :: false;
 jsd_JcImageSwtRotationUtil :: () {
     jsv_JcImageSwtRotationUtil[0] = JNULL;
 }
@@ -304,13 +305,17 @@ i_JcImageSwtRotationUtil_m_jm__createSpriteImage_1 :: (jthis: JV, a1: JV) -> JV 
     jt1 = s_JcGC_m_jnew_1(v_l__bufferedImage);
     if jxp return JNULL;
     v_l__gc = jt1;
-    jss_JcSWT();
-    if jxp return JNULL;
+    #if !jck_X_JcSWT_f_ON {
+        jss_JcSWT();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSWT[X_JcSWT_f_ON];
     jt2 = jr_send(v_l__gc, Z_jm__setAntialias_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcSWT();
-    if jxp return JNULL;
+    #if !jck_X_JcSWT_f_HIGH {
+        jss_JcSWT();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSWT[X_JcSWT_f_HIGH];
     jt2 = jr_send(v_l__gc, Z_jm__setInterpolation_1, JV.[jt1]);
     if jxp return JNULL;

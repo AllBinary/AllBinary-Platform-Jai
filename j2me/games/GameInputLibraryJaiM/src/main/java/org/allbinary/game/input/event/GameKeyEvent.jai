@@ -19,6 +19,7 @@
 //@fld Q_f__originalKey
 jsv_JcGameKeyEvent: [1] JV;
 X_JcGameKeyEvent_f_NONE :: 0;
+jck_X_JcGameKeyEvent_f_NONE :: false;
 jsd_JcGameKeyEvent :: () {
     jsv_JcGameKeyEvent[0] = JNULL;
 }

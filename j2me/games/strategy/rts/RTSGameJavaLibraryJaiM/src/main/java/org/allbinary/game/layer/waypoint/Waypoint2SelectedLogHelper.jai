@@ -37,6 +37,7 @@
 //@fld Q_f__PROCESS__POSSIBLE__TARGET
 jsv_JcWaypoint2SelectedLogHelper: [1] JV;
 X_JcWaypoint2SelectedLogHelper_f_instanceC :: 0;
+jck_X_JcWaypoint2SelectedLogHelper_f_instanceC :: false;
 jsd_JcWaypoint2SelectedLogHelper :: () {
     jsv_JcWaypoint2SelectedLogHelper[0] = JNULL;
 }

@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcDisplayChangeEventHandler: [1] JV;
 X_JcDisplayChangeEventHandler_f_SINGLETON :: 0;
+jck_X_JcDisplayChangeEventHandler_f_SINGLETON :: false;
 jsd_JcDisplayChangeEventHandler :: () {
     jsv_JcDisplayChangeEventHandler[0] = JNULL;
 }

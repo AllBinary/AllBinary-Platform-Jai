@@ -77,8 +77,10 @@ i_JcBasicProfileActionScriptInputNode_m_jinit__JcBasicProfileActionScriptInputNo
     jt1, jt2, jt3: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcGenericProfileActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionScriptInputData_f_NAME {
+        jss_JcGenericProfileActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -108,8 +110,10 @@ i_JcBasicProfileActionScriptInputNode_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -
     v_l__document: JV = a1;
     v_l__node: JV;
     jt1, jt2: JV;
-    jss_JcGenericProfileActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionScriptInputData_f_NAME {
+        jss_JcGenericProfileActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;

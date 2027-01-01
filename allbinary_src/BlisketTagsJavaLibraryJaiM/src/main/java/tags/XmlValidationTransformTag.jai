@@ -121,8 +121,10 @@ i_JcXmlValidationTransformTag_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -185,8 +187,10 @@ i_JcXmlValidationTransformTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTransformTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTransformTag_f_SKIP__BODY {
+                jss_JcTransformTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTransformTag[X_JcTransformTag_f_SKIP__BODY];
             return jt1;
         } else if jr_catch_match(jex1, string.["JcException"]) {
@@ -197,8 +201,10 @@ i_JcXmlValidationTransformTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTransformTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTransformTag_f_SKIP__BODY {
+                jss_JcTransformTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTransformTag[X_JcTransformTag_f_SKIP__BODY];
             return jt1;
         }

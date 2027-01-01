@@ -129,8 +129,10 @@ i_JcMultipartRequestParamForwardTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__hashMap = jt2;
-        jss_JcAbTagData();
-        if jxp break jty1;
+        #if !jck_X_JcAbTagData_f_PARENT {
+            jss_JcAbTagData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcAbTagData[X_JcAbTagData_f_PARENT];
         jt2 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, v_l__parentTag]);
         if jxp break jty1;
@@ -147,8 +149,10 @@ i_JcMultipartRequestParamForwardTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         v_l__multipartRequestParamForwardHelper = jt5;
         jt1 = jr_send(v_l__multipartRequestParamForwardHelper, Z_jm__forward_0, JV.[]);
         if jxp break jty1;
-        jss_JcTag();
-        if jxp break jty1;
+        #if !jck_X_JcTag_f_SKIP__BODY {
+            jss_JcTag();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcTag[X_JcTag_f_SKIP__BODY];
         return jt1;
         break jty1;
@@ -163,8 +167,10 @@ i_JcMultipartRequestParamForwardTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTag_f_SKIP__BODY {
+                jss_JcTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTag[X_JcTag_f_SKIP__BODY];
             return jt1;
         } else if jr_catch_match(jex1, string.["JcException"]) {
@@ -175,8 +181,10 @@ i_JcMultipartRequestParamForwardTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTag_f_SKIP__BODY {
+                jss_JcTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTag[X_JcTag_f_SKIP__BODY];
             return jt1;
         }

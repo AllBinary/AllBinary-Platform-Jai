@@ -7,6 +7,7 @@
 //@fld Q_f__type
 jsv_JcAbIOSystem: [1] JV;
 X_JcAbIOSystem_f_instance :: 0;
+jck_X_JcAbIOSystem_f_instance :: false;
 jsd_JcAbIOSystem :: () {
     jsv_JcAbIOSystem[0] = JNULL;
 }

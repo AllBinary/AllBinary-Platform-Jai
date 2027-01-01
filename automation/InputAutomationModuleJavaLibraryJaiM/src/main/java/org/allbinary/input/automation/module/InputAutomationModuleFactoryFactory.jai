@@ -196,8 +196,10 @@ i_JcInputAutomationModuleFactoryFactory_m_jm__add_1 :: (jthis: JV, a1: JV) -> JV
     jt1 = s_JcJavaHelpSetNotifier_m_jm__isNotified_1(v_l__helpSet);
     if jxp return JNULL;
     if !(jr_tb(jt1)) {
-        jss_JcHelpSetEvent();
-        if jxp return JNULL;
+        #if !jck_X_JcHelpSetEvent_f_HELPSET__ADDED {
+            jss_JcHelpSetEvent();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcHelpSetEvent[X_JcHelpSetEvent_f_HELPSET__ADDED];
         jt2 = s_JcHelpSetEvent_m_jnew_3(jthis, v_l__helpSet, jt1);
         if jxp return JNULL;

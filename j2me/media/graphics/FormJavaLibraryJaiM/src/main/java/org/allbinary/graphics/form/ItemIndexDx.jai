@@ -5,6 +5,7 @@
 //@sel Z_jm__getDx_4
 jsv_JcItemIndexDx: [1] JV;
 X_JcItemIndexDx_f_instance :: 0;
+jck_X_JcItemIndexDx_f_instance :: false;
 jsd_JcItemIndexDx :: () {
     jsv_JcItemIndexDx[0] = JNULL;
 }

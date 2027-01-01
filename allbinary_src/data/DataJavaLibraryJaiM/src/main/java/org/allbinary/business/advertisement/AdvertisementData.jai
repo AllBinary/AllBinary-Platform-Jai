@@ -6,6 +6,7 @@
 //@fld Q_f__DESCRIPTION
 jsv_JcAdvertisementData: [1] JV;
 X_JcAdvertisementData_f_instance :: 0;
+jck_X_JcAdvertisementData_f_instance :: false;
 jsd_JcAdvertisementData :: () {
     jsv_JcAdvertisementData[0] = JNULL;
 }

@@ -11,6 +11,7 @@
 //@fld Q_f__NULL__FLOAT__BUFFER
 jsv_JcGLUtil: [1] JV;
 X_JcGLUtil_f_instance :: 0;
+jck_X_JcGLUtil_f_instance :: false;
 jsd_JcGLUtil :: () {
     jsv_JcGLUtil[0] = JNULL;
 }

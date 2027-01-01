@@ -9,6 +9,7 @@
 //@fld Q_f__popupMenuRectangle
 jsv_JcMyFormUtil: [1] JV;
 X_JcMyFormUtil_f_instance :: 0;
+jck_X_JcMyFormUtil_f_instance :: false;
 jsd_JcMyFormUtil :: () {
     jsv_JcMyFormUtil[0] = JNULL;
 }
@@ -94,8 +95,10 @@ i_JcMyFormUtil_m_jinit__JcMyFormUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__commonStrings, jt1);
     if jxp return JNULL;
-    jss_JcRectangleFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
     jr_setf(jthis, Q_f__popupMenuRectangle, jt1);
     if jxp return JNULL;

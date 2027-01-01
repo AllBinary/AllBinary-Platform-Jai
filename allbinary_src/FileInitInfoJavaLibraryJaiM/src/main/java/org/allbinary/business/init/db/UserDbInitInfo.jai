@@ -5,8 +5,10 @@
 //@sel Z_jinit__JcUserDbInitInfo_1
 jsv_JcUserDbInitInfo: [1] JV;
 X_JcUserDbInitInfo_f_INITFILE :: 0;
+jck_X_JcUserDbInitInfo_f_INITFILE :: true;
 jsd_JcUserDbInitInfo :: () {
     jsv_JcUserDbInitInfo[0] = JNULL;
+    s_JcUserDbInitInfo_m_jclinitBlockConst_0();
 }
 jci_JcUserDbInitInfo: bool;
 jcf_JcUserDbInitInfo: bool;
@@ -98,6 +100,10 @@ i_JcUserDbInitInfo_m_jinit__JcUserDbInitInfo_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jsv_JcUserDbInitInfo[X_JcUserDbInitInfo_f_INITFILE];
     jt2 = i_JcDbInitInfo_m_jinit__JcDbInitInfo_2(jthis, jt1, v_l__read);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcUserDbInitInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUserDbInitInfo[X_JcUserDbInitInfo_f_INITFILE] = jr_s("userdbinitdata.dat");
     return JNULL;
 }
 

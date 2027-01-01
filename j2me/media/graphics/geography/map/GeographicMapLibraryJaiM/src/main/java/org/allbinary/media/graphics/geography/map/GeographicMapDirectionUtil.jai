@@ -11,6 +11,7 @@
 //@fld Q_f__EQUAL
 jsv_JcGeographicMapDirectionUtil: [1] JV;
 X_JcGeographicMapDirectionUtil_f_instance :: 0;
+jck_X_JcGeographicMapDirectionUtil_f_instance :: false;
 jsd_JcGeographicMapDirectionUtil :: () {
     jsv_JcGeographicMapDirectionUtil[0] = JNULL;
 }

@@ -168,15 +168,19 @@ i_JcStreetAddressesEntity_m_jm__remove_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__whereHashMap = jt2;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = jr_getf(jthis, Q_f__userName);
         if jxp break jty1;
         jt3 = jr_send(v_l__whereHashMap, Z_jm__put_2, JV.[jt1, jt2]);
         if jxp break jty1;
-        jss_JcStreetAddressData();
-        if jxp break jty1;
+        #if !jck_X_JcStreetAddressData_f_ID {
+            jss_JcStreetAddressData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID];
         jt2 = jr_send(v_l__index, Z_jm__toString_0, JV.[]);
         if jxp break jty1;
@@ -184,8 +188,10 @@ i_JcStreetAddressesEntity_m_jm__remove_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp break jty1;
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__deleteWhere_1, JV.[v_l__whereHashMap]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -211,8 +217,10 @@ i_JcStreetAddressesEntity_m_jm__remove_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -313,8 +321,10 @@ i_JcStreetAddressesEntity_m_jm__add_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_send(jthis, Z_jm__setDefault_1, JV.[jt1]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -340,8 +350,10 @@ i_JcStreetAddressesEntity_m_jm__add_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -380,15 +392,19 @@ i_JcStreetAddressesEntity_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__whereKeyValuePairs = jt2;
-        jss_JcStreetAddressData();
-        if jxp break jty1;
+        #if !jck_X_JcStreetAddressData_f_ID {
+            jss_JcStreetAddressData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID];
         jt2 = jr_send(v_l__address, Z_jm__getId_0, JV.[]);
         if jxp break jty1;
         jt3 = jr_send(v_l__whereKeyValuePairs, Z_jm__put_2, JV.[jt1, jt2]);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = jr_getf(jthis, Q_f__userName);
         if jxp break jty1;
@@ -400,8 +416,10 @@ i_JcStreetAddressesEntity_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_send(jthis, Z_jm__setDefault_1, JV.[jt1]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -427,8 +445,10 @@ i_JcStreetAddressesEntity_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -453,11 +473,15 @@ i_JcStreetAddressesEntity_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcStreetAddressesEntity_m_jm__getLastId_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_ID {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID];
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt3 = jr_getf(jthis, Q_f__userName);
     if jxp return JNULL;
@@ -486,8 +510,10 @@ i_JcStreetAddressesEntity_m_jm__get_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__keyAndValue = jt2;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = jr_getf(jthis, Q_f__userName);
         if jxp break jty1;
@@ -527,8 +553,10 @@ i_JcStreetAddressesEntity_m_jm__get_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -569,15 +597,19 @@ i_JcStreetAddressesEntity_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__keyAndValue = jt2;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = jr_getf(jthis, Q_f__userName);
         if jxp break jty1;
         jt3 = jr_send(v_l__keyAndValue, Z_jm__put_2, JV.[jt1, jt2]);
         if jxp break jty1;
-        jss_JcStreetAddressData();
-        if jxp break jty1;
+        #if !jck_X_JcStreetAddressData_f_ID {
+            jss_JcStreetAddressData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID];
         jt2 = jr_send(v_l__index, Z_jm__toString_0, JV.[]);
         if jxp break jty1;
@@ -601,8 +633,10 @@ i_JcStreetAddressesEntity_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -648,16 +682,22 @@ i_JcStreetAddressesEntity_m_jm__getDefault_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__updateKeyAndValue = jt2;
-        jss_JcStreetAddressData();
-        if jxp break jty1;
+        #if !jck_X_JcStreetAddressData_f_DEFAULT {
+            jss_JcStreetAddressData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_DEFAULT];
-        jss_JcStreetAddressData();
-        if jxp break jty1;
+        #if !jck_X_JcStreetAddressData_f_DEFAULT {
+            jss_JcStreetAddressData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_DEFAULT];
         jt3 = jr_send(v_l__updateKeyAndValue, Z_jm__put_2, JV.[jt1, jt2]);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = jr_getf(jthis, Q_f__userName);
         if jxp break jty1;
@@ -670,8 +710,10 @@ i_JcStreetAddressesEntity_m_jm__getDefault_0 :: (jthis: JV) -> JV {
             jt1 = s_JcStreetAddress_m_jnew_1(v_l__addressHashMap);
             if jxp break jty1;
             v_l__streetAddress = jt1;
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -691,8 +733,10 @@ i_JcStreetAddressesEntity_m_jm__getDefault_0 :: (jthis: JV) -> JV {
             }
             return v_l__streetAddress;
         } else {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -716,8 +760,10 @@ i_JcStreetAddressesEntity_m_jm__getDefault_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -760,8 +806,10 @@ i_JcStreetAddressesEntity_m_jm__setDefault_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__whereKeyAndValue = jt2;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = jr_getf(jthis, Q_f__userName);
         if jxp break jty1;
@@ -771,8 +819,10 @@ i_JcStreetAddressesEntity_m_jm__setDefault_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp break jty1;
         v_l__streetAddress = jt1;
         if !jr_jeq(v_l__streetAddress, JNULL) {
-            jss_JcStreetAddressData();
-            if jxp break jty1;
+            #if !jck_X_JcStreetAddressData_f_DEFAULT {
+                jss_JcStreetAddressData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_DEFAULT];
             jt2 = s_JcStringUtil_m_jm__getInstance_0();
             if jxp break jty1;
@@ -780,8 +830,10 @@ i_JcStreetAddressesEntity_m_jm__setDefault_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp break jty1;
             jt4 = jr_send(v_l__updateKeyAndValue, Z_jm__put_2, JV.[jt1, jt3]);
             if jxp break jty1;
-            jss_JcStreetAddressData();
-            if jxp break jty1;
+            #if !jck_X_JcStreetAddressData_f_ID {
+                jss_JcStreetAddressData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID];
             jt2 = jr_send(v_l__streetAddress, Z_jm__getId_0, JV.[]);
             if jxp break jty1;
@@ -790,23 +842,31 @@ i_JcStreetAddressesEntity_m_jm__setDefault_1 :: (jthis: JV, a1: JV) -> JV {
             jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__updateWhere_2, JV.[v_l__whereKeyAndValue, v_l__updateKeyAndValue]);
             if jxp break jty1;
         }
-        jss_JcStreetAddressData();
-        if jxp break jty1;
+        #if !jck_X_JcStreetAddressData_f_ID {
+            jss_JcStreetAddressData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID];
         jt2 = jr_send(v_l__whereKeyAndValue, Z_jm__put_2, JV.[jt1, v_l__value]);
         if jxp break jty1;
-        jss_JcStreetAddressData();
-        if jxp break jty1;
+        #if !jck_X_JcStreetAddressData_f_DEFAULT {
+            jss_JcStreetAddressData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_DEFAULT];
-        jss_JcStreetAddressData();
-        if jxp break jty1;
+        #if !jck_X_JcStreetAddressData_f_DEFAULT {
+            jss_JcStreetAddressData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_DEFAULT];
         jt3 = jr_send(v_l__updateKeyAndValue, Z_jm__put_2, JV.[jt1, jt2]);
         if jxp break jty1;
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__updateWhere_2, JV.[v_l__whereKeyAndValue, v_l__updateKeyAndValue]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -832,8 +892,10 @@ i_JcStreetAddressesEntity_m_jm__setDefault_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -888,8 +950,10 @@ i_JcStreetAddressesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt8 = jr_send(jt5, Z_jm__append_1, JV.[jt7]);
     if jxp return JNULL;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_ID {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt9 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID];
     jt10 = jr_send(jt8, Z_jm__append_1, JV.[jt9]);
     if jxp return JNULL;
@@ -899,8 +963,10 @@ i_JcStreetAddressesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt13 = jr_send(jt10, Z_jm__append_1, JV.[jt12]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt14 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt15 = jr_send(jt13, Z_jm__append_1, JV.[jt14]);
     if jxp return JNULL;
@@ -910,8 +976,10 @@ i_JcStreetAddressesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt18 = jr_send(jt15, Z_jm__append_1, JV.[jt17]);
     if jxp return JNULL;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_DEFAULT {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt19 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_DEFAULT];
     jt20 = jr_send(jt18, Z_jm__append_1, JV.[jt19]);
     if jxp return JNULL;
@@ -921,8 +989,10 @@ i_JcStreetAddressesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt23 = jr_send(jt20, Z_jm__append_1, JV.[jt22]);
     if jxp return JNULL;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_NAME {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt24 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_NAME];
     jt25 = jr_send(jt23, Z_jm__append_1, JV.[jt24]);
     if jxp return JNULL;
@@ -932,8 +1002,10 @@ i_JcStreetAddressesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt28 = jr_send(jt25, Z_jm__append_1, JV.[jt27]);
     if jxp return JNULL;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_STREET {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt29 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_STREET];
     jt30 = jr_send(jt28, Z_jm__append_1, JV.[jt29]);
     if jxp return JNULL;
@@ -943,8 +1015,10 @@ i_JcStreetAddressesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt33 = jr_send(jt30, Z_jm__append_1, JV.[jt32]);
     if jxp return JNULL;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_CITY {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt34 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_CITY];
     jt35 = jr_send(jt33, Z_jm__append_1, JV.[jt34]);
     if jxp return JNULL;
@@ -954,8 +1028,10 @@ i_JcStreetAddressesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt38 = jr_send(jt35, Z_jm__append_1, JV.[jt37]);
     if jxp return JNULL;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_STATE {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt39 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_STATE];
     jt40 = jr_send(jt38, Z_jm__append_1, JV.[jt39]);
     if jxp return JNULL;
@@ -965,8 +1041,10 @@ i_JcStreetAddressesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt43 = jr_send(jt40, Z_jm__append_1, JV.[jt42]);
     if jxp return JNULL;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_CODE {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt44 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_CODE];
     jt45 = jr_send(jt43, Z_jm__append_1, JV.[jt44]);
     if jxp return JNULL;
@@ -976,8 +1054,10 @@ i_JcStreetAddressesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt48 = jr_send(jt45, Z_jm__append_1, JV.[jt47]);
     if jxp return JNULL;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_COUNTRY {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt49 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_COUNTRY];
     jt50 = jr_send(jt48, Z_jm__append_1, JV.[jt49]);
     if jxp return JNULL;
@@ -1005,8 +1085,10 @@ i_JcStreetAddressesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt62 = jr_send(jt59, Z_jm__append_1, JV.[jt61]);
     if jxp return JNULL;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_ID {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt63 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID];
     jt64 = jr_send(jt62, Z_jm__append_1, JV.[jt63]);
     if jxp return JNULL;

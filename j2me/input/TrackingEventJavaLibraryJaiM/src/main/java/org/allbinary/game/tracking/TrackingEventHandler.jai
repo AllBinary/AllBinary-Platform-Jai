@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcTrackingEventHandler: [1] JV;
 X_JcTrackingEventHandler_f_instance :: 0;
+jck_X_JcTrackingEventHandler_f_instance :: false;
 jsd_JcTrackingEventHandler :: () {
     jsv_JcTrackingEventHandler[0] = JNULL;
 }

@@ -5,6 +5,7 @@
 //@sel Z_jm__notifyIntermission_1
 jsv_JcNullIntermissionEnableListener: [1] JV;
 X_JcNullIntermissionEnableListener_f_SINGLETON :: 0;
+jck_X_JcNullIntermissionEnableListener_f_SINGLETON :: false;
 jsd_JcNullIntermissionEnableListener :: () {
     jsv_JcNullIntermissionEnableListener[0] = JNULL;
 }

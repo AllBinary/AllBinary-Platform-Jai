@@ -10,6 +10,7 @@
 //@fld Q_f__GAME__CONFIGURATION
 jsv_JcRemoteHighScoresData: [1] JV;
 X_JcRemoteHighScoresData_f_SINGLETON :: 0;
+jck_X_JcRemoteHighScoresData_f_SINGLETON :: false;
 jsd_JcRemoteHighScoresData :: () {
     jsv_JcRemoteHighScoresData[0] = JNULL;
 }

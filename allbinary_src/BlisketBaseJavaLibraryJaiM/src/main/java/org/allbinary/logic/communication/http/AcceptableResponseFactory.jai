@@ -7,6 +7,7 @@
 //@fld Q_f__VXML
 jsv_JcAcceptableResponseFactory: [1] JV;
 X_JcAcceptableResponseFactory_f_instance :: 0;
+jck_X_JcAcceptableResponseFactory_f_instance :: false;
 jsd_JcAcceptableResponseFactory :: () {
     jsv_JcAcceptableResponseFactory[0] = JNULL;
 }

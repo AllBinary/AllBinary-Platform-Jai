@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcInventoryData_0
 jsv_JcInventoryData: [1] JV;
 X_JcInventoryData_f_INVENTORY :: 0;
+jck_X_JcInventoryData_f_INVENTORY :: true;
 jsd_JcInventoryData :: () {
     jsv_JcInventoryData[0] = JNULL;
+    s_JcInventoryData_m_jclinitBlockConst_0();
 }
 jci_JcInventoryData: bool;
 jcf_JcInventoryData: bool;
@@ -71,6 +73,10 @@ i_JcInventoryData_m_jinit__JcInventoryData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcInventoryData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInventoryData[X_JcInventoryData_f_INVENTORY] = jr_s("INVENTORY");
     return JNULL;
 }
 

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcVirtualKeyboardFactory_0
 jsv_JcVirtualKeyboardFactory: [1] JV;
 X_JcVirtualKeyboardFactory_f_virtualKeyboard :: 0;
+jck_X_JcVirtualKeyboardFactory_f_virtualKeyboard :: false;
 jsd_JcVirtualKeyboardFactory :: () {
     jsv_JcVirtualKeyboardFactory[0] = JNULL;
 }
@@ -38,8 +39,10 @@ jdisp_JcVirtualKeyboardFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcVirtualKeyboardFactory :: () -> JV {
     jt1: JV;
-    jss_JcVirtualKeyboard();
-    if jxp return JNULL;
+    #if !jck_X_JcVirtualKeyboard_f_NULL__VIRTUAL__KEYBOARD {
+        jss_JcVirtualKeyboard();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcVirtualKeyboard[X_JcVirtualKeyboard_f_NULL__VIRTUAL__KEYBOARD];
     jsv_JcVirtualKeyboardFactory[X_JcVirtualKeyboardFactory_f_virtualKeyboard] = jt1;
     return JNULL;

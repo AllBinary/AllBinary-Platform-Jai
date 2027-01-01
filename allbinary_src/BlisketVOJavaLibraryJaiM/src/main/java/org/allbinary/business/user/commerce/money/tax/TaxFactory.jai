@@ -8,6 +8,7 @@
 //@fld Q_f__TAXATIONFILENAME
 jsv_JcTaxFactory: [1] JV;
 X_JcTaxFactory_f_instance :: 0;
+jck_X_JcTaxFactory_f_instance :: false;
 jsd_JcTaxFactory :: () {
     jsv_JcTaxFactory[0] = JNULL;
 }
@@ -179,8 +180,10 @@ i_JcTaxFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1 = s_JcDomDocumentHelper_m_jm__create_1(v_l__data);
     if jxp return JNULL;
     v_l__document = jt1;
-    jss_JcTaxData();
-    if jxp return JNULL;
+    #if !jck_X_JcTaxData_f_NAME {
+        jss_JcTaxData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcTaxData[X_JcTaxData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__getElementsByTagName_1, JV.[jt1]);
     if jxp return JNULL;
@@ -200,8 +203,10 @@ i_JcTaxFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         if jxp return JNULL;
         v_l__nodeList = jt1;
         if !jr_jeq(v_l__nodeList, JNULL) {
-            jss_JcDynamicObjectData();
-            if jxp return JNULL;
+            #if !jck_X_JcDynamicObjectData_f_NAME {
+                jss_JcDynamicObjectData();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME];
             jt2 = s_JcDomSearchHelper_m_jm__getNode_2(jt1, v_l__nodeList);
             if jxp return JNULL;
@@ -216,8 +221,10 @@ i_JcTaxFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 if jxp return JNULL;
                 return jt2;
             } else {
-                jss_JcLogConfigTypes();
-                if jxp return JNULL;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp return JNULL;
@@ -237,8 +244,10 @@ i_JcTaxFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 }
             }
         } else {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

@@ -19,6 +19,7 @@
 //@fld Q_f__lastNegativeMin
 jsv_JcSmallIntegerSingletonFactory: [1] JV;
 X_JcSmallIntegerSingletonFactory_f_instance :: 0;
+jck_X_JcSmallIntegerSingletonFactory_f_instance :: false;
 jsd_JcSmallIntegerSingletonFactory :: () {
     jsv_JcSmallIntegerSingletonFactory[0] = JNULL;
 }

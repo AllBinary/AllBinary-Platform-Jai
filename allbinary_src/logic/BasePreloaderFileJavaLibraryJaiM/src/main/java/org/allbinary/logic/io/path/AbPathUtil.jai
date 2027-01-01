@@ -5,6 +5,7 @@
 //@fld Q_f__NO__ABPATH
 jsv_JcAbPathUtil: [1] JV;
 X_JcAbPathUtil_f_instance :: 0;
+jck_X_JcAbPathUtil_f_instance :: false;
 jsd_JcAbPathUtil :: () {
     jsv_JcAbPathUtil[0] = JNULL;
 }

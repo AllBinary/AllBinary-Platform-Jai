@@ -7,6 +7,7 @@
 //@fld Q_f__delay
 jsv_JcTimedFireAI: [1] JV;
 X_JcTimedFireAI_f_TIME :: 0;
+jck_X_JcTimedFireAI_f_TIME :: false;
 jsd_JcTimedFireAI :: () {
     jsv_JcTimedFireAI[0] = JNULL;
 }
@@ -136,8 +137,10 @@ i_JcTimedFireAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
         jb2 = jb1;
     }
     if jb2 {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_KEY__NUM1 {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
         jt2 = jr_supsend(jthis, jdesc_JcBasicAI(), Z_jm__processKeyAI_1, JV.[jt1]);
         if jxp return JNULL;

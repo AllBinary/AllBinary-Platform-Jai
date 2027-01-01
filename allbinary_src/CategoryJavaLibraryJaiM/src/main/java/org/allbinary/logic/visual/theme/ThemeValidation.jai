@@ -254,8 +254,10 @@ i_JcThemeValidation_m_jinit__JcThemeValidation____1_2 :: (jthis: JV, a1: JV, a2:
     if jxp return JNULL;
     jr_setf(jthis, Q_f__themeName, jt2);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -333,8 +335,10 @@ i_JcThemeValidation_m_jinit__JcThemeValidation____2_2 :: (jthis: JV, a1: JV, a2:
     jt4 = s_JcDomSearchHelper_m_jm__getNode_2(jt2, jt3);
     if jxp return JNULL;
     v_l__themeNameNode = jt4;
-    jss_JcDomData();
-    if jxp return JNULL;
+    #if !jck_X_JcDomData_f_VALUE {
+        jss_JcDomData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDomData[X_JcDomData_f_VALUE];
     jt2 = jr_send(v_l__themeNameNode, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -354,8 +358,10 @@ i_JcThemeValidation_m_jinit__JcThemeValidation____2_2 :: (jthis: JV, a1: JV, a2:
     jt4 = s_JcDomSearchHelper_m_jm__getNode_2(jt2, jt3);
     if jxp return JNULL;
     v_l__previewImageNameNode = jt4;
-    jss_JcDomData();
-    if jxp return JNULL;
+    #if !jck_X_JcDomData_f_VALUE {
+        jss_JcDomData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDomData[X_JcDomData_f_VALUE];
     jt2 = jr_send(v_l__previewImageNameNode, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -538,8 +544,10 @@ i_JcThemeValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
     jex1: JV;
     while jty1 := true {
         v_l__isValid = jB(true);
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -567,11 +575,15 @@ i_JcThemeValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt3 = jr_send(jt2, Z_jm__toString_0, JV.[]);
         if jxp break jty1;
-        jss_JcAbSqlData();
-        if jxp break jty1;
+        #if !jck_X_JcAbSqlData_f_MINSTRING {
+            jss_JcAbSqlData();
+            if jxp break jty1;
+        }
         jt4 = jsv_JcAbSqlData[X_JcAbSqlData_f_MINSTRING];
-        jss_JcAbSqlData();
-        if jxp break jty1;
+        #if !jck_X_JcAbSqlData_f_MAXSTRING {
+            jss_JcAbSqlData();
+            if jxp break jty1;
+        }
         jt5 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
         jt6 = jr_send(jt1, Z_jm__isValidRequired_3, JV.[jt3, jt4, jt5]);
         if jxp break jty1;
@@ -582,11 +594,15 @@ i_JcThemeValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_getf(jthis, Q_f__themeName);
         if jxp break jty1;
-        jss_JcAbSqlData();
-        if jxp break jty1;
+        #if !jck_X_JcAbSqlData_f_MINSTRING {
+            jss_JcAbSqlData();
+            if jxp break jty1;
+        }
         jt3 = jsv_JcAbSqlData[X_JcAbSqlData_f_MINSTRING];
-        jss_JcAbSqlData();
-        if jxp break jty1;
+        #if !jck_X_JcAbSqlData_f_MAXSTRING {
+            jss_JcAbSqlData();
+            if jxp break jty1;
+        }
         jt4 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
         jt5 = jr_send(jt1, Z_jm__isValidRequired_3, JV.[jt2, jt3, jt4]);
         if jxp break jty1;
@@ -602,8 +618,10 @@ i_JcThemeValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
         if !(jr_tb(jt3)) {
             v_l__isValid = jB(false);
         }
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -636,8 +654,10 @@ i_JcThemeValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -683,8 +703,10 @@ i_JcThemeValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

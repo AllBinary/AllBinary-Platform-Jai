@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullInitUpdatePaintable_0
 jsv_JcNullInitUpdatePaintable: [1] JV;
 X_JcNullInitUpdatePaintable_f_SINGLETON :: 0;
+jck_X_JcNullInitUpdatePaintable_f_SINGLETON :: false;
 jsd_JcNullInitUpdatePaintable :: () {
     jsv_JcNullInitUpdatePaintable[0] = JNULL;
 }

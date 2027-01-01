@@ -7,6 +7,7 @@
 //@fld Q_f__requiredResourcesBeforeLoadingArray
 jsv_JcGDLazyResources: [1] JV;
 X_JcGDLazyResources_f_instance :: 0;
+jck_X_JcGDLazyResources_f_instance :: false;
 jsd_JcGDLazyResources :: () {
     jsv_JcGDLazyResources[0] = JNULL;
 }

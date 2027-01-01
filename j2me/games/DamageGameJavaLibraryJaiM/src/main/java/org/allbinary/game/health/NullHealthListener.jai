@@ -5,6 +5,7 @@
 //@sel Z_jm__onHealthChange_0
 jsv_JcNullHealthListener: [1] JV;
 X_JcNullHealthListener_f_NULL__HEALTH__LISTENER :: 0;
+jck_X_JcNullHealthListener_f_NULL__HEALTH__LISTENER :: false;
 jsd_JcNullHealthListener :: () {
     jsv_JcNullHealthListener[0] = JNULL;
 }

@@ -4,14 +4,19 @@
 //@sel Z_jinit__JcEmailServerConfigurationData_0
 jsv_JcEmailServerConfigurationData: [4] JV;
 X_JcEmailServerConfigurationData_f_NAME :: 0;
+jck_X_JcEmailServerConfigurationData_f_NAME :: true;
 X_JcEmailServerConfigurationData_f_SERVER :: 1;
+jck_X_JcEmailServerConfigurationData_f_SERVER :: true;
 X_JcEmailServerConfigurationData_f_ACCOUNT :: 2;
+jck_X_JcEmailServerConfigurationData_f_ACCOUNT :: true;
 X_JcEmailServerConfigurationData_f_PASSWORD :: 3;
+jck_X_JcEmailServerConfigurationData_f_PASSWORD :: true;
 jsd_JcEmailServerConfigurationData :: () {
     jsv_JcEmailServerConfigurationData[0] = JNULL;
     jsv_JcEmailServerConfigurationData[1] = JNULL;
     jsv_JcEmailServerConfigurationData[2] = JNULL;
     jsv_JcEmailServerConfigurationData[3] = JNULL;
+    s_JcEmailServerConfigurationData_m_jclinitBlockConst_0();
 }
 jci_JcEmailServerConfigurationData: bool;
 jcf_JcEmailServerConfigurationData: bool;
@@ -80,6 +85,13 @@ i_JcEmailServerConfigurationData_m_jinit__JcEmailServerConfigurationData_0 :: (j
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcEmailServerConfigurationData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_NAME] = jr_s("EMAIL_SERVER_CONFIGURATION_NAME");
+    jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_SERVER] = jr_s("EMAIL_SERVER_CONFIGURATION_SERVER");
+    jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_ACCOUNT] = jr_s("EMAIL_SERVER_CONFIGURATION_ACCOUNT");
+    jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_PASSWORD] = jr_s("EMAIL_SERVER_CONFIGURATION_PASSWORD");
     return JNULL;
 }
 

@@ -91,8 +91,10 @@ i_JcABCustomImageItem_m_jinit__JcABCustomImageItem_6 :: (jthis: JV, a1: JV, a2: 
 }
 i_JcABCustomImageItem_m_jm__getImage_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     return jt1;
 }

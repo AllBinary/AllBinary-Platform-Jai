@@ -6,6 +6,7 @@
 //@fld Q_f__commandTextItemArrayFactory
 jsv_JcGameLimitedCommandTextItemArrayFactory: [1] JV;
 X_JcGameLimitedCommandTextItemArrayFactory_f_instance :: 0;
+jck_X_JcGameLimitedCommandTextItemArrayFactory_f_instance :: false;
 jsd_JcGameLimitedCommandTextItemArrayFactory :: () {
     jsv_JcGameLimitedCommandTextItemArrayFactory[0] = JNULL;
 }

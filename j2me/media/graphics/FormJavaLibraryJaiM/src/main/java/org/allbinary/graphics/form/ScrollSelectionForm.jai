@@ -33,16 +33,22 @@
 //@fld Q_f__adjustedExtraBorder
 jsv_JcScrollSelectionForm: [5] JV;
 X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__FORM :: 0;
+jck_X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__FORM :: false;
 X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__HORIZONTAL__FORM :: 1;
+jck_X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__HORIZONTAL__FORM :: false;
 X_JcScrollSelectionForm_f_INSIDE__FORM :: 2;
+jck_X_JcScrollSelectionForm_f_INSIDE__FORM :: true;
 X_JcScrollSelectionForm_f_IS__IN__FORM :: 3;
+jck_X_JcScrollSelectionForm_f_IS__IN__FORM :: true;
 X_JcScrollSelectionForm_f_GET__SELECTED__INDEX :: 4;
+jck_X_JcScrollSelectionForm_f_GET__SELECTED__INDEX :: true;
 jsd_JcScrollSelectionForm :: () {
     jsv_JcScrollSelectionForm[0] = JNULL;
     jsv_JcScrollSelectionForm[1] = JNULL;
     jsv_JcScrollSelectionForm[2] = JNULL;
     jsv_JcScrollSelectionForm[3] = JNULL;
     jsv_JcScrollSelectionForm[4] = JNULL;
+    s_JcScrollSelectionForm_m_jclinitBlockConst_0();
 }
 jci_JcScrollSelectionForm: bool;
 jcf_JcScrollSelectionForm: bool;
@@ -804,15 +810,19 @@ i_JcScrollSelectionForm_m_jm__processInputKey_1 :: (jthis: JV, a1: JV) -> JV {
         jb1 = jr_jeq(jt3, jt4);
     }
     if jb1 {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_RIGHT {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
         if jr_jeq(v_l__gameKeyCode, jt1) {
             v_l__index = jr_inc(v_l__index, #char "i", jI(1));
             if jxp return JNULL;
         } else {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_LEFT {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
             if jr_jeq(v_l__gameKeyCode, jt1) {
                 v_l__index = jr_inc(v_l__index, #char "i", jI(-1));
@@ -825,15 +835,19 @@ i_JcScrollSelectionForm_m_jm__processInputKey_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_getf(v_l__formTypeFactory, Q_f__VERTICAL__CENTER__FORM);
         if jxp return JNULL;
         if jr_jeq(jt1, jt2) {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_DOWN {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
             if jr_jeq(v_l__gameKeyCode, jt1) {
                 v_l__index = jr_inc(v_l__index, #char "i", jI(1));
                 if jxp return JNULL;
             } else {
-                jss_JcCanvas();
-                if jxp return JNULL;
+                #if !jck_X_JcCanvas_f_UP {
+                    jss_JcCanvas();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
                 if jr_jeq(v_l__gameKeyCode, jt1) {
                     v_l__index = jr_inc(v_l__index, #char "i", jI(-1));
@@ -1048,5 +1062,11 @@ i_JcScrollSelectionForm_m_jm__getButtonBasicColor_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__buttonBasicColor);
     if jxp return JNULL;
     return jt1;
+}
+s_JcScrollSelectionForm_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_INSIDE__FORM] = jr_s(" inside form");
+    jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_IS__IN__FORM] = jr_s("isInForm");
+    jsv_JcScrollSelectionForm[X_JcScrollSelectionForm_f_GET__SELECTED__INDEX] = jr_s("getSelectedIndexForPoint");
+    return JNULL;
 }
 

@@ -11,6 +11,7 @@
 //@fld Q_f__collidableInferface
 jsv_JcCollidableCompositeLayer: [1] JV;
 X_JcCollidableCompositeLayer_f_NULL__COLLIDABLE__COMPOSITE__LAYER :: 0;
+jck_X_JcCollidableCompositeLayer_f_NULL__COLLIDABLE__COMPOSITE__LAYER :: false;
 jsd_JcCollidableCompositeLayer :: () {
     jsv_JcCollidableCompositeLayer[0] = JNULL;
 }
@@ -95,11 +96,15 @@ s_JcCollidableCompositeLayer_m_jm__getNullInstance_0 :: () -> JV {
         if jxp return JNULL;
         jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
         if jxp return JNULL;
-        jss_JcRectangleFactory();
-        if jxp return JNULL;
+        #if !jck_X_JcRectangleFactory_f_SINGLETON {
+            jss_JcRectangleFactory();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
-        jss_JcViewPositionBase();
-        if jxp return JNULL;
+        #if !jck_X_JcViewPositionBase_f_NULL__VIEW__POSITION {
+            jss_JcViewPositionBase();
+            if jxp return JNULL;
+        }
         jt4 = jsv_JcViewPositionBase[X_JcViewPositionBase_f_NULL__VIEW__POSITION];
         jt5 = s_JcCollidableNeverCollideBehaviorFactory_m_jm__getInstance_0();
         if jxp return JNULL;

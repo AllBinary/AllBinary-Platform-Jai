@@ -7,6 +7,7 @@
 //@fld Q_f__TEXT__FIELD__NO__FOCUS
 jsv_JcItemColorFactory: [1] JV;
 X_JcItemColorFactory_f_instance :: 0;
+jck_X_JcItemColorFactory_f_instance :: false;
 jsd_JcItemColorFactory :: () {
     jsv_JcItemColorFactory[0] = JNULL;
 }

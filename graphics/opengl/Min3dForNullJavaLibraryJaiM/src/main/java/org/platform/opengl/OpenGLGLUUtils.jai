@@ -8,6 +8,7 @@
 //@sel Z_jm__texImage2D____2_8
 jsv_JcOpenGLGLUUtils: [1] JV;
 X_JcOpenGLGLUUtils_f_instance :: 0;
+jck_X_JcOpenGLGLUUtils_f_instance :: false;
 jsd_JcOpenGLGLUUtils :: () {
     jsv_JcOpenGLGLUUtils[0] = JNULL;
 }

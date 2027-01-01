@@ -6,6 +6,7 @@
 //@sel Z_jm__collide_3
 jsv_JcAllBinaryCollisionManager: [1] JV;
 X_JcAllBinaryCollisionManager_f_allBinaryCollisionManager :: 0;
+jck_X_JcAllBinaryCollisionManager_f_allBinaryCollisionManager :: false;
 jsd_JcAllBinaryCollisionManager :: () {
     jsv_JcAllBinaryCollisionManager[0] = JNULL;
 }

@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcInitHelperFactory: [2] JV;
 X_JcInitHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcInitHelperFactory_f_CLASSNAME :: true;
 X_JcInitHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcInitHelperFactory_f_FACTORYNAME :: true;
 jsd_JcInitHelperFactory :: () {
     jsv_JcInitHelperFactory[0] = JNULL;
     jsv_JcInitHelperFactory[1] = JNULL;
+    s_JcInitHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcInitHelperFactory: bool;
 jcf_JcInitHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcInitHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcInitHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInitHelperFactory[X_JcInitHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.InitHelper");
+    jsv_JcInitHelperFactory[X_JcInitHelperFactory_f_FACTORYNAME] = jr_s("InitHelperFactory");
+    return JNULL;
 }
 

@@ -7,6 +7,7 @@
 //@fld Q_f__angle
 jsv_JcBasicTerrainInfo: [1] JV;
 X_JcBasicTerrainInfo_f_NULL__BASIC__TERRAIN__INFO :: 0;
+jck_X_JcBasicTerrainInfo_f_NULL__BASIC__TERRAIN__INFO :: false;
 jsd_JcBasicTerrainInfo :: () {
     jsv_JcBasicTerrainInfo[0] = JNULL;
 }

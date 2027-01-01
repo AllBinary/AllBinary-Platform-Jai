@@ -224,8 +224,10 @@ i_JcImageCacheBase_m_jm__getImage_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     v_l__imageCanBeNull = jt2;
     if jr_jeq(v_l__imageCanBeNull, JNULL) {
-        jss_JcNullImage();
-        if jxp return JNULL;
+        #if !jck_X_JcNullImage_f_NULL__IMAGE {
+            jss_JcNullImage();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
         return jt1;
     }
@@ -358,8 +360,10 @@ i_JcImageCacheBase_m_jm__getFromAvailable_3 :: (jthis: JV, a1: JV, a2: JV, a3: J
             return jt3;
         }
     }
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     return jt1;
 }

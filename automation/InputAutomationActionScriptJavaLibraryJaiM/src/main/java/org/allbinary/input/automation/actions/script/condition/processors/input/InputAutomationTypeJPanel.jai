@@ -127,8 +127,10 @@ i_JcInputAutomationTypeJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     v_l__layout = jt1;
     jt1 = jr_send(jthis, Z_jm__setLayout_1, JV.[v_l__layout]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -140,8 +142,10 @@ i_JcInputAutomationTypeJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt6 = jr_send(jt4, Z_jm__addComponent_1, JV.[jt5]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt8 = jr_getf(jt7, Q_f__RELATED);
     if jxp return JNULL;
@@ -149,8 +153,10 @@ i_JcInputAutomationTypeJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt10 = jr_getf(jthis, Q_f__inputAutomationTypeJComboBox);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt11 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt12 = jr_send(jt9, Z_jm__addComponent_4, JV.[jt10, jI(0), jI(98), jt11]);
     if jxp return JNULL;
@@ -158,15 +164,19 @@ i_JcInputAutomationTypeJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt14 = jr_send(v_l__layout, Z_jm__setHorizontalGroup_1, JV.[jt13]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
     jt3 = jr_send(v_l__layout, Z_jm__createParallelGroup_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt5 = jr_getf(jt4, Q_f__BASELINE);
     if jxp return JNULL;
@@ -178,14 +188,20 @@ i_JcInputAutomationTypeJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt9 = jr_getf(jthis, Q_f__inputAutomationTypeJComboBox);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt10 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt11 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt12 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt13 = jr_send(jt8, Z_jm__addComponent_4, JV.[jt9, jt10, jt11, jt12]);
     if jxp return JNULL;

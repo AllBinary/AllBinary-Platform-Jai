@@ -125,8 +125,10 @@ i_JcDownloadableItemValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXNUM {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -178,8 +180,10 @@ i_JcDownloadableItemValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -212,8 +216,10 @@ i_JcDownloadableItemValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -246,8 +252,10 @@ i_JcDownloadableItemValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -280,8 +288,10 @@ i_JcDownloadableItemValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -314,8 +324,10 @@ i_JcDownloadableItemValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -346,8 +358,10 @@ i_JcDownloadableItemValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if !jb3 {
                 jt2 = jr_send(v_l__size, Z_jm__length_0, JV.[]);
                 if jxp break jty1;
-                jss_JcAbSqlData();
-                if jxp break jty1;
+                #if !jck_X_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData();
+                    if jxp break jty1;
+                }
                 jt3 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
                 jb2 = jr_gt(jt2, jt3);
                 if jxp break jty1;
@@ -379,8 +393,10 @@ i_JcDownloadableItemValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if !jb3 {
                 jt2 = jr_send(v_l__size, Z_jm__length_0, JV.[]);
                 if jxp break jty1;
-                jss_JcAbSqlData();
-                if jxp break jty1;
+                #if !jck_X_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData();
+                    if jxp break jty1;
+                }
                 jt3 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
                 jb2 = jr_gt(jt2, jt3);
                 if jxp break jty1;
@@ -412,8 +428,10 @@ i_JcDownloadableItemValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             if !jb3 {
                 jt2 = jr_send(v_l__size, Z_jm__length_0, JV.[]);
                 if jxp break jty1;
-                jss_JcAbSqlData();
-                if jxp break jty1;
+                #if !jck_X_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData();
+                    if jxp break jty1;
+                }
                 jt3 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
                 jb2 = jr_gt(jt2, jt3);
                 if jxp break jty1;
@@ -432,8 +450,10 @@ i_JcDownloadableItemValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -492,8 +512,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXNUM {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -502,8 +524,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s("Id is invalid. Must be number < ")]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXNUM {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
             jt2 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[jt1]);
             if jxp break jty1;
@@ -554,8 +578,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -564,8 +590,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s("System value is invalid. Must be < ")]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jt2 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[jt1]);
             if jxp break jty1;
@@ -596,8 +624,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -606,8 +636,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s("Platform value is invalid. Must be < ")]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jt2 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[jt1]);
             if jxp break jty1;
@@ -638,8 +670,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -648,8 +682,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s("Special Name value is invalid. Must be < ")]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jt2 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[jt1]);
             if jxp break jty1;
@@ -680,8 +716,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -690,8 +728,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s("Version value is invalid. Must be < ")]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
             jt2 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[jt1]);
             if jxp break jty1;
@@ -722,8 +762,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt8 = jr_send(jt7, Z_jm__length_0, JV.[]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt9 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jb3 = jr_gt(jt8, jt9);
             if jxp break jty1;
@@ -732,8 +774,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jb4 {
             jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s("Changes value is invalid. Must be < ")]);
             if jxp break jty1;
-            jss_JcAbSqlData();
-            if jxp break jty1;
+            #if !jck_X_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
             jt2 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[jt1]);
             if jxp break jty1;
@@ -763,8 +807,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if !jb3 {
                 jt2 = jr_send(v_l__size, Z_jm__length_0, JV.[]);
                 if jxp break jty1;
-                jss_JcAbSqlData();
-                if jxp break jty1;
+                #if !jck_X_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData();
+                    if jxp break jty1;
+                }
                 jt3 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
                 jb2 = jr_gt(jt2, jt3);
                 if jxp break jty1;
@@ -773,8 +819,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jb3 {
                 jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s("File Size is invalid. Must be number < ")]);
                 if jxp break jty1;
-                jss_JcAbSqlData();
-                if jxp break jty1;
+                #if !jck_X_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
                 jt2 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[jt1]);
                 if jxp break jty1;
@@ -805,8 +853,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if !jb3 {
                 jt2 = jr_send(v_l__size, Z_jm__length_0, JV.[]);
                 if jxp break jty1;
-                jss_JcAbSqlData();
-                if jxp break jty1;
+                #if !jck_X_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData();
+                    if jxp break jty1;
+                }
                 jt3 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
                 jb2 = jr_gt(jt2, jt3);
                 if jxp break jty1;
@@ -815,8 +865,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jb3 {
                 jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s("Valid Time is invalid. Must be number < ")]);
                 if jxp break jty1;
-                jss_JcAbSqlData();
-                if jxp break jty1;
+                #if !jck_X_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
                 jt2 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[jt1]);
                 if jxp break jty1;
@@ -847,8 +899,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if !jb3 {
                 jt2 = jr_send(v_l__size, Z_jm__length_0, JV.[]);
                 if jxp break jty1;
-                jss_JcAbSqlData();
-                if jxp break jty1;
+                #if !jck_X_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData();
+                    if jxp break jty1;
+                }
                 jt3 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
                 jb2 = jr_gt(jt2, jt3);
                 if jxp break jty1;
@@ -857,8 +911,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             if jb3 {
                 jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s("Retries is invalid. Must be number < ")]);
                 if jxp break jty1;
-                jss_JcAbSqlData();
-                if jxp break jty1;
+                #if !jck_X_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXNUM];
                 jt2 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[jt1]);
                 if jxp break jty1;
@@ -877,8 +933,10 @@ i_JcDownloadableItemValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

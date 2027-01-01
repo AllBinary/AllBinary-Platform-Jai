@@ -5,6 +5,7 @@
 //@fld Q_f__RESOURCE
 jsv_JcLifeResources: [1] JV;
 X_JcLifeResources_f_SINGLETON :: 0;
+jck_X_JcLifeResources_f_SINGLETON :: false;
 jsd_JcLifeResources :: () {
     jsv_JcLifeResources[0] = JNULL;
 }

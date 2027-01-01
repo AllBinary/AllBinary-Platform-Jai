@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcLicenseStupidTimerFactory_0
 jsv_JcLicenseStupidTimerFactory: [1] JV;
 X_JcLicenseStupidTimerFactory_f_instance :: 0;
+jck_X_JcLicenseStupidTimerFactory_f_instance :: false;
 jsd_JcLicenseStupidTimerFactory :: () {
     jsv_JcLicenseStupidTimerFactory[0] = JNULL;
 }

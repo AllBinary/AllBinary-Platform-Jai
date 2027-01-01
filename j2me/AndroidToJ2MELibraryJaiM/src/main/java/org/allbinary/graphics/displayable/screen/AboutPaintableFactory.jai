@@ -5,6 +5,7 @@
 //@fld Q_f__paintableArray
 jsv_JcAboutPaintableFactory: [1] JV;
 X_JcAboutPaintableFactory_f_instance :: 0;
+jck_X_JcAboutPaintableFactory_f_instance :: false;
 jsd_JcAboutPaintableFactory :: () {
     jsv_JcAboutPaintableFactory[0] = JNULL;
 }

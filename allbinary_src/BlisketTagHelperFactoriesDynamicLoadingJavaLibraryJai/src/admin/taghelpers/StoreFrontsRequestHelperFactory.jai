@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcStoreFrontsRequestHelperFactory: [2] JV;
 X_JcStoreFrontsRequestHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcStoreFrontsRequestHelperFactory_f_CLASSNAME :: true;
 X_JcStoreFrontsRequestHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcStoreFrontsRequestHelperFactory_f_FACTORYNAME :: true;
 jsd_JcStoreFrontsRequestHelperFactory :: () {
     jsv_JcStoreFrontsRequestHelperFactory[0] = JNULL;
     jsv_JcStoreFrontsRequestHelperFactory[1] = JNULL;
+    s_JcStoreFrontsRequestHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcStoreFrontsRequestHelperFactory: bool;
 jcf_JcStoreFrontsRequestHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcStoreFrontsRequestHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcStoreFrontsRequestHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcStoreFrontsRequestHelperFactory[X_JcStoreFrontsRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.StoreFrontsRequestHelper");
+    jsv_JcStoreFrontsRequestHelperFactory[X_JcStoreFrontsRequestHelperFactory_f_FACTORYNAME] = jr_s("StoreFrontsRequestHelperFactory");
+    return JNULL;
 }
 

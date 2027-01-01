@@ -10,6 +10,7 @@
 //@fld Q_f__UTF__16LE
 jsv_JcCharacterSetData: [1] JV;
 X_JcCharacterSetData_f_instance :: 0;
+jck_X_JcCharacterSetData_f_instance :: false;
 jsd_JcCharacterSetData :: () {
     jsv_JcCharacterSetData[0] = JNULL;
 }

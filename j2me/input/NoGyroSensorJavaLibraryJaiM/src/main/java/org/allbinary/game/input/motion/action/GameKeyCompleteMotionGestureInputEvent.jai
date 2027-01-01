@@ -97,13 +97,17 @@ i_JcGameKeyCompleteMotionGestureInputEvent_m_jinit__JcGameKeyCompleteMotionGestu
     jt1: JV;
     jt1 = i_JcCompleteMotionGestureInputEvent_m_jinit__JcCompleteMotionGestureInputEvent_2(jthis, v_l__name, v_l__motionGestureInput);
     if jxp return JNULL;
-    jss_JcGameKey();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKey_f_NULL__GAME__KEY {
+        jss_JcGameKey();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKey[X_JcGameKey_f_NULL__GAME__KEY];
     jr_setf(jthis, Q_f__gameKey, jt1);
     if jxp return JNULL;
-    jss_JcGameKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
     jr_setf(jthis, Q_f__gameKeyEvent, jt1);
     if jxp return JNULL;

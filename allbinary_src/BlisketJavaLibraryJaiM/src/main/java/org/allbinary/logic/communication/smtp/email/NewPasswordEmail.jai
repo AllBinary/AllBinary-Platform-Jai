@@ -124,8 +124,10 @@ i_JcNewPasswordEmail_m_jm__notifyStoreAdmin_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -169,14 +171,18 @@ i_JcNewPasswordEmail_m_jm__notifyStoreAdmin_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_getf(jthis, Q_f__abeClientInformation);
         if jxp break jty1;
-        jss_JcUserEmailEventNameData();
-        if jxp break jty1;
+        #if !jck_X_JcUserEmailEventNameData_f_NEWPASSWORD {
+            jss_JcUserEmailEventNameData();
+            if jxp break jty1;
+        }
         jt3 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_NEWPASSWORD];
         jt4 = jr_send(jt1, Z_jm__getInstance_2, JV.[jt2, jt3]);
         if jxp break jty1;
         v_l__adminUserEmailEventHandler = jt4;
-        jss_JcUserEmailEventNameData();
-        if jxp break jty1;
+        #if !jck_X_JcUserEmailEventNameData_f_NEWPASSWORD {
+            jss_JcUserEmailEventNameData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_NEWPASSWORD];
         jt2 = jr_send(v_l__adminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, JV.[jt1, v_l__emailInfo]);
         if jxp break jty1;
@@ -188,8 +194,10 @@ i_JcNewPasswordEmail_m_jm__notifyStoreAdmin_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -222,8 +230,10 @@ i_JcNewPasswordEmail_m_jm__notifyUser_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -257,16 +267,20 @@ i_JcNewPasswordEmail_m_jm__notifyUser_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_getf(jthis, Q_f__abeClientInformation);
         if jxp break jty1;
-        jss_JcUserEmailEventNameData();
-        if jxp break jty1;
+        #if !jck_X_JcUserEmailEventNameData_f_NEWPASSWORD {
+            jss_JcUserEmailEventNameData();
+            if jxp break jty1;
+        }
         jt3 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_NEWPASSWORD];
         jt4 = jr_getf(jthis, Q_f__userInterface);
         if jxp break jty1;
         jt5 = jr_send(jt1, Z_jm__getInstance_3, JV.[jt2, jt3, jt4]);
         if jxp break jty1;
         v_l__userEmailEventHandler = jt5;
-        jss_JcUserEmailEventNameData();
-        if jxp break jty1;
+        #if !jck_X_JcUserEmailEventNameData_f_NEWPASSWORD {
+            jss_JcUserEmailEventNameData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_NEWPASSWORD];
         jt2 = jr_send(v_l__userEmailEventHandler, Z_jm__receiveEmailInfo_2, JV.[jt1, v_l__emailInfo]);
         if jxp break jty1;
@@ -278,8 +292,10 @@ i_JcNewPasswordEmail_m_jm__notifyUser_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

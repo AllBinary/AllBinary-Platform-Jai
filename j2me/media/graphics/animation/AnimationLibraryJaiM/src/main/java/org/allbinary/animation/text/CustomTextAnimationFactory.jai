@@ -157,11 +157,15 @@ i_JcCustomTextAnimationFactory_m_jinit__JcCustomTextAnimationFactory_3 :: (jthis
     if jxp return JNULL;
     jr_setf(jthis, Q_f__animationBehaviorFactory, v_l__animationBehaviorFactory);
     if jxp return JNULL;
-    jss_JcFont();
-    if jxp return JNULL;
+    #if !jck_X_JcFont_f_FACE__SYSTEM {
+        jss_JcFont();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFont[X_JcFont_f_FACE__SYSTEM];
-    jss_JcFont();
-    if jxp return JNULL;
+    #if !jck_X_JcFont_f_STYLE__PLAIN {
+        jss_JcFont();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcFont[X_JcFont_f_STYLE__PLAIN];
     jt3 = jr_getf(jthis, Q_f__initScaleHeight);
     if jxp return JNULL;

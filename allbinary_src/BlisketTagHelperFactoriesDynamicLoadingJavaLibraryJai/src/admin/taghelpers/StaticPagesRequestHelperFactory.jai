@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcStaticPagesRequestHelperFactory: [2] JV;
 X_JcStaticPagesRequestHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcStaticPagesRequestHelperFactory_f_CLASSNAME :: true;
 X_JcStaticPagesRequestHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcStaticPagesRequestHelperFactory_f_FACTORYNAME :: true;
 jsd_JcStaticPagesRequestHelperFactory :: () {
     jsv_JcStaticPagesRequestHelperFactory[0] = JNULL;
     jsv_JcStaticPagesRequestHelperFactory[1] = JNULL;
+    s_JcStaticPagesRequestHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcStaticPagesRequestHelperFactory: bool;
 jcf_JcStaticPagesRequestHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcStaticPagesRequestHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcStaticPagesRequestHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcStaticPagesRequestHelperFactory[X_JcStaticPagesRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.StaticPagesRequestHelper");
+    jsv_JcStaticPagesRequestHelperFactory[X_JcStaticPagesRequestHelperFactory_f_FACTORYNAME] = jr_s("StaticPagesRequestHelperFactory");
+    return JNULL;
 }
 

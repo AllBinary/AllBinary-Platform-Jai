@@ -6,6 +6,7 @@
 //@fld Q_f__enumerationUtil
 jsv_JcLevelLayersFinder: [1] JV;
 X_JcLevelLayersFinder_f_instance :: 0;
+jck_X_JcLevelLayersFinder_f_instance :: false;
 jsd_JcLevelLayersFinder :: () {
     jsv_JcLevelLayersFinder[0] = JNULL;
 }
@@ -126,8 +127,10 @@ i_JcLevelLayersFinder_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
         jt3 = jr_send(v_l__hashtable, Z_jm__get_1, JV.[jt2]);
         if jxp return JNULL;
         v_l__layerHashtableCanBeNull = jt3;
-        jss_JcLayer();
-        if jxp return JNULL;
+        #if !jck_X_JcLayer_f_ID {
+            jss_JcLayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLayer[X_JcLayer_f_ID];
         jt2 = jr_send(v_l__layerHashtableCanBeNull, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;

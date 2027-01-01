@@ -56,6 +56,7 @@
 //@fld Q_f__SIZE
 jsv_JcCommonStrings: [1] JV;
 X_JcCommonStrings_f_instance :: 0;
+jck_X_JcCommonStrings_f_instance :: false;
 jsd_JcCommonStrings :: () {
     jsv_JcCommonStrings[0] = JNULL;
 }

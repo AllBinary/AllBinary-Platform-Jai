@@ -20,6 +20,7 @@
 //@fld Q_f__imageArray
 jsv_JcChoiceGroupImageFactory: [1] JV;
 X_JcChoiceGroupImageFactory_f_instance :: 0;
+jck_X_JcChoiceGroupImageFactory_f_instance :: false;
 jsd_JcChoiceGroupImageFactory :: () {
     jsv_JcChoiceGroupImageFactory[0] = JNULL;
 }

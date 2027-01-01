@@ -5,6 +5,7 @@
 //@sel Z_jm__flattenCubicBezier_12
 jsv_JcPGUtil: [1] JV;
 X_JcPGUtil_f_instance :: 0;
+jck_X_JcPGUtil_f_instance :: false;
 jsd_JcPGUtil :: () {
     jsv_JcPGUtil[0] = JNULL;
 }

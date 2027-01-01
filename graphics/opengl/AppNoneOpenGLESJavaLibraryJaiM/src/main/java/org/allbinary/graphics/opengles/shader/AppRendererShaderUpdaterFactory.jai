@@ -9,6 +9,7 @@
 //@fld Q_f__shaderOpenGLProcessorArray
 jsv_JcAppRendererShaderUpdaterFactory: [1] JV;
 X_JcAppRendererShaderUpdaterFactory_f_instanceC :: 0;
+jck_X_JcAppRendererShaderUpdaterFactory_f_instanceC :: false;
 jsd_JcAppRendererShaderUpdaterFactory :: () {
     jsv_JcAppRendererShaderUpdaterFactory[0] = JNULL;
 }

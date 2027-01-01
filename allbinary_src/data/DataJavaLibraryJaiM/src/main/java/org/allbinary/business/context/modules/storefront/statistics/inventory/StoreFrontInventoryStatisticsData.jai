@@ -7,6 +7,7 @@
 //@fld Q_f__TOTALVALUE
 jsv_JcStoreFrontInventoryStatisticsData: [1] JV;
 X_JcStoreFrontInventoryStatisticsData_f_instance :: 0;
+jck_X_JcStoreFrontInventoryStatisticsData_f_instance :: false;
 jsd_JcStoreFrontInventoryStatisticsData :: () {
     jsv_JcStoreFrontInventoryStatisticsData[0] = JNULL;
 }

@@ -21,14 +21,19 @@
 //@fld Q_f__fileBasicArrayList
 jsv_JcInputAutomationNewBundleRunnable: [4] JV;
 X_JcInputAutomationNewBundleRunnable_f_FILE :: 0;
+jck_X_JcInputAutomationNewBundleRunnable_f_FILE :: true;
 X_JcInputAutomationNewBundleRunnable_f_JAR__DIR__PROP :: 1;
+jck_X_JcInputAutomationNewBundleRunnable_f_JAR__DIR__PROP :: true;
 X_JcInputAutomationNewBundleRunnable_f_INPUT__AUTMATION__MODULE__BUNDLE__JAR__PATH :: 2;
+jck_X_JcInputAutomationNewBundleRunnable_f_INPUT__AUTMATION__MODULE__BUNDLE__JAR__PATH :: true;
 X_JcInputAutomationNewBundleRunnable_f_MODULES__START__LEVEL :: 3;
+jck_X_JcInputAutomationNewBundleRunnable_f_MODULES__START__LEVEL :: true;
 jsd_JcInputAutomationNewBundleRunnable :: () {
     jsv_JcInputAutomationNewBundleRunnable[0] = JNULL;
     jsv_JcInputAutomationNewBundleRunnable[1] = JNULL;
     jsv_JcInputAutomationNewBundleRunnable[2] = JNULL;
     jsv_JcInputAutomationNewBundleRunnable[3] = jI(0);
+    s_JcInputAutomationNewBundleRunnable_m_jclinitBlockConst_0();
 }
 jci_JcInputAutomationNewBundleRunnable: bool;
 jcf_JcInputAutomationNewBundleRunnable: bool;
@@ -276,8 +281,10 @@ i_JcInputAutomationNewBundleRunnable_m_jm__getAllJarSymbolicNameHashMap_0 :: (jt
             } else {
                 jt1 = jr_send(v_l__manifest, Z_jm__getMainAttributes_0, JV.[]);
                 if jxp return JNULL;
-                jss_JcConstants();
-                if jxp return JNULL;
+                #if !jck_X_JcConstants_f_BUNDLE__SYMBOLICNAME {
+                    jss_JcConstants();
+                    if jxp return JNULL;
+                }
                 jt2 = jsv_JcConstants[X_JcConstants_f_BUNDLE__SYMBOLICNAME];
                 jt3 = jr_send(jt1, Z_jm__getValue_1, JV.[jt2]);
                 if jxp return JNULL;
@@ -678,6 +685,13 @@ i_JcInputAutomationNewBundleRunnable_m_jm__run_0 :: (jthis: JV) -> JV {
         }
     }
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcInputAutomationNewBundleRunnable_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_FILE] = jr_s("file:");
+    jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_JAR__DIR__PROP] = jr_s("org.knopflerfish.gosg.jars");
+    jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_INPUT__AUTMATION__MODULE__BUNDLE__JAR__PATH] = jr_s("ia/auto");
+    jsv_JcInputAutomationNewBundleRunnable[X_JcInputAutomationNewBundleRunnable_f_MODULES__START__LEVEL] = jI(8);
     return JNULL;
 }
 

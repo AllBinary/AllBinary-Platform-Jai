@@ -8,6 +8,7 @@
 //@fld Q_f__DATA
 jsv_JcWorkFlowData: [1] JV;
 X_JcWorkFlowData_f_instance :: 0;
+jck_X_JcWorkFlowData_f_instance :: false;
 jsd_JcWorkFlowData :: () {
     jsv_JcWorkFlowData[0] = JNULL;
 }

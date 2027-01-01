@@ -95,8 +95,10 @@ s_JcModDomHelper_m_jm__createValueNode_2 :: (a1: JV, a2: JV) -> JV {
     jt1, jt2: JV;
     s_JcModDomHelper_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcDomData();
-    if jxp return JNULL;
+    #if !jck_X_JcDomData_f_VALUE {
+        jss_JcDomData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDomData[X_JcDomData_f_VALUE];
     jt2 = s_JcModDomHelper_m_jm__createTextNode_3(v_l__document, jt1, v_l__text);
     if jxp return JNULL;
@@ -108,8 +110,10 @@ s_JcModDomHelper_m_jm__createNameNode_2 :: (a1: JV, a2: JV) -> JV {
     jt1, jt2: JV;
     s_JcModDomHelper_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcDomData();
-    if jxp return JNULL;
+    #if !jck_X_JcDomData_f_NAME {
+        jss_JcDomData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDomData[X_JcDomData_f_NAME];
     jt2 = s_JcModDomHelper_m_jm__createTextNode_3(v_l__document, jt1, v_l__text);
     if jxp return JNULL;
@@ -121,8 +125,10 @@ s_JcModDomHelper_m_jm__createIndexNode_2 :: (a1: JV, a2: JV) -> JV {
     jt1, jt2, jt3: JV;
     s_JcModDomHelper_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcDomData();
-    if jxp return JNULL;
+    #if !jck_X_JcDomData_f_INDEX {
+        jss_JcDomData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDomData[X_JcDomData_f_INDEX];
     jt2 = jr_send(v_l__index, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;

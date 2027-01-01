@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullLocationPaintable_0
 jsv_JcNullLocationPaintable: [1] JV;
 X_JcNullLocationPaintable_f_instanceC :: 0;
+jck_X_JcNullLocationPaintable_f_instanceC :: false;
 jsd_JcNullLocationPaintable :: () {
     jsv_JcNullLocationPaintable[0] = JNULL;
 }

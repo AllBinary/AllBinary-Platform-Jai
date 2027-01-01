@@ -15,8 +15,10 @@
 //@fld Q_f__profileActionConditionInterfaceVector
 jsv_JcGenericProfileActionScript: [1] JV;
 X_JcGenericProfileActionScript_f_NAME :: 0;
+jck_X_JcGenericProfileActionScript_f_NAME :: true;
 jsd_JcGenericProfileActionScript :: () {
     jsv_JcGenericProfileActionScript[0] = JNULL;
+    s_JcGenericProfileActionScript_m_jclinitBlockConst_0();
 }
 jci_JcGenericProfileActionScript: bool;
 jcf_JcGenericProfileActionScript: bool;
@@ -125,8 +127,10 @@ i_JcGenericProfileActionScript_m_jinit__JcGenericProfileActionScript_2 :: (jthis
     if jxp return JNULL;
     jt2 = jr_send(jthis, Z_jm__setProfileActionConditionInterfaceVector_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGenericProfileActionData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionData_f_SCRIPT {
+        jss_JcGenericProfileActionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionData[X_JcGenericProfileActionData_f_SCRIPT];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -150,8 +154,10 @@ i_JcGenericProfileActionScript_m_jinit__JcGenericProfileActionScript_2 :: (jthis
             v_l__actionConditionNode = jt1;
             jt1 = jr_send(v_l__actionConditionNode, Z_jm__getNodeType_0, JV.[]);
             if jxp return JNULL;
-            jss_JcNode();
-            if jxp return JNULL;
+            #if !jck_X_JcNode_f_ELEMENT__NODE {
+                jss_JcNode();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcNode[X_JcNode_f_ELEMENT__NODE];
             if jr_jeq(jt1, jt2) {
                 jt1 = s_JcProfileActionScriptConditionFactory_m_jm__getInstance_1(v_l__actionConditionNode);
@@ -284,8 +290,10 @@ i_JcGenericProfileActionScript_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__profileActionConditionInterface: JV;
     jt1, jt2: JV;
     jb1: bool;
-    jss_JcGenericProfileActionData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionData_f_SCRIPT {
+        jss_JcGenericProfileActionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionData[X_JcGenericProfileActionData_f_SCRIPT];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;
@@ -313,5 +321,9 @@ i_JcGenericProfileActionScript_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
     }
     return v_l__node;
+}
+s_JcGenericProfileActionScript_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGenericProfileActionScript[X_JcGenericProfileActionScript_f_NAME] = jr_s("Root");
+    return JNULL;
 }
 

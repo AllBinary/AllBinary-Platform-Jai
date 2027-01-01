@@ -88,8 +88,10 @@ i_JcImageModifierUtil_m_jinit__JcImageModifierUtil_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcPaint();
-    if jxp return JNULL;
+    #if !jck_X_JcPaint_f_ANTI__ALIAS__FLAG {
+        jss_JcPaint();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaint[X_JcPaint_f_ANTI__ALIAS__FLAG];
     jt2 = s_JcPaint_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -115,8 +117,10 @@ i_JcImageModifierUtil_m_jm__setColor_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4
     if jxp return JNULL;
     jt2 = jr_send(v_l__basicColor, Z_jm__intValue_0, JV.[]);
     if jxp return JNULL;
-    jss_JcPorterDuff();
-    if jxp return JNULL;
+    #if !jck_X_JcPorterDuff_f_Mode {
+        jss_JcPorterDuff();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcPorterDuff[X_JcPorterDuff_f_Mode];
     jt4 = jr_getf(jt3, Q_f__SRC__IN);
     if jxp return JNULL;
@@ -136,8 +140,10 @@ i_JcImageModifierUtil_m_jm__changeColor_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV,
     if jxp return JNULL;
     jt2 = jr_send(v_l__basicColor, Z_jm__intValue_0, JV.[]);
     if jxp return JNULL;
-    jss_JcPorterDuff();
-    if jxp return JNULL;
+    #if !jck_X_JcPorterDuff_f_Mode {
+        jss_JcPorterDuff();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcPorterDuff[X_JcPorterDuff_f_Mode];
     jt4 = jr_getf(jt3, Q_f__SRC__IN);
     if jxp return JNULL;

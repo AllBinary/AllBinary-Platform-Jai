@@ -100,16 +100,20 @@ s_JcNewUserFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
     v_l__hashMap = jt2;
     jt1 = jr_send(v_l__httpTransformInfoInterface, Z_jm__getPropertiesHashMap_0, JV.[]);
     if jxp return JNULL;
-    jss_JcUserRoleData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
     jt3 = jr_send(jt2, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     jt4 = jr_send(jt1, Z_jm__get_1, JV.[jt3]);
     if jxp return JNULL;
     v_l__role = jt4;
-    jss_JcUserRoleData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -133,16 +137,20 @@ s_JcNewUserFactory_m_jm__getInstance_2 :: (a1: JV, a2: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__toHashMap_0, JV.[]);
         if jxp return JNULL;
         v_l__requestHashMap = jt2;
-        jss_JcUserRoleData();
-        if jxp return JNULL;
+        #if !jck_X_JcUserRoleData_f_NAME {
+            jss_JcUserRoleData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
         jt3 = jr_send(v_l__propertiesHashMap, Z_jm__get_1, JV.[jt2]);
         if jxp return JNULL;
         v_l__roleString = jt3;
-        jss_JcUserRoleData();
-        if jxp return JNULL;
+        #if !jck_X_JcUserRoleData_f_NAME {
+            jss_JcUserRoleData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;

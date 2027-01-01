@@ -5,6 +5,7 @@
 //@sel Z_jm__setFullScreen_1
 jsv_JcActivityFractureUtilAPI19: [1] JV;
 X_JcActivityFractureUtilAPI19_f_instance19 :: 0;
+jck_X_JcActivityFractureUtilAPI19_f_instance19 :: false;
 jsd_JcActivityFractureUtilAPI19 :: () {
     jsv_JcActivityFractureUtilAPI19[0] = JNULL;
 }
@@ -98,16 +99,22 @@ i_JcActivityFractureUtilAPI19_m_jm__setFullScreen_1 :: (jthis: JV, a1: JV) -> JV
     jt2 = jr_send(jt1, Z_jm__getDecorView_0, JV.[]);
     if jxp return JNULL;
     v_l__decorView = jt2;
-    jss_JcView();
-    if jxp return JNULL;
+    #if !jck_X_JcView_f_SYSTEM__UI__FLAG__IMMERSIVE__STICKY {
+        jss_JcView();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcView[X_JcView_f_SYSTEM__UI__FLAG__IMMERSIVE__STICKY];
-    jss_JcView();
-    if jxp return JNULL;
+    #if !jck_X_JcView_f_SYSTEM__UI__FLAG__HIDE__NAVIGATION {
+        jss_JcView();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcView[X_JcView_f_SYSTEM__UI__FLAG__HIDE__NAVIGATION];
     jt3 = jr_op_or_i(jt1, jt2);
     if jxp return JNULL;
-    jss_JcView();
-    if jxp return JNULL;
+    #if !jck_X_JcView_f_SYSTEM__UI__FLAG__FULLSCREEN {
+        jss_JcView();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcView[X_JcView_f_SYSTEM__UI__FLAG__FULLSCREEN];
     jt5 = jr_op_or_i(jt3, jt4);
     if jxp return JNULL;

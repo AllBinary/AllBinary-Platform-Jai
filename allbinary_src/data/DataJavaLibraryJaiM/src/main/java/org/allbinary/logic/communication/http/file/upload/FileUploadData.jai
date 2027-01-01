@@ -7,6 +7,7 @@
 //@fld Q_f__FILE__DATA
 jsv_JcFileUploadData: [1] JV;
 X_JcFileUploadData_f_instance :: 0;
+jck_X_JcFileUploadData_f_instance :: false;
 jsd_JcFileUploadData :: () {
     jsv_JcFileUploadData[0] = JNULL;
 }

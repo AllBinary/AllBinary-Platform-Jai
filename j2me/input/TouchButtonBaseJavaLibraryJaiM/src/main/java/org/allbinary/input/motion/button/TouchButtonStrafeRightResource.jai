@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTouchButtonStrafeRightResource_0
 jsv_JcTouchButtonStrafeRightResource: [1] JV;
 X_JcTouchButtonStrafeRightResource_f_instance :: 0;
+jck_X_JcTouchButtonStrafeRightResource_f_instance :: false;
 jsd_JcTouchButtonStrafeRightResource :: () {
     jsv_JcTouchButtonStrafeRightResource[0] = JNULL;
 }

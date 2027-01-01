@@ -45,8 +45,10 @@
 //@fld Q_f__fontHeight
 jsv_JcGameCommandCanvas: [1] JV;
 X_JcGameCommandCanvas_f_id :: 0;
+jck_X_JcGameCommandCanvas_f_id :: true;
 jsd_JcGameCommandCanvas :: () {
     jsv_JcGameCommandCanvas[0] = jI(0);
+    s_JcGameCommandCanvas_m_jclinitBlockConst_0();
 }
 jci_JcGameCommandCanvas: bool;
 jcf_JcGameCommandCanvas: bool;
@@ -280,8 +282,10 @@ i_JcGameCommandCanvas_m_jinit__JcGameCommandCanvas_4 :: (jthis: JV, a1: JV, a2: 
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__initCommands_1, JV.[v_l__cmdListener]);
     if jxp return JNULL;
-    jss_JcNullCommandListener();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+        jss_JcNullCommandListener();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullCommandListener[X_JcNullCommandListener_f_NULL__COMMAND__LISTENER];
     if !jr_jeq(v_l__cmdListener, jt1) {
         while jty1 := true {
@@ -906,5 +910,9 @@ i_JcGameCommandCanvas_m_jm__getMenuInputProcessor_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__menuInputProcessor);
     if jxp return JNULL;
     return jt1;
+}
+s_JcGameCommandCanvas_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGameCommandCanvas[X_JcGameCommandCanvas_f_id] = jI(0);
+    return JNULL;
 }
 

@@ -6,6 +6,7 @@
 //@fld Q_f__SINGLE__PLAYER__SERVER
 jsv_JcBasicHighScoresGameInfoFactory: [1] JV;
 X_JcBasicHighScoresGameInfoFactory_f_SINGLETON :: 0;
+jck_X_JcBasicHighScoresGameInfoFactory_f_SINGLETON :: false;
 jsd_JcBasicHighScoresGameInfoFactory :: () {
     jsv_JcBasicHighScoresGameInfoFactory[0] = JNULL;
 }
@@ -82,8 +83,10 @@ i_JcBasicHighScoresGameInfoFactory_m_jinit__JcBasicHighScoresGameInfoFactory_0 :
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__MULTI__PLAYER);
     if jxp return JNULL;
-    jss_JcGameMode();
-    if jxp return JNULL;
+    #if !jck_X_JcGameMode_f_SERVER {
+        jss_JcGameMode();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcGameMode[X_JcGameMode_f_SERVER];
     jt4 = s_JcPlayerTypesFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -97,8 +100,10 @@ i_JcBasicHighScoresGameInfoFactory_m_jinit__JcBasicHighScoresGameInfoFactory_0 :
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__SINGLE__PLAYER);
     if jxp return JNULL;
-    jss_JcGameMode();
-    if jxp return JNULL;
+    #if !jck_X_JcGameMode_f_SERVER {
+        jss_JcGameMode();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcGameMode[X_JcGameMode_f_SERVER];
     jt4 = s_JcPlayerTypesFactory_m_jm__getInstance_0();
     if jxp return JNULL;

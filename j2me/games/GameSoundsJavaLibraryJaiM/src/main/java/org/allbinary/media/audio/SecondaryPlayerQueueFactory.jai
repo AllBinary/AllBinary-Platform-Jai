@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcSecondaryPlayerQueueFactory_0
 jsv_JcSecondaryPlayerQueueFactory: [1] JV;
 X_JcSecondaryPlayerQueueFactory_f_SINGLETON :: 0;
+jck_X_JcSecondaryPlayerQueueFactory_f_SINGLETON :: false;
 jsd_JcSecondaryPlayerQueueFactory :: () {
     jsv_JcSecondaryPlayerQueueFactory[0] = JNULL;
 }

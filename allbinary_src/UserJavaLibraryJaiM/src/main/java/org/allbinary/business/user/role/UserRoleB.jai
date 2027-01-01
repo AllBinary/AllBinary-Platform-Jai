@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcUserRoleB_2
 jsv_JcUserRoleB: [2] JV;
 X_JcUserRoleB_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcUserRoleB_f_CLASS__LOCK__OBJECT :: false;
 X_JcUserRoleB_f_roleVector :: 1;
+jck_X_JcUserRoleB_f_roleVector :: false;
 jsd_JcUserRoleB :: () {
     jsv_JcUserRoleB[0] = JNULL;
     jsv_JcUserRoleB[1] = JNULL;

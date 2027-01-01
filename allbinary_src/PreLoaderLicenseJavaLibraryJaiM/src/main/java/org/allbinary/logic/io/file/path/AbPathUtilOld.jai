@@ -24,10 +24,13 @@
 //@fld Q_f__filePathData
 jsv_JcAbPathUtilOld: [2] JV;
 X_JcAbPathUtilOld_f_instance :: 0;
+jck_X_JcAbPathUtilOld_f_instance :: false;
 X_JcAbPathUtilOld_f_MIN :: 1;
+jck_X_JcAbPathUtilOld_f_MIN :: true;
 jsd_JcAbPathUtilOld :: () {
     jsv_JcAbPathUtilOld[0] = JNULL;
     jsv_JcAbPathUtilOld[1] = jI(0);
+    s_JcAbPathUtilOld_m_jclinitBlockConst_0();
 }
 jci_JcAbPathUtilOld: bool;
 jcf_JcAbPathUtilOld: bool;
@@ -211,8 +214,10 @@ i_JcAbPathUtilOld_m_jm__getExtension____3_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_send(v_l__filePath, Z_jm__substring_1, JV.[jt1]);
     if jxp return JNULL;
     v_l__extension = jt2;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -285,8 +290,10 @@ i_JcAbPathUtilOld_m_jm__getWithoutExtension____3_1 :: (jthis: JV, a1: JV) -> JV 
     jt1 = jr_send(v_l__filePath, Z_jm__substring_2, JV.[jI(0), v_l__endIndex]);
     if jxp return JNULL;
     v_l__pathWithoutExtension = jt1;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -544,6 +551,10 @@ i_JcAbPathUtilOld_m_jm__removeNameFromPath_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         return jt3;
     }
+    return JNULL;
+}
+s_JcAbPathUtilOld_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAbPathUtilOld[X_JcAbPathUtilOld_f_MIN] = jI(4);
     return JNULL;
 }
 

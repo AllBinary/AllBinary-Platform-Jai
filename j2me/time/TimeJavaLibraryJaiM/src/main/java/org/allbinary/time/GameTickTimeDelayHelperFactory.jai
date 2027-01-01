@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGameTickTimeDelayHelperFactory_0
 jsv_JcGameTickTimeDelayHelperFactory: [1] JV;
 X_JcGameTickTimeDelayHelperFactory_f_instance :: 0;
+jck_X_JcGameTickTimeDelayHelperFactory_f_instance :: false;
 jsd_JcGameTickTimeDelayHelperFactory :: () {
     jsv_JcGameTickTimeDelayHelperFactory[0] = JNULL;
 }

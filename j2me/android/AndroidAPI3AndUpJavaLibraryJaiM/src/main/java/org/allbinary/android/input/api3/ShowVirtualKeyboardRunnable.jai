@@ -94,8 +94,10 @@ i_JcShowVirtualKeyboardRunnable_m_jm__run_0 :: (jthis: JV) -> JV {
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__activity);
         if jxp break jty1;
-        jss_JcContext();
-        if jxp break jty1;
+        #if !jck_X_JcContext_f_INPUT__METHOD__SERVICE {
+            jss_JcContext();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcContext[X_JcContext_f_INPUT__METHOD__SERVICE];
         jt3 = jr_send(jt1, Z_jm__getSystemService_1, JV.[jt2]);
         if jxp break jty1;
@@ -112,8 +114,10 @@ i_JcShowVirtualKeyboardRunnable_m_jm__run_0 :: (jthis: JV) -> JV {
         v_l__view = jt1;
         jt1 = jr_send(v_l__view, Z_jm__getWindowToken_0, JV.[]);
         if jxp break jty1;
-        jss_JcInputMethodManager();
-        if jxp break jty1;
+        #if !jck_X_JcInputMethodManager_f_SHOW__FORCED {
+            jss_JcInputMethodManager();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcInputMethodManager[X_JcInputMethodManager_f_SHOW__FORCED];
         jt3 = jr_send(v_l__inputMethodManager, Z_jm__toggleSoftInputFromWindow_3, JV.[jt1, jt2, jI(0)]);
         if jxp break jty1;

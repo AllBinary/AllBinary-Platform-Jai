@@ -20,6 +20,7 @@
 //@fld Q_f__COLLISIONS__FORCED__TWO__DIMENSIONAL
 jsv_JcGameFeatureFactory: [1] JV;
 X_JcGameFeatureFactory_f_instance :: 0;
+jck_X_JcGameFeatureFactory_f_instance :: false;
 jsd_JcGameFeatureFactory :: () {
     jsv_JcGameFeatureFactory[0] = JNULL;
 }

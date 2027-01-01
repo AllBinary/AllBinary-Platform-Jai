@@ -6,6 +6,7 @@
 //@sel Z_jm__toString_0
 jsv_JcNoHardwareComponent: [1] JV;
 X_JcNoHardwareComponent_f_instance :: 0;
+jck_X_JcNoHardwareComponent_f_instance :: false;
 jsd_JcNoHardwareComponent :: () {
     jsv_JcNoHardwareComponent[0] = JNULL;
 }

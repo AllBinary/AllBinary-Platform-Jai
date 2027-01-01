@@ -9,6 +9,7 @@
 //@sel Z_jm__close_0
 jsv_JcNullReader: [1] JV;
 X_JcNullReader_f_NULL__READER :: 0;
+jck_X_JcNullReader_f_NULL__READER :: false;
 jsd_JcNullReader :: () {
     jsv_JcNullReader[0] = JNULL;
 }

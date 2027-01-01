@@ -4,16 +4,22 @@
 //@sel Z_jinit__JcUrlGlobalsData_0
 jsv_JcUrlGlobalsData: [5] JV;
 X_JcUrlGlobalsData_f_NAME :: 0;
+jck_X_JcUrlGlobalsData_f_NAME :: true;
 X_JcUrlGlobalsData_f_WEBAPPPATH :: 1;
+jck_X_JcUrlGlobalsData_f_WEBAPPPATH :: true;
 X_JcUrlGlobalsData_f_TESTINGMODE :: 2;
+jck_X_JcUrlGlobalsData_f_TESTINGMODE :: true;
 X_JcUrlGlobalsData_f_TESTINGHTMLPATH :: 3;
+jck_X_JcUrlGlobalsData_f_TESTINGHTMLPATH :: true;
 X_JcUrlGlobalsData_f_MAINPATH :: 4;
+jck_X_JcUrlGlobalsData_f_MAINPATH :: true;
 jsd_JcUrlGlobalsData :: () {
     jsv_JcUrlGlobalsData[0] = JNULL;
     jsv_JcUrlGlobalsData[1] = JNULL;
     jsv_JcUrlGlobalsData[2] = JNULL;
     jsv_JcUrlGlobalsData[3] = JNULL;
     jsv_JcUrlGlobalsData[4] = JNULL;
+    s_JcUrlGlobalsData_m_jclinitBlockConst_0();
 }
 jci_JcUrlGlobalsData: bool;
 jcf_JcUrlGlobalsData: bool;
@@ -83,6 +89,14 @@ i_JcUrlGlobalsData_m_jinit__JcUrlGlobalsData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcUrlGlobalsData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_NAME] = jr_s("URLGLOBALS_NAME");
+    jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_WEBAPPPATH] = jr_s("URLGLOBALS_WEBAPPPATH");
+    jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_TESTINGMODE] = jr_s("URLGLOBALS_TESTINGMODE");
+    jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_TESTINGHTMLPATH] = jr_s("URLGLOBALS_TESTINGHTMLPATH");
+    jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_MAINPATH] = jr_s("URLGLOBALS_MAINPATH");
     return JNULL;
 }
 

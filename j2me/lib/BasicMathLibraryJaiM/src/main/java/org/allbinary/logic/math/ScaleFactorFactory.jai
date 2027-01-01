@@ -6,6 +6,7 @@
 //@fld Q_f__DEFAULT__SCALE__VALUE
 jsv_JcScaleFactorFactory: [1] JV;
 X_JcScaleFactorFactory_f_instance :: 0;
+jck_X_JcScaleFactorFactory_f_instance :: false;
 jsd_JcScaleFactorFactory :: () {
     jsv_JcScaleFactorFactory[0] = JNULL;
 }

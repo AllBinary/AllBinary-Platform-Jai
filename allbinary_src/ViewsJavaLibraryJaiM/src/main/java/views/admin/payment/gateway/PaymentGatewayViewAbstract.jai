@@ -99,8 +99,10 @@ i_JcPaymentGatewayViewAbstract_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV 
     jt2 = jr_send(jt1, Z_jm__getStoreName_0, JV.[]);
     if jxp return JNULL;
     v_l__storeName = jt2;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_NAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;

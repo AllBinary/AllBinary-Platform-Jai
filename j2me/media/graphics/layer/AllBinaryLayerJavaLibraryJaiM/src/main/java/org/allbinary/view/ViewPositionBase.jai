@@ -8,6 +8,7 @@
 //@sel Z_jm__setAllbinaryLayer_1
 jsv_JcViewPositionBase: [1] JV;
 X_JcViewPositionBase_f_NULL__VIEW__POSITION :: 0;
+jck_X_JcViewPositionBase_f_NULL__VIEW__POSITION :: false;
 jsd_JcViewPositionBase :: () {
     jsv_JcViewPositionBase[0] = JNULL;
 }

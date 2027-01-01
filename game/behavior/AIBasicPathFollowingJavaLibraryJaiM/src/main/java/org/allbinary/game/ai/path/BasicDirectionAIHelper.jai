@@ -132,8 +132,10 @@ i_JcBasicDirectionAIHelper_m_jm__turnAI_1 :: (jthis: JV, a1: JV) -> JV {
         jb1 = jr_gt(jt1, v_l__directionAngle);
         if jxp return JNULL;
         if jb1 {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_LEFT {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
             v_l__keyDirection = jt1;
         } else {
@@ -142,8 +144,10 @@ i_JcBasicDirectionAIHelper_m_jm__turnAI_1 :: (jthis: JV, a1: JV) -> JV {
             jb1 = jr_lt(jt1, v_l__directionAngle);
             if jxp return JNULL;
             if jb1 {
-                jss_JcCanvas();
-                if jxp return JNULL;
+                #if !jck_X_JcCanvas_f_RIGHT {
+                    jss_JcCanvas();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
                 v_l__keyDirection = jt1;
             }
@@ -154,8 +158,10 @@ i_JcBasicDirectionAIHelper_m_jm__turnAI_1 :: (jthis: JV, a1: JV) -> JV {
         jb1 = jr_gt(jt1, v_l__directionAngle);
         if jxp return JNULL;
         if jb1 {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_RIGHT {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
             v_l__keyDirection = jt1;
         } else {
@@ -164,8 +170,10 @@ i_JcBasicDirectionAIHelper_m_jm__turnAI_1 :: (jthis: JV, a1: JV) -> JV {
             jb1 = jr_lt(jt1, v_l__directionAngle);
             if jxp return JNULL;
             if jb1 {
-                jss_JcCanvas();
-                if jxp return JNULL;
+                #if !jck_X_JcCanvas_f_LEFT {
+                    jss_JcCanvas();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
                 v_l__keyDirection = jt1;
             }
@@ -199,8 +207,10 @@ i_JcBasicDirectionAIHelper_m_jm__getAIKeyPressed_1 :: (jthis: JV, a1: JV) -> JV 
         if jxp return JNULL;
         return jt2;
     } else {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_UP {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
         return jt1;
     }

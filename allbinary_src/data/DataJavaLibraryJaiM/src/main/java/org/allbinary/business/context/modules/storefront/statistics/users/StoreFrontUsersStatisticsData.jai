@@ -6,6 +6,7 @@
 //@fld Q_f__NUMBEROFUSERS
 jsv_JcStoreFrontUsersStatisticsData: [1] JV;
 X_JcStoreFrontUsersStatisticsData_f_instance :: 0;
+jck_X_JcStoreFrontUsersStatisticsData_f_instance :: false;
 jsd_JcStoreFrontUsersStatisticsData :: () {
     jsv_JcStoreFrontUsersStatisticsData[0] = JNULL;
 }

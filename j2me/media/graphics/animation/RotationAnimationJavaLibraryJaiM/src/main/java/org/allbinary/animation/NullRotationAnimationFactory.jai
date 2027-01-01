@@ -9,6 +9,7 @@
 //@fld Q_f__NULL__ANIMATION
 jsv_JcNullRotationAnimationFactory: [1] JV;
 X_JcNullRotationAnimationFactory_f_NULL__ROTATION__ANIMATION__FACTORY :: 0;
+jck_X_JcNullRotationAnimationFactory_f_NULL__ROTATION__ANIMATION__FACTORY :: false;
 jsd_JcNullRotationAnimationFactory :: () {
     jsv_JcNullRotationAnimationFactory[0] = JNULL;
 }

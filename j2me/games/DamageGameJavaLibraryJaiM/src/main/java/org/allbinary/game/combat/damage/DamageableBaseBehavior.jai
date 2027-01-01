@@ -7,6 +7,7 @@
 //@sel Z_jm__getDamage_1
 jsv_JcDamageableBaseBehavior: [1] JV;
 X_JcDamageableBaseBehavior_f_instance :: 0;
+jck_X_JcDamageableBaseBehavior_f_instance :: false;
 jsd_JcDamageableBaseBehavior :: () {
     jsv_JcDamageableBaseBehavior[0] = JNULL;
 }

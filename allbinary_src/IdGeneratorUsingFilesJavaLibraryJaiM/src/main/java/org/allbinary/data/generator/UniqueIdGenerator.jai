@@ -11,8 +11,10 @@
 //@fld Q_f__id
 jsv_JcUniqueIdGenerator: [1] JV;
 X_JcUniqueIdGenerator_f_EXT :: 0;
+jck_X_JcUniqueIdGenerator_f_EXT :: true;
 jsd_JcUniqueIdGenerator :: () {
     jsv_JcUniqueIdGenerator[0] = JNULL;
+    s_JcUniqueIdGenerator_m_jclinitBlockConst_0();
 }
 jci_JcUniqueIdGenerator: bool;
 jcf_JcUniqueIdGenerator: bool;
@@ -130,8 +132,10 @@ i_JcUniqueIdGenerator_m_jm__initialize_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -230,8 +234,10 @@ i_JcUniqueIdGenerator_m_jm__getNext_0 :: (jthis: JV) -> JV {
                 jxp = false;
                 jxv = JNULL;
                 v_l__e = jex2;
-                jss_JcLogConfigTypes();
-                if jxp break jf1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jf1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jf1;
@@ -277,6 +283,10 @@ i_JcUniqueIdGenerator_m_jm__getNext_0 :: (jthis: JV) -> JV {
     if jfs1 == 1 {
         return jfr1;
     }
+    return JNULL;
+}
+s_JcUniqueIdGenerator_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUniqueIdGenerator[X_JcUniqueIdGenerator_f_EXT] = jr_s(".unq");
     return JNULL;
 }
 

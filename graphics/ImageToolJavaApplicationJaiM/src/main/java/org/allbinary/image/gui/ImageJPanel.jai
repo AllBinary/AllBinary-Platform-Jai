@@ -159,29 +159,37 @@ i_JcImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     v_l__layout = jt1;
     jt1 = jr_send(jthis, Z_jm__setLayout_1, JV.[v_l__layout]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
     jt3 = jr_send(v_l__layout, Z_jm__createParallelGroup_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt5 = jr_send(jt3, Z_jm__addGap_3, JV.[jI(0), jI(400), jt4]);
     if jxp return JNULL;
     jt6 = jr_send(v_l__layout, Z_jm__setHorizontalGroup_1, JV.[jt5]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
     jt3 = jr_send(v_l__layout, Z_jm__createParallelGroup_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt5 = jr_send(jt3, Z_jm__addGap_3, JV.[jI(0), jI(300), jt4]);
     if jxp return JNULL;

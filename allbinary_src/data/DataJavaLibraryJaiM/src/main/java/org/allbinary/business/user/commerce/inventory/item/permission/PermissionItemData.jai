@@ -4,11 +4,17 @@
 //@sel Z_jinit__JcPermissionItemData_0
 jsv_JcPermissionItemData: [6] JV;
 X_JcPermissionItemData_f_WHO :: 0;
+jck_X_JcPermissionItemData_f_WHO :: true;
 X_JcPermissionItemData_f_WHAT :: 1;
+jck_X_JcPermissionItemData_f_WHAT :: true;
 X_JcPermissionItemData_f_TYPE :: 2;
+jck_X_JcPermissionItemData_f_TYPE :: true;
 X_JcPermissionItemData_f_START__TIME :: 3;
+jck_X_JcPermissionItemData_f_START__TIME :: true;
 X_JcPermissionItemData_f_END__TIME :: 4;
+jck_X_JcPermissionItemData_f_END__TIME :: true;
 X_JcPermissionItemData_f_REMOTE__ADDR :: 5;
+jck_X_JcPermissionItemData_f_REMOTE__ADDR :: true;
 jsd_JcPermissionItemData :: () {
     jsv_JcPermissionItemData[0] = JNULL;
     jsv_JcPermissionItemData[1] = JNULL;
@@ -16,6 +22,7 @@ jsd_JcPermissionItemData :: () {
     jsv_JcPermissionItemData[3] = JNULL;
     jsv_JcPermissionItemData[4] = JNULL;
     jsv_JcPermissionItemData[5] = JNULL;
+    s_JcPermissionItemData_m_jclinitBlockConst_0();
 }
 jci_JcPermissionItemData: bool;
 jcf_JcPermissionItemData: bool;
@@ -86,6 +93,15 @@ i_JcPermissionItemData_m_jinit__JcPermissionItemData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcPermissionItemData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_WHO] = jr_s("PERMISSIONSITEM_WHO");
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_WHAT] = jr_s("PERMISSIONSITEM_WHAT");
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_TYPE] = jr_s("PERMISSIONSITEM_TYPE");
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_START__TIME] = jr_s("PERMISSIONSITEM_START_TIME");
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_END__TIME] = jr_s("PERMISSIONSITEM_END_TIME");
+    jsv_JcPermissionItemData[X_JcPermissionItemData_f_REMOTE__ADDR] = jr_s("PERMISSIONSITEM_REMOTE_ADDR");
     return JNULL;
 }
 

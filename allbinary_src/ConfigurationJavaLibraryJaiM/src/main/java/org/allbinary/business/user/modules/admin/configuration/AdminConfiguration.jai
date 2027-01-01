@@ -124,8 +124,10 @@ i_JcAdminConfiguration_m_jinit__JcAdminConfiguration_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = s_JcContextConfigurationInterfaceFactory_m_jm__getInstance_0();
     if jxp return JNULL;
-    jss_JcAdminConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcAdminConfigurationData_f_CONTEXTNAME {
+        jss_JcAdminConfigurationData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcAdminConfigurationData[X_JcAdminConfigurationData_f_CONTEXTNAME];
     jt3 = jr_send(jt1, Z_jm__getInstance_1, JV.[jt2]);
     if jxp return JNULL;
@@ -261,8 +263,10 @@ i_JcAdminConfiguration_m_jm__write_0 :: (jthis: JV) -> JV {
     jt5 = s_JcCryptFileWriter_m_jnew_2(jt2, jt4);
     if jxp return JNULL;
     v_l__cryptFileWriter = jt5;
-    jss_JcAdminConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcAdminConfigurationData_f_CONTEXTNAME {
+        jss_JcAdminConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAdminConfigurationData[X_JcAdminConfigurationData_f_CONTEXTNAME];
     jt2 = s_JcContextConfigurationPathUtil_m_jm__getAbPath_1(jt1);
     if jxp return JNULL;

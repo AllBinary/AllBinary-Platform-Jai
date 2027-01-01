@@ -11,6 +11,7 @@
 //@fld Q_f__OS__VERSION
 jsv_JcSystemProperties: [1] JV;
 X_JcSystemProperties_f_instance :: 0;
+jck_X_JcSystemProperties_f_instance :: false;
 jsd_JcSystemProperties :: () {
     jsv_JcSystemProperties[0] = JNULL;
 }

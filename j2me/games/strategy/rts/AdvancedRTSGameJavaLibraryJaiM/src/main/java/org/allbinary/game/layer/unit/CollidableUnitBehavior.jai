@@ -173,8 +173,10 @@ i_JcCollidableUnitBehavior_m_jm__steer_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcGameKeyEventFactory_m_jm__getInstance_0();
             if jxp return JNULL;
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_RIGHT {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt3 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
             jt4 = jr_send(jt2, Z_jm__getInstanceForKey_2, JV.[v_l__ownerUnitLayer, jt3]);
             if jxp return JNULL;

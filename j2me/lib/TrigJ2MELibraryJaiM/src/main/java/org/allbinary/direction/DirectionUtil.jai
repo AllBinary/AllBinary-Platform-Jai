@@ -8,6 +8,7 @@
 //@fld Q_f__directionArray2
 jsv_JcDirectionUtil: [1] JV;
 X_JcDirectionUtil_f_instance :: 0;
+jck_X_JcDirectionUtil_f_instance :: false;
 jsd_JcDirectionUtil :: () {
     jsv_JcDirectionUtil[0] = JNULL;
 }

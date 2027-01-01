@@ -7,8 +7,10 @@
 //@fld Q_f__viewPositionEventHandler
 jsv_JcRaceTrackPickupLayer: [1] JV;
 X_JcRaceTrackPickupLayer_f_NAME :: 0;
+jck_X_JcRaceTrackPickupLayer_f_NAME :: true;
 jsd_JcRaceTrackPickupLayer :: () {
     jsv_JcRaceTrackPickupLayer[0] = JNULL;
+    s_JcRaceTrackPickupLayer_m_jclinitBlockConst_0();
 }
 jci_JcRaceTrackPickupLayer: bool;
 jcf_JcRaceTrackPickupLayer: bool;
@@ -81,11 +83,15 @@ s_JcRaceTrackPickupLayer_m_jnew_0 :: () -> JV {
 i_JcRaceTrackPickupLayer_m_jinit__JcRaceTrackPickupLayer_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10: JV;
     jt1 = jsv_JcRaceTrackPickupLayer[X_JcRaceTrackPickupLayer_f_NAME];
-    jss_JcRemoteInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcRemoteInfo_f_REMOTE__INFO {
+        jss_JcRemoteInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcRemoteInfo[X_JcRemoteInfo_f_REMOTE__INFO];
-    jss_JcCountedPickedUpLayerInterfaceFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
+        jss_JcCountedPickedUpLayerInterfaceFactory();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
     jt4 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0();
     if jxp return JNULL;
@@ -135,6 +141,10 @@ i_JcRaceTrackPickupLayer_m_jm__setDestroyed_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__removeListener_1, JV.[jthis]);
         if jxp return JNULL;
     }
+    return JNULL;
+}
+s_JcRaceTrackPickupLayer_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcRaceTrackPickupLayer[X_JcRaceTrackPickupLayer_f_NAME] = jr_s("RaceTrackPickupLayer");
     return JNULL;
 }
 

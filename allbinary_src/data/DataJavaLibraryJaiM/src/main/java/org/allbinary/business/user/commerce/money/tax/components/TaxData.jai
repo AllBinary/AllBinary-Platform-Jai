@@ -4,10 +4,13 @@
 //@sel Z_jinit__JcTaxData_0
 jsv_JcTaxData: [2] JV;
 X_JcTaxData_f_NAME :: 0;
+jck_X_JcTaxData_f_NAME :: true;
 X_JcTaxData_f_RATE :: 1;
+jck_X_JcTaxData_f_RATE :: true;
 jsd_JcTaxData :: () {
     jsv_JcTaxData[0] = JNULL;
     jsv_JcTaxData[1] = JNULL;
+    s_JcTaxData_m_jclinitBlockConst_0();
 }
 jci_JcTaxData: bool;
 jcf_JcTaxData: bool;
@@ -74,6 +77,11 @@ i_JcTaxData_m_jinit__JcTaxData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcTaxData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcTaxData[X_JcTaxData_f_NAME] = jr_s("TAX_NAME");
+    jsv_JcTaxData[X_JcTaxData_f_RATE] = jr_s("TAX_RATE");
     return JNULL;
 }
 

@@ -10,6 +10,7 @@
 //@fld Q_f__damageFloatersPaintableInterface
 jsv_JcBuildingPropertiesFactory: [1] JV;
 X_JcBuildingPropertiesFactory_f_instance :: 0;
+jck_X_JcBuildingPropertiesFactory_f_instance :: false;
 jsd_JcBuildingPropertiesFactory :: () {
     jsv_JcBuildingPropertiesFactory[0] = JNULL;
 }

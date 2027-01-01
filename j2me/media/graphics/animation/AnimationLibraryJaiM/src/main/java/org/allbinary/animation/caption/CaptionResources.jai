@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcCaptionResources_0
 jsv_JcCaptionResources: [1] JV;
 X_JcCaptionResources_f_RESOURCE :: 0;
+jck_X_JcCaptionResources_f_RESOURCE :: true;
 jsd_JcCaptionResources :: () {
     jsv_JcCaptionResources[0] = JNULL;
+    s_JcCaptionResources_m_jclinitBlockConst_0();
 }
 jci_JcCaptionResources: bool;
 jcf_JcCaptionResources: bool;
@@ -71,6 +73,10 @@ i_JcCaptionResources_m_jinit__JcCaptionResources_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcCaptionResources_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcCaptionResources[X_JcCaptionResources_f_RESOURCE] = jr_s("/character_message_bubbled_box.png");
     return JNULL;
 }
 

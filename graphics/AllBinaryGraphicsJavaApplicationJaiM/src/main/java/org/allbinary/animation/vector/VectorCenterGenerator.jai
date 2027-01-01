@@ -117,23 +117,31 @@ i_JcVectorCenterGenerator_m_jinit__JcVectorCenterGenerator_0 :: (jthis: JV) -> J
     if jxp return JNULL;
     jr_setf(jthis, Q_f__commonStrings, jt1);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jr_setf(jthis, Q_f__minX, jt1);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jr_setf(jthis, Q_f__minY, jt1);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MIN__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
     jr_setf(jthis, Q_f__maxX, jt1);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MIN__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
     jr_setf(jthis, Q_f__maxY, jt1);
     if jxp return JNULL;

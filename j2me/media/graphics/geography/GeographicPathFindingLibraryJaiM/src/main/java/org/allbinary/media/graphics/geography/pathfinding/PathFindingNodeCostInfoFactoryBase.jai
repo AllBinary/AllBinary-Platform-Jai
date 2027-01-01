@@ -6,6 +6,7 @@
 //@sel Z_jm__getTotalCost_3
 jsv_JcPathFindingNodeCostInfoFactoryBase: [1] JV;
 X_JcPathFindingNodeCostInfoFactoryBase_f_NULL__PATH__FINDING__NODE__COST__INFO__FACTORY__BASE :: 0;
+jck_X_JcPathFindingNodeCostInfoFactoryBase_f_NULL__PATH__FINDING__NODE__COST__INFO__FACTORY__BASE :: false;
 jsd_JcPathFindingNodeCostInfoFactoryBase :: () {
     jsv_JcPathFindingNodeCostInfoFactoryBase[0] = JNULL;
 }

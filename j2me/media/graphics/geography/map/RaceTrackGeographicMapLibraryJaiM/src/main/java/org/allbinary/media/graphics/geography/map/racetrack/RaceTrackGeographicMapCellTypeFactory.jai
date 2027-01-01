@@ -19,6 +19,7 @@
 //@fld Q_f__FINISH__LINE__ROAD__CELL__TYPE
 jsv_JcRaceTrackGeographicMapCellTypeFactory: [1] JV;
 X_JcRaceTrackGeographicMapCellTypeFactory_f_instanceC :: 0;
+jck_X_JcRaceTrackGeographicMapCellTypeFactory_f_instanceC :: false;
 jsd_JcRaceTrackGeographicMapCellTypeFactory :: () {
     jsv_JcRaceTrackGeographicMapCellTypeFactory[0] = JNULL;
 }
@@ -128,8 +129,10 @@ i_JcRaceTrackGeographicMapCellTypeFactory_m_jinit__JcRaceTrackGeographicMapCellT
     if jxp return JNULL;
     jr_setf(jthis, Q_f__EASY__CELL__TYPE, jt1);
     if jxp return JNULL;
-    jss_JcGeographicMapCellType();
-    if jxp return JNULL;
+    #if !jck_X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE {
+        jss_JcGeographicMapCellType();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGeographicMapCellType[X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE];
     jr_setf(jthis, Q_f__FINISH__LINE__ROAD__CELL__TYPE, jt1);
     if jxp return JNULL;

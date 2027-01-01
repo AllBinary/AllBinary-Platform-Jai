@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGenericProfileDataWorkerData_0
 jsv_JcGenericProfileDataWorkerData: [1] JV;
 X_JcGenericProfileDataWorkerData_f_NAME :: 0;
+jck_X_JcGenericProfileDataWorkerData_f_NAME :: false;
 jsd_JcGenericProfileDataWorkerData :: () {
     jsv_JcGenericProfileDataWorkerData[0] = JNULL;
 }

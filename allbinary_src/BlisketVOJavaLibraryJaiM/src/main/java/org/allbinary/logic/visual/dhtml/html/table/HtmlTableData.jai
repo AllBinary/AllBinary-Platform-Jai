@@ -16,6 +16,7 @@
 //@fld Q_f__FRAMES
 jsv_JcHtmlTableData: [1] JV;
 X_JcHtmlTableData_f_instance :: 0;
+jck_X_JcHtmlTableData_f_instance :: false;
 jsd_JcHtmlTableData :: () {
     jsv_JcHtmlTableData[0] = JNULL;
 }

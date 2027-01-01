@@ -167,8 +167,10 @@ i_JcPermissionItemsRequestHelper_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_WHO {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_WHO];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -176,8 +178,10 @@ i_JcPermissionItemsRequestHelper_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_WHAT {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_WHAT];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -185,8 +189,10 @@ i_JcPermissionItemsRequestHelper_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_TYPE {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_TYPE];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -194,8 +200,10 @@ i_JcPermissionItemsRequestHelper_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_REMOTE__ADDR {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_REMOTE__ADDR];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -203,8 +211,10 @@ i_JcPermissionItemsRequestHelper_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_START__TIME {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_START__TIME];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -212,8 +222,10 @@ i_JcPermissionItemsRequestHelper_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_END__TIME {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_END__TIME];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -285,43 +297,55 @@ i_JcPermissionItemsRequestHelper_m_jm__getHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__values, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_WHO {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_WHO];
     jt2 = jr_getf(jthis, Q_f__who);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_WHAT {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_WHAT];
     jt2 = jr_getf(jthis, Q_f__what);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_TYPE {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_TYPE];
     jt2 = jr_getf(jthis, Q_f__type);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_REMOTE__ADDR {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_REMOTE__ADDR];
     jt2 = jr_getf(jthis, Q_f__remoteAddr);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_START__TIME {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_START__TIME];
     jt2 = jr_getf(jthis, Q_f__startTime);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPermissionItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcPermissionItemData_f_END__TIME {
+        jss_JcPermissionItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPermissionItemData[X_JcPermissionItemData_f_END__TIME];
     jt2 = jr_getf(jthis, Q_f__endTime);
     if jxp return JNULL;
@@ -441,8 +465,10 @@ i_JcPermissionItemsRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
         jt7 = jr_cat(jt5, jt6);
         if jxp break jty1;
         v_l__success = jt7;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -480,8 +506,10 @@ i_JcPermissionItemsRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
             jt7 = jr_cat(jt5, jt6);
             if jxp return JNULL;
             v_l__error = jt7;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -521,8 +549,10 @@ i_JcPermissionItemsRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
         jt4 = jr_send(jt2, Z_jm__delete_1, JV.[jt3]);
         if jxp break jty1;
         v_l__success = jr_s("Successfully deleted");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -546,8 +576,10 @@ i_JcPermissionItemsRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to delete");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -589,8 +621,10 @@ i_JcPermissionItemsRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt3 = jr_send(jt2, Z_jm__update_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -638,8 +672,10 @@ i_JcPermissionItemsRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
             jt4 = jr_cat(jt1, jt3);
             if jxp return JNULL;
             v_l__error = jt4;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

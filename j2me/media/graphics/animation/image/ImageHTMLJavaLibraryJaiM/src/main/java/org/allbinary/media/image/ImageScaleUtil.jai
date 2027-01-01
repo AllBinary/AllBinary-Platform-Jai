@@ -8,6 +8,7 @@
 //@sel Z_jm__createImageInternal_3
 jsv_JcImageScaleUtil: [1] JV;
 X_JcImageScaleUtil_f_instance :: 0;
+jck_X_JcImageScaleUtil_f_instance :: false;
 jsd_JcImageScaleUtil :: () {
     jsv_JcImageScaleUtil[0] = JNULL;
 }

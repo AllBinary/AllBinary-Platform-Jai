@@ -4,27 +4,49 @@
 //@sel Z_jinit__JcUserData_0
 jsv_JcUserData: [22] JV;
 X_JcUserData_f_MAXLEN :: 0;
+jck_X_JcUserData_f_MAXLEN :: false;
 X_JcUserData_f_NAME :: 1;
+jck_X_JcUserData_f_NAME :: true;
 X_JcUserData_f_USERNAME :: 2;
+jck_X_JcUserData_f_USERNAME :: true;
 X_JcUserData_f_PASSWORD :: 3;
+jck_X_JcUserData_f_PASSWORD :: true;
 X_JcUserData_f_PREFIXNAME :: 4;
+jck_X_JcUserData_f_PREFIXNAME :: true;
 X_JcUserData_f_FIRSTNAME :: 5;
+jck_X_JcUserData_f_FIRSTNAME :: true;
 X_JcUserData_f_LASTNAME :: 6;
+jck_X_JcUserData_f_LASTNAME :: true;
 X_JcUserData_f_MIDDLENAME :: 7;
+jck_X_JcUserData_f_MIDDLENAME :: true;
 X_JcUserData_f_SUFFIXNAME :: 8;
+jck_X_JcUserData_f_SUFFIXNAME :: true;
 X_JcUserData_f_COMPANY :: 9;
+jck_X_JcUserData_f_COMPANY :: true;
 X_JcUserData_f_POSITIONATCOMPANY :: 10;
+jck_X_JcUserData_f_POSITIONATCOMPANY :: true;
 X_JcUserData_f_MAINEMAIL :: 11;
+jck_X_JcUserData_f_MAINEMAIL :: true;
 X_JcUserData_f_SECONDARYEMAIL :: 12;
+jck_X_JcUserData_f_SECONDARYEMAIL :: true;
 X_JcUserData_f_HOMEPHONE :: 13;
+jck_X_JcUserData_f_HOMEPHONE :: true;
 X_JcUserData_f_CELLPHONE :: 14;
+jck_X_JcUserData_f_CELLPHONE :: true;
 X_JcUserData_f_WORKPHONE :: 15;
+jck_X_JcUserData_f_WORKPHONE :: true;
 X_JcUserData_f_OTHERCONTACT :: 16;
+jck_X_JcUserData_f_OTHERCONTACT :: true;
 X_JcUserData_f_ELECTRONICDEVICE :: 17;
+jck_X_JcUserData_f_ELECTRONICDEVICE :: true;
 X_JcUserData_f_FAX :: 18;
+jck_X_JcUserData_f_FAX :: true;
 X_JcUserData_f_SECRET :: 19;
+jck_X_JcUserData_f_SECRET :: true;
 X_JcUserData_f_PERMISSIONS :: 20;
+jck_X_JcUserData_f_PERMISSIONS :: true;
 X_JcUserData_f_CONFIGURATION :: 21;
+jck_X_JcUserData_f_CONFIGURATION :: true;
 jsd_JcUserData :: () {
     jsv_JcUserData[0] = jI(0);
     jsv_JcUserData[1] = JNULL;
@@ -48,6 +70,7 @@ jsd_JcUserData :: () {
     jsv_JcUserData[19] = JNULL;
     jsv_JcUserData[20] = JNULL;
     jsv_JcUserData[21] = JNULL;
+    s_JcUserData_m_jclinitBlockConst_0();
 }
 jci_JcUserData: bool;
 jcf_JcUserData: bool;
@@ -134,6 +157,30 @@ i_JcUserData_m_jinit__JcUserData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcUserData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUserData[X_JcUserData_f_NAME] = jr_s("USER_NAME");
+    jsv_JcUserData[X_JcUserData_f_USERNAME] = jr_s("CUSTOMER_USER_NAME");
+    jsv_JcUserData[X_JcUserData_f_PASSWORD] = jr_s("CUSTOMER_PASSWORD");
+    jsv_JcUserData[X_JcUserData_f_PREFIXNAME] = jr_s("CUSTOMER_PREFIX_NAME");
+    jsv_JcUserData[X_JcUserData_f_FIRSTNAME] = jr_s("CUSTOMER_FIRST_NAME");
+    jsv_JcUserData[X_JcUserData_f_LASTNAME] = jr_s("CUSTOMER_LAST_NAME");
+    jsv_JcUserData[X_JcUserData_f_MIDDLENAME] = jr_s("CUSTOMER_MIDDLE_NAME");
+    jsv_JcUserData[X_JcUserData_f_SUFFIXNAME] = jr_s("CUSTOMER_SUFFIX_NAME");
+    jsv_JcUserData[X_JcUserData_f_COMPANY] = jr_s("CUSTOMER_COMPANY");
+    jsv_JcUserData[X_JcUserData_f_POSITIONATCOMPANY] = jr_s("CUSTOMER_POSITION_AT_COMPANY");
+    jsv_JcUserData[X_JcUserData_f_MAINEMAIL] = jr_s("CUSTOMER_MAIN_EMAIL");
+    jsv_JcUserData[X_JcUserData_f_SECONDARYEMAIL] = jr_s("CUSTOMER_SECONDARY_EMAIL");
+    jsv_JcUserData[X_JcUserData_f_HOMEPHONE] = jr_s("CUSTOMER_HOME_PHONE");
+    jsv_JcUserData[X_JcUserData_f_CELLPHONE] = jr_s("CUSTOMER_CELL_PHONE");
+    jsv_JcUserData[X_JcUserData_f_WORKPHONE] = jr_s("CUSTOMER_WORK_PHONE");
+    jsv_JcUserData[X_JcUserData_f_OTHERCONTACT] = jr_s("CUSTOMER_OTHER_CONTACT");
+    jsv_JcUserData[X_JcUserData_f_ELECTRONICDEVICE] = jr_s("CUSTOMER_ELECTRONIC_DEVICE");
+    jsv_JcUserData[X_JcUserData_f_FAX] = jr_s("CUSTOMER_FAX");
+    jsv_JcUserData[X_JcUserData_f_SECRET] = jr_s("CUSTOMER_SECRET");
+    jsv_JcUserData[X_JcUserData_f_PERMISSIONS] = jr_s("CUSTOMER_PERMISSIONS");
+    jsv_JcUserData[X_JcUserData_f_CONFIGURATION] = jr_s("CUSTOMER_CONFIGURATION");
     return JNULL;
 }
 

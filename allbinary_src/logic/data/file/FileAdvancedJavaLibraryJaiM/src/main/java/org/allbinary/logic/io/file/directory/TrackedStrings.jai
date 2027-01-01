@@ -15,6 +15,7 @@
 //@fld Q_f__SEP__BY__NULL__CHAR__INSTEAD__OF__NEW__LINE
 jsv_JcTrackedStrings: [1] JV;
 X_JcTrackedStrings_f_instance :: 0;
+jck_X_JcTrackedStrings_f_instance :: false;
 jsd_JcTrackedStrings :: () {
     jsv_JcTrackedStrings[0] = JNULL;
 }

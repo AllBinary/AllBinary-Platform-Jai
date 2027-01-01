@@ -8,6 +8,7 @@
 //@fld Q_f__list
 jsv_JcAnalogLocationInputFactory: [1] JV;
 X_JcAnalogLocationInputFactory_f_instance :: 0;
+jck_X_JcAnalogLocationInputFactory_f_instance :: false;
 jsd_JcAnalogLocationInputFactory :: () {
     jsv_JcAnalogLocationInputFactory[0] = JNULL;
 }
@@ -103,8 +104,10 @@ i_JcAnalogLocationInputFactory_m_jm__addPlayer_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__analogLocationInput: JV;
     jt1, jt2: JV;
     jb1: bool;
-    jss_JcAnalogLocationInput();
-    if jxp return JNULL;
+    #if !jck_X_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT {
+        jss_JcAnalogLocationInput();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnalogLocationInput[X_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT];
     v_l__analogLocationInput = jt1;
     jt1 = jr_getf(jthis, Q_f__list);
@@ -120,8 +123,10 @@ i_JcAnalogLocationInputFactory_m_jm__addPlayer_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         v_l__analogLocationInput = jt2;
     }
-    jss_JcAnalogLocationInput();
-    if jxp return JNULL;
+    #if !jck_X_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT {
+        jss_JcAnalogLocationInput();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnalogLocationInput[X_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT];
     if jr_jeq(v_l__analogLocationInput, jt1) {
         jt1 = s_JcAnalogLocationInput_m_jnew_1(v_l__playerInputId);

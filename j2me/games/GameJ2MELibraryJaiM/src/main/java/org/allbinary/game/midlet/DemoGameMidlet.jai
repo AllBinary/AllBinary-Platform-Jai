@@ -141,8 +141,10 @@ i_JcDemoGameMidlet_m_jm__createDemoGameCanvasRunnableInterface_0 :: (jthis: JV) 
     if jxp return JNULL;
     jt6 = jr_send(jt1, Z_jm__putF_3, JV.[jt3, jthis, jt5]);
     if jxp return JNULL;
-    jss_JcNullGameCanvasRunnable();
-    if jxp return JNULL;
+    #if !jck_X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE {
+        jss_JcNullGameCanvasRunnable();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullGameCanvasRunnable[X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE];
     return jt1;
 }

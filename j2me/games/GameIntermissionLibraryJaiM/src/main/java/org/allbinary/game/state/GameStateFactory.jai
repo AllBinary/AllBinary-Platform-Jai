@@ -10,6 +10,7 @@
 //@fld Q_f__SHOW__HIGH__SCORE__GAME__STATE
 jsv_JcGameStateFactory: [1] JV;
 X_JcGameStateFactory_f_instance :: 0;
+jck_X_JcGameStateFactory_f_instance :: false;
 jsd_JcGameStateFactory :: () {
     jsv_JcGameStateFactory[0] = JNULL;
 }

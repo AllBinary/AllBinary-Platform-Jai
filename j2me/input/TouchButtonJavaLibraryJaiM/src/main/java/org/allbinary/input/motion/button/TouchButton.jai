@@ -167,8 +167,10 @@ i_JcTouchButton_m_jinit__JcTouchButton_7 :: (jthis: JV, a1: JV, a2: JV, a3: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__commonStrings, jt1);
     if jxp return JNULL;
-    jss_JcRectangleFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
     jr_setf(jthis, Q_f__rectangleP, jt1);
     if jxp return JNULL;

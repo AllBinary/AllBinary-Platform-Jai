@@ -11,6 +11,7 @@
 //@fld Q_f__gameNotificationEventHandler
 jsv_JcTextNotificationUtil: [1] JV;
 X_JcTextNotificationUtil_f_instance :: 0;
+jck_X_JcTextNotificationUtil_f_instance :: false;
 jsd_JcTextNotificationUtil :: () {
     jsv_JcTextNotificationUtil[0] = JNULL;
 }

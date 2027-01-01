@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcInputAutomationModulesData_0
 jsv_JcInputAutomationModulesData: [1] JV;
 X_JcInputAutomationModulesData_f_NAME :: 0;
+jck_X_JcInputAutomationModulesData_f_NAME :: false;
 jsd_JcInputAutomationModulesData :: () {
     jsv_JcInputAutomationModulesData[0] = JNULL;
 }

@@ -7,6 +7,7 @@
 //@sel Z_jm__main_1
 jsv_JcPolygonRasterizer: [1] JV;
 X_JcPolygonRasterizer_f_instance :: 0;
+jck_X_JcPolygonRasterizer_f_instance :: false;
 jsd_JcPolygonRasterizer :: () {
     jsv_JcPolygonRasterizer[0] = JNULL;
 }

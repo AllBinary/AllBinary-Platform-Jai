@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullRunnable_0
 jsv_JcNullRunnable: [1] JV;
 X_JcNullRunnable_f_instance :: 0;
+jck_X_JcNullRunnable_f_instance :: false;
 jsd_JcNullRunnable :: () {
     jsv_JcNullRunnable[0] = JNULL;
 }

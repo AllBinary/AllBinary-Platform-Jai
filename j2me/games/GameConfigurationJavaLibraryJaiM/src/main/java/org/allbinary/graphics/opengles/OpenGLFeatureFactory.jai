@@ -26,6 +26,7 @@
 //@fld Q_f__OPENGL__COMPLEX__TEXTURE__PROCESSOR
 jsv_JcOpenGLFeatureFactory: [1] JV;
 X_JcOpenGLFeatureFactory_f_instance :: 0;
+jck_X_JcOpenGLFeatureFactory_f_instance :: false;
 jsd_JcOpenGLFeatureFactory :: () {
     jsv_JcOpenGLFeatureFactory[0] = JNULL;
 }

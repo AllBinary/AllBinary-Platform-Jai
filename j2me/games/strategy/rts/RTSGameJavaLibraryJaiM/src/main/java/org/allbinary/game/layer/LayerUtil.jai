@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcLayerUtil_0
 jsv_JcLayerUtil: [1] JV;
 X_JcLayerUtil_f_HASHTABLE :: 0;
+jck_X_JcLayerUtil_f_HASHTABLE :: true;
 jsd_JcLayerUtil :: () {
     jsv_JcLayerUtil[0] = JNULL;
+    s_JcLayerUtil_m_jclinitBlockConst_0();
 }
 jci_JcLayerUtil: bool;
 jcf_JcLayerUtil: bool;
@@ -135,5 +137,9 @@ s_JcLayerUtil_m_jm__toString_4 :: (a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcLayerUtil_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcLayerUtil[X_JcLayerUtil_f_HASHTABLE] = jr_s("Hashtable: ");
+    return JNULL;
 }
 

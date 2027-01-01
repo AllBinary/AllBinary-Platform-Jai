@@ -10,6 +10,7 @@
 //@sel Z_jm__closeMenu_1
 jsv_JcBaseMenuBehavior: [1] JV;
 X_JcBaseMenuBehavior_f_instance :: 0;
+jck_X_JcBaseMenuBehavior_f_instance :: false;
 jsd_JcBaseMenuBehavior :: () {
     jsv_JcBaseMenuBehavior[0] = JNULL;
 }

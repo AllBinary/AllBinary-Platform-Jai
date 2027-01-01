@@ -6,6 +6,7 @@
 //@sel Z_jm__updateAlpha_5
 jsv_JcModifierBaseProcessor: [1] JV;
 X_JcModifierBaseProcessor_f_instance :: 0;
+jck_X_JcModifierBaseProcessor_f_instance :: false;
 jsd_JcModifierBaseProcessor :: () {
     jsv_JcModifierBaseProcessor[0] = JNULL;
 }

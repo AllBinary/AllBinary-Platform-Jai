@@ -23,6 +23,7 @@
 //@fld Q_f__inputMappingEvent
 jsv_JcPersistentInputMapping: [1] JV;
 X_JcPersistentInputMapping_f_instance :: 0;
+jck_X_JcPersistentInputMapping_f_instance :: false;
 jsd_JcPersistentInputMapping :: () {
     jsv_JcPersistentInputMapping[0] = JNULL;
 }
@@ -162,8 +163,10 @@ i_JcPersistentInputMapping_m_jinit__JcPersistentInputMapping_1 :: (jthis: JV, a1
     if jxp return JNULL;
     jr_setf(jthis, Q_f__inputMapping, jt1);
     if jxp return JNULL;
-    jss_JcNullInputMappingEventListener();
-    if jxp return JNULL;
+    #if !jck_X_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER {
+        jss_JcNullInputMappingEventListener();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullInputMappingEventListener[X_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER];
     jr_setf(jthis, Q_f__inputMappingEventListenerInterface, jt1);
     if jxp return JNULL;

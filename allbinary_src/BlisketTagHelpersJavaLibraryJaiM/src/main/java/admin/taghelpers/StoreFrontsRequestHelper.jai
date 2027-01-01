@@ -174,8 +174,10 @@ i_JcStoreFrontsRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt3 = jr_send(jt2, Z_jm__update_1, JV.[v_l__hashMapData]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -199,8 +201,10 @@ i_JcStoreFrontsRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to update storefronts table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -328,16 +332,20 @@ i_JcStoreFrontsRequestHelper_m_jm__sendStoreCreatedEmails_0 :: (jthis: JV) -> JV
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__abeClientInformation);
     if jxp return JNULL;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_STORECREATED {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_STORECREATED];
     jt4 = jr_send(jt1, Z_jm__getInstance_2, JV.[jt2, jt3]);
     if jxp return JNULL;
     v_l__adminUserEmailEventHandler = jt4;
     jt1 = s_JcStoreAdminUserEmailEventHandlerSingletons_m_jm__getInstance_0();
     if jxp return JNULL;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_STORECREATED {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_STORECREATED];
     jt3 = jr_getf(jthis, Q_f__abeClientInformation);
     if jxp return JNULL;
@@ -346,13 +354,17 @@ i_JcStoreFrontsRequestHelper_m_jm__sendStoreCreatedEmails_0 :: (jthis: JV) -> JV
     jt5 = jr_send(jt1, Z_jm__getInstance_3, JV.[jt2, jt3, jt4]);
     if jxp return JNULL;
     v_l__storeAdminUserEmailEventHandler = jt5;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_STORECREATED {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_STORECREATED];
     jt2 = jr_send(v_l__storeAdminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, JV.[jt1, v_l__storeAdminEmailInfo]);
     if jxp return JNULL;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_STORECREATED {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_STORECREATED];
     jt2 = jr_send(v_l__adminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, JV.[jt1, v_l__adminEmailInfo]);
     if jxp return JNULL;
@@ -410,8 +422,10 @@ i_JcStoreFrontsRequestHelper_m_jm__install_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt8 = jr_send(jt1, Z_jm__install_2, JV.[jt4, jt7]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -435,8 +449,10 @@ i_JcStoreFrontsRequestHelper_m_jm__install_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to Install storefront");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -482,8 +498,10 @@ i_JcStoreFrontsRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt3 = jr_send(jt2, Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -507,8 +525,10 @@ i_JcStoreFrontsRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to add storefront");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -548,8 +568,10 @@ i_JcStoreFrontsRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt4 = jr_send(jt2, Z_jm__delete_1, JV.[jt3]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -573,8 +595,10 @@ i_JcStoreFrontsRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to delete storefronts table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

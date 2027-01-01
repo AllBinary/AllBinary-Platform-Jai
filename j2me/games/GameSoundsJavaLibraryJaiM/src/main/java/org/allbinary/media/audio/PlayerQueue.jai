@@ -11,8 +11,10 @@
 //@fld Q_f__max
 jsv_JcPlayerQueue: [1] JV;
 X_JcPlayerQueue_f_TOTAL :: 0;
+jck_X_JcPlayerQueue_f_TOTAL :: true;
 jsd_JcPlayerQueue :: () {
     jsv_JcPlayerQueue[0] = JNULL;
+    s_JcPlayerQueue_m_jclinitBlockConst_0();
 }
 jci_JcPlayerQueue: bool;
 jcf_JcPlayerQueue: bool;
@@ -254,5 +256,9 @@ i_JcPlayerQueue_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt7 = jr_send(jt6, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt7;
+}
+s_JcPlayerQueue_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcPlayerQueue[X_JcPlayerQueue_f_TOTAL] = jr_s("Sounds In Queue: ");
+    return JNULL;
 }
 

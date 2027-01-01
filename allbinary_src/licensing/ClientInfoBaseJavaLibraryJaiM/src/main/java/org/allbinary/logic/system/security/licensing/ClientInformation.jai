@@ -146,8 +146,10 @@ i_JcClientInformation_m_jinit__JcClientInformation_4 :: (jthis: JV, a1: JV, a2: 
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcNoOperatingSystem();
-    if jxp return JNULL;
+    #if !jck_X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM {
+        jss_JcNoOperatingSystem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNoOperatingSystem[X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM];
     jr_setf(jthis, Q_f__operatingSystemInterface, jt1);
     if jxp return JNULL;

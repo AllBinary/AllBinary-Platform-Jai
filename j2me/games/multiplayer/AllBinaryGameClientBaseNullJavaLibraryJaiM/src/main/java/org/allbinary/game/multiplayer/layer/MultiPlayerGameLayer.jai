@@ -95,8 +95,10 @@ i_JcMultiPlayerGameLayer_m_jinit__JcMultiPlayerGameLayer_5 :: (jthis: JV, a1: JV
 }
 i_JcMultiPlayerGameLayer_m_jm__getMultiplayerBehavior_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcMultiplayerBehavior();
-    if jxp return JNULL;
+    #if !jck_X_JcMultiplayerBehavior_f_NULL__MULTIPLAYER__BEHAVIOR {
+        jss_JcMultiplayerBehavior();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMultiplayerBehavior[X_JcMultiplayerBehavior_f_NULL__MULTIPLAYER__BEHAVIOR];
     return jt1;
 }

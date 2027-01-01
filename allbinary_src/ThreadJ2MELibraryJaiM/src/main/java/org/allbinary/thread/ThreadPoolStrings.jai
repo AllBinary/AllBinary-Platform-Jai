@@ -7,6 +7,7 @@
 //@fld Q_f__COMPLETE__TASK
 jsv_JcThreadPoolStrings: [1] JV;
 X_JcThreadPoolStrings_f_instance :: 0;
+jck_X_JcThreadPoolStrings_f_instance :: false;
 jsd_JcThreadPoolStrings :: () {
     jsv_JcThreadPoolStrings[0] = JNULL;
 }

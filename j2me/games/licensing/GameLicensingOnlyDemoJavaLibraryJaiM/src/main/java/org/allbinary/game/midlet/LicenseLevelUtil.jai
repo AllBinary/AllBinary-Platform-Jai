@@ -5,6 +5,7 @@
 //@sel Z_jm__getMaxLevel_2
 jsv_JcLicenseLevelUtil: [1] JV;
 X_JcLicenseLevelUtil_f_instance :: 0;
+jck_X_JcLicenseLevelUtil_f_instance :: false;
 jsd_JcLicenseLevelUtil :: () {
     jsv_JcLicenseLevelUtil[0] = JNULL;
 }

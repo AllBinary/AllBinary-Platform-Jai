@@ -150,8 +150,10 @@ i_JcHeadingValidation_m_jinit__JcHeadingValidation____1_1 :: (jthis: JV, a1: JV)
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcHeadingData();
-    if jxp return JNULL;
+    #if !jck_X_JcHeadingData_f_NAME {
+        jss_JcHeadingData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcHeadingData[X_JcHeadingData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__getElementsByTagName_1, JV.[jt1]);
     if jxp return JNULL;
@@ -226,8 +228,10 @@ i_JcHeadingValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
         v_l__valid = jB(true);
         v_l__titleValid = jB(true);
         v_l__logoValid = jB(true);
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -283,8 +287,10 @@ i_JcHeadingValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
         if jb1 {
             v_l__valid = jB(false);
         }
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -317,8 +323,10 @@ i_JcHeadingValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -404,8 +412,10 @@ i_JcHeadingValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -442,8 +452,10 @@ i_JcHeadingValidation_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     v_l__node: JV;
     jt1, jt2, jt3: JV;
-    jss_JcHeadingData();
-    if jxp return JNULL;
+    #if !jck_X_JcHeadingData_f_NAME {
+        jss_JcHeadingData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcHeadingData[X_JcHeadingData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;

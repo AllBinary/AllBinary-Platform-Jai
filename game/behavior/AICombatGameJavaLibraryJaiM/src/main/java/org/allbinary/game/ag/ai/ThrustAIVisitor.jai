@@ -99,8 +99,10 @@ i_JcThrustAIVisitor_m_jm__visit_1 :: (jthis: JV, a1: JV) -> JV {
     jex1: JV;
     while jty1 := true {
         v_l__basicAI = v_l__anyType;
-        jss_JcCanvas();
-        if jxp break jty1;
+        #if !jck_X_JcCanvas_f_UP {
+            jss_JcCanvas();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
         jt2 = jr_send(v_l__basicAI, Z_jm__processKeyAI_1, JV.[jt1]);
         if jxp break jty1;

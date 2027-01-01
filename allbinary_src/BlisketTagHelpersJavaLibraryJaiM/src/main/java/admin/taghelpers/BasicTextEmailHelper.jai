@@ -118,14 +118,18 @@ i_JcBasicTextEmailHelper_m_jm__send_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__abeClientInformation);
     if jxp return JNULL;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_INSTALLER {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_INSTALLER];
     jt4 = jr_send(jt1, Z_jm__getInstance_2, JV.[jt2, jt3]);
     if jxp return JNULL;
     v_l__adminUserEmailEventHandler = jt4;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_INSTALLER {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_INSTALLER];
     jt2 = jr_send(v_l__adminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, JV.[jt1, v_l__adminEmailInfo]);
     if jxp return JNULL;

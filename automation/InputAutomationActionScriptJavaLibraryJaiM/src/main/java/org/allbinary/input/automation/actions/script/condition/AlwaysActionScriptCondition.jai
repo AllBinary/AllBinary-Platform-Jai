@@ -16,8 +16,10 @@
 //@fld Q_f__isOn
 jsv_JcAlwaysActionScriptCondition: [1] JV;
 X_JcAlwaysActionScriptCondition_f_NAME :: 0;
+jck_X_JcAlwaysActionScriptCondition_f_NAME :: true;
 jsd_JcAlwaysActionScriptCondition :: () {
     jsv_JcAlwaysActionScriptCondition[0] = JNULL;
+    s_JcAlwaysActionScriptCondition_m_jclinitBlockConst_0();
 }
 jci_JcAlwaysActionScriptCondition: bool;
 jcf_JcAlwaysActionScriptCondition: bool;
@@ -121,8 +123,10 @@ i_JcAlwaysActionScriptCondition_m_jinit__JcAlwaysActionScriptCondition_1 :: (jth
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil__AlwaysActionScriptCondition, jt1);
     if jxp return JNULL;
-    jss_JcAlwaysActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcAlwaysActionScriptConditionData_f_NAME {
+        jss_JcAlwaysActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAlwaysActionScriptConditionData[X_JcAlwaysActionScriptConditionData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -146,8 +150,10 @@ i_JcAlwaysActionScriptCondition_m_jinit__JcAlwaysActionScriptCondition_1 :: (jth
             v_l__childNode = jt1;
             jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
             if jxp return JNULL;
-            jss_JcAlwaysActionScriptConditionData();
-            if jxp return JNULL;
+            #if !jck_X_JcAlwaysActionScriptConditionData_f_IS__ON {
+                jss_JcAlwaysActionScriptConditionData();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcAlwaysActionScriptConditionData[X_JcAlwaysActionScriptConditionData_f_IS__ON];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp return JNULL;
@@ -240,8 +246,10 @@ i_JcAlwaysActionScriptCondition_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcAlwaysActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcAlwaysActionScriptConditionData_f_IS__ON {
+        jss_JcAlwaysActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAlwaysActionScriptConditionData[X_JcAlwaysActionScriptConditionData_f_IS__ON];
     jt2 = jr_send(jthis, Z_jm__isIsOn_0, JV.[]);
     if jxp return JNULL;
@@ -275,8 +283,10 @@ i_JcAlwaysActionScriptCondition_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_supsend(jthis, jdesc_JcBasicProfileActionScriptCondition(), Z_jm__toXmlNode_1, JV.[v_l__document]);
     if jxp return JNULL;
     v_l__node = jt1;
-    jss_JcAlwaysActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcAlwaysActionScriptConditionData_f_NAME {
+        jss_JcAlwaysActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAlwaysActionScriptConditionData[X_JcAlwaysActionScriptConditionData_f_NAME];
     jt2 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
@@ -317,6 +327,10 @@ i_JcAlwaysActionScriptCondition_m_jm__log_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt6 = jr_send(jt1, Z_jm__putF_3, JV.[jt5, jthis, jr_s("log")]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcAlwaysActionScriptCondition_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAlwaysActionScriptCondition[X_JcAlwaysActionScriptCondition_f_NAME] = jr_s("Always On/Off");
     return JNULL;
 }
 

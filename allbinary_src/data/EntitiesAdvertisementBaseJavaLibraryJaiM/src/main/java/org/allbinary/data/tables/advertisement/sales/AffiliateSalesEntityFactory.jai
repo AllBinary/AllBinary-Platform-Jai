@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcAffiliateSalesEntityFactory_0
 jsv_JcAffiliateSalesEntityFactory: [1] JV;
 X_JcAffiliateSalesEntityFactory_f_CLASSNAME :: 0;
+jck_X_JcAffiliateSalesEntityFactory_f_CLASSNAME :: true;
 jsd_JcAffiliateSalesEntityFactory :: () {
     jsv_JcAffiliateSalesEntityFactory[0] = JNULL;
+    s_JcAffiliateSalesEntityFactory_m_jclinitBlockConst_0();
 }
 jci_JcAffiliateSalesEntityFactory: bool;
 jcf_JcAffiliateSalesEntityFactory: bool;
@@ -96,8 +98,10 @@ s_JcAffiliateSalesEntityFactory_m_jm__getInstance_0 :: () -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -120,6 +124,10 @@ s_JcAffiliateSalesEntityFactory_m_jm__getInstance_0 :: () -> JV {
         }
     }
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcAffiliateSalesEntityFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAffiliateSalesEntityFactory[X_JcAffiliateSalesEntityFactory_f_CLASSNAME] = jr_s("org.allbinary.data.tables.AffiliatesSalesEntity");
     return JNULL;
 }
 

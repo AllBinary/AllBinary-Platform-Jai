@@ -22,6 +22,7 @@
 //@fld Q_f__hasTextAlpha
 jsv_JcTextAnimation: [1] JV;
 X_JcTextAnimation_f_fontTextureOffset :: 0;
+jck_X_JcTextAnimation_f_fontTextureOffset :: false;
 jsd_JcTextAnimation :: () {
     jsv_JcTextAnimation[0] = jB(false);
 }
@@ -150,8 +151,10 @@ i_JcTextAnimation_m_jinit__JcTextAnimation_2 :: (jthis: JV, a1: JV, a2: JV) -> J
     if jxp return JNULL;
     jr_setf(jthis, Q_f__textArrayP, jt2);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;

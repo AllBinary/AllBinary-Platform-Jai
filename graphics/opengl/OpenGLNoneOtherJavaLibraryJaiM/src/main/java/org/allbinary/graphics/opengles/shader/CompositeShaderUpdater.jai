@@ -7,6 +7,7 @@
 //@fld Q_f__commonSeps
 jsv_JcCompositeShaderUpdater: [1] JV;
 X_JcCompositeShaderUpdater_f_instanceC :: 0;
+jck_X_JcCompositeShaderUpdater_f_instanceC :: false;
 jsd_JcCompositeShaderUpdater :: () {
     jsv_JcCompositeShaderUpdater[0] = JNULL;
 }

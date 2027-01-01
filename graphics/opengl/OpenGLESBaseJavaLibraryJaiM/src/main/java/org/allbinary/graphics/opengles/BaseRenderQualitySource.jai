@@ -79,8 +79,10 @@ i_JcBaseRenderQualitySource_m_jinit__JcBaseRenderQualitySource_0 :: (jthis: JV) 
 }
 i_JcBaseRenderQualitySource_m_jm__scene_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcFrameQuality();
-    if jxp return JNULL;
+    #if !jck_X_JcFrameQuality_f_NONE {
+        jss_JcFrameQuality();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFrameQuality[X_JcFrameQuality_f_NONE];
     return jt1;
 }

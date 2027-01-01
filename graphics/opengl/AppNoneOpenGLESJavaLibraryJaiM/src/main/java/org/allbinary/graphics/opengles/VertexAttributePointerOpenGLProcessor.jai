@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcVertexAttributePointerOpenGLProcessor: [1] JV;
 X_JcVertexAttributePointerOpenGLProcessor_f_instance :: 0;
+jck_X_JcVertexAttributePointerOpenGLProcessor_f_instance :: false;
 jsd_JcVertexAttributePointerOpenGLProcessor :: () {
     jsv_JcVertexAttributePointerOpenGLProcessor[0] = JNULL;
 }

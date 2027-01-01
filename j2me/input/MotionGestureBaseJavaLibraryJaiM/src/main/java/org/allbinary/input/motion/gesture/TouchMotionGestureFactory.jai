@@ -18,6 +18,7 @@
 //@fld Q_f__LAST__MOTION
 jsv_JcTouchMotionGestureFactory: [1] JV;
 X_JcTouchMotionGestureFactory_f_instance :: 0;
+jck_X_JcTouchMotionGestureFactory_f_instance :: false;
 jsd_JcTouchMotionGestureFactory :: () {
     jsv_JcTouchMotionGestureFactory[0] = JNULL;
 }

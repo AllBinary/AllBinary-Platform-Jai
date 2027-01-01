@@ -159,8 +159,10 @@ i_JcAuthenticationHelper_m_jinit__JcAuthenticationHelper____2_2 :: (jthis: JV, a
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__getFormData_0, JV.[]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -225,8 +227,10 @@ i_JcAuthenticationHelper_m_jm__invalidateSession_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_send(jt1, Z_jm__clear_0, JV.[]);
         if jxp break jty1;
-        jss_JcTagSupport();
-        if jxp break jty1;
+        #if !jck_X_JcTagSupport_f_EVAL__BODY__INCLUDE {
+            jss_JcTagSupport();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcTagSupport[X_JcTagSupport_f_EVAL__BODY__INCLUDE];
         return jt1;
         break jty1;
@@ -237,8 +241,10 @@ i_JcAuthenticationHelper_m_jm__invalidateSession_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -294,8 +300,10 @@ i_JcAuthenticationHelper_m_jm__isSessionOld_0 :: (jthis: JV) -> JV {
         jb1 = jr_gt(v_l__timeFirst, v_l__timeCreated);
         if jxp return JNULL;
         if jb1 {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -329,8 +337,10 @@ i_JcAuthenticationHelper_m_jm__isSessionOld_0 :: (jthis: JV) -> JV {
             return jB(true);
         }
     } else {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -383,8 +393,10 @@ i_JcAuthenticationHelper_m_jm__isRarelyUsedSession_0 :: (jthis: JV) -> JV {
         jt2 = jr_op_sub_l(jt1, v_l__lastAccess);
         if jxp return JNULL;
         v_l__timeFirst = jt2;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -416,8 +428,10 @@ i_JcAuthenticationHelper_m_jm__isRarelyUsedSession_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
         }
     } else {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -458,8 +472,10 @@ i_JcAuthenticationHelper_m_jm__validRole_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to set valid role");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -513,8 +529,10 @@ i_JcAuthenticationHelper_m_jm__invalidRole_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to set role invalid");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -631,8 +649,10 @@ i_JcAuthenticationHelper_m_jm__isAuthenticationSessionValid_1 :: (jthis: JV, a1:
                 return jB(false);
             }
         } else {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -656,8 +676,10 @@ i_JcAuthenticationHelper_m_jm__isAuthenticationSessionValid_1 :: (jthis: JV, a1:
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -726,8 +748,10 @@ i_JcAuthenticationHelper_m_jm__processIfNewLogin_2 :: (jthis: JV, a1: JV, a2: JV
     jb1, jb2: bool;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -775,8 +799,10 @@ i_JcAuthenticationHelper_m_jm__processIfNewLogin_2 :: (jthis: JV, a1: JV, a2: JV
             jt1 = jr_send(v_l__userEntityInterface, Z_jm__login_2, JV.[v_l__userName, v_l__password]);
             if jxp break jty1;
             v_l__login = jt1;
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_LOGINSUCCESS {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINSUCCESS];
             jt2 = jr_send(v_l__login, Z_jm__compareTo_1, JV.[jt1]);
             if jxp break jty1;
@@ -811,8 +837,10 @@ i_JcAuthenticationHelper_m_jm__processIfNewLogin_2 :: (jthis: JV, a1: JV, a2: JV
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -869,8 +897,10 @@ i_JcAuthenticationHelper_m_jm__processInvalidation_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

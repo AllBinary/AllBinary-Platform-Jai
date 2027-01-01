@@ -8,6 +8,7 @@
 //@sel Z_jm__runOnUiThread_1
 jsv_JcNullKeyInputViewComposite: [1] JV;
 X_JcNullKeyInputViewComposite_f_NULL__KEY__INPUT__VIEW__COMPOSITE :: 0;
+jck_X_JcNullKeyInputViewComposite_f_NULL__KEY__INPUT__VIEW__COMPOSITE :: false;
 jsd_JcNullKeyInputViewComposite :: () {
     jsv_JcNullKeyInputViewComposite[0] = JNULL;
 }

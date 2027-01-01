@@ -5,6 +5,7 @@
 //@sel Z_jm__createBitmap_1
 jsv_JcPlatformBitmapBaseFactory: [1] JV;
 X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY :: 0;
+jck_X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY :: false;
 jsd_JcPlatformBitmapBaseFactory :: () {
     jsv_JcPlatformBitmapBaseFactory[0] = JNULL;
 }
@@ -82,8 +83,10 @@ i_JcPlatformBitmapBaseFactory_m_jinit__JcPlatformBitmapBaseFactory_0 :: (jthis: 
 i_JcPlatformBitmapBaseFactory_m_jm__createBitmap_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__image: JV = a1;
     jt1: JV;
-    jss_JcPlatformBitmapBase();
-    if jxp return JNULL;
+    #if !jck_X_JcPlatformBitmapBase_f_NULL__PLATFORM__BITMAP__BASE {
+        jss_JcPlatformBitmapBase();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPlatformBitmapBase[X_JcPlatformBitmapBase_f_NULL__PLATFORM__BITMAP__BASE];
     return jt1;
 }

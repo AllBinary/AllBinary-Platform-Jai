@@ -14,6 +14,7 @@
 //@fld Q_f__layerList
 jsv_JcWaypointCellPositionHistory: [1] JV;
 X_JcWaypointCellPositionHistory_f_SINGLETON :: 0;
+jck_X_JcWaypointCellPositionHistory_f_SINGLETON :: false;
 jsd_JcWaypointCellPositionHistory :: () {
     jsv_JcWaypointCellPositionHistory[0] = JNULL;
 }
@@ -279,8 +280,10 @@ i_JcWaypointCellPositionHistory_m_jm__getLayerInterface_1 :: (jthis: JV, a1: JV)
         if jxp return JNULL;
         return jt2;
     } else {
-        jss_JcAllBinaryLayer();
-        if jxp return JNULL;
+        #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+            jss_JcAllBinaryLayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
         return jt1;
     }

@@ -7,6 +7,7 @@
 //@fld Q_f__imageJ2SERotationUtil
 jsv_JcImageRotationUtil: [1] JV;
 X_JcImageRotationUtil_f_instance :: 0;
+jck_X_JcImageRotationUtil_f_instance :: false;
 jsd_JcImageRotationUtil :: () {
     jsv_JcImageRotationUtil[0] = JNULL;
 }

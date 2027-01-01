@@ -26,6 +26,7 @@
 //@fld Q_f__primitiveLongUtil
 jsv_JcCountedLayerInterfaceFactoryPart: [1] JV;
 X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY :: 0;
+jck_X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY :: false;
 jsd_JcCountedLayerInterfaceFactoryPart :: () {
     jsv_JcCountedLayerInterfaceFactoryPart[0] = JNULL;
 }
@@ -95,8 +96,10 @@ jdisp_JcCountedLayerInterfaceFactoryPart :: (s: s32, jthis: JV, a: [] JV) -> JV 
 }
 jcb_JcCountedLayerInterfaceFactoryPart :: () -> JV {
     jt1, jt2: JV;
-    jss_JcCountedPickedUpLayerInterfaceFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
+        jss_JcCountedPickedUpLayerInterfaceFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
     jt2 = s_JcCountedLayerInterfaceFactoryPart_m_jnew_2(jI(0), jt1);
     if jxp return JNULL;
@@ -158,8 +161,10 @@ i_JcCountedLayerInterfaceFactoryPart_m_jinit__JcCountedLayerInterfaceFactoryPart
     if jxp return JNULL;
     jr_setf(jthis, Q_f__totalString, jt2);
     if jxp return JNULL;
-    jss_JcCountedPickedUpLayerInterfaceFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
+        jss_JcCountedPickedUpLayerInterfaceFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
     jr_setf(jthis, Q_f__countedPickedUpLayerInterfaceFactory, jt1);
     if jxp return JNULL;

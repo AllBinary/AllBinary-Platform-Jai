@@ -26,10 +26,13 @@
 //@fld Q_f__NEXT__GAME__LEVEL
 jsv_JcGameInfo: [2] JV;
 X_JcGameInfo_f_NONE :: 0;
+jck_X_JcGameInfo_f_NONE :: false;
 X_JcGameInfo_f_LEVEL__NAME :: 1;
+jck_X_JcGameInfo_f_LEVEL__NAME :: true;
 jsd_JcGameInfo :: () {
     jsv_JcGameInfo[0] = JNULL;
     jsv_JcGameInfo[1] = JNULL;
+    s_JcGameInfo_m_jclinitBlockConst_0();
 }
 jci_JcGameInfo: bool;
 jcf_JcGameInfo: bool;
@@ -97,8 +100,10 @@ jcb_JcGameInfo :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__NONE);
     if jxp return JNULL;
-    jss_JcGameMode();
-    if jxp return JNULL;
+    #if !jck_X_JcGameMode_f_NONE {
+        jss_JcGameMode();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcGameMode[X_JcGameMode_f_NONE];
     jt4 = s_JcPlayerTypesFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -483,5 +488,9 @@ i_JcGameInfo_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcGameInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGameInfo[X_JcGameInfo_f_LEVEL__NAME] = jr_s("LEVEL");
+    return JNULL;
 }
 

@@ -5,6 +5,7 @@
 //@fld Q_f__NAME
 jsv_JcPageData: [1] JV;
 X_JcPageData_f_instance :: 0;
+jck_X_JcPageData_f_instance :: false;
 jsd_JcPageData :: () {
     jsv_JcPageData[0] = JNULL;
 }

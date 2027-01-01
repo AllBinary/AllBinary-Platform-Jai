@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcUserRoleData_0
 jsv_JcUserRoleData: [1] JV;
 X_JcUserRoleData_f_NAME :: 0;
+jck_X_JcUserRoleData_f_NAME :: true;
 jsd_JcUserRoleData :: () {
     jsv_JcUserRoleData[0] = JNULL;
+    s_JcUserRoleData_m_jclinitBlockConst_0();
 }
 jci_JcUserRoleData: bool;
 jcf_JcUserRoleData: bool;
@@ -71,6 +73,10 @@ i_JcUserRoleData_m_jinit__JcUserRoleData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcUserRoleData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUserRoleData[X_JcUserRoleData_f_NAME] = jr_s("ROLE");
     return JNULL;
 }
 

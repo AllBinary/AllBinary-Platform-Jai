@@ -7,6 +7,7 @@
 //@fld Q_f__basicItemData
 jsv_JcInventoryColumnUtil: [1] JV;
 X_JcInventoryColumnUtil_f_instance :: 0;
+jck_X_JcInventoryColumnUtil_f_instance :: false;
 jsd_JcInventoryColumnUtil :: () {
     jsv_JcInventoryColumnUtil[0] = JNULL;
 }

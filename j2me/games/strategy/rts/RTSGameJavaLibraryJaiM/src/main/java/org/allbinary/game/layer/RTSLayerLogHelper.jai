@@ -20,6 +20,7 @@
 //@sel Z_jm__notOnPath_4
 jsv_JcRTSLayerLogHelper: [1] JV;
 X_JcRTSLayerLogHelper_f_instance :: 0;
+jck_X_JcRTSLayerLogHelper_f_instance :: false;
 jsd_JcRTSLayerLogHelper :: () {
     jsv_JcRTSLayerLogHelper[0] = JNULL;
 }

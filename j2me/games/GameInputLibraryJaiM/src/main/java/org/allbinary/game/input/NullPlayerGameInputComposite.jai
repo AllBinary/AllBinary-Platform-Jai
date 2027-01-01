@@ -8,6 +8,7 @@
 //@sel Z_jm__getPlayerGameInput_0
 jsv_JcNullPlayerGameInputComposite: [1] JV;
 X_JcNullPlayerGameInputComposite_f_NULL__PLAYER__GAME__INPUT__COMPOSITE :: 0;
+jck_X_JcNullPlayerGameInputComposite_f_NULL__PLAYER__GAME__INPUT__COMPOSITE :: false;
 jsd_JcNullPlayerGameInputComposite :: () {
     jsv_JcNullPlayerGameInputComposite[0] = JNULL;
 }

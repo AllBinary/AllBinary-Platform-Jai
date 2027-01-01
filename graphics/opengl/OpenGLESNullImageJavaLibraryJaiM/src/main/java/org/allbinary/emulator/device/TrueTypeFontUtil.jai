@@ -11,6 +11,7 @@
 //@fld Q_f__fontImage
 jsv_JcTrueTypeFontUtil: [1] JV;
 X_JcTrueTypeFontUtil_f_instance :: 0;
+jck_X_JcTrueTypeFontUtil_f_instance :: false;
 jsd_JcTrueTypeFontUtil :: () {
     jsv_JcTrueTypeFontUtil[0] = JNULL;
 }
@@ -103,8 +104,10 @@ i_JcTrueTypeFontUtil_m_jinit__JcTrueTypeFontUtil_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JcTrueTypeFontUtilBase_m_jinit__JcTrueTypeFontUtilBase_1(jthis, jI(1));
     if jxp return JNULL;
-    jss_JcOpenGLESImage();
-    if jxp return JNULL;
+    #if !jck_X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+        jss_JcOpenGLESImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE];
     jr_setf(jthis, Q_f__fontImage, jt1);
     if jxp return JNULL;

@@ -4,13 +4,21 @@
 //@sel Z_jinit__JcEmailData_0
 jsv_JcEmailData: [8] JV;
 X_JcEmailData_f_SERVER :: 0;
+jck_X_JcEmailData_f_SERVER :: true;
 X_JcEmailData_f_NAME :: 1;
+jck_X_JcEmailData_f_NAME :: true;
 X_JcEmailData_f_FROM :: 2;
+jck_X_JcEmailData_f_FROM :: true;
 X_JcEmailData_f_TO :: 3;
+jck_X_JcEmailData_f_TO :: true;
 X_JcEmailData_f_CC :: 4;
+jck_X_JcEmailData_f_CC :: true;
 X_JcEmailData_f_BCC :: 5;
+jck_X_JcEmailData_f_BCC :: true;
 X_JcEmailData_f_SUBJECT :: 6;
+jck_X_JcEmailData_f_SUBJECT :: true;
 X_JcEmailData_f_CONTENT :: 7;
+jck_X_JcEmailData_f_CONTENT :: true;
 jsd_JcEmailData :: () {
     jsv_JcEmailData[0] = JNULL;
     jsv_JcEmailData[1] = JNULL;
@@ -20,6 +28,7 @@ jsd_JcEmailData :: () {
     jsv_JcEmailData[5] = JNULL;
     jsv_JcEmailData[6] = JNULL;
     jsv_JcEmailData[7] = JNULL;
+    s_JcEmailData_m_jclinitBlockConst_0();
 }
 jci_JcEmailData: bool;
 jcf_JcEmailData: bool;
@@ -92,6 +101,17 @@ i_JcEmailData_m_jinit__JcEmailData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcEmailData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcEmailData[X_JcEmailData_f_SERVER] = jr_s("EMAIL_SERVER");
+    jsv_JcEmailData[X_JcEmailData_f_NAME] = jr_s("EMAIL_NAME");
+    jsv_JcEmailData[X_JcEmailData_f_FROM] = jr_s("EMAIL_FROM");
+    jsv_JcEmailData[X_JcEmailData_f_TO] = jr_s("EMAIL_TO");
+    jsv_JcEmailData[X_JcEmailData_f_CC] = jr_s("EMAIL_CC");
+    jsv_JcEmailData[X_JcEmailData_f_BCC] = jr_s("EMAIL_BCC");
+    jsv_JcEmailData[X_JcEmailData_f_SUBJECT] = jr_s("EMAIL_SUBJECT");
+    jsv_JcEmailData[X_JcEmailData_f_CONTENT] = jr_s("EMAIL_CONTENT");
     return JNULL;
 }
 

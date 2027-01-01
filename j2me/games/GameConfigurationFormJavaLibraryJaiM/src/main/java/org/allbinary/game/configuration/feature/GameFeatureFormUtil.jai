@@ -9,6 +9,7 @@
 //@fld Q_f__meUtil
 jsv_JcGameFeatureFormUtil: [1] JV;
 X_JcGameFeatureFormUtil_f_instance :: 0;
+jck_X_JcGameFeatureFormUtil_f_instance :: false;
 jsd_JcGameFeatureFormUtil :: () {
     jsv_JcGameFeatureFormUtil[0] = JNULL;
 }
@@ -126,8 +127,10 @@ i_JcGameFeatureFormUtil_m_jm__getChoiceGroup_3 :: (jthis: JV, a1: JV, a2: JV, a3
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__getArrayInstance_0, JV.[]);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE__ARRAY {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE__ARRAY];
     jt4 = s_JcChoiceGroup_m_jnew_4(v_l__name, v_l__option, jt2, jt3);
     if jxp return JNULL;
@@ -174,8 +177,10 @@ i_JcGameFeatureFormUtil_m_jm__getChoiceGroup_3 :: (jthis: JV, a1: JV, a2: JV, a3
         if jxp return JNULL;
         jt1 = jr_send(v_l__gameFeature, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
-        jss_JcNullImage();
-        if jxp return JNULL;
+        #if !jck_X_JcNullImage_f_NULL__IMAGE {
+            jss_JcNullImage();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
         jt3 = jr_send(v_l__choiceGroup, Z_jm__append_2, JV.[jt1, jt2]);
         if jxp return JNULL;

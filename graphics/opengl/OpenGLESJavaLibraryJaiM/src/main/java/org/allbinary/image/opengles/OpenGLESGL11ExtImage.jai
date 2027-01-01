@@ -173,23 +173,31 @@ i_JcOpenGLESGL11ExtImage_m_jm__set_1 :: (jthis: JV, a1: JV) -> JV {
     if jr_tb(jt1) {
         jt1 = jr_getf(jthis, Q_f__textureFactory);
         if jxp return JNULL;
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
         jt3 = jr_send(jt1, Z_jm__load_6, JV.[v_l__gl11, jt2, jI(0), jthis, jI(0), jB(true)]);
         if jxp return JNULL;
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
-        jss_JcGL11Ext();
-        if jxp return JNULL;
+        #if !jck_X_JcGL11Ext_f_GL__TEXTURE__CROP__RECT__OES {
+            jss_JcGL11Ext();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcGL11Ext[X_JcGL11Ext_f_GL__TEXTURE__CROP__RECT__OES];
         jt3 = jr_getf(jthis, Q_f__rectangle);
         if jxp return JNULL;
         jt4 = jr_send(v_l__gl11, Z_jm__glTexParameteriv_4, JV.[jt1, jt2, jt3, jI(0)]);
         if jxp return JNULL;
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
         jt2 = jr_send(v_l__gl11, Z_jm__glDisable_1, JV.[jt1]);
         if jxp return JNULL;
@@ -207,13 +215,17 @@ i_JcOpenGLESGL11ExtImage_m_jm__draw_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4:
     v_l__z: JV = a4;
     v_l__gl11Ext: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10: JV;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
     jt2 = jr_send(v_l__gl, Z_jm__glEnable_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
     jt2 = jr_getf(jthis, Q_f__openGLESImageProperties);
     if jxp return JNULL;
@@ -242,8 +254,10 @@ i_JcOpenGLESGL11ExtImage_m_jm__draw_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4:
     if jxp return JNULL;
     jt10 = jr_send(v_l__gl11Ext, Z_jm__glDrawTexfOES_5, JV.[jt1, jt4, jt5, jt7, jt9]);
     if jxp return JNULL;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
     jt2 = jr_send(v_l__gl, Z_jm__glDisable_1, JV.[jt1]);
     if jxp return JNULL;

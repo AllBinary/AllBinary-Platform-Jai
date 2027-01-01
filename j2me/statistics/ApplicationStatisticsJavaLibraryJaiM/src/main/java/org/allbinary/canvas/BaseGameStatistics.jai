@@ -129,8 +129,10 @@ i_JcBaseGameStatistics_m_jinit__JcBaseGameStatistics_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = s_JcTimeDelayHelper_m_jnew_1(jt1);
     if jxp return JNULL;

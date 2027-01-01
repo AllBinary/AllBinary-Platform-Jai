@@ -95,16 +95,20 @@ s_JcGenericProfileCaptureWorkerFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
         jt1 = jr_send(v_l__vector, Z_jm__get_1, JV.[v_l__index]);
         if jxp return JNULL;
         v_l__genericProfileDataWorkerType = jt1;
-        jss_JcGenericProfileDataWorkerType();
-        if jxp return JNULL;
+        #if !jck_X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE {
+            jss_JcGenericProfileDataWorkerType();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE];
         if jr_jeq(v_l__genericProfileDataWorkerType, jt1) {
             jt1 = s_JcScreenCaptureImagesWorker_m_jnew_0();
             if jxp return JNULL;
             return jt1;
         } else {
-            jss_JcGenericProfileDataWorkerType();
-            if jxp return JNULL;
+            #if !jck_X_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE {
+                jss_JcGenericProfileDataWorkerType();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcGenericProfileDataWorkerType[X_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE];
             if jr_jeq(v_l__genericProfileDataWorkerType, jt1) {
                 jt1 = s_JcSavedCaptureImagesWorker_m_jnew_1(v_l__genericProfileDataWorkerType);

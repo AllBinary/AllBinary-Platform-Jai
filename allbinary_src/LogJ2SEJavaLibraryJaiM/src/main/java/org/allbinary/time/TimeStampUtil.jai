@@ -6,6 +6,7 @@
 //@fld Q_f__simpleDataFormat
 jsv_JcTimeStampUtil: [1] JV;
 X_JcTimeStampUtil_f_instance :: 0;
+jck_X_JcTimeStampUtil_f_instance :: false;
 jsd_JcTimeStampUtil :: () {
     jsv_JcTimeStampUtil[0] = JNULL;
 }

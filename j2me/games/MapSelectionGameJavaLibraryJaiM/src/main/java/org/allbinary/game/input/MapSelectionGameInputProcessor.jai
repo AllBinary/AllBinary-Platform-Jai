@@ -171,27 +171,35 @@ i_JcMapSelectionGameInputProcessor_m_jm__onInput_1 :: (jthis: JV, a1: JV) -> JV 
         jt1 = s_JcGameKeyEventUtil_m_jm__getKey_1(v_l__anyType);
         if jxp return JNULL;
         v_l__key = jt1;
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_LEFT {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
         jb1 = jr_jeq(v_l__key, jt1);
         if !jb1 {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_RIGHT {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
             jb1 = jr_jeq(v_l__key, jt2);
         }
         jb2 = jb1;
         if !jb2 {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_UP {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt3 = jsv_JcCanvas[X_JcCanvas_f_UP];
             jb2 = jr_jeq(v_l__key, jt3);
         }
         jb3 = jb2;
         if !jb3 {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_DOWN {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt4 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
             jb3 = jr_jeq(v_l__key, jt4);
         }
@@ -216,8 +224,10 @@ i_JcMapSelectionGameInputProcessor_m_jm__onInput_1 :: (jthis: JV, a1: JV) -> JV 
                 break jl1;
             }
         } else {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_KEY__NUM0 {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM0];
             if jr_jeq(v_l__key, jt1) {
                 jt1 = jr_getf(jthis, Q_f__preGameSelectorPaintable);

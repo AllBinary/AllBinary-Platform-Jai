@@ -11,7 +11,9 @@
 //@fld Q_f__commonStrings
 jsv_JcAllBinarySensor: [2] JV;
 X_JcAllBinarySensor_f_NULL__ALLBINARY__SENSOR :: 0;
+jck_X_JcAllBinarySensor_f_NULL__ALLBINARY__SENSOR :: false;
 X_JcAllBinarySensor_f_max :: 1;
+jck_X_JcAllBinarySensor_f_max :: false;
 jsd_JcAllBinarySensor :: () {
     jsv_JcAllBinarySensor[0] = JNULL;
     jsv_JcAllBinarySensor[1] = jI(0);

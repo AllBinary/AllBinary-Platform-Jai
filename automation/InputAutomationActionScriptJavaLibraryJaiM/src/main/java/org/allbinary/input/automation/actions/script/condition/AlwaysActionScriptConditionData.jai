@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcAlwaysActionScriptConditionData_0
 jsv_JcAlwaysActionScriptConditionData: [2] JV;
 X_JcAlwaysActionScriptConditionData_f_NAME :: 0;
+jck_X_JcAlwaysActionScriptConditionData_f_NAME :: false;
 X_JcAlwaysActionScriptConditionData_f_IS__ON :: 1;
+jck_X_JcAlwaysActionScriptConditionData_f_IS__ON :: false;
 jsd_JcAlwaysActionScriptConditionData :: () {
     jsv_JcAlwaysActionScriptConditionData[0] = JNULL;
     jsv_JcAlwaysActionScriptConditionData[1] = JNULL;

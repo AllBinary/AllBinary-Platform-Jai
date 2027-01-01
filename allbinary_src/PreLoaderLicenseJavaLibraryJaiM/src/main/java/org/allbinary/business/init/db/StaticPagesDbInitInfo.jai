@@ -5,8 +5,10 @@
 //@sel Z_jinit__JcStaticPagesDbInitInfo_1
 jsv_JcStaticPagesDbInitInfo: [1] JV;
 X_JcStaticPagesDbInitInfo_f_INITFILE :: 0;
+jck_X_JcStaticPagesDbInitInfo_f_INITFILE :: true;
 jsd_JcStaticPagesDbInitInfo :: () {
     jsv_JcStaticPagesDbInitInfo[0] = JNULL;
+    s_JcStaticPagesDbInitInfo_m_jclinitBlockConst_0();
 }
 jci_JcStaticPagesDbInitInfo: bool;
 jcf_JcStaticPagesDbInitInfo: bool;
@@ -98,6 +100,10 @@ i_JcStaticPagesDbInitInfo_m_jinit__JcStaticPagesDbInitInfo_1 :: (jthis: JV, a1: 
     jt1 = jsv_JcStaticPagesDbInitInfo[X_JcStaticPagesDbInitInfo_f_INITFILE];
     jt2 = i_JcDbInitInfo_m_jinit__JcDbInitInfo_2(jthis, jt1, v_l__read);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcStaticPagesDbInitInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcStaticPagesDbInitInfo[X_JcStaticPagesDbInitInfo_f_INITFILE] = jr_s("staticpagesbinitdata.dat");
     return JNULL;
 }
 

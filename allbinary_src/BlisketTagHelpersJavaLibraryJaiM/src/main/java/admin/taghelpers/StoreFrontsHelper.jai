@@ -12,10 +12,13 @@
 //@fld Q_f__commonPhoneStrings
 jsv_JcStoreFrontsHelper: [2] JV;
 X_JcStoreFrontsHelper_f_CLASS :: 0;
+jck_X_JcStoreFrontsHelper_f_CLASS :: true;
 X_JcStoreFrontsHelper_f_TEXT :: 1;
+jck_X_JcStoreFrontsHelper_f_TEXT :: true;
 jsd_JcStoreFrontsHelper :: () {
     jsv_JcStoreFrontsHelper[0] = JNULL;
     jsv_JcStoreFrontsHelper[1] = JNULL;
+    s_JcStoreFrontsHelper_m_jclinitBlockConst_0();
 }
 jci_JcStoreFrontsHelper: bool;
 jcf_JcStoreFrontsHelper: bool;
@@ -127,8 +130,10 @@ i_JcStoreFrontsHelper_m_jm__drop_0 :: (jthis: JV) -> JV {
         jt3 = jr_send(jt2, Z_jm__dropTable_0, JV.[]);
         if jxp break jty1;
         v_l__success = jt3;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -156,8 +161,10 @@ i_JcStoreFrontsHelper_m_jm__drop_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to drop storefronts table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -199,8 +206,10 @@ i_JcStoreFrontsHelper_m_jm__create_0 :: (jthis: JV) -> JV {
         jt3 = jr_send(jt2, Z_jm__createTable_0, JV.[]);
         if jxp break jty1;
         v_l__success = jt3;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -224,8 +233,10 @@ i_JcStoreFrontsHelper_m_jm__create_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to create new storefronts table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -269,8 +280,10 @@ i_JcStoreFrontsHelper_m_jm__restore_0 :: (jthis: JV) -> JV {
         jt5 = jr_send(jt1, Z_jm__restoreTable_2, JV.[jt3, jt4]);
         if jxp break jty1;
         v_l__result = jt5;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -294,8 +307,10 @@ i_JcStoreFrontsHelper_m_jm__restore_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to restore backup");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -337,8 +352,10 @@ i_JcStoreFrontsHelper_m_jm__backup_0 :: (jthis: JV) -> JV {
         jt4 = jr_send(jt1, Z_jm__backupTable_1, JV.[jt3]);
         if jxp break jty1;
         v_l__result = jt4;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -362,8 +379,10 @@ i_JcStoreFrontsHelper_m_jm__backup_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to make backup");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -459,8 +478,10 @@ i_JcStoreFrontsHelper_m_jm__generateSelect_0 :: (jthis: JV) -> JV {
         jt3 = jr_cat(jt1, jt2);
         if jxp break jty1;
         v_l__success = jt3;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -484,8 +505,10 @@ i_JcStoreFrontsHelper_m_jm__generateSelect_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to generate storefronts select");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -507,6 +530,11 @@ i_JcStoreFrontsHelper_m_jm__generateSelect_0 :: (jthis: JV) -> JV {
         }
     }
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcStoreFrontsHelper_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcStoreFrontsHelper[X_JcStoreFrontsHelper_f_CLASS] = jr_s("class");
+    jsv_JcStoreFrontsHelper[X_JcStoreFrontsHelper_f_TEXT] = jr_s("text");
     return JNULL;
 }
 

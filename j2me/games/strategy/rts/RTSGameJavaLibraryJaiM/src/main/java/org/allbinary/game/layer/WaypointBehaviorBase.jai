@@ -151,8 +151,10 @@ i_JcWaypointBehaviorBase_m_jinit__JcWaypointBehaviorBase_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__waypointOverridesAttacking, jB(true));
     if jxp return JNULL;
-    jss_JcWaypointBase();
-    if jxp return JNULL;
+    #if !jck_X_JcWaypointBase_f_NULL__WAYPOINT__BASE {
+        jss_JcWaypointBase();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcWaypointBase[X_JcWaypointBase_f_NULL__WAYPOINT__BASE];
     jr_setf(jthis, Q_f__waypoint, jt1);
     if jxp return JNULL;

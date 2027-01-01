@@ -12,6 +12,7 @@
 //@fld Q_f__selectedButtonBasicColor
 jsv_JcCommandFormColors: [1] JV;
 X_JcCommandFormColors_f_instance :: 0;
+jck_X_JcCommandFormColors_f_instance :: false;
 jsd_JcCommandFormColors :: () {
     jsv_JcCommandFormColors[0] = JNULL;
 }

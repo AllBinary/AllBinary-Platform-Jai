@@ -11,6 +11,7 @@
 //@fld Q_f__basicArrayListUtil
 jsv_JcDropLayerFactory: [1] JV;
 X_JcDropLayerFactory_f_DROP__LAYER__FACTORY :: 0;
+jck_X_JcDropLayerFactory_f_DROP__LAYER__FACTORY :: false;
 jsd_JcDropLayerFactory :: () {
     jsv_JcDropLayerFactory[0] = JNULL;
 }

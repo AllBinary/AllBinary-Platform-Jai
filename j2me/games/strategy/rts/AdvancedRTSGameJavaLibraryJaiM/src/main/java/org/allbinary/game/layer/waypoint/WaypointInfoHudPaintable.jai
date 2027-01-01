@@ -92,8 +92,10 @@ i_JcWaypointInfoHudPaintable_m_jinit__JcWaypointInfoHudPaintable_0 :: (jthis: JV
     jt1, jt2: JV;
     jt1 = i_JcSelectionHudPaintable_m_jinit__JcSelectionHudPaintable_0(jthis);
     if jxp return JNULL;
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     jr_setf(jthis, Q_f__rtsLayerP, jt1);
     if jxp return JNULL;

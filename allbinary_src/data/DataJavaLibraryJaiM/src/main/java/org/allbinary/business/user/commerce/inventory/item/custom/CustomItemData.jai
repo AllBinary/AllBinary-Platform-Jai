@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcCustomItemData_0
 jsv_JcCustomItemData: [1] JV;
 X_JcCustomItemData_f_PACKAGE :: 0;
+jck_X_JcCustomItemData_f_PACKAGE :: true;
 jsd_JcCustomItemData :: () {
     jsv_JcCustomItemData[0] = JNULL;
+    s_JcCustomItemData_m_jclinitBlockConst_0();
 }
 jci_JcCustomItemData: bool;
 jcf_JcCustomItemData: bool;
@@ -71,6 +73,10 @@ i_JcCustomItemData_m_jinit__JcCustomItemData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcCustomItemData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcCustomItemData[X_JcCustomItemData_f_PACKAGE] = jr_s("CUSTOMITEM_PACKAGE");
     return JNULL;
 }
 

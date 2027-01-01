@@ -13,16 +13,22 @@
 //@fld Q_f__FINISH
 jsv_JcPaymentGatewayPageData: [5] JV;
 X_JcPaymentGatewayPageData_f_EXTENSION :: 0;
+jck_X_JcPaymentGatewayPageData_f_EXTENSION :: true;
 X_JcPaymentGatewayPageData_f_NAME :: 1;
+jck_X_JcPaymentGatewayPageData_f_NAME :: false;
 X_JcPaymentGatewayPageData_f_FORWARDMAKEPAYMENT :: 2;
+jck_X_JcPaymentGatewayPageData_f_FORWARDMAKEPAYMENT :: true;
 X_JcPaymentGatewayPageData_f_PAYMENTOPTIONS :: 3;
+jck_X_JcPaymentGatewayPageData_f_PAYMENTOPTIONS :: false;
 X_JcPaymentGatewayPageData_f_STARTCHECKOUT :: 4;
+jck_X_JcPaymentGatewayPageData_f_STARTCHECKOUT :: false;
 jsd_JcPaymentGatewayPageData :: () {
     jsv_JcPaymentGatewayPageData[0] = JNULL;
     jsv_JcPaymentGatewayPageData[1] = JNULL;
     jsv_JcPaymentGatewayPageData[2] = JNULL;
     jsv_JcPaymentGatewayPageData[3] = JNULL;
     jsv_JcPaymentGatewayPageData[4] = JNULL;
+    s_JcPaymentGatewayPageData_m_jclinitBlockConst_0();
 }
 jci_JcPaymentGatewayPageData: bool;
 jcf_JcPaymentGatewayPageData: bool;
@@ -265,6 +271,11 @@ i_JcPaymentGatewayPageData_m_jinit__JcPaymentGatewayPageData_2 :: (jthis: JV, a1
     if jxp return JNULL;
     jr_setf(jthis, Q_f__FINISH, jt1);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcPaymentGatewayPageData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_EXTENSION] = jr_s(".jsp");
+    jsv_JcPaymentGatewayPageData[X_JcPaymentGatewayPageData_f_FORWARDMAKEPAYMENT] = jr_s("MakePayment.jsp");
     return JNULL;
 }
 

@@ -6,6 +6,7 @@
 //@fld Q_f__PLATFORM__SHORT__NAME
 jsv_JcPlatformRecordIdUtil: [1] JV;
 X_JcPlatformRecordIdUtil_f_instance :: 0;
+jck_X_JcPlatformRecordIdUtil_f_instance :: false;
 jsd_JcPlatformRecordIdUtil :: () {
     jsv_JcPlatformRecordIdUtil[0] = JNULL;
 }

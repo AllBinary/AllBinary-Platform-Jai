@@ -81,8 +81,10 @@ i_JcNoAccelerometerSensor_m_jinit__JcNoAccelerometerSensor_0 :: (jthis: JV) -> J
 }
 i_JcNoAccelerometerSensor_m_jm__getOrientation_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcOrientation();
-    if jxp return JNULL;
+    #if !jck_X_JcOrientation_f_NONE {
+        jss_JcOrientation();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrientation[X_JcOrientation_f_NONE];
     return jt1;
 }

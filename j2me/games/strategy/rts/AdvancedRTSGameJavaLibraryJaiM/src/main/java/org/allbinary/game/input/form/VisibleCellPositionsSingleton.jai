@@ -25,6 +25,7 @@
 //@fld Q_f__currentIndex
 jsv_JcVisibleCellPositionsSingleton: [1] JV;
 X_JcVisibleCellPositionsSingleton_f_instance :: 0;
+jck_X_JcVisibleCellPositionsSingleton_f_instance :: false;
 jsd_JcVisibleCellPositionsSingleton :: () {
     jsv_JcVisibleCellPositionsSingleton[0] = JNULL;
 }

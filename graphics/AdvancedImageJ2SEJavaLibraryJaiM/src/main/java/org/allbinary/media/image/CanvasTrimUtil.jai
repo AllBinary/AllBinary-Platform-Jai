@@ -7,6 +7,7 @@
 //@fld Q_f__stringUtil
 jsv_JcCanvasTrimUtil: [1] JV;
 X_JcCanvasTrimUtil_f_instance :: 0;
+jck_X_JcCanvasTrimUtil_f_instance :: false;
 jsd_JcCanvasTrimUtil :: () {
     jsv_JcCanvasTrimUtil[0] = JNULL;
 }

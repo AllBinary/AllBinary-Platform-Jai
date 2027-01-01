@@ -6,6 +6,7 @@
 //@sel Z_jm__getWriterFormatNames_0
 jsv_JcMediaIOUtil: [1] JV;
 X_JcMediaIOUtil_f_instance :: 0;
+jck_X_JcMediaIOUtil_f_instance :: false;
 jsd_JcMediaIOUtil :: () {
     jsv_JcMediaIOUtil[0] = JNULL;
 }

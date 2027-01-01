@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGenericProfileActionsData_0
 jsv_JcGenericProfileActionsData: [1] JV;
 X_JcGenericProfileActionsData_f_NAME :: 0;
+jck_X_JcGenericProfileActionsData_f_NAME :: false;
 jsd_JcGenericProfileActionsData :: () {
     jsv_JcGenericProfileActionsData[0] = JNULL;
 }

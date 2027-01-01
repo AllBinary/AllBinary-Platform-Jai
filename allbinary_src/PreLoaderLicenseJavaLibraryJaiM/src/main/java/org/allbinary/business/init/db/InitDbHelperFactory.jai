@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcInitDbHelperFactory_0
 jsv_JcInitDbHelperFactory: [1] JV;
 X_JcInitDbHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcInitDbHelperFactory_f_CLASSNAME :: true;
 jsd_JcInitDbHelperFactory :: () {
     jsv_JcInitDbHelperFactory[0] = JNULL;
+    s_JcInitDbHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcInitDbHelperFactory: bool;
 jcf_JcInitDbHelperFactory: bool;
@@ -114,5 +116,9 @@ s_JcInitDbHelperFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
     if jxp return JNULL;
     v_l__anyType = jt3;
     return v_l__anyType;
+}
+s_JcInitDbHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInitDbHelperFactory[X_JcInitDbHelperFactory_f_CLASSNAME] = jr_s("org.allbinary.business.installer.InitDbCrypted");
+    return JNULL;
 }
 

@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstance_0
 jsv_JcBasicBuildGameInitializerFactory: [1] JV;
 X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY :: 0;
+jck_X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY :: false;
 jsd_JcBasicBuildGameInitializerFactory :: () {
     jsv_JcBasicBuildGameInitializerFactory[0] = JNULL;
 }
@@ -82,8 +83,10 @@ i_JcBasicBuildGameInitializerFactory_m_jinit__JcBasicBuildGameInitializerFactory
 }
 i_JcBasicBuildGameInitializerFactory_m_jm__getInstance_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcBaseGameInitialization();
-    if jxp return JNULL;
+    #if !jck_X_JcBaseGameInitialization_f_NULL__BASE__GAME__INITIALIZATION {
+        jss_JcBaseGameInitialization();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBaseGameInitialization[X_JcBaseGameInitialization_f_NULL__BASE__GAME__INITIALIZATION];
     return jt1;
 }

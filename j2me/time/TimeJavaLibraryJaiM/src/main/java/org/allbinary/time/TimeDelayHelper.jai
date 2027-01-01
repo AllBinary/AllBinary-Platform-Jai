@@ -127,8 +127,10 @@ i_JcTimeDelayHelper_m_jinit__JcTimeDelayHelper_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__startTime, jt2);
     if jxp return JNULL;
-    jss_JcLong();
-    if jxp return JNULL;
+    #if !jck_X_JcLong_f_MIN__VALUE {
+        jss_JcLong();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLong[X_JcLong_f_MIN__VALUE];
     jr_setf(jthis, Q_f__elapsedTimeAtPause, jt1);
     if jxp return JNULL;
@@ -323,8 +325,10 @@ i_JcTimeDelayHelper_m_jm__pause_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__elapsedTimeAtPause, jt1);
     if jxp return JNULL;
-    jss_JcLong();
-    if jxp return JNULL;
+    #if !jck_X_JcLong_f_MAX__VALUE {
+        jss_JcLong();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLong[X_JcLong_f_MAX__VALUE];
     jr_setf(jthis, Q_f__startTime, jt1);
     if jxp return JNULL;
@@ -334,8 +338,10 @@ i_JcTimeDelayHelper_m_jm__resume_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__elapsedTimeAtPause);
     if jxp return JNULL;
-    jss_JcLong();
-    if jxp return JNULL;
+    #if !jck_X_JcLong_f_MIN__VALUE {
+        jss_JcLong();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcLong[X_JcLong_f_MIN__VALUE];
     if !jr_jeq(jt1, jt2) {
         jt1 = jr_rt_currentTimeMillis_0();
@@ -346,8 +352,10 @@ i_JcTimeDelayHelper_m_jm__resume_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jr_setf(jthis, Q_f__startTime, jt3);
         if jxp return JNULL;
-        jss_JcLong();
-        if jxp return JNULL;
+        #if !jck_X_JcLong_f_MIN__VALUE {
+            jss_JcLong();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLong[X_JcLong_f_MIN__VALUE];
         jr_setf(jthis, Q_f__elapsedTimeAtPause, jt1);
         if jxp return JNULL;

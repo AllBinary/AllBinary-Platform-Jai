@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcThrustAIVisitorFactory_0
 jsv_JcThrustAIVisitorFactory: [1] JV;
 X_JcThrustAIVisitorFactory_f_instance :: 0;
+jck_X_JcThrustAIVisitorFactory_f_instance :: false;
 jsd_JcThrustAIVisitorFactory :: () {
     jsv_JcThrustAIVisitorFactory[0] = JNULL;
 }

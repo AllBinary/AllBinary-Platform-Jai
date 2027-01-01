@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcDowngradeSound_0
 jsv_JcDowngradeSound: [1] JV;
 X_JcDowngradeSound_f_soundInterface :: 0;
+jck_X_JcDowngradeSound_f_soundInterface :: false;
 jsd_JcDowngradeSound :: () {
     jsv_JcDowngradeSound[0] = JNULL;
 }

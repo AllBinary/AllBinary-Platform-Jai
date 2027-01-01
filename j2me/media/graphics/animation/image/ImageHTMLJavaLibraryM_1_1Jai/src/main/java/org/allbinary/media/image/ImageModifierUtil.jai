@@ -363,8 +363,10 @@ i_JcImageModifierUtil_m_jm__copy_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV
         jt1 = jr_send(v_l__image2, Z_jm__getGraphics_0, JV.[]);
         if jxp break jty1;
         v_l__graphics = jt1;
-        jss_JcAnchor();
-        if jxp break jty1;
+        #if !jck_X_JcAnchor_f_TOP__LEFT {
+            jss_JcAnchor();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
         jt2 = jr_send(v_l__graphics, Z_jm__drawImage_4, JV.[v_l__image, jI(0), jI(0), jt1]);
         if jxp break jty1;

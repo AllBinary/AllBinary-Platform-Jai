@@ -6,6 +6,7 @@
 //@sel Z_jm__onEvent_1
 jsv_JcNullInputMappingEventListener: [1] JV;
 X_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER :: 0;
+jck_X_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER :: false;
 jsd_JcNullInputMappingEventListener :: () {
     jsv_JcNullInputMappingEventListener[0] = JNULL;
 }

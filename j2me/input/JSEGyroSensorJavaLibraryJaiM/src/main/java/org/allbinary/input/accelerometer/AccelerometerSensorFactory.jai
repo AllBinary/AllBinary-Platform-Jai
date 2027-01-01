@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAccelerometerSensorFactory_0
 jsv_JcAccelerometerSensorFactory: [1] JV;
 X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor :: 0;
+jck_X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor :: false;
 jsd_JcAccelerometerSensorFactory :: () {
     jsv_JcAccelerometerSensorFactory[0] = JNULL;
 }

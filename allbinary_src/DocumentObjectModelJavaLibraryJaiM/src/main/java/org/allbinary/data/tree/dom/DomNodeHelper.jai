@@ -86,8 +86,10 @@ s_JcDomNodeHelper_m_jm__getFirstChildElement_1 :: (a1: JV) -> JV {
     if jb1 {
         jt1 = jr_send(v_l__node, Z_jm__getNodeType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcNode();
-        if jxp return JNULL;
+        #if !jck_X_JcNode_f_ELEMENT__NODE {
+            jss_JcNode();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcNode[X_JcNode_f_ELEMENT__NODE];
         jb1 = !jr_jeq(jt1, jt2);
     }
@@ -182,8 +184,10 @@ s_JcDomNodeHelper_m_jm__getTextNodesValue_1 :: (a1: JV) -> JV {
         v_l__nodeTextNode = jt1;
         jt1 = jr_send(v_l__nodeTextNode, Z_jm__getNodeType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcNode();
-        if jxp return JNULL;
+        #if !jck_X_JcNode_f_TEXT__NODE {
+            jss_JcNode();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcNode[X_JcNode_f_TEXT__NODE];
         if jr_jeq(jt1, jt2) {
             if !jr_jeq(v_l__nodeTextNode, JNULL) {

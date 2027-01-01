@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcTransformInfoHelperFactory: [2] JV;
 X_JcTransformInfoHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcTransformInfoHelperFactory_f_CLASSNAME :: true;
 X_JcTransformInfoHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcTransformInfoHelperFactory_f_FACTORYNAME :: true;
 jsd_JcTransformInfoHelperFactory :: () {
     jsv_JcTransformInfoHelperFactory[0] = JNULL;
     jsv_JcTransformInfoHelperFactory[1] = JNULL;
+    s_JcTransformInfoHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcTransformInfoHelperFactory: bool;
 jcf_JcTransformInfoHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcTransformInfoHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcTransformInfoHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcTransformInfoHelperFactory[X_JcTransformInfoHelperFactory_f_CLASSNAME] = jr_s("taghelpers.transform.info.TransformInfoHelper");
+    jsv_JcTransformInfoHelperFactory[X_JcTransformInfoHelperFactory_f_FACTORYNAME] = jr_s("TransformInfoHelperFactory");
+    return JNULL;
 }
 

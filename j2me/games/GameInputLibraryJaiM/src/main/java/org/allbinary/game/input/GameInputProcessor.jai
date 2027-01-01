@@ -9,6 +9,7 @@
 //@sel Z_jm__processReleased_2
 jsv_JcGameInputProcessor: [1] JV;
 X_JcGameInputProcessor_f_instance :: 0;
+jck_X_JcGameInputProcessor_f_instance :: false;
 jsd_JcGameInputProcessor :: () {
     jsv_JcGameInputProcessor[0] = JNULL;
 }

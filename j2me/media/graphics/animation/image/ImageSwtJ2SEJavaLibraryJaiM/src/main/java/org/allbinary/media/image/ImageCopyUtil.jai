@@ -20,6 +20,7 @@
 //@fld Q_f__LEADERBOARD
 jsv_JcImageCopyUtil: [1] JV;
 X_JcImageCopyUtil_f_instance :: 0;
+jck_X_JcImageCopyUtil_f_instance :: false;
 jsd_JcImageCopyUtil :: () {
     jsv_JcImageCopyUtil[0] = JNULL;
 }
@@ -225,8 +226,10 @@ i_JcImageCopyUtil_m_jm__createImage_1 :: (jthis: JV, a1: JV) -> JV {
     if jr_tb(jt4) {
         jt1 = jr_send(v_l__originalImage, Z_jm__getType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcOpenGLESImage();
-        if jxp return JNULL;
+        #if !jck_X_JcOpenGLESImage_f_TYPE {
+            jss_JcOpenGLESImage();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_TYPE];
         jb1 = jr_ge(jt1, jt2);
         if jxp return JNULL;
@@ -328,8 +331,10 @@ i_JcImageCopyUtil_m_jm__createImageWH_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a
         }
         jt1 = jr_send(v_l__originalImage, Z_jm__getType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcOpenGLESImage();
-        if jxp return JNULL;
+        #if !jck_X_JcOpenGLESImage_f_TYPE {
+            jss_JcOpenGLESImage();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_TYPE];
         jb1 = jr_ge(jt1, jt2);
         if jxp return JNULL;
@@ -493,8 +498,10 @@ i_JcImageCopyUtil_m_jm__createImage2_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4
         v_l__displayInfoSingleton = jt1;
         jt1 = jr_send(v_l__originalImage, Z_jm__getType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcOpenGLESImage();
-        if jxp return JNULL;
+        #if !jck_X_JcOpenGLESImage_f_TYPE {
+            jss_JcOpenGLESImage();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_TYPE];
         jb1 = jr_ge(jt1, jt2);
         if jxp return JNULL;

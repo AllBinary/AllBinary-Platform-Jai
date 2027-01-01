@@ -5,6 +5,7 @@
 //@fld Q_f__TRANSPARENT__COLOR
 jsv_JcImageJ2SEUtil: [1] JV;
 X_JcImageJ2SEUtil_f_instance :: 0;
+jck_X_JcImageJ2SEUtil_f_instance :: false;
 jsd_JcImageJ2SEUtil :: () {
     jsv_JcImageJ2SEUtil[0] = JNULL;
 }

@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcBasicGroupItemsEntityFactory: [1] JV;
 X_JcBasicGroupItemsEntityFactory_f_instance :: 0;
+jck_X_JcBasicGroupItemsEntityFactory_f_instance :: false;
 jsd_JcBasicGroupItemsEntityFactory :: () {
     jsv_JcBasicGroupItemsEntityFactory[0] = JNULL;
 }
@@ -112,8 +113,10 @@ i_JcBasicGroupItemsEntityFactory_m_jm__getBasicGroupItemsEntityInstance_0 :: (jt
             jt1 = s_JcCommonStrings_m_jm__getInstance_0();
             if jxp return JNULL;
             v_l__commonStrings = jt1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

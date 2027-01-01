@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcLoadedShaderManager_0
 jsv_JcLoadedShaderManager: [1] JV;
 X_JcLoadedShaderManager_f_instance :: 0;
+jck_X_JcLoadedShaderManager_f_instance :: false;
 jsd_JcLoadedShaderManager :: () {
     jsv_JcLoadedShaderManager[0] = JNULL;
 }

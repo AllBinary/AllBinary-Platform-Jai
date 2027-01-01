@@ -13,6 +13,7 @@
 //@sel Z_jm__isEnter_1
 jsv_JcPlatformKeyFactory: [1] JV;
 X_JcPlatformKeyFactory_f_instance :: 0;
+jck_X_JcPlatformKeyFactory_f_instance :: false;
 jsd_JcPlatformKeyFactory :: () {
     jsv_JcPlatformKeyFactory[0] = JNULL;
 }

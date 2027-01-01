@@ -6,8 +6,10 @@
 //@fld Q_f__name
 jsv_JcCreditCardType: [1] JV;
 X_JcCreditCardType_f_MAXLEN :: 0;
+jck_X_JcCreditCardType_f_MAXLEN :: true;
 jsd_JcCreditCardType :: () {
     jsv_JcCreditCardType[0] = jI(0);
+    s_JcCreditCardType_m_jclinitBlockConst_0();
 }
 jci_JcCreditCardType: bool;
 jcf_JcCreditCardType: bool;
@@ -84,5 +86,9 @@ i_JcCreditCardType_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__name);
     if jxp return JNULL;
     return jt1;
+}
+s_JcCreditCardType_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcCreditCardType[X_JcCreditCardType_f_MAXLEN] = jI(19);
+    return JNULL;
 }
 

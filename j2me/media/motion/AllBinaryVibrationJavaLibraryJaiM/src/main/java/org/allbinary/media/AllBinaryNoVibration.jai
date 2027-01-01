@@ -5,6 +5,7 @@
 //@sel Z_jm__vibrate_3
 jsv_JcAllBinaryNoVibration: [1] JV;
 X_JcAllBinaryNoVibration_f_NO__VIBRATION :: 0;
+jck_X_JcAllBinaryNoVibration_f_NO__VIBRATION :: false;
 jsd_JcAllBinaryNoVibration :: () {
     jsv_JcAllBinaryNoVibration[0] = JNULL;
 }

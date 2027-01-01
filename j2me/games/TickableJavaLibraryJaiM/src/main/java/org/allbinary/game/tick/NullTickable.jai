@@ -7,6 +7,7 @@
 //@fld Q_f__NAME
 jsv_JcNullTickable: [1] JV;
 X_JcNullTickable_f_SINGLETON :: 0;
+jck_X_JcNullTickable_f_SINGLETON :: false;
 jsd_JcNullTickable :: () {
     jsv_JcNullTickable[0] = JNULL;
 }

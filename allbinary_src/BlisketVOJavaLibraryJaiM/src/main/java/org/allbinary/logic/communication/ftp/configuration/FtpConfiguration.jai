@@ -123,29 +123,37 @@ i_JcFtpConfiguration_m_jinit__JcFtpConfiguration_1 :: (jthis: JV, a1: JV) -> JV 
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_SERVER {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_SERVER];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ftpServer, jt2);
     if jxp return JNULL;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_PATH {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PATH];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ftpPath, jt2);
     if jxp return JNULL;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_USERNAME {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_USERNAME];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__ftpUserName, jt2);
     if jxp return JNULL;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_PASSWORD {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PASSWORD];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;

@@ -18,6 +18,7 @@
 //@fld Q_f__filePathData
 jsv_JcPathUtil: [1] JV;
 X_JcPathUtil_f_instance :: 0;
+jck_X_JcPathUtil_f_instance :: false;
 jsd_JcPathUtil :: () {
     jsv_JcPathUtil[0] = JNULL;
 }

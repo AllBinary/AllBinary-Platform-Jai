@@ -23,8 +23,10 @@
 //@fld Q_f__actionScriptOutputJPanel
 jsv_JcImageActionScriptOutput: [1] JV;
 X_JcImageActionScriptOutput_f_NAME :: 0;
+jck_X_JcImageActionScriptOutput_f_NAME :: true;
 jsd_JcImageActionScriptOutput :: () {
     jsv_JcImageActionScriptOutput[0] = JNULL;
+    s_JcImageActionScriptOutput_m_jclinitBlockConst_0();
 }
 jci_JcImageActionScriptOutput: bool;
 jcf_JcImageActionScriptOutput: bool;
@@ -156,8 +158,10 @@ i_JcImageActionScriptOutput_m_jinit__JcImageActionScriptOutput_1 :: (jthis: JV, 
     if jxp return JNULL;
     jt6 = jr_send(jt1, Z_jm__putF_3, JV.[jt3, jthis, jt5]);
     if jxp return JNULL;
-    jss_JcImageActionScriptOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcImageActionScriptOutputData_f_NAME {
+        jss_JcImageActionScriptOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -181,8 +185,10 @@ i_JcImageActionScriptOutput_m_jinit__JcImageActionScriptOutput_1 :: (jthis: JV, 
             v_l__childNode = jt1;
             jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
             if jxp return JNULL;
-            jss_JcImageActionScriptOutputData();
-            if jxp return JNULL;
+            #if !jck_X_JcImageActionScriptOutputData_f_SAVE {
+                jss_JcImageActionScriptOutputData();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_SAVE];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp return JNULL;
@@ -197,8 +203,10 @@ i_JcImageActionScriptOutput_m_jinit__JcImageActionScriptOutput_1 :: (jthis: JV, 
             } else {
                 jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                 if jxp return JNULL;
-                jss_JcImageActionScriptOutputData();
-                if jxp return JNULL;
+                #if !jck_X_JcImageActionScriptOutputData_f_DISPLAY {
+                    jss_JcImageActionScriptOutputData();
+                    if jxp return JNULL;
+                }
                 jt2 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_DISPLAY];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp return JNULL;
@@ -213,8 +221,10 @@ i_JcImageActionScriptOutput_m_jinit__JcImageActionScriptOutput_1 :: (jthis: JV, 
                 } else {
                     jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                     if jxp return JNULL;
-                    jss_JcImageActionScriptOutputData();
-                    if jxp return JNULL;
+                    #if !jck_X_JcImageActionScriptOutputData_f_TYPES {
+                        jss_JcImageActionScriptOutputData();
+                        if jxp return JNULL;
+                    }
                     jt2 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_TYPES];
                     jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                     if jxp return JNULL;
@@ -298,8 +308,10 @@ i_JcImageActionScriptOutput_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcImageActionScriptOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcImageActionScriptOutputData_f_DISPLAY {
+        jss_JcImageActionScriptOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_DISPLAY];
     jt2 = jr_send(jthis, Z_jm__isDisplay_0, JV.[]);
     if jxp return JNULL;
@@ -307,8 +319,10 @@ i_JcImageActionScriptOutput_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcImageActionScriptOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcImageActionScriptOutputData_f_SAVE {
+        jss_JcImageActionScriptOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_SAVE];
     jt2 = jr_send(jthis, Z_jm__isSaved_0, JV.[]);
     if jxp return JNULL;
@@ -343,8 +357,10 @@ i_JcImageActionScriptOutput_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_supsend(jthis, jdesc_JcBasicProfileActionScriptOutput(), Z_jm__toXmlNode_1, JV.[v_l__document]);
     if jxp return JNULL;
     v_l__node = jt1;
-    jss_JcImageActionScriptOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcImageActionScriptOutputData_f_NAME {
+        jss_JcImageActionScriptOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_NAME];
     jt2 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
@@ -452,6 +468,10 @@ i_JcImageActionScriptOutput_m_jm__setImageTypes_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__imageTypes: JV = a1;
     jr_setf(jthis, Q_f__imageTypes, v_l__imageTypes);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcImageActionScriptOutput_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcImageActionScriptOutput[X_JcImageActionScriptOutput_f_NAME] = jr_s("Captures");
     return JNULL;
 }
 

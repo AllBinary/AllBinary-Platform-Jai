@@ -5,6 +5,7 @@
 //@fld Q_f__swtProcessor
 jsv_JcSWTProcessorUtil: [1] JV;
 X_JcSWTProcessorUtil_f_instance :: 0;
+jck_X_JcSWTProcessorUtil_f_instance :: false;
 jsd_JcSWTProcessorUtil :: () {
     jsv_JcSWTProcessorUtil[0] = JNULL;
 }

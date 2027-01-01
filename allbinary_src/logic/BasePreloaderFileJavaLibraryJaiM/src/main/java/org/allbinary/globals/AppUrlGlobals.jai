@@ -11,6 +11,7 @@
 //@fld Q_f__path
 jsv_JcAppUrlGlobals: [1] JV;
 X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS :: 0;
+jck_X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS :: false;
 jsd_JcAppUrlGlobals :: () {
     jsv_JcAppUrlGlobals[0] = JNULL;
 }

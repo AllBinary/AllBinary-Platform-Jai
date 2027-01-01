@@ -215,8 +215,10 @@ i_JcBasicHud_m_jinit__JcBasicHud_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__myFontProcessor, jt1);
     if jxp return JNULL;
-    jss_JcHudGraphicsPosition();
-    if jxp return JNULL;
+    #if !jck_X_JcHudGraphicsPosition_f_NULL__HUD__GRAPHICS__POSITION {
+        jss_JcHudGraphicsPosition();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcHudGraphicsPosition[X_JcHudGraphicsPosition_f_NULL__HUD__GRAPHICS__POSITION];
     jr_setf(jthis, Q_f__hudGraphicsPosition, jt1);
     if jxp return JNULL;
@@ -360,11 +362,15 @@ i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4 :: (jthis: JV, a1: JV, a2: JV, a3:
         jt3 = jr_op_sub_i(jt1, jt2);
         if jxp return JNULL;
         v_l__y = jt3;
-        jss_JcGraphics();
-        if jxp return JNULL;
+        #if !jck_X_JcGraphics_f_BOTTOM {
+            jss_JcGraphics();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGraphics[X_JcGraphics_f_BOTTOM];
-        jss_JcGraphics();
-        if jxp return JNULL;
+        #if !jck_X_JcGraphics_f_LEFT {
+            jss_JcGraphics();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcGraphics[X_JcGraphics_f_LEFT];
         jt3 = jr_op_and_i(jt1, jt2);
         if jxp return JNULL;
@@ -385,11 +391,15 @@ i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4 :: (jthis: JV, a1: JV, a2: JV, a3:
             jt3 = jr_op_sub_i(jt1, jt2);
             if jxp return JNULL;
             v_l__y = jt3;
-            jss_JcGraphics();
-            if jxp return JNULL;
+            #if !jck_X_JcGraphics_f_BOTTOM {
+                jss_JcGraphics();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcGraphics[X_JcGraphics_f_BOTTOM];
-            jss_JcGraphics();
-            if jxp return JNULL;
+            #if !jck_X_JcGraphics_f_RIGHT {
+                jss_JcGraphics();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcGraphics[X_JcGraphics_f_RIGHT];
             jt3 = jr_op_and_i(jt1, jt2);
             if jxp return JNULL;
@@ -408,8 +418,10 @@ i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4 :: (jthis: JV, a1: JV, a2: JV, a3:
                 jt1 = jr_getf(jthis, Q_f__bufferZoneY);
                 if jxp return JNULL;
                 v_l__y = jt1;
-                jss_JcAnchor();
-                if jxp return JNULL;
+                #if !jck_X_JcAnchor_f_TOP__LEFT {
+                    jss_JcAnchor();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
                 v_l__anchor = jt1;
             } else {
@@ -424,11 +436,15 @@ i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4 :: (jthis: JV, a1: JV, a2: JV, a3:
                     jt1 = jr_getf(jthis, Q_f__bufferZoneY);
                     if jxp return JNULL;
                     v_l__y = jt1;
-                    jss_JcGraphics();
-                    if jxp return JNULL;
+                    #if !jck_X_JcGraphics_f_TOP {
+                        jss_JcGraphics();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcGraphics[X_JcGraphics_f_TOP];
-                    jss_JcGraphics();
-                    if jxp return JNULL;
+                    #if !jck_X_JcGraphics_f_RIGHT {
+                        jss_JcGraphics();
+                        if jxp return JNULL;
+                    }
                     jt2 = jsv_JcGraphics[X_JcGraphics_f_RIGHT];
                     jt3 = jr_op_and_i(jt1, jt2);
                     if jxp return JNULL;
@@ -447,11 +463,15 @@ i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4 :: (jthis: JV, a1: JV, a2: JV, a3:
                         jt1 = jr_getf(jthis, Q_f__bufferZoneY);
                         if jxp return JNULL;
                         v_l__y = jt1;
-                        jss_JcGraphics();
-                        if jxp return JNULL;
+                        #if !jck_X_JcGraphics_f_TOP {
+                            jss_JcGraphics();
+                            if jxp return JNULL;
+                        }
                         jt1 = jsv_JcGraphics[X_JcGraphics_f_TOP];
-                        jss_JcGraphics();
-                        if jxp return JNULL;
+                        #if !jck_X_JcGraphics_f_HCENTER {
+                            jss_JcGraphics();
+                            if jxp return JNULL;
+                        }
                         jt2 = jsv_JcGraphics[X_JcGraphics_f_HCENTER];
                         jt3 = jr_op_and_i(jt1, jt2);
                         if jxp return JNULL;
@@ -474,11 +494,15 @@ i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4 :: (jthis: JV, a1: JV, a2: JV, a3:
                             jt3 = jr_op_sub_i(jt1, jt2);
                             if jxp return JNULL;
                             v_l__y = jt3;
-                            jss_JcGraphics();
-                            if jxp return JNULL;
+                            #if !jck_X_JcGraphics_f_BOTTOM {
+                                jss_JcGraphics();
+                                if jxp return JNULL;
+                            }
                             jt1 = jsv_JcGraphics[X_JcGraphics_f_BOTTOM];
-                            jss_JcGraphics();
-                            if jxp return JNULL;
+                            #if !jck_X_JcGraphics_f_HCENTER {
+                                jss_JcGraphics();
+                                if jxp return JNULL;
+                            }
                             jt2 = jsv_JcGraphics[X_JcGraphics_f_HCENTER];
                             jt3 = jr_op_and_i(jt1, jt2);
                             if jxp return JNULL;

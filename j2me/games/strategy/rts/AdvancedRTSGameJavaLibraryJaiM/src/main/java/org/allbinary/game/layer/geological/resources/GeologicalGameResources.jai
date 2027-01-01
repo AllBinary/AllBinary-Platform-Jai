@@ -6,6 +6,7 @@
 //@sel Z_jm__getString_0
 jsv_JcGeologicalGameResources: [1] JV;
 X_JcGeologicalGameResources_f_instance :: 0;
+jck_X_JcGeologicalGameResources_f_instance :: false;
 jsd_JcGeologicalGameResources :: () {
     jsv_JcGeologicalGameResources[0] = JNULL;
 }

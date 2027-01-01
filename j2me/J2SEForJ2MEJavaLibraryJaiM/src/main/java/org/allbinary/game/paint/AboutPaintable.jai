@@ -131,8 +131,10 @@ i_JcAboutPaintable_m_jinit__JcAboutPaintable_2 :: (jthis: JV, a1: JV, a2: JV) ->
     if jxp return JNULL;
     jr_setf(jthis, Q_f__myFontProcessor, jt1);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;

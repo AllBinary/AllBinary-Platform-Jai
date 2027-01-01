@@ -10,6 +10,7 @@
 //@fld Q_f__CLOSING__SOUND
 jsv_JcSoundStrings: [1] JV;
 X_JcSoundStrings_f_instance :: 0;
+jck_X_JcSoundStrings_f_instance :: false;
 jsd_JcSoundStrings :: () {
     jsv_JcSoundStrings[0] = JNULL;
 }

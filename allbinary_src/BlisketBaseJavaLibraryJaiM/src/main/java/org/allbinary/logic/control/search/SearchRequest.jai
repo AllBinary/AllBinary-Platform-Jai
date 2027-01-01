@@ -200,8 +200,10 @@ i_JcSearchRequest_m_jm__getContentType_0 :: (jthis: JV) -> JV {
 i_JcSearchRequest_m_jm__getFileBaseNameNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     jt1, jt2, jt3: JV;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_FILENAME {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_FILENAME];
     jt2 = jr_send(jthis, Z_jm__getFileBaseName_0, JV.[]);
     if jxp return JNULL;

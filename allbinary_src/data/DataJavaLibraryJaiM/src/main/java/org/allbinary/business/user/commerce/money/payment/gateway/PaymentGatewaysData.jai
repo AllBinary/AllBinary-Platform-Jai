@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPaymentGatewaysData_0
 jsv_JcPaymentGatewaysData: [1] JV;
 X_JcPaymentGatewaysData_f_NAME :: 0;
+jck_X_JcPaymentGatewaysData_f_NAME :: false;
 jsd_JcPaymentGatewaysData :: () {
     jsv_JcPaymentGatewaysData[0] = JNULL;
 }

@@ -9,6 +9,7 @@
 //@fld Q_f__NULL__PRIORITY__RUNNABLE
 jsv_JcThreadObjectUtil: [1] JV;
 X_JcThreadObjectUtil_f_instance :: 0;
+jck_X_JcThreadObjectUtil_f_instance :: false;
 jsd_JcThreadObjectUtil :: () {
     jsv_JcThreadObjectUtil[0] = JNULL;
 }

@@ -10,6 +10,7 @@
 //@fld Q_f__shouldScale
 jsv_JcScaleProperties: [1] JV;
 X_JcScaleProperties_f_instance :: 0;
+jck_X_JcScaleProperties_f_instance :: false;
 jsd_JcScaleProperties :: () {
     jsv_JcScaleProperties[0] = JNULL;
 }

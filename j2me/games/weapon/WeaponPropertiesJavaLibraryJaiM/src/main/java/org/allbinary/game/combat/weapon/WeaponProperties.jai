@@ -18,16 +18,22 @@
 //@fld Q_f__ZERO
 jsv_JcWeaponProperties: [5] JV;
 X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES :: 0;
+jck_X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES :: false;
 X_JcWeaponProperties_f_messageSent :: 1;
+jck_X_JcWeaponProperties_f_messageSent :: false;
 X_JcWeaponProperties_f_DAMAGE :: 2;
+jck_X_JcWeaponProperties_f_DAMAGE :: true;
 X_JcWeaponProperties_f_RANGE :: 3;
+jck_X_JcWeaponProperties_f_RANGE :: true;
 X_JcWeaponProperties_f_RELOAD :: 4;
+jck_X_JcWeaponProperties_f_RELOAD :: true;
 jsd_JcWeaponProperties :: () {
     jsv_JcWeaponProperties[0] = JNULL;
     jsv_JcWeaponProperties[1] = jB(false);
     jsv_JcWeaponProperties[2] = JNULL;
     jsv_JcWeaponProperties[3] = JNULL;
     jsv_JcWeaponProperties[4] = JNULL;
+    s_JcWeaponProperties_m_jclinitBlockConst_0();
 }
 jci_JcWeaponProperties: bool;
 jcf_JcWeaponProperties: bool;
@@ -140,8 +146,10 @@ i_JcWeaponProperties_m_jinit__JcWeaponProperties_5 :: (jthis: JV, a1: JV, a2: JV
     jb1, jb2: bool;
     jt1 = i_JcSimpleWeaponProperties_m_jinit__JcSimpleWeaponProperties_0(jthis);
     if jxp return JNULL;
-    jss_JcBasicDecimal();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicDecimal_f_ZERO__BIGDECIMAL {
+        jss_JcBasicDecimal();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicDecimal[X_JcBasicDecimal_f_ZERO__BIGDECIMAL];
     jr_setf(jthis, Q_f__speed, jt1);
     if jxp return JNULL;
@@ -389,5 +397,11 @@ i_JcWeaponProperties_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcWeaponProperties_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcWeaponProperties[X_JcWeaponProperties_f_DAMAGE] = jr_s("Damage: ");
+    jsv_JcWeaponProperties[X_JcWeaponProperties_f_RANGE] = jr_s("Range: ");
+    jsv_JcWeaponProperties[X_JcWeaponProperties_f_RELOAD] = jr_s("Reload: ");
+    return JNULL;
 }
 

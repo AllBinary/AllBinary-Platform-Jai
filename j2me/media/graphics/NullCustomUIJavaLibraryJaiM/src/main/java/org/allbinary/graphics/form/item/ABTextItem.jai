@@ -114,8 +114,10 @@ i_JcABTextItem_m_jm__paintUnselected_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
 }
 i_JcABTextItem_m_jm__getLabelStringComponent_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcABStringComponent();
-    if jxp return JNULL;
+    #if !jck_X_JcABStringComponent_f_NULL__STRING__COMPONENT {
+        jss_JcABStringComponent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcABStringComponent[X_JcABStringComponent_f_NULL__STRING__COMPONENT];
     return jt1;
 }

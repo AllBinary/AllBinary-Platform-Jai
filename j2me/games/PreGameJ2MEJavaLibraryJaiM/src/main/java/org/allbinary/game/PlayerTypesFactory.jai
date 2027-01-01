@@ -7,6 +7,7 @@
 //@fld Q_f__PLAYER__TYPE__THREE
 jsv_JcPlayerTypesFactory: [1] JV;
 X_JcPlayerTypesFactory_f_SINGLETON :: 0;
+jck_X_JcPlayerTypesFactory_f_SINGLETON :: false;
 jsd_JcPlayerTypesFactory :: () {
     jsv_JcPlayerTypesFactory[0] = JNULL;
 }

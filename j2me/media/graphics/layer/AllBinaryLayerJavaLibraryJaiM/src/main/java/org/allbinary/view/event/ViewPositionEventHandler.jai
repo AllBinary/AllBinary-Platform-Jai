@@ -10,6 +10,7 @@
 //@fld Q_f__list
 jsv_JcViewPositionEventHandler: [1] JV;
 X_JcViewPositionEventHandler_f_SINGLETON :: 0;
+jck_X_JcViewPositionEventHandler_f_SINGLETON :: false;
 jsd_JcViewPositionEventHandler :: () {
     jsv_JcViewPositionEventHandler[0] = JNULL;
 }

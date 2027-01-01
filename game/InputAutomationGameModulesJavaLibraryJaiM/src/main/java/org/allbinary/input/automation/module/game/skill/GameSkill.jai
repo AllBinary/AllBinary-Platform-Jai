@@ -20,6 +20,7 @@
 //@fld Q_f__TIME__LABEL
 jsv_JcGameSkill: [1] JV;
 X_JcGameSkill_f_hashMap :: 0;
+jck_X_JcGameSkill_f_hashMap :: false;
 jsd_JcGameSkill :: () {
     jsv_JcGameSkill[0] = JNULL;
 }

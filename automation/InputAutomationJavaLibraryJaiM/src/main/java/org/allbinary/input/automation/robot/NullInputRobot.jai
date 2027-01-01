@@ -26,10 +26,13 @@
 //@fld Q_f__logUtil__NullInputRobot
 jsv_JcNullInputRobot: [2] JV;
 X_JcNullInputRobot_f_LIBRARY__NAME :: 0;
+jck_X_JcNullInputRobot_f_LIBRARY__NAME :: true;
 X_JcNullInputRobot_f_NAME :: 1;
+jck_X_JcNullInputRobot_f_NAME :: true;
 jsd_JcNullInputRobot :: () {
     jsv_JcNullInputRobot[0] = JNULL;
     jsv_JcNullInputRobot[1] = JNULL;
+    s_JcNullInputRobot_m_jclinitBlockConst_0();
 }
 jci_JcNullInputRobot: bool;
 jcf_JcNullInputRobot: bool;
@@ -332,6 +335,11 @@ i_JcNullInputRobot_m_jm__mouseMoveToTarget_3 :: (jthis: JV, a1: JV, a2: JV, a3: 
     }
     jt1 = jr_supsend(jthis, jdesc_JcAbstractInputRobot(), Z_jm__mouseMoveToTarget_3, JV.[v_l__rectangle, v_l__x, v_l__y]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcNullInputRobot_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcNullInputRobot[X_JcNullInputRobot_f_LIBRARY__NAME] = jr_s("null");
+    jsv_JcNullInputRobot[X_JcNullInputRobot_f_NAME] = jr_s("NULL");
     return JNULL;
 }
 

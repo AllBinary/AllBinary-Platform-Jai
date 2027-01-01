@@ -91,8 +91,10 @@ i_JcUserEmailEventConfigurationMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_NAME];
     jt2 = jr_getf(jthis, Q_f__userEmailEventConfigurationInterface);
     if jxp return JNULL;
@@ -100,8 +102,10 @@ i_JcUserEmailEventConfigurationMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH];
     jt2 = jr_getf(jthis, Q_f__userEmailEventConfigurationInterface);
     if jxp return JNULL;
@@ -113,8 +117,10 @@ i_JcUserEmailEventConfigurationMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
 }
 i_JcUserEmailEventConfigurationMapping_m_jm__getKey_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_NAME];
     return jt1;
 }

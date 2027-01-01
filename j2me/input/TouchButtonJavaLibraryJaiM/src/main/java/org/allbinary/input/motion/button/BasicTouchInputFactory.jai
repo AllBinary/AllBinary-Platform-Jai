@@ -25,6 +25,7 @@
 //@fld Q_f__list
 jsv_JcBasicTouchInputFactory: [1] JV;
 X_JcBasicTouchInputFactory_f_instance :: 0;
+jck_X_JcBasicTouchInputFactory_f_instance :: false;
 jsd_JcBasicTouchInputFactory :: () {
     jsv_JcBasicTouchInputFactory[0] = JNULL;
 }

@@ -7,6 +7,7 @@
 //@fld Q_f__EVENT__POOL
 jsv_JcDestroyEventCircularStaticPool: [1] JV;
 X_JcDestroyEventCircularStaticPool_f_instance :: 0;
+jck_X_JcDestroyEventCircularStaticPool_f_instance :: false;
 jsd_JcDestroyEventCircularStaticPool :: () {
     jsv_JcDestroyEventCircularStaticPool[0] = JNULL;
 }

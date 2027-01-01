@@ -11,6 +11,7 @@
 //@fld Q_f__id
 jsv_JcAllMotionRecognizer: [1] JV;
 X_JcAllMotionRecognizer_f_index :: 0;
+jck_X_JcAllMotionRecognizer_f_index :: false;
 jsd_JcAllMotionRecognizer :: () {
     jsv_JcAllMotionRecognizer[0] = jI(0);
 }

@@ -13,6 +13,7 @@
 //@fld Q_f__streamUtil
 jsv_JcSimpleFileUtil: [1] JV;
 X_JcSimpleFileUtil_f_instance :: 0;
+jck_X_JcSimpleFileUtil_f_instance :: false;
 jsd_JcSimpleFileUtil :: () {
     jsv_JcSimpleFileUtil[0] = JNULL;
 }
@@ -132,8 +133,10 @@ s_JcSimpleFileUtil_m_jm__nullOutputStream_0 :: () -> JV {
     jt1: JV;
     s_JcSimpleFileUtil_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcNullOutputStream();
-    if jxp return JNULL;
+    #if !jck_X_JcNullOutputStream_f_NULL__OUTPUT__STREAM {
+        jss_JcNullOutputStream();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullOutputStream[X_JcNullOutputStream_f_NULL__OUTPUT__STREAM];
     return jt1;
 }
@@ -141,8 +144,10 @@ s_JcSimpleFileUtil_m_jm__nullWriter_0 :: () -> JV {
     jt1: JV;
     s_JcSimpleFileUtil_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcNullWriter();
-    if jxp return JNULL;
+    #if !jck_X_JcNullWriter_f_NULL__WRITER {
+        jss_JcNullWriter();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullWriter[X_JcNullWriter_f_NULL__WRITER];
     return jt1;
 }
@@ -150,8 +155,10 @@ s_JcSimpleFileUtil_m_jm__nullReader_0 :: () -> JV {
     jt1: JV;
     s_JcSimpleFileUtil_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcNullReader();
-    if jxp return JNULL;
+    #if !jck_X_JcNullReader_f_NULL__READER {
+        jss_JcNullReader();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullReader[X_JcNullReader_f_NULL__READER];
     return jt1;
 }

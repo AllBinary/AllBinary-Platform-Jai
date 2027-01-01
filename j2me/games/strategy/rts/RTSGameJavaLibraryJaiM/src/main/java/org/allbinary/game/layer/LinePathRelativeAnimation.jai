@@ -5,6 +5,7 @@
 //@sel Z_jm__paint_4
 jsv_JcLinePathRelativeAnimation: [1] JV;
 X_JcLinePathRelativeAnimation_f_instanceC :: 0;
+jck_X_JcLinePathRelativeAnimation_f_instanceC :: false;
 jsd_JcLinePathRelativeAnimation :: () {
     jsv_JcLinePathRelativeAnimation[0] = JNULL;
 }

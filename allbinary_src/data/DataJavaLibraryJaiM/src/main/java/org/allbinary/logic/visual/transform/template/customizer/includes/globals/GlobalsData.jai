@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcGlobalsData_0
 jsv_JcGlobalsData: [1] JV;
 X_JcGlobalsData_f_NAME :: 0;
+jck_X_JcGlobalsData_f_NAME :: true;
 jsd_JcGlobalsData :: () {
     jsv_JcGlobalsData[0] = JNULL;
+    s_JcGlobalsData_m_jclinitBlockConst_0();
 }
 jci_JcGlobalsData: bool;
 jcf_JcGlobalsData: bool;
@@ -71,6 +73,10 @@ i_JcGlobalsData_m_jinit__JcGlobalsData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcGlobalsData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGlobalsData[X_JcGlobalsData_f_NAME] = jr_s("GLOBALS_NAME");
     return JNULL;
 }
 

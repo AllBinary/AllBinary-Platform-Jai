@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcURLGLOBALS_0
 jsv_JcURLGLOBALS: [1] JV;
 X_JcURLGLOBALS_f_urlGlobalsInterface :: 0;
+jck_X_JcURLGLOBALS_f_urlGlobalsInterface :: false;
 jsd_JcURLGLOBALS :: () {
     jsv_JcURLGLOBALS[0] = JNULL;
 }
@@ -38,8 +39,10 @@ jdisp_JcURLGLOBALS :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcURLGLOBALS :: () -> JV {
     jt1: JV;
-    jss_JcAppUrlGlobals();
-    if jxp return JNULL;
+    #if !jck_X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS {
+        jss_JcAppUrlGlobals();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAppUrlGlobals[X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS];
     jsv_JcURLGLOBALS[X_JcURLGLOBALS_f_urlGlobalsInterface] = jt1;
     return JNULL;

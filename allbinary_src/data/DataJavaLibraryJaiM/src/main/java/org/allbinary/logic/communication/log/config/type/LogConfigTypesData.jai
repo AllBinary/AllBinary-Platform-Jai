@@ -6,6 +6,7 @@
 //@fld Q_f__DESCRIPTION
 jsv_JcLogConfigTypesData: [1] JV;
 X_JcLogConfigTypesData_f_instance :: 0;
+jck_X_JcLogConfigTypesData_f_instance :: false;
 jsd_JcLogConfigTypesData :: () {
     jsv_JcLogConfigTypesData[0] = JNULL;
 }

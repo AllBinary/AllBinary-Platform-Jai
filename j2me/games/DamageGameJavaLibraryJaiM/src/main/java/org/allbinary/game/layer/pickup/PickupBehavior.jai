@@ -14,6 +14,7 @@
 //@fld Q_f__ownerLayerInterface
 jsv_JcPickupBehavior: [1] JV;
 X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR :: 0;
+jck_X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR :: false;
 jsd_JcPickupBehavior :: () {
     jsv_JcPickupBehavior[0] = JNULL;
 }
@@ -370,8 +371,10 @@ i_JcPickupBehavior_m_jm__getFirstAvailableCountedLayerInterfaceFactory_1 :: (jth
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcCountedLayerInterfaceFactoryPart();
-    if jxp return JNULL;
+    #if !jck_X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY {
+        jss_JcCountedLayerInterfaceFactoryPart();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCountedLayerInterfaceFactoryPart[X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY];
     return jt1;
 }
@@ -425,8 +428,10 @@ i_JcPickupBehavior_m_jm__getCountedLayerInterfaceFactoryForSlot_1 :: (jthis: JV,
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcCountedLayerInterfaceFactoryPart();
-    if jxp return JNULL;
+    #if !jck_X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY {
+        jss_JcCountedLayerInterfaceFactoryPart();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCountedLayerInterfaceFactoryPart[X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY];
     return jt1;
 }

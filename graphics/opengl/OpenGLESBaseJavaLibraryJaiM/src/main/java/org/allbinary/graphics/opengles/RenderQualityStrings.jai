@@ -21,6 +21,7 @@
 //@fld Q_f__AUTOMATIC__METHOD
 jsv_JcRenderQualityStrings: [1] JV;
 X_JcRenderQualityStrings_f_INSTANCE :: 0;
+jck_X_JcRenderQualityStrings_f_INSTANCE :: false;
 jsd_JcRenderQualityStrings :: () {
     jsv_JcRenderQualityStrings[0] = JNULL;
 }

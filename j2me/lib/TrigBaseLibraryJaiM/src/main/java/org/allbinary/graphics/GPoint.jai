@@ -14,8 +14,10 @@
 //@fld Q_f__z
 jsv_JcGPoint: [1] JV;
 X_JcGPoint_f_POINT__LABEL :: 0;
+jck_X_JcGPoint_f_POINT__LABEL :: true;
 jsd_JcGPoint :: () {
     jsv_JcGPoint[0] = JNULL;
+    s_JcGPoint_m_jclinitBlockConst_0();
 }
 jci_JcGPoint: bool;
 jcf_JcGPoint: bool;
@@ -223,5 +225,9 @@ s_JcGPoint_m_jm__toStringStatic_3 :: (a1: JV, a2: JV, a3: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcGPoint_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGPoint[X_JcGPoint_f_POINT__LABEL] = jr_s("Point: ");
+    return JNULL;
 }
 

@@ -7,6 +7,7 @@
 //@fld Q_f__anchor
 jsv_JcImageRotationUtil: [1] JV;
 X_JcImageRotationUtil_f_instance :: 0;
+jck_X_JcImageRotationUtil_f_instance :: false;
 jsd_JcImageRotationUtil :: () {
     jsv_JcImageRotationUtil[0] = JNULL;
 }
@@ -92,8 +93,10 @@ i_JcImageRotationUtil_m_jinit__JcImageRotationUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__matrix, jt1);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;

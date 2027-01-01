@@ -92,8 +92,10 @@ i_JcDownloadItemsRequestHelper_m_jinit__JcDownloadItemsRequestHelper_2 :: (jthis
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcAbTagData();
-    if jxp return JNULL;
+    #if !jck_X_JcAbTagData_f_PARENT {
+        jss_JcAbTagData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAbTagData[X_JcAbTagData_f_PARENT];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -146,8 +148,10 @@ i_JcDownloadItemsRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
         jt8 = jr_cat(jt6, jt7);
         if jxp break jty1;
         v_l__success = jt8;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -187,8 +191,10 @@ i_JcDownloadItemsRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
             jt8 = jr_cat(jt6, jt7);
             if jxp return JNULL;
             v_l__error = jt8;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -230,8 +236,10 @@ i_JcDownloadItemsRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
         jt5 = jr_send(jt2, Z_jm__delete_1, JV.[jt4]);
         if jxp break jty1;
         v_l__success = jr_s("Successfully deleted");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -255,8 +263,10 @@ i_JcDownloadItemsRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to delete");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -300,8 +310,10 @@ i_JcDownloadItemsRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt3 = jr_send(jt2, Z_jm__update_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -355,8 +367,10 @@ i_JcDownloadItemsRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
             jt5 = jr_cat(jt1, jt4);
             if jxp return JNULL;
             v_l__error = jt5;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

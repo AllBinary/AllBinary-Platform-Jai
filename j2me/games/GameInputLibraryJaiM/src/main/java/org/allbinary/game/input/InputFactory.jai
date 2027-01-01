@@ -13,6 +13,7 @@
 //@fld Q_f__NO__INPUT
 jsv_JcInputFactory: [1] JV;
 X_JcInputFactory_f_instance :: 0;
+jck_X_JcInputFactory_f_instance :: false;
 jsd_JcInputFactory :: () {
     jsv_JcInputFactory[0] = JNULL;
 }

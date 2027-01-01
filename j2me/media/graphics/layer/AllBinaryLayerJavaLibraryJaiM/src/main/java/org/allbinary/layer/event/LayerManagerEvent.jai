@@ -85,8 +85,10 @@ i_JcLayerManagerEvent_m_jinit__JcLayerManagerEvent_2 :: (jthis: JV, a1: JV, a2: 
     jt1: JV;
     jt1 = i_JcAllBinaryEventObject_m_jinit__JcAllBinaryEventObject_1(jthis, v_l__layerManager);
     if jxp return JNULL;
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
     jr_setf(jthis, Q_f__layerInterface, jt1);
     if jxp return JNULL;

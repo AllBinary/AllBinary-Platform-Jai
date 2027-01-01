@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcAcceptableResponseGenerator: [1] JV;
 X_JcAcceptableResponseGenerator_f_instance :: 0;
+jck_X_JcAcceptableResponseGenerator_f_instance :: false;
 jsd_JcAcceptableResponseGenerator :: () {
     jsv_JcAcceptableResponseGenerator[0] = JNULL;
 }
@@ -117,8 +118,10 @@ i_JcAcceptableResponseGenerator_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = jr_send(v_l__acceptableResponseUtil, Z_jm__getTagName_1, JV.[jI(0)]);
         if jxp break jty1;
         v_l__result = jt1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -163,8 +166,10 @@ i_JcAcceptableResponseGenerator_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
                 if jxp break jty1;
             }
         }
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -195,8 +200,10 @@ i_JcAcceptableResponseGenerator_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

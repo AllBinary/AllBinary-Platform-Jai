@@ -153,8 +153,10 @@ i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3 :: (jthis: JV, a1: JV, a2: JV, a3
     v_l__commonStrings: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
     jb1: bool;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -243,8 +245,10 @@ i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3 :: (jthis: JV, a1: JV, a2: JV, a3
     jt2 = s_JcAbFile_m_jm__createAbFile_1(jt1);
     if jxp return JNULL;
     v_l__originalImageFile = jt2;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -286,8 +290,10 @@ i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3 :: (jthis: JV, a1: JV, a2: JV, a3
         jb1 = jr_tb(jt4);
     }
     v_l__isMediaSupported = jB(jb1);
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -332,8 +338,10 @@ i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3 :: (jthis: JV, a1: JV, a2: JV, a3
         jt4 = jr_send(v_l__uploadMedia, Z_jm__isWriterMedia_2, JV.[jt1, jt3]);
         if jxp return JNULL;
         v_l__isMediaResizable = jt4;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -372,8 +380,10 @@ i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3 :: (jthis: JV, a1: JV, a2: JV, a3
             if jxp return JNULL;
         }
         if jr_tb(v_l__isMediaResizable) {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -437,8 +447,10 @@ i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3 :: (jthis: JV, a1: JV, a2: JV, a3
             jt1 = jr_send(v_l__mediaData, Z_jm__isConvertableTo_1, JV.[v_l__defaultMediaData]);
             if jxp return JNULL;
             v_l__isConvertable = jt1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -475,8 +487,10 @@ i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3 :: (jthis: JV, a1: JV, a2: JV, a3
                 if jxp return JNULL;
             }
             if jr_tb(v_l__isConvertable) {
-                jss_JcLogConfigTypes();
-                if jxp return JNULL;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp return JNULL;
@@ -579,8 +593,10 @@ i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3 :: (jthis: JV, a1: JV, a2: JV, a3
             }
         }
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

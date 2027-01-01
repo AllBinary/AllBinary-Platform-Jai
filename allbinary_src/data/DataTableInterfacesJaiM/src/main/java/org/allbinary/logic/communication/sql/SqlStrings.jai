@@ -39,6 +39,7 @@
 //@fld Q_f__FIELD__VALUE
 jsv_JcSqlStrings: [1] JV;
 X_JcSqlStrings_f_instance :: 0;
+jck_X_JcSqlStrings_f_instance :: false;
 jsd_JcSqlStrings :: () {
     jsv_JcSqlStrings[0] = JNULL;
 }

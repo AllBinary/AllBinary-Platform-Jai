@@ -4,17 +4,29 @@
 //@sel Z_jinit__JcJvmStatisticsData_0
 jsv_JcJvmStatisticsData: [12] JV;
 X_JcJvmStatisticsData_f_JVM__STATISTICS :: 0;
+jck_X_JcJvmStatisticsData_f_JVM__STATISTICS :: true;
 X_JcJvmStatisticsData_f_NAME :: 1;
+jck_X_JcJvmStatisticsData_f_NAME :: false;
 X_JcJvmStatisticsData_f_TOTAL__MEMORY__BYTES :: 2;
+jck_X_JcJvmStatisticsData_f_TOTAL__MEMORY__BYTES :: false;
 X_JcJvmStatisticsData_f_TOTAL__MEMORY__KILOBYTES :: 3;
+jck_X_JcJvmStatisticsData_f_TOTAL__MEMORY__KILOBYTES :: false;
 X_JcJvmStatisticsData_f_TOTAL__MEMORY__MEGABYTES :: 4;
+jck_X_JcJvmStatisticsData_f_TOTAL__MEMORY__MEGABYTES :: false;
 X_JcJvmStatisticsData_f_FREE__MEMORY__BYTES :: 5;
+jck_X_JcJvmStatisticsData_f_FREE__MEMORY__BYTES :: false;
 X_JcJvmStatisticsData_f_FREE__MEMORY__KILOBYTES :: 6;
+jck_X_JcJvmStatisticsData_f_FREE__MEMORY__KILOBYTES :: false;
 X_JcJvmStatisticsData_f_FREE__MEMORY__MEGABYTES :: 7;
+jck_X_JcJvmStatisticsData_f_FREE__MEMORY__MEGABYTES :: false;
 X_JcJvmStatisticsData_f_MAX__MEMORY__BYTES :: 8;
+jck_X_JcJvmStatisticsData_f_MAX__MEMORY__BYTES :: false;
 X_JcJvmStatisticsData_f_MAX__MEMORY__KILOBYTES :: 9;
+jck_X_JcJvmStatisticsData_f_MAX__MEMORY__KILOBYTES :: false;
 X_JcJvmStatisticsData_f_MAX__MEMORY__MEGABYTES :: 10;
+jck_X_JcJvmStatisticsData_f_MAX__MEMORY__MEGABYTES :: false;
 X_JcJvmStatisticsData_f_NUMBER__OF__THREADS :: 11;
+jck_X_JcJvmStatisticsData_f_NUMBER__OF__THREADS :: false;
 jsd_JcJvmStatisticsData :: () {
     jsv_JcJvmStatisticsData[0] = JNULL;
     jsv_JcJvmStatisticsData[1] = JNULL;
@@ -28,6 +40,7 @@ jsd_JcJvmStatisticsData :: () {
     jsv_JcJvmStatisticsData[9] = JNULL;
     jsv_JcJvmStatisticsData[10] = JNULL;
     jsv_JcJvmStatisticsData[11] = JNULL;
+    s_JcJvmStatisticsData_m_jclinitBlockConst_0();
 }
 jci_JcJvmStatisticsData: bool;
 jcf_JcJvmStatisticsData: bool;
@@ -182,6 +195,10 @@ i_JcJvmStatisticsData_m_jinit__JcJvmStatisticsData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcJvmStatisticsData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_JVM__STATISTICS] = jr_s("JVM_STATISTICS_");
     return JNULL;
 }
 

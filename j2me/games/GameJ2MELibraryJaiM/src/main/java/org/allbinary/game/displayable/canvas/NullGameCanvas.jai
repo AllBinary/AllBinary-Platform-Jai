@@ -15,12 +15,16 @@
 //@fld Q_f__runningNull
 jsv_JcNullGameCanvas: [3] JV;
 X_JcNullGameCanvas_f_instance :: 0;
+jck_X_JcNullGameCanvas_f_instance :: false;
 X_JcNullGameCanvas_f_NO__GAME :: 1;
+jck_X_JcNullGameCanvas_f_NO__GAME :: true;
 X_JcNullGameCanvas_f_TYPE :: 2;
+jck_X_JcNullGameCanvas_f_TYPE :: true;
 jsd_JcNullGameCanvas :: () {
     jsv_JcNullGameCanvas[0] = JNULL;
     jsv_JcNullGameCanvas[1] = JNULL;
     jsv_JcNullGameCanvas[2] = jI(0);
+    s_JcNullGameCanvas_m_jclinitBlockConst_0();
 }
 jci_JcNullGameCanvas: bool;
 jcf_JcNullGameCanvas: bool;
@@ -187,13 +191,17 @@ s_JcNullGameCanvas_m_jnew_1 :: (a1: JV) -> JV {
 i_JcNullGameCanvas_m_jinit__JcNullGameCanvas_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__gameLayerManager: JV = a1;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcNullCommandListener();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+        jss_JcNullCommandListener();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullCommandListener[X_JcNullCommandListener_f_NULL__COMMAND__LISTENER];
     jt2 = s_JcNoHighScoresFactory_m_jm__getInstance_0();
     if jxp return JNULL;
-    jss_JcBasicBuildGameInitializerFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY {
+        jss_JcBasicBuildGameInitializerFactory();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcBasicBuildGameInitializerFactory[X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY];
     jt4 = i_JcAllBinaryGameCanvas_m_jinit__JcAllBinaryGameCanvas_5(jthis, jt1, v_l__gameLayerManager, jt2, jt3, jB(false));
     if jxp return JNULL;
@@ -320,5 +328,10 @@ i_JcNullGameCanvas_m_jm__getType_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = jsv_JcNullGameCanvas[X_JcNullGameCanvas_f_TYPE];
     return jt1;
+}
+s_JcNullGameCanvas_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcNullGameCanvas[X_JcNullGameCanvas_f_NO__GAME] = jr_s("No Background Game");
+    jsv_JcNullGameCanvas[X_JcNullGameCanvas_f_TYPE] = jI(1);
+    return JNULL;
 }
 

@@ -49,14 +49,19 @@
 //@fld Q_f__staticPagesPort
 jsv_JcInitializer: [4] JV;
 X_JcInitializer_f_MAXDB :: 0;
+jck_X_JcInitializer_f_MAXDB :: true;
 X_JcInitializer_f_MAX :: 1;
+jck_X_JcInitializer_f_MAX :: true;
 X_JcInitializer_f_MIN :: 2;
+jck_X_JcInitializer_f_MIN :: true;
 X_JcInitializer_f_MINPASSWORD :: 3;
+jck_X_JcInitializer_f_MINPASSWORD :: true;
 jsd_JcInitializer :: () {
     jsv_JcInitializer[0] = jI(0);
     jsv_JcInitializer[1] = jI(0);
     jsv_JcInitializer[2] = jI(0);
     jsv_JcInitializer[3] = jI(0);
+    s_JcInitializer_m_jclinitBlockConst_0();
 }
 jci_JcInitializer: bool;
 jcf_JcInitializer: bool;
@@ -532,8 +537,10 @@ i_JcInitializer_m_jm__isJdbcDriverValid_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -1602,6 +1609,13 @@ i_JcInitializer_m_jm__set_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__putF_3, JV.[jr_s("Created DB connection files"), jthis, jr_s("set()")]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcInitializer_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInitializer[X_JcInitializer_f_MAXDB] = jI(30);
+    jsv_JcInitializer[X_JcInitializer_f_MAX] = jI(16);
+    jsv_JcInitializer[X_JcInitializer_f_MIN] = jI(4);
+    jsv_JcInitializer[X_JcInitializer_f_MINPASSWORD] = jI(0);
     return JNULL;
 }
 

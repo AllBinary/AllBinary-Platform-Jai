@@ -4,8 +4,11 @@
 //@sel Z_jinit__JcGenericProfileActionScriptInputData_0
 jsv_JcGenericProfileActionScriptInputData: [3] JV;
 X_JcGenericProfileActionScriptInputData_f_NAME :: 0;
+jck_X_JcGenericProfileActionScriptInputData_f_NAME :: false;
 X_JcGenericProfileActionScriptInputData_f_TYPE :: 1;
+jck_X_JcGenericProfileActionScriptInputData_f_TYPE :: false;
 X_JcGenericProfileActionScriptInputData_f_DELAY :: 2;
+jck_X_JcGenericProfileActionScriptInputData_f_DELAY :: false;
 jsd_JcGenericProfileActionScriptInputData :: () {
     jsv_JcGenericProfileActionScriptInputData[0] = JNULL;
     jsv_JcGenericProfileActionScriptInputData[1] = JNULL;

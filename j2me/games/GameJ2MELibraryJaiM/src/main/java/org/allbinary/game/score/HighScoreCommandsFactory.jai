@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcHighScoreCommandsFactory_0
 jsv_JcHighScoreCommandsFactory: [1] JV;
 X_JcHighScoreCommandsFactory_f_instance :: 0;
+jck_X_JcHighScoreCommandsFactory_f_instance :: false;
 jsd_JcHighScoreCommandsFactory :: () {
     jsv_JcHighScoreCommandsFactory[0] = JNULL;
 }

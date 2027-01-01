@@ -10,6 +10,7 @@
 //@fld Q_f__angleFactory
 jsv_JcVectorRotationGenerator: [1] JV;
 X_JcVectorRotationGenerator_f_instance :: 0;
+jck_X_JcVectorRotationGenerator_f_instance :: false;
 jsd_JcVectorRotationGenerator :: () {
     jsv_JcVectorRotationGenerator[0] = JNULL;
 }

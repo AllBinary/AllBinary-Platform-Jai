@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullOpenGLProcessorFactory_0
 jsv_JcNullOpenGLProcessorFactory: [1] JV;
 X_JcNullOpenGLProcessorFactory_f_instance :: 0;
+jck_X_JcNullOpenGLProcessorFactory_f_instance :: false;
 jsd_JcNullOpenGLProcessorFactory :: () {
     jsv_JcNullOpenGLProcessorFactory[0] = JNULL;
 }

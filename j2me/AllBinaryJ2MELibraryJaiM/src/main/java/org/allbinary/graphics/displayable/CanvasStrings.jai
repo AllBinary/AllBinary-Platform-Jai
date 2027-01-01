@@ -22,6 +22,7 @@
 //@fld Q_f____PNG
 jsv_JcCanvasStrings: [1] JV;
 X_JcCanvasStrings_f_instance :: 0;
+jck_X_JcCanvasStrings_f_instance :: false;
 jsd_JcCanvasStrings :: () {
     jsv_JcCanvasStrings[0] = JNULL;
 }

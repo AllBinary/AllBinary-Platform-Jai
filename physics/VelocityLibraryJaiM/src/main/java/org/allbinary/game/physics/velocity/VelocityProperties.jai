@@ -27,6 +27,7 @@
 //@fld Q_f__maxReverseVelocity
 jsv_JcVelocityProperties: [1] JV;
 X_JcVelocityProperties_f_NULL__VELOCITY__PROPERTIES :: 0;
+jck_X_JcVelocityProperties_f_NULL__VELOCITY__PROPERTIES :: false;
 jsd_JcVelocityProperties :: () {
     jsv_JcVelocityProperties[0] = JNULL;
 }

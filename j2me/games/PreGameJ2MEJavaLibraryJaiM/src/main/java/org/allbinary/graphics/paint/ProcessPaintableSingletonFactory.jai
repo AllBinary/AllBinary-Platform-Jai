@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcProcessPaintableSingletonFactory_0
 jsv_JcProcessPaintableSingletonFactory: [1] JV;
 X_JcProcessPaintableSingletonFactory_f_SINGLETON :: 0;
+jck_X_JcProcessPaintableSingletonFactory_f_SINGLETON :: false;
 jsd_JcProcessPaintableSingletonFactory :: () {
     jsv_JcProcessPaintableSingletonFactory[0] = JNULL;
 }

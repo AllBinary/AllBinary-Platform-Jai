@@ -10,6 +10,7 @@
 //@fld Q_f__point
 jsv_JcHudGraphicsPosition: [1] JV;
 X_JcHudGraphicsPosition_f_NULL__HUD__GRAPHICS__POSITION :: 0;
+jck_X_JcHudGraphicsPosition_f_NULL__HUD__GRAPHICS__POSITION :: false;
 jsd_JcHudGraphicsPosition :: () {
     jsv_JcHudGraphicsPosition[0] = JNULL;
 }

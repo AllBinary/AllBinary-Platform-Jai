@@ -98,11 +98,15 @@ i_JcInputPersistance_m_jm__loadAll_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = s_JcRecordStore_m_jm__openRecordStore_2(jt1, jB(true));
     if jxp return JNULL;
     v_l__recordStore = jt2;
-    jss_JcNullRecordFilter();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordFilter_f_NULL__RECORD__FILTER {
+        jss_JcNullRecordFilter();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRecordFilter[X_JcNullRecordFilter_f_NULL__RECORD__FILTER];
-    jss_JcNullRecordComparator();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR {
+        jss_JcNullRecordComparator();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcNullRecordComparator[X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR];
     jt3 = jr_send(v_l__recordStore, Z_jm__enumerateRecords_3, JV.[jt1, jt2, jB(true)]);
     if jxp return JNULL;

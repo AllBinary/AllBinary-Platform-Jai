@@ -46,6 +46,7 @@
 //@fld Q_f__STATICPAGESPORT
 jsv_JcInitializerData: [1] JV;
 X_JcInitializerData_f_instance :: 0;
+jck_X_JcInitializerData_f_instance :: false;
 jsd_JcInitializerData :: () {
     jsv_JcInitializerData[0] = JNULL;
 }

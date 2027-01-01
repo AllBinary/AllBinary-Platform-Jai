@@ -165,8 +165,10 @@ i_JcNoTemplateTransformInfoObjectConfig_m_jm__generate_1 :: (jthis: JV, a1: JV) 
     jt1 = s_JcXmlDocumentHelper_m_jm__toString_1(v_l__objectConfigDocument);
     if jxp return JNULL;
     v_l__docString = jt1;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -263,8 +265,10 @@ i_JcNoTemplateTransformInfoObjectConfig_m_jm__generate_1 :: (jthis: JV, a1: JV) 
     jt2 = s_JcDomDocumentHelper_m_jm__create_1(jt1);
     if jxp return JNULL;
     v_l__newObjectConfigDocument = jt2;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

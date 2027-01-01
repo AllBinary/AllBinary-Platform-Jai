@@ -15,7 +15,9 @@
 //@fld Q_f__ASCENDING
 jsv_JcRemoteHighScores: [2] JV;
 X_JcRemoteHighScores_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcRemoteHighScores_f_CLASS__LOCK__OBJECT :: false;
 X_JcRemoteHighScores_f_hashTable :: 1;
+jck_X_JcRemoteHighScores_f_hashTable :: false;
 jsd_JcRemoteHighScores :: () {
     jsv_JcRemoteHighScores[0] = JNULL;
     jsv_JcRemoteHighScores[1] = JNULL;

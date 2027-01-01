@@ -110,13 +110,17 @@ i_JcUserDomNode_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt2, v_l__EMPTY__STRING]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PASSWORD {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_PASSWORD];
     jt2 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, v_l__EMPTY__STRING]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_NAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_NAME];
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, v_l__hashMap);
     if jxp return JNULL;

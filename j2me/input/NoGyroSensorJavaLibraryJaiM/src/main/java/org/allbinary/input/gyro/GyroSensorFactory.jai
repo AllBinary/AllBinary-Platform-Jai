@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGyroSensorFactory_0
 jsv_JcGyroSensorFactory: [1] JV;
 X_JcGyroSensorFactory_f_allBinaryGyroSensor :: 0;
+jck_X_JcGyroSensorFactory_f_allBinaryGyroSensor :: false;
 jsd_JcGyroSensorFactory :: () {
     jsv_JcGyroSensorFactory[0] = JNULL;
 }
@@ -38,8 +39,10 @@ jdisp_JcGyroSensorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcGyroSensorFactory :: () -> JV {
     jt1: JV;
-    jss_JcAllBinaryOrientationSensor();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR {
+        jss_JcAllBinaryOrientationSensor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryOrientationSensor[X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR];
     jsv_JcGyroSensorFactory[X_JcGyroSensorFactory_f_allBinaryGyroSensor] = jt1;
     return JNULL;

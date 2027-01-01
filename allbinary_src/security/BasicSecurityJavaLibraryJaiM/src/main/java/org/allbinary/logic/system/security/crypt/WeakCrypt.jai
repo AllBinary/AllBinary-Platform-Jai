@@ -8,7 +8,9 @@
 //@fld Q_f__abCrypt
 jsv_JcWeakCrypt: [2] JV;
 X_JcWeakCrypt_f_keys :: 0;
+jck_X_JcWeakCrypt_f_keys :: false;
 X_JcWeakCrypt_f_KEYMAX :: 1;
+jck_X_JcWeakCrypt_f_KEYMAX :: false;
 jsd_JcWeakCrypt :: () {
     jsv_JcWeakCrypt[0] = JNULL;
     jsv_JcWeakCrypt[1] = jI(0);

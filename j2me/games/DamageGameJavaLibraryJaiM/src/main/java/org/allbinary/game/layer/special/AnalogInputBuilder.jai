@@ -6,6 +6,7 @@
 //@sel Z_jm__enable_2
 jsv_JcAnalogInputBuilder: [1] JV;
 X_JcAnalogInputBuilder_f_instance :: 0;
+jck_X_JcAnalogInputBuilder_f_instance :: false;
 jsd_JcAnalogInputBuilder :: () {
     jsv_JcAnalogInputBuilder[0] = JNULL;
 }
@@ -93,43 +94,55 @@ i_JcAnalogInputBuilder_m_jm__disable_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__inputProcessorArray: JV = a1;
     v_l__collidableDestroyableDamageableLayer: JV = a2;
     jt1, jt2: JV;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
     jt2 = s_JcSpecialUpGameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
     jr_aset(v_l__inputProcessorArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
     jt2 = s_JcSpecialDownGameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
     jr_aset(v_l__inputProcessorArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     jt2 = s_JcSpecialRightGameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
     jr_aset(v_l__inputProcessorArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     jt2 = s_JcSpecialLeftGameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
     jr_aset(v_l__inputProcessorArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM0 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM0];
     jt2 = s_JcSpecial1GameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
     jr_aset(v_l__inputProcessorArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM5 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM5];
     jt2 = s_JcSpecial3GameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
@@ -141,43 +154,55 @@ i_JcAnalogInputBuilder_m_jm__enable_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__inputProcessorArray: JV = a1;
     v_l__collidableDestroyableDamageableLayer: JV = a2;
     jt1, jt2: JV;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
     jt2 = s_JcSpecialAnalogUpGameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
     jr_aset(v_l__inputProcessorArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
     jt2 = s_JcSpecialAnalogDownGameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
     jr_aset(v_l__inputProcessorArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     jt2 = s_JcSpecialAnalogRightGameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
     jr_aset(v_l__inputProcessorArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     jt2 = s_JcSpecialAnalogLeftGameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
     jr_aset(v_l__inputProcessorArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM0 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM0];
     jt2 = s_JcSpecialAnalogLeftTriggerGameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;
     jr_aset(v_l__inputProcessorArray, jt1, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM5 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM5];
     jt2 = s_JcSpecialAnalogRightTriggerGameInputProcessor_m_jnew_1(v_l__collidableDestroyableDamageableLayer);
     if jxp return JNULL;

@@ -10,6 +10,7 @@
 //@fld Q_f__ZERO
 jsv_JcPrimitiveLongSingleton: [1] JV;
 X_JcPrimitiveLongSingleton_f_instance :: 0;
+jck_X_JcPrimitiveLongSingleton_f_instance :: false;
 jsd_JcPrimitiveLongSingleton :: () {
     jsv_JcPrimitiveLongSingleton[0] = JNULL;
 }

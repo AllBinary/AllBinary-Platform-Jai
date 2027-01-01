@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNormalRaceTrackGeographicMapCellTypeFactory_0
 jsv_JcNormalRaceTrackGeographicMapCellTypeFactory: [1] JV;
 X_JcNormalRaceTrackGeographicMapCellTypeFactory_f_instanceC :: 0;
+jck_X_JcNormalRaceTrackGeographicMapCellTypeFactory_f_instanceC :: false;
 jsd_JcNormalRaceTrackGeographicMapCellTypeFactory :: () {
     jsv_JcNormalRaceTrackGeographicMapCellTypeFactory[0] = JNULL;
 }

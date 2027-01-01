@@ -6,6 +6,7 @@
 //@sel Z_jm__end_1
 jsv_JcWaypointRunnableLogHelper: [1] JV;
 X_JcWaypointRunnableLogHelper_f_instance :: 0;
+jck_X_JcWaypointRunnableLogHelper_f_instance :: false;
 jsd_JcWaypointRunnableLogHelper :: () {
     jsv_JcWaypointRunnableLogHelper[0] = JNULL;
 }

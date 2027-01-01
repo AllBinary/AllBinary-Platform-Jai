@@ -7,6 +7,7 @@
 //@fld Q_f__point
 jsv_JcGameGlobalsFactory: [1] JV;
 X_JcGameGlobalsFactory_f_instance :: 0;
+jck_X_JcGameGlobalsFactory_f_instance :: false;
 jsd_JcGameGlobalsFactory :: () {
     jsv_JcGameGlobalsFactory[0] = JNULL;
 }
@@ -82,8 +83,10 @@ i_JcGameGlobalsFactory_m_jinit__JcGameGlobalsFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__newCanvas, jB(true));
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MIN__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
     jt2 = jr_conv(jt1, #char "l");
     if jxp return JNULL;

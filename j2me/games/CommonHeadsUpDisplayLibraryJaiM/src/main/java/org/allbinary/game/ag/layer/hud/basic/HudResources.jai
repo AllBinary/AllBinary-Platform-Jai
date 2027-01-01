@@ -6,6 +6,7 @@
 //@fld Q_f__RESOURCE__HEALTH
 jsv_JcHudResources: [1] JV;
 X_JcHudResources_f_instance :: 0;
+jck_X_JcHudResources_f_instance :: false;
 jsd_JcHudResources :: () {
     jsv_JcHudResources[0] = JNULL;
 }

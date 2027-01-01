@@ -8,6 +8,7 @@
 //@fld Q_f__NO__HIGH__SCORES
 jsv_JcNoHighScoresFactory: [1] JV;
 X_JcNoHighScoresFactory_f_instance :: 0;
+jck_X_JcNoHighScoresFactory_f_instance :: false;
 jsd_JcNoHighScoresFactory :: () {
     jsv_JcNoHighScoresFactory[0] = JNULL;
 }

@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstanceXYZ_4
 jsv_JcPickupLayerCircularStaticPool: [1] JV;
 X_JcPickupLayerCircularStaticPool_f_SINGLETON :: 0;
+jck_X_JcPickupLayerCircularStaticPool_f_SINGLETON :: false;
 jsd_JcPickupLayerCircularStaticPool :: () {
     jsv_JcPickupLayerCircularStaticPool[0] = JNULL;
 }

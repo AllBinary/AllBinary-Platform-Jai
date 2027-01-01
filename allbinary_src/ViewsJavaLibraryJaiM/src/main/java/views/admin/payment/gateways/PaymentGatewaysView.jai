@@ -113,8 +113,10 @@ i_JcPaymentGatewaysView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__getStoreName_0, JV.[]);
         if jxp break jty1;
         v_l__storeName = jt2;
-        jss_JcPaymentGatewaysData();
-        if jxp break jty1;
+        #if !jck_X_JcPaymentGatewaysData_f_NAME {
+            jss_JcPaymentGatewaysData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcPaymentGatewaysData[X_JcPaymentGatewaysData_f_NAME];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -152,8 +154,10 @@ i_JcPaymentGatewaysView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp break jty1;
             jt7 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt2, jt6]);
             if jxp break jty1;
-            jss_JcPaymentGatewayData();
-            if jxp break jty1;
+            #if !jck_X_JcPaymentGatewayData_f_NAME {
+                jss_JcPaymentGatewayData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_NAME];
             jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
             if jxp break jty1;
@@ -174,8 +178,10 @@ i_JcPaymentGatewaysView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -226,8 +232,10 @@ i_JcPaymentGatewaysView_m_jm__view_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to view payment gateways");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

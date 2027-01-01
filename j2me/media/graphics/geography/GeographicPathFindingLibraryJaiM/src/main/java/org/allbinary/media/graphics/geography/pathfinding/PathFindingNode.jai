@@ -88,8 +88,10 @@ i_JcPathFindingNode_m_jinit__JcPathFindingNode_2 :: (jthis: JV, a1: JV, a2: JV) 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__parent, jt2);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__geographicMapCellPosition, jt1);
     if jxp return JNULL;
@@ -99,8 +101,10 @@ i_JcPathFindingNode_m_jinit__JcPathFindingNode_2 :: (jthis: JV, a1: JV, a2: JV) 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__geographicMapCellPosition);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     if jr_jeq(jt1, jt2) {
         jt1 = s_JcException_m_jnew_1(jr_s("No GeographicMapCellPosition"));

@@ -14,6 +14,7 @@
 //@fld Q_f__tsUtil
 jsv_JcStringValidationUtil: [1] JV;
 X_JcStringValidationUtil_f_instance :: 0;
+jck_X_JcStringValidationUtil_f_instance :: false;
 jsd_JcStringValidationUtil :: () {
     jsv_JcStringValidationUtil[0] = JNULL;
 }

@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcInputMappingEventHandler: [1] JV;
 X_JcInputMappingEventHandler_f_gameKeyEventHandler :: 0;
+jck_X_JcInputMappingEventHandler_f_gameKeyEventHandler :: false;
 jsd_JcInputMappingEventHandler :: () {
     jsv_JcInputMappingEventHandler[0] = JNULL;
 }

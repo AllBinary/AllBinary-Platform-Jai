@@ -14,6 +14,7 @@
 //@fld Q_f____ROW
 jsv_JcSpriteSplitterUtil: [1] JV;
 X_JcSpriteSplitterUtil_f_instance :: 0;
+jck_X_JcSpriteSplitterUtil_f_instance :: false;
 jsd_JcSpriteSplitterUtil :: () {
     jsv_JcSpriteSplitterUtil[0] = JNULL;
 }

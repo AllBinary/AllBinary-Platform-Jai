@@ -8,6 +8,7 @@
 //@fld Q_f__IMAGE
 jsv_JcLogoData: [1] JV;
 X_JcLogoData_f_instance :: 0;
+jck_X_JcLogoData_f_instance :: false;
 jsd_JcLogoData :: () {
     jsv_JcLogoData[0] = JNULL;
 }

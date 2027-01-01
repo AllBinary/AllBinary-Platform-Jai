@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullWaitGameRunnable_0
 jsv_JcNullWaitGameRunnable: [1] JV;
 X_JcNullWaitGameRunnable_f_instance :: 0;
+jck_X_JcNullWaitGameRunnable_f_instance :: false;
 jsd_JcNullWaitGameRunnable :: () {
     jsv_JcNullWaitGameRunnable[0] = JNULL;
 }

@@ -5,6 +5,7 @@
 //@fld Q_f__updating
 jsv_JcOpenGLImageSpecificFactory: [1] JV;
 X_JcOpenGLImageSpecificFactory_f_instance :: 0;
+jck_X_JcOpenGLImageSpecificFactory_f_instance :: false;
 jsd_JcOpenGLImageSpecificFactory :: () {
     jsv_JcOpenGLImageSpecificFactory[0] = JNULL;
 }

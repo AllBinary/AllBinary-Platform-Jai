@@ -396,8 +396,10 @@ i_JcMusicManager_m_jm__process_0 :: (jthis: JV) -> JV {
                     if jxp break jty1;
                     jt2 = jr_send(jt1, Z_jm__getState_0, JV.[]);
                     if jxp break jty1;
-                    jss_JcPlayer();
-                    if jxp break jty1;
+                    #if !jck_X_JcPlayer_f_STARTED {
+                        jss_JcPlayer();
+                        if jxp break jty1;
+                    }
                     jt3 = jsv_JcPlayer[X_JcPlayer_f_STARTED];
                     jb1 = jr_jeq(jt2, jt3);
                 }
@@ -455,8 +457,10 @@ i_JcMusicManager_m_jm__process_0 :: (jthis: JV) -> JV {
                     if jxp break jty1;
                     jt2 = jr_send(jt1, Z_jm__getState_0, JV.[]);
                     if jxp break jty1;
-                    jss_JcPlayer();
-                    if jxp break jty1;
+                    #if !jck_X_JcPlayer_f_STARTED {
+                        jss_JcPlayer();
+                        if jxp break jty1;
+                    }
                     jt3 = jsv_JcPlayer[X_JcPlayer_f_STARTED];
                     if jr_jeq(jt2, jt3) {
                         jt1 = s_JcStringMaker_m_jnew_0();
@@ -620,8 +624,10 @@ i_JcMusicManager_m_jm__waitForStateChange_2 :: (jthis: JV, a1: JV, a2: JV) -> JV
         if jxp return JNULL;
         jt2 = jr_send(jt1, Z_jm__getState_0, JV.[]);
         if jxp return JNULL;
-        jss_JcPlayer();
-        if jxp return JNULL;
+        #if !jck_X_JcPlayer_f_STARTED {
+            jss_JcPlayer();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcPlayer[X_JcPlayer_f_STARTED];
         if !(jr_jeq(jt2, jt3)) break jl1;
         jt1 = jr_getf(jthis, Q_f__WAITING__FOR__MEDIA__TO__END);
@@ -876,20 +882,26 @@ i_JcMusicManager__MusicManagerPlayerListener_m_jm__playerUpdate_3 :: (jthis: JV,
     if jxp return JNULL;
     jt4 = s_JcPreLogUtil_m_jm__put_3(v_l__event, jthis, jt3);
     if jxp return JNULL;
-    jss_JcPlayerListener();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayerListener_f_END__OF__MEDIA {
+        jss_JcPlayerListener();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPlayerListener[X_JcPlayerListener_f_END__OF__MEDIA];
     jb1 = jr_jeq(v_l__event, jt1);
     if !jb1 {
-        jss_JcPlayerListener();
-        if jxp return JNULL;
+        #if !jck_X_JcPlayerListener_f_STOPPED {
+            jss_JcPlayerListener();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcPlayerListener[X_JcPlayerListener_f_STOPPED];
         jb1 = jr_jeq(v_l__event, jt2);
     }
     jb2 = jb1;
     if !jb2 {
-        jss_JcPlayerListener();
-        if jxp return JNULL;
+        #if !jck_X_JcPlayerListener_f_CLOSED {
+            jss_JcPlayerListener();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcPlayerListener[X_JcPlayerListener_f_CLOSED];
         jb2 = jr_jeq(v_l__event, jt3);
     }

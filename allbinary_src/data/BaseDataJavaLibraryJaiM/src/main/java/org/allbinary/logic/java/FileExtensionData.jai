@@ -6,6 +6,7 @@
 //@fld Q_f__JAVA__SOURCE
 jsv_JcFileExtensionData: [1] JV;
 X_JcFileExtensionData_f_instance :: 0;
+jck_X_JcFileExtensionData_f_instance :: false;
 jsd_JcFileExtensionData :: () {
     jsv_JcFileExtensionData[0] = JNULL;
 }

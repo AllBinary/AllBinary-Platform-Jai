@@ -4,14 +4,23 @@
 //@sel Z_jinit__JcColorAtActionScriptConditionData_0
 jsv_JcColorAtActionScriptConditionData: [9] JV;
 X_JcColorAtActionScriptConditionData_f_NAME :: 0;
+jck_X_JcColorAtActionScriptConditionData_f_NAME :: false;
 X_JcColorAtActionScriptConditionData_f_LOCATION__X :: 1;
+jck_X_JcColorAtActionScriptConditionData_f_LOCATION__X :: false;
 X_JcColorAtActionScriptConditionData_f_LOCATION__Y :: 2;
+jck_X_JcColorAtActionScriptConditionData_f_LOCATION__Y :: false;
 X_JcColorAtActionScriptConditionData_f_MIN__RED :: 3;
+jck_X_JcColorAtActionScriptConditionData_f_MIN__RED :: false;
 X_JcColorAtActionScriptConditionData_f_MAX__RED :: 4;
+jck_X_JcColorAtActionScriptConditionData_f_MAX__RED :: false;
 X_JcColorAtActionScriptConditionData_f_MIN__GREEN :: 5;
+jck_X_JcColorAtActionScriptConditionData_f_MIN__GREEN :: false;
 X_JcColorAtActionScriptConditionData_f_MAX__GREEN :: 6;
+jck_X_JcColorAtActionScriptConditionData_f_MAX__GREEN :: false;
 X_JcColorAtActionScriptConditionData_f_MIN__BLUE :: 7;
+jck_X_JcColorAtActionScriptConditionData_f_MIN__BLUE :: false;
 X_JcColorAtActionScriptConditionData_f_MAX__BLUE :: 8;
+jck_X_JcColorAtActionScriptConditionData_f_MAX__BLUE :: false;
 jsd_JcColorAtActionScriptConditionData :: () {
     jsv_JcColorAtActionScriptConditionData[0] = JNULL;
     jsv_JcColorAtActionScriptConditionData[1] = JNULL;

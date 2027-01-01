@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcShippingAddressHelperFactory: [2] JV;
 X_JcShippingAddressHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcShippingAddressHelperFactory_f_CLASSNAME :: true;
 X_JcShippingAddressHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcShippingAddressHelperFactory_f_FACTORYNAME :: true;
 jsd_JcShippingAddressHelperFactory :: () {
     jsv_JcShippingAddressHelperFactory[0] = JNULL;
     jsv_JcShippingAddressHelperFactory[1] = JNULL;
+    s_JcShippingAddressHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcShippingAddressHelperFactory: bool;
 jcf_JcShippingAddressHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcShippingAddressHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: 
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcShippingAddressHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcShippingAddressHelperFactory[X_JcShippingAddressHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.ShippingAddressHelper");
+    jsv_JcShippingAddressHelperFactory[X_JcShippingAddressHelperFactory_f_FACTORYNAME] = jr_s("ShippingAddressHelperFactory");
+    return JNULL;
 }
 

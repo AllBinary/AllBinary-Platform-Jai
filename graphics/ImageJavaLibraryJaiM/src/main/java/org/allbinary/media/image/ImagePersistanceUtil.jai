@@ -10,6 +10,7 @@
 //@fld Q_f__commonStrings
 jsv_JcImagePersistanceUtil: [1] JV;
 X_JcImagePersistanceUtil_f_instance :: 0;
+jck_X_JcImagePersistanceUtil_f_instance :: false;
 jsd_JcImagePersistanceUtil :: () {
     jsv_JcImagePersistanceUtil[0] = JNULL;
 }
@@ -230,8 +231,10 @@ i_JcImagePersistanceUtil_m_jm__saveWithImageIO____2_2 :: (jthis: JV, a1: JV, a2:
             jt1 = jr_send(v_l__writer, Z_jm__getDefaultWriteParam_0, JV.[]);
             if jxp break jty2;
             v_l__iwp = jt1;
-            jss_JcImageWriteParam();
-            if jxp break jty2;
+            #if !jck_X_JcImageWriteParam_f_MODE__EXPLICIT {
+                jss_JcImageWriteParam();
+                if jxp break jty2;
+            }
             jt1 = jsv_JcImageWriteParam[X_JcImageWriteParam_f_MODE__EXPLICIT];
             jt2 = jr_send(v_l__iwp, Z_jm__setCompressionMode_1, JV.[jt1]);
             if jxp break jty2;

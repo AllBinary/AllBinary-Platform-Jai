@@ -14,6 +14,7 @@
 //@fld Q_f__GLOBALS__UPDATE
 jsv_JcTransformTemplateCustomizerUtil: [1] JV;
 X_JcTransformTemplateCustomizerUtil_f_instance :: 0;
+jck_X_JcTransformTemplateCustomizerUtil_f_instance :: false;
 jsd_JcTransformTemplateCustomizerUtil :: () {
     jsv_JcTransformTemplateCustomizerUtil[0] = JNULL;
 }
@@ -118,8 +119,10 @@ i_JcTransformTemplateCustomizerUtil_m_jinit__JcTransformTemplateCustomizerUtil_0
     v_l__SPACE = jt2;
     jt1 = jr_str(v_l__SPACE);
     if jxp return JNULL;
-    jss_JcCustomizerTransformInfoData();
-    if jxp return JNULL;
+    #if !jck_X_JcCustomizerTransformInfoData_f_NAME {
+        jss_JcCustomizerTransformInfoData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCustomizerTransformInfoData[X_JcCustomizerTransformInfoData_f_NAME];
     jt3 = jr_str(jt2);
     if jxp return JNULL;
@@ -151,8 +154,10 @@ i_JcTransformTemplateCustomizerUtil_m_jinit__JcTransformTemplateCustomizerUtil_0
     if jxp return JNULL;
     jr_setf(jthis, Q_f__TITLE__VIEWNAMEKEY, jt5);
     if jxp return JNULL;
-    jss_JcGLOBALS2();
-    if jxp return JNULL;
+    #if !jck_X_JcGLOBALS2_f_NEW {
+        jss_JcGLOBALS2();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_NEW];
     jt2 = jr_str(jt1);
     if jxp return JNULL;
@@ -182,8 +187,10 @@ i_JcTransformTemplateCustomizerUtil_m_jinit__JcTransformTemplateCustomizerUtil_0
     if jxp return JNULL;
     jr_setf(jthis, Q_f__GLOBALS__DELETE, jt4);
     if jxp return JNULL;
-    jss_JcGLOBALS2();
-    if jxp return JNULL;
+    #if !jck_X_JcGLOBALS2_f_EDIT {
+        jss_JcGLOBALS2();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_EDIT];
     jt2 = jr_str(jt1);
     if jxp return JNULL;
@@ -291,8 +298,10 @@ i_JcTransformTemplateCustomizerUtil_m_jm__getPageNameHack_2 :: (jthis: JV, a1: J
     jt1 = jr_send(v_l__replace, Z_jm__all_1, JV.[v_l__viewName]);
     if jxp return JNULL;
     v_l__rootViewName = jt1;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

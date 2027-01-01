@@ -18,6 +18,7 @@
 //@fld Q_f__stringUtil
 jsv_JcWaypointSelectedLogHelper: [1] JV;
 X_JcWaypointSelectedLogHelper_f_instanceC :: 0;
+jck_X_JcWaypointSelectedLogHelper_f_instanceC :: false;
 jsd_JcWaypointSelectedLogHelper :: () {
     jsv_JcWaypointSelectedLogHelper[0] = JNULL;
 }

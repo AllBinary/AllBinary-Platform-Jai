@@ -8,6 +8,7 @@
 //@fld Q_f__commonStrings
 jsv_JcTrackballGameInputMotionEventProcessor: [1] JV;
 X_JcTrackballGameInputMotionEventProcessor_f_PROCESSOR :: 0;
+jck_X_JcTrackballGameInputMotionEventProcessor_f_PROCESSOR :: false;
 jsd_JcTrackballGameInputMotionEventProcessor :: () {
     jsv_JcTrackballGameInputMotionEventProcessor[0] = JNULL;
 }

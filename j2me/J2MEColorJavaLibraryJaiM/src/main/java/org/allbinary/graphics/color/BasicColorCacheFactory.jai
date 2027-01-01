@@ -8,6 +8,7 @@
 //@fld Q_f__hashtable
 jsv_JcBasicColorCacheFactory: [1] JV;
 X_JcBasicColorCacheFactory_f_instance :: 0;
+jck_X_JcBasicColorCacheFactory_f_instance :: false;
 jsd_JcBasicColorCacheFactory :: () {
     jsv_JcBasicColorCacheFactory[0] = JNULL;
 }

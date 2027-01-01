@@ -6,6 +6,8 @@
 //@sel Z_jm__setLabel_1
 //@sel Z_jm__getString_0
 //@sel Z_jm__setString_1
+//@sel Z_jm__getCaretPosition_0
+//@sel Z_jm__setCaretPosition_1
 //@sel Z_jm__setFocus_1
 //@sel Z_jm__getFontHeight_0
 //@sel Z_jm__setBackgroundBasicColorP_1
@@ -36,6 +38,8 @@ jhas_JcABTextFieldItem :: (s: s32) -> bool {
         case Z_jm__setLabel_1; return true;
         case Z_jm__getString_0; return true;
         case Z_jm__setString_1; return true;
+        case Z_jm__getCaretPosition_0; return true;
+        case Z_jm__setCaretPosition_1; return true;
         case Z_jm__setFocus_1; return true;
         case Z_jm__getFontHeight_0; return true;
         case Z_jm__setBackgroundBasicColorP_1; return true;
@@ -50,6 +54,8 @@ jdisp_JcABTextFieldItem :: (s: s32, jthis: JV, a: [] JV) -> JV {
         case Z_jm__setLabel_1; return i_JcABTextFieldItem_m_jm__setLabel_1(jthis, a[0]);
         case Z_jm__getString_0; return i_JcABTextFieldItem_m_jm__getString_0(jthis);
         case Z_jm__setString_1; return i_JcABTextFieldItem_m_jm__setString_1(jthis, a[0]);
+        case Z_jm__getCaretPosition_0; return i_JcABTextFieldItem_m_jm__getCaretPosition_0(jthis);
+        case Z_jm__setCaretPosition_1; return i_JcABTextFieldItem_m_jm__setCaretPosition_1(jthis, a[0]);
         case Z_jm__setFocus_1; return i_JcABTextFieldItem_m_jm__setFocus_1(jthis, a[0]);
         case Z_jm__getFontHeight_0; return i_JcABTextFieldItem_m_jm__getFontHeight_0(jthis);
         case Z_jm__setBackgroundBasicColorP_1; return i_JcABTextFieldItem_m_jm__setBackgroundBasicColorP_1(jthis, a[0]);
@@ -140,6 +146,13 @@ i_JcABTextFieldItem_m_jm__getString_0 :: (jthis: JV) -> JV {
 }
 i_JcABTextFieldItem_m_jm__setString_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__string: JV = a1;
+    return JNULL;
+}
+i_JcABTextFieldItem_m_jm__getCaretPosition_0 :: (jthis: JV) -> JV {
+    return jI(0);
+}
+i_JcABTextFieldItem_m_jm__setCaretPosition_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__position: JV = a1;
     return JNULL;
 }
 i_JcABTextFieldItem_m_jm__setFocus_1 :: (jthis: JV, a1: JV) -> JV {

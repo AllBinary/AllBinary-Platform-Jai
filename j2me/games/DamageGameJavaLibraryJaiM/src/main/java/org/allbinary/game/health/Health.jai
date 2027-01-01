@@ -18,14 +18,19 @@
 //@fld Q_f__healthListenerInterface
 jsv_JcHealth: [4] JV;
 X_JcHealth_f_NULL__HEALTH :: 0;
+jck_X_JcHealth_f_NULL__HEALTH :: false;
 X_JcHealth_f_NAME :: 1;
+jck_X_JcHealth_f_NAME :: true;
 X_JcHealth_f_HEALTH__LABEL :: 2;
+jck_X_JcHealth_f_HEALTH__LABEL :: true;
 X_JcHealth_f_MAX__HEALTH__LABEL :: 3;
+jck_X_JcHealth_f_MAX__HEALTH__LABEL :: true;
 jsd_JcHealth :: () {
     jsv_JcHealth[0] = JNULL;
     jsv_JcHealth[1] = JNULL;
     jsv_JcHealth[2] = JNULL;
     jsv_JcHealth[3] = JNULL;
+    s_JcHealth_m_jclinitBlockConst_0();
 }
 jci_JcHealth: bool;
 jcf_JcHealth: bool;
@@ -122,8 +127,10 @@ i_JcHealth_m_jinit__JcHealth_1 :: (jthis: JV, a1: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcNullHealthListener();
-    if jxp return JNULL;
+    #if !jck_X_JcNullHealthListener_f_NULL__HEALTH__LISTENER {
+        jss_JcNullHealthListener();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullHealthListener[X_JcNullHealthListener_f_NULL__HEALTH__LISTENER];
     jr_setf(jthis, Q_f__healthListenerInterface, jt1);
     if jxp return JNULL;
@@ -315,5 +322,11 @@ i_JcHealth_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcHealth_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcHealth[X_JcHealth_f_NAME] = jr_s("Health Resource");
+    jsv_JcHealth[X_JcHealth_f_HEALTH__LABEL] = jr_s("Health: ");
+    jsv_JcHealth[X_JcHealth_f_MAX__HEALTH__LABEL] = jr_s(" Max: ");
+    return JNULL;
 }
 

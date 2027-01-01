@@ -187,8 +187,10 @@ i_JcSimpleStateTaxModule_m_jm__getTaxRate_2 :: (jthis: JV, a1: JV, a2: JV) -> JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__document, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -227,8 +229,10 @@ i_JcSimpleStateTaxModule_m_jm__getTaxRate_2 :: (jthis: JV, a1: JV, a2: JV) -> JV
     v_l__state = jt1;
     jt1 = jr_getf(jthis, Q_f__document);
     if jxp return JNULL;
-    jss_JcTaxData();
-    if jxp return JNULL;
+    #if !jck_X_JcTaxData_f_NAME {
+        jss_JcTaxData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcTaxData[X_JcTaxData_f_NAME];
     jt3 = jr_send(jt1, Z_jm__getElementsByTagName_1, JV.[jt2]);
     if jxp return JNULL;
@@ -247,8 +251,10 @@ i_JcSimpleStateTaxModule_m_jm__getTaxRate_2 :: (jthis: JV, a1: JV, a2: JV) -> JV
         jt1 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
         if jxp return JNULL;
         v_l__taxNodeChildren = jt1;
-        jss_JcStreetAddressData();
-        if jxp return JNULL;
+        #if !jck_X_JcStreetAddressData_f_NAME {
+            jss_JcStreetAddressData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_NAME];
         jt2 = s_JcDomSearchHelper_m_jm__getNode_2(jt1, v_l__taxNodeChildren);
         if jxp return JNULL;
@@ -293,8 +299,10 @@ i_JcSimpleStateTaxModule_m_jm__getTaxRate_2 :: (jthis: JV, a1: JV, a2: JV) -> JV
                 jb2 = jr_jeq(jt3, jI(0));
             }
             if jb2 {
-                jss_JcTaxData();
-                if jxp return JNULL;
+                #if !jck_X_JcTaxData_f_RATE {
+                    jss_JcTaxData();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcTaxData[X_JcTaxData_f_RATE];
                 jt2 = s_JcDomSearchHelper_m_jm__getNode_2(jt1, v_l__taxNodeChildren);
                 if jxp return JNULL;
@@ -395,8 +403,10 @@ i_JcSimpleStateTaxModule_m_jm__isValid_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         if jxp break jty1;
         jr_setf(jthis, Q_f__document, jt1);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -442,8 +452,10 @@ i_JcSimpleStateTaxModule_m_jm__isValid_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         v_l__rootNode = jt5;
         jt1 = jr_getf(jthis, Q_f__document);
         if jxp break jty1;
-        jss_JcTaxData();
-        if jxp break jty1;
+        #if !jck_X_JcTaxData_f_NAME {
+            jss_JcTaxData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcTaxData[X_JcTaxData_f_NAME];
         jt3 = jr_send(jt1, Z_jm__getElementsByTagName_1, JV.[jt2]);
         if jxp break jty1;
@@ -462,14 +474,18 @@ i_JcSimpleStateTaxModule_m_jm__isValid_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jt1 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
             if jxp break jty1;
             v_l__taxNodeChildren = jt1;
-            jss_JcStreetAddressData();
-            if jxp break jty1;
+            #if !jck_X_JcStreetAddressData_f_NAME {
+                jss_JcStreetAddressData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_NAME];
             jt2 = s_JcDomSearchHelper_m_jm__getNode_2(jt1, v_l__taxNodeChildren);
             if jxp break jty1;
             v_l__streetAddressNode = jt2;
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -583,8 +599,10 @@ i_JcSimpleStateTaxModule_m_jm__isValid_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

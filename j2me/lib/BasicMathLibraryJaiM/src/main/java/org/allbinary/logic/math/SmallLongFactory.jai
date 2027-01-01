@@ -15,6 +15,7 @@
 //@fld Q_f__lastNegativeMin
 jsv_JcSmallLongFactory: [1] JV;
 X_JcSmallLongFactory_f_instance :: 0;
+jck_X_JcSmallLongFactory_f_instance :: false;
 jsd_JcSmallLongFactory :: () {
     jsv_JcSmallLongFactory[0] = JNULL;
 }

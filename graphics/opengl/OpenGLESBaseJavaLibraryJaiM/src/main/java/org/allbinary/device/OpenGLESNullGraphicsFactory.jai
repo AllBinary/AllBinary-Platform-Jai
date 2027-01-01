@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcOpenGLESNullGraphicsFactory_0
 jsv_JcOpenGLESNullGraphicsFactory: [1] JV;
 X_JcOpenGLESNullGraphicsFactory_f_instance :: 0;
+jck_X_JcOpenGLESNullGraphicsFactory_f_instance :: false;
 jsd_JcOpenGLESNullGraphicsFactory :: () {
     jsv_JcOpenGLESNullGraphicsFactory[0] = JNULL;
 }

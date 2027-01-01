@@ -8,6 +8,7 @@
 //@fld Q_f__mathUtil
 jsv_JcLayerDistanceUtil: [1] JV;
 X_JcLayerDistanceUtil_f_instance :: 0;
+jck_X_JcLayerDistanceUtil_f_instance :: false;
 jsd_JcLayerDistanceUtil :: () {
     jsv_JcLayerDistanceUtil[0] = JNULL;
 }

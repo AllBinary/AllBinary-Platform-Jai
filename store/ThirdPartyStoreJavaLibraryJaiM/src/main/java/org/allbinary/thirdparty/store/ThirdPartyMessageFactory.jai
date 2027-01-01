@@ -7,6 +7,7 @@
 //@fld Q_f__LINKAGE__ERROR
 jsv_JcThirdPartyMessageFactory: [1] JV;
 X_JcThirdPartyMessageFactory_f_instance :: 0;
+jck_X_JcThirdPartyMessageFactory_f_instance :: false;
 jsd_JcThirdPartyMessageFactory :: () {
     jsv_JcThirdPartyMessageFactory[0] = JNULL;
 }

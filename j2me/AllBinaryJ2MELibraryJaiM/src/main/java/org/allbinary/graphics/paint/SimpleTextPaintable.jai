@@ -123,8 +123,10 @@ i_JcSimpleTextPaintable_m_jinit__JcSimpleTextPaintable_2 :: (jthis: JV, a1: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__fontHeight, jI(0));
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;

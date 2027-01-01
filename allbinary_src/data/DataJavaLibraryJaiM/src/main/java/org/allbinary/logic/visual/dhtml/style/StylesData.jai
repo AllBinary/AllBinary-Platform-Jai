@@ -5,6 +5,7 @@
 //@fld Q_f__NAME
 jsv_JcStylesData: [1] JV;
 X_JcStylesData_f_instance :: 0;
+jck_X_JcStylesData_f_instance :: false;
 jsd_JcStylesData :: () {
     jsv_JcStylesData[0] = JNULL;
 }

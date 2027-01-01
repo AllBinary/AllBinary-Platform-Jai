@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcSpriteFactory: [1] JV;
 X_JcSpriteFactory_f_instance :: 0;
+jck_X_JcSpriteFactory_f_instance :: false;
 jsd_JcSpriteFactory :: () {
     jsv_JcSpriteFactory[0] = JNULL;
 }

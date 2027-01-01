@@ -109,23 +109,31 @@ s_JcTimeTypeTest_m_jm__millisForHourLocal_1 :: (a1: JV) -> JV {
     jt1 = s_JcCalendar_m_jm__getInstance_0();
     if jxp return JNULL;
     v_l__cal = jt1;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_HOUR__OF__DAY {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_HOUR__OF__DAY];
     jt2 = jr_send(v_l__cal, Z_jm__set_2, JV.[jt1, v_l__hour]);
     if jxp return JNULL;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_MINUTE {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_MINUTE];
     jt2 = jr_send(v_l__cal, Z_jm__set_2, JV.[jt1, jI(0)]);
     if jxp return JNULL;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_SECOND {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_SECOND];
     jt2 = jr_send(v_l__cal, Z_jm__set_2, JV.[jt1, jI(0)]);
     if jxp return JNULL;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_MILLISECOND {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_MILLISECOND];
     jt2 = jr_send(v_l__cal, Z_jm__set_2, JV.[jt1, jI(0)]);
     if jxp return JNULL;

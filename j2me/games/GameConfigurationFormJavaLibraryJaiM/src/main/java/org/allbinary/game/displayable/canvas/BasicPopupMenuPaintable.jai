@@ -17,8 +17,10 @@
 //@fld Q_f__animationInterface
 jsv_JcBasicPopupMenuPaintable: [1] JV;
 X_JcBasicPopupMenuPaintable_f_NAME :: 0;
+jck_X_JcBasicPopupMenuPaintable_f_NAME :: true;
 jsd_JcBasicPopupMenuPaintable :: () {
     jsv_JcBasicPopupMenuPaintable[0] = JNULL;
+    s_JcBasicPopupMenuPaintable_m_jclinitBlockConst_0();
 }
 jci_JcBasicPopupMenuPaintable: bool;
 jcf_JcBasicPopupMenuPaintable: bool;
@@ -219,8 +221,10 @@ i_JcBasicPopupMenuPaintable_m_jm__updateMeasurement_1 :: (jthis: JV, a1: JV) -> 
         }
         jb2 = jb1;
         if !jb2 {
-            jss_JcSWTUtil();
-            if jxp return JNULL;
+            #if !jck_X_JcSWTUtil_f_isSWT {
+                jss_JcSWTUtil();
+                if jxp return JNULL;
+            }
             jt3 = jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT];
             jb2 = jr_tb(jt3);
         }
@@ -444,6 +448,10 @@ i_JcBasicPopupMenuPaintable_m_jm__paint_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_send(v_l__graphics, Z_jm__drawRect_4, JV.[v_l__x, v_l__y, v_l__width, v_l__height]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicPopupMenuPaintable_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcBasicPopupMenuPaintable[X_JcBasicPopupMenuPaintable_f_NAME] = jr_s("MENU");
     return JNULL;
 }
 

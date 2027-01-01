@@ -24,6 +24,7 @@
 //@fld Q_f__allLoaded
 jsv_JcBaseGameInitialization: [1] JV;
 X_JcBaseGameInitialization_f_NULL__BASE__GAME__INITIALIZATION :: 0;
+jck_X_JcBaseGameInitialization_f_NULL__BASE__GAME__INITIALIZATION :: false;
 jsd_JcBaseGameInitialization :: () {
     jsv_JcBaseGameInitialization[0] = JNULL;
 }

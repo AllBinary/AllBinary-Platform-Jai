@@ -12,6 +12,7 @@
 //@fld Q_f__ext
 jsv_JcResourceUtil: [1] JV;
 X_JcResourceUtil_f_instance :: 0;
+jck_X_JcResourceUtil_f_instance :: false;
 jsd_JcResourceUtil :: () {
     jsv_JcResourceUtil[0] = JNULL;
 }

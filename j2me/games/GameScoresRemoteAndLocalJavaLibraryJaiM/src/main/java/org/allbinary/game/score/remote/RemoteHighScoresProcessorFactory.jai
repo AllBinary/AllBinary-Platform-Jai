@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcRemoteHighScoresProcessorFactory_0
 jsv_JcRemoteHighScoresProcessorFactory: [1] JV;
 X_JcRemoteHighScoresProcessorFactory_f_SINGLETON :: 0;
+jck_X_JcRemoteHighScoresProcessorFactory_f_SINGLETON :: false;
 jsd_JcRemoteHighScoresProcessorFactory :: () {
     jsv_JcRemoteHighScoresProcessorFactory[0] = JNULL;
 }

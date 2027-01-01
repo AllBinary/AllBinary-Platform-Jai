@@ -8,6 +8,7 @@
 //@fld Q_f__EVENT__POOL
 jsv_JcTrackingEventCircularStaticPool: [1] JV;
 X_JcTrackingEventCircularStaticPool_f_instance :: 0;
+jck_X_JcTrackingEventCircularStaticPool_f_instance :: false;
 jsd_JcTrackingEventCircularStaticPool :: () {
     jsv_JcTrackingEventCircularStaticPool[0] = JNULL;
 }

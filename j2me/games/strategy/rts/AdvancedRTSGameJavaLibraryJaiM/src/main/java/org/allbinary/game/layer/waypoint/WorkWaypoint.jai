@@ -6,6 +6,7 @@
 //@sel Z_jm__getType_0
 jsv_JcWorkWaypoint: [1] JV;
 X_JcWorkWaypoint_f_ID :: 0;
+jck_X_JcWorkWaypoint_f_ID :: false;
 jsd_JcWorkWaypoint :: () {
     jsv_JcWorkWaypoint[0] = JNULL;
 }

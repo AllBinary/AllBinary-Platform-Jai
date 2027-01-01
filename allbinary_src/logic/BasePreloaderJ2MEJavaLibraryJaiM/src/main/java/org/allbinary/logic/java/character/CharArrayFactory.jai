@@ -6,6 +6,7 @@
 //@fld Q_f__zeroCharArray
 jsv_JcCharArrayFactory: [1] JV;
 X_JcCharArrayFactory_f_instance :: 0;
+jck_X_JcCharArrayFactory_f_instance :: false;
 jsd_JcCharArrayFactory :: () {
     jsv_JcCharArrayFactory[0] = JNULL;
 }

@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcNullAndroidCanvas_0
 jsv_JcNullAndroidCanvas: [2] JV;
 X_JcNullAndroidCanvas_f_NULL__CANVAS :: 0;
+jck_X_JcNullAndroidCanvas_f_NULL__CANVAS :: false;
 X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER :: 1;
+jck_X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER :: false;
 jsd_JcNullAndroidCanvas :: () {
     jsv_JcNullAndroidCanvas[0] = JNULL;
     jsv_JcNullAndroidCanvas[1] = JNULL;

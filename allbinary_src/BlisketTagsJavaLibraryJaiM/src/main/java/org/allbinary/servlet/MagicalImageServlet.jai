@@ -163,8 +163,10 @@ i_JcMagicalImageServlet_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) ->
                 jxp = false;
                 jxv = JNULL;
                 v_l__e = jex2;
-                jss_JcLogConfigTypes();
-                if jxp break jf1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jf1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jf1;
@@ -201,8 +203,10 @@ i_JcMagicalImageServlet_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) ->
     jt2 = jr_send(jt1, Z_jm__close_1, JV.[v_l__inputStream]);
     if jxp return JNULL;
     if !(jr_tb(jt2)) {
-        jss_JcHttpServletResponse();
-        if jxp return JNULL;
+        #if !jck_X_JcHttpServletResponse_f_SC__NOT__FOUND {
+            jss_JcHttpServletResponse();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcHttpServletResponse[X_JcHttpServletResponse_f_SC__NOT__FOUND];
         jt2 = jr_send(v_l__response, Z_jm__sendError_1, JV.[jt1]);
         if jxp return JNULL;

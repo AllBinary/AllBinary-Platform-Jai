@@ -6,6 +6,7 @@
 //@fld Q_f__instance
 jsv_JcCollidableNeverCollideBehaviorFactory: [1] JV;
 X_JcCollidableNeverCollideBehaviorFactory_f_instanceC :: 0;
+jck_X_JcCollidableNeverCollideBehaviorFactory_f_instanceC :: false;
 jsd_JcCollidableNeverCollideBehaviorFactory :: () {
     jsv_JcCollidableNeverCollideBehaviorFactory[0] = JNULL;
 }

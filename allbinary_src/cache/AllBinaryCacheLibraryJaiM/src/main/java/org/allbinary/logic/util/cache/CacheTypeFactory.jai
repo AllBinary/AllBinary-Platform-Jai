@@ -8,6 +8,7 @@
 //@fld Q_f__CACHE__VECTOR
 jsv_JcCacheTypeFactory: [1] JV;
 X_JcCacheTypeFactory_f_instance :: 0;
+jck_X_JcCacheTypeFactory_f_instance :: false;
 jsd_JcCacheTypeFactory :: () {
     jsv_JcCacheTypeFactory[0] = JNULL;
 }

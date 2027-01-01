@@ -12,6 +12,7 @@
 //@fld Q_f__screenScavangerRobot
 jsv_JcScreenCaptureImagesWorker: [1] JV;
 X_JcScreenCaptureImagesWorker_f_index :: 0;
+jck_X_JcScreenCaptureImagesWorker_f_index :: false;
 jsd_JcScreenCaptureImagesWorker :: () {
     jsv_JcScreenCaptureImagesWorker[0] = jI(0);
 }

@@ -7,6 +7,7 @@
 //@fld Q_f__motionEventCircularPool
 jsv_JcMirrorMotionGestureEventUtil: [1] JV;
 X_JcMirrorMotionGestureEventUtil_f_instance :: 0;
+jck_X_JcMirrorMotionGestureEventUtil_f_instance :: false;
 jsd_JcMirrorMotionGestureEventUtil :: () {
     jsv_JcMirrorMotionGestureEventUtil[0] = JNULL;
 }
@@ -82,8 +83,10 @@ i_JcMirrorMotionGestureEventUtil_m_jinit__JcMirrorMotionGestureEventUtil_0 :: (j
     jt1, jt2: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = s_JcMotionEventCircularPool_m_jm__createPool_1(jt1);
     if jxp return JNULL;

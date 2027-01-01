@@ -8,6 +8,9 @@
 //@sel Z_jm__updateMeasurement_1
 //@sel Z_jm__setText_1
 //@sel Z_jm__getText_0
+//@sel Z_jm__getCaretPosition_0
+//@sel Z_jm__setCaretPosition_1
+//@sel Z_jm__getCaretPositionAt_1
 //@sel Z_jm__onEventRaw_3
 //@sel Z_jm__getFontHeight_0
 //@sel Z_jm__paintXY_3
@@ -50,6 +53,9 @@ jhas_JcCustomTextBoxIndexedAnimation :: (s: s32) -> bool {
         case Z_jm__updateMeasurement_1; return true;
         case Z_jm__setText_1; return true;
         case Z_jm__getText_0; return true;
+        case Z_jm__getCaretPosition_0; return true;
+        case Z_jm__setCaretPosition_1; return true;
+        case Z_jm__getCaretPositionAt_1; return true;
         case Z_jm__onEventRaw_3; return true;
         case Z_jm__getFontHeight_0; return true;
         case Z_jm__paintXY_3; return true;
@@ -67,6 +73,9 @@ jdisp_JcCustomTextBoxIndexedAnimation :: (s: s32, jthis: JV, a: [] JV) -> JV {
         case Z_jm__updateMeasurement_1; return i_JcCustomTextBoxIndexedAnimation_m_jm__updateMeasurement_1(jthis, a[0]);
         case Z_jm__setText_1; return i_JcCustomTextBoxIndexedAnimation_m_jm__setText_1(jthis, a[0]);
         case Z_jm__getText_0; return i_JcCustomTextBoxIndexedAnimation_m_jm__getText_0(jthis);
+        case Z_jm__getCaretPosition_0; return i_JcCustomTextBoxIndexedAnimation_m_jm__getCaretPosition_0(jthis);
+        case Z_jm__setCaretPosition_1; return i_JcCustomTextBoxIndexedAnimation_m_jm__setCaretPosition_1(jthis, a[0]);
+        case Z_jm__getCaretPositionAt_1; return i_JcCustomTextBoxIndexedAnimation_m_jm__getCaretPositionAt_1(jthis, a[0]);
         case Z_jm__onEventRaw_3; return i_JcCustomTextBoxIndexedAnimation_m_jm__onEventRaw_3(jthis, a[0], a[1], a[2]);
         case Z_jm__getFontHeight_0; return i_JcCustomTextBoxIndexedAnimation_m_jm__getFontHeight_0(jthis);
         case Z_jm__paintXY_3; return i_JcCustomTextBoxIndexedAnimation_m_jm__paintXY_3(jthis, a[0], a[1], a[2]);
@@ -183,7 +192,7 @@ i_JcCustomTextBoxIndexedAnimation_m_jm__updateMeasurement_1 :: (jthis: JV, a1: J
 }
 i_JcCustomTextBoxIndexedAnimation_m_jm__setText_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__text: JV = a1;
-    jt1, jt2, jt3: JV;
+    jt1, jt2, jt3, jt4: JV;
     jb1, jb2: bool;
     jt1 = jr_getf(jthis, Q_f__lastText);
     if jxp return JNULL;
@@ -210,6 +219,14 @@ i_JcCustomTextBoxIndexedAnimation_m_jm__setText_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt3 = jr_send(jt2, Z_jm__setString_1, JV.[v_l__text]);
         if jxp return JNULL;
+        jt1 = jr_getf(jthis, Q_f__customTextBox);
+        if jxp return JNULL;
+        jt2 = jr_send(jt1, Z_jm__getTextFieldItem_0, JV.[]);
+        if jxp return JNULL;
+        jt3 = jr_neg(jI(1), #char "i");
+        if jxp return JNULL;
+        jt4 = jr_send(jt2, Z_jm__setCaretPosition_1, JV.[jt3]);
+        if jxp return JNULL;
     }
     return JNULL;
 }
@@ -220,6 +237,38 @@ i_JcCustomTextBoxIndexedAnimation_m_jm__getText_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__getTextFieldItem_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(jt2, Z_jm__getString_0, JV.[]);
+    if jxp return JNULL;
+    return jt3;
+}
+i_JcCustomTextBoxIndexedAnimation_m_jm__getCaretPosition_0 :: (jthis: JV) -> JV {
+    jt1, jt2, jt3: JV;
+    jt1 = jr_getf(jthis, Q_f__customTextBox);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getTextFieldItem_0, JV.[]);
+    if jxp return JNULL;
+    jt3 = jr_send(jt2, Z_jm__getCaretPosition_0, JV.[]);
+    if jxp return JNULL;
+    return jt3;
+}
+i_JcCustomTextBoxIndexedAnimation_m_jm__setCaretPosition_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__position: JV = a1;
+    jt1, jt2, jt3: JV;
+    jt1 = jr_getf(jthis, Q_f__customTextBox);
+    if jxp return JNULL;
+    jt2 = jr_send(jt1, Z_jm__getTextFieldItem_0, JV.[]);
+    if jxp return JNULL;
+    jt3 = jr_send(jt2, Z_jm__setCaretPosition_1, JV.[v_l__position]);
+    if jxp return JNULL;
+    return JNULL;
+}
+i_JcCustomTextBoxIndexedAnimation_m_jm__getCaretPositionAt_1 :: (jthis: JV, a1: JV) -> JV {
+    v_l__x: JV = a1;
+    jt1, jt2, jt3: JV;
+    jt1 = jr_getf(jthis, Q_f__customTextBox);
+    if jxp return JNULL;
+    jt2 = jr_op_sub_i(v_l__x, jI(2));
+    if jxp return JNULL;
+    jt3 = jr_send(jt1, Z_jm__getCaretPositionAt_1, JV.[jt2]);
     if jxp return JNULL;
     return jt3;
 }

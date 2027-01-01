@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTouchButtonFireResource_0
 jsv_JcTouchButtonFireResource: [1] JV;
 X_JcTouchButtonFireResource_f_instance :: 0;
+jck_X_JcTouchButtonFireResource_f_instance :: false;
 jsd_JcTouchButtonFireResource :: () {
     jsv_JcTouchButtonFireResource[0] = JNULL;
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcMidletIcon_0
 jsv_JcMidletIcon: [1] JV;
 X_JcMidletIcon_f_RESOURCE :: 0;
+jck_X_JcMidletIcon_f_RESOURCE :: false;
 jsd_JcMidletIcon :: () {
     jsv_JcMidletIcon[0] = JNULL;
 }

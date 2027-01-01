@@ -64,16 +64,22 @@ s_JcBasicProjectileWeaponPart_m_jm__createBasicProjectileWeaponPart_2 :: (a1: JV
     jt1, jt2, jt3, jt4, jt5: JV;
     s_JcBasicProjectileWeaponPart_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
-    jss_JcWeaponProperties();
-    if jxp return JNULL;
+    #if !jck_X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES {
+        jss_JcWeaponProperties();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeaponProperties[X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES];
     jt3 = s_JcNoScoreable_m_jm__getInstance_0();
     if jxp return JNULL;
-    jss_JcRelativeRelationship();
-    if jxp return JNULL;
+    #if !jck_X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP {
+        jss_JcRelativeRelationship();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcRelativeRelationship[X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP];
     jt5 = s_JcBasicProjectileWeaponPart_m_jnew_6(v_l__animationInterface, jt1, v_l__weaponLayerCircularStaticPool, jt2, jt3, jt4);
     if jxp return JNULL;

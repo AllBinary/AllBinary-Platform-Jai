@@ -8,6 +8,7 @@
 //@fld Q_f__TOTAL__ANGLE
 jsv_JcImageArrayRotationUtil: [1] JV;
 X_JcImageArrayRotationUtil_f_instance :: 0;
+jck_X_JcImageArrayRotationUtil_f_instance :: false;
 jsd_JcImageArrayRotationUtil :: () {
     jsv_JcImageArrayRotationUtil[0] = JNULL;
 }

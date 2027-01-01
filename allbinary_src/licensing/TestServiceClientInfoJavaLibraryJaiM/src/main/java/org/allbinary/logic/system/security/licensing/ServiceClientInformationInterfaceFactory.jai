@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcServiceClientInformationInterfaceFactory_0
 jsv_JcServiceClientInformationInterfaceFactory: [1] JV;
 X_JcServiceClientInformationInterfaceFactory_f_instance :: 0;
+jck_X_JcServiceClientInformationInterfaceFactory_f_instance :: false;
 jsd_JcServiceClientInformationInterfaceFactory :: () {
     jsv_JcServiceClientInformationInterfaceFactory[0] = JNULL;
 }

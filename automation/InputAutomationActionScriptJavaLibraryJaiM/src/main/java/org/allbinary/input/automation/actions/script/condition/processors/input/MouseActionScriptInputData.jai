@@ -4,10 +4,15 @@
 //@sel Z_jinit__JcMouseActionScriptInputData_0
 jsv_JcMouseActionScriptInputData: [5] JV;
 X_JcMouseActionScriptInputData_f_NAME :: 0;
+jck_X_JcMouseActionScriptInputData_f_NAME :: false;
 X_JcMouseActionScriptInputData_f_BUTTONS :: 1;
+jck_X_JcMouseActionScriptInputData_f_BUTTONS :: false;
 X_JcMouseActionScriptInputData_f_MOVE :: 2;
+jck_X_JcMouseActionScriptInputData_f_MOVE :: false;
 X_JcMouseActionScriptInputData_f_MOVE__X :: 3;
+jck_X_JcMouseActionScriptInputData_f_MOVE__X :: false;
 X_JcMouseActionScriptInputData_f_MOVE__Y :: 4;
+jck_X_JcMouseActionScriptInputData_f_MOVE__Y :: false;
 jsd_JcMouseActionScriptInputData :: () {
     jsv_JcMouseActionScriptInputData[0] = JNULL;
     jsv_JcMouseActionScriptInputData[1] = JNULL;

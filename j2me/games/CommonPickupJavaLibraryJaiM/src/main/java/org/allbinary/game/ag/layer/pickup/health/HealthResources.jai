@@ -5,6 +5,7 @@
 //@fld Q_f__RESOURCE
 jsv_JcHealthResources: [1] JV;
 X_JcHealthResources_f_SINGLETON :: 0;
+jck_X_JcHealthResources_f_SINGLETON :: false;
 jsd_JcHealthResources :: () {
     jsv_JcHealthResources[0] = JNULL;
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNoMotionEventProcessor_0
 jsv_JcNoMotionEventProcessor: [1] JV;
 X_JcNoMotionEventProcessor_f_SINGLETON :: 0;
+jck_X_JcNoMotionEventProcessor_f_SINGLETON :: false;
 jsd_JcNoMotionEventProcessor :: () {
     jsv_JcNoMotionEventProcessor[0] = JNULL;
 }

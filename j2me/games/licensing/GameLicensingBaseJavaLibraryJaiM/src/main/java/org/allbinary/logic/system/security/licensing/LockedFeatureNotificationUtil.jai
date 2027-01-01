@@ -7,6 +7,7 @@
 //@fld Q_f__gameNotificationEvent
 jsv_JcLockedFeatureNotificationUtil: [1] JV;
 X_JcLockedFeatureNotificationUtil_f_instance :: 0;
+jck_X_JcLockedFeatureNotificationUtil_f_instance :: false;
 jsd_JcLockedFeatureNotificationUtil :: () {
     jsv_JcLockedFeatureNotificationUtil[0] = JNULL;
 }

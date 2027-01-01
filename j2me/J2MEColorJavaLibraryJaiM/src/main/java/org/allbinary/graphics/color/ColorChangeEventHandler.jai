@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcColorChangeEventHandler_0
 jsv_JcColorChangeEventHandler: [2] JV;
 X_JcColorChangeEventHandler_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcColorChangeEventHandler_f_CLASS__LOCK__OBJECT :: false;
 X_JcColorChangeEventHandler_f_eventHandler :: 1;
+jck_X_JcColorChangeEventHandler_f_eventHandler :: false;
 jsd_JcColorChangeEventHandler :: () {
     jsv_JcColorChangeEventHandler[0] = JNULL;
     jsv_JcColorChangeEventHandler[1] = JNULL;

@@ -7,6 +7,7 @@
 //@fld Q_f__EVENT
 jsv_JcGameInitializationUtil: [1] JV;
 X_JcGameInitializationUtil_f_instance :: 0;
+jck_X_JcGameInitializationUtil_f_instance :: false;
 jsd_JcGameInitializationUtil :: () {
     jsv_JcGameInitializationUtil[0] = JNULL;
 }

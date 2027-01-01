@@ -11,6 +11,7 @@
 //@fld Q_f__CHIP
 jsv_JcAuthorizationTypeFactory: [1] JV;
 X_JcAuthorizationTypeFactory_f_instance :: 0;
+jck_X_JcAuthorizationTypeFactory_f_instance :: false;
 jsd_JcAuthorizationTypeFactory :: () {
     jsv_JcAuthorizationTypeFactory[0] = JNULL;
 }

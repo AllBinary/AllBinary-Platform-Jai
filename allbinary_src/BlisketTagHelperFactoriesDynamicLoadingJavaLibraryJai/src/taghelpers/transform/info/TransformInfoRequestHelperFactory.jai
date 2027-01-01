@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcTransformInfoRequestHelperFactory: [2] JV;
 X_JcTransformInfoRequestHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcTransformInfoRequestHelperFactory_f_CLASSNAME :: true;
 X_JcTransformInfoRequestHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcTransformInfoRequestHelperFactory_f_FACTORYNAME :: true;
 jsd_JcTransformInfoRequestHelperFactory :: () {
     jsv_JcTransformInfoRequestHelperFactory[0] = JNULL;
     jsv_JcTransformInfoRequestHelperFactory[1] = JNULL;
+    s_JcTransformInfoRequestHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcTransformInfoRequestHelperFactory: bool;
 jcf_JcTransformInfoRequestHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcTransformInfoRequestHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV,
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcTransformInfoRequestHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcTransformInfoRequestHelperFactory[X_JcTransformInfoRequestHelperFactory_f_CLASSNAME] = jr_s("taghelpers.transform.info.TransformInfoRequestHelper");
+    jsv_JcTransformInfoRequestHelperFactory[X_JcTransformInfoRequestHelperFactory_f_FACTORYNAME] = jr_s("TransformInfoRequestHelperFactory");
+    return JNULL;
 }
 

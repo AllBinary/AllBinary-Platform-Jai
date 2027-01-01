@@ -6,6 +6,7 @@
 //@fld Q_f__gluUtils
 jsv_JcOpenGLTextureFactory: [1] JV;
 X_JcOpenGLTextureFactory_f_instance :: 0;
+jck_X_JcOpenGLTextureFactory_f_instance :: false;
 jsd_JcOpenGLTextureFactory :: () {
     jsv_JcOpenGLTextureFactory[0] = JNULL;
 }

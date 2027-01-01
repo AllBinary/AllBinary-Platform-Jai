@@ -6,6 +6,7 @@
 //@fld Q_f__EVADE
 jsv_JcSensorActionFactory: [1] JV;
 X_JcSensorActionFactory_f_instance :: 0;
+jck_X_JcSensorActionFactory_f_instance :: false;
 jsd_JcSensorActionFactory :: () {
     jsv_JcSensorActionFactory[0] = JNULL;
 }

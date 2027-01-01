@@ -8,6 +8,7 @@
 //@fld Q_f__streamUtil
 jsv_JcFileUtil2: [1] JV;
 X_JcFileUtil2_f_instance :: 0;
+jck_X_JcFileUtil2_f_instance :: false;
 jsd_JcFileUtil2 :: () {
     jsv_JcFileUtil2[0] = JNULL;
 }

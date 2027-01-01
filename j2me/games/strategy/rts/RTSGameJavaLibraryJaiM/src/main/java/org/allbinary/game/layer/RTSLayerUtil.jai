@@ -17,6 +17,7 @@
 //@fld Q_f__MAX__RELOAD__TIME
 jsv_JcRTSLayerUtil: [1] JV;
 X_JcRTSLayerUtil_f_instance :: 0;
+jck_X_JcRTSLayerUtil_f_instance :: false;
 jsd_JcRTSLayerUtil :: () {
     jsv_JcRTSLayerUtil[0] = JNULL;
 }
@@ -118,8 +119,10 @@ i_JcRTSLayerUtil_m_jinit__JcRTSLayerUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__groupCommonFactory, jt1);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_conv(jt1, #char "l");
     if jxp return JNULL;
@@ -555,8 +558,10 @@ i_JcRTSLayerUtil_m_jm__createFakeRTSLayerHashtable_1 :: (jthis: JV, a1: JV) -> J
     jt2 = jr_send(jt1, Z_jm__createHashtable_0, JV.[]);
     if jxp return JNULL;
     v_l__hashtable = jt2;
-    jss_JcGameInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcGameInfo_f_NONE {
+        jss_JcGameInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameInfo[X_JcGameInfo_f_NONE];
     jt2 = s_JcFakeLayerManager_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -564,8 +569,10 @@ i_JcRTSLayerUtil_m_jm__createFakeRTSLayerHashtable_1 :: (jthis: JV, a1: JV) -> J
     jt1 = jr_arr(JV.[v_l__baseRaceTrackGeographicMap]);
     jt2 = jr_send(v_l__layerManager, Z_jm__setGeographicMapInterface_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcAllBinaryGameLayerManager();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryGameLayerManager_f_ID {
+        jss_JcAllBinaryGameLayerManager();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryGameLayerManager[X_JcAllBinaryGameLayerManager_f_ID];
     jt2 = jr_send(v_l__hashtable, Z_jm__put_2, JV.[jt1, v_l__layerManager]);
     if jxp return JNULL;

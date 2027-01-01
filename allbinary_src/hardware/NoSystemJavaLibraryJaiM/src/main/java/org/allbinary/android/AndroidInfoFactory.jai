@@ -6,6 +6,7 @@
 //@fld Q_f__version
 jsv_JcAndroidInfoFactory: [1] JV;
 X_JcAndroidInfoFactory_f_instance :: 0;
+jck_X_JcAndroidInfoFactory_f_instance :: false;
 jsd_JcAndroidInfoFactory :: () {
     jsv_JcAndroidInfoFactory[0] = JNULL;
 }

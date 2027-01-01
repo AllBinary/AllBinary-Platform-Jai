@@ -79,8 +79,10 @@ i_JcOverrideObjectConfigRootContextView_m_jinit__JcOverrideObjectConfigRootConte
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil__OverrideObjectConfigRootContextView, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -119,8 +121,10 @@ i_JcOverrideObjectConfigRootContextView_m_jm__view_0 :: (jthis: JV) -> JV {
     jb1: bool;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -171,8 +175,10 @@ i_JcOverrideObjectConfigRootContextView_m_jm__view_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_send(jt1, Z_jm__getName_0, JV.[]);
         if jxp break jty1;
-        jss_JcGeneratorTransformInfoData();
-        if jxp break jty1;
+        #if !jck_X_JcGeneratorTransformInfoData_f_NAME {
+            jss_JcGeneratorTransformInfoData();
+            if jxp break jty1;
+        }
         jt3 = jsv_JcGeneratorTransformInfoData[X_JcGeneratorTransformInfoData_f_NAME];
         jt4 = jr_send(jt2, Z_jm__indexOf_1, JV.[jt3]);
         if jxp break jty1;
@@ -181,8 +187,10 @@ i_JcOverrideObjectConfigRootContextView_m_jm__view_0 :: (jthis: JV) -> JV {
         if jb1 {
             jt1 = jr_str(v_l__nameStart);
             if jxp break jty1;
-            jss_JcGeneratorTransformInfoData();
-            if jxp break jty1;
+            #if !jck_X_JcGeneratorTransformInfoData_f_NAME {
+                jss_JcGeneratorTransformInfoData();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcGeneratorTransformInfoData[X_JcGeneratorTransformInfoData_f_NAME];
             jt3 = jr_str(jt2);
             if jxp break jty1;
@@ -195,8 +203,10 @@ i_JcOverrideObjectConfigRootContextView_m_jm__view_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt2 = jr_send(jt1, Z_jm__getName_0, JV.[]);
             if jxp break jty1;
-            jss_JcRootTransformInfoData();
-            if jxp break jty1;
+            #if !jck_X_JcRootTransformInfoData_f_NAME {
+                jss_JcRootTransformInfoData();
+                if jxp break jty1;
+            }
             jt3 = jsv_JcRootTransformInfoData[X_JcRootTransformInfoData_f_NAME];
             jt4 = jr_send(jt2, Z_jm__indexOf_1, JV.[jt3]);
             if jxp break jty1;
@@ -205,8 +215,10 @@ i_JcOverrideObjectConfigRootContextView_m_jm__view_0 :: (jthis: JV) -> JV {
             if jb1 {
                 jt1 = jr_str(v_l__nameStart);
                 if jxp break jty1;
-                jss_JcRootTransformInfoData();
-                if jxp break jty1;
+                #if !jck_X_JcRootTransformInfoData_f_NAME {
+                    jss_JcRootTransformInfoData();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcRootTransformInfoData[X_JcRootTransformInfoData_f_NAME];
                 jt3 = jr_str(jt2);
                 if jxp break jty1;
@@ -228,8 +240,10 @@ i_JcOverrideObjectConfigRootContextView_m_jm__view_0 :: (jthis: JV) -> JV {
         jt3 = jr_send(jt2, Z_jm__toXmlDoc_0, JV.[]);
         if jxp break jty1;
         v_l__overrideObjectConfigDocument = jt3;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -284,8 +298,10 @@ i_JcOverrideObjectConfigRootContextView_m_jm__view_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_send(jt1, Z_jm__setObjectConfigInterface_1, JV.[v_l__transformInfoObjectConfigInterface]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -322,8 +338,10 @@ i_JcOverrideObjectConfigRootContextView_m_jm__view_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

@@ -9,8 +9,10 @@
 //@fld Q_f__fontHeight
 jsv_JcGeologicalResourceInfoHudPaintable: [1] JV;
 X_JcGeologicalResourceInfoHudPaintable_f_RESOURCES :: 0;
+jck_X_JcGeologicalResourceInfoHudPaintable_f_RESOURCES :: true;
 jsd_JcGeologicalResourceInfoHudPaintable :: () {
     jsv_JcGeologicalResourceInfoHudPaintable[0] = JNULL;
+    s_JcGeologicalResourceInfoHudPaintable_m_jclinitBlockConst_0();
 }
 jci_JcGeologicalResourceInfoHudPaintable: bool;
 jcf_JcGeologicalResourceInfoHudPaintable: bool;
@@ -194,6 +196,10 @@ i_JcGeologicalResourceInfoHudPaintable_m_jm__paint_1 :: (jthis: JV, a1: JV) -> J
     if jxp return JNULL;
     jt5 = jr_send(jt1, Z_jm__paint_2, JV.[v_l__graphics, jt4]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcGeologicalResourceInfoHudPaintable_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGeologicalResourceInfoHudPaintable[X_JcGeologicalResourceInfoHudPaintable_f_RESOURCES] = jr_s("Resources: ");
     return JNULL;
 }
 

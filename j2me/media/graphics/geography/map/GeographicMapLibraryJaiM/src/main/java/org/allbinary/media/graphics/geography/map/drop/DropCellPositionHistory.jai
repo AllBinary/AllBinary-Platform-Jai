@@ -16,6 +16,7 @@
 //@fld Q_f__layerList
 jsv_JcDropCellPositionHistory: [1] JV;
 X_JcDropCellPositionHistory_f_SINGLETON :: 0;
+jck_X_JcDropCellPositionHistory_f_SINGLETON :: false;
 jsd_JcDropCellPositionHistory :: () {
     jsv_JcDropCellPositionHistory[0] = JNULL;
 }
@@ -322,8 +323,10 @@ i_JcDropCellPositionHistory_m_jm__getLayerInterface_1 :: (jthis: JV, a1: JV) -> 
         if jxp return JNULL;
         return jt2;
     } else {
-        jss_JcAllBinaryLayer();
-        if jxp return JNULL;
+        #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+            jss_JcAllBinaryLayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
         return jt1;
     }

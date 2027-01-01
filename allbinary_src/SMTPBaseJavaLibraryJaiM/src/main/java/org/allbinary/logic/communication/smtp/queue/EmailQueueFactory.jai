@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcEmailQueueFactory_0
 jsv_JcEmailQueueFactory: [1] JV;
 X_JcEmailQueueFactory_f_emailQueueInterface :: 0;
+jck_X_JcEmailQueueFactory_f_emailQueueInterface :: false;
 jsd_JcEmailQueueFactory :: () {
     jsv_JcEmailQueueFactory[0] = JNULL;
 }

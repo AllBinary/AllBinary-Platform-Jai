@@ -12,6 +12,7 @@
 //@fld Q_f__sqlStrings
 jsv_JcAbSqlTableUtil: [1] JV;
 X_JcAbSqlTableUtil_f_instance :: 0;
+jck_X_JcAbSqlTableUtil_f_instance :: false;
 jsd_JcAbSqlTableUtil :: () {
     jsv_JcAbSqlTableUtil[0] = JNULL;
 }

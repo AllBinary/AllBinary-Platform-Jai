@@ -58,10 +58,13 @@
 //@fld Q_f__isDropped
 jsv_JcCollidableDestroyableDamageableLayer: [2] JV;
 X_JcCollidableDestroyableDamageableLayer_f_NULL__COLLIDABLE__DESTROYABLE__DAMAGE__LAYER :: 0;
+jck_X_JcCollidableDestroyableDamageableLayer_f_NULL__COLLIDABLE__DESTROYABLE__DAMAGE__LAYER :: false;
 X_JcCollidableDestroyableDamageableLayer_f_READYFOREXPLOSION :: 1;
+jck_X_JcCollidableDestroyableDamageableLayer_f_READYFOREXPLOSION :: true;
 jsd_JcCollidableDestroyableDamageableLayer :: () {
     jsv_JcCollidableDestroyableDamageableLayer[0] = JNULL;
     jsv_JcCollidableDestroyableDamageableLayer[1] = JNULL;
+    s_JcCollidableDestroyableDamageableLayer_m_jclinitBlockConst_0();
 }
 jci_JcCollidableDestroyableDamageableLayer: bool;
 jcf_JcCollidableDestroyableDamageableLayer: bool;
@@ -234,11 +237,15 @@ s_JcCollidableDestroyableDamageableLayer_m_jm__getNullInstance_0 :: () -> JV {
         if jxp return JNULL;
         jt4 = jr_getf(jt3, Q_f__EMPTY__STRING);
         if jxp return JNULL;
-        jss_JcRectangleFactory();
-        if jxp return JNULL;
+        #if !jck_X_JcRectangleFactory_f_SINGLETON {
+            jss_JcRectangleFactory();
+            if jxp return JNULL;
+        }
         jt5 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
-        jss_JcViewPositionBase();
-        if jxp return JNULL;
+        #if !jck_X_JcViewPositionBase_f_NULL__VIEW__POSITION {
+            jss_JcViewPositionBase();
+            if jxp return JNULL;
+        }
         jt6 = jsv_JcViewPositionBase[X_JcViewPositionBase_f_NULL__VIEW__POSITION];
         jt7 = s_JcCollidableDestroyableDamageableLayer_m_jnew_4(jt2, jt4, jt5, jt6);
         if jxp return JNULL;
@@ -670,5 +677,9 @@ i_JcCollidableDestroyableDamageableLayer_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcCollidableDestroyableDamageableLayer_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcCollidableDestroyableDamageableLayer[X_JcCollidableDestroyableDamageableLayer_f_READYFOREXPLOSION] = jr_s("ReadyForExplosion: ");
+    return JNULL;
 }
 

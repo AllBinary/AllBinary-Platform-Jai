@@ -11,6 +11,7 @@
 //@fld Q_f__basicItemData
 jsv_JcInventorySearchUtil: [1] JV;
 X_JcInventorySearchUtil_f_instance :: 0;
+jck_X_JcInventorySearchUtil_f_instance :: false;
 jsd_JcInventorySearchUtil :: () {
     jsv_JcInventorySearchUtil[0] = JNULL;
 }
@@ -149,8 +150,10 @@ i_JcInventorySearchUtil_m_jm__getBasicItemIdColumn_1 :: (jthis: JV, a1: JV) -> J
     jt4 = jr_send(v_l__inventorySearchUtil, Z_jm__getColumnWhereLike_3, JV.[v_l__inventoryEntityInterface, jt1, jt3]);
     if jxp return JNULL;
     v_l__column = jt4;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -199,8 +202,10 @@ i_JcInventorySearchUtil_m_jm__getBasicItemIdColumn_1 :: (jthis: JV, a1: JV) -> J
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -231,8 +236,10 @@ i_JcInventorySearchUtil_m_jm__getNoResults_2 :: (jthis: JV, a1: JV, a2: JV) -> J
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = jr_send(v_l__viewDocumentInterface, Z_jm__getDoc_0, JV.[]);
     if jxp return JNULL;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_TOTAL__NUMBER__PAGES {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__PAGES];
     jt3 = jr_getf(jthis, Q_f__commonPhoneStrings);
     if jxp return JNULL;
@@ -244,8 +251,10 @@ i_JcInventorySearchUtil_m_jm__getNoResults_2 :: (jthis: JV, a1: JV, a2: JV) -> J
     if jxp return JNULL;
     jt1 = jr_send(v_l__viewDocumentInterface, Z_jm__getDoc_0, JV.[]);
     if jxp return JNULL;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_TOTAL__NUMBER__ITEMS {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__ITEMS];
     jt3 = jr_getf(jthis, Q_f__commonPhoneStrings);
     if jxp return JNULL;
@@ -260,8 +269,10 @@ i_JcInventorySearchUtil_m_jm__getNoResults_2 :: (jthis: JV, a1: JV, a2: JV) -> J
     jt2 = s_JcXmlDocumentHelper_m_jm__toString_1(jt1);
     if jxp return JNULL;
     v_l__success = jt2;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -377,8 +388,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
         if jxp break jty1;
         if jb1 {
             if jr_jeq(v_l__pageLength, jI(0)) {
-                jss_JcSearchData();
-                if jxp break jty1;
+                #if !jck_X_JcSearchData_f_DEFAULT__PAGE__LENGTH {
+                    jss_JcSearchData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcSearchData[X_JcSearchData_f_DEFAULT__PAGE__LENGTH];
                 v_l__pageLength = jt1;
             }
@@ -405,8 +418,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
             v_l__viewDocumentInterface = jt1;
             jt1 = jr_send(v_l__viewDocumentInterface, Z_jm__getDoc_0, JV.[]);
             if jxp break jty1;
-            jss_JcInventoryData();
-            if jxp break jty1;
+            #if !jck_X_JcInventoryData_f_INVENTORY {
+                jss_JcInventoryData();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcInventoryData[X_JcInventoryData_f_INVENTORY];
             jt3 = jr_send(jt1, Z_jm__createElement_1, JV.[jt2]);
             if jxp break jty1;
@@ -417,8 +432,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
             if jxp break jty1;
             jt1 = jr_send(v_l__viewDocumentInterface, Z_jm__getDoc_0, JV.[]);
             if jxp break jty1;
-            jss_JcSearchData();
-            if jxp break jty1;
+            #if !jck_X_JcSearchData_f_PAGE {
+                jss_JcSearchData();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcSearchData[X_JcSearchData_f_PAGE];
             jt3 = jr_send(v_l__startPage, Z_jm__toString_0, JV.[]);
             if jxp break jty1;
@@ -491,8 +508,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
                         v_l__itemNode = jt4;
                         jt1 = jr_send(v_l__viewDocumentInterface, Z_jm__getDoc_0, JV.[]);
                         if jxp break jty1;
-                        jss_JcBasketData();
-                        if jxp break jty1;
+                        #if !jck_X_JcBasketData_f_ITEMTOTALINBASKET {
+                            jss_JcBasketData();
+                            if jxp break jty1;
+                        }
                         jt2 = jsv_JcBasketData[X_JcBasketData_f_ITEMTOTALINBASKET];
                         jt3 = jr_getf(jthis, Q_f__commonPhoneStrings);
                         if jxp break jty1;
@@ -530,8 +549,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
                         if jb3 {
                             jt1 = jr_send(v_l__viewDocumentInterface, Z_jm__getDoc_0, JV.[]);
                             if jxp break jty1;
-                            jss_JcSearchData();
-                            if jxp break jty1;
+                            #if !jck_X_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE {
+                                jss_JcSearchData();
+                                if jxp break jty1;
+                            }
                             jt2 = jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE];
                             jt3 = jr_send(v_l__numberOfResultsOnCurrentPage, Z_jm__toString_0, JV.[]);
                             if jxp break jty1;
@@ -552,8 +573,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
                             v_l__viewDocumentInterface = jt1;
                             jt1 = jr_send(v_l__viewDocumentInterface, Z_jm__getDoc_0, JV.[]);
                             if jxp break jty1;
-                            jss_JcInventoryData();
-                            if jxp break jty1;
+                            #if !jck_X_JcInventoryData_f_INVENTORY {
+                                jss_JcInventoryData();
+                                if jxp break jty1;
+                            }
                             jt2 = jsv_JcInventoryData[X_JcInventoryData_f_INVENTORY];
                             jt3 = jr_send(jt1, Z_jm__createElement_1, JV.[jt2]);
                             if jxp break jty1;
@@ -564,8 +587,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
                             if jxp break jty1;
                             jt1 = jr_send(v_l__viewDocumentInterface, Z_jm__getDoc_0, JV.[]);
                             if jxp break jty1;
-                            jss_JcSearchData();
-                            if jxp break jty1;
+                            #if !jck_X_JcSearchData_f_PAGE {
+                                jss_JcSearchData();
+                                if jxp break jty1;
+                            }
                             jt2 = jsv_JcSearchData[X_JcSearchData_f_PAGE];
                             jt3 = jr_op_add_i(v_l__currentPage, jI(1));
                             if jxp break jty1;
@@ -623,8 +648,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
             if jb5 {
                 jt1 = jr_send(v_l__viewDocumentInterface, Z_jm__getDoc_0, JV.[]);
                 if jxp break jty1;
-                jss_JcSearchData();
-                if jxp break jty1;
+                #if !jck_X_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE {
+                    jss_JcSearchData();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE];
                 jt3 = jr_op_sub_i(v_l__numberOfResultsOnCurrentPage, jI(1));
                 if jxp break jty1;
@@ -676,8 +703,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
                     v_l__tempDocument = jt1;
                     jt1 = jr_aget(v_l__inventoryNodes, v_l__index);
                     if jxp break jty1;
-                    jss_JcSearchData();
-                    if jxp break jty1;
+                    #if !jck_X_JcSearchData_f_TOTAL__NUMBER__PAGES {
+                        jss_JcSearchData();
+                        if jxp break jty1;
+                    }
                     jt2 = jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__PAGES];
                     jt3 = jr_op_add_i(v_l__lastPage, jI(1));
                     if jxp break jty1;
@@ -689,8 +718,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
                     if jxp break jty1;
                     jt1 = jr_aget(v_l__inventoryNodes, v_l__index);
                     if jxp break jty1;
-                    jss_JcSearchData();
-                    if jxp break jty1;
+                    #if !jck_X_JcSearchData_f_TOTAL__NUMBER__ITEMS {
+                        jss_JcSearchData();
+                        if jxp break jty1;
+                    }
                     jt2 = jsv_JcSearchData[X_JcSearchData_f_TOTAL__NUMBER__ITEMS];
                     jt3 = jr_send(v_l__numberOfResults, Z_jm__toString_0, JV.[]);
                     if jxp break jty1;
@@ -725,8 +756,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
                             }
                             jt1 = jr_aget(v_l__inventoryNodes, v_l__index);
                             if jxp break jty1;
-                            jss_JcSearchData();
-                            if jxp break jty1;
+                            #if !jck_X_JcSearchData_f_PAGE__INFO {
+                                jss_JcSearchData();
+                                if jxp break jty1;
+                            }
                             jt2 = jsv_JcSearchData[X_JcSearchData_f_PAGE__INFO];
                             jt3 = jr_str(v_l__pageIndex);
                             if jxp break jty1;
@@ -739,13 +772,17 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
                         } else {
                             jt1 = jr_aget(v_l__inventoryNodes, v_l__index);
                             if jxp break jty1;
-                            jss_JcSearchData();
-                            if jxp break jty1;
+                            #if !jck_X_JcSearchData_f_PAGE__INFO {
+                                jss_JcSearchData();
+                                if jxp break jty1;
+                            }
                             jt2 = jsv_JcSearchData[X_JcSearchData_f_PAGE__INFO];
                             jt3 = jr_str(v_l__pageIndex);
                             if jxp break jty1;
-                            jss_JcSearchData();
-                            if jxp break jty1;
+                            #if !jck_X_JcSearchData_f_SEARCH {
+                                jss_JcSearchData();
+                                if jxp break jty1;
+                            }
                             jt4 = jsv_JcSearchData[X_JcSearchData_f_SEARCH];
                             jt5 = s_JcModDomHelper_m_jm__createNameValueNodes_4(v_l__tempDocument, jt2, jt3, jt4);
                             if jxp break jty1;
@@ -795,8 +832,10 @@ i_JcInventorySearchUtil_m_jm__search_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

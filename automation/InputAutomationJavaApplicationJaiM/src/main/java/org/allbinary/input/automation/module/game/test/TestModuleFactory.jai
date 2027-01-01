@@ -9,6 +9,7 @@
 //@fld Q_f__blankModuleConfigurationJPanel
 jsv_JcTestModuleFactory: [1] JV;
 X_JcTestModuleFactory_f_NAME :: 0;
+jck_X_JcTestModuleFactory_f_NAME :: false;
 jsd_JcTestModuleFactory :: () {
     jsv_JcTestModuleFactory[0] = JNULL;
 }
@@ -55,8 +56,10 @@ jcb_JcTestModuleFactory :: () -> JV {
     if jxp return JNULL;
     jt1 = jr_str(jr_s("Test New Game"));
     if jxp return JNULL;
-    jss_JcInputAutomationModuleData();
-    if jxp return JNULL;
+    #if !jck_X_JcInputAutomationModuleData_f_MODULE__NAME__END {
+        jss_JcInputAutomationModuleData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcInputAutomationModuleData[X_JcInputAutomationModuleData_f_MODULE__NAME__END];
     jt3 = jr_str(jt2);
     if jxp return JNULL;

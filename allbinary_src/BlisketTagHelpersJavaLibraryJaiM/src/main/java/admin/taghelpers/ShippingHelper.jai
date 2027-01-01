@@ -128,8 +128,10 @@ i_JcShippingHelper_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcShippingMethodData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingMethodData_f_NAME {
+        jss_JcShippingMethodData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcShippingMethodData[X_JcShippingMethodData_f_NAME];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -155,8 +157,10 @@ i_JcShippingHelper_m_jm__setShippingType_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_send(v_l__order, Z_jm__setShippingMethod_1, JV.[jt1]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -180,8 +184,10 @@ i_JcShippingHelper_m_jm__setShippingType_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to view Shipping Type");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

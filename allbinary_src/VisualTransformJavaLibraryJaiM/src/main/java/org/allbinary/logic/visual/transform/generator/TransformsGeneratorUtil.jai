@@ -7,6 +7,7 @@
 //@fld Q_f__logUtil
 jsv_JcTransformsGeneratorUtil: [1] JV;
 X_JcTransformsGeneratorUtil_f_instance :: 0;
+jck_X_JcTransformsGeneratorUtil_f_instance :: false;
 jsd_JcTransformsGeneratorUtil :: () {
     jsv_JcTransformsGeneratorUtil[0] = JNULL;
 }
@@ -102,8 +103,10 @@ i_JcTransformsGeneratorUtil_m_jm__generateComponentsFromObjectConfig_3 :: (jthis
     v_l__transformInfoObjectConfigInterface: JV;
     v_l__result: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -129,8 +132,10 @@ i_JcTransformsGeneratorUtil_m_jm__generateComponentsFromObjectConfig_3 :: (jthis
     jt1 = jr_send(jthis, Z_jm__generateComponentsFromObjectConfig_4, JV.[v_l__abeClientInformation, v_l__transformInfoObjectConfigInterface, v_l__transformInfoInterface, v_l__group]);
     if jxp return JNULL;
     v_l__result = jt1;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -164,8 +169,10 @@ i_JcTransformsGeneratorUtil_m_jm__generateComponentsFromObjectConfig_4 :: (jthis
     v_l__transformInfoObjectConfigComponent: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
     jb1: bool;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -188,8 +195,10 @@ i_JcTransformsGeneratorUtil_m_jm__generateComponentsFromObjectConfig_4 :: (jthis
     jt1 = jr_send(v_l__transformInfoObjectConfigInterface, Z_jm__getTransformsGroup_1, JV.[v_l__group]);
     if jxp return JNULL;
     v_l__transformInfoObjectConfigComponentVector = jt1;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -247,8 +256,10 @@ i_JcTransformsGeneratorUtil_m_jm__generateComponentsFromObjectConfig_4 :: (jthis
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

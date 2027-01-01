@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTouchButtonTurnLeftResource_0
 jsv_JcTouchButtonTurnLeftResource: [1] JV;
 X_JcTouchButtonTurnLeftResource_f_instance :: 0;
+jck_X_JcTouchButtonTurnLeftResource_f_instance :: false;
 jsd_JcTouchButtonTurnLeftResource :: () {
     jsv_JcTouchButtonTurnLeftResource[0] = JNULL;
 }

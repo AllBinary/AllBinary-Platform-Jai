@@ -106,8 +106,10 @@ i_JcVectorToImageArrayRotationAnimationFactory_m_jinit__JcVectorToImageArrayRota
     if jxp return JNULL;
     jt9 = i_JcBaseImageAnimationFactory_m_jinit__JcBaseImageAnimationFactory_7(jthis, jt7, jt8, jI(0), jI(0), jI(0), jI(0), v_l__animationBehaviorFactory);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE__ARRAY {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE__ARRAY];
     jr_setf(jthis, Q_f__imageArray, jt1);
     if jxp return JNULL;

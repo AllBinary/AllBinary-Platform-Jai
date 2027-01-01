@@ -105,8 +105,10 @@ i_JcOpenGLESGraphics_m_jinit__JcOpenGLESGraphics_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__commonStrings, jt1);
     if jxp return JNULL;
-    jss_JcNullGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcNullGL10_f_NULL__GL10 {
+        jss_JcNullGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullGL10[X_JcNullGL10_f_NULL__GL10];
     jr_setf(jthis, Q_f__gl, jt1);
     if jxp return JNULL;

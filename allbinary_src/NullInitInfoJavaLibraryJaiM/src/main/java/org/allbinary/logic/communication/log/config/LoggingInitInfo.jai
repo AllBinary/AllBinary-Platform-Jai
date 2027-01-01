@@ -7,8 +7,11 @@
 //@sel Z_jm__toString_0
 jsv_JcLoggingInitInfo: [3] JV;
 X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT :: false;
 X_JcLoggingInitInfo_f_logConfigInfoList :: 1;
+jck_X_JcLoggingInitInfo_f_logConfigInfoList :: false;
 X_JcLoggingInitInfo_f_hasRead :: 2;
+jck_X_JcLoggingInitInfo_f_hasRead :: false;
 jsd_JcLoggingInitInfo :: () {
     jsv_JcLoggingInitInfo[0] = JNULL;
     jsv_JcLoggingInitInfo[1] = JNULL;

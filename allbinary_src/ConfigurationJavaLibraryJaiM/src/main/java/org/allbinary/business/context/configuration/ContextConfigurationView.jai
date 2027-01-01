@@ -99,8 +99,10 @@ i_JcContextConfigurationView_m_jinit__JcContextConfigurationView____1_1 :: (jthi
     if jxp return JNULL;
     jr_setf(jthis, Q_f__contextConfigurationInterface, jt1);
     if jxp return JNULL;
-    jss_JcEmailServerConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcEmailServerConfigurationData_f_NAME {
+        jss_JcEmailServerConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_NAME];
     jt2 = s_JcDomSearchHelper_m_jm__getNode_2(jt1, v_l__childNodeList);
     if jxp return JNULL;

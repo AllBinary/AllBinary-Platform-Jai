@@ -111,10 +111,13 @@
 //@fld Q_f__baseGameStatistics
 jsv_JcStartCanvas: [2] JV;
 X_JcStartCanvas_f_id :: 0;
+jck_X_JcStartCanvas_f_id :: true;
 X_JcStartCanvas_f_BOT__GAME__STATS :: 1;
+jck_X_JcStartCanvas_f_BOT__GAME__STATS :: true;
 jsd_JcStartCanvas :: () {
     jsv_JcStartCanvas[0] = jI(0);
     jsv_JcStartCanvas[1] = JNULL;
+    s_JcStartCanvas_m_jclinitBlockConst_0();
 }
 jci_JcStartCanvas: bool;
 jcf_JcStartCanvas: bool;
@@ -653,8 +656,10 @@ i_JcStartCanvas_m_jm__getCustomCommands_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jt3 = jr_getf(jt2, Q_f__DISPLAY);
         if jxp return JNULL;
-        jss_JcGameInputMappingCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcGameInputMappingCanvas_f_DISPLAY {
+            jss_JcGameInputMappingCanvas();
+            if jxp return JNULL;
+        }
         jt4 = jsv_JcGameInputMappingCanvas[X_JcGameInputMappingCanvas_f_DISPLAY];
         jt5 = jr_getf(v_l__gameCommandsFactory, Q_f__DISPLAY__ABOUT);
         if jxp return JNULL;
@@ -713,12 +718,16 @@ i_JcStartCanvas_m_jm__getCustomCommands_0 :: (jthis: JV) -> JV {
             jt3 = jr_send(jt2, Z_jm__isOverScan_0, JV.[]);
             if jxp break jty1;
             v_l__isOverScan = jt3;
-            jss_JcSWTUtil();
-            if jxp break jty1;
+            #if !jck_X_JcSWTUtil_f_isSWT {
+                jss_JcSWTUtil();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT];
             if jr_tb(jt1) {
-                jss_JcGameInputMappingCanvas();
-                if jxp break jty1;
+                #if !jck_X_JcGameInputMappingCanvas_f_DISPLAY {
+                    jss_JcGameInputMappingCanvas();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcGameInputMappingCanvas[X_JcGameInputMappingCanvas_f_DISPLAY];
                 jt2 = jr_send(v_l__commandList, Z_jm__add_1, JV.[jt1]);
                 if jxp break jty1;
@@ -732,8 +741,10 @@ i_JcStartCanvas_m_jm__getCustomCommands_0 :: (jthis: JV) -> JV {
                     if jxp break jty1;
                     jt2 = jr_send(v_l__commandList, Z_jm__add_1, JV.[jt1]);
                     if jxp break jty1;
-                    jss_JcGameInputMappingCanvas();
-                    if jxp break jty1;
+                    #if !jck_X_JcGameInputMappingCanvas_f_DISPLAY {
+                        jss_JcGameInputMappingCanvas();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcGameInputMappingCanvas[X_JcGameInputMappingCanvas_f_DISPLAY];
                     jt2 = jr_send(v_l__commandList, Z_jm__add_1, JV.[jt1]);
                     if jxp break jty1;
@@ -1824,8 +1835,10 @@ i_JcStartCanvas_m_jm__isSingleThread_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jb1 = jr_tb(jt2);
     if !jb1 {
-        jss_JcSWTUtil();
-        if jxp return JNULL;
+        #if !jck_X_JcSWTUtil_f_isSWT {
+            jss_JcSWTUtil();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT];
         jb1 = jr_tb(jt3);
     }
@@ -1877,5 +1890,10 @@ i_JcStartCanvas_m_jm__getType_0 :: (jthis: JV) -> JV {
     jt1 = jr_supsend(jthis, jdesc_JcRunnableCanvas(), Z_jm__getType_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcStartCanvas_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcStartCanvas[X_JcStartCanvas_f_id] = jI(0);
+    jsv_JcStartCanvas[X_JcStartCanvas_f_BOT__GAME__STATS] = jr_s("Bot Game Statistics: ");
+    return JNULL;
 }
 

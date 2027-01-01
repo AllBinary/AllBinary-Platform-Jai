@@ -7,6 +7,7 @@
 //@fld Q_f__cellPositionsUtil
 jsv_JcLayerCoveringCellPositionsUtil: [1] JV;
 X_JcLayerCoveringCellPositionsUtil_f_instance :: 0;
+jck_X_JcLayerCoveringCellPositionsUtil_f_instance :: false;
 jsd_JcLayerCoveringCellPositionsUtil :: () {
     jsv_JcLayerCoveringCellPositionsUtil[0] = JNULL;
 }

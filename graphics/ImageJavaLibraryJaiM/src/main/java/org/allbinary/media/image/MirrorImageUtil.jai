@@ -8,6 +8,7 @@
 //@fld Q_f__imageUtil
 jsv_JcMirrorImageUtil: [1] JV;
 X_JcMirrorImageUtil_f_instance :: 0;
+jck_X_JcMirrorImageUtil_f_instance :: false;
 jsd_JcMirrorImageUtil :: () {
     jsv_JcMirrorImageUtil[0] = JNULL;
 }
@@ -138,8 +139,10 @@ i_JcMirrorImageUtil_m_jm__getImage_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> J
         if jxp return JNULL;
         jt3 = jr_send(v_l__tx, Z_jm__translate_2, JV.[jI(0), jt2]);
         if jxp return JNULL;
-        jss_JcAffineTransformOp();
-        if jxp return JNULL;
+        #if !jck_X_JcAffineTransformOp_f_TYPE__NEAREST__NEIGHBOR {
+            jss_JcAffineTransformOp();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcAffineTransformOp[X_JcAffineTransformOp_f_TYPE__NEAREST__NEIGHBOR];
         jt2 = s_JcAffineTransformOp_m_jnew_2(v_l__tx, jt1);
         if jxp return JNULL;
@@ -160,8 +163,10 @@ i_JcMirrorImageUtil_m_jm__getImage_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> J
         if jxp return JNULL;
         jt3 = jr_send(v_l__tx, Z_jm__translate_2, JV.[jt2, jI(0)]);
         if jxp return JNULL;
-        jss_JcAffineTransformOp();
-        if jxp return JNULL;
+        #if !jck_X_JcAffineTransformOp_f_TYPE__NEAREST__NEIGHBOR {
+            jss_JcAffineTransformOp();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcAffineTransformOp[X_JcAffineTransformOp_f_TYPE__NEAREST__NEIGHBOR];
         jt2 = s_JcAffineTransformOp_m_jnew_2(v_l__tx, jt1);
         if jxp return JNULL;

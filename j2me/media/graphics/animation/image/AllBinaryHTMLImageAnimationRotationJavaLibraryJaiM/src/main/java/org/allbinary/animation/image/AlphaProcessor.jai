@@ -5,6 +5,7 @@
 //@sel Z_jm__setAlpha_4
 jsv_JcAlphaProcessor: [1] JV;
 X_JcAlphaProcessor_f_instanceC :: 0;
+jck_X_JcAlphaProcessor_f_instanceC :: false;
 jsd_JcAlphaProcessor :: () {
     jsv_JcAlphaProcessor[0] = JNULL;
 }

@@ -6,6 +6,7 @@
 //@sel Z_jm__elementAt_2
 jsv_JcVectorUtil: [1] JV;
 X_JcVectorUtil_f_instance :: 0;
+jck_X_JcVectorUtil_f_instance :: false;
 jsd_JcVectorUtil :: () {
     jsv_JcVectorUtil[0] = JNULL;
 }

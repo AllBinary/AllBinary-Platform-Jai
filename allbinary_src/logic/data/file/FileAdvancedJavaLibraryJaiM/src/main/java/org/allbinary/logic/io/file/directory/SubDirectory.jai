@@ -10,6 +10,7 @@
 //@fld Q_f__directory
 jsv_JcSubDirectory: [1] JV;
 X_JcSubDirectory_f_instance :: 0;
+jck_X_JcSubDirectory_f_instance :: false;
 jsd_JcSubDirectory :: () {
     jsv_JcSubDirectory[0] = JNULL;
 }

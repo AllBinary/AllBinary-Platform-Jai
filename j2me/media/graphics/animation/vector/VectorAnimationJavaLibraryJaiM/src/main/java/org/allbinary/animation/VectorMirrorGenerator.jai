@@ -9,6 +9,7 @@
 //@fld Q_f__vectorAnimationUtil
 jsv_JcVectorMirrorGenerator: [1] JV;
 X_JcVectorMirrorGenerator_f_instance :: 0;
+jck_X_JcVectorMirrorGenerator_f_instance :: false;
 jsd_JcVectorMirrorGenerator :: () {
     jsv_JcVectorMirrorGenerator[0] = JNULL;
 }

@@ -5,6 +5,7 @@
 //@sel Z_jm__setFullScreen_1
 jsv_JcActivityFractureUtilAPI30: [1] JV;
 X_JcActivityFractureUtilAPI30_f_instance30 :: 0;
+jck_X_JcActivityFractureUtilAPI30_f_instance30 :: false;
 jsd_JcActivityFractureUtilAPI30 :: () {
     jsv_JcActivityFractureUtilAPI30[0] = JNULL;
 }
@@ -101,15 +102,19 @@ i_JcActivityFractureUtilAPI30_m_jm__setFullScreen_1 :: (jthis: JV, a1: JV) -> JV
     jt2 = s_JcWindowCompat_m_jm__getInsetsController_2(v_l__window, jt1);
     if jxp return JNULL;
     v_l__windowInsetsController = jt2;
-    jss_JcWindowInsetsCompat();
-    if jxp return JNULL;
+    #if !jck_X_JcWindowInsetsCompat_f_Type {
+        jss_JcWindowInsetsCompat();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcWindowInsetsCompat[X_JcWindowInsetsCompat_f_Type];
     jt2 = jr_send(jt1, Z_jm__systemBars_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__windowInsetsController, Z_jm__hide_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcWindowInsetsControllerCompat();
-    if jxp return JNULL;
+    #if !jck_X_JcWindowInsetsControllerCompat_f_BEHAVIOR__SHOW__TRANSIENT__BARS__BY__SWIPE {
+        jss_JcWindowInsetsControllerCompat();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcWindowInsetsControllerCompat[X_JcWindowInsetsControllerCompat_f_BEHAVIOR__SHOW__TRANSIENT__BARS__BY__SWIPE];
     jt2 = jr_send(v_l__windowInsetsController, Z_jm__setSystemBarsBehavior_1, JV.[jt1]);
     if jxp return JNULL;

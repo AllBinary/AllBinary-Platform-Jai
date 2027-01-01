@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcGeneratorTransformInfoData_0
 jsv_JcGeneratorTransformInfoData: [1] JV;
 X_JcGeneratorTransformInfoData_f_NAME :: 0;
+jck_X_JcGeneratorTransformInfoData_f_NAME :: true;
 jsd_JcGeneratorTransformInfoData :: () {
     jsv_JcGeneratorTransformInfoData[0] = JNULL;
+    s_JcGeneratorTransformInfoData_m_jclinitBlockConst_0();
 }
 jci_JcGeneratorTransformInfoData: bool;
 jcf_JcGeneratorTransformInfoData: bool;
@@ -71,6 +73,10 @@ i_JcGeneratorTransformInfoData_m_jinit__JcGeneratorTransformInfoData_0 :: (jthis
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcGeneratorTransformInfoData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGeneratorTransformInfoData[X_JcGeneratorTransformInfoData_f_NAME] = jr_s("GENERATOR_TRANSFORM_INFO_NAME");
     return JNULL;
 }
 

@@ -19,11 +19,17 @@
 //@fld Q_f__isDebug
 jsv_JcEmail: [6] JV;
 X_JcEmail_f_DEBUG :: 0;
+jck_X_JcEmail_f_DEBUG :: true;
 X_JcEmail_f_SMTP__HOST :: 1;
+jck_X_JcEmail_f_SMTP__HOST :: true;
 X_JcEmail_f_SMTP__PORT :: 2;
+jck_X_JcEmail_f_SMTP__PORT :: true;
 X_JcEmail_f_SMTP__USER :: 3;
+jck_X_JcEmail_f_SMTP__USER :: true;
 X_JcEmail_f_SMTP__RETURN__ADDRESS :: 4;
+jck_X_JcEmail_f_SMTP__RETURN__ADDRESS :: true;
 X_JcEmail_f_SMTP__LOCAL__HOST :: 5;
+jck_X_JcEmail_f_SMTP__LOCAL__HOST :: true;
 jsd_JcEmail :: () {
     jsv_JcEmail[0] = JNULL;
     jsv_JcEmail[1] = JNULL;
@@ -31,6 +37,7 @@ jsd_JcEmail :: () {
     jsv_JcEmail[3] = JNULL;
     jsv_JcEmail[4] = JNULL;
     jsv_JcEmail[5] = JNULL;
+    s_JcEmail_m_jclinitBlockConst_0();
 }
 jci_JcEmail: bool;
 jcf_JcEmail: bool;
@@ -270,8 +277,10 @@ i_JcEmail_m_jm__init_7 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -335,8 +344,10 @@ i_JcEmail_m_jm__init_8 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6
         jt2 = jr_send(jt1, Z_jm__isEmpty_1, JV.[v_l__hostName]);
         if jxp break jty1;
         if jr_tb(jt2) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -364,8 +375,10 @@ i_JcEmail_m_jm__init_8 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -428,8 +441,10 @@ i_JcEmail_m_jm__init_8 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__msg);
     if jxp return JNULL;
-    jss_JcMessage();
-    if jxp return JNULL;
+    #if !jck_X_JcMessage_f_RecipientType {
+        jss_JcMessage();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcMessage[X_JcMessage_f_RecipientType];
     jt3 = jr_getf(jt2, Q_f__TO);
     if jxp return JNULL;
@@ -437,8 +452,10 @@ i_JcEmail_m_jm__init_8 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__msg);
     if jxp return JNULL;
-    jss_JcMessage();
-    if jxp return JNULL;
+    #if !jck_X_JcMessage_f_RecipientType {
+        jss_JcMessage();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcMessage[X_JcMessage_f_RecipientType];
     jt3 = jr_getf(jt2, Q_f__CC);
     if jxp return JNULL;
@@ -446,8 +463,10 @@ i_JcEmail_m_jm__init_8 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__msg);
     if jxp return JNULL;
-    jss_JcMessage();
-    if jxp return JNULL;
+    #if !jck_X_JcMessage_f_RecipientType {
+        jss_JcMessage();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcMessage[X_JcMessage_f_RecipientType];
     jt3 = jr_getf(jt2, Q_f__BCC);
     if jxp return JNULL;
@@ -540,8 +559,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__hashMap = jt2;
-        jss_JcEmailData();
-        if jxp break jty1;
+        #if !jck_X_JcEmailData_f_SERVER {
+            jss_JcEmailData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcEmailData[X_JcEmailData_f_SERVER];
         jt2 = jr_getf(jthis, Q_f__properties);
         if jxp break jty1;
@@ -564,8 +585,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
                 jb1 = jr_lt(jt1, jt2);
                 if jxp break jty1;
                 if !(jb1) break jl2;
-                jss_JcEmailData();
-                if jxp break jty1;
+                #if !jck_X_JcEmailData_f_FROM {
+                    jss_JcEmailData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcEmailData[X_JcEmailData_f_FROM];
                 jt2 = jr_aget(v_l__addresses, v_l__index);
                 if jxp break jty1;
@@ -579,8 +602,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
         }
         jt1 = jr_getf(jthis, Q_f__msg);
         if jxp break jty1;
-        jss_JcMessage();
-        if jxp break jty1;
+        #if !jck_X_JcMessage_f_RecipientType {
+            jss_JcMessage();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcMessage[X_JcMessage_f_RecipientType];
         jt3 = jr_getf(jt2, Q_f__TO);
         if jxp break jty1;
@@ -596,8 +621,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
                 jb1 = jr_lt(jt1, jt2);
                 if jxp break jty1;
                 if !(jb1) break jl3;
-                jss_JcEmailData();
-                if jxp break jty1;
+                #if !jck_X_JcEmailData_f_TO {
+                    jss_JcEmailData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcEmailData[X_JcEmailData_f_TO];
                 jt2 = jr_aget(v_l__addresses, v_l__index);
                 if jxp break jty1;
@@ -611,8 +638,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
         }
         jt1 = jr_getf(jthis, Q_f__msg);
         if jxp break jty1;
-        jss_JcMessage();
-        if jxp break jty1;
+        #if !jck_X_JcMessage_f_RecipientType {
+            jss_JcMessage();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcMessage[X_JcMessage_f_RecipientType];
         jt3 = jr_getf(jt2, Q_f__CC);
         if jxp break jty1;
@@ -628,8 +657,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
                 jb1 = jr_lt(jt1, jt2);
                 if jxp break jty1;
                 if !(jb1) break jl4;
-                jss_JcEmailData();
-                if jxp break jty1;
+                #if !jck_X_JcEmailData_f_CC {
+                    jss_JcEmailData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcEmailData[X_JcEmailData_f_CC];
                 jt2 = jr_aget(v_l__addresses, v_l__index);
                 if jxp break jty1;
@@ -643,8 +674,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
         }
         jt1 = jr_getf(jthis, Q_f__msg);
         if jxp break jty1;
-        jss_JcMessage();
-        if jxp break jty1;
+        #if !jck_X_JcMessage_f_RecipientType {
+            jss_JcMessage();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcMessage[X_JcMessage_f_RecipientType];
         jt3 = jr_getf(jt2, Q_f__BCC);
         if jxp break jty1;
@@ -660,8 +693,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
                 jb1 = jr_lt(jt1, jt2);
                 if jxp break jty1;
                 if !(jb1) break jl5;
-                jss_JcEmailData();
-                if jxp break jty1;
+                #if !jck_X_JcEmailData_f_BCC {
+                    jss_JcEmailData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcEmailData[X_JcEmailData_f_BCC];
                 jt2 = jr_aget(v_l__addresses, v_l__index);
                 if jxp break jty1;
@@ -673,8 +708,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
                 if jxp break jty1;
             }
         }
-        jss_JcEmailData();
-        if jxp break jty1;
+        #if !jck_X_JcEmailData_f_SUBJECT {
+            jss_JcEmailData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcEmailData[X_JcEmailData_f_SUBJECT];
         jt2 = jr_getf(jthis, Q_f__msg);
         if jxp break jty1;
@@ -701,8 +738,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
                 jt2 = jr_send(jt1, Z_jm__getContent_0, JV.[]);
                 if jxp break jty1;
                 v_l__content = jt2;
-                jss_JcEmailData();
-                if jxp break jty1;
+                #if !jck_X_JcEmailData_f_CONTENT {
+                    jss_JcEmailData();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcEmailData[X_JcEmailData_f_CONTENT];
                 jt2 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, v_l__content]);
                 if jxp break jty1;
@@ -719,8 +758,10 @@ i_JcEmail_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -749,8 +790,10 @@ i_JcEmail_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     v_l__node: JV;
     jt1, jt2, jt3: JV;
-    jss_JcEmailData();
-    if jxp return JNULL;
+    #if !jck_X_JcEmailData_f_NAME {
+        jss_JcEmailData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcEmailData[X_JcEmailData_f_NAME];
     jt2 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
@@ -769,6 +812,15 @@ i_JcEmail_m_jm__toXmlDoc_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_throw(jt3);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcEmail_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcEmail[X_JcEmail_f_DEBUG] = jr_s("mail.debug");
+    jsv_JcEmail[X_JcEmail_f_SMTP__HOST] = jr_s("mail.smtp.host");
+    jsv_JcEmail[X_JcEmail_f_SMTP__PORT] = jr_s("mail.smtp.port");
+    jsv_JcEmail[X_JcEmail_f_SMTP__USER] = jr_s("mail.smtp.user");
+    jsv_JcEmail[X_JcEmail_f_SMTP__RETURN__ADDRESS] = jr_s("mail.from");
+    jsv_JcEmail[X_JcEmail_f_SMTP__LOCAL__HOST] = jr_s("mail.smtp.localhost");
     return JNULL;
 }
 

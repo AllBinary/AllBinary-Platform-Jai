@@ -186,8 +186,10 @@ i_JcBasicPersitance_m_jm__delete_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jfe1: bool;
     jfv1: JV;
     jex2: JV;
-    jss_JcNullRecordStore();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE];
     v_l__recordStore = jt1;
     jfs1 = 0;

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcMESSAGES_0
 jsv_JcMESSAGES: [1] JV;
 X_JcMESSAGES_f_CONTACTADMIN :: 0;
+jck_X_JcMESSAGES_f_CONTACTADMIN :: false;
 jsd_JcMESSAGES :: () {
     jsv_JcMESSAGES[0] = JNULL;
 }

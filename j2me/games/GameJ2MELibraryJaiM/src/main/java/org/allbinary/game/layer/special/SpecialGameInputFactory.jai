@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcSpecialGameInputFactory_0
 jsv_JcSpecialGameInputFactory: [1] JV;
 X_JcSpecialGameInputFactory_f_NO__SPECIAL__GAME__INPUT :: 0;
+jck_X_JcSpecialGameInputFactory_f_NO__SPECIAL__GAME__INPUT :: false;
 jsd_JcSpecialGameInputFactory :: () {
     jsv_JcSpecialGameInputFactory[0] = JNULL;
 }

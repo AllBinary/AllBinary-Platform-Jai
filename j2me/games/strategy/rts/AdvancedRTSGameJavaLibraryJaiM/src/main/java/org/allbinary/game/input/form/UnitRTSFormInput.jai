@@ -9,6 +9,7 @@
 //@fld Q_f__newUnitGameNotificationEvent
 jsv_JcUnitRTSFormInput: [1] JV;
 X_JcUnitRTSFormInput_f_DECAL__ID :: 0;
+jck_X_JcUnitRTSFormInput_f_DECAL__ID :: false;
 jsd_JcUnitRTSFormInput :: () {
     jsv_JcUnitRTSFormInput[0] = JNULL;
 }
@@ -132,8 +133,10 @@ i_JcUnitRTSFormInput_m_jinit__JcUnitRTSFormInput_1 :: (jthis: JV, a1: JV) -> JV 
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__getHashtable_0, JV.[]);
     if jxp return JNULL;
-    jss_JcWorkWaypoint();
-    if jxp return JNULL;
+    #if !jck_X_JcWorkWaypoint_f_ID {
+        jss_JcWorkWaypoint();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWorkWaypoint[X_JcWorkWaypoint_f_ID];
     jt3 = jr_send(v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, JV.[jI(50)]);
     if jxp return JNULL;
@@ -205,8 +208,10 @@ i_JcUnitRTSFormInput_m_jm__processGameSpecific_5 :: (jthis: JV, a1: JV, a2: JV, 
     v_l__geographicMapCellPosition = jt1;
     jt1 = jr_send(jthis, Z_jm__getHashtable_0, JV.[]);
     if jxp return JNULL;
-    jss_JcLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcLayer_f_ID {
+        jss_JcLayer();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcLayer[X_JcLayer_f_ID];
     jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__associatedRtsLayer]);
     if jxp return JNULL;
@@ -355,8 +360,10 @@ i_JcUnitRTSFormInput_m_jm__attemptBuild_5 :: (jthis: JV, a1: JV, a2: JV, a3: JV,
         if jxp return JNULL;
         jt2 = jr_send(jt1, Z_jm__set_2, JV.[v_l__layerInterface, v_l__associatedRtsLayer]);
         if jxp return JNULL;
-        jss_JcPlayersSingletonFactory();
-        if jxp return JNULL;
+        #if !jck_X_JcPlayersSingletonFactory_f_total {
+            jss_JcPlayersSingletonFactory();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPlayersSingletonFactory[X_JcPlayersSingletonFactory_f_total];
         jt2 = jr_send(v_l__layerManager, Z_jm__appendAt_2, JV.[v_l__layerInterface, jt1]);
         if jxp return JNULL;

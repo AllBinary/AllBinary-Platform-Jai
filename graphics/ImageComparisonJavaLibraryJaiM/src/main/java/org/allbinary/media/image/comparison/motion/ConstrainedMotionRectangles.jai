@@ -9,8 +9,10 @@
 //@fld Q_f__motionRectangleConstraintsInterface
 jsv_JcConstrainedMotionRectangles: [1] JV;
 X_JcConstrainedMotionRectangles_f_NAME :: 0;
+jck_X_JcConstrainedMotionRectangles_f_NAME :: true;
 jsd_JcConstrainedMotionRectangles :: () {
     jsv_JcConstrainedMotionRectangles[0] = JNULL;
+    s_JcConstrainedMotionRectangles_m_jclinitBlockConst_0();
 }
 jci_JcConstrainedMotionRectangles: bool;
 jcf_JcConstrainedMotionRectangles: bool;
@@ -220,6 +222,10 @@ i_JcConstrainedMotionRectangles_m_jm__setMotionRectangleConstraintsInterface_1 :
     v_l__motionRectangleConstraintsInterface: JV = a1;
     jr_setf(jthis, Q_f__motionRectangleConstraintsInterface, v_l__motionRectangleConstraintsInterface);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcConstrainedMotionRectangles_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcConstrainedMotionRectangles[X_JcConstrainedMotionRectangles_f_NAME] = jr_s("constrainedMotionRectangles_");
     return JNULL;
 }
 

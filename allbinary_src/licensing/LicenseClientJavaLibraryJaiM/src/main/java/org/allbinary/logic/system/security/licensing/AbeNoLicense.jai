@@ -12,6 +12,7 @@
 //@fld Q_f__serverVector
 jsv_JcAbeNoLicense: [1] JV;
 X_JcAbeNoLicense_f_abeNoLicense :: 0;
+jck_X_JcAbeNoLicense_f_abeNoLicense :: false;
 jsd_JcAbeNoLicense :: () {
     jsv_JcAbeNoLicense[0] = JNULL;
 }

@@ -8,6 +8,7 @@
 //@sel Z_jm__getControls_0
 jsv_JcNoPlayer: [1] JV;
 X_JcNoPlayer_f_NO__PLAYER :: 0;
+jck_X_JcNoPlayer_f_NO__PLAYER :: false;
 jsd_JcNoPlayer :: () {
     jsv_JcNoPlayer[0] = JNULL;
 }

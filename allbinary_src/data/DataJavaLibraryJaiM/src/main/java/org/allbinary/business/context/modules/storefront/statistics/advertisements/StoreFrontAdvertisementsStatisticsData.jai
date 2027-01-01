@@ -5,6 +5,7 @@
 //@fld Q_f__NAME
 jsv_JcStoreFrontAdvertisementsStatisticsData: [1] JV;
 X_JcStoreFrontAdvertisementsStatisticsData_f_instance :: 0;
+jck_X_JcStoreFrontAdvertisementsStatisticsData_f_instance :: false;
 jsd_JcStoreFrontAdvertisementsStatisticsData :: () {
     jsv_JcStoreFrontAdvertisementsStatisticsData[0] = JNULL;
 }

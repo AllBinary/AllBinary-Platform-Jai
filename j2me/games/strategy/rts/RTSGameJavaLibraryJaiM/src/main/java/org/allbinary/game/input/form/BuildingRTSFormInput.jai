@@ -464,8 +464,10 @@ i_JcBuildingRTSFormInput_m_jm__buildFromMotionInput_4 :: (jthis: JV, a1: JV, a2:
     jt1 = jr_send(jthis, Z_jm__getSelectedGeographicCellPosition_0, JV.[]);
     if jxp return JNULL;
     v_l__geographicMapCellPosition = jt1;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     if !jr_jeq(v_l__geographicMapCellPosition, jt1) {
         jt1 = jr_send(jthis, Z_jm__isPositionBlocked_0, JV.[]);

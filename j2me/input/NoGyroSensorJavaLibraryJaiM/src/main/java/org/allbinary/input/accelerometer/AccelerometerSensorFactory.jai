@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAccelerometerSensorFactory_0
 jsv_JcAccelerometerSensorFactory: [1] JV;
 X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor :: 0;
+jck_X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor :: false;
 jsd_JcAccelerometerSensorFactory :: () {
     jsv_JcAccelerometerSensorFactory[0] = JNULL;
 }
@@ -38,8 +39,10 @@ jdisp_JcAccelerometerSensorFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcAccelerometerSensorFactory :: () -> JV {
     jt1: JV;
-    jss_JcAllBinaryOrientationSensor();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR {
+        jss_JcAllBinaryOrientationSensor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryOrientationSensor[X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR];
     jsv_JcAccelerometerSensorFactory[X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor] = jt1;
     return JNULL;

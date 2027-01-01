@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcTextureAttributePointerOpenGLProcessor: [1] JV;
 X_JcTextureAttributePointerOpenGLProcessor_f_instance :: 0;
+jck_X_JcTextureAttributePointerOpenGLProcessor_f_instance :: false;
 jsd_JcTextureAttributePointerOpenGLProcessor :: () {
     jsv_JcTextureAttributePointerOpenGLProcessor[0] = JNULL;
 }

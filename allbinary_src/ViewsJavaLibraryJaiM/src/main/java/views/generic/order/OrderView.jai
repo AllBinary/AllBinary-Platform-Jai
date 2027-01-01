@@ -112,8 +112,10 @@ i_JcOrderView_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_ID {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcOrderData[X_JcOrderData_f_ID];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -176,8 +178,10 @@ i_JcOrderView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -225,8 +229,10 @@ i_JcOrderView_m_jm__view_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

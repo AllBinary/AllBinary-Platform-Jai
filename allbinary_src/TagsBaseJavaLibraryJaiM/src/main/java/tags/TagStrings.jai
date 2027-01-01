@@ -5,6 +5,7 @@
 //@fld Q_f__DO__START__TAG
 jsv_JcTagStrings: [1] JV;
 X_JcTagStrings_f_instance :: 0;
+jck_X_JcTagStrings_f_instance :: false;
 jsd_JcTagStrings :: () {
     jsv_JcTagStrings[0] = JNULL;
 }

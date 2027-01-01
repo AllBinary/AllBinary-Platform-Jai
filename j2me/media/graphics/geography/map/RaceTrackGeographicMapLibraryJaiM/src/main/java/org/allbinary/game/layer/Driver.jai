@@ -13,6 +13,7 @@
 //@fld Q_f__aggression
 jsv_JcDriver: [1] JV;
 X_JcDriver_f_NULL__DRIVER :: 0;
+jck_X_JcDriver_f_NULL__DRIVER :: false;
 jsd_JcDriver :: () {
     jsv_JcDriver[0] = JNULL;
 }

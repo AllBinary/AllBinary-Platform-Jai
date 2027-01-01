@@ -86,8 +86,10 @@ i_JcGeographicMapCellHistoryProgress_m_jinit__JcGeographicMapCellHistoryProgress
     if jxp return JNULL;
     jr_setf(jthis, Q_f__totalVisitedArray, jt2);
     if jxp return JNULL;
-    jss_JcGeographicMapCellHistory();
-    if jxp return JNULL;
+    #if !jck_X_JcGeographicMapCellHistory_f_NULL__GEOGRPAHIC__MAP__HISTORY__ARRAY {
+        jss_JcGeographicMapCellHistory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGeographicMapCellHistory[X_JcGeographicMapCellHistory_f_NULL__GEOGRPAHIC__MAP__HISTORY__ARRAY];
     jr_setf(jthis, Q_f__geographicMapCellHistoryArray, jt1);
     if jxp return JNULL;

@@ -10,6 +10,7 @@
 //@fld Q_f__imageUtil
 jsv_JcImagesRatioUtil: [1] JV;
 X_JcImagesRatioUtil_f_instance :: 0;
+jck_X_JcImagesRatioUtil_f_instance :: false;
 jsd_JcImagesRatioUtil :: () {
     jsv_JcImagesRatioUtil[0] = JNULL;
 }

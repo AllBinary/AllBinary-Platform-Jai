@@ -105,8 +105,10 @@ i_JcItemView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_send(v_l__hashMap, Z_jm__keySet_0, JV.[]);
     if jxp return JNULL;
     v_l__keySet = jt1;
-    jss_JcItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcItemData_f_ITEM {
+        jss_JcItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcItemData[X_JcItemData_f_ITEM];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;
@@ -153,8 +155,10 @@ i_JcItemView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_NAME {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;

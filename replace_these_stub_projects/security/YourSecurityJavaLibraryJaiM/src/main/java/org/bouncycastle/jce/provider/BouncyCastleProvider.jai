@@ -5,7 +5,9 @@
 //@sel Z_jm__setParameter_2
 jsv_JcBouncyCastleProvider: [2] JV;
 X_JcBouncyCastleProvider_f_info :: 0;
+jck_X_JcBouncyCastleProvider_f_info :: false;
 X_JcBouncyCastleProvider_f_PROVIDER__NAME :: 1;
+jck_X_JcBouncyCastleProvider_f_PROVIDER__NAME :: false;
 jsd_JcBouncyCastleProvider :: () {
     jsv_JcBouncyCastleProvider[0] = JNULL;
     jsv_JcBouncyCastleProvider[1] = JNULL;

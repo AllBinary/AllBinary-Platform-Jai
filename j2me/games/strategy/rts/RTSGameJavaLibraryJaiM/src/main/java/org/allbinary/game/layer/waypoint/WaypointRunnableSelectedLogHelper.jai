@@ -8,6 +8,7 @@
 //@fld Q_f__commonStrings
 jsv_JcWaypointRunnableSelectedLogHelper: [1] JV;
 X_JcWaypointRunnableSelectedLogHelper_f_instanceC :: 0;
+jck_X_JcWaypointRunnableSelectedLogHelper_f_instanceC :: false;
 jsd_JcWaypointRunnableSelectedLogHelper :: () {
     jsv_JcWaypointRunnableSelectedLogHelper[0] = JNULL;
 }

@@ -9,8 +9,10 @@
 //@sel Z_jm__isPixelDeltaLikelyPartOfMotionRectangle_2
 jsv_JcAllMotionRectangles: [1] JV;
 X_JcAllMotionRectangles_f_NAME :: 0;
+jck_X_JcAllMotionRectangles_f_NAME :: true;
 jsd_JcAllMotionRectangles :: () {
     jsv_JcAllMotionRectangles[0] = JNULL;
+    s_JcAllMotionRectangles_m_jclinitBlockConst_0();
 }
 jci_JcAllMotionRectangles: bool;
 jcf_JcAllMotionRectangles: bool;
@@ -347,5 +349,9 @@ i_JcAllMotionRectangles_m_jm__isPixelDeltaLikelyPartOfMotionRectangle_2 :: (jthi
         return jB(true);
     }
     return jB(false);
+}
+s_JcAllMotionRectangles_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAllMotionRectangles[X_JcAllMotionRectangles_f_NAME] = jr_s("allMotionRectangles_");
+    return JNULL;
 }
 

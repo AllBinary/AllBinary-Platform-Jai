@@ -5,6 +5,7 @@
 //@fld Q_f__NAME
 jsv_JcColorsData: [1] JV;
 X_JcColorsData_f_instance :: 0;
+jck_X_JcColorsData_f_instance :: false;
 jsd_JcColorsData :: () {
     jsv_JcColorsData[0] = JNULL;
 }

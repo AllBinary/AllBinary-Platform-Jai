@@ -15,6 +15,7 @@
 //@fld Q_f__GAME__FEATURE__CHANGED
 jsv_JcGameFeatureUtil: [1] JV;
 X_JcGameFeatureUtil_f_instance :: 0;
+jck_X_JcGameFeatureUtil_f_instance :: false;
 jsd_JcGameFeatureUtil :: () {
     jsv_JcGameFeatureUtil[0] = JNULL;
 }

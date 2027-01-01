@@ -204,8 +204,10 @@ i_JcCreateIconImagesJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     v_l__layout = jt1;
     jt1 = jr_send(jthis, Z_jm__setLayout_1, JV.[v_l__layout]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -217,8 +219,10 @@ i_JcCreateIconImagesJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt6 = jr_send(jt4, Z_jm__addComponent_1, JV.[jt5]);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt8 = jr_send(jt6, Z_jm__addGap_3, JV.[jI(0), jI(335), jt7]);
     if jxp return JNULL;
@@ -226,8 +230,10 @@ i_JcCreateIconImagesJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt10 = jr_send(v_l__layout, Z_jm__setHorizontalGroup_1, JV.[jt9]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -241,8 +247,10 @@ i_JcCreateIconImagesJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt7 = jr_send(jt5, Z_jm__addComponent_1, JV.[jt6]);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt8 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt9 = jr_send(jt7, Z_jm__addContainerGap_2, JV.[jI(286), jt8]);
     if jxp return JNULL;

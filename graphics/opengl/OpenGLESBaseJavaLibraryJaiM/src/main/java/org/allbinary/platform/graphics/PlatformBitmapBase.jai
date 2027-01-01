@@ -9,6 +9,7 @@
 //@fld Q_f__basicColor
 jsv_JcPlatformBitmapBase: [1] JV;
 X_JcPlatformBitmapBase_f_NULL__PLATFORM__BITMAP__BASE :: 0;
+jck_X_JcPlatformBitmapBase_f_NULL__PLATFORM__BITMAP__BASE :: false;
 jsd_JcPlatformBitmapBase :: () {
     jsv_JcPlatformBitmapBase[0] = JNULL;
 }
@@ -105,8 +106,10 @@ i_JcPlatformBitmapBase_m_jm__getHeight_0 :: (jthis: JV) -> JV {
 }
 i_JcPlatformBitmapBase_m_jm__getImage_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     return jt1;
 }

@@ -9,6 +9,7 @@
 //@fld Q_f__maxPaths
 jsv_JcBasicGeographicMapExtractedPathsCacheFactory: [1] JV;
 X_JcBasicGeographicMapExtractedPathsCacheFactory_f_instance :: 0;
+jck_X_JcBasicGeographicMapExtractedPathsCacheFactory_f_instance :: false;
 jsd_JcBasicGeographicMapExtractedPathsCacheFactory :: () {
     jsv_JcBasicGeographicMapExtractedPathsCacheFactory[0] = JNULL;
 }

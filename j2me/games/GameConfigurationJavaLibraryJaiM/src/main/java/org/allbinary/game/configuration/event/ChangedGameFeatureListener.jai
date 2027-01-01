@@ -5,6 +5,7 @@
 //@sel Z_jm__isChangedGameConfiguration_1
 jsv_JcChangedGameFeatureListener: [1] JV;
 X_JcChangedGameFeatureListener_f_gameFeatureListener :: 0;
+jck_X_JcChangedGameFeatureListener_f_gameFeatureListener :: false;
 jsd_JcChangedGameFeatureListener :: () {
     jsv_JcChangedGameFeatureListener[0] = JNULL;
 }

@@ -13,6 +13,7 @@
 //@fld Q_f__colorArray
 jsv_JcImageModifierUtil: [1] JV;
 X_JcImageModifierUtil_f_instance :: 0;
+jck_X_JcImageModifierUtil_f_instance :: false;
 jsd_JcImageModifierUtil :: () {
     jsv_JcImageModifierUtil[0] = JNULL;
 }
@@ -468,8 +469,10 @@ i_JcImageModifierUtil_m_jm__getImageArray_1 :: (jthis: JV, a1: JV) -> JV {
             v_l__image = jt4;
             jt1 = jr_send(v_l__image, Z_jm__getGraphics_0, JV.[]);
             if jxp break jty1;
-            jss_JcAnchor();
-            if jxp break jty1;
+            #if !jck_X_JcAnchor_f_TOP__LEFT {
+                jss_JcAnchor();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
             jt3 = jr_send(jt1, Z_jm__drawImage_4, JV.[v_l__originalImage, jI(0), jI(0), jt2]);
             if jxp break jty1;

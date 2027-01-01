@@ -80,8 +80,10 @@ i_JcBasicWorkFlowTag_m_jinit__JcBasicWorkFlowTag_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil__BasicWorkFlowTag, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -110,8 +112,10 @@ i_JcBasicWorkFlowTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -135,8 +139,10 @@ i_JcBasicWorkFlowTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         }
         jt1 = jr_send(jthis, Z_jm__getPropertiesHashMap_0, JV.[]);
         if jxp break jty1;
-        jss_JcDynamicObjectData();
-        if jxp break jty1;
+        #if !jck_X_JcDynamicObjectData_f_NAME {
+            jss_JcDynamicObjectData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME];
         jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, jr_s("workflows.template.data.BasicStoreWorkFlow")]);
         if jxp break jty1;
@@ -155,8 +161,10 @@ i_JcBasicWorkFlowTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcStoreWorkFlowTag();
-            if jxp return JNULL;
+            #if !jck_X_JcStoreWorkFlowTag_f_SKIP__BODY {
+                jss_JcStoreWorkFlowTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcStoreWorkFlowTag[X_JcStoreWorkFlowTag_f_SKIP__BODY];
             return jt1;
         }

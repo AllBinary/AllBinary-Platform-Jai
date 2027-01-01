@@ -203,8 +203,10 @@ i_JcWeblisketSession_m_jm__setPassword_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PASSWORD {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserData[X_JcUserData_f_PASSWORD];
     jt3 = jr_send(jt1, Z_jm__setAttribute_2, JV.[jt2, v_l__password]);
     if jxp return JNULL;
@@ -215,8 +217,10 @@ i_JcWeblisketSession_m_jm__setUserName_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt3 = jr_send(jt1, Z_jm__setAttribute_2, JV.[jt2, v_l__userName]);
     if jxp return JNULL;
@@ -227,8 +231,10 @@ i_JcWeblisketSession_m_jm__setPaymentMethod_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_NAME];
     jt3 = jr_send(jt2, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -240,8 +246,10 @@ i_JcWeblisketSession_m_jm__setAuthenticated_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_AUTHENTICATED {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_AUTHENTICATED];
     jt3 = s_JcBooleanFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -256,8 +264,10 @@ i_JcWeblisketSession_m_jm__setRole_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcUserRoleData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
     jt3 = jr_send(jt2, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -270,8 +280,10 @@ i_JcWeblisketSession_m_jm__setAttempts_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_ATTEMPTS {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_ATTEMPTS];
     jt3 = jr_send(jt1, Z_jm__setAttribute_2, JV.[jt2, v_l__value]);
     if jxp return JNULL;
@@ -282,8 +294,10 @@ i_JcWeblisketSession_m_jm__setTimeout_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_TIMEOUT {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_TIMEOUT];
     jt3 = jr_send(jt1, Z_jm__setAttribute_2, JV.[jt2, v_l__value]);
     if jxp return JNULL;
@@ -306,8 +320,10 @@ i_JcWeblisketSession_m_jm__getWebAppPath_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcGLOBALS2();
-    if jxp return JNULL;
+    #if !jck_X_JcGLOBALS2_f_WEBAPPPATH {
+        jss_JcGLOBALS2();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_WEBAPPPATH];
     jt3 = jr_send(jt1, Z_jm__getAttribute_1, JV.[jt2]);
     if jxp return JNULL;
@@ -317,8 +333,10 @@ i_JcWeblisketSession_m_jm__getUserName_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt3 = jr_send(jt1, Z_jm__getAttribute_1, JV.[jt2]);
     if jxp return JNULL;
@@ -328,8 +346,10 @@ i_JcWeblisketSession_m_jm__getPassword_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PASSWORD {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserData[X_JcUserData_f_PASSWORD];
     jt3 = jr_send(jt1, Z_jm__getAttribute_1, JV.[jt2]);
     if jxp return JNULL;
@@ -339,8 +359,10 @@ i_JcWeblisketSession_m_jm__getPaymentMethod_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_NAME];
     jt3 = jr_send(jt2, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -352,8 +374,10 @@ i_JcWeblisketSession_m_jm__getAuthentication_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_AUTHENTICATED {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_AUTHENTICATED];
     jt3 = jr_send(jt1, Z_jm__getAttribute_1, JV.[jt2]);
     if jxp return JNULL;
@@ -363,8 +387,10 @@ i_JcWeblisketSession_m_jm__getAttempts_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_ATTEMPTS {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_ATTEMPTS];
     jt3 = jr_send(jt1, Z_jm__getAttribute_1, JV.[jt2]);
     if jxp return JNULL;
@@ -374,8 +400,10 @@ i_JcWeblisketSession_m_jm__getTimeout_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_TIMEOUT {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_TIMEOUT];
     jt3 = jr_send(jt1, Z_jm__getAttribute_1, JV.[jt2]);
     if jxp return JNULL;
@@ -398,8 +426,10 @@ i_JcWeblisketSession_m_jm__getRole_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcUserRoleData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
     jt3 = jr_send(jt2, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -467,8 +497,10 @@ i_JcWeblisketSession_m_jm__setAuthenticated_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_AUTHENTICATED {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_AUTHENTICATED];
     jt3 = s_JcBooleanFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -482,22 +514,28 @@ i_JcWeblisketSession_m_jm__clear_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_AUTHENTICATED {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_AUTHENTICATED];
     jt3 = jr_send(jt1, Z_jm__removeAttribute_1, JV.[jt2]);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_TIMEOUT {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_TIMEOUT];
     jt3 = jr_send(jt1, Z_jm__removeAttribute_1, JV.[jt2]);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcUserRoleData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
     jt3 = jr_send(jt2, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -505,8 +543,10 @@ i_JcWeblisketSession_m_jm__clear_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__session);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt3 = jr_send(jt1, Z_jm__removeAttribute_1, JV.[jt2]);
     if jxp return JNULL;

@@ -131,8 +131,10 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jinit__JcGeographicMapTopViewGameLa
     if jxp return JNULL;
     jr_setf(jthis, Q_f__geographicMapBehavior, jt1);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__previousGeographicMapCellPosition, jt1);
     if jxp return JNULL;
@@ -154,8 +156,10 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__gravity_4 :: (jthis: JV, a1: JV
         if jxp return JNULL;
         return jt1;
     }
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     if !jr_jeq(v_l__geographicMapCellPosition, jt1) {
         jt1 = jr_getf(jthis, Q_f__geographicMapBehavior);
@@ -376,8 +380,10 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__getGeographicMapCellPositionIfN
         if jxp return JNULL;
         return jt1;
     }
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     v_l__geographicMapCellPosition = jt1;
     jt1 = jr_send(jthis, Z_jm__getPositionTopLeft_4, JV.[v_l__geographicMapInterfaceArray, v_l__layer, v_l__x, v_l__y]);
@@ -386,12 +392,16 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__getGeographicMapCellPositionIfN
     jt1 = jr_send(jthis, Z_jm__getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5, JV.[v_l__geographicMapInterfaceArray, v_l__geographicMapCellTypeArray, v_l__topLeftGeographicMapCellPosition, v_l__velocityProperties, v_l__layer]);
     if jxp return JNULL;
     v_l__geographicMapCellPosition = jt1;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
-    jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
-    if jr_jeq(v_l__geographicMapCellPosition, jt1) {
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
         jss_JcSimpleGeographicMapCellPositionFactory();
         if jxp return JNULL;
+    }
+    jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
+    if jr_jeq(v_l__geographicMapCellPosition, jt1) {
+        #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+            jss_JcSimpleGeographicMapCellPositionFactory();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
         return jt1;
     }
@@ -401,12 +411,16 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__getGeographicMapCellPositionIfN
     jt1 = jr_send(jthis, Z_jm__getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5, JV.[v_l__geographicMapInterfaceArray, v_l__geographicMapCellTypeArray, v_l__topRightGeographicMapCellPosition, v_l__velocityProperties, v_l__layer]);
     if jxp return JNULL;
     v_l__geographicMapCellPosition = jt1;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
-    jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
-    if jr_jeq(v_l__geographicMapCellPosition, jt1) {
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
         jss_JcSimpleGeographicMapCellPositionFactory();
         if jxp return JNULL;
+    }
+    jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
+    if jr_jeq(v_l__geographicMapCellPosition, jt1) {
+        #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+            jss_JcSimpleGeographicMapCellPositionFactory();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
         return jt1;
     }
@@ -416,12 +430,16 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__getGeographicMapCellPositionIfN
     jt1 = jr_send(jthis, Z_jm__getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5, JV.[v_l__geographicMapInterfaceArray, v_l__geographicMapCellTypeArray, v_l__bottomLeftGeographicMapCellPosition, v_l__velocityProperties, v_l__layer]);
     if jxp return JNULL;
     v_l__geographicMapCellPosition = jt1;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
-    jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
-    if jr_jeq(v_l__geographicMapCellPosition, jt1) {
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
         jss_JcSimpleGeographicMapCellPositionFactory();
         if jxp return JNULL;
+    }
+    jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
+    if jr_jeq(v_l__geographicMapCellPosition, jt1) {
+        #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+            jss_JcSimpleGeographicMapCellPositionFactory();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
         return jt1;
     }
@@ -431,8 +449,10 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__getGeographicMapCellPositionIfN
     jt1 = jr_send(jthis, Z_jm__getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5, JV.[v_l__geographicMapInterfaceArray, v_l__geographicMapCellTypeArray, v_l__bottomRightGeographicMapCellPosition, v_l__velocityProperties, v_l__layer]);
     if jxp return JNULL;
     v_l__geographicMapCellPosition = jt1;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     if jr_jeq(v_l__geographicMapCellPosition, jt1) {
     }
@@ -455,8 +475,10 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__getGeographicMapCellPositionIfN
         if jxp return JNULL;
         return jt1;
     }
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     if !jr_jeq(v_l__geographicMapCellPosition, jt1) {
         v_l__possibleStepGeographicMapCellPosition = v_l__geographicMapCellPosition;
@@ -509,13 +531,17 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__getGeographicMapCellPositionIfN
             if jxp return JNULL;
             v_l__hasOffMap = jt1;
             if (jr_tb(v_l__hasSolidBlock) || jr_tb(v_l__hasOffMap)) {
-                jss_JcSimpleGeographicMapCellPositionFactory();
-                if jxp return JNULL;
+                #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                    jss_JcSimpleGeographicMapCellPositionFactory();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
                 jr_setf(jthis, Q_f__previousGeographicMapCellPosition, jt1);
                 if jxp return JNULL;
-                jss_JcSimpleGeographicMapCellPositionFactory();
-                if jxp return JNULL;
+                #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                    jss_JcSimpleGeographicMapCellPositionFactory();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
                 return jt1;
             } else {
@@ -525,13 +551,17 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__getGeographicMapCellPositionIfN
             }
         }
     }
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__previousGeographicMapCellPosition, jt1);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     return jt1;
 }
@@ -550,8 +580,10 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__moveAndLand_7 :: (jthis: JV, a1
         if jxp return JNULL;
         return jt1;
     }
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     if !jr_jeq(v_l__geographicMapCellPosition, jt1) {
         v_l__topViewCharacterInterface = v_l__layer;
@@ -579,8 +611,10 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__move_6 :: (jthis: JV, a1: JV, a
     v_l__geographicMapCellPosition = jt1;
     jt1 = jr_send(jthis, Z_jm__moveAndLand_7, JV.[v_l__geographicMapInterfaceArray, v_l__geographicMapCellTypeArray, v_l__geographicMapCellPosition, v_l__velocityProperties, v_l__layer, v_l__x, v_l__y]);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     if jr_jeq(v_l__geographicMapCellPosition, jt1) {
         return jB(false);
@@ -607,8 +641,10 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__left_4 :: (jthis: JV, a1: JV, a
     jt1 = jr_send(jthis, Z_jm__getLeftPosition_2, JV.[v_l__geographicMapInterfaceArray, v_l__layer]);
     if jxp return JNULL;
     v_l__geographicMapCellPosition = jt1;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     if !jr_jeq(v_l__geographicMapCellPosition, jt1) {
         jt1 = jr_aget(v_l__geographicMapInterfaceArray, jI(0));
@@ -670,8 +706,10 @@ i_JcGeographicMapTopViewGameLayerBehavior2_m_jm__right_4 :: (jthis: JV, a1: JV, 
     jt1 = jr_send(jthis, Z_jm__getRightPosition_2, JV.[v_l__geographicMapInterfaceArray, v_l__layer]);
     if jxp return JNULL;
     v_l__geographicMapCellPosition = jt1;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     if !jr_jeq(v_l__geographicMapCellPosition, jt1) {
         jt1 = jr_aget(v_l__geographicMapInterfaceArray, jI(0));

@@ -5,6 +5,7 @@
 //@fld Q_f__LOCKED__DEMO__GAME__FEATURE__RESOURCE
 jsv_JcLockedResources: [1] JV;
 X_JcLockedResources_f_instance :: 0;
+jck_X_JcLockedResources_f_instance :: false;
 jsd_JcLockedResources :: () {
     jsv_JcLockedResources[0] = JNULL;
 }

@@ -20,7 +20,9 @@
 //@fld Q_f__CLEAR
 jsv_JcLayerManagerLogging: [2] JV;
 X_JcLayerManagerLogging_f_instance :: 0;
+jck_X_JcLayerManagerLogging_f_instance :: false;
 X_JcLayerManagerLogging_f_removeFailed :: 1;
+jck_X_JcLayerManagerLogging_f_removeFailed :: false;
 jsd_JcLayerManagerLogging :: () {
     jsv_JcLayerManagerLogging[0] = JNULL;
     jsv_JcLayerManagerLogging[1] = jB(false);

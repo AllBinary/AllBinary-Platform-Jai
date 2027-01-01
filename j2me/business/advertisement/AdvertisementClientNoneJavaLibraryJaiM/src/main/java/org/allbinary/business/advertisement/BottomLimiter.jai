@@ -12,6 +12,7 @@
 //@fld Q_f__higher
 jsv_JcBottomLimiter: [1] JV;
 X_JcBottomLimiter_f_instance :: 0;
+jck_X_JcBottomLimiter_f_instance :: false;
 jsd_JcBottomLimiter :: () {
     jsv_JcBottomLimiter[0] = JNULL;
 }

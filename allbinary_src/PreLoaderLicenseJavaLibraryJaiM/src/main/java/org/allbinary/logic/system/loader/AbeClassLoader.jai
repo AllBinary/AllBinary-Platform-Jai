@@ -14,7 +14,9 @@
 //@fld Q_f__key
 jsv_JcAbeClassLoader: [2] JV;
 X_JcAbeClassLoader_f_classes :: 0;
+jck_X_JcAbeClassLoader_f_classes :: false;
 X_JcAbeClassLoader_f_PATH :: 1;
+jck_X_JcAbeClassLoader_f_PATH :: false;
 jsd_JcAbeClassLoader :: () {
     jsv_JcAbeClassLoader[0] = JNULL;
     jsv_JcAbeClassLoader[1] = JNULL;
@@ -372,8 +374,10 @@ i_JcAbeClassLoader_m_jm__loadClass_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -473,8 +477,10 @@ i_JcAbeClassLoader_m_jm__loadClassBytesFromFile_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -515,8 +521,10 @@ i_JcAbeClassLoader_m_jm__loadClassBytesFromFile_1 :: (jthis: JV, a1: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__loadedWith = jr_s("loadClassBytes");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -565,8 +573,10 @@ i_JcAbeClassLoader_m_jm__loadClassBytesFromFile_1 :: (jthis: JV, a1: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__loadedWith = jr_s("loadClassBytes");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -648,8 +658,10 @@ i_JcAbeClassLoader_m_jm__oldLoadClass_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     jxp = false;
                     jxv = JNULL;
                     v_l__e = jex2;
-                    jss_JcLogConfigTypes();
-                    if jxp break jty1;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                     if jxp break jty1;
@@ -687,8 +699,10 @@ i_JcAbeClassLoader_m_jm__oldLoadClass_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     jxp = false;
                     jxv = JNULL;
                     v_l__e = jex2;
-                    jss_JcLogConfigTypes();
-                    if jxp break jty1;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                     if jxp break jty1;
@@ -726,8 +740,10 @@ i_JcAbeClassLoader_m_jm__oldLoadClass_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     jxp = false;
                     jxv = JNULL;
                     v_l__e = jex2;
-                    jss_JcLogConfigTypes();
-                    if jxp break jty1;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                     if jxp break jty1;
@@ -801,8 +817,10 @@ i_JcAbeClassLoader_m_jm__oldLoadClass_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jt2 = jr_send(jt1, Z_jm__put_2, JV.[v_l__name, v_l__myClass]);
             if jxp break jty1;
         } else {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -848,8 +866,10 @@ i_JcAbeClassLoader_m_jm__oldLoadClass_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

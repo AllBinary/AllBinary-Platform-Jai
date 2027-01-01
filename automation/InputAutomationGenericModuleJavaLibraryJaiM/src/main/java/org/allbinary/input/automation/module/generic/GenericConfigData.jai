@@ -4,11 +4,17 @@
 //@sel Z_jinit__JcGenericConfigData_0
 jsv_JcGenericConfigData: [6] JV;
 X_JcGenericConfigData_f_RELATIVE__PATH :: 0;
+jck_X_JcGenericConfigData_f_RELATIVE__PATH :: false;
 X_JcGenericConfigData_f_CONFIG__PATH :: 1;
+jck_X_JcGenericConfigData_f_CONFIG__PATH :: false;
 X_JcGenericConfigData_f_MODULE__RELATIVE__PATH :: 2;
+jck_X_JcGenericConfigData_f_MODULE__RELATIVE__PATH :: false;
 X_JcGenericConfigData_f_GAME__MODULE__RELATIVE__PATH :: 3;
+jck_X_JcGenericConfigData_f_GAME__MODULE__RELATIVE__PATH :: false;
 X_JcGenericConfigData_f_MMO__GAME__MODULE__RELATIVE__PATH :: 4;
+jck_X_JcGenericConfigData_f_MMO__GAME__MODULE__RELATIVE__PATH :: false;
 X_JcGenericConfigData_f_FREE__MMO__GAME__MODULE__RELATIVE__PATH :: 5;
+jck_X_JcGenericConfigData_f_FREE__MMO__GAME__MODULE__RELATIVE__PATH :: false;
 jsd_JcGenericConfigData :: () {
     jsv_JcGenericConfigData[0] = JNULL;
     jsv_JcGenericConfigData[1] = JNULL;

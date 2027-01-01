@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcGeographicMapCellPositionFactory: [1] JV;
 X_JcGeographicMapCellPositionFactory_f_hashtable :: 0;
+jck_X_JcGeographicMapCellPositionFactory_f_hashtable :: false;
 jsd_JcGeographicMapCellPositionFactory :: () {
     jsv_JcGeographicMapCellPositionFactory[0] = JNULL;
 }

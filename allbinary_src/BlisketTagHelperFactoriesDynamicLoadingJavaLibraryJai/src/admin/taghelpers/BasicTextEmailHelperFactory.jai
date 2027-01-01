@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcBasicTextEmailHelperFactory: [2] JV;
 X_JcBasicTextEmailHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcBasicTextEmailHelperFactory_f_CLASSNAME :: true;
 X_JcBasicTextEmailHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcBasicTextEmailHelperFactory_f_FACTORYNAME :: true;
 jsd_JcBasicTextEmailHelperFactory :: () {
     jsv_JcBasicTextEmailHelperFactory[0] = JNULL;
     jsv_JcBasicTextEmailHelperFactory[1] = JNULL;
+    s_JcBasicTextEmailHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcBasicTextEmailHelperFactory: bool;
 jcf_JcBasicTextEmailHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcBasicTextEmailHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: J
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcBasicTextEmailHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcBasicTextEmailHelperFactory[X_JcBasicTextEmailHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasicTextEmailHelper");
+    jsv_JcBasicTextEmailHelperFactory[X_JcBasicTextEmailHelperFactory_f_FACTORYNAME] = jr_s("BasicTextEmailHelperFactory");
+    return JNULL;
 }
 

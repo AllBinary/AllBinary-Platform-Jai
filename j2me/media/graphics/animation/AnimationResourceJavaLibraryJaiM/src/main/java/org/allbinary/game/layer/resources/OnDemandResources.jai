@@ -8,6 +8,7 @@
 //@fld Q_f__logUtil
 jsv_JcOnDemandResources: [1] JV;
 X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES :: 0;
+jck_X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES :: false;
 jsd_JcOnDemandResources :: () {
     jsv_JcOnDemandResources[0] = JNULL;
 }

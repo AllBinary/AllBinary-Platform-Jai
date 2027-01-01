@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcGenericProfileActionScriptOutputData_0
 jsv_JcGenericProfileActionScriptOutputData: [2] JV;
 X_JcGenericProfileActionScriptOutputData_f_NAME :: 0;
+jck_X_JcGenericProfileActionScriptOutputData_f_NAME :: false;
 X_JcGenericProfileActionScriptOutputData_f_TYPE :: 1;
+jck_X_JcGenericProfileActionScriptOutputData_f_TYPE :: false;
 jsd_JcGenericProfileActionScriptOutputData :: () {
     jsv_JcGenericProfileActionScriptOutputData[0] = JNULL;
     jsv_JcGenericProfileActionScriptOutputData[1] = JNULL;

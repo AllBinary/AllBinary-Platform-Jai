@@ -46,8 +46,10 @@
 //@fld Q_f__endPoint
 jsv_JcSelectionTool: [1] JV;
 X_JcSelectionTool_f_NAME :: 0;
+jck_X_JcSelectionTool_f_NAME :: true;
 jsd_JcSelectionTool :: () {
     jsv_JcSelectionTool[0] = JNULL;
+    s_JcSelectionTool_m_jclinitBlockConst_0();
 }
 jci_JcSelectionTool: bool;
 jcf_JcSelectionTool: bool;
@@ -372,8 +374,10 @@ i_JcSelectionTool_m_jm__makeSelection_0 :: (jthis: JV) -> JV {
             jt7 = s_JcRectangleCollisionPointUtil_m_jm__allPointsInsideCell_7(v_l__xRect, v_l__yRect, v_l__xRect2, v_l__yRect2, jt2, jt4, jt6);
             if jxp return JNULL;
             if jr_tb(jt7) {
-                jss_JcColor();
-                if jxp return JNULL;
+                #if !jck_X_JcColor_f_YELLOW {
+                    jss_JcColor();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcColor[X_JcColor_f_YELLOW];
                 jt2 = jr_send(v_l__item, Z_jm__setColor_1, JV.[jt1]);
                 if jxp return JNULL;
@@ -383,8 +387,10 @@ i_JcSelectionTool_m_jm__makeSelection_0 :: (jthis: JV) -> JV {
                 jt1 = jr_getf(jthis, Q_f__controlIdDown);
                 if jxp return JNULL;
                 if !(jr_tb(jt1)) {
-                    jss_JcColor();
-                    if jxp return JNULL;
+                    #if !jck_X_JcColor_f_WHITE {
+                        jss_JcColor();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcColor[X_JcColor_f_WHITE];
                     jt2 = jr_send(v_l__item, Z_jm__setColor_1, JV.[jt1]);
                     if jxp return JNULL;
@@ -670,6 +676,10 @@ i_JcSelectionTool_m_jm__keyTyped_1 :: (jthis: JV, a1: JV) -> JV {
     return JNULL;
 }
 i_JcSelectionTool_m_jm__duplicate_0 :: (jthis: JV) -> JV {
+    return JNULL;
+}
+s_JcSelectionTool_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcSelectionTool[X_JcSelectionTool_f_NAME] = jr_s("Selection Tool");
     return JNULL;
 }
 

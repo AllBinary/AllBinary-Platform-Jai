@@ -7,6 +7,7 @@
 //@fld Q_f__RIGHT__VOLUME
 jsv_JcMusicStrings: [1] JV;
 X_JcMusicStrings_f_instance :: 0;
+jck_X_JcMusicStrings_f_instance :: false;
 jsd_JcMusicStrings :: () {
     jsv_JcMusicStrings[0] = JNULL;
 }

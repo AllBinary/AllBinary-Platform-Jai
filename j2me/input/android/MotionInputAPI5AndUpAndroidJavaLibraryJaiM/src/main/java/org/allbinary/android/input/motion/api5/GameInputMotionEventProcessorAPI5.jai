@@ -10,6 +10,7 @@
 //@fld Q_f__TOTAL__MINUS__ONE
 jsv_JcGameInputMotionEventProcessorAPI5: [1] JV;
 X_JcGameInputMotionEventProcessorAPI5_f_instance :: 0;
+jck_X_JcGameInputMotionEventProcessorAPI5_f_instance :: false;
 jsd_JcGameInputMotionEventProcessorAPI5 :: () {
     jsv_JcGameInputMotionEventProcessorAPI5[0] = JNULL;
 }
@@ -221,8 +222,10 @@ i_JcGameInputMotionEventProcessorAPI5_m_jm__process_1 :: (jthis: JV, a1: JV) -> 
         jt1 = jr_op_sub_i(v_l__total, jI(1));
         if jxp break jty1;
         v_l__totalMinusOne = jt1;
-        jss_JcMotionEvent();
-        if jxp break jty1;
+        #if !jck_X_JcMotionEvent_f_ACTION__DOWN {
+            jss_JcMotionEvent();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcMotionEvent[X_JcMotionEvent_f_ACTION__DOWN];
         if jr_jeq(v_l__action, jt1) {
             v_l__pointerIndex = v_l__totalMinusOne;
@@ -293,13 +296,17 @@ i_JcGameInputMotionEventProcessorAPI5_m_jm__process_1 :: (jthis: JV, a1: JV) -> 
                 if jxp break jty1;
             }
         } else {
-            jss_JcMotionEvent();
-            if jxp break jty1;
+            #if !jck_X_JcMotionEvent_f_ACTION__UP {
+                jss_JcMotionEvent();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcMotionEvent[X_JcMotionEvent_f_ACTION__UP];
             jb1 = jr_jeq(v_l__action, jt1);
             if !jb1 {
-                jss_JcMotionEvent();
-                if jxp break jty1;
+                #if !jck_X_JcMotionEvent_f_ACTION__CANCEL {
+                    jss_JcMotionEvent();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcMotionEvent[X_JcMotionEvent_f_ACTION__CANCEL];
                 jb1 = jr_jeq(v_l__action, jt2);
             }
@@ -372,8 +379,10 @@ i_JcGameInputMotionEventProcessorAPI5_m_jm__process_1 :: (jthis: JV, a1: JV) -> 
                     if jxp break jty1;
                 }
             } else {
-                jss_JcMotionEvent();
-                if jxp break jty1;
+                #if !jck_X_JcMotionEvent_f_ACTION__MOVE {
+                    jss_JcMotionEvent();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcMotionEvent[X_JcMotionEvent_f_ACTION__MOVE];
                 if jr_jeq(v_l__action, jt1) {
                     v_l__pointerIndex = v_l__totalMinusOne;

@@ -159,8 +159,10 @@ i_JcUserHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
         v_l__userName = jt1;
         jt1 = s_JcUserEntityFactory_m_jm__getInstance_0();
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt3 = jr_send(v_l__userName, Z_jm__get_0, JV.[]);
         if jxp break jty1;
@@ -171,8 +173,10 @@ i_JcUserHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
         v_l__stringBuffer = jt1;
         jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s("Successfully Removed the user with ")]);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jt1]);
         if jxp break jty1;
@@ -187,8 +191,10 @@ i_JcUserHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
         jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
         if jxp break jty1;
         v_l__success = jt1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -213,8 +219,10 @@ i_JcUserHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
             v_l__e = jex1;
             jt1 = jr_str(jr_s("Failed to remove user with "));
             if jxp return JNULL;
-            jss_JcUserData();
-            if jxp return JNULL;
+            #if !jck_X_JcUserData_f_USERNAME {
+                jss_JcUserData();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcUserData[X_JcUserData_f_USERNAME];
             jt3 = jr_str(jt2);
             if jxp return JNULL;
@@ -227,8 +235,10 @@ i_JcUserHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
             jt7 = jr_cat(jt5, jt6);
             if jxp return JNULL;
             v_l__error = jt7;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -294,8 +304,10 @@ i_JcUserHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
         v_l__success = jr_s("New User Successfully added to the Users Table");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -319,8 +331,10 @@ i_JcUserHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to add User");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -370,8 +384,10 @@ i_JcUserHelper_m_jm__update_0 :: (jthis: JV) -> JV {
         jt3 = jr_send(jt1, Z_jm__update_2, JV.[jt2, v_l__values]);
         if jxp break jty1;
         v_l__success = jr_s("New User Successfully added to the Users Table");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -395,8 +411,10 @@ i_JcUserHelper_m_jm__update_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to add User");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -432,8 +450,10 @@ i_JcUserHelper_m_jm__drop_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__dropTable_0, JV.[]);
         if jxp break jty1;
         v_l__success = jt2;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -461,8 +481,10 @@ i_JcUserHelper_m_jm__drop_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to drop user table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -502,8 +524,10 @@ i_JcUserHelper_m_jm__create_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__createTable_0, JV.[]);
         if jxp break jty1;
         v_l__success = jt2;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -527,8 +551,10 @@ i_JcUserHelper_m_jm__create_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to create user table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -570,8 +596,10 @@ i_JcUserHelper_m_jm__restore_0 :: (jthis: JV) -> JV {
         jt4 = jr_send(jt1, Z_jm__restoreTable_2, JV.[jt2, jt3]);
         if jxp break jty1;
         v_l__result = jt4;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -595,8 +623,10 @@ i_JcUserHelper_m_jm__restore_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to restore backup");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -636,8 +666,10 @@ i_JcUserHelper_m_jm__backup_0 :: (jthis: JV) -> JV {
         jt3 = jr_send(jt1, Z_jm__backupTable_1, JV.[jt2]);
         if jxp break jty1;
         v_l__result = jt3;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -661,8 +693,10 @@ i_JcUserHelper_m_jm__backup_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to make backup");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

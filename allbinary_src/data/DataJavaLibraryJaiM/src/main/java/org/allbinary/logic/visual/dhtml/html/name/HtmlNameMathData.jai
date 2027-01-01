@@ -9,6 +9,7 @@
 //@fld Q_f__MULTIPLY
 jsv_JcHtmlNameMathData: [1] JV;
 X_JcHtmlNameMathData_f_instance :: 0;
+jck_X_JcHtmlNameMathData_f_instance :: false;
 jsd_JcHtmlNameMathData :: () {
     jsv_JcHtmlNameMathData[0] = JNULL;
 }

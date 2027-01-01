@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcUpgradeSound_0
 jsv_JcUpgradeSound: [1] JV;
 X_JcUpgradeSound_f_soundInterface :: 0;
+jck_X_JcUpgradeSound_f_soundInterface :: false;
 jsd_JcUpgradeSound :: () {
     jsv_JcUpgradeSound[0] = JNULL;
 }

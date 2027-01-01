@@ -5,6 +5,7 @@
 //@sel Z_jm__generate_3
 jsv_JcImageToRotationImageArrayUtil: [1] JV;
 X_JcImageToRotationImageArrayUtil_f_instance :: 0;
+jck_X_JcImageToRotationImageArrayUtil_f_instance :: false;
 jsd_JcImageToRotationImageArrayUtil :: () {
     jsv_JcImageToRotationImageArrayUtil[0] = JNULL;
 }

@@ -97,8 +97,10 @@ i_JcAllBinaryVisualDebugVibration_m_jinit__JcAllBinaryVisualDebugVibration_0 :: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__displayInfoSingleton, jt1);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = s_JcTimeDelayHelper_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -110,8 +112,10 @@ i_JcAllBinaryVisualDebugVibration_m_jinit__JcAllBinaryVisualDebugVibration_0 :: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__myFontProcessor, jt1);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;
@@ -157,8 +161,10 @@ i_JcAllBinaryVisualDebugVibration_m_jm__paint_1 :: (jthis: JV, a1: JV) -> JV {
     if jr_tb(jt2) {
         jt1 = jr_getf(jthis, Q_f__timeDelayHelper);
         if jxp return JNULL;
-        jss_JcInteger();
-        if jxp return JNULL;
+        #if !jck_X_JcInteger_f_MAX__VALUE {
+            jss_JcInteger();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
         jr_setf(jt1, Q_f__delay, jt2);
         if jxp return JNULL;

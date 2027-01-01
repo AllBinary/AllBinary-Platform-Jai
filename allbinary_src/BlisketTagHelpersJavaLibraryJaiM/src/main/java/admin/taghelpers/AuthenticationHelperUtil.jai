@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcAuthenticationHelperUtil: [1] JV;
 X_JcAuthenticationHelperUtil_f_instance :: 0;
+jck_X_JcAuthenticationHelperUtil_f_instance :: false;
 jsd_JcAuthenticationHelperUtil :: () {
     jsv_JcAuthenticationHelperUtil[0] = JNULL;
 }
@@ -102,8 +103,10 @@ i_JcAuthenticationHelperUtil_m_jm__isAuthorized_2 :: (jthis: JV, a1: JV, a2: JV)
     v_l__userRole: JV;
     v_l__basicUserRole: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -164,8 +167,10 @@ i_JcAuthenticationHelperUtil_m_jm__isAuthorized_2 :: (jthis: JV, a1: JV, a2: JV)
     jt1 = jr_send(v_l__userRoles, Z_jm__contains_1, JV.[v_l__basicUserRole]);
     if jxp return JNULL;
     if jr_tb(jt1) {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -181,8 +186,10 @@ i_JcAuthenticationHelperUtil_m_jm__isAuthorized_2 :: (jthis: JV, a1: JV, a2: JV)
         }
         return jB(true);
     } else {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;

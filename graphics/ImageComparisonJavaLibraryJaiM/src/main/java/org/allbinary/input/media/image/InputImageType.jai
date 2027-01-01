@@ -9,10 +9,15 @@
 //@fld Q_f__index
 jsv_JcInputImageType: [5] JV;
 X_JcInputImageType_f_hashMap :: 0;
+jck_X_JcInputImageType_f_hashMap :: false;
 X_JcInputImageType_f_TYPE__VECTOR :: 1;
+jck_X_JcInputImageType_f_TYPE__VECTOR :: false;
 X_JcInputImageType_f_CAPTURE :: 2;
+jck_X_JcInputImageType_f_CAPTURE :: false;
 X_JcInputImageType_f_COMPARISON :: 3;
+jck_X_JcInputImageType_f_COMPARISON :: false;
 X_JcInputImageType_f_MOTION :: 4;
+jck_X_JcInputImageType_f_MOTION :: false;
 jsd_JcInputImageType :: () {
     jsv_JcInputImageType[0] = JNULL;
     jsv_JcInputImageType[1] = JNULL;

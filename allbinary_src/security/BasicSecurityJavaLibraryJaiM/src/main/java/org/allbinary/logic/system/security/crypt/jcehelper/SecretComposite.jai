@@ -111,8 +111,10 @@ i_JcSecretComposite_m_jm__encrypt_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__array = jt1;
     jt1 = jr_getf(jthis, Q_f__cipher);
     if jxp return JNULL;
-    jss_JcCipher();
-    if jxp return JNULL;
+    #if !jck_X_JcCipher_f_ENCRYPT__MODE {
+        jss_JcCipher();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCipher[X_JcCipher_f_ENCRYPT__MODE];
     jt3 = jr_getf(jthis, Q_f__secretKey);
     if jxp return JNULL;
@@ -129,8 +131,10 @@ i_JcSecretComposite_m_jm__decrypt_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     jt1 = jr_getf(jthis, Q_f__cipher);
     if jxp return JNULL;
-    jss_JcCipher();
-    if jxp return JNULL;
+    #if !jck_X_JcCipher_f_DECRYPT__MODE {
+        jss_JcCipher();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCipher[X_JcCipher_f_DECRYPT__MODE];
     jt3 = jr_getf(jthis, Q_f__secretKey);
     if jxp return JNULL;

@@ -4,11 +4,17 @@
 //@sel Z_jinit__JcDocumentToNode_0
 jsv_JcDocumentToNode: [6] JV;
 X_JcDocumentToNode_f_XMLROOT :: 0;
+jck_X_JcDocumentToNode_f_XMLROOT :: true;
 X_JcDocumentToNode_f_XMLROOTSTART :: 1;
+jck_X_JcDocumentToNode_f_XMLROOTSTART :: true;
 X_JcDocumentToNode_f_XMLROOTEND :: 2;
+jck_X_JcDocumentToNode_f_XMLROOTEND :: true;
 X_JcDocumentToNode_f_XMLJSPROOTSTART :: 3;
+jck_X_JcDocumentToNode_f_XMLJSPROOTSTART :: true;
 X_JcDocumentToNode_f_XMLEND :: 4;
+jck_X_JcDocumentToNode_f_XMLEND :: true;
 X_JcDocumentToNode_f_XMLJSPROOTENDSTART :: 5;
+jck_X_JcDocumentToNode_f_XMLJSPROOTENDSTART :: true;
 jsd_JcDocumentToNode :: () {
     jsv_JcDocumentToNode[0] = JNULL;
     jsv_JcDocumentToNode[1] = JNULL;
@@ -16,6 +22,7 @@ jsd_JcDocumentToNode :: () {
     jsv_JcDocumentToNode[3] = JNULL;
     jsv_JcDocumentToNode[4] = JNULL;
     jsv_JcDocumentToNode[5] = JNULL;
+    s_JcDocumentToNode_m_jclinitBlockConst_0();
 }
 jci_JcDocumentToNode: bool;
 jcf_JcDocumentToNode: bool;
@@ -176,5 +183,14 @@ s_JcDocumentToNode_m_jm__remove_3 :: (a1: JV, a2: JV, a3: JV) -> JV {
         }
     }
     return v_l__documentString;
+}
+s_JcDocumentToNode_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLROOT] = jr_s("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLROOTSTART] = jr_s("<?xml");
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLROOTEND] = jr_s("?>");
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLJSPROOTSTART] = jr_s("<jsp:root");
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLEND] = jr_s(">");
+    jsv_JcDocumentToNode[X_JcDocumentToNode_f_XMLJSPROOTENDSTART] = jr_s("</jsp:root");
+    return JNULL;
 }
 

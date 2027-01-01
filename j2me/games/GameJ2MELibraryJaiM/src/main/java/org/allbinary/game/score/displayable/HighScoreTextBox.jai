@@ -117,8 +117,10 @@ i_JcHighScoreTextBox_m_jinit__JcHighScoreTextBox_9 :: (jthis: JV, a1: JV, a2: JV
     v_l__operatingSystemInterface: JV;
     v_l__username: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
-    jss_JcTextField();
-    if jxp return JNULL;
+    #if !jck_X_JcTextField_f_ANY {
+        jss_JcTextField();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcTextField[X_JcTextField_f_ANY];
     jt2 = s_JcFont_m_jm__getDefaultFont_0();
     if jxp return JNULL;
@@ -179,8 +181,10 @@ i_JcHighScoreTextBox_m_jm__initCommands_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__addCommands_1, JV.[jthis]);
     if jxp return JNULL;
-    jss_JcHighScoreUtil();
-    if jxp return JNULL;
+    #if !jck_X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND {
+        jss_JcHighScoreUtil();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcHighScoreUtil[X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND];
     jt2 = jr_send(jthis, Z_jm__addCommand_1, JV.[jt1]);
     if jxp return JNULL;
@@ -218,8 +222,10 @@ i_JcHighScoreTextBox_m_jm__close_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcCustomTextBox(), Z_jm__close_0, JV.[]);
     if jxp return JNULL;
-    jss_JcHighScoreUtil();
-    if jxp return JNULL;
+    #if !jck_X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND {
+        jss_JcHighScoreUtil();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcHighScoreUtil[X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND];
     jt2 = jr_send(jthis, Z_jm__removeCommand_1, JV.[jt1]);
     if jxp return JNULL;

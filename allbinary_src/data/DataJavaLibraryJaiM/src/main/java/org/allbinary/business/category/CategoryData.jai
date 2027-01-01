@@ -14,6 +14,7 @@
 //@fld Q_f__ENCRYPTED__EXTENSION
 jsv_JcCategoryData: [1] JV;
 X_JcCategoryData_f_instance :: 0;
+jck_X_JcCategoryData_f_instance :: false;
 jsd_JcCategoryData :: () {
     jsv_JcCategoryData[0] = JNULL;
 }

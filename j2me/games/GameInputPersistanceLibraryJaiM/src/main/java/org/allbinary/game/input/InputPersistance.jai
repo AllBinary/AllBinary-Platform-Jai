@@ -118,8 +118,10 @@ i_JcInputPersistance_m_jm__loadAll_1 :: (jthis: JV, a1: JV) -> JV {
     jfe1: bool;
     jfv1: JV;
     jex2: JV;
-    jss_JcNullRecordStore();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE];
     v_l__recordStore = jt1;
     jfs1 = 0;
@@ -130,11 +132,15 @@ i_JcInputPersistance_m_jm__loadAll_1 :: (jthis: JV, a1: JV) -> JV {
             jt2 = s_JcRecordStore_m_jm__openRecordStore_2(jt1, jB(true));
             if jxp break jty2;
             v_l__recordStore = jt2;
-            jss_JcNullRecordFilter();
-            if jxp break jty2;
+            #if !jck_X_JcNullRecordFilter_f_NULL__RECORD__FILTER {
+                jss_JcNullRecordFilter();
+                if jxp break jty2;
+            }
             jt1 = jsv_JcNullRecordFilter[X_JcNullRecordFilter_f_NULL__RECORD__FILTER];
-            jss_JcNullRecordComparator();
-            if jxp break jty2;
+            #if !jck_X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR {
+                jss_JcNullRecordComparator();
+                if jxp break jty2;
+            }
             jt2 = jsv_JcNullRecordComparator[X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR];
             jt3 = jr_send(v_l__recordStore, Z_jm__enumerateRecords_3, JV.[jt1, jt2, jB(true)]);
             if jxp break jty2;
@@ -389,8 +395,10 @@ i_JcInputPersistance_m_jm__save_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jfe1: bool;
     jfv1: JV;
     jex2: JV;
-    jss_JcNullRecordStore();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE];
     v_l__recordStore = jt1;
     jfs1 = 0;

@@ -120,8 +120,10 @@ i_JcCustomizersView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jb1, jb2, jb3, jb4, jb5, jb6, jb7: bool;
     jex1: JV;
     while jty1 := true {
-        jss_JcTransformTemplateCustomizersData();
-        if jxp break jty1;
+        #if !jck_X_JcTransformTemplateCustomizersData_f_NAME {
+            jss_JcTransformTemplateCustomizersData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcTransformTemplateCustomizersData[X_JcTransformTemplateCustomizersData_f_NAME];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -145,8 +147,10 @@ i_JcCustomizersView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jt2 = jr_send(jt1, Z_jm__get_1, JV.[v_l__index]);
             if jxp break jty1;
             v_l__viewName = jt2;
-            jss_JcCustomizerTransformInfoData();
-            if jxp break jty1;
+            #if !jck_X_JcCustomizerTransformInfoData_f_NAME {
+                jss_JcCustomizerTransformInfoData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcCustomizerTransformInfoData[X_JcCustomizerTransformInfoData_f_NAME];
             jt2 = jr_send(v_l__viewName, Z_jm__indexOf_1, JV.[jt1]);
             if jxp break jty1;
@@ -154,8 +158,10 @@ i_JcCustomizersView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp break jty1;
             jb3 = jb1;
             if jb3 {
-                jss_JcGLOBALS2();
-                if jxp break jty1;
+                #if !jck_X_JcGLOBALS2_f_EDIT {
+                    jss_JcGLOBALS2();
+                    if jxp break jty1;
+                }
                 jt3 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_EDIT];
                 jt4 = jr_send(v_l__viewName, Z_jm__indexOf_1, JV.[jt3]);
                 if jxp break jty1;
@@ -212,8 +218,10 @@ i_JcCustomizersView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jt1 = jr_aget(v_l__objectArray, v_l__index);
             if jxp break jty1;
             v_l__viewName = jt1;
-            jss_JcTransformTemplateCustomizerData();
-            if jxp break jty1;
+            #if !jck_X_JcTransformTemplateCustomizerData_f_NAME {
+                jss_JcTransformTemplateCustomizerData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcTransformTemplateCustomizerData[X_JcTransformTemplateCustomizerData_f_NAME];
             jt2 = s_JcTransformTemplateCustomizerUtil_m_jm__getInstance_0();
             if jxp break jty1;
@@ -240,8 +248,10 @@ i_JcCustomizersView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -289,8 +299,10 @@ i_JcCustomizersView_m_jm__view_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

@@ -5,6 +5,7 @@
 //@fld Q_f__NAME
 jsv_JcThemesData: [1] JV;
 X_JcThemesData_f_instance :: 0;
+jck_X_JcThemesData_f_instance :: false;
 jsd_JcThemesData :: () {
     jsv_JcThemesData[0] = JNULL;
 }

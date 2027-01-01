@@ -9,6 +9,7 @@
 //@fld Q_f__list
 jsv_JcBasicLayerProcessor: [1] JV;
 X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR :: 0;
+jck_X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR :: false;
 jsd_JcBasicLayerProcessor :: () {
     jsv_JcBasicLayerProcessor[0] = JNULL;
 }

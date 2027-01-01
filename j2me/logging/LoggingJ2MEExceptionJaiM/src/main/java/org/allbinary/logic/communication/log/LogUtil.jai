@@ -10,6 +10,7 @@
 //@fld Q_f__LOG__SUCCESS
 jsv_JcLogUtil: [1] JV;
 X_JcLogUtil_f_instance :: 0;
+jck_X_JcLogUtil_f_instance :: false;
 jsd_JcLogUtil :: () {
     jsv_JcLogUtil[0] = JNULL;
 }
@@ -112,8 +113,10 @@ i_JcLogUtil_m_jm__putL_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__anyType: JV;
     v_l__functionName: JV;
     jt1: JV;
-    jss_JcLogFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcLogFactory_f_LOG {
+        jss_JcLogFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogFactory[X_JcLogFactory_f_LOG];
     if jr_jeq(v_l__log, jt1) {
         return JNULL;

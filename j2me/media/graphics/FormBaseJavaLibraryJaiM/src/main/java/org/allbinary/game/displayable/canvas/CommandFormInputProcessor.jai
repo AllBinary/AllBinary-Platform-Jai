@@ -156,27 +156,35 @@ i_JcCommandFormInputProcessor_m_jm__processInput_1 :: (jthis: JV, a1: JV) -> JV 
     v_l__key: JV = a1;
     jt1, jt2, jt3, jt4: JV;
     jb1, jb2, jb3: bool;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     jb1 = jr_jeq(v_l__key, jt1);
     if !jb1 {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_RIGHT {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
         jb1 = jr_jeq(v_l__key, jt2);
     }
     jb2 = jb1;
     if !jb2 {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_UP {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcCanvas[X_JcCanvas_f_UP];
         jb2 = jr_jeq(v_l__key, jt3);
     }
     jb3 = jb2;
     if !jb3 {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_DOWN {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt4 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
         jb3 = jr_jeq(v_l__key, jt4);
     }
@@ -193,8 +201,10 @@ i_JcCommandFormInputProcessor_m_jm__processInput_1 :: (jthis: JV, a1: JV) -> JV 
         if jxp return JNULL;
         return jI(1);
     } else {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_FIRE {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_FIRE];
         if jr_jeq(v_l__key, jt1) {
             jt1 = s_JcPrimaryPlayerQueueFactory_m_jm__getInstance_0();
@@ -237,8 +247,10 @@ i_JcCommandFormInputProcessor_m_jm__processCommand_0 :: (jthis: JV) -> JV {
     jt1 = s_JcOpenGLFeatureFactory_m_jm__getInstance_0();
     if jxp return JNULL;
     v_l__openGLFeatureFactory = jt1;
-    jss_JcSWTUtil();
-    if jxp return JNULL;
+    #if !jck_X_JcSWTUtil_f_isSWT {
+        jss_JcSWTUtil();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT];
     jb1 = jr_tb(jt1);
     if jb1 {

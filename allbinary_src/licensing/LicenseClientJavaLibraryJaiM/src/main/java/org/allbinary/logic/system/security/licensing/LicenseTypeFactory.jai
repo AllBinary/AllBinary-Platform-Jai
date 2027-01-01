@@ -8,6 +8,7 @@
 //@fld Q_f__NORMAL
 jsv_JcLicenseTypeFactory: [1] JV;
 X_JcLicenseTypeFactory_f_instance :: 0;
+jck_X_JcLicenseTypeFactory_f_instance :: false;
 jsd_JcLicenseTypeFactory :: () {
     jsv_JcLicenseTypeFactory[0] = JNULL;
 }

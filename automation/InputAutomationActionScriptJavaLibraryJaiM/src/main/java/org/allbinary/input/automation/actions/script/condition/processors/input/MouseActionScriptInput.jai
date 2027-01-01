@@ -18,8 +18,10 @@
 //@fld Q_f__mouseActionScriptInputJPanel
 jsv_JcMouseActionScriptInput: [1] JV;
 X_JcMouseActionScriptInput_f_NAME :: 0;
+jck_X_JcMouseActionScriptInput_f_NAME :: true;
 jsd_JcMouseActionScriptInput :: () {
     jsv_JcMouseActionScriptInput[0] = JNULL;
+    s_JcMouseActionScriptInput_m_jclinitBlockConst_0();
 }
 jci_JcMouseActionScriptInput: bool;
 jcf_JcMouseActionScriptInput: bool;
@@ -149,8 +151,10 @@ i_JcMouseActionScriptInput_m_jinit__JcMouseActionScriptInput_1 :: (jthis: JV, a1
     if jxp return JNULL;
     jr_setf(jthis, Q_f__point, jt1);
     if jxp return JNULL;
-    jss_JcMouseActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcMouseActionScriptInputData_f_NAME {
+        jss_JcMouseActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -174,8 +178,10 @@ i_JcMouseActionScriptInput_m_jinit__JcMouseActionScriptInput_1 :: (jthis: JV, a1
             v_l__childNode = jt1;
             jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
             if jxp return JNULL;
-            jss_JcMouseActionScriptInputData();
-            if jxp return JNULL;
+            #if !jck_X_JcMouseActionScriptInputData_f_BUTTONS {
+                jss_JcMouseActionScriptInputData();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_BUTTONS];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp return JNULL;
@@ -192,14 +198,18 @@ i_JcMouseActionScriptInput_m_jinit__JcMouseActionScriptInput_1 :: (jthis: JV, a1
             } else {
                 jt1 = jr_send(v_l__childNode, Z_jm__getNodeName_0, JV.[]);
                 if jxp return JNULL;
-                jss_JcMouseActionScriptInputData();
-                if jxp return JNULL;
+                #if !jck_X_JcMouseActionScriptInputData_f_MOVE {
+                    jss_JcMouseActionScriptInputData();
+                    if jxp return JNULL;
+                }
                 jt2 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_MOVE];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp return JNULL;
                 if jr_jeq(jt3, jI(0)) {
-                    jss_JcMouseActionScriptInputData();
-                    if jxp return JNULL;
+                    #if !jck_X_JcMouseActionScriptInputData_f_MOVE__X {
+                        jss_JcMouseActionScriptInputData();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_MOVE__X];
                     jt2 = jr_send(v_l__childNode, Z_jm__getChildNodes_0, JV.[]);
                     if jxp return JNULL;
@@ -212,8 +222,10 @@ i_JcMouseActionScriptInput_m_jinit__JcMouseActionScriptInput_1 :: (jthis: JV, a1
                     jt1 = s_JcInteger_m_jm__valueOf_1(v_l__mouseXString);
                     if jxp return JNULL;
                     v_l__mouseXInteger = jt1;
-                    jss_JcMouseActionScriptInputData();
-                    if jxp return JNULL;
+                    #if !jck_X_JcMouseActionScriptInputData_f_MOVE__Y {
+                        jss_JcMouseActionScriptInputData();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_MOVE__Y];
                     jt2 = jr_send(v_l__childNode, Z_jm__getChildNodes_0, JV.[]);
                     if jxp return JNULL;
@@ -333,8 +345,10 @@ i_JcMouseActionScriptInput_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcMouseActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcMouseActionScriptInputData_f_BUTTONS {
+        jss_JcMouseActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_BUTTONS];
     jt2 = jr_send(jthis, Z_jm__getButtonClicks_0, JV.[]);
     if jxp return JNULL;
@@ -370,8 +384,10 @@ i_JcMouseActionScriptInput_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_supsend(jthis, jdesc_JcBasicProfileActionScriptInput(), Z_jm__toXmlNode_1, JV.[v_l__document]);
     if jxp return JNULL;
     v_l__node = jt1;
-    jss_JcMouseActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcMouseActionScriptInputData_f_NAME {
+        jss_JcMouseActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_NAME];
     jt2 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
@@ -385,8 +401,10 @@ i_JcMouseActionScriptInput_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcMouseActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcMouseActionScriptInputData_f_MOVE__X {
+        jss_JcMouseActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_MOVE__X];
     jt2 = jr_send(jthis, Z_jm__getPoint_0, JV.[]);
     if jxp return JNULL;
@@ -396,8 +414,10 @@ i_JcMouseActionScriptInput_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt4]);
     if jxp return JNULL;
-    jss_JcMouseActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcMouseActionScriptInputData_f_MOVE__Y {
+        jss_JcMouseActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_MOVE__Y];
     jt2 = jr_send(jthis, Z_jm__getPoint_0, JV.[]);
     if jxp return JNULL;
@@ -407,8 +427,10 @@ i_JcMouseActionScriptInput_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt4]);
     if jxp return JNULL;
-    jss_JcMouseActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcMouseActionScriptInputData_f_MOVE {
+        jss_JcMouseActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_MOVE];
     jt2 = s_JcModDomHelper_m_jm__createNodeWithValueNodes_3(v_l__document, jt1, v_l__hashMap);
     if jxp return JNULL;
@@ -438,8 +460,10 @@ i_JcMouseActionScriptInput_m_jm__log_0 :: (jthis: JV) -> JV {
     v_l__booleanFactory = jt1;
     jt1 = jr_send(jthis, Z_jm__getButtonClicks_0, JV.[]);
     if jxp return JNULL;
-    jss_JcInputEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcInputEvent_f_BUTTON1__MASK {
+        jss_JcInputEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcInputEvent[X_JcInputEvent_f_BUTTON1__MASK];
     jt3 = jr_op_and_i(jt1, jt2);
     if jxp return JNULL;
@@ -458,8 +482,10 @@ i_JcMouseActionScriptInput_m_jm__log_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__getButtonClicks_0, JV.[]);
     if jxp return JNULL;
-    jss_JcInputEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcInputEvent_f_BUTTON2__MASK {
+        jss_JcInputEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcInputEvent[X_JcInputEvent_f_BUTTON2__MASK];
     jt3 = jr_op_and_i(jt1, jt2);
     if jxp return JNULL;
@@ -478,8 +504,10 @@ i_JcMouseActionScriptInput_m_jm__log_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__getButtonClicks_0, JV.[]);
     if jxp return JNULL;
-    jss_JcInputEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcInputEvent_f_BUTTON3__MASK {
+        jss_JcInputEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcInputEvent[X_JcInputEvent_f_BUTTON3__MASK];
     jt3 = jr_op_and_i(jt1, jt2);
     if jxp return JNULL;
@@ -536,6 +564,10 @@ i_JcMouseActionScriptInput_m_jm__log_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt21 = jr_send(jt1, Z_jm__putF_3, JV.[jt20, jthis, jr_s("log")]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcMouseActionScriptInput_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcMouseActionScriptInput[X_JcMouseActionScriptInput_f_NAME] = jr_s("Mouse");
     return JNULL;
 }
 

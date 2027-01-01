@@ -20,6 +20,7 @@
 //@fld Q_f__MINDOWNLOADABLEFILESIZE
 jsv_JcFileData: [1] JV;
 X_JcFileData_f_instance :: 0;
+jck_X_JcFileData_f_instance :: false;
 jsd_JcFileData :: () {
     jsv_JcFileData[0] = JNULL;
 }

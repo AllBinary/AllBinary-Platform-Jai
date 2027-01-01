@@ -13,6 +13,7 @@
 //@fld Q_f__FILE
 jsv_JcRegistrationConfiguration: [1] JV;
 X_JcRegistrationConfiguration_f_SINGLETON :: 0;
+jck_X_JcRegistrationConfiguration_f_SINGLETON :: false;
 jsd_JcRegistrationConfiguration :: () {
     jsv_JcRegistrationConfiguration[0] = JNULL;
 }

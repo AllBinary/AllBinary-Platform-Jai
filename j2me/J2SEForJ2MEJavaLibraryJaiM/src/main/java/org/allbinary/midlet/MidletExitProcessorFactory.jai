@@ -5,6 +5,7 @@
 //@sel Z_jm__getExitInstance_1
 jsv_JcMidletExitProcessorFactory: [1] JV;
 X_JcMidletExitProcessorFactory_f_instance :: 0;
+jck_X_JcMidletExitProcessorFactory_f_instance :: false;
 jsd_JcMidletExitProcessorFactory :: () {
     jsv_JcMidletExitProcessorFactory[0] = JNULL;
 }

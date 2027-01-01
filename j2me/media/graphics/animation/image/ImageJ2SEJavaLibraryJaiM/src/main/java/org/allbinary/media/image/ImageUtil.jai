@@ -20,6 +20,7 @@
 //@fld Q_f__CREATE__BUFFERED__IMAGE
 jsv_JcImageUtil: [1] JV;
 X_JcImageUtil_f_instance :: 0;
+jck_X_JcImageUtil_f_instance :: false;
 jsd_JcImageUtil :: () {
     jsv_JcImageUtil[0] = JNULL;
 }
@@ -161,8 +162,10 @@ i_JcImageUtil_m_jm__create_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1 = jr_send(jthis, Z_jm__getDefaultConfiguration_0, JV.[]);
     if jxp return JNULL;
     v_l__graphicsConfiguration = jt1;
-    jss_JcTransparency();
-    if jxp return JNULL;
+    #if !jck_X_JcTransparency_f_TRANSLUCENT {
+        jss_JcTransparency();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcTransparency[X_JcTransparency_f_TRANSLUCENT];
     jt2 = jr_send(v_l__graphicsConfiguration, Z_jm__createCompatibleImage_3, JV.[v_l__width, v_l__height, jt1]);
     if jxp return JNULL;
@@ -395,8 +398,10 @@ i_JcImageUtil_m_jm__createBufferedImageAllowTranslate_5 :: (jthis: JV, a1: JV, a
         jt1 = jr_send(v_l__affineTransform, Z_jm__translate_2, JV.[v_l__dx, v_l__dy]);
         if jxp return JNULL;
     }
-    jss_JcBufferedImage();
-    if jxp return JNULL;
+    #if !jck_X_JcBufferedImage_f_TYPE__INT__ARGB__PRE {
+        jss_JcBufferedImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBufferedImage[X_JcBufferedImage_f_TYPE__INT__ARGB__PRE];
     jt2 = s_JcBufferedImage_m_jnew_3(v_l__newWidth, v_l__newHeight, jt1);
     if jxp return JNULL;
@@ -475,8 +480,10 @@ i_JcImageUtil_m_jm__createBufferedImageWithLargerCanvas_3 :: (jthis: JV, a1: JV,
     jt1 = jr_op_div_i(v_l__dy2, jI(4));
     if jxp return JNULL;
     v_l__dy4 = jt1;
-    jss_JcBufferedImage();
-    if jxp return JNULL;
+    #if !jck_X_JcBufferedImage_f_TYPE__INT__ARGB__PRE {
+        jss_JcBufferedImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBufferedImage[X_JcBufferedImage_f_TYPE__INT__ARGB__PRE];
     jt2 = s_JcBufferedImage_m_jnew_3(v_l__newWidth, v_l__newHeight, jt1);
     if jxp return JNULL;
@@ -500,8 +507,10 @@ i_JcImageUtil_m_jm__convertToBufferedImage_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(v_l__toolkitImage, Z_jm__getHeight_1, JV.[JNULL]);
     if jxp return JNULL;
-    jss_JcBufferedImage();
-    if jxp return JNULL;
+    #if !jck_X_JcBufferedImage_f_TYPE__INT__ARGB {
+        jss_JcBufferedImage();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcBufferedImage[X_JcBufferedImage_f_TYPE__INT__ARGB];
     jt4 = s_JcBufferedImage_m_jnew_3(jt1, jt2, jt3);
     if jxp return JNULL;

@@ -6,6 +6,7 @@
 //@fld Q_f__runnable
 jsv_JcSWTProcessor: [1] JV;
 X_JcSWTProcessor_f_instance :: 0;
+jck_X_JcSWTProcessor_f_instance :: false;
 jsd_JcSWTProcessor :: () {
     jsv_JcSWTProcessor[0] = JNULL;
 }

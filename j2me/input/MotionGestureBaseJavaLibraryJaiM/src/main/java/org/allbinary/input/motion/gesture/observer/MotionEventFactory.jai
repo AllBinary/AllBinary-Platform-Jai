@@ -7,6 +7,7 @@
 //@fld Q_f__id
 jsv_JcMotionEventFactory: [1] JV;
 X_JcMotionEventFactory_f_index :: 0;
+jck_X_JcMotionEventFactory_f_index :: false;
 jsd_JcMotionEventFactory :: () {
     jsv_JcMotionEventFactory[0] = jI(0);
 }

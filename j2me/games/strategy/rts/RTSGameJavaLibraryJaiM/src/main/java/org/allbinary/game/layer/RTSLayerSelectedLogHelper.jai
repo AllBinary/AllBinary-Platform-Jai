@@ -24,6 +24,7 @@
 //@fld Q_f__TRACKTO__TURNTO
 jsv_JcRTSLayerSelectedLogHelper: [1] JV;
 X_JcRTSLayerSelectedLogHelper_f_instanceC :: 0;
+jck_X_JcRTSLayerSelectedLogHelper_f_instanceC :: false;
 jsd_JcRTSLayerSelectedLogHelper :: () {
     jsv_JcRTSLayerSelectedLogHelper[0] = JNULL;
 }

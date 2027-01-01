@@ -8,6 +8,7 @@
 //@fld Q_f__animationInterface
 jsv_JcIconLayer: [1] JV;
 X_JcIconLayer_f_NULL__ICON__LAYER :: 0;
+jck_X_JcIconLayer_f_NULL__ICON__LAYER :: false;
 jsd_JcIconLayer :: () {
     jsv_JcIconLayer[0] = JNULL;
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGameInputMotionInfoAPI1_0
 jsv_JcGameInputMotionInfoAPI1: [1] JV;
 X_JcGameInputMotionInfoAPI1_f_instance :: 0;
+jck_X_JcGameInputMotionInfoAPI1_f_instance :: false;
 jsd_JcGameInputMotionInfoAPI1 :: () {
     jsv_JcGameInputMotionInfoAPI1[0] = JNULL;
 }

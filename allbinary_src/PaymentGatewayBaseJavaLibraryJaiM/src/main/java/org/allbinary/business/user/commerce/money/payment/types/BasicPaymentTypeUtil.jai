@@ -9,6 +9,7 @@
 //@fld Q_f__paymentTypeVector
 jsv_JcBasicPaymentTypeUtil: [1] JV;
 X_JcBasicPaymentTypeUtil_f_instance :: 0;
+jck_X_JcBasicPaymentTypeUtil_f_instance :: false;
 jsd_JcBasicPaymentTypeUtil :: () {
     jsv_JcBasicPaymentTypeUtil[0] = JNULL;
 }

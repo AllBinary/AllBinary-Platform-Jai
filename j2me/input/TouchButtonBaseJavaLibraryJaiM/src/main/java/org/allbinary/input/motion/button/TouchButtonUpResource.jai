@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTouchButtonUpResource_0
 jsv_JcTouchButtonUpResource: [1] JV;
 X_JcTouchButtonUpResource_f_instance :: 0;
+jck_X_JcTouchButtonUpResource_f_instance :: false;
 jsd_JcTouchButtonUpResource :: () {
     jsv_JcTouchButtonUpResource[0] = JNULL;
 }

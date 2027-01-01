@@ -10,6 +10,7 @@
 //@fld Q_f__SERVICE__NOT__FOUND__RUNNING
 jsv_JcAndroidServicesUtil: [1] JV;
 X_JcAndroidServicesUtil_f_instance :: 0;
+jck_X_JcAndroidServicesUtil_f_instance :: false;
 jsd_JcAndroidServicesUtil :: () {
     jsv_JcAndroidServicesUtil[0] = JNULL;
 }
@@ -125,8 +126,10 @@ i_JcAndroidServicesUtil_m_jm__isServiceRunning_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__getContext_0, JV.[]);
     if jxp return JNULL;
-    jss_JcContext();
-    if jxp return JNULL;
+    #if !jck_X_JcContext_f_ACTIVITY__SERVICE {
+        jss_JcContext();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcContext[X_JcContext_f_ACTIVITY__SERVICE];
     jt4 = jr_send(jt2, Z_jm__getSystemService_1, JV.[jt3]);
     if jxp return JNULL;

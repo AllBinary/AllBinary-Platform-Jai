@@ -6,8 +6,10 @@
 //@sel Z_jm__printInitInfo_0
 jsv_JcPrintLicenseInitInfo: [1] JV;
 X_JcPrintLicenseInitInfo_f_PATH :: 0;
+jck_X_JcPrintLicenseInitInfo_f_PATH :: true;
 jsd_JcPrintLicenseInitInfo :: () {
     jsv_JcPrintLicenseInitInfo[0] = JNULL;
+    s_JcPrintLicenseInitInfo_m_jclinitBlockConst_0();
 }
 jci_JcPrintLicenseInitInfo: bool;
 jcf_JcPrintLicenseInitInfo: bool;
@@ -216,6 +218,10 @@ s_JcPrintLicenseInitInfo_m_jm__main_1 :: (a1: JV) -> JV {
     v_l__initInfo = jt1;
     jt1 = jr_send(v_l__initInfo, Z_jm__printInitInfo_0, JV.[]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcPrintLicenseInitInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcPrintLicenseInitInfo[X_JcPrintLicenseInitInfo_f_PATH] = jr_s("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\");
     return JNULL;
 }
 

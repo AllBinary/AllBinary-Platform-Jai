@@ -120,8 +120,10 @@ i_JcPassword_m_jm__isValid_0 :: (jthis: JV) -> JV {
     v_l__commonStrings = jt1;
     while jty1 := true {
         v_l__valid = jB(true);
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -149,14 +151,18 @@ i_JcPassword_m_jm__isValid_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_getf(jthis, Q_f__password);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_MAXLEN {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt3 = jsv_JcUserData[X_JcUserData_f_MAXLEN];
         jt4 = jr_send(jt1, Z_jm__isValidRequired_3, JV.[jt2, jI(6), jt3]);
         if jxp break jty1;
         if !(jr_tb(jt4)) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -183,8 +189,10 @@ i_JcPassword_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -213,8 +221,10 @@ i_JcPassword_m_jm__getValidationInfo_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__password);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_MAXLEN {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcUserData[X_JcUserData_f_MAXLEN];
     jt4 = jr_send(jt1, Z_jm__isValidRequired_3, JV.[jt2, jI(6), jt3]);
     if jxp return JNULL;
@@ -243,8 +253,10 @@ i_JcPassword_m_jm__toVector_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt1 = s_JcRandom_m_jnew_0();
     if jxp return JNULL;
-    jss_JcSuperCrypt();
-    if jxp return JNULL;
+    #if !jck_X_JcSuperCrypt_f_KEYMAX {
+        jss_JcSuperCrypt();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcSuperCrypt[X_JcSuperCrypt_f_KEYMAX];
     jt3 = jr_send(jt1, Z_jm__nextInt_1, JV.[jt2]);
     if jxp return JNULL;
@@ -288,8 +300,10 @@ i_JcPassword_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__values = jt2;
     jt1 = s_JcRandom_m_jnew_0();
     if jxp return JNULL;
-    jss_JcSuperCrypt();
-    if jxp return JNULL;
+    #if !jck_X_JcSuperCrypt_f_KEYMAX {
+        jss_JcSuperCrypt();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcSuperCrypt[X_JcSuperCrypt_f_KEYMAX];
     jt3 = jr_send(jt1, Z_jm__nextInt_1, JV.[jt2]);
     if jxp return JNULL;
@@ -302,13 +316,17 @@ i_JcPassword_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__values, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_SECRET {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_SECRET];
     jt2 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, v_l__secret]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PASSWORD {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_PASSWORD];
     jt2 = s_JcSuperCrypt_m_jnew_1(v_l__random);
     if jxp return JNULL;

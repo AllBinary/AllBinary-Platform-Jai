@@ -12,6 +12,7 @@
 //@fld Q_f__HEIGHT
 jsv_JcGraphicsStrings: [1] JV;
 X_JcGraphicsStrings_f_instance :: 0;
+jck_X_JcGraphicsStrings_f_instance :: false;
 jsd_JcGraphicsStrings :: () {
     jsv_JcGraphicsStrings[0] = JNULL;
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPartInterfaceUtil_0
 jsv_JcPartInterfaceUtil: [1] JV;
 X_JcPartInterfaceUtil_f_SINGLETON :: 0;
+jck_X_JcPartInterfaceUtil_f_SINGLETON :: false;
 jsd_JcPartInterfaceUtil :: () {
     jsv_JcPartInterfaceUtil[0] = JNULL;
 }

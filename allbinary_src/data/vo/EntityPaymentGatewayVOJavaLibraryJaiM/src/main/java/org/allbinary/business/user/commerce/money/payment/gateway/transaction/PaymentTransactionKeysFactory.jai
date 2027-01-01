@@ -85,6 +85,7 @@
 //@fld Q_f__EXCEPTION7
 jsv_JcPaymentTransactionKeysFactory: [1] JV;
 X_JcPaymentTransactionKeysFactory_f_instance :: 0;
+jck_X_JcPaymentTransactionKeysFactory_f_instance :: false;
 jsd_JcPaymentTransactionKeysFactory :: () {
     jsv_JcPaymentTransactionKeysFactory[0] = JNULL;
 }

@@ -104,8 +104,10 @@ i_JcRaceTrackDropCellPositionGenerator_m_jinit__JcRaceTrackDropCellPositionGener
     if jxp return JNULL;
     jr_setf(jthis, Q_f__STRAIGHTAWAY, jI(4));
     if jxp return JNULL;
-    jss_JcNullRaceTrackGeographicMap();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRaceTrackGeographicMap_f_NULL__RACE__TRACK__GEOGRAPHIC__MAP {
+        jss_JcNullRaceTrackGeographicMap();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRaceTrackGeographicMap[X_JcNullRaceTrackGeographicMap_f_NULL__RACE__TRACK__GEOGRAPHIC__MAP];
     jr_setf(jthis, Q_f__raceTrackGeographicMap, jt1);
     if jxp return JNULL;

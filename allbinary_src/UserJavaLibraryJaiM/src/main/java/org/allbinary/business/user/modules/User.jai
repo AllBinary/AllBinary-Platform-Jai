@@ -400,8 +400,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = s_JcStringUtil_m_jm__getInstance_0();
     if jxp return JNULL;
     v_l__stringUtil = jt1;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PASSWORD {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_PASSWORD];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -422,8 +424,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jb1 = jr_tb(jt3);
     }
     if jb1 {
-        jss_JcWeblisketSessionData();
-        if jxp return JNULL;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLEUSERNAME {
+            jss_JcWeblisketSessionData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEUSERNAME];
         jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;
@@ -431,8 +435,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jr_setf(jthis, Q_f__userName, jt3);
         if jxp return JNULL;
-        jss_JcWeblisketSessionData();
-        if jxp return JNULL;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLEPASSWORD {
+            jss_JcWeblisketSessionData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEPASSWORD];
         jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
         if jxp return JNULL;
@@ -449,8 +455,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     jt4 = jr_send(v_l__stringUtil, Z_jm__getNonNull_1, JV.[jt3]);
     if jxp return JNULL;
     v_l__encryption = jt4;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_SECRET {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_SECRET];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -461,8 +469,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__password, jt1);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PREFIXNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_PREFIXNAME];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -470,8 +480,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__prefixName, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_FIRSTNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_FIRSTNAME];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -479,8 +491,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__firstName, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_LASTNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_LASTNAME];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -488,8 +502,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__lastName, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_MIDDLENAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_MIDDLENAME];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -497,8 +513,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__middleName, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_SUFFIXNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_SUFFIXNAME];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -506,8 +524,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__suffixName, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_COMPANY {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_COMPANY];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -515,8 +535,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__company, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_POSITIONATCOMPANY {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_POSITIONATCOMPANY];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -524,8 +546,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__positionAtCompany, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_MAINEMAIL {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_MAINEMAIL];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -533,8 +557,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__mainEmail, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_SECONDARYEMAIL {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_SECONDARYEMAIL];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -542,8 +568,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__secondaryEmail, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_HOMEPHONE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_HOMEPHONE];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -551,8 +579,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__homePhone, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_CELLPHONE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_CELLPHONE];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -560,8 +590,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__cellPhone, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_WORKPHONE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_WORKPHONE];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -569,8 +601,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__workPhone, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_OTHERCONTACT {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_OTHERCONTACT];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -578,8 +612,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__otherContact, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_ELECTRONICDEVICE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_ELECTRONICDEVICE];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -587,8 +623,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__electronicDevice, jt3);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_FAX {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_FAX];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -596,8 +634,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__fax, jt3);
     if jxp return JNULL;
-    jss_JcUserRoleData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -607,8 +647,10 @@ i_JcUser_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__role, jt4);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PERMISSIONS {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_PERMISSIONS];
     jt2 = jr_send(v_l__userHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -698,8 +740,10 @@ i_JcUser_m_jm__isValid_0 :: (jthis: JV) -> JV {
         v_l__stringValidationUtil = jt1;
         jt1 = jr_getf(jthis, Q_f__firstName);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_MAXLEN {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserData[X_JcUserData_f_MAXLEN];
         jt3 = jr_send(v_l__stringValidationUtil, Z_jm__isValidRequired_3, JV.[jt1, jI(1), jt2]);
         if jxp break jty1;
@@ -708,8 +752,10 @@ i_JcUser_m_jm__isValid_0 :: (jthis: JV) -> JV {
         }
         jt1 = jr_getf(jthis, Q_f__lastName);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_MAXLEN {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserData[X_JcUserData_f_MAXLEN];
         jt3 = jr_send(v_l__stringValidationUtil, Z_jm__isValidRequired_3, JV.[jt1, jI(1), jt2]);
         if jxp break jty1;
@@ -718,8 +764,10 @@ i_JcUser_m_jm__isValid_0 :: (jthis: JV) -> JV {
         }
         jt1 = jr_getf(jthis, Q_f__mainEmail);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_MAXLEN {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserData[X_JcUserData_f_MAXLEN];
         jt3 = jr_send(v_l__stringValidationUtil, Z_jm__isValidRequired_3, JV.[jt1, jI(1), jt2]);
         if jxp break jty1;
@@ -745,8 +793,10 @@ i_JcUser_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -799,8 +849,10 @@ i_JcUser_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt1 = jr_getf(jthis, Q_f__firstName);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_MAXLEN {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserData[X_JcUserData_f_MAXLEN];
         jt3 = jr_send(v_l__stringValidationUtil, Z_jm__isValidRequired_3, JV.[jt1, jI(1), jt2]);
         if jxp break jty1;
@@ -810,8 +862,10 @@ i_JcUser_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         }
         jt1 = jr_getf(jthis, Q_f__lastName);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_MAXLEN {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserData[X_JcUserData_f_MAXLEN];
         jt3 = jr_send(v_l__stringValidationUtil, Z_jm__isValidRequired_3, JV.[jt1, jI(1), jt2]);
         if jxp break jty1;
@@ -821,8 +875,10 @@ i_JcUser_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         }
         jt1 = jr_getf(jthis, Q_f__mainEmail);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_MAXLEN {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserData[X_JcUserData_f_MAXLEN];
         jt3 = jr_send(v_l__stringValidationUtil, Z_jm__isValidRequired_3, JV.[jt1, jI(1), jt2]);
         if jxp break jty1;
@@ -851,8 +907,10 @@ i_JcUser_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -1278,113 +1336,145 @@ i_JcUser_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__values = jt2;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_getf(jthis, Q_f__userName);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PREFIXNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_PREFIXNAME];
     jt2 = jr_getf(jthis, Q_f__prefixName);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_FIRSTNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_FIRSTNAME];
     jt2 = jr_getf(jthis, Q_f__firstName);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_LASTNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_LASTNAME];
     jt2 = jr_getf(jthis, Q_f__lastName);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_MIDDLENAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_MIDDLENAME];
     jt2 = jr_getf(jthis, Q_f__middleName);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_SUFFIXNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_SUFFIXNAME];
     jt2 = jr_getf(jthis, Q_f__suffixName);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_COMPANY {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_COMPANY];
     jt2 = jr_getf(jthis, Q_f__company);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_POSITIONATCOMPANY {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_POSITIONATCOMPANY];
     jt2 = jr_getf(jthis, Q_f__positionAtCompany);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_MAINEMAIL {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_MAINEMAIL];
     jt2 = jr_getf(jthis, Q_f__mainEmail);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_SECONDARYEMAIL {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_SECONDARYEMAIL];
     jt2 = jr_getf(jthis, Q_f__secondaryEmail);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_HOMEPHONE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_HOMEPHONE];
     jt2 = jr_getf(jthis, Q_f__homePhone);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_CELLPHONE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_CELLPHONE];
     jt2 = jr_getf(jthis, Q_f__cellPhone);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_WORKPHONE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_WORKPHONE];
     jt2 = jr_getf(jthis, Q_f__workPhone);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_OTHERCONTACT {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_OTHERCONTACT];
     jt2 = jr_getf(jthis, Q_f__otherContact);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_ELECTRONICDEVICE {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_ELECTRONICDEVICE];
     jt2 = jr_getf(jthis, Q_f__electronicDevice);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_FAX {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_FAX];
     jt2 = jr_getf(jthis, Q_f__fax);
     if jxp return JNULL;
@@ -1393,8 +1483,10 @@ i_JcUser_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(jthis, Z_jm__getRole_0, JV.[]);
     if jxp return JNULL;
     if !jr_jeq(jt1, JNULL) {
-        jss_JcUserRoleData();
-        if jxp return JNULL;
+        #if !jck_X_JcUserRoleData_f_NAME {
+            jss_JcUserRoleData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1410,15 +1502,19 @@ i_JcUser_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = s_JcUserConfigurationDomDocumentMapping_m_jnew_1(jt1);
     if jxp return JNULL;
     v_l__userConfigurationDomDocumentMapping = jt2;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_CONFIGURATION {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_CONFIGURATION];
     jt2 = jr_send(v_l__userConfigurationDomDocumentMapping, Z_jm__toDomDocumentString_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__values, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PERMISSIONS {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_PERMISSIONS];
     jt2 = jr_getf(jthis, Q_f__permissions);
     if jxp return JNULL;

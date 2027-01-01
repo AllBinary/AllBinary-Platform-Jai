@@ -14,6 +14,7 @@
 //@fld Q_f__SCALE
 jsv_JcNoDecimalTrigTable: [1] JV;
 X_JcNoDecimalTrigTable_f_instance :: 0;
+jck_X_JcNoDecimalTrigTable_f_instance :: false;
 jsd_JcNoDecimalTrigTable :: () {
     jsv_JcNoDecimalTrigTable[0] = JNULL;
 }
@@ -121,8 +122,10 @@ i_JcNoDecimalTrigTable_m_jinit__JcNoDecimalTrigTable_0 :: (jthis: JV) -> JV {
     jt3 = jr_conv(jt2, #char "i");
     if jxp return JNULL;
     v_l__TOTAL__ANGLE = jt3;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_conv(jt1, #char "l");
     if jxp return JNULL;
@@ -6653,14 +6656,18 @@ i_JcNoDecimalTrigTable_m_jm__antiTan_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__stringBuffer: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
     jb1, jb2, jb3: bool;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_conv(jt1, #char "l");
     if jxp return JNULL;
     v_l__MAX__VALUE = jt2;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MIN__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
     jt2 = jr_conv(jt1, #char "l");
     if jxp return JNULL;

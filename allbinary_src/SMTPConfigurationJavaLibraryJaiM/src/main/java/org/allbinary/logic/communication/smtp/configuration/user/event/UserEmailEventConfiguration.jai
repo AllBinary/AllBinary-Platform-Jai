@@ -109,8 +109,10 @@ i_JcUserEmailEventConfiguration_m_jinit__JcUserEmailEventConfiguration_0 :: (jth
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__setEventListenerClassPath_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -147,22 +149,28 @@ i_JcUserEmailEventConfiguration_m_jinit__JcUserEmailEventConfiguration_1 :: (jth
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_NAME];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__setName_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcUserEmailEventConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH {
+        jss_JcUserEmailEventConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventConfigurationData[X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__setEventListenerClassPath_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

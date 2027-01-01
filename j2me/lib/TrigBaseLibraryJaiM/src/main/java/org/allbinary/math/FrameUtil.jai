@@ -7,6 +7,7 @@
 //@sel Z_jm__adjustAngleToFrameAngle_1
 jsv_JcFrameUtil: [1] JV;
 X_JcFrameUtil_f_instance :: 0;
+jck_X_JcFrameUtil_f_instance :: false;
 jsd_JcFrameUtil :: () {
     jsv_JcFrameUtil[0] = JNULL;
 }

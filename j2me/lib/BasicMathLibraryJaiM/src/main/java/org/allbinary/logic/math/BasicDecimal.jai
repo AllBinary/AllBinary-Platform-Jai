@@ -29,6 +29,7 @@
 //@fld Q_f__factorValue
 jsv_JcBasicDecimal: [1] JV;
 X_JcBasicDecimal_f_ZERO__BIGDECIMAL :: 0;
+jck_X_JcBasicDecimal_f_ZERO__BIGDECIMAL :: false;
 jsd_JcBasicDecimal :: () {
     jsv_JcBasicDecimal[0] = JNULL;
 }

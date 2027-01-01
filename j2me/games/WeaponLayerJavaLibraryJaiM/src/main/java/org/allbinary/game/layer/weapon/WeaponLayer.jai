@@ -206,8 +206,10 @@ i_JcWeaponLayer_m_jinit__JcWeaponLayer_8 :: (jthis: JV, a1: JV, a2: JV, a3: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__animationInterface, jt2);
     if jxp return JNULL;
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
     jr_setf(jthis, Q_f__sourceLayerInterface, jt1);
     if jxp return JNULL;
@@ -217,8 +219,10 @@ i_JcWeaponLayer_m_jinit__JcWeaponLayer_8 :: (jthis: JV, a1: JV, a2: JV, a3: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__scoreableInterface, jt1);
     if jxp return JNULL;
-    jss_JcWeaponProperties();
-    if jxp return JNULL;
+    #if !jck_X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES {
+        jss_JcWeaponProperties();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcWeaponProperties[X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES];
     jr_setf(jthis, Q_f__weaponProperties, jt1);
     if jxp return JNULL;

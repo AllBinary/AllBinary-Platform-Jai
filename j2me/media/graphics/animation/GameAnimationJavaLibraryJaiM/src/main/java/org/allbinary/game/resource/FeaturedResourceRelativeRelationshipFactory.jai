@@ -7,6 +7,7 @@
 //@fld Q_f__basicArrayListUtil
 jsv_JcFeaturedResourceRelativeRelationshipFactory: [1] JV;
 X_JcFeaturedResourceRelativeRelationshipFactory_f_INSTANCE :: 0;
+jck_X_JcFeaturedResourceRelativeRelationshipFactory_f_INSTANCE :: false;
 jsd_JcFeaturedResourceRelativeRelationshipFactory :: () {
     jsv_JcFeaturedResourceRelativeRelationshipFactory[0] = JNULL;
 }

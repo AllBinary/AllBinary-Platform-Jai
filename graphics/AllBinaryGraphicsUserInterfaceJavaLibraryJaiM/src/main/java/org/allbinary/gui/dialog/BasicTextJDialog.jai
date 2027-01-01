@@ -153,8 +153,10 @@ i_JcBasicTextJDialog_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__textJLabel, jt1);
     if jxp return JNULL;
-    jss_JcWindowConstants();
-    if jxp return JNULL;
+    #if !jck_X_JcWindowConstants_f_DISPOSE__ON__CLOSE {
+        jss_JcWindowConstants();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcWindowConstants[X_JcWindowConstants_f_DISPOSE__ON__CLOSE];
     jt2 = jr_send(jthis, Z_jm__setDefaultCloseOperation_1, JV.[jt1]);
     if jxp return JNULL;
@@ -185,8 +187,10 @@ i_JcBasicTextJDialog_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__setLayout_1, JV.[v_l__layout]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -194,8 +198,10 @@ i_JcBasicTextJDialog_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__layout, Z_jm__createSequentialGroup_0, JV.[]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt5 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt6 = jr_getf(jt5, Q_f__LEADING);
     if jxp return JNULL;
@@ -217,11 +223,15 @@ i_JcBasicTextJDialog_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt15 = jr_getf(jthis, Q_f__textJLabel);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt16 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt17 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt18 = jr_send(jt14, Z_jm__addComponent_4, JV.[jt15, jt16, jI(184), jt17]);
     if jxp return JNULL;
@@ -235,8 +245,10 @@ i_JcBasicTextJDialog_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt23 = jr_send(v_l__layout, Z_jm__setHorizontalGroup_1, JV.[jt22]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -248,11 +260,15 @@ i_JcBasicTextJDialog_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt6 = jr_getf(jthis, Q_f__textJLabel);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt8 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt9 = jr_send(jt5, Z_jm__addComponent_4, JV.[jt6, jt7, jI(20), jt8]);
     if jxp return JNULL;

@@ -10,6 +10,7 @@
 //@fld Q_f__list
 jsv_JcTerrainEventHandler: [1] JV;
 X_JcTerrainEventHandler_f_hashtable :: 0;
+jck_X_JcTerrainEventHandler_f_hashtable :: false;
 jsd_JcTerrainEventHandler :: () {
     jsv_JcTerrainEventHandler[0] = JNULL;
 }

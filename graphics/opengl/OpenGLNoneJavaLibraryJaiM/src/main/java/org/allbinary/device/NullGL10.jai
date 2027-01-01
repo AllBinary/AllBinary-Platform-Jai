@@ -98,6 +98,7 @@
 //@sel Z_jm__glPolygonMode_2
 jsv_JcNullGL10: [1] JV;
 X_JcNullGL10_f_NULL__GL10 :: 0;
+jck_X_JcNullGL10_f_NULL__GL10 :: false;
 jsd_JcNullGL10 :: () {
     jsv_JcNullGL10[0] = JNULL;
 }

@@ -30,6 +30,7 @@
 //@fld Q_f__loopCountP
 jsv_JcBasicPlayer: [1] JV;
 X_JcBasicPlayer_f_CONTROL__TYPE :: 0;
+jck_X_JcBasicPlayer_f_CONTROL__TYPE :: false;
 jsd_JcBasicPlayer :: () {
     jsv_JcBasicPlayer[0] = JNULL;
 }
@@ -157,8 +158,10 @@ i_JcBasicPlayer_m_jinit__JcBasicPlayer_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__setLoopCount_1, JV.[jI(0)]);
     if jxp return JNULL;
-    jss_JcPlayer();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayer_f_UNREALIZED {
+        jss_JcPlayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPlayer[X_JcPlayer_f_UNREALIZED];
     jt2 = jr_send(jthis, Z_jm__setState_1, JV.[jt1]);
     if jxp return JNULL;
@@ -285,8 +288,10 @@ i_JcBasicPlayer_m_jm__start_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = jr_getf(jthis, Q_f__lockObject);
     if jxp return JNULL;
-    jss_JcPlayer();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayer_f_STARTED {
+        jss_JcPlayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPlayer[X_JcPlayer_f_STARTED];
     jt2 = jr_send(jthis, Z_jm__setState_1, JV.[jt1]);
     if jxp return JNULL;
@@ -296,8 +301,10 @@ i_JcBasicPlayer_m_jm__stop_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = jr_getf(jthis, Q_f__lockObject);
     if jxp return JNULL;
-    jss_JcPlayer();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayer_f_PREFETCHED {
+        jss_JcPlayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPlayer[X_JcPlayer_f_PREFETCHED];
     jt2 = jr_send(jthis, Z_jm__setState_1, JV.[jt1]);
     if jxp return JNULL;

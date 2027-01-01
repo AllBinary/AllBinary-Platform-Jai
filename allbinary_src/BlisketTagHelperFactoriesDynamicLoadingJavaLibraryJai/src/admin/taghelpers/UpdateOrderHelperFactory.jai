@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcUpdateOrderHelperFactory: [2] JV;
 X_JcUpdateOrderHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcUpdateOrderHelperFactory_f_CLASSNAME :: true;
 X_JcUpdateOrderHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcUpdateOrderHelperFactory_f_FACTORYNAME :: true;
 jsd_JcUpdateOrderHelperFactory :: () {
     jsv_JcUpdateOrderHelperFactory[0] = JNULL;
     jsv_JcUpdateOrderHelperFactory[1] = JNULL;
+    s_JcUpdateOrderHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcUpdateOrderHelperFactory: bool;
 jcf_JcUpdateOrderHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcUpdateOrderHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) 
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcUpdateOrderHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUpdateOrderHelperFactory[X_JcUpdateOrderHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.UpdateOrderHelper");
+    jsv_JcUpdateOrderHelperFactory[X_JcUpdateOrderHelperFactory_f_FACTORYNAME] = jr_s("UpdateOrderHelperFactory");
+    return JNULL;
 }
 

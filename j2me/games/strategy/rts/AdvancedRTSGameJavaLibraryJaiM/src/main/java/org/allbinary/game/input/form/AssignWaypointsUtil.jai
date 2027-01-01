@@ -7,6 +7,7 @@
 //@fld Q_f__WAYPOINT__EVENT
 jsv_JcAssignWaypointsUtil: [1] JV;
 X_JcAssignWaypointsUtil_f_instance :: 0;
+jck_X_JcAssignWaypointsUtil_f_instance :: false;
 jsd_JcAssignWaypointsUtil :: () {
     jsv_JcAssignWaypointsUtil[0] = JNULL;
 }
@@ -85,8 +86,10 @@ i_JcAssignWaypointsUtil_m_jinit__JcAssignWaypointsUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     jt2 = s_JcRTSLayerEvent_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -152,8 +155,10 @@ i_JcAssignWaypointsUtil_m_jm__set_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__getWaypointLayer_0, JV.[]);
         if jxp break jty1;
         v_l__waypointLayer = jt2;
-        jss_JcNullPathFindingLayer();
-        if jxp break jty1;
+        #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+            jss_JcNullPathFindingLayer();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
         if !jr_jeq(v_l__waypointLayer, jt1) {
             jt1 = jr_getf(jthis, Q_f__WAYPOINT__EVENT);

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPlayersSingletonFactory_0
 jsv_JcPlayersSingletonFactory: [1] JV;
 X_JcPlayersSingletonFactory_f_total :: 0;
+jck_X_JcPlayersSingletonFactory_f_total :: false;
 jsd_JcPlayersSingletonFactory :: () {
     jsv_JcPlayersSingletonFactory[0] = jI(0);
 }

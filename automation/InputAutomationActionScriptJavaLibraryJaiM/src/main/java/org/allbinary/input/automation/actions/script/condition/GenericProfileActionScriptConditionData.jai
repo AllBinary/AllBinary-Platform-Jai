@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGenericProfileActionScriptConditionData_0
 jsv_JcGenericProfileActionScriptConditionData: [1] JV;
 X_JcGenericProfileActionScriptConditionData_f_NAME :: 0;
+jck_X_JcGenericProfileActionScriptConditionData_f_NAME :: false;
 jsd_JcGenericProfileActionScriptConditionData :: () {
     jsv_JcGenericProfileActionScriptConditionData[0] = JNULL;
 }

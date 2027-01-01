@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcMotionGestureConfigurationFactory_0
 jsv_JcMotionGestureConfigurationFactory: [1] JV;
 X_JcMotionGestureConfigurationFactory_f_config :: 0;
+jck_X_JcMotionGestureConfigurationFactory_f_config :: false;
 jsd_JcMotionGestureConfigurationFactory :: () {
     jsv_JcMotionGestureConfigurationFactory[0] = JNULL;
 }

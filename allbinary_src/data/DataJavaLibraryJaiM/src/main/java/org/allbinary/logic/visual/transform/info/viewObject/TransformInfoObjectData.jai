@@ -6,6 +6,7 @@
 //@fld Q_f__ENCRYPTED__EXTENSION
 jsv_JcTransformInfoObjectData: [1] JV;
 X_JcTransformInfoObjectData_f_instance :: 0;
+jck_X_JcTransformInfoObjectData_f_instance :: false;
 jsd_JcTransformInfoObjectData :: () {
     jsv_JcTransformInfoObjectData[0] = JNULL;
 }

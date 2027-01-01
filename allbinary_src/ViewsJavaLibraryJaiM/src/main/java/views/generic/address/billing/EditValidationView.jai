@@ -92,8 +92,10 @@ i_JcEditValidationView_m_jinit__JcEditValidationView_1 :: (jthis: JV, a1: JV) ->
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__getRequest_0, JV.[]);
     if jxp return JNULL;
-    jss_JcStreetAddressData();
-    if jxp return JNULL;
+    #if !jck_X_JcStreetAddressData_f_ID {
+        jss_JcStreetAddressData();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcStreetAddressData[X_JcStreetAddressData_f_ID];
     jt4 = jr_send(jt2, Z_jm__getParameter_1, JV.[jt3]);
     if jxp return JNULL;

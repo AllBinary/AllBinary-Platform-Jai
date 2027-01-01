@@ -10,6 +10,7 @@
 //@fld Q_f__list
 jsv_JcCompleteMotionGestureInputEventHandler: [1] JV;
 X_JcCompleteMotionGestureInputEventHandler_f_SINGLETON :: 0;
+jck_X_JcCompleteMotionGestureInputEventHandler_f_SINGLETON :: false;
 jsd_JcCompleteMotionGestureInputEventHandler :: () {
     jsv_JcCompleteMotionGestureInputEventHandler[0] = JNULL;
 }

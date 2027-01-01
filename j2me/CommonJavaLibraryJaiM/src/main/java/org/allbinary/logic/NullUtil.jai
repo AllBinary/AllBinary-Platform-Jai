@@ -14,6 +14,7 @@
 //@fld Q_f__NULL__FLOAT__ARRAY
 jsv_JcNullUtil: [1] JV;
 X_JcNullUtil_f_instance :: 0;
+jck_X_JcNullUtil_f_instance :: false;
 jsd_JcNullUtil :: () {
     jsv_JcNullUtil[0] = JNULL;
 }

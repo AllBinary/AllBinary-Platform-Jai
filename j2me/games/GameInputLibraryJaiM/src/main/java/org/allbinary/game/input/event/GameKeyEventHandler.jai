@@ -14,6 +14,7 @@
 //@fld Q_f__downGameKeyEventHandler
 jsv_JcGameKeyEventHandler: [1] JV;
 X_JcGameKeyEventHandler_f_instance :: 0;
+jck_X_JcGameKeyEventHandler_f_instance :: false;
 jsd_JcGameKeyEventHandler :: () {
     jsv_JcGameKeyEventHandler[0] = JNULL;
 }

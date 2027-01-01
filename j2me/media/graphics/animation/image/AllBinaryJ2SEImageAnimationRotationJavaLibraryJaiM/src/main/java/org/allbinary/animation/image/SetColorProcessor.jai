@@ -5,6 +5,7 @@
 //@sel Z_jm__updateColor_5
 jsv_JcSetColorProcessor: [1] JV;
 X_JcSetColorProcessor_f_instanceC :: 0;
+jck_X_JcSetColorProcessor_f_instanceC :: false;
 jsd_JcSetColorProcessor :: () {
     jsv_JcSetColorProcessor[0] = JNULL;
 }

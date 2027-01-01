@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcValidatedViewHelperFactory: [2] JV;
 X_JcValidatedViewHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcValidatedViewHelperFactory_f_CLASSNAME :: true;
 X_JcValidatedViewHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcValidatedViewHelperFactory_f_FACTORYNAME :: true;
 jsd_JcValidatedViewHelperFactory :: () {
     jsv_JcValidatedViewHelperFactory[0] = JNULL;
     jsv_JcValidatedViewHelperFactory[1] = JNULL;
+    s_JcValidatedViewHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcValidatedViewHelperFactory: bool;
 jcf_JcValidatedViewHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcValidatedViewHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcValidatedViewHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcValidatedViewHelperFactory[X_JcValidatedViewHelperFactory_f_CLASSNAME] = jr_s("taghelpers.ValidationViewHelper");
+    jsv_JcValidatedViewHelperFactory[X_JcValidatedViewHelperFactory_f_FACTORYNAME] = jr_s("taghelpers.ValidationViewHelperFactory");
+    return JNULL;
 }
 

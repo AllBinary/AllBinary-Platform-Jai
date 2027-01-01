@@ -8,6 +8,7 @@
 //@fld Q_f__list
 jsv_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory: [1] JV;
 X_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_f_SINGLETON :: 0;
+jck_X_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_f_SINGLETON :: false;
 jsd_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory :: () {
     jsv_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory[0] = JNULL;
 }
@@ -114,8 +115,10 @@ i_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jm__getInstanceFrom
     v_l__type: JV;
     v_l__artificialIntelligenceInterfaceFactoryInterface: JV;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcBasicAI();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicAI_f_ID {
+        jss_JcBasicAI();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicAI[X_JcBasicAI_f_ID];
     jt2 = jr_send(v_l__hashtable, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;

@@ -6,6 +6,7 @@
 //@fld Q_f__PRETEND__EXCEPTION
 jsv_JcExceptionUtil: [1] JV;
 X_JcExceptionUtil_f_instance :: 0;
+jck_X_JcExceptionUtil_f_instance :: false;
 jsd_JcExceptionUtil :: () {
     jsv_JcExceptionUtil[0] = JNULL;
 }

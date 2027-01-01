@@ -7,6 +7,7 @@
 //@sel Z_jm__getAsArray_1
 jsv_JcEnumerationUtil: [1] JV;
 X_JcEnumerationUtil_f_instance :: 0;
+jck_X_JcEnumerationUtil_f_instance :: false;
 jsd_JcEnumerationUtil :: () {
     jsv_JcEnumerationUtil[0] = JNULL;
 }

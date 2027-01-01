@@ -10,6 +10,7 @@
 //@fld Q_f__wholesaleRoles
 jsv_JcStoreRoleFactory: [1] JV;
 X_JcStoreRoleFactory_f_instance :: 0;
+jck_X_JcStoreRoleFactory_f_instance :: false;
 jsd_JcStoreRoleFactory :: () {
     jsv_JcStoreRoleFactory[0] = JNULL;
 }

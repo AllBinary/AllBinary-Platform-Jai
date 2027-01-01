@@ -5,6 +5,7 @@
 //@sel Z_jm__create_1
 jsv_JcCustomMapGeneratorBaseFactory: [1] JV;
 X_JcCustomMapGeneratorBaseFactory_f_instance :: 0;
+jck_X_JcCustomMapGeneratorBaseFactory_f_instance :: false;
 jsd_JcCustomMapGeneratorBaseFactory :: () {
     jsv_JcCustomMapGeneratorBaseFactory[0] = JNULL;
 }

@@ -168,8 +168,10 @@ i_JcRemoteHighScoresProcessor_m_jm__process_3 :: (jthis: JV, a1: JV, a2: JV, a3:
     if jxp return JNULL;
     jt5 = jr_send(v_l__hashtable, Z_jm__put_2, JV.[jt2, jt4]);
     if jxp return JNULL;
-    jss_JcXmlRpcAbeClient();
-    if jxp return JNULL;
+    #if !jck_X_JcXmlRpcAbeClient_f_isOnline {
+        jss_JcXmlRpcAbeClient();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcXmlRpcAbeClient[X_JcXmlRpcAbeClient_f_isOnline];
     if jr_tb(jt1) {
         jt1 = s_JcXmlRpcRemoteHighScoresClient_m_jnew_3(v_l__abeClientInformation, jr_s("highscoresservicessl.php"), jr_s("HighScoresService.process"));

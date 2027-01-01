@@ -4,10 +4,13 @@
 //@sel Z_jinit__JcAllBinaryMediaManager_0
 jsv_JcAllBinaryMediaManager: [2] JV;
 X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT :: false;
 X_JcAllBinaryMediaManager_f_THIS :: 1;
+jck_X_JcAllBinaryMediaManager_f_THIS :: true;
 jsd_JcAllBinaryMediaManager :: () {
     jsv_JcAllBinaryMediaManager[0] = JNULL;
     jsv_JcAllBinaryMediaManager[1] = JNULL;
+    s_JcAllBinaryMediaManager_m_jclinitBlockConst_0();
 }
 jci_JcAllBinaryMediaManager: bool;
 jcf_JcAllBinaryMediaManager: bool;
@@ -163,8 +166,10 @@ s_JcAllBinaryMediaManager_m_jm__createPlayerFromInputStream_2 :: (a1: JV, a2: JV
     jt2 = jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS];
     jt3 = jr_send(v_l__logUtil, Z_jm__putF_3, JV.[jt1, jt2, jr_s("creatPlayer(InputStream)")]);
     if jxp return JNULL;
-    jss_JcNoPlayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNoPlayer_f_NO__PLAYER {
+        jss_JcNoPlayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER];
     return jt1;
 }
@@ -186,8 +191,10 @@ s_JcAllBinaryMediaManager_m_jm__createPlayer_1 :: (a1: JV) -> JV {
     jt2 = jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS];
     jt3 = jr_send(v_l__logUtil, Z_jm__putF_3, JV.[jt1, jt2, jr_s("creatPlayer(locator)")]);
     if jxp return JNULL;
-    jss_JcNoPlayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNoPlayer_f_NO__PLAYER {
+        jss_JcNoPlayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER];
     return jt1;
 }
@@ -222,5 +229,9 @@ s_JcAllBinaryMediaManager_m_jm__getSupportedProtocols_1 :: (a1: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__getArrayInstance_0, JV.[]);
     if jxp return JNULL;
     return jt2;
+}
+s_JcAllBinaryMediaManager_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS] = jr_s("AllBinaryMediaManagerNoMediaMIDP1");
+    return JNULL;
 }
 

@@ -28,6 +28,7 @@
 //@fld Q_f__geographicMapCellTypeFactory__BasicGeographicMap
 jsv_JcBasicGeographicMap: [1] JV;
 X_JcBasicGeographicMap_f_NULL__BASIC__GEOGRAPHIC__MAP__ARRAY :: 0;
+jck_X_JcBasicGeographicMap_f_NULL__BASIC__GEOGRAPHIC__MAP__ARRAY :: false;
 jsd_JcBasicGeographicMap :: () {
     jsv_JcBasicGeographicMap[0] = JNULL;
 }
@@ -293,8 +294,10 @@ i_JcBasicGeographicMap_m_jm__getCellPositionNoThrow_2 :: (jthis: JV, a1: JV, a2:
                 if jxp return JNULL;
                 return jt5;
             } else {
-                jss_JcSimpleGeographicMapCellPositionFactory();
-                if jxp return JNULL;
+                #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                    jss_JcSimpleGeographicMapCellPositionFactory();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
                 return jt1;
             }
@@ -323,8 +326,10 @@ i_JcBasicGeographicMap_m_jm__getCellPositionNoThrow_2 :: (jthis: JV, a1: JV, a2:
                 if jxp return JNULL;
                 return jt5;
             } else {
-                jss_JcSimpleGeographicMapCellPositionFactory();
-                if jxp return JNULL;
+                #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                    jss_JcSimpleGeographicMapCellPositionFactory();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
                 return jt1;
             }
@@ -349,8 +354,10 @@ i_JcBasicGeographicMap_m_jm__getCellPositionNoThrow_2 :: (jthis: JV, a1: JV, a2:
                 if jxp return JNULL;
                 return jt5;
             } else {
-                jss_JcSimpleGeographicMapCellPositionFactory();
-                if jxp return JNULL;
+                #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                    jss_JcSimpleGeographicMapCellPositionFactory();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
                 return jt1;
             }
@@ -379,15 +386,19 @@ i_JcBasicGeographicMap_m_jm__getCellPositionNoThrow_2 :: (jthis: JV, a1: JV, a2:
                 if jxp return JNULL;
                 return jt5;
             } else {
-                jss_JcSimpleGeographicMapCellPositionFactory();
-                if jxp return JNULL;
+                #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                    jss_JcSimpleGeographicMapCellPositionFactory();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
                 return jt1;
             }
         }
         if jsi1 <= 5 {
-            jss_JcSimpleGeographicMapCellPositionFactory();
-            if jxp return JNULL;
+            #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                jss_JcSimpleGeographicMapCellPositionFactory();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
             return jt1;
         }
@@ -509,16 +520,20 @@ i_JcBasicGeographicMap_m_jm__getCellPositionAtXYNoThrow_2 :: (jthis: JV, a1: JV,
                 jxp = false;
                 jxv = JNULL;
                 v_l__e = jex1;
-                jss_JcSimpleGeographicMapCellPositionFactory();
-                if jxp return JNULL;
+                #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                    jss_JcSimpleGeographicMapCellPositionFactory();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
                 return jt1;
             }
         }
         if jxp return JNULL;
     } else {
-        jss_JcSimpleGeographicMapCellPositionFactory();
-        if jxp return JNULL;
+        #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+            jss_JcSimpleGeographicMapCellPositionFactory();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
         return jt1;
     }

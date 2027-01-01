@@ -10,6 +10,7 @@
 //@fld Q_f__INQUIRY
 jsv_JcTransactionTypeFactory: [1] JV;
 X_JcTransactionTypeFactory_f_instance :: 0;
+jck_X_JcTransactionTypeFactory_f_instance :: false;
 jsd_JcTransactionTypeFactory :: () {
     jsv_JcTransactionTypeFactory[0] = JNULL;
 }

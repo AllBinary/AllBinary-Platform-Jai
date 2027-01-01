@@ -91,8 +91,10 @@ i_JcSound_m_jinit__JcSound_1 :: (jthis: JV, a1: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcNoPlayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNoPlayer_f_NO__PLAYER {
+        jss_JcNoPlayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER];
     jr_setf(jthis, Q_f__player, jt1);
     if jxp return JNULL;

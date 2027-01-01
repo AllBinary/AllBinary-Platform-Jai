@@ -415,13 +415,17 @@ i_JcJOGL10_m_jinit__JcJOGL10_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__glu, jt2);
     if jxp return JNULL;
-    jss_JcGL2();
-    if jxp return JNULL;
+    #if !jck_X_JcGL2_f_GL__LINE {
+        jss_JcGL2();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL2[X_JcGL2_f_GL__LINE];
     jr_setf(jthis, Q_f__GL__LINE, jt1);
     if jxp return JNULL;
-    jss_JcGL2();
-    if jxp return JNULL;
+    #if !jck_X_JcGL2_f_GL__QUAD__STRIP {
+        jss_JcGL2();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL2[X_JcGL2_f_GL__QUAD__STRIP];
     jr_setf(jthis, Q_f__GL__QUAD__STRIP, jt1);
     if jxp return JNULL;

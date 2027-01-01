@@ -111,8 +111,10 @@ i_JcBasicProfileActionScriptProcessor_m_jm__actionPerformed_1 :: (jthis: JV, a1:
     if jxp return JNULL;
     jt1 = jr_send(v_l__actionEvent, Z_jm__getActionCommand_0, JV.[]);
     if jxp return JNULL;
-    jss_JcProfileActionScriptItem();
-    if jxp return JNULL;
+    #if !jck_X_JcProfileActionScriptItem_f_DELETE {
+        jss_JcProfileActionScriptItem();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcProfileActionScriptItem[X_JcProfileActionScriptItem_f_DELETE];
     jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
     if jxp return JNULL;
@@ -139,8 +141,10 @@ i_JcBasicProfileActionScriptProcessor_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -
     v_l__document: JV = a1;
     v_l__node: JV;
     jt1, jt2: JV;
-    jss_JcGenericProfileActionScriptProcessorData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionScriptProcessorData_f_NAME {
+        jss_JcGenericProfileActionScriptProcessorData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionScriptProcessorData[X_JcGenericProfileActionScriptProcessorData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;

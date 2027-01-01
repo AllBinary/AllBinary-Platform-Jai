@@ -190,8 +190,10 @@ i_JcAbBasicCrypt_m_jm__encrypt_1 :: (jthis: JV, a1: JV) -> JV {
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__cipher);
         if jxp break jty1;
-        jss_JcCipher();
-        if jxp break jty1;
+        #if !jck_X_JcCipher_f_ENCRYPT__MODE {
+            jss_JcCipher();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcCipher[X_JcCipher_f_ENCRYPT__MODE];
         jt3 = jr_getf(jthis, Q_f__secretKey);
         if jxp break jty1;
@@ -290,8 +292,10 @@ i_JcAbBasicCrypt_m_jm__decrypt_1 :: (jthis: JV, a1: JV) -> JV {
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__cipher);
         if jxp break jty1;
-        jss_JcCipher();
-        if jxp break jty1;
+        #if !jck_X_JcCipher_f_DECRYPT__MODE {
+            jss_JcCipher();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcCipher[X_JcCipher_f_DECRYPT__MODE];
         jt3 = jr_getf(jthis, Q_f__secretKey);
         if jxp break jty1;

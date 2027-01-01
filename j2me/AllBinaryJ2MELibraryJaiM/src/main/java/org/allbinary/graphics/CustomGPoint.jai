@@ -13,6 +13,7 @@
 //@fld Q_f__cz
 jsv_JcCustomGPoint: [1] JV;
 X_JcCustomGPoint_f_NULL__CUSTOM__POINT :: 0;
+jck_X_JcCustomGPoint_f_NULL__CUSTOM__POINT :: false;
 jsd_JcCustomGPoint :: () {
     jsv_JcCustomGPoint[0] = JNULL;
 }

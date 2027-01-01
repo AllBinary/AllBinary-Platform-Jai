@@ -17,6 +17,7 @@
 //@fld Q_f__leftTrigger
 jsv_JcAnalogLocationInput: [1] JV;
 X_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT :: 0;
+jck_X_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT :: false;
 jsd_JcAnalogLocationInput :: () {
     jsv_JcAnalogLocationInput[0] = JNULL;
 }

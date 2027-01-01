@@ -9,6 +9,7 @@
 //@sel Z_jm__getBasicAnimationInterfaceFactoryInstance_1
 jsv_JcFeaturedAnimationInterfaceFactoryInterfaceFactory: [1] JV;
 X_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_f_INSTANCE :: 0;
+jck_X_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_f_INSTANCE :: false;
 jsd_JcFeaturedAnimationInterfaceFactoryInterfaceFactory :: () {
     jsv_JcFeaturedAnimationInterfaceFactoryInterfaceFactory[0] = JNULL;
 }
@@ -157,8 +158,10 @@ i_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jm__getRectangleXY_3 :: 
             jt1 = jr_send(v_l__featureInterface, Z_jm__getRectangle_1, JV.[v_l__resource]);
             if jxp return JNULL;
             v_l__rectangle = jt1;
-            jss_JcRectangleFactory();
-            if jxp return JNULL;
+            #if !jck_X_JcRectangleFactory_f_SINGLETON {
+                jss_JcRectangleFactory();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
             if !jr_jeq(v_l__rectangle, jt1) {
                 jt1 = jr_send(v_l__pointFactory, Z_jm__createXY_2, JV.[v_l__x, v_l__y]);
@@ -261,8 +264,10 @@ i_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jm__getBasicAnimationInt
             jt1 = jr_send(v_l__featureInterface, Z_jm__getBasicAnimationInterfaceFactoryInstance_1, JV.[v_l__resource]);
             if jxp return JNULL;
             v_l__animationInterfaceFactoryInterface = jt1;
-            jss_JcNullAnimationFactory();
-            if jxp return JNULL;
+            #if !jck_X_JcNullAnimationFactory_f_NULL__NOT__FOR__USE__ANIMATION__FACTORY {
+                jss_JcNullAnimationFactory();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcNullAnimationFactory[X_JcNullAnimationFactory_f_NULL__NOT__FOR__USE__ANIMATION__FACTORY];
             if !jr_jeq(v_l__animationInterfaceFactoryInterface, jt1) {
                 return v_l__animationInterfaceFactoryInterface;

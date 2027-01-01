@@ -18,6 +18,7 @@
 //@fld Q_f__allBinaryGameLayerManagerP
 jsv_JcWaypointBase: [1] JV;
 X_JcWaypointBase_f_NULL__WAYPOINT__BASE :: 0;
+jck_X_JcWaypointBase_f_NULL__WAYPOINT__BASE :: false;
 jsd_JcWaypointBase :: () {
     jsv_JcWaypointBase[0] = JNULL;
 }

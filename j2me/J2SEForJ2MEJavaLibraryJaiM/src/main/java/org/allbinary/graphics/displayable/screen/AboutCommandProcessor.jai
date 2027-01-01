@@ -5,6 +5,7 @@
 //@sel Z_jm__process_3
 jsv_JcAboutCommandProcessor: [1] JV;
 X_JcAboutCommandProcessor_f_instance :: 0;
+jck_X_JcAboutCommandProcessor_f_instance :: false;
 jsd_JcAboutCommandProcessor :: () {
     jsv_JcAboutCommandProcessor[0] = JNULL;
 }

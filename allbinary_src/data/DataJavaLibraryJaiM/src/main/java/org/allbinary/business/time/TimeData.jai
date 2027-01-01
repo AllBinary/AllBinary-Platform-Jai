@@ -7,6 +7,7 @@
 //@fld Q_f__END
 jsv_JcTimeData: [1] JV;
 X_JcTimeData_f_instance :: 0;
+jck_X_JcTimeData_f_instance :: false;
 jsd_JcTimeData :: () {
     jsv_JcTimeData[0] = JNULL;
 }

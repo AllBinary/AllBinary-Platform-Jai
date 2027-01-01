@@ -6,6 +6,7 @@
 //@fld Q_f__sceneLightsOrthogonalModeOpenGLProcessor
 jsv_JcOrthogonalLightingOpenGLProcessorFactory: [1] JV;
 X_JcOrthogonalLightingOpenGLProcessorFactory_f_instance :: 0;
+jck_X_JcOrthogonalLightingOpenGLProcessorFactory_f_instance :: false;
 jsd_JcOrthogonalLightingOpenGLProcessorFactory :: () {
     jsv_JcOrthogonalLightingOpenGLProcessorFactory[0] = JNULL;
 }

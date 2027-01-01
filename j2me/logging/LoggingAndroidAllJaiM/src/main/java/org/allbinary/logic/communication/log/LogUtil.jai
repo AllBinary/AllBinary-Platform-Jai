@@ -12,6 +12,7 @@
 //@fld Q_f__LABEL
 jsv_JcLogUtil: [1] JV;
 X_JcLogUtil_f_instance :: 0;
+jck_X_JcLogUtil_f_instance :: false;
 jsd_JcLogUtil :: () {
     jsv_JcLogUtil[0] = JNULL;
 }
@@ -206,8 +207,10 @@ i_JcLogUtil_m_jm__put_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__get_4, JV.[v_l__className, v_l__functionName, v_l__specialMessage, v_l__exception]);
     if jxp return JNULL;
     v_l__message = jt2;
-    jss_Jcandroid();
-    if jxp return JNULL;
+    #if !jck_X_Jcandroid_f_util {
+        jss_Jcandroid();
+        if jxp return JNULL;
+    }
     jt1 = jsv_Jcandroid[X_Jcandroid_f_util];
     jt2 = jr_getf(jt1, Q_f__Log);
     if jxp return JNULL;
@@ -256,8 +259,10 @@ i_JcLogUtil_m_jm__putS_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__get_4, JV.[v_l__className, v_l__functionName, v_l__specialMessage, v_l__exception]);
     if jxp return JNULL;
     v_l__message = jt2;
-    jss_Jcandroid();
-    if jxp return JNULL;
+    #if !jck_X_Jcandroid_f_util {
+        jss_Jcandroid();
+        if jxp return JNULL;
+    }
     jt1 = jsv_Jcandroid[X_Jcandroid_f_util];
     jt2 = jr_getf(jt1, Q_f__Log);
     if jxp return JNULL;

@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcUsersData_0
 jsv_JcUsersData: [1] JV;
 X_JcUsersData_f_NAME :: 0;
+jck_X_JcUsersData_f_NAME :: true;
 jsd_JcUsersData :: () {
     jsv_JcUsersData[0] = JNULL;
+    s_JcUsersData_m_jclinitBlockConst_0();
 }
 jci_JcUsersData: bool;
 jcf_JcUsersData: bool;
@@ -71,6 +73,10 @@ i_JcUsersData_m_jinit__JcUsersData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcUsersData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUsersData[X_JcUsersData_f_NAME] = jr_s("USERS_NAME");
     return JNULL;
 }
 

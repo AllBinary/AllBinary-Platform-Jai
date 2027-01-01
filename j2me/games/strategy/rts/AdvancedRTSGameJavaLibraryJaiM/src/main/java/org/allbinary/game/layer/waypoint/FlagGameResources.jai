@@ -10,14 +10,19 @@
 //@fld Q_f__ICON__SIZE
 jsv_JcFlagGameResources: [4] JV;
 X_JcFlagGameResources_f_ICON :: 0;
+jck_X_JcFlagGameResources_f_ICON :: true;
 X_JcFlagGameResources_f_BUILD :: 1;
+jck_X_JcFlagGameResources_f_BUILD :: true;
 X_JcFlagGameResources_f_DESTROY :: 2;
+jck_X_JcFlagGameResources_f_DESTROY :: true;
 X_JcFlagGameResources_f_ICON__BUILD :: 3;
+jck_X_JcFlagGameResources_f_ICON__BUILD :: false;
 jsd_JcFlagGameResources :: () {
     jsv_JcFlagGameResources[0] = JNULL;
     jsv_JcFlagGameResources[1] = JNULL;
     jsv_JcFlagGameResources[2] = JNULL;
     jsv_JcFlagGameResources[3] = JNULL;
+    s_JcFlagGameResources_m_jclinitBlockConst_0();
 }
 jci_JcFlagGameResources: bool;
 jcf_JcFlagGameResources: bool;
@@ -143,152 +148,210 @@ i_JcFlagGameResources_m_jm__append_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__getName_0, JV.[]);
     if jxp return JNULL;
     v_l__string = jt2;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt3 = jr_send(jt2, Z_jm__length_0, JV.[]);
     if jxp return JNULL;
     jt4 = jr_send(jt1, Z_jm__delete_2, JV.[jI(0), jt3]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__append_1, JV.[v_l__ROOT]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jsv_JcFlagGameResources[X_JcFlagGameResources_f_DESTROY];
     jt3 = jr_send(jt1, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__append_1, JV.[v_l__string]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__append_1, JV.[v_l__sizeString]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__RESOURCE__DESTROY, jt2);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt3 = jr_send(jt2, Z_jm__length_0, JV.[]);
     if jxp return JNULL;
     jt4 = jr_send(jt1, Z_jm__delete_2, JV.[jI(0), jt3]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jsv_JcFlagGameResources[X_JcFlagGameResources_f_ICON];
     jt3 = jr_send(jt1, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__append_1, JV.[v_l__ROOT]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__RESOURCE__ICON__ANIMATION, jt2);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt3 = jr_send(jt2, Z_jm__length_0, JV.[]);
     if jxp return JNULL;
     jt4 = jr_send(jt1, Z_jm__delete_2, JV.[jI(0), jt3]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__append_1, JV.[v_l__ROOT]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jsv_JcFlagGameResources[X_JcFlagGameResources_f_ICON];
     jt3 = jr_send(jt1, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__append_1, JV.[v_l__string]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_getf(jthis, Q_f__ICON__SIZE);
     if jxp return JNULL;
     jt3 = jr_send(jt1, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__RESOURCE__ICON, jt2);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt3 = jr_send(jt2, Z_jm__length_0, JV.[]);
     if jxp return JNULL;
     jt4 = jr_send(jt1, Z_jm__delete_2, JV.[jI(0), jt3]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__append_1, JV.[v_l__ROOT]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jsv_JcFlagGameResources[X_JcFlagGameResources_f_ICON__BUILD];
     jt3 = jr_send(jt1, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__append_1, JV.[v_l__string]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_getf(jthis, Q_f__ICON__SIZE);
     if jxp return JNULL;
     jt3 = jr_send(jt1, Z_jm__append_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcBasicGameResources();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGameResources[X_JcBasicGameResources_f_stringBuffer];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__RESOURCE__ICON__BUILD, jt2);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcFlagGameResources_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcFlagGameResources[X_JcFlagGameResources_f_ICON] = jr_s("_icon");
+    jsv_JcFlagGameResources[X_JcFlagGameResources_f_BUILD] = jr_s("_build");
+    jsv_JcFlagGameResources[X_JcFlagGameResources_f_DESTROY] = jr_s("_destroy");
     return JNULL;
 }
 

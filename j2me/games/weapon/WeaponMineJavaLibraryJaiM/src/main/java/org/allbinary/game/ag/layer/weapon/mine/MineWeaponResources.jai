@@ -7,6 +7,7 @@
 //@fld Q_f__DROP__ICON__RESOURCE
 jsv_JcMineWeaponResources: [1] JV;
 X_JcMineWeaponResources_f_instance :: 0;
+jck_X_JcMineWeaponResources_f_instance :: false;
 jsd_JcMineWeaponResources :: () {
     jsv_JcMineWeaponResources[0] = JNULL;
 }

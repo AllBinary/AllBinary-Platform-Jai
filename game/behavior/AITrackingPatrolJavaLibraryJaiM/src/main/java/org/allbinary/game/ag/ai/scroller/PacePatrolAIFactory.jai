@@ -79,8 +79,10 @@ i_JcPacePatrolAIFactory_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: JV, a3: J
     v_l__ownerLayerInterface: JV = a2;
     v_l__gameInput: JV = a3;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcBasePatrolAI();
-    if jxp return JNULL;
+    #if !jck_X_JcBasePatrolAI_f_MAX__DISTANCE {
+        jss_JcBasePatrolAI();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasePatrolAI[X_JcBasePatrolAI_f_MAX__DISTANCE];
     jt2 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
     if jxp return JNULL;

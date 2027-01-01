@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcPaymentEntityFactory: [1] JV;
 X_JcPaymentEntityFactory_f_instance :: 0;
+jck_X_JcPaymentEntityFactory_f_instance :: false;
 jsd_JcPaymentEntityFactory :: () {
     jsv_JcPaymentEntityFactory[0] = JNULL;
 }
@@ -112,8 +113,10 @@ i_JcPaymentEntityFactory_m_jm__getPaymentEntityInstance_0 :: (jthis: JV) -> JV {
             jt1 = s_JcCommonStrings_m_jm__getInstance_0();
             if jxp return JNULL;
             v_l__commonStrings = jt1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

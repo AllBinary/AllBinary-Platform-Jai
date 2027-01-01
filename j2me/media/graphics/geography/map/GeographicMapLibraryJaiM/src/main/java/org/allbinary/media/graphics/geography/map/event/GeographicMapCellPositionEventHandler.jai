@@ -11,6 +11,7 @@
 //@fld Q_f__list
 jsv_JcGeographicMapCellPositionEventHandler: [1] JV;
 X_JcGeographicMapCellPositionEventHandler_f_instance :: 0;
+jck_X_JcGeographicMapCellPositionEventHandler_f_instance :: false;
 jsd_JcGeographicMapCellPositionEventHandler :: () {
     jsv_JcGeographicMapCellPositionEventHandler[0] = JNULL;
 }

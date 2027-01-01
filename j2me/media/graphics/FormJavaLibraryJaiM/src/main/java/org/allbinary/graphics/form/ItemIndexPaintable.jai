@@ -5,6 +5,7 @@
 //@sel Z_jm__paint_5
 jsv_JcItemIndexPaintable: [1] JV;
 X_JcItemIndexPaintable_f_instance :: 0;
+jck_X_JcItemIndexPaintable_f_instance :: false;
 jsd_JcItemIndexPaintable :: () {
     jsv_JcItemIndexPaintable[0] = JNULL;
 }

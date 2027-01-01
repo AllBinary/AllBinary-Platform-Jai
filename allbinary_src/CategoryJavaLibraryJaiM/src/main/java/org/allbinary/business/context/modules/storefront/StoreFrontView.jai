@@ -80,8 +80,10 @@ i_JcStoreFrontView_m_jinit__JcStoreFrontView_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -158,8 +160,10 @@ i_JcStoreFrontView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcBasketData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasketData_f_NAME {
+        jss_JcBasketData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasketData[X_JcBasketData_f_NAME];
     jt2 = jr_getf(jthis, Q_f__storeFrontInterface);
     if jxp return JNULL;

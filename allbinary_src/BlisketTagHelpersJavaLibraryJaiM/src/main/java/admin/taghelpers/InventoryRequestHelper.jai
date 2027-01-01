@@ -100,8 +100,10 @@ i_JcInventoryRequestHelper_m_jinit__JcInventoryRequestHelper_2 :: (jthis: JV, a1
     if jxp return JNULL;
     jr_setf(jthis, Q_f__basicItemData, jt1);
     if jxp return JNULL;
-    jss_JcAbTagData();
-    if jxp return JNULL;
+    #if !jck_X_JcAbTagData_f_PARENT {
+        jss_JcAbTagData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAbTagData[X_JcAbTagData_f_PARENT];
     jt2 = jr_send(v_l__propertiesHashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -139,8 +141,10 @@ i_JcInventoryRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
         jt3 = jr_send(jt2, Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
         v_l__success = jr_s("Successfully Added Product");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -164,8 +168,10 @@ i_JcInventoryRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to add item to Inventory");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -235,8 +241,10 @@ i_JcInventoryRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
         jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
         if jxp break jty1;
         v_l__success = jt1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -264,8 +272,10 @@ i_JcInventoryRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to remove item with from Inventory");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -305,8 +315,10 @@ i_JcInventoryRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
         jt1 = jr_send(jthis, Z_jm__insert_0, JV.[]);
         if jxp break jty1;
         v_l__success = jr_s("Item Successfully Updated");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -330,8 +342,10 @@ i_JcInventoryRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed To Update Item");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

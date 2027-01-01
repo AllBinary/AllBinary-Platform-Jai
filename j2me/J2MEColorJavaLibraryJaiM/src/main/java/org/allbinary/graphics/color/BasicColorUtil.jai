@@ -12,6 +12,7 @@
 //@fld Q_f__ffOpaque
 jsv_JcBasicColorUtil: [1] JV;
 X_JcBasicColorUtil_f_instance :: 0;
+jck_X_JcBasicColorUtil_f_instance :: false;
 jsd_JcBasicColorUtil :: () {
     jsv_JcBasicColorUtil[0] = JNULL;
 }

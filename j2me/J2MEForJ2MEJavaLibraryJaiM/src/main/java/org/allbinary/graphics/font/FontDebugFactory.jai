@@ -5,6 +5,7 @@
 //@sel Z_jm__setFont_2
 jsv_JcFontDebugFactory: [1] JV;
 X_JcFontDebugFactory_f_instance :: 0;
+jck_X_JcFontDebugFactory_f_instance :: false;
 jsd_JcFontDebugFactory :: () {
     jsv_JcFontDebugFactory[0] = JNULL;
 }

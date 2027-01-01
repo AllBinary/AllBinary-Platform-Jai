@@ -7,6 +7,7 @@
 //@fld Q_f__motionRecognizer
 jsv_JcGameInputMotionEventProcessorAPI1: [1] JV;
 X_JcGameInputMotionEventProcessorAPI1_f_instance :: 0;
+jck_X_JcGameInputMotionEventProcessorAPI1_f_instance :: false;
 jsd_JcGameInputMotionEventProcessorAPI1 :: () {
     jsv_JcGameInputMotionEventProcessorAPI1[0] = JNULL;
 }
@@ -135,8 +136,10 @@ i_JcGameInputMotionEventProcessorAPI1_m_jm__process_1 :: (jthis: JV, a1: JV) -> 
         jt1 = jr_send(v_l__motionEvent, Z_jm__getAction_0, JV.[]);
         if jxp break jty1;
         v_l__action = jt1;
-        jss_JcMotionEvent();
-        if jxp break jty1;
+        #if !jck_X_JcMotionEvent_f_ACTION__DOWN {
+            jss_JcMotionEvent();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcMotionEvent[X_JcMotionEvent_f_ACTION__DOWN];
         if jr_jeq(v_l__action, jt1) {
             jt1 = jr_getf(jthis, Q_f__motionRecognizer);
@@ -146,13 +149,17 @@ i_JcGameInputMotionEventProcessorAPI1_m_jm__process_1 :: (jthis: JV, a1: JV) -> 
             jt3 = jr_send(jt1, Z_jm__processStartMotionEvent_4, JV.[v_l__x, v_l__y, jt2, jI(0)]);
             if jxp break jty1;
         } else {
-            jss_JcMotionEvent();
-            if jxp break jty1;
+            #if !jck_X_JcMotionEvent_f_ACTION__UP {
+                jss_JcMotionEvent();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcMotionEvent[X_JcMotionEvent_f_ACTION__UP];
             jb1 = jr_jeq(v_l__action, jt1);
             if !jb1 {
-                jss_JcMotionEvent();
-                if jxp break jty1;
+                #if !jck_X_JcMotionEvent_f_ACTION__CANCEL {
+                    jss_JcMotionEvent();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcMotionEvent[X_JcMotionEvent_f_ACTION__CANCEL];
                 jb1 = jr_jeq(v_l__action, jt2);
             }
@@ -164,8 +171,10 @@ i_JcGameInputMotionEventProcessorAPI1_m_jm__process_1 :: (jthis: JV, a1: JV) -> 
                 jt3 = jr_send(jt1, Z_jm__processEndMotionEvent_4, JV.[v_l__x, v_l__y, jt2, jI(0)]);
                 if jxp break jty1;
             } else {
-                jss_JcMotionEvent();
-                if jxp break jty1;
+                #if !jck_X_JcMotionEvent_f_ACTION__MOVE {
+                    jss_JcMotionEvent();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcMotionEvent[X_JcMotionEvent_f_ACTION__MOVE];
                 if jr_jeq(v_l__action, jt1) {
                     jt1 = jr_getf(jthis, Q_f__motionRecognizer);

@@ -6,6 +6,7 @@
 //@fld Q_f__NULL__NUMBER__STRING__HUD
 jsv_JcNumberStringHudFactory: [1] JV;
 X_JcNumberStringHudFactory_f_instance :: 0;
+jck_X_JcNumberStringHudFactory_f_instance :: false;
 jsd_JcNumberStringHudFactory :: () {
     jsv_JcNumberStringHudFactory[0] = JNULL;
 }

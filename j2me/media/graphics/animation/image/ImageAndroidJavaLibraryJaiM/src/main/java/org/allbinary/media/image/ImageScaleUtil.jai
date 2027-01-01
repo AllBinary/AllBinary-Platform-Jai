@@ -16,6 +16,7 @@
 //@fld Q_f__scaleYBasicArrayList
 jsv_JcImageScaleUtil: [1] JV;
 X_JcImageScaleUtil_f_instance :: 0;
+jck_X_JcImageScaleUtil_f_instance :: false;
 jsd_JcImageScaleUtil :: () {
     jsv_JcImageScaleUtil[0] = JNULL;
 }
@@ -118,8 +119,10 @@ i_JcImageScaleUtil_m_jinit__JcImageScaleUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__commonStrings, jt1);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;
@@ -287,8 +290,10 @@ i_JcImageScaleUtil_m_jm__getScaledImage_7 :: (jthis: JV, a1: JV, a2: JV, a3: JV,
     v_l__image: JV;
     v_l__matrix: JV;
     jt1, jt2, jt3: JV;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     v_l__image = jt1;
     if jr_tb(v_l__cached) {

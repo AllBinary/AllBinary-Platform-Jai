@@ -82,8 +82,10 @@ i_JcOnDemandResourcesFactory_m_jm__size_0 :: (jthis: JV) -> JV {
 i_JcOnDemandResourcesFactory_m_jm__remove_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__layerId: JV = a1;
     jt1: JV;
-    jss_JcOnDemandResources();
-    if jxp return JNULL;
+    #if !jck_X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES {
+        jss_JcOnDemandResources();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOnDemandResources[X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES];
     return jt1;
 }

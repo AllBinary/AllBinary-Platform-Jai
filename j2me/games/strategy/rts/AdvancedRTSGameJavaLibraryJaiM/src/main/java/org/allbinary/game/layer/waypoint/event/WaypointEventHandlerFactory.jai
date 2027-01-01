@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcWaypointEventHandlerFactory_0
 jsv_JcWaypointEventHandlerFactory: [1] JV;
 X_JcWaypointEventHandlerFactory_f_eventHandlerArray :: 0;
+jck_X_JcWaypointEventHandlerFactory_f_eventHandlerArray :: false;
 jsd_JcWaypointEventHandlerFactory :: () {
     jsv_JcWaypointEventHandlerFactory[0] = JNULL;
 }

@@ -6,6 +6,7 @@
 //@fld Q_f__VALUES
 jsv_JcCssPropertyData: [1] JV;
 X_JcCssPropertyData_f_instance :: 0;
+jck_X_JcCssPropertyData_f_instance :: false;
 jsd_JcCssPropertyData :: () {
     jsv_JcCssPropertyData[0] = JNULL;
 }

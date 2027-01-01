@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcHttpFileUploadUtil: [1] JV;
 X_JcHttpFileUploadUtil_f_instance :: 0;
+jck_X_JcHttpFileUploadUtil_f_instance :: false;
 jsd_JcHttpFileUploadUtil :: () {
     jsv_JcHttpFileUploadUtil[0] = JNULL;
 }
@@ -192,8 +193,10 @@ s_JcHttpFileUploadUtil_m_jm__log____1_1 :: (a1: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s(" Not Calculated Yet")]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -272,8 +275,10 @@ s_JcHttpFileUploadUtil_m_jm__log____2_1 :: (a1: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__stringBuffer, Z_jm__appendlong_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

@@ -7,8 +7,10 @@
 //@fld Q_f__logUtil
 jsv_JcComparisonImageInputOutput: [1] JV;
 X_JcComparisonImageInputOutput_f_ROOT__NAME :: 0;
+jck_X_JcComparisonImageInputOutput_f_ROOT__NAME :: true;
 jsd_JcComparisonImageInputOutput :: () {
     jsv_JcComparisonImageInputOutput[0] = JNULL;
+    s_JcComparisonImageInputOutput_m_jclinitBlockConst_0();
 }
 jci_JcComparisonImageInputOutput: bool;
 jcf_JcComparisonImageInputOutput: bool;
@@ -161,8 +163,10 @@ i_JcComparisonImageInputOutput_m_jm__save_2 :: (jthis: JV, a1: JV, a2: JV) -> JV
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__filePathStringBuffer = jt1;
-    jss_JcImageOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcImageOutputData_f_SAVE__PATH {
+        jss_JcImageOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageOutputData[X_JcImageOutputData_f_SAVE__PATH];
     jt2 = jr_send(v_l__filePathStringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -268,6 +272,10 @@ i_JcComparisonImageInputOutput_m_jm__save_2 :: (jthis: JV, a1: JV, a2: JV) -> JV
     if jxp return JNULL;
     jt2 = jr_send(v_l__imagePersistanceUtil, Z_jm__saveWithImageIO_2, JV.[v_l__filePath2, jt1]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcComparisonImageInputOutput_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcComparisonImageInputOutput[X_JcComparisonImageInputOutput_f_ROOT__NAME] = jr_s("_Changed_");
     return JNULL;
 }
 

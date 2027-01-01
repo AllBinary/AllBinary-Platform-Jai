@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcTechEventHandler: [1] JV;
 X_JcTechEventHandler_f_eventHandler :: 0;
+jck_X_JcTechEventHandler_f_eventHandler :: false;
 jsd_JcTechEventHandler :: () {
     jsv_JcTechEventHandler[0] = JNULL;
 }

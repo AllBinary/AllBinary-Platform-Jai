@@ -5,6 +5,7 @@
 //@sel Z_jm__process_1
 jsv_JcDestroyedLayerProcessor: [1] JV;
 X_JcDestroyedLayerProcessor_f_DESTROYED__LAYER__PROCESSOR :: 0;
+jck_X_JcDestroyedLayerProcessor_f_DESTROYED__LAYER__PROCESSOR :: false;
 jsd_JcDestroyedLayerProcessor :: () {
     jsv_JcDestroyedLayerProcessor[0] = JNULL;
 }
@@ -43,8 +44,10 @@ jcb_JcDestroyedLayerProcessor :: () -> JV {
     jt1: JV;
     jt1 = s_JcBasicLayerProcessor_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcBasicLayerProcessor();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR {
+        jss_JcBasicLayerProcessor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicLayerProcessor[X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR];
     jsv_JcDestroyedLayerProcessor[X_JcDestroyedLayerProcessor_f_DESTROYED__LAYER__PROCESSOR] = jt1;
     return JNULL;

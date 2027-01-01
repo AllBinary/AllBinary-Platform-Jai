@@ -5,6 +5,7 @@
 //@sel Z_jm__update_1
 jsv_JcTouchScreenTypeFactory: [1] JV;
 X_JcTouchScreenTypeFactory_f_instance :: 0;
+jck_X_JcTouchScreenTypeFactory_f_instance :: false;
 jsd_JcTouchScreenTypeFactory :: () {
     jsv_JcTouchScreenTypeFactory[0] = JNULL;
 }
@@ -111,8 +112,10 @@ i_JcTouchScreenTypeFactory_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_getf(v_l__configuration, Q_f__touchscreen);
     if jxp return JNULL;
     v_l__touchScreen = jt1;
-    jss_JcConfiguration();
-    if jxp return JNULL;
+    #if !jck_X_JcConfiguration_f_TOUCHSCREEN__FINGER {
+        jss_JcConfiguration();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcConfiguration[X_JcConfiguration_f_TOUCHSCREEN__FINGER];
     if jr_jeq(v_l__touchScreen, jt1) {
         jt1 = jr_getf(v_l__touchScreenTypesFactory, Q_f__FINGER);
@@ -130,8 +133,10 @@ i_JcTouchScreenTypeFactory_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp return JNULL;
         }
     } else {
-        jss_JcConfiguration();
-        if jxp return JNULL;
+        #if !jck_X_JcConfiguration_f_TOUCHSCREEN__STYLUS {
+            jss_JcConfiguration();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcConfiguration[X_JcConfiguration_f_TOUCHSCREEN__STYLUS];
         if jr_jeq(v_l__touchScreen, jt1) {
             jt1 = jr_getf(v_l__touchScreenTypesFactory, Q_f__STYLUS);
@@ -149,8 +154,10 @@ i_JcTouchScreenTypeFactory_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
                 if jxp return JNULL;
             }
         } else {
-            jss_JcConfiguration();
-            if jxp return JNULL;
+            #if !jck_X_JcConfiguration_f_TOUCHSCREEN__NOTOUCH {
+                jss_JcConfiguration();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcConfiguration[X_JcConfiguration_f_TOUCHSCREEN__NOTOUCH];
             if jr_jeq(v_l__touchScreen, jt1) {
                 jt1 = jr_getf(v_l__touchScreenTypesFactory, Q_f__NOTOUCH);
@@ -158,8 +165,10 @@ i_JcTouchScreenTypeFactory_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
                 jt2 = jr_send(v_l__touchScreenFactory, Z_jm__setTouchScreenType_1, JV.[jt1]);
                 if jxp return JNULL;
             } else {
-                jss_JcConfiguration();
-                if jxp return JNULL;
+                #if !jck_X_JcConfiguration_f_TOUCHSCREEN__UNDEFINED {
+                    jss_JcConfiguration();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcConfiguration[X_JcConfiguration_f_TOUCHSCREEN__UNDEFINED];
                 if jr_jeq(v_l__touchScreen, jt1) {
                     jt1 = jr_getf(v_l__touchScreenTypesFactory, Q_f__UNDEFINED);

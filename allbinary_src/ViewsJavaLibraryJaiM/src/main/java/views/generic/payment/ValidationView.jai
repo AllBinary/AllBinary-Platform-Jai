@@ -100,8 +100,10 @@ i_JcValidationView_m_jm__toValidationInfoNode_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcValidationView_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcMESSAGES();
-    if jxp return JNULL;
+    #if !jck_X_JcMESSAGES_f_CONTACTADMIN {
+        jss_JcMESSAGES();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMESSAGES[X_JcMESSAGES_f_CONTACTADMIN];
     return jt1;
 }

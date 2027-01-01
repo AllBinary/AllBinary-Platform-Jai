@@ -10,7 +10,9 @@
 //@fld Q_f__playerInputIdFactory
 jsv_JcUpGameKeyEventHandler: [2] JV;
 X_JcUpGameKeyEventHandler_f_instance :: 0;
+jck_X_JcUpGameKeyEventHandler_f_instance :: false;
 X_JcUpGameKeyEventHandler_f_instanceArray :: 1;
+jck_X_JcUpGameKeyEventHandler_f_instanceArray :: false;
 jsd_JcUpGameKeyEventHandler :: () {
     jsv_JcUpGameKeyEventHandler[0] = JNULL;
     jsv_JcUpGameKeyEventHandler[1] = JNULL;

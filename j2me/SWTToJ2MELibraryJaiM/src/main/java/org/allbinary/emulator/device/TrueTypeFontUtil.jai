@@ -12,6 +12,7 @@
 //@fld Q_f__widthScale
 jsv_JcTrueTypeFontUtil: [1] JV;
 X_JcTrueTypeFontUtil_f_instance :: 0;
+jck_X_JcTrueTypeFontUtil_f_instance :: false;
 jsd_JcTrueTypeFontUtil :: () {
     jsv_JcTrueTypeFontUtil[0] = JNULL;
 }
@@ -107,8 +108,10 @@ i_JcTrueTypeFontUtil_m_jinit__JcTrueTypeFontUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__preResourceImageUtil, jt1);
     if jxp return JNULL;
-    jss_JcOpenGLESImage();
-    if jxp return JNULL;
+    #if !jck_X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+        jss_JcOpenGLESImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE];
     jr_setf(jthis, Q_f__fontImage, jt1);
     if jxp return JNULL;
@@ -152,8 +155,10 @@ i_JcTrueTypeFontUtil_m_jm__getFontBitmapGL_4 :: (jthis: JV, a1: JV, a2: JV, a3: 
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__fontImage);
         if jxp break jty1;
-        jss_JcOpenGLESImage();
-        if jxp break jty1;
+        #if !jck_X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+            jss_JcOpenGLESImage();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE];
         if jr_jeq(jt1, jt2) {
             jt1 = s_JcCanvasStrings_m_jm__getInstance_0();
@@ -358,8 +363,10 @@ i_JcTrueTypeFontUtil_m_jm__saveFontAtlasAsFile_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt7 = jr_cat(jt3, jt6);
     if jxp return JNULL;
-    jss_JcSWT();
-    if jxp return JNULL;
+    #if !jck_X_JcSWT_f_IMAGE__PNG {
+        jss_JcSWT();
+        if jxp return JNULL;
+    }
     jt8 = jsv_JcSWT[X_JcSWT_f_IMAGE__PNG];
     jt9 = jr_send(v_l__imageLoader, Z_jm__save_2, JV.[jt7, jt8]);
     if jxp return JNULL;

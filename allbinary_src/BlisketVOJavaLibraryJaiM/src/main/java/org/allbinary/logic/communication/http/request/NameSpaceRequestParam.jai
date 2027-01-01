@@ -120,8 +120,10 @@ i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2 :: (jthis: JV, a1: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__value, v_l__value);
     if jxp return JNULL;
-    jss_JcNameSpaceRequestParamData();
-    if jxp return JNULL;
+    #if !jck_X_JcNameSpaceRequestParamData_f_NAME {
+        jss_JcNameSpaceRequestParamData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_NAME];
     jt2 = jr_send(v_l__nameSpace, Z_jm__indexOf_1, JV.[jt1]);
     if jxp return JNULL;
@@ -134,15 +136,19 @@ i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2 :: (jthis: JV, a1: 
         jr_throw(jt1);
         if jxp return JNULL;
     }
-    jss_JcNameSpaceRequestParamData();
-    if jxp return JNULL;
+    #if !jck_X_JcNameSpaceRequestParamData_f_NAME {
+        jss_JcNameSpaceRequestParamData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_NAME];
     jt2 = jr_send(jt1, Z_jm__length_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_op_add_i(v_l__beginIndex, jt2);
     if jxp return JNULL;
-    jss_JcNameSpaceRequestParamData();
-    if jxp return JNULL;
+    #if !jck_X_JcNameSpaceRequestParamData_f_SEP {
+        jss_JcNameSpaceRequestParamData();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_SEP];
     jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
     if jxp return JNULL;
@@ -151,8 +157,10 @@ i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2 :: (jthis: JV, a1: 
     jt7 = jr_send(v_l__nameSpace, Z_jm__substring_1, JV.[jt6]);
     if jxp return JNULL;
     v_l__packages = jt7;
-    jss_JcNameSpaceRequestParamData();
-    if jxp return JNULL;
+    #if !jck_X_JcNameSpaceRequestParamData_f_SEP {
+        jss_JcNameSpaceRequestParamData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_SEP];
     jt2 = s_JcTokenizer_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -162,8 +170,10 @@ i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2 :: (jthis: JV, a1: 
     jt2 = jr_send(v_l__sepTokenizer, Z_jm__getTokensFromString_2, JV.[v_l__packages, jt1]);
     if jxp return JNULL;
     v_l__nameSpaceWithPropertiesVector = jt2;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -185,8 +195,10 @@ i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2 :: (jthis: JV, a1: 
         jt6 = jr_send(jt1, Z_jm__putF_3, JV.[jt5, jthis, jr_s("NameSpaceRequestParam()")]);
         if jxp return JNULL;
     }
-    jss_JcNameSpaceRequestParamData();
-    if jxp return JNULL;
+    #if !jck_X_JcNameSpaceRequestParamData_f_PROPERTIES {
+        jss_JcNameSpaceRequestParamData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_PROPERTIES];
     jt2 = s_JcTokenizer_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -215,8 +227,10 @@ i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2 :: (jthis: JV, a1: 
         jt1 = jr_send(v_l__nameSpaceAndPropertiesTokenizer, Z_jm__getTokensFromString_2, JV.[v_l__nameSpaceWithProperties, v_l__list]);
         if jxp return JNULL;
         v_l__nameSpaceAndPropertiesVector = jt1;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -278,8 +292,10 @@ i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2 :: (jthis: JV, a1: 
             if jxp return JNULL;
         }
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -307,8 +323,10 @@ i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2 :: (jthis: JV, a1: 
 }
 i_JcNameSpaceRequestParam_m_jm__getPackages_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -354,8 +372,10 @@ i_JcNameSpaceRequestParam_m_jm__getPackageProperties_1 :: (jthis: JV, a1: JV) ->
         if jxp return JNULL;
         v_l__packagePropertiesHashMap = jt2;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -381,8 +401,10 @@ i_JcNameSpaceRequestParam_m_jm__getPackageProperties_1 :: (jthis: JV, a1: JV) ->
 }
 i_JcNameSpaceRequestParam_m_jm__getValue_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -424,8 +446,10 @@ i_JcNameSpaceRequestParam_m_jm__generatePackagePropertiesHashMap_1 :: (jthis: JV
     v_l__propertyValue: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11: JV;
     jb1: bool;
-    jss_JcNameSpaceRequestParamData();
-    if jxp return JNULL;
+    #if !jck_X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR {
+        jss_JcNameSpaceRequestParamData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR];
     jt2 = s_JcTokenizer_m_jnew_1(jt1);
     if jxp return JNULL;
@@ -491,8 +515,10 @@ i_JcNameSpaceRequestParam_m_jm__generatePackagePropertiesHashMap_1 :: (jthis: JV
                 jt2 = jr_send(v_l__propertyNameValueVector, Z_jm__get_1, JV.[jt1]);
                 if jxp return JNULL;
                 v_l__propertyValue = jt2;
-                jss_JcLogConfigTypes();
-                if jxp return JNULL;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp return JNULL;

@@ -13,6 +13,7 @@
 //@fld Q_f__savedCaptureGenericProfileDataWorkerType
 jsv_JcSavedCaptureImagesWorker: [1] JV;
 X_JcSavedCaptureImagesWorker_f_index :: 0;
+jck_X_JcSavedCaptureImagesWorker_f_index :: false;
 jsd_JcSavedCaptureImagesWorker :: () {
     jsv_JcSavedCaptureImagesWorker[0] = jI(0);
 }

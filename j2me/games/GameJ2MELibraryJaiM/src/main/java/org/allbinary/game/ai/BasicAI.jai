@@ -19,7 +19,9 @@
 //@fld Q_f__lastKey
 jsv_JcBasicAI: [2] JV;
 X_JcBasicAI_f_AI__VISITOR :: 0;
+jck_X_JcBasicAI_f_AI__VISITOR :: false;
 X_JcBasicAI_f_ID :: 1;
+jck_X_JcBasicAI_f_ID :: false;
 jsd_JcBasicAI :: () {
     jsv_JcBasicAI[0] = JNULL;
     jsv_JcBasicAI[1] = JNULL;

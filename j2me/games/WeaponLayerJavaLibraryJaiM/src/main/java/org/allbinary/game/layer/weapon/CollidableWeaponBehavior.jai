@@ -14,6 +14,7 @@
 //@fld Q_f__collisionHelper
 jsv_JcCollidableWeaponBehavior: [1] JV;
 X_JcCollidableWeaponBehavior_f_NULL__COLLIDABLE__WEAPON__BEHAVIOR :: 0;
+jck_X_JcCollidableWeaponBehavior_f_NULL__COLLIDABLE__WEAPON__BEHAVIOR :: false;
 jsd_JcCollidableWeaponBehavior :: () {
     jsv_JcCollidableWeaponBehavior[0] = JNULL;
 }

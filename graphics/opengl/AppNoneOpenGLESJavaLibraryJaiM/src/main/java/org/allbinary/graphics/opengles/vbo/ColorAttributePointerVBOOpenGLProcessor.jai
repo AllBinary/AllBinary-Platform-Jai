@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcColorAttributePointerVBOOpenGLProcessor: [1] JV;
 X_JcColorAttributePointerVBOOpenGLProcessor_f_instance :: 0;
+jck_X_JcColorAttributePointerVBOOpenGLProcessor_f_instance :: false;
 jsd_JcColorAttributePointerVBOOpenGLProcessor :: () {
     jsv_JcColorAttributePointerVBOOpenGLProcessor[0] = JNULL;
 }

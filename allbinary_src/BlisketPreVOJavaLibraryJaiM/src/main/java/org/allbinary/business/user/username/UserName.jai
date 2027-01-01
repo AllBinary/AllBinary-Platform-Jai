@@ -10,6 +10,7 @@
 //@fld Q_f__userName
 jsv_JcUserName: [1] JV;
 X_JcUserName_f_instance :: 0;
+jck_X_JcUserName_f_instance :: false;
 jsd_JcUserName :: () {
     jsv_JcUserName[0] = JNULL;
 }
@@ -124,8 +125,10 @@ i_JcUserName_m_jinit__JcUserName_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -151,8 +154,10 @@ i_JcUserName_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -196,8 +201,10 @@ i_JcUserName_m_jm__isValid_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = jr_getf(v_l__booleanFactory, Q_f__TRUE);
         if jxp break jty1;
         v_l__valid = jt1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -221,14 +228,18 @@ i_JcUserName_m_jm__isValid_1 :: (jthis: JV, a1: JV) -> JV {
         }
         jt1 = s_JcStringValidationUtil_m_jm__getInstance_0();
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_MAXLEN {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserData[X_JcUserData_f_MAXLEN];
         jt3 = jr_send(jt1, Z_jm__isValidRequired_3, JV.[v_l__aUserName, jI(5), jt2]);
         if jxp break jty1;
         if !(jr_tb(jt3)) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -257,8 +268,10 @@ i_JcUserName_m_jm__isValid_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -287,8 +300,10 @@ s_JcUserName_m_jm__getValidationInfo_1 :: (a1: JV) -> JV {
     if jxp return JNULL;
     jt1 = s_JcStringValidationUtil_m_jm__getInstance_0();
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_MAXLEN {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserData[X_JcUserData_f_MAXLEN];
     jt3 = jr_send(jt1, Z_jm__isValidRequired_3, JV.[v_l__aUserName, jI(5), jt2]);
     if jxp return JNULL;

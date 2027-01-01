@@ -38,6 +38,7 @@
 //@fld Q_f__SELECTSTORENAME
 jsv_JcStoreFrontData: [1] JV;
 X_JcStoreFrontData_f_instance :: 0;
+jck_X_JcStoreFrontData_f_instance :: false;
 jsd_JcStoreFrontData :: () {
     jsv_JcStoreFrontData[0] = JNULL;
 }

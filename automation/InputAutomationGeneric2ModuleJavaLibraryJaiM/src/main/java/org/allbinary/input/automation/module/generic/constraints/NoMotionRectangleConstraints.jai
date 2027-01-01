@@ -80,18 +80,24 @@ i_JcNoMotionRectangleConstraints_m_jinit__JcNoMotionRectangleConstraints_0 :: (j
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__setMinArea_1, JV.[jI(0)]);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt3 = s_JcDimension_m_jnew_2(jt1, jt2);
     if jxp return JNULL;
     jt4 = jr_send(jthis, Z_jm__setMaxDimension_1, JV.[jt3]);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_send(jthis, Z_jm__setMaxMotionRectangles_1, JV.[jt1]);
     if jxp return JNULL;

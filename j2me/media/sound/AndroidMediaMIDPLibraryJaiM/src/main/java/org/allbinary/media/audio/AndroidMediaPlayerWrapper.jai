@@ -18,6 +18,7 @@
 //@fld Q_f__mediaPlayer
 jsv_JcAndroidMediaPlayerWrapper: [1] JV;
 X_JcAndroidMediaPlayerWrapper_f_NULL__ANDROID__MEDIA__PLAYER__WRAPPER :: 0;
+jck_X_JcAndroidMediaPlayerWrapper_f_NULL__ANDROID__MEDIA__PLAYER__WRAPPER :: false;
 jsd_JcAndroidMediaPlayerWrapper :: () {
     jsv_JcAndroidMediaPlayerWrapper[0] = JNULL;
 }
@@ -154,8 +155,10 @@ i_JcAndroidMediaPlayerWrapper_m_jinit__JcAndroidMediaPlayerWrapper_1 :: (jthis: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcNullAndroidCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+        jss_JcNullAndroidCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER];
     jr_setf(jthis, Q_f__mediaPlayer, jt1);
     if jxp return JNULL;
@@ -248,8 +251,10 @@ i_JcAndroidMediaPlayerWrapper_m_jm__setLoopCount_1 :: (jthis: JV, a1: JV) -> JV 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__mediaPlayer);
     if jxp return JNULL;
-    jss_JcNullAndroidCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+        jss_JcNullAndroidCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER];
     jb1 = !jr_jeq(jt1, jt2);
     if jb1 {
@@ -290,13 +295,17 @@ i_JcAndroidMediaPlayerWrapper_m_jm__getState_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__isPlaying_0, JV.[]);
     if jxp return JNULL;
     if jr_tb(jt2) {
-        jss_JcPlayer();
-        if jxp return JNULL;
+        #if !jck_X_JcPlayer_f_STARTED {
+            jss_JcPlayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPlayer[X_JcPlayer_f_STARTED];
         return jt1;
     } else {
-        jss_JcPlayer();
-        if jxp return JNULL;
+        #if !jck_X_JcPlayer_f_PREFETCHED {
+            jss_JcPlayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPlayer[X_JcPlayer_f_PREFETCHED];
         return jt1;
     }
@@ -311,8 +320,10 @@ i_JcAndroidMediaPlayerWrapper_m_jm__close_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_send(jt1, Z_jm__release_0, JV.[]);
         if jxp break jty1;
-        jss_JcNullAndroidCanvas();
-        if jxp break jty1;
+        #if !jck_X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+            jss_JcNullAndroidCanvas();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcNullAndroidCanvas[X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER];
         jr_setf(jthis, Q_f__mediaPlayer, jt1);
         if jxp break jty1;

@@ -13,6 +13,7 @@
 //@fld Q_f__timeDelayHelper
 jsv_JcInputProbability: [1] JV;
 X_JcInputProbability_f_INPUT__PROBABILITY :: 0;
+jck_X_JcInputProbability_f_INPUT__PROBABILITY :: false;
 jsd_JcInputProbability :: () {
     jsv_JcInputProbability[0] = JNULL;
 }

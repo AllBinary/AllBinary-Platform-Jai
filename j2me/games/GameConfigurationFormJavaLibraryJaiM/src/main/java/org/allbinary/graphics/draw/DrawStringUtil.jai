@@ -8,6 +8,7 @@
 //@fld Q_f__anchor
 jsv_JcDrawStringUtil: [1] JV;
 X_JcDrawStringUtil_f_instance :: 0;
+jck_X_JcDrawStringUtil_f_instance :: false;
 jsd_JcDrawStringUtil :: () {
     jsv_JcDrawStringUtil[0] = JNULL;
 }
@@ -90,8 +91,10 @@ i_JcDrawStringUtil_m_jinit__JcDrawStringUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__EMPTY__STRING, jt2);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;

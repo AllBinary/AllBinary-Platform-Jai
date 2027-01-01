@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGameInputMotionInfoAPI5_0
 jsv_JcGameInputMotionInfoAPI5: [1] JV;
 X_JcGameInputMotionInfoAPI5_f_instance :: 0;
+jck_X_JcGameInputMotionInfoAPI5_f_instance :: false;
 jsd_JcGameInputMotionInfoAPI5 :: () {
     jsv_JcGameInputMotionInfoAPI5[0] = JNULL;
 }
@@ -81,8 +82,10 @@ s_JcGameInputMotionInfoAPI5_m_jnew_0 :: () -> JV {
 }
 i_JcGameInputMotionInfoAPI5_m_jinit__JcGameInputMotionInfoAPI5_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = i_JcGameInputMotionInfo_m_jinit__JcGameInputMotionInfo_2(jthis, jt1, jI(10));
     if jxp return JNULL;

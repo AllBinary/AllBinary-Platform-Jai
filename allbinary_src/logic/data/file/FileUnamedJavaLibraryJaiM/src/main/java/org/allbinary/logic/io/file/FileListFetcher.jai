@@ -14,6 +14,7 @@
 //@fld Q_f__subDirectory
 jsv_JcFileListFetcher: [1] JV;
 X_JcFileListFetcher_f_instance :: 0;
+jck_X_JcFileListFetcher_f_instance :: false;
 jsd_JcFileListFetcher :: () {
     jsv_JcFileListFetcher[0] = JNULL;
 }

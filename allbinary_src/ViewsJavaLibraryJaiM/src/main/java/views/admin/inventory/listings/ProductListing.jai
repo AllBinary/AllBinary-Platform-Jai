@@ -212,8 +212,10 @@ i_JcProductListing_m_jm__savePage_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__newFile: JV;
     v_l__idOutData: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -260,8 +262,10 @@ i_JcProductListing_m_jm__savePage_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         if jxp return JNULL;
         jt2 = jr_send(jt1, Z_jm__close_1, JV.[v_l__idOutData]);
         if jxp return JNULL;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -384,8 +388,10 @@ i_JcProductListing_m_jm__create_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV)
         if jr_jeq(jt1, JNULL) {
             break jl1;
         }
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -582,8 +588,10 @@ i_JcProductListing_m_jm__generateAll_0 :: (jthis: JV) -> JV {
         jt4 = s_JcAbPath_m_jnew_2(jt1, jt3);
         if jxp break jty1;
         v_l__staticPath = jt4;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -717,8 +725,10 @@ i_JcProductListing_m_jm__generateAll_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp break jty1;
         v_l__stringBuffer = jt1;
         if !jr_jeq(v_l__storeName, JNULL) {
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_GENERATEALLSTORES {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_GENERATEALLSTORES];
             jt2 = jr_send(v_l__storeName, Z_jm__compareTo_1, JV.[jt1]);
             if jxp break jty1;

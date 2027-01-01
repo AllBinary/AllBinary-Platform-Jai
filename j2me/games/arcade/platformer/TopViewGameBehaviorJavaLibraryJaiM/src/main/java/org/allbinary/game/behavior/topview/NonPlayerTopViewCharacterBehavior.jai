@@ -130,8 +130,10 @@ i_JcNonPlayerTopViewCharacterBehavior_m_jm__terrainEvent_7 :: (jthis: JV, a1: JV
         jb3 = jb2;
     }
     if jb3 {
-        jss_JcSimpleGeographicMapCellPositionFactory();
-        if jxp return JNULL;
+        #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+            jss_JcSimpleGeographicMapCellPositionFactory();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
         v_l__nextTerrainGeographicMapCellPosition = jt1;
         jt1 = jr_aget(v_l__geographicMapInterfaceArray, jI(0));

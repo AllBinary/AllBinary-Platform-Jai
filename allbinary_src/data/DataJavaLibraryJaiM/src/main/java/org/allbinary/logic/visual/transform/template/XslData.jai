@@ -6,6 +6,7 @@
 //@fld Q_f__ROOT__IMPORT__URI
 jsv_JcXslData: [1] JV;
 X_JcXslData_f_instance :: 0;
+jck_X_JcXslData_f_instance :: false;
 jsd_JcXslData :: () {
     jsv_JcXslData[0] = JNULL;
 }

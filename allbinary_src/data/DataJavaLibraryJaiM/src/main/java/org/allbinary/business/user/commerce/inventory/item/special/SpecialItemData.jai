@@ -4,10 +4,13 @@
 //@sel Z_jinit__JcSpecialItemData_0
 jsv_JcSpecialItemData: [2] JV;
 X_JcSpecialItemData_f_START__TIME :: 0;
+jck_X_JcSpecialItemData_f_START__TIME :: true;
 X_JcSpecialItemData_f_END__TIME :: 1;
+jck_X_JcSpecialItemData_f_END__TIME :: true;
 jsd_JcSpecialItemData :: () {
     jsv_JcSpecialItemData[0] = JNULL;
     jsv_JcSpecialItemData[1] = JNULL;
+    s_JcSpecialItemData_m_jclinitBlockConst_0();
 }
 jci_JcSpecialItemData: bool;
 jcf_JcSpecialItemData: bool;
@@ -74,6 +77,11 @@ i_JcSpecialItemData_m_jinit__JcSpecialItemData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcSpecialItemData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcSpecialItemData[X_JcSpecialItemData_f_START__TIME] = jr_s("SPECIALITEM_START_TIME");
+    jsv_JcSpecialItemData[X_JcSpecialItemData_f_END__TIME] = jr_s("SPECIALITEM_END_TIME");
     return JNULL;
 }
 

@@ -4,10 +4,13 @@
 //@sel Z_jinit__JcKeySpecFactory_0
 jsv_JcKeySpecFactory: [2] JV;
 X_JcKeySpecFactory_f_DES :: 0;
+jck_X_JcKeySpecFactory_f_DES :: true;
 X_JcKeySpecFactory_f_DESEDE :: 1;
+jck_X_JcKeySpecFactory_f_DESEDE :: true;
 jsd_JcKeySpecFactory :: () {
     jsv_JcKeySpecFactory[0] = JNULL;
     jsv_JcKeySpecFactory[1] = JNULL;
+    s_JcKeySpecFactory_m_jclinitBlockConst_0();
 }
 jci_JcKeySpecFactory: bool;
 jcf_JcKeySpecFactory: bool;
@@ -81,6 +84,11 @@ s_JcKeySpecFactory_m_jm__getInstance_2 :: (a1: JV, a2: JV) -> JV {
     v_l__keyData: JV = a2;
     s_JcKeySpecFactory_m_jclinit_0();
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcKeySpecFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcKeySpecFactory[X_JcKeySpecFactory_f_DES] = jr_s("DES");
+    jsv_JcKeySpecFactory[X_JcKeySpecFactory_f_DESEDE] = jr_s("DESede");
     return JNULL;
 }
 

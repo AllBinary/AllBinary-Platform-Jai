@@ -5,6 +5,7 @@
 //@sel Z_jm__process_1
 jsv_JcDropLayerProcessor: [1] JV;
 X_JcDropLayerProcessor_f_LAYER__PROCESSOR :: 0;
+jck_X_JcDropLayerProcessor_f_LAYER__PROCESSOR :: false;
 jsd_JcDropLayerProcessor :: () {
     jsv_JcDropLayerProcessor[0] = JNULL;
 }

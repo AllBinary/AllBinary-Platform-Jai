@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcGroupData_0
 jsv_JcGroupData: [1] JV;
 X_JcGroupData_f_NAME :: 0;
+jck_X_JcGroupData_f_NAME :: true;
 jsd_JcGroupData :: () {
     jsv_JcGroupData[0] = JNULL;
+    s_JcGroupData_m_jclinitBlockConst_0();
 }
 jci_JcGroupData: bool;
 jcf_JcGroupData: bool;
@@ -71,6 +73,10 @@ i_JcGroupData_m_jinit__JcGroupData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcGroupData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGroupData[X_JcGroupData_f_NAME] = jr_s("GROUP_NAME");
     return JNULL;
 }
 

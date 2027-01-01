@@ -8,8 +8,11 @@
 //@fld Q_f__name
 jsv_JcGameMode: [3] JV;
 X_JcGameMode_f_NONE :: 0;
+jck_X_JcGameMode_f_NONE :: false;
 X_JcGameMode_f_SERVER :: 1;
+jck_X_JcGameMode_f_SERVER :: false;
 X_JcGameMode_f_CLIENT :: 2;
+jck_X_JcGameMode_f_CLIENT :: false;
 jsd_JcGameMode :: () {
     jsv_JcGameMode[0] = JNULL;
     jsv_JcGameMode[1] = JNULL;

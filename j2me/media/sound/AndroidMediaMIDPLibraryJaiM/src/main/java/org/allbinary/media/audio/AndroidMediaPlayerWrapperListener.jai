@@ -92,8 +92,10 @@ i_JcAndroidMediaPlayerWrapperListener_m_jinit__JcAndroidMediaPlayerWrapperListen
     if jxp return JNULL;
     jr_setf(jthis, Q_f__commonStrings, jt1);
     if jxp return JNULL;
-    jss_JcAndroidMediaPlayerWrapper();
-    if jxp return JNULL;
+    #if !jck_X_JcAndroidMediaPlayerWrapper_f_NULL__ANDROID__MEDIA__PLAYER__WRAPPER {
+        jss_JcAndroidMediaPlayerWrapper();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAndroidMediaPlayerWrapper[X_JcAndroidMediaPlayerWrapper_f_NULL__ANDROID__MEDIA__PLAYER__WRAPPER];
     jr_setf(jthis, Q_f__androidMediaPlayerWrapper, jt1);
     if jxp return JNULL;
@@ -605,8 +607,10 @@ i_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnBufferingUpdateListen
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__androidMediaPlayerWrapper);
     if jxp return JNULL;
-    jss_JcPlayerListener();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayerListener_f_DEVICE__UNAVAILABLE {
+        jss_JcPlayerListener();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcPlayerListener[X_JcPlayerListener_f_DEVICE__UNAVAILABLE];
     jt4 = jr_send(jt2, Z_jm__update_1, JV.[jt3]);
     if jxp return JNULL;
@@ -717,8 +721,10 @@ i_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnPreparedListener_m_jm
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__androidMediaPlayerWrapper);
     if jxp return JNULL;
-    jss_JcPlayerListener();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayerListener_f_DEVICE__AVAILABLE {
+        jss_JcPlayerListener();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcPlayerListener[X_JcPlayerListener_f_DEVICE__AVAILABLE];
     jt4 = jr_send(jt2, Z_jm__update_1, JV.[jt3]);
     if jxp return JNULL;
@@ -843,8 +849,10 @@ i_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnErrorListener_m_jm__o
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__androidMediaPlayerWrapper);
     if jxp return JNULL;
-    jss_JcPlayerListener();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayerListener_f_ERROR {
+        jss_JcPlayerListener();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcPlayerListener[X_JcPlayerListener_f_ERROR];
     jt4 = jr_send(jt2, Z_jm__update_1, JV.[jt3]);
     if jxp return JNULL;
@@ -955,8 +963,10 @@ i_JcAndroidMediaPlayerWrapperListener__AndroidMediaPlayerOnCompletionListener_m_
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__androidMediaPlayerWrapper);
     if jxp return JNULL;
-    jss_JcPlayerListener();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayerListener_f_END__OF__MEDIA {
+        jss_JcPlayerListener();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcPlayerListener[X_JcPlayerListener_f_END__OF__MEDIA];
     jt4 = jr_send(jt2, Z_jm__update_1, JV.[jt3]);
     if jxp return JNULL;

@@ -16,6 +16,7 @@
 //@fld Q_f__paymentTypeVector
 jsv_JcPaymentTypeUtil: [1] JV;
 X_JcPaymentTypeUtil_f_instance :: 0;
+jck_X_JcPaymentTypeUtil_f_instance :: false;
 jsd_JcPaymentTypeUtil :: () {
     jsv_JcPaymentTypeUtil[0] = JNULL;
 }
@@ -243,8 +244,10 @@ i_JcPaymentTypeUtil_m_jm__initDefault_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__defaultPaymentGatewayNodeValue: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jb1: bool;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -321,8 +324,10 @@ i_JcPaymentTypeUtil_m_jm__initDefault_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = s_JcDomDocumentHelper_m_jm__create_1(v_l__data);
         if jxp return JNULL;
         v_l__document = jt1;
-        jss_JcPaymentGatewaysData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewaysData_f_NAME {
+            jss_JcPaymentGatewaysData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewaysData[X_JcPaymentGatewaysData_f_NAME];
         jt2 = jr_send(v_l__document, Z_jm__getElementsByTagName_1, JV.[jt1]);
         if jxp return JNULL;
@@ -350,8 +355,10 @@ i_JcPaymentTypeUtil_m_jm__initDefault_1 :: (jthis: JV, a1: JV) -> JV {
             jt1 = s_JcDomNodeHelper_m_jm__getTextNodeValue_1(v_l__defaultPaymentGatewayNode);
             if jxp return JNULL;
             v_l__defaultPaymentGatewayNodeValue = jt1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -388,8 +395,10 @@ i_JcPaymentTypeUtil_m_jm__initDefault_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcPaymentTypeUtil_m_jm__getDefault_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__storeName: JV = a1;
     jt1, jt2, jt3, jt4, jt5: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

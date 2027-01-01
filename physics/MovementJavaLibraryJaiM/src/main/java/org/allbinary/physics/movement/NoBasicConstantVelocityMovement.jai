@@ -72,8 +72,10 @@ s_JcNoBasicConstantVelocityMovement_m_jnew_0 :: () -> JV {
 }
 i_JcNoBasicConstantVelocityMovement_m_jinit__JcNoBasicConstantVelocityMovement_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
-    jss_JcBasicDecimal();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicDecimal_f_ZERO__BIGDECIMAL {
+        jss_JcBasicDecimal();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicDecimal[X_JcBasicDecimal_f_ZERO__BIGDECIMAL];
     jt2 = s_JcBasicVelocityProperties_m_jnew_0();
     if jxp return JNULL;

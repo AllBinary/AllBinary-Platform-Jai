@@ -7,10 +7,13 @@
 //@sel Z_jm__getInstance____2_2
 jsv_JcAuthenticationHelperFactory: [2] JV;
 X_JcAuthenticationHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcAuthenticationHelperFactory_f_CLASSNAME :: true;
 X_JcAuthenticationHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcAuthenticationHelperFactory_f_FACTORYNAME :: true;
 jsd_JcAuthenticationHelperFactory :: () {
     jsv_JcAuthenticationHelperFactory[0] = JNULL;
     jsv_JcAuthenticationHelperFactory[1] = JNULL;
+    s_JcAuthenticationHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcAuthenticationHelperFactory: bool;
 jcf_JcAuthenticationHelperFactory: bool;
@@ -113,5 +116,10 @@ i_JcAuthenticationHelperFactory_m_jm__getInstance____2_2 :: (jthis: JV, a1: JV, 
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__httpServletRequest);
     if jxp return JNULL;
     return jt3;
+}
+s_JcAuthenticationHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAuthenticationHelperFactory[X_JcAuthenticationHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.AuthenticationHelper");
+    jsv_JcAuthenticationHelperFactory[X_JcAuthenticationHelperFactory_f_FACTORYNAME] = jr_s("AuthenticationHelperFactory");
+    return JNULL;
 }
 

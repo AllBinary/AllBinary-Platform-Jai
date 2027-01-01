@@ -490,8 +490,10 @@ i_JcSelectedRTSLayersPlayerGameInput_m_jm__initInputProcessors_0 :: (jthis: JV) 
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
     jt3 = s_JcSelectedRTSLayersPlayerUpgradeGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -499,8 +501,10 @@ i_JcSelectedRTSLayersPlayerGameInput_m_jm__initInputProcessors_0 :: (jthis: JV) 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM3 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM3];
     jt3 = s_JcSelectedRTSLayersPlayerDowngradeGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -524,8 +528,10 @@ i_JcSelectedRTSLayersPlayerGameInput_m_jm__processInputKey_1 :: (jthis: JV, a1: 
         if jxp return JNULL;
         jt3 = s_JcAllBinaryGameLayerManager_m_jm__getNullInstance_0();
         if jxp return JNULL;
-        jss_JcGameKeyEvent();
-        if jxp return JNULL;
+        #if !jck_X_JcGameKeyEvent_f_NONE {
+            jss_JcGameKeyEvent();
+            if jxp return JNULL;
+        }
         jt4 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
         jt5 = jr_send(jt2, Z_jm__processEvent_2, JV.[jt3, jt4]);
         if jxp return JNULL;

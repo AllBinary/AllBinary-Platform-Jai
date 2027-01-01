@@ -8,6 +8,7 @@
 //@sel Z_jm__toList_0
 jsv_JcValidatorBase: [1] JV;
 X_JcValidatorBase_f_instance :: 0;
+jck_X_JcValidatorBase_f_instance :: false;
 jsd_JcValidatorBase :: () {
     jsv_JcValidatorBase[0] = JNULL;
 }

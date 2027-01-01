@@ -4,12 +4,16 @@
 //@sel Z_jinit__JcUserConfigurationData_0
 jsv_JcUserConfigurationData: [3] JV;
 X_JcUserConfigurationData_f_NAME :: 0;
+jck_X_JcUserConfigurationData_f_NAME :: true;
 X_JcUserConfigurationData_f_UNCRYPTED__EXTENSION :: 1;
+jck_X_JcUserConfigurationData_f_UNCRYPTED__EXTENSION :: false;
 X_JcUserConfigurationData_f_ENCRYPTED__EXTENSION :: 2;
+jck_X_JcUserConfigurationData_f_ENCRYPTED__EXTENSION :: false;
 jsd_JcUserConfigurationData :: () {
     jsv_JcUserConfigurationData[0] = JNULL;
     jsv_JcUserConfigurationData[1] = JNULL;
     jsv_JcUserConfigurationData[2] = JNULL;
+    s_JcUserConfigurationData_m_jclinitBlockConst_0();
 }
 jci_JcUserConfigurationData: bool;
 jcf_JcUserConfigurationData: bool;
@@ -86,6 +90,10 @@ i_JcUserConfigurationData_m_jinit__JcUserConfigurationData_0 :: (jthis: JV) -> J
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcUserConfigurationData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUserConfigurationData[X_JcUserConfigurationData_f_NAME] = jr_s("USER_CONFIGURATION_NAME");
     return JNULL;
 }
 

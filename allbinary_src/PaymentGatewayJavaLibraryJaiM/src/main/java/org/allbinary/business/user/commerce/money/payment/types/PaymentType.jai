@@ -219,8 +219,10 @@ i_JcPaymentType_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__paymentTransactionInterfaceFactoryInterface);
     if jxp return JNULL;
     if !jr_jeq(jt1, JNULL) {
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -236,8 +238,10 @@ i_JcPaymentType_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__paymentProcessorInterfaceFactoryInterface);
     if jxp return JNULL;
     if !jr_jeq(jt1, JNULL) {
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;

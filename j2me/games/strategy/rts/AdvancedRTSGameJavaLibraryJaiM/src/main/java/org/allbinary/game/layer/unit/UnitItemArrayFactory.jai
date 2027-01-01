@@ -12,6 +12,7 @@
 //@fld Q_f__resources
 jsv_JcUnitItemArrayFactory: [1] JV;
 X_JcUnitItemArrayFactory_f_ITEMS :: 0;
+jck_X_JcUnitItemArrayFactory_f_ITEMS :: false;
 jsd_JcUnitItemArrayFactory :: () {
     jsv_JcUnitItemArrayFactory[0] = JNULL;
 }
@@ -155,8 +156,10 @@ i_JcUnitItemArrayFactory_m_jm__createNamedFlagItem_3 :: (jthis: JV, a1: JV, a2: 
     jt2 = jr_send(v_l__IMAGE__CACHE, Z_jm__getWithKey_1, JV.[jt1]);
     if jxp return JNULL;
     v_l__image = jt2;
-    jss_JcLcduiImageItem();
-    if jxp return JNULL;
+    #if !jck_X_JcLcduiImageItem_f_LAYOUT__DEFAULT {
+        jss_JcLcduiImageItem();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLcduiImageItem[X_JcLcduiImageItem_f_LAYOUT__DEFAULT];
     jt2 = jr_getf(v_l__flagResources, Q_f__NAME);
     if jxp return JNULL;

@@ -5,6 +5,7 @@
 //@sel Z_jm__remove_1
 jsv_JcImageArrayRotationAnimationPool: [1] JV;
 X_JcImageArrayRotationAnimationPool_f_IMAGE__ROTATION__ANIMATION__POOL :: 0;
+jck_X_JcImageArrayRotationAnimationPool_f_IMAGE__ROTATION__ANIMATION__POOL :: false;
 jsd_JcImageArrayRotationAnimationPool :: () {
     jsv_JcImageArrayRotationAnimationPool[0] = JNULL;
 }

@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcBasketHelperFactory: [2] JV;
 X_JcBasketHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcBasketHelperFactory_f_CLASSNAME :: true;
 X_JcBasketHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcBasketHelperFactory_f_FACTORYNAME :: true;
 jsd_JcBasketHelperFactory :: () {
     jsv_JcBasketHelperFactory[0] = JNULL;
     jsv_JcBasketHelperFactory[1] = JNULL;
+    s_JcBasketHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcBasketHelperFactory: bool;
 jcf_JcBasketHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcBasketHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) -> JV
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcBasketHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcBasketHelperFactory[X_JcBasketHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.BasketHelper");
+    jsv_JcBasketHelperFactory[X_JcBasketHelperFactory_f_FACTORYNAME] = jr_s("BasketHelperFactory");
+    return JNULL;
 }
 

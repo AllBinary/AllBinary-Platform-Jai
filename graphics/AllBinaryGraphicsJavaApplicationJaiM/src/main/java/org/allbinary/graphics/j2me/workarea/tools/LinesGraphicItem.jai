@@ -53,12 +53,19 @@
 //@fld Q_f__points
 jsv_JcLinesGraphicItem: [7] JV;
 X_JcLinesGraphicItem_f_RECT :: 0;
+jck_X_JcLinesGraphicItem_f_RECT :: true;
 X_JcLinesGraphicItem_f_ARC :: 1;
+jck_X_JcLinesGraphicItem_f_ARC :: true;
 X_JcLinesGraphicItem_f_STRING :: 2;
+jck_X_JcLinesGraphicItem_f_STRING :: true;
 X_JcLinesGraphicItem_f_CHAR :: 3;
+jck_X_JcLinesGraphicItem_f_CHAR :: true;
 X_JcLinesGraphicItem_f_IMAGE :: 4;
+jck_X_JcLinesGraphicItem_f_IMAGE :: true;
 X_JcLinesGraphicItem_f_item :: 5;
+jck_X_JcLinesGraphicItem_f_item :: false;
 X_JcLinesGraphicItem_f_NAME :: 6;
+jck_X_JcLinesGraphicItem_f_NAME :: true;
 jsd_JcLinesGraphicItem :: () {
     jsv_JcLinesGraphicItem[0] = JNULL;
     jsv_JcLinesGraphicItem[1] = JNULL;
@@ -67,6 +74,7 @@ jsd_JcLinesGraphicItem :: () {
     jsv_JcLinesGraphicItem[4] = JNULL;
     jsv_JcLinesGraphicItem[5] = jI(0);
     jsv_JcLinesGraphicItem[6] = JNULL;
+    s_JcLinesGraphicItem_m_jclinitBlockConst_0();
 }
 jci_JcLinesGraphicItem: bool;
 jcf_JcLinesGraphicItem: bool;
@@ -501,16 +509,20 @@ i_JcLinesGraphicItem_m_jm__setRotate_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2, jt3: JV;
     jb1: bool;
     while jl1 := true {
-        jss_JcMath();
-        if jxp return JNULL;
+        #if !jck_X_JcMath_f_PI {
+            jss_JcMath();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcMath[X_JcMath_f_PI];
         jt2 = jr_op_mul_d(jD(2.0), jt1);
         if jxp return JNULL;
         jb1 = jr_gt(v_l__theta, jt2);
         if jxp return JNULL;
         if !(jb1) break jl1;
-        jss_JcMath();
-        if jxp return JNULL;
+        #if !jck_X_JcMath_f_PI {
+            jss_JcMath();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcMath[X_JcMath_f_PI];
         jt2 = jr_op_mul_d(jD(2.0), jt1);
         if jxp return JNULL;
@@ -522,8 +534,10 @@ i_JcLinesGraphicItem_m_jm__setRotate_1 :: (jthis: JV, a1: JV) -> JV {
         jb1 = jr_lt(v_l__theta, jD(0.0));
         if jxp return JNULL;
         if !(jb1) break jl2;
-        jss_JcMath();
-        if jxp return JNULL;
+        #if !jck_X_JcMath_f_PI {
+            jss_JcMath();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcMath[X_JcMath_f_PI];
         jt2 = jr_op_mul_d(jD(2.0), jt1);
         if jxp return JNULL;
@@ -1337,6 +1351,15 @@ i_JcLinesGraphicItem_m_jm__keyReleased_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcLinesGraphicItem_m_jm__keyTyped_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__keyEvent: JV = a1;
+    return JNULL;
+}
+s_JcLinesGraphicItem_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_RECT] = jr_s("rect");
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_ARC] = jr_s("arc");
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_STRING] = jr_s("string");
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_CHAR] = jr_s("char");
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_IMAGE] = jr_s("image");
+    jsv_JcLinesGraphicItem[X_JcLinesGraphicItem_f_NAME] = jr_s("Line Tool");
     return JNULL;
 }
 

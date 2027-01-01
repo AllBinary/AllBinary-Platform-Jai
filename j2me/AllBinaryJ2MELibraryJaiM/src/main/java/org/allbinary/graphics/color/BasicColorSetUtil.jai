@@ -6,6 +6,7 @@
 //@sel Z_jm__setBasicColorP3_3
 jsv_JcBasicColorSetUtil: [1] JV;
 X_JcBasicColorSetUtil_f_instance :: 0;
+jck_X_JcBasicColorSetUtil_f_instance :: false;
 jsd_JcBasicColorSetUtil :: () {
     jsv_JcBasicColorSetUtil[0] = JNULL;
 }

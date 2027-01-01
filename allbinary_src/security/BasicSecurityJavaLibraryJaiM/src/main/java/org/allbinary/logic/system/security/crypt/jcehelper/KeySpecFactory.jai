@@ -8,6 +8,7 @@
 //@fld Q_f__BLOWFISH
 jsv_JcKeySpecFactory: [1] JV;
 X_JcKeySpecFactory_f_instance :: 0;
+jck_X_JcKeySpecFactory_f_instance :: false;
 jsd_JcKeySpecFactory :: () {
     jsv_JcKeySpecFactory[0] = JNULL;
 }

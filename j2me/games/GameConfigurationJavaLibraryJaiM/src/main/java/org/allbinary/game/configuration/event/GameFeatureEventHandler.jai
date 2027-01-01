@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcGameFeatureEventHandler: [1] JV;
 X_JcGameFeatureEventHandler_f_gameKeyEventHandler :: 0;
+jck_X_JcGameFeatureEventHandler_f_gameKeyEventHandler :: false;
 jsd_JcGameFeatureEventHandler :: () {
     jsv_JcGameFeatureEventHandler[0] = JNULL;
 }

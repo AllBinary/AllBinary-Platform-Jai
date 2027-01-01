@@ -5,6 +5,7 @@
 //@sel Z_jm__create_1
 jsv_JcSelectAdvancedRTSLayerVisitorFactory: [1] JV;
 X_JcSelectAdvancedRTSLayerVisitorFactory_f_instance :: 0;
+jck_X_JcSelectAdvancedRTSLayerVisitorFactory_f_instance :: false;
 jsd_JcSelectAdvancedRTSLayerVisitorFactory :: () {
     jsv_JcSelectAdvancedRTSLayerVisitorFactory[0] = JNULL;
 }

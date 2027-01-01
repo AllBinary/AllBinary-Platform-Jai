@@ -9,10 +9,13 @@
 //@fld Q_f__subDirectory
 jsv_JcWeblisketFinder: [2] JV;
 X_JcWeblisketFinder_f_instance :: 0;
+jck_X_JcWeblisketFinder_f_instance :: false;
 X_JcWeblisketFinder_f_KEY :: 1;
+jck_X_JcWeblisketFinder_f_KEY :: true;
 jsd_JcWeblisketFinder :: () {
     jsv_JcWeblisketFinder[0] = JNULL;
     jsv_JcWeblisketFinder[1] = JNULL;
+    s_JcWeblisketFinder_m_jclinitBlockConst_0();
 }
 jci_JcWeblisketFinder: bool;
 jcf_JcWeblisketFinder: bool;
@@ -148,8 +151,10 @@ i_JcWeblisketFinder_m_jm__findAll_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp return JNULL;
             jt4 = jr_send(jt1, Z_jm__put_4, JV.[jt3, jthis, jr_s("findAll"), v_l__e]);
             if jxp return JNULL;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -205,8 +210,10 @@ i_JcWeblisketFinder_m_jm__getInstallationPath_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -253,6 +260,10 @@ s_JcWeblisketFinder_m_jm__main_1 :: (a1: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_rt_println_1(jt2);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcWeblisketFinder_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcWeblisketFinder[X_JcWeblisketFinder_f_KEY] = jr_s("installerdata.dat");
     return JNULL;
 }
 

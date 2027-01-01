@@ -135,8 +135,10 @@ i_JcDemoCanvasBasicStartInputProcessor_m_jm__processInputList_0 :: (jthis: JV) -
     if jxp return JNULL;
     jt4 = jr_getf(jt3, Q_f__START__COMMAND);
     if jxp return JNULL;
-    jss_JcNullCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCanvas_f_NULL__CANVAS {
+        jss_JcNullCanvas();
+        if jxp return JNULL;
+    }
     jt5 = jsv_JcNullCanvas[X_JcNullCanvas_f_NULL__CANVAS];
     jt6 = jr_send(jt2, Z_jm__commandAction_2, JV.[jt4, jt5]);
     if jxp return JNULL;

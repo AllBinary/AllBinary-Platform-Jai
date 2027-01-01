@@ -141,8 +141,10 @@ i_JcPathFinder_m_jinit__JcPathFinder_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__geographicMapInterface, jt2);
     if jxp return JNULL;
-    jss_JcPathFindingNodeCost();
-    if jxp return JNULL;
+    #if !jck_X_JcPathFindingNodeCost_f_NULL__PATH__FINDING__NODE__COST__ARRAY__ARRAY {
+        jss_JcPathFindingNodeCost();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPathFindingNodeCost[X_JcPathFindingNodeCost_f_NULL__PATH__FINDING__NODE__COST__ARRAY__ARRAY];
     jr_setf(jthis, Q_f__costArray, jt1);
     if jxp return JNULL;

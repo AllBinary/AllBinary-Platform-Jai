@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcValidationOnlyTempUtil: [1] JV;
 X_JcValidationOnlyTempUtil_f_instance :: 0;
+jck_X_JcValidationOnlyTempUtil_f_instance :: false;
 jsd_JcValidationOnlyTempUtil :: () {
     jsv_JcValidationOnlyTempUtil[0] = JNULL;
 }
@@ -102,8 +103,10 @@ i_JcValidationOnlyTempUtil_m_jm__view_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     v_l__commonStrings = jt1;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -140,8 +143,10 @@ i_JcValidationOnlyTempUtil_m_jm__view_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

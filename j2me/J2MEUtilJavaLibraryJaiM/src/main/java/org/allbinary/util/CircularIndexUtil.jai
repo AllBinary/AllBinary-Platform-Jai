@@ -14,6 +14,7 @@
 //@fld Q_f__size
 jsv_JcCircularIndexUtil: [1] JV;
 X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL :: 0;
+jck_X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL :: false;
 jsd_JcCircularIndexUtil :: () {
     jsv_JcCircularIndexUtil[0] = JNULL;
 }

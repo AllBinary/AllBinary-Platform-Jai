@@ -4,16 +4,22 @@
 //@sel Z_jinit__JcChangedPixelsUtil_0
 jsv_JcChangedPixelsUtil: [5] JV;
 X_JcChangedPixelsUtil_f_START__X :: 0;
+jck_X_JcChangedPixelsUtil_f_START__X :: true;
 X_JcChangedPixelsUtil_f_START__Y :: 1;
+jck_X_JcChangedPixelsUtil_f_START__Y :: true;
 X_JcChangedPixelsUtil_f_OFFSET :: 2;
+jck_X_JcChangedPixelsUtil_f_OFFSET :: true;
 X_JcChangedPixelsUtil_f_SCAN__SIZE :: 3;
+jck_X_JcChangedPixelsUtil_f_SCAN__SIZE :: true;
 X_JcChangedPixelsUtil_f_CLEAR__INT__ARRAY :: 4;
+jck_X_JcChangedPixelsUtil_f_CLEAR__INT__ARRAY :: false;
 jsd_JcChangedPixelsUtil :: () {
     jsv_JcChangedPixelsUtil[0] = jI(0);
     jsv_JcChangedPixelsUtil[1] = jI(0);
     jsv_JcChangedPixelsUtil[2] = jI(0);
     jsv_JcChangedPixelsUtil[3] = jI(0);
     jsv_JcChangedPixelsUtil[4] = JNULL;
+    s_JcChangedPixelsUtil_m_jclinitBlockConst_0();
 }
 jci_JcChangedPixelsUtil: bool;
 jcf_JcChangedPixelsUtil: bool;
@@ -222,5 +228,12 @@ s_JcChangedPixelsUtil_m_jm__generateBufferedImageChacheables_1 :: (a1: JV) -> JV
         if jxp return JNULL;
     }
     return v_l__bufferedImageCacheables;
+}
+s_JcChangedPixelsUtil_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_START__X] = jI(0);
+    jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_START__Y] = jI(0);
+    jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_OFFSET] = jI(0);
+    jsv_JcChangedPixelsUtil[X_JcChangedPixelsUtil_f_SCAN__SIZE] = jI(0);
+    return JNULL;
 }
 

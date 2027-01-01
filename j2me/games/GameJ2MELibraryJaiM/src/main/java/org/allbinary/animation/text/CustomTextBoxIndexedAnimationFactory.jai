@@ -111,11 +111,15 @@ i_JcCustomTextBoxIndexedAnimationFactory_m_jm__getInstance_1 :: (jthis: JV, a1: 
     jt1 = jr_getf(v_l__abToGBUtil, Q_f__abCanvas);
     if jxp return JNULL;
     v_l__abCanvas = jt1;
-    jss_JcFont();
-    if jxp return JNULL;
+    #if !jck_X_JcFont_f_FACE__SYSTEM {
+        jss_JcFont();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFont[X_JcFont_f_FACE__SYSTEM];
-    jss_JcFont();
-    if jxp return JNULL;
+    #if !jck_X_JcFont_f_STYLE__PLAIN {
+        jss_JcFont();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcFont[X_JcFont_f_STYLE__PLAIN];
     jt3 = jr_getf(jthis, Q_f__scaleProperties);
     if jxp return JNULL;
@@ -136,8 +140,10 @@ i_JcCustomTextBoxIndexedAnimationFactory_m_jm__getInstance_1 :: (jthis: JV, a1: 
     if jxp return JNULL;
     jt6 = jr_getf(jthis, Q_f__maxLength);
     if jxp return JNULL;
-    jss_JcTextField();
-    if jxp return JNULL;
+    #if !jck_X_JcTextField_f_ANY {
+        jss_JcTextField();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcTextField[X_JcTextField_f_ANY];
     jt8 = jr_send(v_l__abCanvas, Z_jm__getLayerManager_0, JV.[]);
     if jxp return JNULL;

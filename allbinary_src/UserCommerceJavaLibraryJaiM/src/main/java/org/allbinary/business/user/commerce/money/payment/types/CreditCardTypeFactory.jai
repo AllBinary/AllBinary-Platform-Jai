@@ -8,6 +8,7 @@
 //@fld Q_f__AMERICANEXPRESS
 jsv_JcCreditCardTypeFactory: [1] JV;
 X_JcCreditCardTypeFactory_f_instance :: 0;
+jck_X_JcCreditCardTypeFactory_f_instance :: false;
 jsd_JcCreditCardTypeFactory :: () {
     jsv_JcCreditCardTypeFactory[0] = JNULL;
 }

@@ -35,10 +35,13 @@
 //@fld Q_f__animation
 jsv_JcAndroidBasicTitleProgressBar: [2] JV;
 X_JcAndroidBasicTitleProgressBar_f_RESOURCE :: 0;
+jck_X_JcAndroidBasicTitleProgressBar_f_RESOURCE :: true;
 X_JcAndroidBasicTitleProgressBar_f_background :: 1;
+jck_X_JcAndroidBasicTitleProgressBar_f_background :: false;
 jsd_JcAndroidBasicTitleProgressBar :: () {
     jsv_JcAndroidBasicTitleProgressBar[0] = JNULL;
     jsv_JcAndroidBasicTitleProgressBar[1] = jI(0);
+    s_JcAndroidBasicTitleProgressBar_m_jclinitBlockConst_0();
 }
 jci_JcAndroidBasicTitleProgressBar: bool;
 jcf_JcAndroidBasicTitleProgressBar: bool;
@@ -183,8 +186,10 @@ i_JcAndroidBasicTitleProgressBar_m_jinit__JcAndroidBasicTitleProgressBar_3 :: (j
     if jxp return JNULL;
     jr_setf(jthis, Q_f__titleProgressDialogSetProgressRunnable, jt1);
     if jxp return JNULL;
-    jss_JcAndroidUtil();
-    if jxp return JNULL;
+    #if !jck_X_JcAndroidUtil_f_NULL__ACTIVITY {
+        jss_JcAndroidUtil();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAndroidUtil[X_JcAndroidUtil_f_NULL__ACTIVITY];
     jr_setf(jthis, Q_f__midletActivity, jt1);
     if jxp return JNULL;
@@ -194,8 +199,10 @@ i_JcAndroidBasicTitleProgressBar_m_jinit__JcAndroidBasicTitleProgressBar_3 :: (j
     if jxp return JNULL;
     jr_setf(jthis, Q_f__IMAGE, jt1);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     jr_setf(jthis, Q_f__image, jt1);
     if jxp return JNULL;
@@ -224,8 +231,10 @@ i_JcAndroidBasicTitleProgressBar_m_jinit__JcAndroidBasicTitleProgressBar_3 :: (j
         if !(jb1) break jl1;
         jt1 = jr_getf(jthis, Q_f__IMAGE);
         if jxp return JNULL;
-        jss_JcNullImage();
-        if jxp return JNULL;
+        #if !jck_X_JcNullImage_f_NULL__IMAGE {
+            jss_JcNullImage();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
         jr_aset(jt1, v_l__index, jt2);
         if jxp return JNULL;
@@ -576,8 +585,10 @@ i_JcAndroidBasicTitleProgressBar_m_jm__isInitialized_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = jr_getf(jthis, Q_f__midletActivity);
     if jxp return JNULL;
-    jss_JcAndroidUtil();
-    if jxp return JNULL;
+    #if !jck_X_JcAndroidUtil_f_NULL__ACTIVITY {
+        jss_JcAndroidUtil();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcAndroidUtil[X_JcAndroidUtil_f_NULL__ACTIVITY];
     if !jr_jeq(jt1, jt2) {
         return jB(true);
@@ -700,8 +711,10 @@ i_JcAndroidBasicTitleProgressBar_m_jm__addEarlyPortion_3 :: (jthis: JV, a1: JV, 
         if jxp break jty1;
         jt1 = jr_getf(jthis, Q_f__midletActivity);
         if jxp break jty1;
-        jss_JcAndroidUtil();
-        if jxp break jty1;
+        #if !jck_X_JcAndroidUtil_f_NULL__ACTIVITY {
+            jss_JcAndroidUtil();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcAndroidUtil[X_JcAndroidUtil_f_NULL__ACTIVITY];
         if !jr_jeq(jt1, jt2) {
             jt1 = jr_getf(jthis, Q_f__midletActivity);
@@ -863,8 +876,10 @@ i_JcAndroidBasicTitleProgressBar_m_jm__setImages_3 :: (jthis: JV, a1: JV, a2: JV
     jt1 = jr_getf(jthis, Q_f__image);
     if jxp return JNULL;
     v_l__image = jt1;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     if !jr_jeq(v_l__image, jt1) {
         jt1 = s_JcFeatures_m_jm__getInstance_0();
@@ -880,8 +895,10 @@ i_JcAndroidBasicTitleProgressBar_m_jm__setImages_3 :: (jthis: JV, a1: JV, a2: JV
             if jxp return JNULL;
             jt2 = jr_aget(jt1, v_l__index);
             if jxp return JNULL;
-            jss_JcNullImage();
-            if jxp return JNULL;
+            #if !jck_X_JcNullImage_f_NULL__IMAGE {
+                jss_JcNullImage();
+                if jxp return JNULL;
+            }
             jt3 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
             if jr_jeq(jt2, jt3) {
                 jt1 = jr_getf(jthis, Q_f__IMAGE);
@@ -917,8 +934,10 @@ i_JcAndroidBasicTitleProgressBar_m_jm__setImages_3 :: (jthis: JV, a1: JV, a2: JV
             if jxp return JNULL;
             jt2 = jr_aget(jt1, v_l__nextIndex);
             if jxp return JNULL;
-            jss_JcNullImage();
-            if jxp return JNULL;
+            #if !jck_X_JcNullImage_f_NULL__IMAGE {
+                jss_JcNullImage();
+                if jxp return JNULL;
+            }
             jt3 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
             if jr_jeq(jt2, jt3) {
                 jt1 = jr_getf(jthis, Q_f__IMAGE);
@@ -994,8 +1013,10 @@ i_JcAndroidBasicTitleProgressBar_m_jm__initOpenGL_1 :: (jthis: JV, a1: JV) -> JV
         if jxp return JNULL;
         jt2 = jr_aget(jt1, v_l__index);
         if jxp return JNULL;
-        jss_JcNullImage();
-        if jxp return JNULL;
+        #if !jck_X_JcNullImage_f_NULL__IMAGE {
+            jss_JcNullImage();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
         if !jr_jeq(jt2, jt3) {
             jt1 = jr_getf(jthis, Q_f__IMAGE);
@@ -1067,8 +1088,10 @@ i_JcAndroidBasicTitleProgressBar_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt2 = jr_aget(jt1, v_l__index);
         if jxp return JNULL;
-        jss_JcNullImage();
-        if jxp return JNULL;
+        #if !jck_X_JcNullImage_f_NULL__IMAGE {
+            jss_JcNullImage();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
         if !jr_jeq(jt2, jt3) {
             jt1 = jr_getf(jthis, Q_f__IMAGE);
@@ -1087,8 +1110,10 @@ i_JcAndroidBasicTitleProgressBar_m_jm__getImage_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__index: JV = a1;
     v_l__image: JV;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     v_l__image = jt1;
     jt1 = s_JcFeatures_m_jm__getInstance_0();
@@ -1185,5 +1210,9 @@ i_JcAndroidBasicTitleProgressBar_m_jm__getPortion_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__portion);
     if jxp return JNULL;
     return jt1;
+}
+s_JcAndroidBasicTitleProgressBar_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAndroidBasicTitleProgressBar[X_JcAndroidBasicTitleProgressBar_f_RESOURCE] = jr_s("ProgressImage");
+    return JNULL;
 }
 

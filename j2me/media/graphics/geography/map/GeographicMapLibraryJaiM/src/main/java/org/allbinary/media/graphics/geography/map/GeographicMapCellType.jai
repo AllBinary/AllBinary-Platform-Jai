@@ -8,7 +8,9 @@
 //@fld Q_f__type
 jsv_JcGeographicMapCellType: [2] JV;
 X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY :: 0;
+jck_X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY :: false;
 X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE :: 1;
+jck_X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE :: false;
 jsd_JcGeographicMapCellType :: () {
     jsv_JcGeographicMapCellType[0] = JNULL;
     jsv_JcGeographicMapCellType[1] = JNULL;
@@ -50,8 +52,10 @@ jcb_JcGeographicMapCellType :: () -> JV {
     jt1 = jr_newarr(JV.[jI(0)], JNULL);
     if jxp return JNULL;
     jsv_JcGeographicMapCellType[X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY] = jt1;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MIN__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
     jt2 = s_JcGeographicMapCellType_m_jnew_2(jt1, jI(0));
     if jxp return JNULL;
@@ -101,8 +105,10 @@ i_JcGeographicMapCellType_m_jinit__JcGeographicMapCellType_2 :: (jthis: JV, a1: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__type, v_l__type);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MIN__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
     if !jr_jeq(v_l__type, jt1) {
         jt1 = s_JcGeographicMapCellTypeFactory_m_jm__getInstance_0();

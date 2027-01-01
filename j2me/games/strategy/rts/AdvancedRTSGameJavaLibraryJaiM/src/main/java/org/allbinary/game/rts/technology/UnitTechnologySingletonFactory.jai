@@ -20,6 +20,7 @@
 //@fld Q_f__speed
 jsv_JcUnitTechnologySingletonFactory: [1] JV;
 X_JcUnitTechnologySingletonFactory_f_instance :: 0;
+jck_X_JcUnitTechnologySingletonFactory_f_instance :: false;
 jsd_JcUnitTechnologySingletonFactory :: () {
     jsv_JcUnitTechnologySingletonFactory[0] = JNULL;
 }

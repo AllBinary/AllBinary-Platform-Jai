@@ -10,7 +10,9 @@
 //@fld Q_f__logUtil
 jsv_JcResourceUtil: [2] JV;
 X_JcResourceUtil_f_classLoader :: 0;
+jck_X_JcResourceUtil_f_classLoader :: false;
 X_JcResourceUtil_f_instance :: 1;
+jck_X_JcResourceUtil_f_instance :: false;
 jsd_JcResourceUtil :: () {
     jsv_JcResourceUtil[0] = JNULL;
     jsv_JcResourceUtil[1] = JNULL;

@@ -20,6 +20,7 @@
 //@fld Q_f__relativeRelationship
 jsv_JcBasicWeaponPart: [1] JV;
 X_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART :: 0;
+jck_X_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART :: false;
 jsd_JcBasicWeaponPart :: () {
     jsv_JcBasicWeaponPart[0] = JNULL;
 }
@@ -110,16 +111,22 @@ s_JcBasicWeaponPart_m_jm__createBasicWeaponPart_1 :: (a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     s_JcBasicWeaponPart_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
-    jss_JcWeaponProperties();
-    if jxp return JNULL;
+    #if !jck_X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES {
+        jss_JcWeaponProperties();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeaponProperties[X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES];
     jt3 = s_JcNoScoreable_m_jm__getInstance_0();
     if jxp return JNULL;
-    jss_JcRelativeRelationship();
-    if jxp return JNULL;
+    #if !jck_X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP {
+        jss_JcRelativeRelationship();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcRelativeRelationship[X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP];
     jt5 = s_JcBasicWeaponPart_m_jnew_5(v_l__animationInterface, jt1, jt2, jt3, jt4);
     if jxp return JNULL;
@@ -156,13 +163,17 @@ i_JcBasicWeaponPart_m_jinit__JcBasicWeaponPart_5 :: (jthis: JV, a1: JV, a2: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__animationInterface, jt2);
     if jxp return JNULL;
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
     jr_setf(jthis, Q_f__ownerLayerInterface, jt1);
     if jxp return JNULL;
-    jss_JcWeaponProperties();
-    if jxp return JNULL;
+    #if !jck_X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES {
+        jss_JcWeaponProperties();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcWeaponProperties[X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES];
     jr_setf(jthis, Q_f__weaponProperties, jt1);
     if jxp return JNULL;
@@ -170,8 +181,10 @@ i_JcBasicWeaponPart_m_jinit__JcBasicWeaponPart_5 :: (jthis: JV, a1: JV, a2: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__scoreableInterface, jt1);
     if jxp return JNULL;
-    jss_JcRelativeRelationship();
-    if jxp return JNULL;
+    #if !jck_X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP {
+        jss_JcRelativeRelationship();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcRelativeRelationship[X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP];
     jr_setf(jthis, Q_f__relativeRelationship, jt1);
     if jxp return JNULL;

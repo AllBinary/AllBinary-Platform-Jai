@@ -5,6 +5,7 @@
 //@sel Z_jm__get_0
 jsv_JcSpecialMessageUtil: [1] JV;
 X_JcSpecialMessageUtil_f_SINGLETON :: 0;
+jck_X_JcSpecialMessageUtil_f_SINGLETON :: false;
 jsd_JcSpecialMessageUtil :: () {
     jsv_JcSpecialMessageUtil[0] = JNULL;
 }

@@ -12,6 +12,7 @@
 //@fld Q_f__ACCURACY
 jsv_JcMathUtil: [1] JV;
 X_JcMathUtil_f_instance :: 0;
+jck_X_JcMathUtil_f_instance :: false;
 jsd_JcMathUtil :: () {
     jsv_JcMathUtil[0] = JNULL;
 }

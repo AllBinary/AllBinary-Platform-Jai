@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcBufferedImageInfoFactory_0
 jsv_JcBufferedImageInfoFactory: [1] JV;
 X_JcBufferedImageInfoFactory_f_hashMap :: 0;
+jck_X_JcBufferedImageInfoFactory_f_hashMap :: false;
 jsd_JcBufferedImageInfoFactory :: () {
     jsv_JcBufferedImageInfoFactory[0] = JNULL;
 }

@@ -8,6 +8,7 @@
 //@fld Q_f__logUtil
 jsv_JcStreamUtil: [1] JV;
 X_JcStreamUtil_f_instance :: 0;
+jck_X_JcStreamUtil_f_instance :: false;
 jsd_JcStreamUtil :: () {
     jsv_JcStreamUtil[0] = JNULL;
 }

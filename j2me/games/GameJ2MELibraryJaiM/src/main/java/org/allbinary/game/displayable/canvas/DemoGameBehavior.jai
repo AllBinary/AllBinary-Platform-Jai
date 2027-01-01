@@ -16,6 +16,7 @@
 //@fld Q_f__logUtil
 jsv_JcDemoGameBehavior: [1] JV;
 X_JcDemoGameBehavior_f_instance :: 0;
+jck_X_JcDemoGameBehavior_f_instance :: false;
 jsd_JcDemoGameBehavior :: () {
     jsv_JcDemoGameBehavior[0] = JNULL;
 }

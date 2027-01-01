@@ -6,6 +6,7 @@
 //@fld Q_f__nullUtil
 jsv_JcVisitor: [1] JV;
 X_JcVisitor_f_instance :: 0;
+jck_X_JcVisitor_f_instance :: false;
 jsd_JcVisitor :: () {
     jsv_JcVisitor[0] = JNULL;
 }

@@ -13,6 +13,7 @@
 //@fld Q_f__DELETE
 jsv_JcLayerManagerEventHandler: [1] JV;
 X_JcLayerManagerEventHandler_f_instance :: 0;
+jck_X_JcLayerManagerEventHandler_f_instance :: false;
 jsd_JcLayerManagerEventHandler :: () {
     jsv_JcLayerManagerEventHandler[0] = JNULL;
 }

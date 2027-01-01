@@ -92,8 +92,10 @@ i_JcColorChooser_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__jColorChooser1);
     if jxp return JNULL;
-    jss_JcBorderLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcBorderLayout_f_CENTER {
+        jss_JcBorderLayout();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcBorderLayout[X_JcBorderLayout_f_CENTER];
     jt3 = jr_send(jthis, Z_jm__add_2, JV.[jt1, jt2]);
     if jxp return JNULL;

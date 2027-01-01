@@ -128,8 +128,10 @@ i_JcExitRunnable_m_jm__run_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt1 = jr_getf(jthis, Q_f__midlet);
         if jxp break jty1;
-        jss_JcNullCanvas();
-        if jxp break jty1;
+        #if !jck_X_JcNullCanvas_f_NULL__CANVAS {
+            jss_JcNullCanvas();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcNullCanvas[X_JcNullCanvas_f_NULL__CANVAS];
         jt3 = jr_send(jt1, Z_jm__setDisplay_1, JV.[jt2]);
         if jxp break jty1;

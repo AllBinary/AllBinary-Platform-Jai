@@ -7,6 +7,7 @@
 //@fld Q_f__FILE__NAME
 jsv_JcPartnerIdentifierFileUtil: [1] JV;
 X_JcPartnerIdentifierFileUtil_f_instance :: 0;
+jck_X_JcPartnerIdentifierFileUtil_f_instance :: false;
 jsd_JcPartnerIdentifierFileUtil :: () {
     jsv_JcPartnerIdentifierFileUtil[0] = JNULL;
 }

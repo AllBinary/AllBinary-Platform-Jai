@@ -9,10 +9,15 @@
 //@fld Q_f__name
 jsv_JcGameSkillType: [5] JV;
 X_JcGameSkillType_f_MANA :: 0;
+jck_X_JcGameSkillType_f_MANA :: false;
 X_JcGameSkillType_f_REPLENISH :: 1;
+jck_X_JcGameSkillType_f_REPLENISH :: false;
 X_JcGameSkillType_f_TIMED :: 2;
+jck_X_JcGameSkillType_f_TIMED :: false;
 X_JcGameSkillType_f_ATTACK :: 3;
+jck_X_JcGameSkillType_f_ATTACK :: false;
 X_JcGameSkillType_f_TRANSPORT :: 4;
+jck_X_JcGameSkillType_f_TRANSPORT :: false;
 jsd_JcGameSkillType :: () {
     jsv_JcGameSkillType[0] = JNULL;
     jsv_JcGameSkillType[1] = JNULL;

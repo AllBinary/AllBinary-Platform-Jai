@@ -5,6 +5,7 @@
 //@sel Z_jm__close_0
 jsv_JcNullCloseable: [1] JV;
 X_JcNullCloseable_f_NULL__CLOSEABLE :: 0;
+jck_X_JcNullCloseable_f_NULL__CLOSEABLE :: false;
 jsd_JcNullCloseable :: () {
     jsv_JcNullCloseable[0] = JNULL;
 }

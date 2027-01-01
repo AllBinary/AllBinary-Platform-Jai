@@ -10,6 +10,7 @@
 //@sel Z_jm__isValid_2
 jsv_JcPathGenerator: [1] JV;
 X_JcPathGenerator_f_SINGLETON :: 0;
+jck_X_JcPathGenerator_f_SINGLETON :: false;
 jsd_JcPathGenerator :: () {
     jsv_JcPathGenerator[0] = JNULL;
 }

@@ -8,6 +8,7 @@
 //@fld Q_f__commonStrings
 jsv_JcPaymentTransactionInterfaceRequestFactory: [1] JV;
 X_JcPaymentTransactionInterfaceRequestFactory_f_instance :: 0;
+jck_X_JcPaymentTransactionInterfaceRequestFactory_f_instance :: false;
 jsd_JcPaymentTransactionInterfaceRequestFactory :: () {
     jsv_JcPaymentTransactionInterfaceRequestFactory[0] = JNULL;
 }
@@ -128,16 +129,20 @@ i_JcPaymentTransactionInterfaceRequestFactory_m_jm__getInstance_1 :: (jthis: JV,
         jt1 = jr_send(v_l__pageContext, Z_jm__getRequest_0, JV.[]);
         if jxp break jty1;
         v_l__httpServletRequest = jt1;
-        jss_JcGLOBALS2();
-        if jxp break jty1;
+        #if !jck_X_JcGLOBALS2_f_ADMINCOMMAND {
+            jss_JcGLOBALS2();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_ADMINCOMMAND];
         jt2 = jr_send(v_l__httpServletRequest, Z_jm__getParameter_1, JV.[jt1]);
         if jxp break jty1;
         v_l__command = jt2;
         jb1 = !jr_jeq(v_l__command, JNULL);
         if jb1 {
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_AUTHORIZEFORMEVALBODYONERROR {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_AUTHORIZEFORMEVALBODYONERROR];
             jt2 = jr_send(v_l__command, Z_jm__compareTo_1, JV.[jt1]);
             if jxp break jty1;
@@ -192,8 +197,10 @@ i_JcPaymentTransactionInterfaceRequestFactory_m_jm__getInstance_1 :: (jthis: JV,
             if jxp break jty1;
             jt1 = jr_send(v_l__orderReview, Z_jm__setPaymentInfo_1, JV.[v_l__orderPaymentInfo]);
             if jxp break jty1;
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -224,8 +231,10 @@ i_JcPaymentTransactionInterfaceRequestFactory_m_jm__getInstance_1 :: (jthis: JV,
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -311,8 +320,10 @@ i_JcPaymentTransactionInterfaceRequestFactory_m_jm__generateFromTestData_1 :: (j
         jt2 = jr_send(jt1, Z_jm__isEmpty_1, JV.[v_l__gatewayName]);
         if jxp break jty1;
         if jr_tb(jt2) {
-            jss_JcPaymentGatewayData();
-            if jxp break jty1;
+            #if !jck_X_JcPaymentGatewayData_f_NAME {
+                jss_JcPaymentGatewayData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_NAME];
             jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
             if jxp break jty1;
@@ -320,14 +331,18 @@ i_JcPaymentTransactionInterfaceRequestFactory_m_jm__generateFromTestData_1 :: (j
             if jxp break jty1;
             v_l__gatewayName = jt3;
         }
-        jss_JcPaymentData();
-        if jxp break jty1;
+        #if !jck_X_JcPaymentData_f_TRANSACTIONTYPE {
+            jss_JcPaymentData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TRANSACTIONTYPE];
         jt2 = jr_send(v_l__httpServletRequest, Z_jm__getParameter_1, JV.[jt1]);
         if jxp break jty1;
         v_l__transactionType = jt2;
-        jss_JcPaymentData();
-        if jxp break jty1;
+        #if !jck_X_JcPaymentData_f_TENDERTYPE {
+            jss_JcPaymentData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TENDERTYPE];
         jt2 = jr_send(v_l__httpServletRequest, Z_jm__getParameter_1, JV.[jt1]);
         if jxp break jty1;
@@ -470,8 +485,10 @@ i_JcPaymentTransactionInterfaceRequestFactory_m_jm__generateFromTestData_1 :: (j
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

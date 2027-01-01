@@ -17,6 +17,7 @@
 //@sel Z_jm__preMeasurement_1
 jsv_JcABCustomItem: [1] JV;
 X_JcABCustomItem_f_NULL__CUSTOM__ITEM :: 0;
+jck_X_JcABCustomItem_f_NULL__CUSTOM__ITEM :: false;
 jsd_JcABCustomItem :: () {
     jsv_JcABCustomItem[0] = JNULL;
 }

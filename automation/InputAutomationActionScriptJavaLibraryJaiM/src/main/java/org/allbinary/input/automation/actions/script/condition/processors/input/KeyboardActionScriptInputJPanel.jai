@@ -202,13 +202,17 @@ i_JcKeyboardActionScriptInputJPanel_m_jinit__JcKeyboardActionScriptInputJPanel_1
     jt1 = s_JcDefaultComboBoxModel_m_jnew_0();
     if jxp return JNULL;
     v_l__defaultComboBoxModel = jt1;
-    jss_JcTempInputRobotNames();
-    if jxp return JNULL;
+    #if !jck_X_JcTempInputRobotNames_f_DX__NAME {
+        jss_JcTempInputRobotNames();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcTempInputRobotNames[X_JcTempInputRobotNames_f_DX__NAME];
     jt2 = jr_send(v_l__defaultComboBoxModel, Z_jm__addElement_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcInputRobot();
-    if jxp return JNULL;
+    #if !jck_X_JcInputRobot_f_NAME {
+        jss_JcInputRobot();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInputRobot[X_JcInputRobot_f_NAME];
     jt2 = jr_send(v_l__defaultComboBoxModel, Z_jm__addElement_1, JV.[jt1]);
     if jxp return JNULL;
@@ -548,8 +552,10 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__titleJLabel);
     if jxp return JNULL;
-    jss_JcSwingConstants();
-    if jxp return JNULL;
+    #if !jck_X_JcSwingConstants_f_CENTER {
+        jss_JcSwingConstants();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcSwingConstants[X_JcSwingConstants_f_CENTER];
     jt3 = jr_send(jt1, Z_jm__setHorizontalAlignment_1, JV.[jt2]);
     if jxp return JNULL;
@@ -755,8 +761,10 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__okJButton);
     if jxp return JNULL;
-    jss_JcSwingConstants();
-    if jxp return JNULL;
+    #if !jck_X_JcSwingConstants_f_CENTER {
+        jss_JcSwingConstants();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcSwingConstants[X_JcSwingConstants_f_CENTER];
     jt3 = jr_send(jt1, Z_jm__setHorizontalTextPosition_1, JV.[jt2]);
     if jxp return JNULL;
@@ -799,8 +807,10 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt3 = jr_send(jt2, Z_jm__setLayout_1, JV.[v_l__keyActionJDialogLayout]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -810,8 +820,10 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt5 = jr_send(jt4, Z_jm__addContainerGap_0, JV.[]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt7 = jr_getf(jt6, Q_f__LEADING);
     if jxp return JNULL;
@@ -819,8 +831,10 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt9 = jr_send(v_l__keyActionJDialogLayout, Z_jm__createSequentialGroup_0, JV.[]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt10 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt11 = jr_getf(jt10, Q_f__LEADING);
     if jxp return JNULL;
@@ -828,41 +842,57 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt13 = jr_getf(jthis, Q_f__addKeyJLabel);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt14 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt15 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt16 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt17 = jr_send(jt12, Z_jm__addComponent_4, JV.[jt13, jt14, jt15, jt16]);
     if jxp return JNULL;
     jt18 = jr_getf(jthis, Q_f__inputTypeJLabel);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt19 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt20 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt21 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt22 = jr_send(jt17, Z_jm__addComponent_4, JV.[jt18, jt19, jt20, jt21]);
     if jxp return JNULL;
     jt23 = jr_send(jt9, Z_jm__addGroup_1, JV.[jt22]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt24 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt25 = jr_getf(jt24, Q_f__RELATED);
     if jxp return JNULL;
     jt26 = jr_send(jt23, Z_jm__addPreferredGap_1, JV.[jt25]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt27 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt28 = jr_getf(jt27, Q_f__TRAILING);
     if jxp return JNULL;
@@ -870,23 +900,31 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt30 = jr_getf(jthis, Q_f__inputAutomationTypeJComboBox);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt31 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt32 = jr_send(jt29, Z_jm__addComponent_4, JV.[jt30, jI(0), jI(148), jt31]);
     if jxp return JNULL;
     jt33 = jr_getf(jthis, Q_f__textJTextField);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt34 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt35 = jr_getf(jt34, Q_f__LEADING);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt36 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt37 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt38 = jr_send(jt32, Z_jm__addComponent_5, JV.[jt33, jt35, jt36, jI(148), jt37]);
     if jxp return JNULL;
@@ -894,13 +932,17 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt40 = jr_getf(jthis, Q_f__keyNameJComboBox);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt41 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt42 = jr_send(jt39, Z_jm__addComponent_4, JV.[jt40, jI(0), jI(101), jt41]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt43 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt44 = jr_getf(jt43, Q_f__RELATED);
     if jxp return JNULL;
@@ -908,11 +950,15 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt46 = jr_getf(jthis, Q_f__keyIntegerJComboBox);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt47 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt48 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt49 = jr_send(jt45, Z_jm__addComponent_4, JV.[jt46, jt47, jI(41), jt48]);
     if jxp return JNULL;
@@ -924,11 +970,15 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt53 = jr_getf(jthis, Q_f__testJLabel);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt54 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt55 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt56 = jr_send(jt52, Z_jm__addComponent_4, JV.[jt53, jt54, jI(60), jt55]);
     if jxp return JNULL;
@@ -938,8 +988,10 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt59 = jr_send(jt57, Z_jm__addComponent_1, JV.[jt58]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt60 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt61 = jr_getf(jt60, Q_f__RELATED);
     if jxp return JNULL;
@@ -949,8 +1001,10 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt64 = jr_send(jt62, Z_jm__addComponent_1, JV.[jt63]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt65 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt66 = jr_getf(jt65, Q_f__RELATED);
     if jxp return JNULL;
@@ -960,20 +1014,26 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt69 = jr_send(jt67, Z_jm__addComponent_1, JV.[jt68]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt70 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt71 = jr_getf(jt70, Q_f__RELATED);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt72 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt73 = jr_send(jt69, Z_jm__addPreferredGap_3, JV.[jt71, jI(48), jt72]);
     if jxp return JNULL;
     jt74 = jr_send(jt56, Z_jm__addGroup_1, JV.[jt73]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt75 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt76 = jr_getf(jt75, Q_f__TRAILING);
     if jxp return JNULL;
@@ -987,11 +1047,15 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt81 = jr_getf(jthis, Q_f__timeJTextField);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt82 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt83 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt84 = jr_send(jt80, Z_jm__addComponent_4, JV.[jt81, jt82, jI(113), jt83]);
     if jxp return JNULL;
@@ -1003,23 +1067,31 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt88 = jr_send(jt86, Z_jm__addComponent_1, JV.[jt87]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt89 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt90 = jr_getf(jt89, Q_f__RELATED);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt91 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt92 = jr_send(jt88, Z_jm__addPreferredGap_3, JV.[jt90, jI(15), jt91]);
     if jxp return JNULL;
     jt93 = jr_getf(jthis, Q_f__delayJTextField);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt94 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt95 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt96 = jr_send(jt92, Z_jm__addComponent_4, JV.[jt93, jt94, jI(68), jt95]);
     if jxp return JNULL;
@@ -1031,8 +1103,10 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt100 = jr_send(jt98, Z_jm__addComponent_1, JV.[jt99]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt101 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt102 = jr_getf(jt101, Q_f__RELATED);
     if jxp return JNULL;
@@ -1052,33 +1126,45 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt110 = jr_getf(jthis, Q_f__titleJLabel);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt111 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt112 = jr_getf(jt111, Q_f__TRAILING);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt113 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt114 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt115 = jr_send(jt109, Z_jm__addComponent_5, JV.[jt110, jt112, jt113, jI(229), jt114]);
     if jxp return JNULL;
     jt116 = jr_getf(jthis, Q_f__jPanel1);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt117 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt118 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt119 = jr_send(jt115, Z_jm__addComponent_4, JV.[jt116, jt117, jI(229), jt118]);
     if jxp return JNULL;
     jt120 = jr_send(v_l__keyActionJDialogLayout, Z_jm__setHorizontalGroup_1, JV.[jt119]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -1090,15 +1176,19 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt6 = jr_send(jt4, Z_jm__addComponent_1, JV.[jt5]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt8 = jr_getf(jt7, Q_f__RELATED);
     if jxp return JNULL;
     jt9 = jr_send(jt6, Z_jm__addPreferredGap_1, JV.[jt8]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt10 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt11 = jr_getf(jt10, Q_f__BASELINE);
     if jxp return JNULL;
@@ -1110,28 +1200,38 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt15 = jr_getf(jthis, Q_f__inputAutomationTypeJComboBox);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt16 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt17 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt18 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt19 = jr_send(jt14, Z_jm__addComponent_4, JV.[jt15, jt16, jt17, jt18]);
     if jxp return JNULL;
     jt20 = jr_send(jt9, Z_jm__addGroup_1, JV.[jt19]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt21 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt22 = jr_getf(jt21, Q_f__RELATED);
     if jxp return JNULL;
     jt23 = jr_send(jt20, Z_jm__addPreferredGap_1, JV.[jt22]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt24 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt25 = jr_getf(jt24, Q_f__BASELINE);
     if jxp return JNULL;
@@ -1143,41 +1243,57 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt29 = jr_getf(jthis, Q_f__keyIntegerJComboBox);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt30 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt31 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt32 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt33 = jr_send(jt28, Z_jm__addComponent_4, JV.[jt29, jt30, jt31, jt32]);
     if jxp return JNULL;
     jt34 = jr_getf(jthis, Q_f__keyNameJComboBox);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt35 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt36 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt37 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt38 = jr_send(jt33, Z_jm__addComponent_4, JV.[jt34, jt35, jt36, jt37]);
     if jxp return JNULL;
     jt39 = jr_send(jt23, Z_jm__addGroup_1, JV.[jt38]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt40 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt41 = jr_getf(jt40, Q_f__RELATED);
     if jxp return JNULL;
     jt42 = jr_send(jt39, Z_jm__addPreferredGap_1, JV.[jt41]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt43 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt44 = jr_getf(jt43, Q_f__BASELINE);
     if jxp return JNULL;
@@ -1189,28 +1305,38 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt48 = jr_getf(jthis, Q_f__textJTextField);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt49 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt50 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt51 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt52 = jr_send(jt47, Z_jm__addComponent_4, JV.[jt48, jt49, jt50, jt51]);
     if jxp return JNULL;
     jt53 = jr_send(jt42, Z_jm__addGroup_1, JV.[jt52]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt54 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt55 = jr_getf(jt54, Q_f__RELATED);
     if jxp return JNULL;
     jt56 = jr_send(jt53, Z_jm__addPreferredGap_1, JV.[jt55]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt57 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt58 = jr_getf(jt57, Q_f__BASELINE);
     if jxp return JNULL;
@@ -1230,15 +1356,19 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt66 = jr_send(jt56, Z_jm__addGroup_1, JV.[jt65]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt67 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt68 = jr_getf(jt67, Q_f__RELATED);
     if jxp return JNULL;
     jt69 = jr_send(jt66, Z_jm__addPreferredGap_1, JV.[jt68]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt70 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt71 = jr_getf(jt70, Q_f__BASELINE);
     if jxp return JNULL;
@@ -1250,28 +1380,38 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt75 = jr_getf(jthis, Q_f__timeJTextField);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt76 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt77 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt78 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt79 = jr_send(jt74, Z_jm__addComponent_4, JV.[jt75, jt76, jt77, jt78]);
     if jxp return JNULL;
     jt80 = jr_send(jt69, Z_jm__addGroup_1, JV.[jt79]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt81 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt82 = jr_getf(jt81, Q_f__RELATED);
     if jxp return JNULL;
     jt83 = jr_send(jt80, Z_jm__addPreferredGap_1, JV.[jt82]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt84 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt85 = jr_getf(jt84, Q_f__BASELINE);
     if jxp return JNULL;
@@ -1283,28 +1423,38 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt89 = jr_getf(jthis, Q_f__delayJTextField);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt90 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt91 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt92 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt93 = jr_send(jt88, Z_jm__addComponent_4, JV.[jt89, jt90, jt91, jt92]);
     if jxp return JNULL;
     jt94 = jr_send(jt83, Z_jm__addGroup_1, JV.[jt93]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt95 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt96 = jr_getf(jt95, Q_f__RELATED);
     if jxp return JNULL;
     jt97 = jr_send(jt94, Z_jm__addPreferredGap_1, JV.[jt96]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt98 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt99 = jr_getf(jt98, Q_f__BASELINE);
     if jxp return JNULL;
@@ -1320,8 +1470,10 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt105 = jr_send(jt97, Z_jm__addGroup_1, JV.[jt104]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt106 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt107 = jr_getf(jt106, Q_f__RELATED);
     if jxp return JNULL;
@@ -1329,14 +1481,20 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt109 = jr_getf(jthis, Q_f__jPanel1);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt110 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt111 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt112 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt113 = jr_send(jt108, Z_jm__addComponent_4, JV.[jt109, jt110, jt111, jt112]);
     if jxp return JNULL;
@@ -1373,8 +1531,10 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     v_l__layout = jt1;
     jt1 = jr_send(jthis, Z_jm__setLayout_1, JV.[v_l__layout]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -1386,13 +1546,17 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt6 = jr_send(jt4, Z_jm__addComponent_1, JV.[jt5]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt8 = jr_getf(jt7, Q_f__RELATED);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt9 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt10 = jr_send(jt6, Z_jm__addPreferredGap_3, JV.[jt8, jI(49), jt9]);
     if jxp return JNULL;
@@ -1404,15 +1568,19 @@ i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt14 = jr_send(v_l__layout, Z_jm__setHorizontalGroup_1, JV.[jt13]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
     jt3 = jr_send(v_l__layout, Z_jm__createParallelGroup_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt5 = jr_getf(jt4, Q_f__BASELINE);
     if jxp return JNULL;

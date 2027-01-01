@@ -93,8 +93,10 @@ i_JcConstantVelocityNotifyViewChangeMovement_m_jinit__JcConstantVelocityNotifyVi
     if jxp return JNULL;
     jr_setf(jthis, Q_f__axisMathVectorUtil, jt1);
     if jxp return JNULL;
-    jss_JcBasicDecimal();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicDecimal_f_ZERO__BIGDECIMAL {
+        jss_JcBasicDecimal();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicDecimal[X_JcBasicDecimal_f_ZERO__BIGDECIMAL];
     jr_setf(jthis, Q_f__speedBasicDecimal, jt1);
     if jxp return JNULL;

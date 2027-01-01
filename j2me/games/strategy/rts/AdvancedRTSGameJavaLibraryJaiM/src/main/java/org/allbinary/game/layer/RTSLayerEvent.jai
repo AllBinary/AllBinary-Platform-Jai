@@ -81,8 +81,10 @@ i_JcRTSLayerEvent_m_jinit__JcRTSLayerEvent_1 :: (jthis: JV, a1: JV) -> JV {
     jt1: JV;
     jt1 = i_JcAllBinaryEventObject_m_jinit__JcAllBinaryEventObject_1(jthis, v_l__rtsLayer);
     if jxp return JNULL;
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     jr_setf(jthis, Q_f__rtsLayer, jt1);
     if jxp return JNULL;

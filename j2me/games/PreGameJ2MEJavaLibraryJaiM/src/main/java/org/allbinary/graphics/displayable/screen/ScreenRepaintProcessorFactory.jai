@@ -5,6 +5,7 @@
 //@sel Z_jm__create_1
 jsv_JcScreenRepaintProcessorFactory: [1] JV;
 X_JcScreenRepaintProcessorFactory_f_instance :: 0;
+jck_X_JcScreenRepaintProcessorFactory_f_instance :: false;
 jsd_JcScreenRepaintProcessorFactory :: () {
     jsv_JcScreenRepaintProcessorFactory[0] = JNULL;
 }

@@ -8,6 +8,7 @@
 //@fld Q_f__SET__FONT
 jsv_JcFontDebugBase: [1] JV;
 X_JcFontDebugBase_f_instanceBase :: 0;
+jck_X_JcFontDebugBase_f_instanceBase :: false;
 jsd_JcFontDebugBase :: () {
     jsv_JcFontDebugBase[0] = JNULL;
 }

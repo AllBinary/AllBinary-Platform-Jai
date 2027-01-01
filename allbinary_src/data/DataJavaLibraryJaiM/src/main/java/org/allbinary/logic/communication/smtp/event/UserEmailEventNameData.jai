@@ -10,32 +10,59 @@
 //@fld Q_f__eventHandlerName
 jsv_JcUserEmailEventNameData: [27] JV;
 X_JcUserEmailEventNameData_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcUserEmailEventNameData_f_CLASS__LOCK__OBJECT :: false;
 X_JcUserEmailEventNameData_f_userNameEvenNameHashMap :: 1;
+jck_X_JcUserEmailEventNameData_f_userNameEvenNameHashMap :: false;
 X_JcUserEmailEventNameData_f_nextId :: 2;
+jck_X_JcUserEmailEventNameData_f_nextId :: false;
 X_JcUserEmailEventNameData_f_INSTALLER :: 3;
+jck_X_JcUserEmailEventNameData_f_INSTALLER :: false;
 X_JcUserEmailEventNameData_f_EXCEPTION :: 4;
+jck_X_JcUserEmailEventNameData_f_EXCEPTION :: false;
 X_JcUserEmailEventNameData_f_LOGGEDEXCEPTION :: 5;
+jck_X_JcUserEmailEventNameData_f_LOGGEDEXCEPTION :: false;
 X_JcUserEmailEventNameData_f_ERROR :: 6;
+jck_X_JcUserEmailEventNameData_f_ERROR :: false;
 X_JcUserEmailEventNameData_f_OUTOFMEMORY :: 7;
+jck_X_JcUserEmailEventNameData_f_OUTOFMEMORY :: false;
 X_JcUserEmailEventNameData_f_ADMINGENERATINGSTATICPAGES :: 8;
+jck_X_JcUserEmailEventNameData_f_ADMINGENERATINGSTATICPAGES :: false;
 X_JcUserEmailEventNameData_f_STOREERROROCCURRED :: 9;
+jck_X_JcUserEmailEventNameData_f_STOREERROROCCURRED :: false;
 X_JcUserEmailEventNameData_f_STOREOUTOFMEMORY :: 10;
+jck_X_JcUserEmailEventNameData_f_STOREOUTOFMEMORY :: false;
 X_JcUserEmailEventNameData_f_STORECREATED :: 11;
+jck_X_JcUserEmailEventNameData_f_STORECREATED :: false;
 X_JcUserEmailEventNameData_f_STOREOPENED :: 12;
+jck_X_JcUserEmailEventNameData_f_STOREOPENED :: false;
 X_JcUserEmailEventNameData_f_STORECLOSED :: 13;
+jck_X_JcUserEmailEventNameData_f_STORECLOSED :: false;
 X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES :: 14;
+jck_X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES :: false;
 X_JcUserEmailEventNameData_f_PRODUCTISOUT :: 15;
+jck_X_JcUserEmailEventNameData_f_PRODUCTISOUT :: false;
 X_JcUserEmailEventNameData_f_PRODUCTISAVAILABLE :: 16;
+jck_X_JcUserEmailEventNameData_f_PRODUCTISAVAILABLE :: false;
 X_JcUserEmailEventNameData_f_PRODUCTISOLD :: 17;
+jck_X_JcUserEmailEventNameData_f_PRODUCTISOLD :: false;
 X_JcUserEmailEventNameData_f_PRODUCTISONSALE :: 18;
+jck_X_JcUserEmailEventNameData_f_PRODUCTISONSALE :: false;
 X_JcUserEmailEventNameData_f_PRODUCTSALEISOVER :: 19;
+jck_X_JcUserEmailEventNameData_f_PRODUCTSALEISOVER :: false;
 X_JcUserEmailEventNameData_f_ORDERPREPROCESSING :: 20;
+jck_X_JcUserEmailEventNameData_f_ORDERPREPROCESSING :: false;
 X_JcUserEmailEventNameData_f_ORDERPROCESSING :: 21;
+jck_X_JcUserEmailEventNameData_f_ORDERPROCESSING :: false;
 X_JcUserEmailEventNameData_f_ORDERCANCELLED :: 22;
+jck_X_JcUserEmailEventNameData_f_ORDERCANCELLED :: false;
 X_JcUserEmailEventNameData_f_ORDERPARTIALLYSHIPPED :: 23;
+jck_X_JcUserEmailEventNameData_f_ORDERPARTIALLYSHIPPED :: false;
 X_JcUserEmailEventNameData_f_ORDERSHIPPED :: 24;
+jck_X_JcUserEmailEventNameData_f_ORDERSHIPPED :: false;
 X_JcUserEmailEventNameData_f_QUOTEREQUEST :: 25;
+jck_X_JcUserEmailEventNameData_f_QUOTEREQUEST :: false;
 X_JcUserEmailEventNameData_f_NEWPASSWORD :: 26;
+jck_X_JcUserEmailEventNameData_f_NEWPASSWORD :: false;
 jsd_JcUserEmailEventNameData :: () {
     jsv_JcUserEmailEventNameData[0] = JNULL;
     jsv_JcUserEmailEventNameData[1] = JNULL;
@@ -162,32 +189,42 @@ jcb_JcUserEmailEventNameData :: () -> JV {
     jt1 = s_JcUserEmailEventNameData_m_jnew_1(jr_s("Product Sale Is Over"));
     if jxp return JNULL;
     jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_PRODUCTSALEISOVER] = jt1;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_PREPROCESSING {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PREPROCESSING];
     jt2 = s_JcUserEmailEventNameData_m_jnew_1(jt1);
     if jxp return JNULL;
     jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_ORDERPREPROCESSING] = jt2;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_PROCESSING {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PROCESSING];
     jt2 = s_JcUserEmailEventNameData_m_jnew_1(jt1);
     if jxp return JNULL;
     jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_ORDERPROCESSING] = jt2;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_CANCELLED {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_CANCELLED];
     jt2 = s_JcUserEmailEventNameData_m_jnew_1(jt1);
     if jxp return JNULL;
     jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_ORDERCANCELLED] = jt2;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_PARTIALLYSHIPPED {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_PARTIALLYSHIPPED];
     jt2 = s_JcUserEmailEventNameData_m_jnew_1(jt1);
     if jxp return JNULL;
     jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_ORDERPARTIALLYSHIPPED] = jt2;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_SHIPPED {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_SHIPPED];
     jt2 = s_JcUserEmailEventNameData_m_jnew_1(jt1);
     if jxp return JNULL;

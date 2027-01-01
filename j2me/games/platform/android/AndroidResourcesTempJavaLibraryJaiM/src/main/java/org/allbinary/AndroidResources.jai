@@ -9,6 +9,7 @@
 //@fld Q_f__string
 jsv_JcAndroidResources: [1] JV;
 X_JcAndroidResources_f_instance :: 0;
+jck_X_JcAndroidResources_f_instance :: false;
 jsd_JcAndroidResources :: () {
     jsv_JcAndroidResources[0] = JNULL;
 }

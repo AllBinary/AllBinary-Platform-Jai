@@ -4,10 +4,13 @@
 //@sel Z_jinit__JcAllBinaryMediaManager_0
 jsv_JcAllBinaryMediaManager: [2] JV;
 X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT :: false;
 X_JcAllBinaryMediaManager_f_THIS :: 1;
+jck_X_JcAllBinaryMediaManager_f_THIS :: true;
 jsd_JcAllBinaryMediaManager :: () {
     jsv_JcAllBinaryMediaManager[0] = JNULL;
     jsv_JcAllBinaryMediaManager[1] = JNULL;
+    s_JcAllBinaryMediaManager_m_jclinitBlockConst_0();
 }
 jci_JcAllBinaryMediaManager: bool;
 jcf_JcAllBinaryMediaManager: bool;
@@ -160,8 +163,10 @@ s_JcAllBinaryMediaManager_m_jm__createPlayer_1 :: (a1: JV) -> JV {
     if jr_tb(jt4) {
         jt1 = s_JcTsUtil_m_jm__getInstance_0();
         if jxp return JNULL;
-        jss_JcManager();
-        if jxp return JNULL;
+        #if !jck_X_JcManager_f_TONE__DEVICE__LOCATOR {
+            jss_JcManager();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcManager[X_JcManager_f_TONE__DEVICE__LOCATOR];
         jt3 = jr_send(jt1, Z_jm__compareTo_2, JV.[v_l__resource, jt2]);
         if jxp return JNULL;
@@ -181,8 +186,10 @@ s_JcAllBinaryMediaManager_m_jm__createPlayer_1 :: (a1: JV) -> JV {
             return jt4;
         }
     } else {
-        jss_JcNoPlayer();
-        if jxp return JNULL;
+        #if !jck_X_JcNoPlayer_f_NO__PLAYER {
+            jss_JcNoPlayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER];
         return jt1;
     }
@@ -208,6 +215,10 @@ s_JcAllBinaryMediaManager_m_jm__playTone_3 :: (a1: JV, a2: JV, a3: JV) -> JV {
         jt1 = s_JcManager_m_jm__playTone_3(v_l__frequency, v_l__time, v_l__volume);
         if jxp return JNULL;
     }
+    return JNULL;
+}
+s_JcAllBinaryMediaManager_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS] = jr_s("AllBinaryMediaManagerHTML5");
     return JNULL;
 }
 

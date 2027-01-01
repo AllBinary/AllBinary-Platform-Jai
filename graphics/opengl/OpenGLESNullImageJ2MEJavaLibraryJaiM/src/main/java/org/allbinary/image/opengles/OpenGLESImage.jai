@@ -13,12 +13,16 @@
 //@fld Q_f__openGLESImageProperties
 jsv_JcOpenGLESImage: [3] JV;
 X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE :: 0;
+jck_X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE :: false;
 X_JcOpenGLESImage_f_texture2dList :: 1;
+jck_X_JcOpenGLESImage_f_texture2dList :: false;
 X_JcOpenGLESImage_f_TYPE :: 2;
+jck_X_JcOpenGLESImage_f_TYPE :: true;
 jsd_JcOpenGLESImage :: () {
     jsv_JcOpenGLESImage[0] = JNULL;
     jsv_JcOpenGLESImage[1] = JNULL;
     jsv_JcOpenGLESImage[2] = jI(0);
+    s_JcOpenGLESImage_m_jclinitBlockConst_0();
 }
 jci_JcOpenGLESImage: bool;
 jcf_JcOpenGLESImage: bool;
@@ -63,14 +67,20 @@ jdisp_JcOpenGLESImage :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcOpenGLESImage :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
-    jss_JcPlatformBitmapBaseFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY {
+        jss_JcPlatformBitmapBaseFactory();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPlatformBitmapBaseFactory[X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY];
-    jss_JcPlatformTextureBaseFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcPlatformTextureBaseFactory_f_NULL__PLATFORM__TEXTURE__BASE__FACTORY {
+        jss_JcPlatformTextureBaseFactory();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcPlatformTextureBaseFactory[X_JcPlatformTextureBaseFactory_f_NULL__PLATFORM__TEXTURE__BASE__FACTORY];
     jt4 = s_JcOpenGLESImage_m_jnew_3(jt1, jt2, jt3);
     if jxp return JNULL;
@@ -174,5 +184,9 @@ i_JcOpenGLESImage_m_jm__getType_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_TYPE];
     return jt1;
+}
+s_JcOpenGLESImage_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_TYPE] = jI(4);
+    return JNULL;
 }
 

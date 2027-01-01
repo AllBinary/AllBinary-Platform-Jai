@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNoOperatingSystem_0
 jsv_JcNoOperatingSystem: [1] JV;
 X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM :: 0;
+jck_X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM :: false;
 jsd_JcNoOperatingSystem :: () {
     jsv_JcNoOperatingSystem[0] = JNULL;
 }

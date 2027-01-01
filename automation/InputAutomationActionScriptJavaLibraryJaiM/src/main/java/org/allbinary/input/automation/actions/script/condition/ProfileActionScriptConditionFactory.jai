@@ -77,8 +77,10 @@ s_JcProfileActionScriptConditionFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
     s_JcProfileActionScriptConditionFactory_m_jclinit_0();
     if jxp return JNULL;
     v_l__profileActionScriptConditionInterface = JNULL;
-    jss_JcColorAtActionScriptConditionData();
-    if jxp return JNULL;
+    #if !jck_X_JcColorAtActionScriptConditionData_f_NAME {
+        jss_JcColorAtActionScriptConditionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcColorAtActionScriptConditionData[X_JcColorAtActionScriptConditionData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -89,8 +91,10 @@ s_JcProfileActionScriptConditionFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
         if jxp return JNULL;
         v_l__profileActionScriptConditionInterface = jt1;
     } else {
-        jss_JcTimeIntervalActionScriptConditionData();
-        if jxp return JNULL;
+        #if !jck_X_JcTimeIntervalActionScriptConditionData_f_NAME {
+            jss_JcTimeIntervalActionScriptConditionData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcTimeIntervalActionScriptConditionData[X_JcTimeIntervalActionScriptConditionData_f_NAME];
         jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
         if jxp return JNULL;
@@ -101,8 +105,10 @@ s_JcProfileActionScriptConditionFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
             if jxp return JNULL;
             v_l__profileActionScriptConditionInterface = jt1;
         } else {
-            jss_JcAlwaysActionScriptConditionData();
-            if jxp return JNULL;
+            #if !jck_X_JcAlwaysActionScriptConditionData_f_NAME {
+                jss_JcAlwaysActionScriptConditionData();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcAlwaysActionScriptConditionData[X_JcAlwaysActionScriptConditionData_f_NAME];
             jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
             if jxp return JNULL;

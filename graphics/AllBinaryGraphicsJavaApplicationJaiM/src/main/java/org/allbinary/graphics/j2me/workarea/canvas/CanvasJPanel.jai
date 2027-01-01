@@ -63,8 +63,11 @@
 //@fld Q_f__grid
 jsv_JcCanvasJPanel: [3] JV;
 X_JcCanvasJPanel_f_frame :: 0;
+jck_X_JcCanvasJPanel_f_frame :: false;
 X_JcCanvasJPanel_f_gridColor :: 1;
+jck_X_JcCanvasJPanel_f_gridColor :: false;
 X_JcCanvasJPanel_f_backgroundColor :: 2;
+jck_X_JcCanvasJPanel_f_backgroundColor :: false;
 jsd_JcCanvasJPanel :: () {
     jsv_JcCanvasJPanel[0] = jI(0);
     jsv_JcCanvasJPanel[1] = JNULL;
@@ -312,8 +315,10 @@ i_JcCanvasJPanel_m_jinit__JcCanvasJPanel_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLOGGING();
-            if jxp return JNULL;
+            #if !jck_X_JcLOGGING_f_GRAPHICSCREATION {
+                jss_JcLOGGING();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLOGGING[X_JcLOGGING_f_GRAPHICSCREATION];
             jt2 = s_JcLOGGING_m_jm__contains_1(jt1);
             if jxp return JNULL;
@@ -453,8 +458,10 @@ i_JcCanvasJPanel_m_jinit__JcCanvasJPanel_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLOGGING();
-            if jxp return JNULL;
+            #if !jck_X_JcLOGGING_f_GRAPHICSCREATION {
+                jss_JcLOGGING();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLOGGING[X_JcLOGGING_f_GRAPHICSCREATION];
             jt2 = s_JcLOGGING_m_jm__contains_1(jt1);
             if jxp return JNULL;
@@ -1997,8 +2004,10 @@ i_JcCanvasJPanel_m_jm__deselect_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     v_l__graphicItemInterface = jt3;
     if !jr_jeq(v_l__graphicItemInterface, JNULL) {
-        jss_JcColor();
-        if jxp return JNULL;
+        #if !jck_X_JcColor_f_WHITE {
+            jss_JcColor();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcColor[X_JcColor_f_WHITE];
         jt2 = jr_send(v_l__graphicItemInterface, Z_jm__setColor_1, JV.[jt1]);
         if jxp return JNULL;
@@ -2023,8 +2032,10 @@ i_JcCanvasJPanel_m_jm__highlight_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     v_l__graphicItemInterface = jt3;
     if !jr_jeq(v_l__graphicItemInterface, JNULL) {
-        jss_JcColor();
-        if jxp return JNULL;
+        #if !jck_X_JcColor_f_YELLOW {
+            jss_JcColor();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcColor[X_JcColor_f_YELLOW];
         jt2 = jr_send(v_l__graphicItemInterface, Z_jm__setColor_1, JV.[jt1]);
         if jxp return JNULL;

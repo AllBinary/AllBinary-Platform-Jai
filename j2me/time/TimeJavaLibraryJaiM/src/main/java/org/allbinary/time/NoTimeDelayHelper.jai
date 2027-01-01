@@ -8,6 +8,7 @@
 //@sel Z_jm__isTimeSince_2
 jsv_JcNoTimeDelayHelper: [1] JV;
 X_JcNoTimeDelayHelper_f_SINGLETON :: 0;
+jck_X_JcNoTimeDelayHelper_f_SINGLETON :: false;
 jsd_JcNoTimeDelayHelper :: () {
     jsv_JcNoTimeDelayHelper[0] = JNULL;
 }

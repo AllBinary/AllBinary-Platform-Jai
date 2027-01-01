@@ -6,6 +6,7 @@
 //@fld Q_f__NAMEMAXLEN
 jsv_JcStyleData: [1] JV;
 X_JcStyleData_f_instance :: 0;
+jck_X_JcStyleData_f_instance :: false;
 jsd_JcStyleData :: () {
     jsv_JcStyleData[0] = JNULL;
 }

@@ -40,6 +40,7 @@
 //@fld Q_f__myRandomFactory
 jsv_JcXmlRpcAbeClient: [1] JV;
 X_JcXmlRpcAbeClient_f_isOnline :: 0;
+jck_X_JcXmlRpcAbeClient_f_isOnline :: false;
 jsd_JcXmlRpcAbeClient :: () {
     jsv_JcXmlRpcAbeClient[0] = jB(false);
 }
@@ -168,8 +169,10 @@ i_JcXmlRpcAbeClient_m_jinit__JcXmlRpcAbeClient_2 :: (jthis: JV, a1: JV, a2: JV) 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__commonStrings, jt1);
     if jxp return JNULL;
-    jss_JcNullXmlRpcHandler();
-    if jxp return JNULL;
+    #if !jck_X_JcNullXmlRpcHandler_f_NULL__XML__RPC__HANDLER {
+        jss_JcNullXmlRpcHandler();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullXmlRpcHandler[X_JcNullXmlRpcHandler_f_NULL__XML__RPC__HANDLER];
     jr_setf(jthis, Q_f__client, jt1);
     if jxp return JNULL;

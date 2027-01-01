@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcDropWeaponSound_0
 jsv_JcDropWeaponSound: [1] JV;
 X_JcDropWeaponSound_f_soundInterface :: 0;
+jck_X_JcDropWeaponSound_f_soundInterface :: false;
 jsd_JcDropWeaponSound :: () {
     jsv_JcDropWeaponSound[0] = JNULL;
 }

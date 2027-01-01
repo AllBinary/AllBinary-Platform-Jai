@@ -84,8 +84,10 @@ i_JcLogUserEmailEventListenerModule_m_jm__onEmailSendRequest_1 :: (jthis: JV, a1
     v_l__userEmailInfoEvent: JV = a1;
     v_l__message: JV;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

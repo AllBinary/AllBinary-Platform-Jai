@@ -8,6 +8,7 @@
 //@fld Q_f__MAXLEN
 jsv_JcTitleData: [1] JV;
 X_JcTitleData_f_instance :: 0;
+jck_X_JcTitleData_f_instance :: false;
 jsd_JcTitleData :: () {
     jsv_JcTitleData[0] = JNULL;
 }

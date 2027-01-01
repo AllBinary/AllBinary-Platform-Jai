@@ -22,6 +22,7 @@
 //@fld Q_f__negativePlatformToGameKeyMapping
 jsv_JcInputToGameKeyMapping: [1] JV;
 X_JcInputToGameKeyMapping_f_instance :: 0;
+jck_X_JcInputToGameKeyMapping_f_instance :: false;
 jsd_JcInputToGameKeyMapping :: () {
     jsv_JcInputToGameKeyMapping[0] = JNULL;
 }

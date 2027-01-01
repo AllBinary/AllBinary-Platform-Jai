@@ -5,6 +5,7 @@
 //@fld Q_f__COMMAND__ACTION
 jsv_JcMidletStrings: [1] JV;
 X_JcMidletStrings_f_instance :: 0;
+jck_X_JcMidletStrings_f_instance :: false;
 jsd_JcMidletStrings :: () {
     jsv_JcMidletStrings[0] = JNULL;
 }

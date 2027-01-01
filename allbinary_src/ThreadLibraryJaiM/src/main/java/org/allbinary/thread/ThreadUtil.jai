@@ -8,6 +8,7 @@
 //@fld Q_f__JOIN
 jsv_JcThreadUtil: [1] JV;
 X_JcThreadUtil_f_instance :: 0;
+jck_X_JcThreadUtil_f_instance :: false;
 jsd_JcThreadUtil :: () {
     jsv_JcThreadUtil[0] = JNULL;
 }

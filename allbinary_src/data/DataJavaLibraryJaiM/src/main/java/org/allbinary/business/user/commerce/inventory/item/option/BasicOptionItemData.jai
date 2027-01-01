@@ -4,26 +4,47 @@
 //@sel Z_jinit__JcBasicOptionItemData_0
 jsv_JcBasicOptionItemData: [21] JV;
 X_JcBasicOptionItemData_f_OPTION__ONE__TITLE :: 0;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__TITLE :: true;
 X_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM :: 1;
+jck_X_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM :: true;
 X_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE :: 2;
+jck_X_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM :: 3;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE :: 4;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM :: 5;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE :: 6;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM :: 7;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE :: 8;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM :: 9;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE :: 10;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM :: 11;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE :: 12;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM :: 13;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE :: 14;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM :: 15;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE :: 16;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM :: 17;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE :: 18;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM :: 19;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM :: true;
 X_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE :: 20;
+jck_X_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE :: true;
 jsd_JcBasicOptionItemData :: () {
     jsv_JcBasicOptionItemData[0] = JNULL;
     jsv_JcBasicOptionItemData[1] = JNULL;
@@ -46,6 +67,7 @@ jsd_JcBasicOptionItemData :: () {
     jsv_JcBasicOptionItemData[18] = JNULL;
     jsv_JcBasicOptionItemData[19] = JNULL;
     jsv_JcBasicOptionItemData[20] = JNULL;
+    s_JcBasicOptionItemData_m_jclinitBlockConst_0();
 }
 jci_JcBasicOptionItemData: bool;
 jcf_JcBasicOptionItemData: bool;
@@ -131,6 +153,30 @@ i_JcBasicOptionItemData_m_jinit__JcBasicOptionItemData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcBasicOptionItemData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TITLE] = jr_s("BASICOPTIONITEM_OPTION_ONE_TITLE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM] = jr_s("BASICOPTIONITEM_DEFAULT_OPTION_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE] = jr_s("BASICOPTIONITEM_DEFAULT_OPTION_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_ONE_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_ONE_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_TWO_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_TWO_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_THREE_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_THREE_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_FOUR_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_FOUR_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_FIVE_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_FIVE_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_SIX_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_SIX_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_SEVEN_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_SEVEN_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_EIGHT_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_EIGHT_VALUE");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM] = jr_s("BASICOPTIONITEM_OPTION_ONE_NINE_ITEM");
+    jsv_JcBasicOptionItemData[X_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE] = jr_s("BASICOPTIONITEM_OPTION_ONE_NINE_VALUE");
     return JNULL;
 }
 

@@ -5,6 +5,7 @@
 //@sel Z_jm__getAsString_0
 jsv_JcTimeStampUtil: [1] JV;
 X_JcTimeStampUtil_f_instance :: 0;
+jck_X_JcTimeStampUtil_f_instance :: false;
 jsd_JcTimeStampUtil :: () {
     jsv_JcTimeStampUtil[0] = JNULL;
 }

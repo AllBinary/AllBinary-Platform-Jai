@@ -10,6 +10,7 @@
 //@fld Q_f__list
 jsv_JcPressGameKeyEventHandler: [1] JV;
 X_JcPressGameKeyEventHandler_f_instance :: 0;
+jck_X_JcPressGameKeyEventHandler_f_instance :: false;
 jsd_JcPressGameKeyEventHandler :: () {
     jsv_JcPressGameKeyEventHandler[0] = JNULL;
 }

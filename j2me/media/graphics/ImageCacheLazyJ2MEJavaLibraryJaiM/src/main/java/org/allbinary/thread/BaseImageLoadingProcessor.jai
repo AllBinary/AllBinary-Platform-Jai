@@ -5,6 +5,7 @@
 //@sel Z_jm__runTask_0
 jsv_JcBaseImageLoadingProcessor: [1] JV;
 X_JcBaseImageLoadingProcessor_f_instance :: 0;
+jck_X_JcBaseImageLoadingProcessor_f_instance :: false;
 jsd_JcBaseImageLoadingProcessor :: () {
     jsv_JcBaseImageLoadingProcessor[0] = JNULL;
 }

@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcQuoteRequestHelperFactory: [2] JV;
 X_JcQuoteRequestHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcQuoteRequestHelperFactory_f_CLASSNAME :: true;
 X_JcQuoteRequestHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcQuoteRequestHelperFactory_f_FACTORYNAME :: true;
 jsd_JcQuoteRequestHelperFactory :: () {
     jsv_JcQuoteRequestHelperFactory[0] = JNULL;
     jsv_JcQuoteRequestHelperFactory[1] = JNULL;
+    s_JcQuoteRequestHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcQuoteRequestHelperFactory: bool;
 jcf_JcQuoteRequestHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcQuoteRequestHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV)
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcQuoteRequestHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcQuoteRequestHelperFactory[X_JcQuoteRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.QuoteRequestHelper");
+    jsv_JcQuoteRequestHelperFactory[X_JcQuoteRequestHelperFactory_f_FACTORYNAME] = jr_s("QuodeRequestHelperFactory");
+    return JNULL;
 }
 

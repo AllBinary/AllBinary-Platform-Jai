@@ -126,11 +126,15 @@ i_JcAllBinaryJ2METiledLayer_m_jinit__JcAllBinaryJ2METiledLayer_4 :: (jthis: JV, 
     if jxp return JNULL;
     jt5 = i_JcAllBinaryTiledLayer_m_jinit__JcAllBinaryTiledLayer_5(jthis, v_l__dataId, jt1, jt2, jt3, jt4);
     if jxp return JNULL;
-    jss_JcFont();
-    if jxp return JNULL;
+    #if !jck_X_JcFont_f_FACE__SYSTEM {
+        jss_JcFont();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFont[X_JcFont_f_FACE__SYSTEM];
-    jss_JcFont();
-    if jxp return JNULL;
+    #if !jck_X_JcFont_f_STYLE__PLAIN {
+        jss_JcFont();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcFont[X_JcFont_f_STYLE__PLAIN];
     jt3 = s_JcFont_m_jm__getFont_3(jt1, jt2, jI(4));
     if jxp return JNULL;

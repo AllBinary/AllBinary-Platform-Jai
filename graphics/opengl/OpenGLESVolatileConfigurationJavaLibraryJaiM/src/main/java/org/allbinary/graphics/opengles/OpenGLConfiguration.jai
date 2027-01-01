@@ -25,6 +25,7 @@
 //@fld Q_f__versionSelector
 jsv_JcOpenGLConfiguration: [1] JV;
 X_JcOpenGLConfiguration_f_instance :: 0;
+jck_X_JcOpenGLConfiguration_f_instance :: false;
 jsd_JcOpenGLConfiguration :: () {
     jsv_JcOpenGLConfiguration[0] = JNULL;
 }

@@ -17,6 +17,7 @@
 //@fld Q_f__BUILDING__CHASE
 jsv_JcRTSLayer2SelectedLogHelper: [1] JV;
 X_JcRTSLayer2SelectedLogHelper_f_instanceC :: 0;
+jck_X_JcRTSLayer2SelectedLogHelper_f_instanceC :: false;
 jsd_JcRTSLayer2SelectedLogHelper :: () {
     jsv_JcRTSLayer2SelectedLogHelper[0] = JNULL;
 }

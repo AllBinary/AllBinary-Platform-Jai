@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullOpenGLTextureProcessor_0
 jsv_JcNullOpenGLTextureProcessor: [1] JV;
 X_JcNullOpenGLTextureProcessor_f_instance :: 0;
+jck_X_JcNullOpenGLTextureProcessor_f_instance :: false;
 jsd_JcNullOpenGLTextureProcessor :: () {
     jsv_JcNullOpenGLTextureProcessor[0] = JNULL;
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTransformTemplateCustomizerData_0
 jsv_JcTransformTemplateCustomizerData: [1] JV;
 X_JcTransformTemplateCustomizerData_f_NAME :: 0;
+jck_X_JcTransformTemplateCustomizerData_f_NAME :: false;
 jsd_JcTransformTemplateCustomizerData :: () {
     jsv_JcTransformTemplateCustomizerData[0] = JNULL;
 }

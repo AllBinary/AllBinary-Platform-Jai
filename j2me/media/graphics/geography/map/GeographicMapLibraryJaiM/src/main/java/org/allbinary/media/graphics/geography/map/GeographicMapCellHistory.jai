@@ -36,6 +36,7 @@
 //@fld Q_f__RED
 jsv_JcGeographicMapCellHistory: [1] JV;
 X_JcGeographicMapCellHistory_f_NULL__GEOGRPAHIC__MAP__HISTORY__ARRAY :: 0;
+jck_X_JcGeographicMapCellHistory_f_NULL__GEOGRPAHIC__MAP__HISTORY__ARRAY :: false;
 jsd_JcGeographicMapCellHistory :: () {
     jsv_JcGeographicMapCellHistory[0] = JNULL;
 }

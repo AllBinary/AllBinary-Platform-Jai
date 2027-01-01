@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcBasicTouchButtonsBuilder: [1] JV;
 X_JcBasicTouchButtonsBuilder_f_SINGLETON :: 0;
+jck_X_JcBasicTouchButtonsBuilder_f_SINGLETON :: false;
 jsd_JcBasicTouchButtonsBuilder :: () {
     jsv_JcBasicTouchButtonsBuilder[0] = JNULL;
 }

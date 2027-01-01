@@ -5,6 +5,7 @@
 //@sel Z_jm__process_1
 jsv_JcDisplayPointScalar: [1] JV;
 X_JcDisplayPointScalar_f_instance :: 0;
+jck_X_JcDisplayPointScalar_f_instance :: false;
 jsd_JcDisplayPointScalar :: () {
     jsv_JcDisplayPointScalar[0] = JNULL;
 }

@@ -6,6 +6,7 @@
 //@fld Q_f__streamUtil
 jsv_JcAbCryptUtil: [1] JV;
 X_JcAbCryptUtil_f_instance :: 0;
+jck_X_JcAbCryptUtil_f_instance :: false;
 jsd_JcAbCryptUtil :: () {
     jsv_JcAbCryptUtil[0] = JNULL;
 }

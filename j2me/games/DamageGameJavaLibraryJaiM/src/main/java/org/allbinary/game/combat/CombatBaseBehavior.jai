@@ -11,6 +11,7 @@
 //@fld Q_f__readyForExplosion
 jsv_JcCombatBaseBehavior: [1] JV;
 X_JcCombatBaseBehavior_f_NULL__COMBAT__BEHAVIOR :: 0;
+jck_X_JcCombatBaseBehavior_f_NULL__COMBAT__BEHAVIOR :: false;
 jsd_JcCombatBaseBehavior :: () {
     jsv_JcCombatBaseBehavior[0] = JNULL;
 }

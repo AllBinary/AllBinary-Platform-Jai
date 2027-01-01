@@ -7,6 +7,7 @@
 //@fld Q_f__commonStrings
 jsv_JcGeographicPathFinderBase: [1] JV;
 X_JcGeographicPathFinderBase_f_NULL__GEOGRAPHIC__PATH__FINDER__BASE :: 0;
+jck_X_JcGeographicPathFinderBase_f_NULL__GEOGRAPHIC__PATH__FINDER__BASE :: false;
 jsd_JcGeographicPathFinderBase :: () {
     jsv_JcGeographicPathFinderBase[0] = JNULL;
 }

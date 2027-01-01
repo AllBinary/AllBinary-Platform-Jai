@@ -123,8 +123,10 @@ i_JcTaxValidationView_m_jm__isValid_0 :: (jthis: JV) -> JV {
         v_l__aStreetAddress = jt1;
         jt1 = jr_send(v_l__aStreetAddress, Z_jm__getName_0, JV.[]);
         if jxp return JNULL;
-        jss_JcShippingAddressData();
-        if jxp return JNULL;
+        #if !jck_X_JcShippingAddressData_f_TAX {
+            jss_JcShippingAddressData();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcShippingAddressData[X_JcShippingAddressData_f_TAX];
         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
         if jxp return JNULL;

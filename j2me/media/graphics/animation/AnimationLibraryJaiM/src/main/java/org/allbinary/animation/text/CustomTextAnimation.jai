@@ -122,11 +122,15 @@ i_JcCustomTextAnimation_m_jinit__JcCustomTextAnimation_3 :: (jthis: JV, a1: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__fontSize, v_l__fontSize);
     if jxp return JNULL;
-    jss_JcFont();
-    if jxp return JNULL;
+    #if !jck_X_JcFont_f_FACE__SYSTEM {
+        jss_JcFont();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFont[X_JcFont_f_FACE__SYSTEM];
-    jss_JcFont();
-    if jxp return JNULL;
+    #if !jck_X_JcFont_f_STYLE__PLAIN {
+        jss_JcFont();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcFont[X_JcFont_f_STYLE__PLAIN];
     jt3 = s_JcFont_m_jm__getFont_3(jt1, jt2, v_l__fontSize);
     if jxp return JNULL;
@@ -178,11 +182,15 @@ i_JcCustomTextAnimation_m_jm__setScale_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     }
     jr_setf(jthis, Q_f__hasChanged, jB(true));
     if jxp return JNULL;
-    jss_JcFont();
-    if jxp return JNULL;
+    #if !jck_X_JcFont_f_FACE__SYSTEM {
+        jss_JcFont();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFont[X_JcFont_f_FACE__SYSTEM];
-    jss_JcFont();
-    if jxp return JNULL;
+    #if !jck_X_JcFont_f_STYLE__PLAIN {
+        jss_JcFont();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcFont[X_JcFont_f_STYLE__PLAIN];
     jt3 = jr_getf(jthis, Q_f__fontSize);
     if jxp return JNULL;

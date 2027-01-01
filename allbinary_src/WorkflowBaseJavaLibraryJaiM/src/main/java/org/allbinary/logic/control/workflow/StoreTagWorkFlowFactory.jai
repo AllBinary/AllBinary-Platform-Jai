@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcStoreTagWorkFlowFactory: [1] JV;
 X_JcStoreTagWorkFlowFactory_f_instance :: 0;
+jck_X_JcStoreTagWorkFlowFactory_f_instance :: false;
 jsd_JcStoreTagWorkFlowFactory :: () {
     jsv_JcStoreTagWorkFlowFactory[0] = JNULL;
 }
@@ -105,14 +106,18 @@ i_JcStoreTagWorkFlowFactory_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: JV, a
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcDynamicObjectData();
-        if jxp break jty1;
+        #if !jck_X_JcDynamicObjectData_f_NAME {
+            jss_JcDynamicObjectData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME];
         jt2 = jr_send(v_l__propertiesHashMap, Z_jm__get_1, JV.[jt1]);
         if jxp break jty1;
         v_l__workFlowClassName = jt2;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -182,8 +187,10 @@ i_JcStoreTagWorkFlowFactory_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: JV, a
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -192,8 +199,10 @@ i_JcStoreTagWorkFlowFactory_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: JV, a
             jt4 = jr_send(jt1, Z_jm__contains_1, JV.[jt3]);
             if jxp return JNULL;
             if jr_tb(jt4) {
-                jss_JcDynamicObjectData();
-                if jxp return JNULL;
+                #if !jck_X_JcDynamicObjectData_f_NAME {
+                    jss_JcDynamicObjectData();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME];
                 jt2 = jr_send(v_l__propertiesHashMap, Z_jm__get_1, JV.[jt1]);
                 if jxp return JNULL;
@@ -232,8 +241,10 @@ i_JcStoreTagWorkFlowFactory_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: JV, a
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -242,8 +253,10 @@ i_JcStoreTagWorkFlowFactory_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: JV, a
             jt4 = jr_send(jt1, Z_jm__contains_1, JV.[jt3]);
             if jxp return JNULL;
             if jr_tb(jt4) {
-                jss_JcDynamicObjectData();
-                if jxp return JNULL;
+                #if !jck_X_JcDynamicObjectData_f_NAME {
+                    jss_JcDynamicObjectData();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME];
                 jt2 = jr_send(v_l__propertiesHashMap, Z_jm__get_1, JV.[jt1]);
                 if jxp return JNULL;

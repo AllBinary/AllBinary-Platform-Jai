@@ -14,6 +14,7 @@
 //@fld Q_f__POINTS
 jsv_JcPickedUpLayerTypeFactory: [1] JV;
 X_JcPickedUpLayerTypeFactory_f_instance :: 0;
+jck_X_JcPickedUpLayerTypeFactory_f_instance :: false;
 jsd_JcPickedUpLayerTypeFactory :: () {
     jsv_JcPickedUpLayerTypeFactory[0] = JNULL;
 }

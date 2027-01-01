@@ -5,6 +5,7 @@
 //@sel Z_jm__init_1
 jsv_JcBlisketServletUtil: [1] JV;
 X_JcBlisketServletUtil_f_instance :: 0;
+jck_X_JcBlisketServletUtil_f_instance :: false;
 jsd_JcBlisketServletUtil :: () {
     jsv_JcBlisketServletUtil[0] = JNULL;
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTouchButtonDowngradeResource_0
 jsv_JcTouchButtonDowngradeResource: [1] JV;
 X_JcTouchButtonDowngradeResource_f_instance :: 0;
+jck_X_JcTouchButtonDowngradeResource_f_instance :: false;
 jsd_JcTouchButtonDowngradeResource :: () {
     jsv_JcTouchButtonDowngradeResource[0] = JNULL;
 }

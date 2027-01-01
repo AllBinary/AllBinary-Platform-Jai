@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcLastKeyAIVisitorFactory_0
 jsv_JcLastKeyAIVisitorFactory: [1] JV;
 X_JcLastKeyAIVisitorFactory_f_instance :: 0;
+jck_X_JcLastKeyAIVisitorFactory_f_instance :: false;
 jsd_JcLastKeyAIVisitorFactory :: () {
     jsv_JcLastKeyAIVisitorFactory[0] = JNULL;
 }

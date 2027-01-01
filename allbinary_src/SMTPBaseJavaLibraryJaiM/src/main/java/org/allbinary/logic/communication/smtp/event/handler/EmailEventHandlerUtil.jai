@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcEmailEventHandlerUtil: [1] JV;
 X_JcEmailEventHandlerUtil_f_instance :: 0;
+jck_X_JcEmailEventHandlerUtil_f_instance :: false;
 jsd_JcEmailEventHandlerUtil :: () {
     jsv_JcEmailEventHandlerUtil[0] = JNULL;
 }
@@ -104,8 +105,10 @@ i_JcEmailEventHandlerUtil_m_jm__getEventHandler_3 :: (jthis: JV, a1: JV, a2: JV,
     v_l__vector: JV;
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

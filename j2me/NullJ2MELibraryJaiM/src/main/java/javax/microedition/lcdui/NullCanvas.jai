@@ -24,6 +24,7 @@
 //@sel Z_jm__pointerReleased_2
 jsv_JcNullCanvas: [1] JV;
 X_JcNullCanvas_f_NULL__CANVAS :: 0;
+jck_X_JcNullCanvas_f_NULL__CANVAS :: false;
 jsd_JcNullCanvas :: () {
     jsv_JcNullCanvas[0] = JNULL;
 }

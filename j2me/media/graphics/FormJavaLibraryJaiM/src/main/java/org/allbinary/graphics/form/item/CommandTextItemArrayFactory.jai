@@ -179,8 +179,10 @@ i_JcCommandTextItemArrayFactory_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: J
             jt1 = jr_send(v_l__aBoolean, Z_jm__booleanValue_0, JV.[]);
             if jxp return JNULL;
             if jr_tb(jt1) {
-                jss_JcLcduiImageItem();
-                if jxp return JNULL;
+                #if !jck_X_JcLcduiImageItem_f_LAYOUT__DEFAULT {
+                    jss_JcLcduiImageItem();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcLcduiImageItem[X_JcLcduiImageItem_f_LAYOUT__DEFAULT];
                 jt2 = s_JcStringUtil_m_jm__getInstance_0();
                 if jxp return JNULL;

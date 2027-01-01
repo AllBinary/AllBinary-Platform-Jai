@@ -4,16 +4,22 @@
 //@sel Z_jinit__JcDomData_0
 jsv_JcDomData: [5] JV;
 X_JcDomData_f_ID :: 0;
+jck_X_JcDomData_f_ID :: true;
 X_JcDomData_f_CHILD :: 1;
+jck_X_JcDomData_f_CHILD :: true;
 X_JcDomData_f_NAME :: 2;
+jck_X_JcDomData_f_NAME :: true;
 X_JcDomData_f_VALUE :: 3;
+jck_X_JcDomData_f_VALUE :: true;
 X_JcDomData_f_INDEX :: 4;
+jck_X_JcDomData_f_INDEX :: true;
 jsd_JcDomData :: () {
     jsv_JcDomData[0] = JNULL;
     jsv_JcDomData[1] = JNULL;
     jsv_JcDomData[2] = JNULL;
     jsv_JcDomData[3] = JNULL;
     jsv_JcDomData[4] = JNULL;
+    s_JcDomData_m_jclinitBlockConst_0();
 }
 jci_JcDomData: bool;
 jcf_JcDomData: bool;
@@ -83,6 +89,14 @@ i_JcDomData_m_jinit__JcDomData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcDomData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcDomData[X_JcDomData_f_ID] = jr_s("id");
+    jsv_JcDomData[X_JcDomData_f_CHILD] = jr_s("child");
+    jsv_JcDomData[X_JcDomData_f_NAME] = jr_s("name");
+    jsv_JcDomData[X_JcDomData_f_VALUE] = jr_s("value");
+    jsv_JcDomData[X_JcDomData_f_INDEX] = jr_s("index");
     return JNULL;
 }
 

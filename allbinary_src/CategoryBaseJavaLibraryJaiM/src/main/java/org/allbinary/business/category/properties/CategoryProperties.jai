@@ -23,8 +23,10 @@
 //@fld Q_f__category
 jsv_JcCategoryProperties: [1] JV;
 X_JcCategoryProperties_f_MAXDEPTH :: 0;
+jck_X_JcCategoryProperties_f_MAXDEPTH :: true;
 jsd_JcCategoryProperties :: () {
     jsv_JcCategoryProperties[0] = jI(0);
+    s_JcCategoryProperties_m_jclinitBlockConst_0();
 }
 jci_JcCategoryProperties: bool;
 jcf_JcCategoryProperties: bool;
@@ -319,8 +321,10 @@ i_JcCategoryProperties_m_jm__getPath_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(v_l__pathStringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -400,8 +404,10 @@ i_JcCategoryProperties_m_jm__isValid_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__category);
     if jxp return JNULL;
-    jss_JcAbSqlData();
-    if jxp return JNULL;
+    #if !jck_X_JcAbSqlData_f_MAXSTRING {
+        jss_JcAbSqlData();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXSTRING];
     jt4 = jr_send(jt1, Z_jm__isValidRequired_3, JV.[jt2, jI(1), jt3]);
     if jxp return JNULL;
@@ -448,6 +454,10 @@ i_JcCategoryProperties_m_jm__toValidationInfoNode_1 :: (jthis: JV, a1: JV) -> JV
     return JNULL;
 }
 i_JcCategoryProperties_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
+    return JNULL;
+}
+s_JcCategoryProperties_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcCategoryProperties[X_JcCategoryProperties_f_MAXDEPTH] = jI(100);
     return JNULL;
 }
 

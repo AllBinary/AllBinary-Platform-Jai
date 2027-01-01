@@ -7,8 +7,10 @@
 //@fld Q_f__logUtil
 jsv_JcConsolidateMotionRectangles: [1] JV;
 X_JcConsolidateMotionRectangles_f_NAME :: 0;
+jck_X_JcConsolidateMotionRectangles_f_NAME :: true;
 jsd_JcConsolidateMotionRectangles :: () {
     jsv_JcConsolidateMotionRectangles[0] = JNULL;
+    s_JcConsolidateMotionRectangles_m_jclinitBlockConst_0();
 }
 jci_JcConsolidateMotionRectangles: bool;
 jcf_JcConsolidateMotionRectangles: bool;
@@ -280,6 +282,10 @@ i_JcConsolidateMotionRectangles_m_jm__remove_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
+    return JNULL;
+}
+s_JcConsolidateMotionRectangles_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcConsolidateMotionRectangles[X_JcConsolidateMotionRectangles_f_NAME] = jr_s("consolidatedMotionRectangles_");
     return JNULL;
 }
 

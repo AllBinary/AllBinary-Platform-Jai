@@ -8,6 +8,7 @@
 //@fld Q_f__notificationBuilder
 jsv_JcNotificationUtil: [1] JV;
 X_JcNotificationUtil_f_SINGLETON :: 0;
+jck_X_JcNotificationUtil_f_SINGLETON :: false;
 jsd_JcNotificationUtil :: () {
     jsv_JcNotificationUtil[0] = JNULL;
 }
@@ -100,8 +101,10 @@ i_JcNotificationUtil_m_jinit__JcNotificationUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__getContext_0, JV.[]);
     if jxp return JNULL;
-    jss_JcContext();
-    if jxp return JNULL;
+    #if !jck_X_JcContext_f_NOTIFICATION__SERVICE {
+        jss_JcContext();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcContext[X_JcContext_f_NOTIFICATION__SERVICE];
     jt4 = jr_send(jt2, Z_jm__getSystemService_1, JV.[jt3]);
     if jxp return JNULL;
@@ -120,8 +123,10 @@ i_JcNotificationUtil_m_jinit__JcNotificationUtil_0 :: (jthis: JV) -> JV {
         jr_setf(jthis, Q_f__notificationBuilder, jt1);
         if jxp return JNULL;
     } else {
-        jss_JcNotificationBuilder();
-        if jxp return JNULL;
+        #if !jck_X_JcNotificationBuilder_f_NULL__NOTIFICATION__BUILDER {
+            jss_JcNotificationBuilder();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcNotificationBuilder[X_JcNotificationBuilder_f_NULL__NOTIFICATION__BUILDER];
         jr_setf(jthis, Q_f__notificationBuilder, jt1);
         if jxp return JNULL;

@@ -85,8 +85,10 @@ i_JcTempExplosionWeaponLayer_m_jinit__JcTempExplosionWeaponLayer_6 :: (jthis: JV
     v_l__viewPosition: JV = a5;
     v_l__timeDelay: JV = a6;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcRemoteInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcRemoteInfo_f_REMOTE__INFO {
+        jss_JcRemoteInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcRemoteInfo[X_JcRemoteInfo_f_REMOTE__INFO];
     jt2 = jr_neg(jI(1), #char "i");
     if jxp return JNULL;

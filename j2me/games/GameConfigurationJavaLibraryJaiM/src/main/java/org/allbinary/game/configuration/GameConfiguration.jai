@@ -24,6 +24,7 @@
 //@fld Q_f__modifiable
 jsv_JcGameConfiguration: [1] JV;
 X_JcGameConfiguration_f_MIN__VALUE :: 0;
+jck_X_JcGameConfiguration_f_MIN__VALUE :: false;
 jsd_JcGameConfiguration :: () {
     jsv_JcGameConfiguration[0] = JNULL;
 }
@@ -89,8 +90,10 @@ jdisp_JcGameConfiguration :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcGameConfiguration :: () -> JV {
     jt1: JV;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MIN__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
     jsv_JcGameConfiguration[X_JcGameConfiguration_f_MIN__VALUE] = jt1;
     return JNULL;

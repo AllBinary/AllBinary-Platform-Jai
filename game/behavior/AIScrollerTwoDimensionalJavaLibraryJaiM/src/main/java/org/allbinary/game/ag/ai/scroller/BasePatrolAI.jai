@@ -14,9 +14,13 @@
 //@fld Q_f__keyDirection
 jsv_JcBasePatrolAI: [4] JV;
 X_JcBasePatrolAI_f_MAX__DISTANCE :: 0;
+jck_X_JcBasePatrolAI_f_MAX__DISTANCE :: false;
 X_JcBasePatrolAI_f_DIRECTION__ARRAY :: 1;
+jck_X_JcBasePatrolAI_f_DIRECTION__ARRAY :: false;
 X_JcBasePatrolAI_f_FIRING__DISTANCE :: 2;
+jck_X_JcBasePatrolAI_f_FIRING__DISTANCE :: false;
 X_JcBasePatrolAI_f_SPEED :: 3;
+jck_X_JcBasePatrolAI_f_SPEED :: false;
 jsd_JcBasePatrolAI :: () {
     jsv_JcBasePatrolAI[0] = JNULL;
     jsv_JcBasePatrolAI[1] = JNULL;
@@ -127,13 +131,17 @@ i_JcBasePatrolAI_m_jinit__JcBasePatrolAI_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     jt1, jt2: JV;
     jt1 = i_JcBasicAI_m_jinit__JcBasicAI_2(jthis, v_l__ownerLayerInterface, v_l__gameInput);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     jr_setf(jthis, Q_f__lastKeyDirection, jt1);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     jr_setf(jthis, Q_f__keyDirection, jt1);
     if jxp return JNULL;
@@ -207,12 +215,16 @@ i_JcBasePatrolAI_m_jm__nextDirection_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = jr_getf(jthis, Q_f__lastKeyDirection);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
-    jt2 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
-    if jr_jeq(jt1, jt2) {
+    #if !jck_X_JcCanvas_f_LEFT {
         jss_JcCanvas();
         if jxp return JNULL;
+    }
+    jt2 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
+    if jr_jeq(jt1, jt2) {
+        #if !jck_X_JcCanvas_f_RIGHT {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
         jr_setf(jthis, Q_f__keyDirection, jt1);
         if jxp return JNULL;
@@ -225,12 +237,16 @@ i_JcBasePatrolAI_m_jm__nextDirection_0 :: (jthis: JV) -> JV {
     } else {
         jt1 = jr_getf(jthis, Q_f__lastKeyDirection);
         if jxp return JNULL;
-        jss_JcCanvas();
-        if jxp return JNULL;
-        jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
-        if jr_jeq(jt1, jt2) {
+        #if !jck_X_JcCanvas_f_RIGHT {
             jss_JcCanvas();
             if jxp return JNULL;
+        }
+        jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
+        if jr_jeq(jt1, jt2) {
+            #if !jck_X_JcCanvas_f_LEFT {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
             jr_setf(jthis, Q_f__keyDirection, jt1);
             if jxp return JNULL;

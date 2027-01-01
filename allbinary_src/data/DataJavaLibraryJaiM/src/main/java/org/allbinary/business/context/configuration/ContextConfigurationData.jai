@@ -7,6 +7,7 @@
 //@fld Q_f__ENCRYPTED__EXTENSION
 jsv_JcContextConfigurationData: [1] JV;
 X_JcContextConfigurationData_f_instance :: 0;
+jck_X_JcContextConfigurationData_f_instance :: false;
 jsd_JcContextConfigurationData :: () {
     jsv_JcContextConfigurationData[0] = JNULL;
 }

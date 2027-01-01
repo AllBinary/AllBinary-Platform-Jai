@@ -12,6 +12,7 @@
 //@fld Q_f__logUtil
 jsv_JcFileLockUtil: [1] JV;
 X_JcFileLockUtil_f_instance :: 0;
+jck_X_JcFileLockUtil_f_instance :: false;
 jsd_JcFileLockUtil :: () {
     jsv_JcFileLockUtil[0] = JNULL;
 }

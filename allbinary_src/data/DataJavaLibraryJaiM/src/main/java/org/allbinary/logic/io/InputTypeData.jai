@@ -5,6 +5,7 @@
 //@fld Q_f__NAME
 jsv_JcInputTypeData: [1] JV;
 X_JcInputTypeData_f_instance :: 0;
+jck_X_JcInputTypeData_f_instance :: false;
 jsd_JcInputTypeData :: () {
     jsv_JcInputTypeData[0] = JNULL;
 }

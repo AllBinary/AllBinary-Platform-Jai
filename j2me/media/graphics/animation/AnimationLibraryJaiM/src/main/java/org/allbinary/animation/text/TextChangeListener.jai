@@ -5,6 +5,7 @@
 //@sel Z_jm__onMeasure_0
 jsv_JcTextChangeListener: [1] JV;
 X_JcTextChangeListener_f_instance :: 0;
+jck_X_JcTextChangeListener_f_instance :: false;
 jsd_JcTextChangeListener :: () {
     jsv_JcTextChangeListener[0] = JNULL;
 }

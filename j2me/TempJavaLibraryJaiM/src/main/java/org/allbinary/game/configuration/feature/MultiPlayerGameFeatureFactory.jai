@@ -5,6 +5,7 @@
 //@sel Z_jm__addCommands_1
 jsv_JcMultiPlayerGameFeatureFactory: [1] JV;
 X_JcMultiPlayerGameFeatureFactory_f_instance :: 0;
+jck_X_JcMultiPlayerGameFeatureFactory_f_instance :: false;
 jsd_JcMultiPlayerGameFeatureFactory :: () {
     jsv_JcMultiPlayerGameFeatureFactory[0] = JNULL;
 }

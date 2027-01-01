@@ -17,6 +17,7 @@
 //@fld Q_f__maxlives
 jsv_JcLife: [1] JV;
 X_JcLife_f_NO__LIFE :: 0;
+jck_X_JcLife_f_NO__LIFE :: false;
 jsd_JcLife :: () {
     jsv_JcLife[0] = JNULL;
 }

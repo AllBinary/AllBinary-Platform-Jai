@@ -104,8 +104,10 @@ i_JcFtpConfigurationView_m_jinit__JcFtpConfigurationView____1_1 :: (jthis: JV, a
     jt1 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
     v_l__chileNodeList = jt1;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_SERVER {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_SERVER];
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(jt1, v_l__chileNodeList);
     if jxp return JNULL;
@@ -114,8 +116,10 @@ i_JcFtpConfigurationView_m_jinit__JcFtpConfigurationView____1_1 :: (jthis: JV, a
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__setServer_1, JV.[v_l__server]);
     if jxp return JNULL;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_USERNAME {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_USERNAME];
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(jt1, v_l__chileNodeList);
     if jxp return JNULL;
@@ -124,8 +128,10 @@ i_JcFtpConfigurationView_m_jinit__JcFtpConfigurationView____1_1 :: (jthis: JV, a
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__setUserName_1, JV.[v_l__userName]);
     if jxp return JNULL;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_PASSWORD {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PASSWORD];
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(jt1, v_l__chileNodeList);
     if jxp return JNULL;
@@ -134,8 +140,10 @@ i_JcFtpConfigurationView_m_jinit__JcFtpConfigurationView____1_1 :: (jthis: JV, a
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__setPassword_1, JV.[v_l__password]);
     if jxp return JNULL;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_PATH {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_PATH];
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(jt1, v_l__chileNodeList);
     if jxp return JNULL;
@@ -169,8 +177,10 @@ i_JcFtpConfigurationView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_send(v_l__ftpConfigurationMapping, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt1;
-    jss_JcFtpConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcFtpConfigurationData_f_NAME {
+        jss_JcFtpConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFtpConfigurationData[X_JcFtpConfigurationData_f_NAME];
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, v_l__hashMap);
     if jxp return JNULL;

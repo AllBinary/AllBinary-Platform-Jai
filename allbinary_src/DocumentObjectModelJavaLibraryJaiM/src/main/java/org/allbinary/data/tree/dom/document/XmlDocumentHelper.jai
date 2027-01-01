@@ -14,6 +14,7 @@
 //@fld Q_f__ignoreDeclaration
 jsv_JcXmlDocumentHelper: [1] JV;
 X_JcXmlDocumentHelper_f_instance :: 0;
+jck_X_JcXmlDocumentHelper_f_instance :: false;
 jsd_JcXmlDocumentHelper :: () {
     jsv_JcXmlDocumentHelper[0] = JNULL;
 }
@@ -168,8 +169,10 @@ i_JcXmlDocumentHelper_m_jm__createTransformer_2 :: (jthis: JV, a1: JV, a2: JV) -
     jt1 = jr_send(v_l__transformerFactory, Z_jm__newTransformer_0, JV.[]);
     if jxp return JNULL;
     v_l__transformer = jt1;
-    jss_JcOutputKeys();
-    if jxp return JNULL;
+    #if !jck_X_JcOutputKeys_f_ENCODING {
+        jss_JcOutputKeys();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOutputKeys[X_JcOutputKeys_f_ENCODING];
     jt2 = s_JcCharacterSetData_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -177,8 +180,10 @@ i_JcXmlDocumentHelper_m_jm__createTransformer_2 :: (jthis: JV, a1: JV, a2: JV) -
     if jxp return JNULL;
     jt4 = jr_send(v_l__transformer, Z_jm__setOutputProperty_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcOutputKeys();
-    if jxp return JNULL;
+    #if !jck_X_JcOutputKeys_f_OMIT__XML__DECLARATION {
+        jss_JcOutputKeys();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOutputKeys[X_JcOutputKeys_f_OMIT__XML__DECLARATION];
     if jr_tb(v_l__ignoreDeclaration) {
         jt3 = jr_getf(v_l__booleanFactory, Q_f__YES);
@@ -191,8 +196,10 @@ i_JcXmlDocumentHelper_m_jm__createTransformer_2 :: (jthis: JV, a1: JV, a2: JV) -
     }
     jt5 = jr_send(v_l__transformer, Z_jm__setOutputProperty_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcOutputKeys();
-    if jxp return JNULL;
+    #if !jck_X_JcOutputKeys_f_INDENT {
+        jss_JcOutputKeys();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOutputKeys[X_JcOutputKeys_f_INDENT];
     jt2 = jr_getf(v_l__booleanFactory, Q_f__YES);
     if jxp return JNULL;

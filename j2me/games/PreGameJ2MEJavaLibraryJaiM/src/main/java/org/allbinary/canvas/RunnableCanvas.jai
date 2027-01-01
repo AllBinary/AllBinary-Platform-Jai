@@ -200,13 +200,17 @@ i_JcRunnableCanvas_m_jinit__JcRunnableCanvas_3 :: (jthis: JV, a1: JV, a2: JV, a3
     if jxp return JNULL;
     jr_setf(jthis, Q_f__tsUtil, jt1);
     if jxp return JNULL;
-    jss_JcNullThread();
-    if jxp return JNULL;
+    #if !jck_X_JcNullThread_f_NULL__THREAD {
+        jss_JcNullThread();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullThread[X_JcNullThread_f_NULL__THREAD];
     jr_setf(jthis, Q_f__thread, jt1);
     if jxp return JNULL;
-    jss_JcNullThread();
-    if jxp return JNULL;
+    #if !jck_X_JcNullThread_f_NULL__THREAD {
+        jss_JcNullThread();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullThread[X_JcNullThread_f_NULL__THREAD];
     jr_setf(jthis, Q_f__currentThread, jt1);
     if jxp return JNULL;
@@ -325,8 +329,10 @@ i_JcRunnableCanvas_m_jm__setRunning_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__running);
     if jxp return JNULL;
     if !(jr_tb(jt1)) {
-        jss_JcNullThread();
-        if jxp return JNULL;
+        #if !jck_X_JcNullThread_f_NULL__THREAD {
+            jss_JcNullThread();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcNullThread[X_JcNullThread_f_NULL__THREAD];
         jr_setf(jthis, Q_f__thread, jt1);
         if jxp return JNULL;

@@ -101,8 +101,10 @@ i_JcUsersTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         if !jr_jeq(jt1, JNULL) {
             jt1 = jr_send(jthis, Z_jm__getPropertiesHashMap_0, JV.[]);
             if jxp break jty1;
-            jss_JcUserRoleData();
-            if jxp break jty1;
+            #if !jck_X_JcUserRoleData_f_NAME {
+                jss_JcUserRoleData();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
             jt3 = jr_getf(jthis, Q_f__role);
             if jxp break jty1;
@@ -110,8 +112,10 @@ i_JcUsersTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt1 = jr_send(jthis, Z_jm__getCommand_0, JV.[]);
             if jxp break jty1;
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_VIEW {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_VIEW];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp break jty1;
@@ -150,8 +154,10 @@ i_JcUsersTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcStoreValidationTransformTag();
-            if jxp return JNULL;
+            #if !jck_X_JcStoreValidationTransformTag_f_SKIP__BODY {
+                jss_JcStoreValidationTransformTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcStoreValidationTransformTag[X_JcStoreValidationTransformTag_f_SKIP__BODY];
             return jt1;
         }

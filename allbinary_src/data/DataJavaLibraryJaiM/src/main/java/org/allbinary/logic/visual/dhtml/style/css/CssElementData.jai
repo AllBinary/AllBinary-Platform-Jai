@@ -5,6 +5,7 @@
 //@fld Q_f__NAME
 jsv_JcCssElementData: [1] JV;
 X_JcCssElementData_f_instance :: 0;
+jck_X_JcCssElementData_f_instance :: false;
 jsd_JcCssElementData :: () {
     jsv_JcCssElementData[0] = JNULL;
 }

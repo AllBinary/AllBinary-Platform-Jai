@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGameBeginSound_0
 jsv_JcGameBeginSound: [1] JV;
 X_JcGameBeginSound_f_soundInterface :: 0;
+jck_X_JcGameBeginSound_f_soundInterface :: false;
 jsd_JcGameBeginSound :: () {
     jsv_JcGameBeginSound[0] = JNULL;
 }

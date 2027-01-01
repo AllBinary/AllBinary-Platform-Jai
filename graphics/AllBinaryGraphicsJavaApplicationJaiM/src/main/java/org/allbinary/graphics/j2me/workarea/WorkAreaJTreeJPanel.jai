@@ -320,8 +320,10 @@ i_JcWorkAreaJTreeJPanel_m_jm__deselectAll_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__get_1, JV.[v_l__index]);
         if jxp return JNULL;
         v_l__node = jt2;
-        jss_JcMyGraphicItemEventService();
-        if jxp return JNULL;
+        #if !jck_X_JcMyGraphicItemEventService_f_DESELECT {
+            jss_JcMyGraphicItemEventService();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_DESELECT];
         jt2 = s_JcMyGraphicItemEventSource_m_jnew_2(jt1, v_l__node);
         if jxp return JNULL;
@@ -345,8 +347,10 @@ i_JcWorkAreaJTreeJPanel_m_jm__selectGraphicItem_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__add_1, JV.[v_l__node]);
     if jxp return JNULL;
-    jss_JcMyGraphicItemEventService();
-    if jxp return JNULL;
+    #if !jck_X_JcMyGraphicItemEventService_f_SELECT {
+        jss_JcMyGraphicItemEventService();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_SELECT];
     jt2 = s_JcMyGraphicItemEventSource_m_jnew_2(jt1, v_l__node);
     if jxp return JNULL;
@@ -359,8 +363,10 @@ i_JcWorkAreaJTreeJPanel_m_jm__selectGraphicItem_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcWorkAreaJTreeJPanel_m_jm__removeGraphicItem_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__node: JV = a1;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcMyGraphicItemEventService();
-    if jxp return JNULL;
+    #if !jck_X_JcMyGraphicItemEventService_f_DELETE {
+        jss_JcMyGraphicItemEventService();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_DELETE];
     jt2 = s_JcMyGraphicItemEventSource_m_jnew_2(jt1, v_l__node);
     if jxp return JNULL;
@@ -373,8 +379,10 @@ i_JcWorkAreaJTreeJPanel_m_jm__removeGraphicItem_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcWorkAreaJTreeJPanel_m_jm__removeCanvas_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__node: JV = a1;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcMyCanvasEventService();
-    if jxp return JNULL;
+    #if !jck_X_JcMyCanvasEventService_f_DELETE {
+        jss_JcMyCanvasEventService();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_DELETE];
     jt2 = s_JcMyCanvasEventSource_m_jnew_2(jt1, v_l__node);
     if jxp return JNULL;
@@ -439,8 +447,10 @@ i_JcWorkAreaJTreeJPanel_m_jm__copy_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = jr_send(v_l__node, Z_jm__getUserObject_0, JV.[]);
         if jxp return JNULL;
         if jr_inst(jt1, "JcCanvasTreeLabel") {
-            jss_JcMyCanvasEventService();
-            if jxp return JNULL;
+            #if !jck_X_JcMyCanvasEventService_f_DUPLICATE {
+                jss_JcMyCanvasEventService();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_DUPLICATE];
             jt2 = s_JcMyCanvasEventSource_m_jnew_2(jt1, v_l__node);
             if jxp return JNULL;
@@ -449,8 +459,10 @@ i_JcWorkAreaJTreeJPanel_m_jm__copy_1 :: (jthis: JV, a1: JV) -> JV {
             jt4 = s_JcMyCanvasEventService_m_jm__fire_1(jt3);
             if jxp return JNULL;
         } else {
-            jss_JcMyGraphicItemEventService();
-            if jxp return JNULL;
+            #if !jck_X_JcMyGraphicItemEventService_f_DUPLICATE {
+                jss_JcMyGraphicItemEventService();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_DUPLICATE];
             jt2 = s_JcMyGraphicItemEventSource_m_jnew_2(jt1, v_l__node);
             if jxp return JNULL;
@@ -474,8 +486,10 @@ i_JcWorkAreaJTreeJPanel_m_jm__rotate_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         jt1 = jr_send(v_l__node, Z_jm__getUserObject_0, JV.[]);
         if jxp return JNULL;
         if jr_inst(jt1, "JcCanvasTreeLabel") {
-            jss_JcMyCanvasEventService();
-            if jxp return JNULL;
+            #if !jck_X_JcMyCanvasEventService_f_ROTATE {
+                jss_JcMyCanvasEventService();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_ROTATE];
             jt2 = s_JcMyCanvasEventSource_m_jnew_3(jt1, v_l__angle, v_l__node);
             if jxp return JNULL;
@@ -484,8 +498,10 @@ i_JcWorkAreaJTreeJPanel_m_jm__rotate_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jt4 = s_JcMyCanvasEventService_m_jm__fire_1(jt3);
             if jxp return JNULL;
         } else {
-            jss_JcMyGraphicItemEventService();
-            if jxp return JNULL;
+            #if !jck_X_JcMyGraphicItemEventService_f_ROTATE {
+                jss_JcMyGraphicItemEventService();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcMyGraphicItemEventService[X_JcMyGraphicItemEventService_f_ROTATE];
             jt2 = s_JcMyGraphicItemEventSource_m_jnew_3(jt1, v_l__angle, v_l__node);
             if jxp return JNULL;
@@ -787,8 +803,10 @@ i_JcWorkAreaJTreeJPanel_m_jm__workAreaJTreeMousePressed_1 :: (jthis: JV, a1: JV)
                     jt1 = jr_send(v_l__defaultMutableTreeNode, Z_jm__getUserObject_0, JV.[]);
                     if jxp break jty1;
                     if jr_inst(jt1, "JcCanvasTreeLabel") {
-                        jss_JcMyCanvasEventService();
-                        if jxp break jty1;
+                        #if !jck_X_JcMyCanvasEventService_f_SELECT {
+                            jss_JcMyCanvasEventService();
+                            if jxp break jty1;
+                        }
                         jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_SELECT];
                         jt2 = s_JcMyCanvasEventSource_m_jnew_2(jt1, v_l__defaultMutableTreeNode);
                         if jxp break jty1;

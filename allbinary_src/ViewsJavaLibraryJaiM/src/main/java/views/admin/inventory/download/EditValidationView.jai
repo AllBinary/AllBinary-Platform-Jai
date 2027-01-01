@@ -123,8 +123,10 @@ i_JcEditValidationView_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__id, jt3);
     if jxp return JNULL;
-    jss_JcDownloadItemData();
-    if jxp return JNULL;
+    #if !jck_X_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDownloadItemData[X_JcDownloadItemData_f_ID];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;

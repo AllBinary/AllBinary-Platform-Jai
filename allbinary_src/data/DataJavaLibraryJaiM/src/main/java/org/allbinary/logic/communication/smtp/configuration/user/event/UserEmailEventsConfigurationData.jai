@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcUserEmailEventsConfigurationData_0
 jsv_JcUserEmailEventsConfigurationData: [1] JV;
 X_JcUserEmailEventsConfigurationData_f_NAME :: 0;
+jck_X_JcUserEmailEventsConfigurationData_f_NAME :: true;
 jsd_JcUserEmailEventsConfigurationData :: () {
     jsv_JcUserEmailEventsConfigurationData[0] = JNULL;
+    s_JcUserEmailEventsConfigurationData_m_jclinitBlockConst_0();
 }
 jci_JcUserEmailEventsConfigurationData: bool;
 jcf_JcUserEmailEventsConfigurationData: bool;
@@ -71,6 +73,10 @@ i_JcUserEmailEventsConfigurationData_m_jinit__JcUserEmailEventsConfigurationData
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcUserEmailEventsConfigurationData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcUserEmailEventsConfigurationData[X_JcUserEmailEventsConfigurationData_f_NAME] = jr_s("EMAIL_EVENTS_CONFIGURATION_NAME");
     return JNULL;
 }
 

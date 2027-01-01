@@ -16,6 +16,7 @@
 //@fld Q_f__defaultList
 jsv_JcFeatures: [1] JV;
 X_JcFeatures_f_SINGLETON :: 0;
+jck_X_JcFeatures_f_SINGLETON :: false;
 jsd_JcFeatures :: () {
     jsv_JcFeatures[0] = JNULL;
 }

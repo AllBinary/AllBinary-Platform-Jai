@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcEchoResponseTypeTwoData_0
 jsv_JcEchoResponseTypeTwoData: [1] JV;
 X_JcEchoResponseTypeTwoData_f_NAME :: 0;
+jck_X_JcEchoResponseTypeTwoData_f_NAME :: false;
 jsd_JcEchoResponseTypeTwoData :: () {
     jsv_JcEchoResponseTypeTwoData[0] = JNULL;
 }

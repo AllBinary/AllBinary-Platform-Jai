@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcAdminConfigurationHelperFactory: [2] JV;
 X_JcAdminConfigurationHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcAdminConfigurationHelperFactory_f_CLASSNAME :: true;
 X_JcAdminConfigurationHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcAdminConfigurationHelperFactory_f_FACTORYNAME :: true;
 jsd_JcAdminConfigurationHelperFactory :: () {
     jsv_JcAdminConfigurationHelperFactory[0] = JNULL;
     jsv_JcAdminConfigurationHelperFactory[1] = JNULL;
+    s_JcAdminConfigurationHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcAdminConfigurationHelperFactory: bool;
 jcf_JcAdminConfigurationHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcAdminConfigurationHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcAdminConfigurationHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAdminConfigurationHelperFactory[X_JcAdminConfigurationHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.AdminConfigurationHelper");
+    jsv_JcAdminConfigurationHelperFactory[X_JcAdminConfigurationHelperFactory_f_FACTORYNAME] = jr_s("AdminConfigurationHelperFactory");
+    return JNULL;
 }
 

@@ -40,6 +40,7 @@
 //@sel Z_jm__paintThreed_1
 jsv_JcNullVehicleLayer: [1] JV;
 X_JcNullVehicleLayer_f_NULL__VEHICLE__LAYER :: 0;
+jck_X_JcNullVehicleLayer_f_NULL__VEHICLE__LAYER :: false;
 jsd_JcNullVehicleLayer :: () {
     jsv_JcNullVehicleLayer[0] = JNULL;
 }

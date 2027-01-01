@@ -22,6 +22,7 @@
 //@sel Z_jm__setRaceTrackData_1
 jsv_JcNullRaceTrackGeographicMap: [1] JV;
 X_JcNullRaceTrackGeographicMap_f_NULL__RACE__TRACK__GEOGRAPHIC__MAP :: 0;
+jck_X_JcNullRaceTrackGeographicMap_f_NULL__RACE__TRACK__GEOGRAPHIC__MAP :: false;
 jsd_JcNullRaceTrackGeographicMap :: () {
     jsv_JcNullRaceTrackGeographicMap[0] = JNULL;
 }

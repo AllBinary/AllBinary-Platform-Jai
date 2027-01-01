@@ -18,6 +18,7 @@
 //@fld Q_f__CREATE__BUFFERED__IMAGE
 jsv_JcImageUtil: [1] JV;
 X_JcImageUtil_f_instance :: 0;
+jck_X_JcImageUtil_f_instance :: false;
 jsd_JcImageUtil :: () {
     jsv_JcImageUtil[0] = JNULL;
 }
@@ -179,8 +180,10 @@ i_JcImageUtil_m_jm__create_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__height: JV = a2;
     v_l__display: JV;
     jt1, jt2: JV;
-    jss_JcBareMain();
-    if jxp return JNULL;
+    #if !jck_X_JcBareMain_f_shell {
+        jss_JcBareMain();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBareMain[X_JcBareMain_f_shell];
     jt2 = jr_send(jt1, Z_jm__getDisplay_0, JV.[]);
     if jxp return JNULL;
@@ -498,8 +501,10 @@ i_JcImageUtil_m_jm__createBufferedImage6_5 :: (jthis: JV, a1: JV, a2: JV, a3: JV
         jt9 = jr_send(jt1, Z_jm__putF_3, JV.[jt7, jthis, jt8]);
         if jxp return JNULL;
     }
-    jss_JcBareMain();
-    if jxp return JNULL;
+    #if !jck_X_JcBareMain_f_shell {
+        jss_JcBareMain();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBareMain[X_JcBareMain_f_shell];
     jt2 = jr_send(jt1, Z_jm__getDisplay_0, JV.[]);
     if jxp return JNULL;
@@ -520,13 +525,17 @@ i_JcImageUtil_m_jm__createBufferedImage6_5 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     if jxp return JNULL;
     jt1 = jr_send(v_l__gc, Z_jm__setTransform_1, JV.[v_l__affineTransform]);
     if jxp return JNULL;
-    jss_JcSWT();
-    if jxp return JNULL;
+    #if !jck_X_JcSWT_f_ON {
+        jss_JcSWT();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSWT[X_JcSWT_f_ON];
     jt2 = jr_send(v_l__gc, Z_jm__setAntialias_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcSWT();
-    if jxp return JNULL;
+    #if !jck_X_JcSWT_f_HIGH {
+        jss_JcSWT();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSWT[X_JcSWT_f_HIGH];
     jt2 = jr_send(v_l__gc, Z_jm__setInterpolation_1, JV.[jt1]);
     if jxp return JNULL;
@@ -553,8 +562,10 @@ i_JcImageUtil_m_jm__drawTransformedImage_6 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     v_l__height: JV = a6;
     v_l__imageCanvas: JV;
     jt1, jt2: JV;
-    jss_JcSWT();
-    if jxp return JNULL;
+    #if !jck_X_JcSWT_f_NONE {
+        jss_JcSWT();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSWT[X_JcSWT_f_NONE];
     jt2 = s_JcEclipseCanvas_m_jnew_2(v_l__parent, jt1);
     if jxp return JNULL;
@@ -663,13 +674,17 @@ i_JcAnon__org__allbinary__media__image__ImageUtil__1_m_jm__paintControl_1 :: (js
     v_l__affineTransform = jt2;
     jt1 = jr_send(v_l__affineTransform, Z_jm__translate_2, JV.[v_l__dx, v_l__dy]);
     if jxp return JNULL;
-    jss_JcSWT();
-    if jxp return JNULL;
+    #if !jck_X_JcSWT_f_ON {
+        jss_JcSWT();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSWT[X_JcSWT_f_ON];
     jt2 = jr_send(v_l__gc, Z_jm__setAntialias_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcSWT();
-    if jxp return JNULL;
+    #if !jck_X_JcSWT_f_HIGH {
+        jss_JcSWT();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSWT[X_JcSWT_f_HIGH];
     jt2 = jr_send(v_l__gc, Z_jm__setInterpolation_1, JV.[jt1]);
     if jxp return JNULL;

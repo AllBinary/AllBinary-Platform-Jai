@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcMediaPlayerUtil: [1] JV;
 X_JcMediaPlayerUtil_f_instance :: 0;
+jck_X_JcMediaPlayerUtil_f_instance :: false;
 jsd_JcMediaPlayerUtil :: () {
     jsv_JcMediaPlayerUtil[0] = JNULL;
 }

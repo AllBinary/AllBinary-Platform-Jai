@@ -94,11 +94,17 @@
 //@fld Q_f__zoomOutJMenuItem
 jsv_JcMyFrame: [6] JV;
 X_JcMyFrame_f_MAXWORKAREAS :: 0;
+jck_X_JcMyFrame_f_MAXWORKAREAS :: true;
 X_JcMyFrame_f_numberOfWorkAreas :: 1;
+jck_X_JcMyFrame_f_numberOfWorkAreas :: false;
 X_JcMyFrame_f_PATH :: 2;
+jck_X_JcMyFrame_f_PATH :: true;
 X_JcMyFrame_f_SAVE__PATH :: 3;
+jck_X_JcMyFrame_f_SAVE__PATH :: false;
 X_JcMyFrame_f_TEMPLATE__EXPORT__PATH :: 4;
+jck_X_JcMyFrame_f_TEMPLATE__EXPORT__PATH :: false;
 X_JcMyFrame_f_statusJLabel :: 5;
+jck_X_JcMyFrame_f_statusJLabel :: false;
 jsd_JcMyFrame :: () {
     jsv_JcMyFrame[0] = jI(0);
     jsv_JcMyFrame[1] = jI(0);
@@ -106,6 +112,7 @@ jsd_JcMyFrame :: () {
     jsv_JcMyFrame[3] = JNULL;
     jsv_JcMyFrame[4] = JNULL;
     jsv_JcMyFrame[5] = JNULL;
+    s_JcMyFrame_m_jclinitBlockConst_0();
 }
 jci_JcMyFrame: bool;
 jcf_JcMyFrame: bool;
@@ -745,8 +752,10 @@ i_JcMyFrame_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__jToolBar1);
     if jxp return JNULL;
-    jss_JcBorderLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcBorderLayout_f_NORTH {
+        jss_JcBorderLayout();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcBorderLayout[X_JcBorderLayout_f_NORTH];
     jt4 = jr_send(jt1, Z_jm__add_2, JV.[jt2, jt3]);
     if jxp return JNULL;
@@ -794,8 +803,10 @@ i_JcMyFrame_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__jPanel1);
     if jxp return JNULL;
-    jss_JcBorderLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcBorderLayout_f_CENTER {
+        jss_JcBorderLayout();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcBorderLayout[X_JcBorderLayout_f_CENTER];
     jt4 = jr_send(jt1, Z_jm__add_2, JV.[jt2, jt3]);
     if jxp return JNULL;
@@ -817,8 +828,10 @@ i_JcMyFrame_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__statusJPanel);
     if jxp return JNULL;
-    jss_JcBorderLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcBorderLayout_f_SOUTH {
+        jss_JcBorderLayout();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcBorderLayout[X_JcBorderLayout_f_SOUTH];
     jt4 = jr_send(jt1, Z_jm__add_2, JV.[jt2, jt3]);
     if jxp return JNULL;
@@ -1270,8 +1283,10 @@ i_JcMyFrame_m_jm__explodeAllJMenuItemMousePressed_1 :: (jthis: JV, a1: JV) -> JV
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcMyCanvasEventService();
-        if jxp break jty1;
+        #if !jck_X_JcMyCanvasEventService_f_EXPLODE {
+            jss_JcMyCanvasEventService();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_EXPLODE];
         jt2 = s_JcMyCanvasEventSource_m_jnew_2(jt1, JNULL);
         if jxp break jty1;
@@ -1306,8 +1321,10 @@ i_JcMyFrame_m_jm__autoExplodeJMenuItemMousePressed_1 :: (jthis: JV, a1: JV) -> J
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcMyCanvasEventService();
-        if jxp break jty1;
+        #if !jck_X_JcMyCanvasEventService_f_AUTOEXPLODE {
+            jss_JcMyCanvasEventService();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_AUTOEXPLODE];
         jt2 = s_JcMyCanvasEventSource_m_jnew_2(jt1, JNULL);
         if jxp break jty1;
@@ -1460,8 +1477,10 @@ i_JcMyFrame_m_jm__centerJMenuItemActionPerformed_1 :: (jthis: JV, a1: JV) -> JV 
     jt1, jt2, jt3, jt4: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcMyCanvasEventService();
-        if jxp break jty1;
+        #if !jck_X_JcMyCanvasEventService_f_CENTER {
+            jss_JcMyCanvasEventService();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcMyCanvasEventService[X_JcMyCanvasEventService_f_CENTER];
         jt2 = s_JcMyCanvasEventSource_m_jnew_2(jt1, JNULL);
         if jxp break jty1;
@@ -1641,8 +1660,10 @@ i_JcMyFrame_m_jm__newGraphics_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLOGGING();
-            if jxp return JNULL;
+            #if !jck_X_JcLOGGING_f_MENUEVENT {
+                jss_JcLOGGING();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLOGGING[X_JcLOGGING_f_MENUEVENT];
             jt2 = s_JcLOGGING_m_jm__contains_1(jt1);
             if jxp return JNULL;
@@ -1682,8 +1703,10 @@ i_JcMyFrame_m_jm__openGraphics_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLOGGING();
-            if jxp return JNULL;
+            #if !jck_X_JcLOGGING_f_MENUEVENT {
+                jss_JcLOGGING();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLOGGING[X_JcLOGGING_f_MENUEVENT];
             jt2 = s_JcLOGGING_m_jm__contains_1(jt1);
             if jxp return JNULL;
@@ -1785,8 +1808,10 @@ i_JcMyFrame_m_jm__export_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLOGGING();
-            if jxp return JNULL;
+            #if !jck_X_JcLOGGING_f_MENUEVENT {
+                jss_JcLOGGING();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLOGGING[X_JcLOGGING_f_MENUEVENT];
             jt2 = s_JcLOGGING_m_jm__contains_1(jt1);
             if jxp return JNULL;
@@ -1855,8 +1880,10 @@ i_JcMyFrame_m_jm__save_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLOGGING();
-            if jxp return JNULL;
+            #if !jck_X_JcLOGGING_f_MENUEVENT {
+                jss_JcLOGGING();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLOGGING[X_JcLOGGING_f_MENUEVENT];
             jt2 = s_JcLOGGING_m_jm__contains_1(jt1);
             if jxp return JNULL;
@@ -1988,8 +2015,10 @@ i_JcMyFrame_m_jm__add_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLOGGING();
-            if jxp return JNULL;
+            #if !jck_X_JcLOGGING_f_GRAPHICSCREATION {
+                jss_JcLOGGING();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLOGGING[X_JcLOGGING_f_GRAPHICSCREATION];
             jt2 = s_JcLOGGING_m_jm__contains_1(jt1);
             if jxp return JNULL;
@@ -2064,6 +2093,11 @@ s_JcMyFrame_m_jm__main_1 :: (a1: JV) -> JV {
         }
     }
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcMyFrame_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcMyFrame[X_JcMyFrame_f_MAXWORKAREAS] = jI(10);
+    jsv_JcMyFrame[X_JcMyFrame_f_PATH] = jr_s("G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication");
     return JNULL;
 }
 

@@ -8,6 +8,7 @@
 //@fld Q_f__list
 jsv_JcWebCommandProcessor: [1] JV;
 X_JcWebCommandProcessor_f_instance :: 0;
+jck_X_JcWebCommandProcessor_f_instance :: false;
 jsd_JcWebCommandProcessor :: () {
     jsv_JcWebCommandProcessor[0] = JNULL;
 }

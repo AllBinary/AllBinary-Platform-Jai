@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcLicenseInterfaceSingleton_0
 jsv_JcLicenseInterfaceSingleton: [1] JV;
 X_JcLicenseInterfaceSingleton_f_licenseInterface :: 0;
+jck_X_JcLicenseInterfaceSingleton_f_licenseInterface :: false;
 jsd_JcLicenseInterfaceSingleton :: () {
     jsv_JcLicenseInterfaceSingleton[0] = JNULL;
 }

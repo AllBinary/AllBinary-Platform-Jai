@@ -116,18 +116,24 @@ i_JcImageArrayAnimation_m_jinit__JcImageArrayAnimation_2 :: (jthis: JV, a1: JV, 
     jt1: JV;
     jt1 = i_JcIndexedAnimation_m_jinit__JcIndexedAnimation_1(jthis, v_l__animationBehavior);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE__ARRAY {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE__ARRAY];
     jr_setf(jthis, Q_f__imageArray, jt1);
     if jxp return JNULL;
-    jss_JcCircularIndexUtil();
-    if jxp return JNULL;
+    #if !jck_X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL {
+        jss_JcCircularIndexUtil();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCircularIndexUtil[X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL];
     jr_setf(jthis, Q_f__circularIndexUtil, jt1);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;

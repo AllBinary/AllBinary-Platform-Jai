@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcRendererInitializedStupidTimerFactory_0
 jsv_JcRendererInitializedStupidTimerFactory: [1] JV;
 X_JcRendererInitializedStupidTimerFactory_f_instance :: 0;
+jck_X_JcRendererInitializedStupidTimerFactory_f_instance :: false;
 jsd_JcRendererInitializedStupidTimerFactory :: () {
     jsv_JcRendererInitializedStupidTimerFactory[0] = JNULL;
 }

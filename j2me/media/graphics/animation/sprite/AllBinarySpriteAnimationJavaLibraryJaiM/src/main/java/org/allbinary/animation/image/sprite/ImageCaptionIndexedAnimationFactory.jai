@@ -130,8 +130,10 @@ i_JcImageCaptionIndexedAnimationFactory_m_jinit__JcImageCaptionIndexedAnimationF
     if jxp return JNULL;
     jr_setf(jthis, Q_f__animationFactorySpriteScaleUtil, jt1);
     if jxp return JNULL;
-    jss_JcScaleProperties();
-    if jxp return JNULL;
+    #if !jck_X_JcScaleProperties_f_instance {
+        jss_JcScaleProperties();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcScaleProperties[X_JcScaleProperties_f_instance];
     jr_setf(jthis, Q_f__scaleProperties, jt1);
     if jxp return JNULL;

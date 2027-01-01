@@ -11,6 +11,7 @@
 //@fld Q_f__GL__FRAGMENT__SHADER
 jsv_JcShaderManager: [1] JV;
 X_JcShaderManager_f_instance :: 0;
+jck_X_JcShaderManager_f_instance :: false;
 jsd_JcShaderManager :: () {
     jsv_JcShaderManager[0] = JNULL;
 }

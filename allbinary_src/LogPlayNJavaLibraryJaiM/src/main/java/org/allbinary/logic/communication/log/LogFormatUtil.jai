@@ -20,6 +20,7 @@
 //@fld Q_f__nullUtil
 jsv_JcLogFormatUtil: [1] JV;
 X_JcLogFormatUtil_f_instance :: 0;
+jck_X_JcLogFormatUtil_f_instance :: false;
 jsd_JcLogFormatUtil :: () {
     jsv_JcLogFormatUtil[0] = JNULL;
 }

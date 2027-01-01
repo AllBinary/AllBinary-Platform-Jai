@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstance_2
 jsv_JcAllBinaryThreedTiledLayerFactory: [1] JV;
 X_JcAllBinaryThreedTiledLayerFactory_f_instance :: 0;
+jck_X_JcAllBinaryThreedTiledLayerFactory_f_instance :: false;
 jsd_JcAllBinaryThreedTiledLayerFactory :: () {
     jsv_JcAllBinaryThreedTiledLayerFactory[0] = JNULL;
 }

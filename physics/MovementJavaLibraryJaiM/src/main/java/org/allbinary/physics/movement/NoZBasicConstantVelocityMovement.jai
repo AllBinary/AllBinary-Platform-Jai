@@ -106,8 +106,10 @@ i_JcNoZBasicConstantVelocityMovement_m_jinit__JcNoZBasicConstantVelocityMovement
     jt1: JV;
     jt1 = i_JcMovement_m_jinit__JcMovement_0(jthis);
     if jxp return JNULL;
-    jss_JcBasicDecimal();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicDecimal_f_ZERO__BIGDECIMAL {
+        jss_JcBasicDecimal();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicDecimal[X_JcBasicDecimal_f_ZERO__BIGDECIMAL];
     jr_setf(jthis, Q_f__speedBasicDecimal, jt1);
     if jxp return JNULL;

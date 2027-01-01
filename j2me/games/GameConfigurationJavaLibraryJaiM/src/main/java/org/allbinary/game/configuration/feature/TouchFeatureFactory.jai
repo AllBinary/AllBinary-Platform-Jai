@@ -8,6 +8,7 @@
 //@fld Q_f__HIDE__SCREEN__BUTTONS
 jsv_JcTouchFeatureFactory: [1] JV;
 X_JcTouchFeatureFactory_f_instance :: 0;
+jck_X_JcTouchFeatureFactory_f_instance :: false;
 jsd_JcTouchFeatureFactory :: () {
     jsv_JcTouchFeatureFactory[0] = JNULL;
 }

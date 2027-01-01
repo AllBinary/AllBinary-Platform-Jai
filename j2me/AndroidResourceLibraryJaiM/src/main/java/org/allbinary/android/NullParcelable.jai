@@ -6,6 +6,7 @@
 //@sel Z_jm__writeToParcel_2
 jsv_JcNullParcelable: [1] JV;
 X_JcNullParcelable_f_NULL__PARCELABLE :: 0;
+jck_X_JcNullParcelable_f_NULL__PARCELABLE :: false;
 jsd_JcNullParcelable :: () {
     jsv_JcNullParcelable[0] = JNULL;
 }

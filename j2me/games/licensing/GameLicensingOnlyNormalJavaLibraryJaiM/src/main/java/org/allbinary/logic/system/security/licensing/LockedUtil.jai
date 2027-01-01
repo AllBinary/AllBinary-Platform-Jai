@@ -6,6 +6,7 @@
 //@sel Z_jm__isLockedFeature_1
 jsv_JcLockedUtil: [1] JV;
 X_JcLockedUtil_f_instance :: 0;
+jck_X_JcLockedUtil_f_instance :: false;
 jsd_JcLockedUtil :: () {
     jsv_JcLockedUtil[0] = JNULL;
 }

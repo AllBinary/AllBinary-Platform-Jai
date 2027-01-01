@@ -8,6 +8,7 @@
 //@fld Q_f__EGL__CONTEXT__CLIENT__VERSION__VALUE
 jsv_JcOpenGLVersionValidator: [1] JV;
 X_JcOpenGLVersionValidator_f_instance :: 0;
+jck_X_JcOpenGLVersionValidator_f_instance :: false;
 jsd_JcOpenGLVersionValidator :: () {
     jsv_JcOpenGLVersionValidator[0] = JNULL;
 }

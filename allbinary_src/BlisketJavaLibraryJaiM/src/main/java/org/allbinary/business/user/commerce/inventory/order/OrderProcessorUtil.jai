@@ -6,6 +6,7 @@
 //@fld Q_f__ORDER__PROCESSED
 jsv_JcOrderProcessorUtil: [1] JV;
 X_JcOrderProcessorUtil_f_instance :: 0;
+jck_X_JcOrderProcessorUtil_f_instance :: false;
 jsd_JcOrderProcessorUtil :: () {
     jsv_JcOrderProcessorUtil[0] = JNULL;
 }

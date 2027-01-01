@@ -5,6 +5,7 @@
 //@fld Q_f__logUtil
 jsv_JcPixelDeltaFactory: [1] JV;
 X_JcPixelDeltaFactory_f_cacheInterface :: 0;
+jck_X_JcPixelDeltaFactory_f_cacheInterface :: false;
 jsd_JcPixelDeltaFactory :: () {
     jsv_JcPixelDeltaFactory[0] = JNULL;
 }

@@ -43,10 +43,13 @@
 //@fld Q_f__viewPosition
 jsv_JcAllBinaryLayer: [2] JV;
 X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER :: 0;
+jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER :: false;
 X_JcAllBinaryLayer_f_TYPE :: 1;
+jck_X_JcAllBinaryLayer_f_TYPE :: true;
 jsd_JcAllBinaryLayer :: () {
     jsv_JcAllBinaryLayer[0] = JNULL;
     jsv_JcAllBinaryLayer[1] = JNULL;
+    s_JcAllBinaryLayer_m_jclinitBlockConst_0();
 }
 jci_JcAllBinaryLayer: bool;
 jcf_JcAllBinaryLayer: bool;
@@ -156,11 +159,15 @@ jcb_JcAllBinaryLayer :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcRectangleFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
-    jss_JcViewPositionBase();
-    if jxp return JNULL;
+    #if !jck_X_JcViewPositionBase_f_NULL__VIEW__POSITION {
+        jss_JcViewPositionBase();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcViewPositionBase[X_JcViewPositionBase_f_NULL__VIEW__POSITION];
     jt5 = s_JcAllBinaryLayer_m_jnew_3(jt2, jt3, jt4);
     if jxp return JNULL;
@@ -215,8 +222,10 @@ i_JcAllBinaryLayer_m_jinit__JcAllBinaryLayer_3 :: (jthis: JV, a1: JV, a2: JV, a3
     if jxp return JNULL;
     jr_setf(jthis, Q_f__viewPositionEvent, jt1);
     if jxp return JNULL;
-    jss_JcViewPositionBase();
-    if jxp return JNULL;
+    #if !jck_X_JcViewPositionBase_f_NULL__VIEW__POSITION {
+        jss_JcViewPositionBase();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcViewPositionBase[X_JcViewPositionBase_f_NULL__VIEW__POSITION];
     jr_setf(jthis, Q_f__viewPosition, jt1);
     if jxp return JNULL;
@@ -593,5 +602,9 @@ i_JcAllBinaryLayer_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcAllBinaryLayer_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_TYPE] = jr_s("Type: ");
+    return JNULL;
 }
 

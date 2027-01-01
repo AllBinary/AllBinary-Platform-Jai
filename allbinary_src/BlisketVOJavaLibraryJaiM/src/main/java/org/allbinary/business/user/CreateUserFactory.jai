@@ -78,8 +78,10 @@ s_JcCreateUserFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
     s_JcCreateUserFactory_m_jclinit_0();
     if jxp return JNULL;
     if !jr_jeq(v_l__hashMap, JNULL) {
-        jss_JcUserRoleData();
-        if jxp return JNULL;
+        #if !jck_X_JcUserRoleData_f_NAME {
+            jss_JcUserRoleData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;

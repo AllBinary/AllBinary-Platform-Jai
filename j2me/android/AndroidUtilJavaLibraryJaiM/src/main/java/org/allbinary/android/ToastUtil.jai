@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcToastUtil: [1] JV;
 X_JcToastUtil_f_instance :: 0;
+jck_X_JcToastUtil_f_instance :: false;
 jsd_JcToastUtil :: () {
     jsv_JcToastUtil[0] = JNULL;
 }

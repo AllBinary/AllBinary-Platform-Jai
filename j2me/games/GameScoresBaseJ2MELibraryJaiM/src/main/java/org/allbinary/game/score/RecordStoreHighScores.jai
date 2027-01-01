@@ -21,7 +21,9 @@
 //@fld Q_f__recordComparatorInterface
 jsv_JcRecordStoreHighScores: [2] JV;
 X_JcRecordStoreHighScores_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcRecordStoreHighScores_f_CLASS__LOCK__OBJECT :: false;
 X_JcRecordStoreHighScores_f_hashTable :: 1;
+jck_X_JcRecordStoreHighScores_f_hashTable :: false;
 jsd_JcRecordStoreHighScores :: () {
     jsv_JcRecordStoreHighScores[0] = JNULL;
     jsv_JcRecordStoreHighScores[1] = JNULL;
@@ -244,8 +246,10 @@ i_JcRecordStoreHighScores_m_jm__addHighScore_1 :: (jthis: JV, a1: JV) -> JV {
     }
     jt1 = jr_getf(jthis, Q_f__lockObject);
     if jxp return JNULL;
-    jss_JcNullRecordStore();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE];
     v_l__recordStore = jt1;
     jfs1 = 0;
@@ -421,8 +425,10 @@ i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0 :: (jthis: JV) -> JV {
     jfv1: JV;
     jex2: JV;
     jex4: JV;
-    jss_JcNullRecordStore();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE];
     v_l__recordStore = jt1;
     jfs1 = 0;
@@ -435,11 +441,15 @@ i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0 :: (jthis: JV) -> JV {
             jt3 = s_JcRecordStore_m_jm__openRecordStore_2(jt2, jB(true));
             if jxp break jty2;
             v_l__recordStore = jt3;
-            jss_JcNullRecordFilter();
-            if jxp break jty2;
+            #if !jck_X_JcNullRecordFilter_f_NULL__RECORD__FILTER {
+                jss_JcNullRecordFilter();
+                if jxp break jty2;
+            }
             jt1 = jsv_JcNullRecordFilter[X_JcNullRecordFilter_f_NULL__RECORD__FILTER];
-            jss_JcNullRecordComparator();
-            if jxp break jty2;
+            #if !jck_X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR {
+                jss_JcNullRecordComparator();
+                if jxp break jty2;
+            }
             jt2 = jsv_JcNullRecordComparator[X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR];
             jt3 = jr_send(v_l__recordStore, Z_jm__enumerateRecords_3, JV.[jt1, jt2, jB(true)]);
             if jxp break jty2;
@@ -449,8 +459,10 @@ i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0 :: (jthis: JV) -> JV {
             v_l__scoreComparator = jt1;
             jt1 = jr_neg(jI(1), #char "i");
             if jxp break jty2;
-            jss_JcGameInfo();
-            if jxp break jty2;
+            #if !jck_X_JcGameInfo_f_NONE {
+                jss_JcGameInfo();
+                if jxp break jty2;
+            }
             jt2 = jsv_JcGameInfo[X_JcGameInfo_f_NONE];
             jt3 = jr_send(v_l__scoreComparator, Z_jm__getBestScore_0, JV.[]);
             if jxp break jty2;
@@ -485,8 +497,10 @@ i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0 :: (jthis: JV) -> JV {
                     jt1 = jr_send(v_l__inputStream, Z_jm__readLong_0, JV.[]);
                     if jxp break jty2;
                     v_l__nextScore = jt1;
-                    jss_JcGameInfo();
-                    if jxp break jty2;
+                    #if !jck_X_JcGameInfo_f_NONE {
+                        jss_JcGameInfo();
+                        if jxp break jty2;
+                    }
                     jt1 = jsv_JcGameInfo[X_JcGameInfo_f_NONE];
                     jt2 = s_JcHighScore_m_jnew_4(v_l__id, v_l__name, jt1, v_l__nextScore);
                     if jxp break jty2;
@@ -499,8 +513,10 @@ i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0 :: (jthis: JV) -> JV {
                     if jxp break jty2;
                     jt4 = jr_send(jt1, Z_jm__compare_2, JV.[jt2, jt3]);
                     if jxp break jty2;
-                    jss_JcRecordComparator();
-                    if jxp break jty2;
+                    #if !jck_X_JcRecordComparator_f_FOLLOWS {
+                        jss_JcRecordComparator();
+                        if jxp break jty2;
+                    }
                     jt5 = jsv_JcRecordComparator[X_JcRecordComparator_f_FOLLOWS];
                     if jr_jeq(jt4, jt5) {
                         v_l__bestHighScore = v_l__nextCurrentHighScore;
@@ -629,8 +645,10 @@ i_JcRecordStoreHighScores_m_jm__load_0 :: (jthis: JV) -> JV {
     jex2: JV;
     jex4: JV;
     jex6: JV;
-    jss_JcNullRecordStore();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE];
     v_l__recordStore = jt1;
     jfs1 = 0;
@@ -647,11 +665,15 @@ i_JcRecordStoreHighScores_m_jm__load_0 :: (jthis: JV) -> JV {
             if jxp break jty2;
             jt2 = jr_send(jthis, Z_jm__setList_1, JV.[jt1]);
             if jxp break jty2;
-            jss_JcNullRecordFilter();
-            if jxp break jty2;
+            #if !jck_X_JcNullRecordFilter_f_NULL__RECORD__FILTER {
+                jss_JcNullRecordFilter();
+                if jxp break jty2;
+            }
             jt1 = jsv_JcNullRecordFilter[X_JcNullRecordFilter_f_NULL__RECORD__FILTER];
-            jss_JcNullRecordComparator();
-            if jxp break jty2;
+            #if !jck_X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR {
+                jss_JcNullRecordComparator();
+                if jxp break jty2;
+            }
             jt2 = jsv_JcNullRecordComparator[X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR];
             jt3 = jr_send(v_l__recordStore, Z_jm__enumerateRecords_3, JV.[jt1, jt2, jB(true)]);
             if jxp break jty2;
@@ -685,8 +707,10 @@ i_JcRecordStoreHighScores_m_jm__load_0 :: (jthis: JV) -> JV {
                         jt1 = jr_send(v_l__inputStream, Z_jm__readLong_0, JV.[]);
                         if jxp break jty4;
                         v_l__score = jt1;
-                        jss_JcGameInfo();
-                        if jxp break jty4;
+                        #if !jck_X_JcGameInfo_f_NONE {
+                            jss_JcGameInfo();
+                            if jxp break jty4;
+                        }
                         jt1 = jsv_JcGameInfo[X_JcGameInfo_f_NONE];
                         jt2 = s_JcHighScore_m_jnew_4(v_l__id, v_l__name, jt1, v_l__score);
                         if jxp break jty4;
@@ -717,8 +741,10 @@ i_JcRecordStoreHighScores_m_jm__load_0 :: (jthis: JV) -> JV {
                             if jxp break jty4;
                             jt4 = jr_send(jt1, Z_jm__compare_2, JV.[jt2, jt3]);
                             if jxp break jty4;
-                            jss_JcRecordComparator();
-                            if jxp break jty4;
+                            #if !jck_X_JcRecordComparator_f_PRECEDES {
+                                jss_JcRecordComparator();
+                                if jxp break jty4;
+                            }
                             jt5 = jsv_JcRecordComparator[X_JcRecordComparator_f_PRECEDES];
                             if jr_jeq(jt4, jt5) {
                                 v_l__lastIndex = v_l__index;
@@ -955,8 +981,10 @@ i_JcRecordStoreHighScores_m_jm__isBestScore_1 :: (jthis: JV, a1: JV) -> JV {
                 if jxp break jty1;
                 jt4 = jr_send(jt1, Z_jm__compare_2, JV.[jt2, jt3]);
                 if jxp break jty1;
-                jss_JcRecordComparator();
-                if jxp break jty1;
+                #if !jck_X_JcRecordComparator_f_FOLLOWS {
+                    jss_JcRecordComparator();
+                    if jxp break jty1;
+                }
                 jt5 = jsv_JcRecordComparator[X_JcRecordComparator_f_FOLLOWS];
                 if jr_jeq(jt4, jt5) {
                     jt1 = jr_getf(jthis, Q_f__logUtil);

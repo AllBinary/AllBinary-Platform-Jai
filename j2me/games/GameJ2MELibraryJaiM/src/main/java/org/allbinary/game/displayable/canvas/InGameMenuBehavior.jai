@@ -10,6 +10,7 @@
 //@sel Z_jm__closeMenu_1
 jsv_JcInGameMenuBehavior: [1] JV;
 X_JcInGameMenuBehavior_f_instanceC :: 0;
+jck_X_JcInGameMenuBehavior_f_instanceC :: false;
 jsd_JcInGameMenuBehavior :: () {
     jsv_JcInGameMenuBehavior[0] = JNULL;
 }

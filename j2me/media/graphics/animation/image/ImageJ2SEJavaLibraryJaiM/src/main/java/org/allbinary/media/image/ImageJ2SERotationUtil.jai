@@ -14,6 +14,7 @@
 //@fld Q_f__TWO__PIE
 jsv_JcImageJ2SERotationUtil: [1] JV;
 X_JcImageJ2SERotationUtil_f_instance :: 0;
+jck_X_JcImageJ2SERotationUtil_f_instance :: false;
 jsd_JcImageJ2SERotationUtil :: () {
     jsv_JcImageJ2SERotationUtil[0] = JNULL;
 }
@@ -116,8 +117,10 @@ i_JcImageJ2SERotationUtil_m_jinit__JcImageJ2SERotationUtil_0 :: (jthis: JV) -> J
     if jxp return JNULL;
     jr_setf(jthis, Q_f__imageJ2SEUtil, jt1);
     if jxp return JNULL;
-    jss_JcMath();
-    if jxp return JNULL;
+    #if !jck_X_JcMath_f_PI {
+        jss_JcMath();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMath[X_JcMath_f_PI];
     jt2 = jr_op_mul_d(jD(2.0), jt1);
     if jxp return JNULL;

@@ -12,6 +12,7 @@
 //@fld Q_f__SEPARATOR
 jsv_JcAbPathData: [1] JV;
 X_JcAbPathData_f_instance :: 0;
+jck_X_JcAbPathData_f_instance :: false;
 jsd_JcAbPathData :: () {
     jsv_JcAbPathData[0] = JNULL;
 }

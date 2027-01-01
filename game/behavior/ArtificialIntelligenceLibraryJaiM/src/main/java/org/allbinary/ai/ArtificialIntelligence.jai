@@ -6,10 +6,13 @@
 //@sel Z_jm__getId_0
 jsv_JcArtificialIntelligence: [2] JV;
 X_JcArtificialIntelligence_f_AI__ID :: 0;
+jck_X_JcArtificialIntelligence_f_AI__ID :: true;
 X_JcArtificialIntelligence_f_instance :: 1;
+jck_X_JcArtificialIntelligence_f_instance :: false;
 jsd_JcArtificialIntelligence :: () {
     jsv_JcArtificialIntelligence[0] = jI(0);
     jsv_JcArtificialIntelligence[1] = JNULL;
+    s_JcArtificialIntelligence_m_jclinitBlockConst_0();
 }
 jci_JcArtificialIntelligence: bool;
 jcf_JcArtificialIntelligence: bool;
@@ -99,5 +102,9 @@ i_JcArtificialIntelligence_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcArtificialIntelligence_m_jm__getId_0 :: (jthis: JV) -> JV {
     return jI(1);
+}
+s_JcArtificialIntelligence_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcArtificialIntelligence[X_JcArtificialIntelligence_f_AI__ID] = jI(2);
+    return JNULL;
 }
 

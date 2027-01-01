@@ -9,6 +9,7 @@
 //@sel Z_jm__compareTo_2
 jsv_JcTsUtil: [1] JV;
 X_JcTsUtil_f_instance :: 0;
+jck_X_JcTsUtil_f_instance :: false;
 jsd_JcTsUtil :: () {
     jsv_JcTsUtil[0] = JNULL;
 }

@@ -6,8 +6,10 @@
 //@sel Z_jm__implmentsTickableInterface_0
 jsv_JcFallingPickupLayer: [1] JV;
 X_JcFallingPickupLayer_f_NAME :: 0;
+jck_X_JcFallingPickupLayer_f_NAME :: true;
 jsd_JcFallingPickupLayer :: () {
     jsv_JcFallingPickupLayer[0] = JNULL;
+    s_JcFallingPickupLayer_m_jclinitBlockConst_0();
 }
 jci_JcFallingPickupLayer: bool;
 jcf_JcFallingPickupLayer: bool;
@@ -79,8 +81,10 @@ i_JcFallingPickupLayer_m_jinit__JcFallingPickupLayer_1 :: (jthis: JV, a1: JV) ->
     v_l__remoteInfo: JV = a1;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9: JV;
     jt1 = jsv_JcFallingPickupLayer[X_JcFallingPickupLayer_f_NAME];
-    jss_JcCountedPickedUpLayerInterfaceFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
+        jss_JcCountedPickedUpLayerInterfaceFactory();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCountedPickedUpLayerInterfaceFactory[X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY];
     jt3 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0();
     if jxp return JNULL;
@@ -115,5 +119,9 @@ i_JcFallingPickupLayer_m_jm__processTick_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcFallingPickupLayer_m_jm__implmentsTickableInterface_0 :: (jthis: JV) -> JV {
     return jB(true);
+}
+s_JcFallingPickupLayer_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcFallingPickupLayer[X_JcFallingPickupLayer_f_NAME] = jr_s("FallingPickupLayer");
+    return JNULL;
 }
 

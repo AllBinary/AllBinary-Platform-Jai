@@ -9,6 +9,7 @@
 //@sel Z_jm__getTrackingEvent_1
 jsv_JcSimulatedBuildingPropertiesFactory: [1] JV;
 X_JcSimulatedBuildingPropertiesFactory_f_instanceC :: 0;
+jck_X_JcSimulatedBuildingPropertiesFactory_f_instanceC :: false;
 jsd_JcSimulatedBuildingPropertiesFactory :: () {
     jsv_JcSimulatedBuildingPropertiesFactory[0] = JNULL;
 }

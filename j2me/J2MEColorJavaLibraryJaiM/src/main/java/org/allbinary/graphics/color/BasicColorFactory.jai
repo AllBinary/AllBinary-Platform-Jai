@@ -37,6 +37,7 @@
 //@fld Q_f__BORDER__COLOR
 jsv_JcBasicColorFactory: [1] JV;
 X_JcBasicColorFactory_f_instance :: 0;
+jck_X_JcBasicColorFactory_f_instance :: false;
 jsd_JcBasicColorFactory :: () {
     jsv_JcBasicColorFactory[0] = JNULL;
 }

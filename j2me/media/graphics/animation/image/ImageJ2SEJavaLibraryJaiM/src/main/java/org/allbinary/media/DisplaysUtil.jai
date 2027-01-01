@@ -6,6 +6,7 @@
 //@sel Z_jm__getScreenSizesAsRectangleArray_0
 jsv_JcDisplaysUtil: [1] JV;
 X_JcDisplaysUtil_f_instance :: 0;
+jck_X_JcDisplaysUtil_f_instance :: false;
 jsd_JcDisplaysUtil :: () {
     jsv_JcDisplaysUtil[0] = JNULL;
 }

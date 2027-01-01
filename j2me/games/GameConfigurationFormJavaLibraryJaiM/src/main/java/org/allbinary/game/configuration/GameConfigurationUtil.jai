@@ -16,6 +16,7 @@
 //@fld Q_f__COMPETITION__VALUE
 jsv_JcGameConfigurationUtil: [1] JV;
 X_JcGameConfigurationUtil_f_instance :: 0;
+jck_X_JcGameConfigurationUtil_f_instance :: false;
 jsd_JcGameConfigurationUtil :: () {
     jsv_JcGameConfigurationUtil[0] = JNULL;
 }

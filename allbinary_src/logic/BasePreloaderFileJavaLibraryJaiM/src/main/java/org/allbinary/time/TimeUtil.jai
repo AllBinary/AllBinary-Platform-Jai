@@ -8,7 +8,9 @@
 //@sel Z_jm__getTotalTime_6
 jsv_JcTimeUtil: [2] JV;
 X_JcTimeUtil_f_instance :: 0;
+jck_X_JcTimeUtil_f_instance :: false;
 X_JcTimeUtil_f_calendar :: 1;
+jck_X_JcTimeUtil_f_calendar :: false;
 jsd_JcTimeUtil :: () {
     jsv_JcTimeUtil[0] = JNULL;
     jsv_JcTimeUtil[1] = JNULL;
@@ -179,8 +181,10 @@ i_JcTimeUtil_m_jm__setExpirationCalendar_7 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     v_l__minute: JV;
     v_l__second: JV;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_YEAR {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_YEAR];
     jt2 = jr_send(v_l__calendar, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -189,8 +193,10 @@ i_JcTimeUtil_m_jm__setExpirationCalendar_7 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     jt4 = jr_op_add_i(jt2, jt3);
     if jxp return JNULL;
     v_l__year = jt4;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_MONTH {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_MONTH];
     jt2 = jr_send(v_l__calendar, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -199,8 +205,10 @@ i_JcTimeUtil_m_jm__setExpirationCalendar_7 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     jt4 = jr_op_add_i(jt2, jt3);
     if jxp return JNULL;
     v_l__month = jt4;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_DAY__OF__MONTH {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_DAY__OF__MONTH];
     jt2 = jr_send(v_l__calendar, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -209,8 +217,10 @@ i_JcTimeUtil_m_jm__setExpirationCalendar_7 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     jt4 = jr_op_add_i(jt2, jt3);
     if jxp return JNULL;
     v_l__day = jt4;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_HOUR {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_HOUR];
     jt2 = jr_send(v_l__calendar, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -219,8 +229,10 @@ i_JcTimeUtil_m_jm__setExpirationCalendar_7 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     jt4 = jr_op_add_i(jt2, jt3);
     if jxp return JNULL;
     v_l__hour = jt4;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_MINUTE {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_MINUTE];
     jt2 = jr_send(v_l__calendar, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -229,8 +241,10 @@ i_JcTimeUtil_m_jm__setExpirationCalendar_7 :: (jthis: JV, a1: JV, a2: JV, a3: JV
     jt4 = jr_op_add_i(jt2, jt3);
     if jxp return JNULL;
     v_l__minute = jt4;
-    jss_JcCalendar();
-    if jxp return JNULL;
+    #if !jck_X_JcCalendar_f_SECOND {
+        jss_JcCalendar();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCalendar[X_JcCalendar_f_SECOND];
     jt2 = jr_send(v_l__calendar, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;

@@ -5,6 +5,7 @@
 //@sel Z_jm__isDirectionKey_1
 jsv_JcGameKeyUtil: [1] JV;
 X_JcGameKeyUtil_f_instance :: 0;
+jck_X_JcGameKeyUtil_f_instance :: false;
 jsd_JcGameKeyUtil :: () {
     jsv_JcGameKeyUtil[0] = JNULL;
 }
@@ -83,27 +84,35 @@ i_JcGameKeyUtil_m_jm__isDirectionKey_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__key: JV = a1;
     jt1, jt2, jt3, jt4: JV;
     jb1, jb2, jb3: bool;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
     jb1 = jr_jeq(v_l__key, jt1);
     if !jb1 {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_DOWN {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
         jb1 = jr_jeq(v_l__key, jt2);
     }
     jb2 = jb1;
     if !jb2 {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_LEFT {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
         jb2 = jr_jeq(v_l__key, jt3);
     }
     jb3 = jb2;
     if !jb3 {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_RIGHT {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt4 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
         jb3 = jr_jeq(v_l__key, jt4);
     }

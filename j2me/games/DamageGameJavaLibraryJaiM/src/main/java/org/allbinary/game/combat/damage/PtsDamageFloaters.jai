@@ -14,6 +14,7 @@
 //@fld Q_f__myRandomFactory
 jsv_JcPtsDamageFloaters: [1] JV;
 X_JcPtsDamageFloaters_f_basicColorArrayIndexer :: 0;
+jck_X_JcPtsDamageFloaters_f_basicColorArrayIndexer :: false;
 jsd_JcPtsDamageFloaters :: () {
     jsv_JcPtsDamageFloaters[0] = JNULL;
 }

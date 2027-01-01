@@ -7,6 +7,7 @@
 //@sel Z_jm__onMotionGestureEvent_1
 jsv_JcNoMenuInputProcessor: [1] JV;
 X_JcNoMenuInputProcessor_f_SINGLETON :: 0;
+jck_X_JcNoMenuInputProcessor_f_SINGLETON :: false;
 jsd_JcNoMenuInputProcessor :: () {
     jsv_JcNoMenuInputProcessor[0] = JNULL;
 }
@@ -96,8 +97,10 @@ i_JcNoMenuInputProcessor_m_jinit__JcNoMenuInputProcessor_0 :: (jthis: JV) -> JV 
     if jxp return JNULL;
     jt3 = jr_neg(jI(1), #char "i");
     if jxp return JNULL;
-    jss_JcNullCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCanvas_f_NULL__CANVAS {
+        jss_JcNullCanvas();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcNullCanvas[X_JcNullCanvas_f_NULL__CANVAS];
     jt5 = i_JcBasicMenuInputProcessor_m_jinit__JcBasicMenuInputProcessor_3(jthis, jt2, jt3, jt4);
     if jxp return JNULL;

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcDiagonalUpLeftTouchInputToGameKeyEventAction_0
 jsv_JcDiagonalUpLeftTouchInputToGameKeyEventAction: [1] JV;
 X_JcDiagonalUpLeftTouchInputToGameKeyEventAction_f_instance :: 0;
+jck_X_JcDiagonalUpLeftTouchInputToGameKeyEventAction_f_instance :: false;
 jsd_JcDiagonalUpLeftTouchInputToGameKeyEventAction :: () {
     jsv_JcDiagonalUpLeftTouchInputToGameKeyEventAction[0] = JNULL;
 }

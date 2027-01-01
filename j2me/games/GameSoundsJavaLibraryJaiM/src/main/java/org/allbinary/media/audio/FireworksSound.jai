@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcFireworksSound_0
 jsv_JcFireworksSound: [1] JV;
 X_JcFireworksSound_f_soundInterface :: 0;
+jck_X_JcFireworksSound_f_soundInterface :: false;
 jsd_JcFireworksSound :: () {
     jsv_JcFireworksSound[0] = JNULL;
 }

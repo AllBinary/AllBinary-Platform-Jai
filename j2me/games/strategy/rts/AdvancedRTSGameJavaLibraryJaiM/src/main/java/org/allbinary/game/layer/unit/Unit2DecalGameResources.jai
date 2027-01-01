@@ -6,6 +6,7 @@
 //@sel Z_jm__getString_0
 jsv_JcUnit2DecalGameResources: [1] JV;
 X_JcUnit2DecalGameResources_f_instance :: 0;
+jck_X_JcUnit2DecalGameResources_f_instance :: false;
 jsd_JcUnit2DecalGameResources :: () {
     jsv_JcUnit2DecalGameResources[0] = JNULL;
 }

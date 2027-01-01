@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstancePathFindingInfo_2
 jsv_JcPathFindingInfoFactory: [1] JV;
 X_JcPathFindingInfoFactory_f_instance :: 0;
+jck_X_JcPathFindingInfoFactory_f_instance :: false;
 jsd_JcPathFindingInfoFactory :: () {
     jsv_JcPathFindingInfoFactory[0] = JNULL;
 }

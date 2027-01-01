@@ -336,8 +336,10 @@ i_JcBasketReview_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__item: JV;
     jt1, jt2, jt3, jt4: JV;
     jb1: bool;
-    jss_JcBasketData();
-    if jxp return JNULL;
+    #if !jck_X_JcBasketData_f_BASKET {
+        jss_JcBasketData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasketData[X_JcBasketData_f_BASKET];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;

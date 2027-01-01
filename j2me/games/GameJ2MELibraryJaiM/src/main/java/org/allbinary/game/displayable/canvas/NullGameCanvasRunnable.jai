@@ -28,6 +28,7 @@
 //@fld Q_f__gameStateFactory
 jsv_JcNullGameCanvasRunnable: [1] JV;
 X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE :: 0;
+jck_X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE :: false;
 jsd_JcNullGameCanvasRunnable :: () {
     jsv_JcNullGameCanvasRunnable[0] = JNULL;
 }

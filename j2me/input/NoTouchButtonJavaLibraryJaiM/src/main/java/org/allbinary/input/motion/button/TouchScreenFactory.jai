@@ -11,6 +11,7 @@
 //@fld Q_f__touchScreenType
 jsv_JcTouchScreenFactory: [1] JV;
 X_JcTouchScreenFactory_f_SINGLETON :: 0;
+jck_X_JcTouchScreenFactory_f_SINGLETON :: false;
 jsd_JcTouchScreenFactory :: () {
     jsv_JcTouchScreenFactory[0] = JNULL;
 }

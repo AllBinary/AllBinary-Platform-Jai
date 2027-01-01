@@ -8,6 +8,7 @@
 //@fld Q_f__trackedStrings
 jsv_JcGitProcessHelper: [1] JV;
 X_JcGitProcessHelper_f_instance :: 0;
+jck_X_JcGitProcessHelper_f_instance :: false;
 jsd_JcGitProcessHelper :: () {
     jsv_JcGitProcessHelper[0] = JNULL;
 }
@@ -155,8 +156,10 @@ i_JcGitProcessHelper_m_jm__trackedFiles_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV)
     if jxp return JNULL;
     jt11 = s_JcProcessBuilder_m_jnew_7(jt2, jt4, v_l__rootAsString, jt6, jt8, jt10, v_l__pathspec);
     if jxp return JNULL;
-    jss_JcProcessBuilder();
-    if jxp return JNULL;
+    #if !jck_X_JcProcessBuilder_f_Redirect {
+        jss_JcProcessBuilder();
+        if jxp return JNULL;
+    }
     jt12 = jsv_JcProcessBuilder[X_JcProcessBuilder_f_Redirect];
     jt13 = jr_getf(jt12, Q_f__INHERIT);
     if jxp return JNULL;
@@ -211,8 +214,10 @@ i_JcGitProcessHelper_m_jm__trackedFiles_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV)
         if jr_jeq(jt2, jI(0)) {
             jt1 = jr_op_sub_i(v_l__index, v_l__start);
             if jxp return JNULL;
-            jss_JcStandardCharsets();
-            if jxp return JNULL;
+            #if !jck_X_JcStandardCharsets_f_UTF__8 {
+                jss_JcStandardCharsets();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcStandardCharsets[X_JcStandardCharsets_f_UTF__8];
             jt3 = jr_rt_newString_4(v_l__output, v_l__start, jt1, jt2);
             if jxp return JNULL;

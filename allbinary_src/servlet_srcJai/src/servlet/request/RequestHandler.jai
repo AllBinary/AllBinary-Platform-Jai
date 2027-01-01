@@ -146,8 +146,10 @@ i_JcRequestHandler_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -161,8 +163,10 @@ i_JcRequestHandler_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 jt2 = jr_send(jt1, Z_jm__put_4, JV.[jr_s("Servlet LicensingException"), jthis, jr_s("processRequest()"), v_l__e]);
                 if jxp return JNULL;
             }
-            jss_JcURLGLOBALS();
-            if jxp return JNULL;
+            #if !jck_X_JcURLGLOBALS_f_LICENSEERRORPAGE {
+                jss_JcURLGLOBALS();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcURLGLOBALS[X_JcURLGLOBALS_f_LICENSEERRORPAGE];
             jt2 = jr_send(v_l__response, Z_jm__sendRedirect_1, JV.[jt1]);
             if jxp return JNULL;
@@ -170,8 +174,10 @@ i_JcRequestHandler_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -185,8 +191,10 @@ i_JcRequestHandler_m_jm__processRequest_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 jt2 = jr_send(jt1, Z_jm__put_4, JV.[jr_s("Servlet Exception"), jthis, jr_s("processRequest()"), v_l__e]);
                 if jxp return JNULL;
             }
-            jss_JcURLGLOBALS();
-            if jxp return JNULL;
+            #if !jck_X_JcURLGLOBALS_f_ERRORPAGE {
+                jss_JcURLGLOBALS();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcURLGLOBALS[X_JcURLGLOBALS_f_ERRORPAGE];
             jt2 = jr_send(v_l__response, Z_jm__sendRedirect_1, JV.[jt1]);
             if jxp return JNULL;

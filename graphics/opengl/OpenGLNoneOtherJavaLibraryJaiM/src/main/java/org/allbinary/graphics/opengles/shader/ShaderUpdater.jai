@@ -7,6 +7,7 @@
 //@fld Q_f__rendererStrings
 jsv_JcShaderUpdater: [1] JV;
 X_JcShaderUpdater_f_instance :: 0;
+jck_X_JcShaderUpdater_f_instance :: false;
 jsd_JcShaderUpdater :: () {
     jsv_JcShaderUpdater[0] = JNULL;
 }

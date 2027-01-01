@@ -31,10 +31,13 @@
 //@fld Q_f__runningTask
 jsv_JcThreadPool: [2] JV;
 X_JcThreadPool_f_ROOT__NAME :: 0;
+jck_X_JcThreadPool_f_ROOT__NAME :: true;
 X_JcThreadPool_f_NORMAL__PRIORITY :: 1;
+jck_X_JcThreadPool_f_NORMAL__PRIORITY :: false;
 jsd_JcThreadPool :: () {
     jsv_JcThreadPool[0] = JNULL;
     jsv_JcThreadPool[1] = jI(0);
+    s_JcThreadPool_m_jclinitBlockConst_0();
 }
 jci_JcThreadPool: bool;
 jcf_JcThreadPool: bool;
@@ -106,8 +109,10 @@ jdisp_JcThreadPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
 jcb_JcThreadPool :: () -> JV {
     jt1: JV;
     jsv_JcThreadPool[X_JcThreadPool_f_ROOT__NAME] = jr_s("-PooledThread-");
-    jss_JcThread();
-    if jxp return JNULL;
+    #if !jck_X_JcThread_f_NORM__PRIORITY {
+        jss_JcThread();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcThread[X_JcThread_f_NORM__PRIORITY];
     jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY] = jt1;
     return JNULL;
@@ -484,5 +489,9 @@ i_JcThreadPool_m_jm__createName_0 :: (jthis: JV) -> JV {
     jt8 = jr_send(jt7, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt8;
+}
+s_JcThreadPool_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcThreadPool[X_JcThreadPool_f_ROOT__NAME] = jr_s("-PooledThread-");
+    return JNULL;
 }
 

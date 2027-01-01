@@ -6,7 +6,9 @@
 //@sel Z_jm__onEvent_1
 jsv_JcVirtualKeyboardAPI1: [2] JV;
 X_JcVirtualKeyboardAPI1_f_MIN__API :: 0;
+jck_X_JcVirtualKeyboardAPI1_f_MIN__API :: false;
 X_JcVirtualKeyboardAPI1_f_MAX__API :: 1;
+jck_X_JcVirtualKeyboardAPI1_f_MAX__API :: false;
 jsd_JcVirtualKeyboardAPI1 :: () {
     jsv_JcVirtualKeyboardAPI1[0] = jI(0);
     jsv_JcVirtualKeyboardAPI1[1] = jI(0);

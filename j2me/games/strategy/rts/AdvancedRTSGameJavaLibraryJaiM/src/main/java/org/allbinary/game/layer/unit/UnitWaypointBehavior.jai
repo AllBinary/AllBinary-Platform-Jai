@@ -235,13 +235,17 @@ i_JcUnitWaypointBehavior_m_jinit__JcUnitWaypointBehavior_2 :: (jthis: JV, a1: JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__sensorAction, jt2);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__lastPathGeographicMapCellPosition, jt1);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__currentPathGeographicMapCellPosition, jt1);
     if jxp return JNULL;
@@ -255,8 +259,10 @@ i_JcUnitWaypointBehavior_m_jinit__JcUnitWaypointBehavior_2 :: (jthis: JV, a1: JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__waypointPathsListP, jt2);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jr_setf(jthis, Q_f__currentTargetDistance, jt1);
     if jxp return JNULL;
@@ -518,8 +524,10 @@ i_JcUnitWaypointBehavior_m_jm__setRandomGeographicMapCellHistory_1 :: (jthis: JV
 i_JcUnitWaypointBehavior_m_jm__setGeographicMapCellHistoryPath_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__geographicMapCellPositionBasicArrayList: JV = a1;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__lastPathGeographicMapCellPosition, jt1);
     if jxp return JNULL;

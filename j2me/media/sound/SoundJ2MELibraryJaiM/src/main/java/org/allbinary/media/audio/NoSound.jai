@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNoSound_0
 jsv_JcNoSound: [1] JV;
 X_JcNoSound_f_instance :: 0;
+jck_X_JcNoSound_f_instance :: false;
 jsd_JcNoSound :: () {
     jsv_JcNoSound[0] = JNULL;
 }
@@ -87,8 +88,10 @@ i_JcNoSound_m_jinit__JcNoSound_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt3 = i_JcSound_m_jinit__JcSound_1(jthis, jt2);
     if jxp return JNULL;
-    jss_JcNoPlayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNoPlayer_f_NO__PLAYER {
+        jss_JcNoPlayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER];
     jt2 = jr_send(jthis, Z_jm__setPlayerP_1, JV.[jt1]);
     if jxp return JNULL;

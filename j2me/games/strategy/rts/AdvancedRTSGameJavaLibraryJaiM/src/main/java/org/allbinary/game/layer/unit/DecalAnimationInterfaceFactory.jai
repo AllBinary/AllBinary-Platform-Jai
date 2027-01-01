@@ -5,6 +5,7 @@
 //@sel Z_jm__getAnimationFactory_2
 jsv_JcDecalAnimationInterfaceFactory: [1] JV;
 X_JcDecalAnimationInterfaceFactory_f_instance :: 0;
+jck_X_JcDecalAnimationInterfaceFactory_f_instance :: false;
 jsd_JcDecalAnimationInterfaceFactory :: () {
     jsv_JcDecalAnimationInterfaceFactory[0] = JNULL;
 }

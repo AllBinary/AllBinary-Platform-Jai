@@ -239,8 +239,10 @@ i_JcInputAutomationModuleConfiguration_m_jm__init_2 :: (jthis: JV, a1: JV, a2: J
     if jxp return JNULL;
     v_l__nodeList = jt1;
     if !jr_jeq(v_l__nodeList, JNULL) {
-        jss_JcDynamicObjectData();
-        if jxp return JNULL;
+        #if !jck_X_JcDynamicObjectData_f_NAME {
+            jss_JcDynamicObjectData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME];
         jt2 = s_JcDomSearchHelper_m_jm__getNode_2(jt1, v_l__nodeList);
         if jxp return JNULL;
@@ -265,8 +267,10 @@ i_JcInputAutomationModuleConfiguration_m_jm__init_2 :: (jthis: JV, a1: JV, a2: J
     } else {
         jt1 = jr_getf(jthis, Q_f__logUtil);
         if jxp return JNULL;
-        jss_JcInputAutomationData();
-        if jxp return JNULL;
+        #if !jck_X_JcInputAutomationData_f_NAME {
+            jss_JcInputAutomationData();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcInputAutomationData[X_JcInputAutomationData_f_NAME];
         jt3 = jr_str(jt2);
         if jxp return JNULL;
@@ -361,14 +365,18 @@ i_JcInputAutomationModuleConfiguration_m_jm__toDomNode_1 :: (jthis: JV, a1: JV) 
     v_l__node: JV;
     v_l__classNameNode: JV;
     jt1, jt2, jt3: JV;
-    jss_JcInputAutomationModuleData();
-    if jxp return JNULL;
+    #if !jck_X_JcInputAutomationModuleData_f_NAME {
+        jss_JcInputAutomationModuleData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInputAutomationModuleData[X_JcInputAutomationModuleData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;
     v_l__node = jt2;
-    jss_JcDynamicObjectData();
-    if jxp return JNULL;
+    #if !jck_X_JcDynamicObjectData_f_NAME {
+        jss_JcDynamicObjectData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME];
     jt2 = jr_send(jthis, Z_jm__getClassName_0, JV.[]);
     if jxp return JNULL;

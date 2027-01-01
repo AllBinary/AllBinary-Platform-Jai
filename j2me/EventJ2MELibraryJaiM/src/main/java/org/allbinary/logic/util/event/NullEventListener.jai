@@ -5,6 +5,7 @@
 //@sel Z_jm__onEvent_1
 jsv_JcNullEventListener: [1] JV;
 X_JcNullEventListener_f_NULL__EVENT__LISTENER :: 0;
+jck_X_JcNullEventListener_f_NULL__EVENT__LISTENER :: false;
 jsd_JcNullEventListener :: () {
     jsv_JcNullEventListener[0] = JNULL;
 }

@@ -10,6 +10,7 @@
 //@fld Q_f__FINISHED
 jsv_JcOrderedObjectArrayPermutationUtil: [1] JV;
 X_JcOrderedObjectArrayPermutationUtil_f_instance :: 0;
+jck_X_JcOrderedObjectArrayPermutationUtil_f_instance :: false;
 jsd_JcOrderedObjectArrayPermutationUtil :: () {
     jsv_JcOrderedObjectArrayPermutationUtil[0] = JNULL;
 }

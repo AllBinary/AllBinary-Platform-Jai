@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcRightTouchInputToGameKeyEventAction_0
 jsv_JcRightTouchInputToGameKeyEventAction: [1] JV;
 X_JcRightTouchInputToGameKeyEventAction_f_instance :: 0;
+jck_X_JcRightTouchInputToGameKeyEventAction_f_instance :: false;
 jsd_JcRightTouchInputToGameKeyEventAction :: () {
     jsv_JcRightTouchInputToGameKeyEventAction[0] = JNULL;
 }

@@ -16,8 +16,10 @@
 //@fld Q_f__eventListenerInterfaceList
 jsv_JcBasicEventHandler: [1] JV;
 X_JcBasicEventHandler_f_PERFORMANCE__MESSAGE :: 0;
+jck_X_JcBasicEventHandler_f_PERFORMANCE__MESSAGE :: true;
 jsd_JcBasicEventHandler :: () {
     jsv_JcBasicEventHandler[0] = JNULL;
+    s_JcBasicEventHandler_m_jclinitBlockConst_0();
 }
 jci_JcBasicEventHandler: bool;
 jcf_JcBasicEventHandler: bool;
@@ -333,5 +335,9 @@ i_JcBasicEventHandler_m_jm__getEventListenerInterfaceListP_0 :: (jthis: JV) -> J
     jt1 = jr_getf(jthis, Q_f__eventListenerInterfaceList);
     if jxp return JNULL;
     return jt1;
+}
+s_JcBasicEventHandler_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcBasicEventHandler[X_JcBasicEventHandler_f_PERFORMANCE__MESSAGE] = jr_s("Use Custom onEvent Methods for needed optimization");
+    return JNULL;
 }
 

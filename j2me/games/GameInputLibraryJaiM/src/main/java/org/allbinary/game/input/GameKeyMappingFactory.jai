@@ -7,6 +7,7 @@
 //@fld Q_f__intKeyToGameKey
 jsv_JcGameKeyMappingFactory: [1] JV;
 X_JcGameKeyMappingFactory_f_instance :: 0;
+jck_X_JcGameKeyMappingFactory_f_instance :: false;
 jsd_JcGameKeyMappingFactory :: () {
     jsv_JcGameKeyMappingFactory[0] = JNULL;
 }

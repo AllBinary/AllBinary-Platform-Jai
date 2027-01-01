@@ -31,8 +31,10 @@
 //@fld Q_f__robot
 jsv_JcInputRobot: [1] JV;
 X_JcInputRobot_f_NAME :: 0;
+jck_X_JcInputRobot_f_NAME :: true;
 jsd_JcInputRobot :: () {
     jsv_JcInputRobot[0] = JNULL;
+    s_JcInputRobot_m_jclinitBlockConst_0();
 }
 jci_JcInputRobot: bool;
 jcf_JcInputRobot: bool;
@@ -422,6 +424,10 @@ i_JcInputRobot_m_jm__on_0 :: (jthis: JV) -> JV {
     return JNULL;
 }
 i_JcInputRobot_m_jm__off_0 :: (jthis: JV) -> JV {
+    return JNULL;
+}
+s_JcInputRobot_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInputRobot[X_JcInputRobot_f_NAME] = jr_s("Java Robot");
     return JNULL;
 }
 

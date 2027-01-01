@@ -20,6 +20,7 @@
 //@fld Q_f__ENABLE__PLAYER__GAME__INPUT
 jsv_JcGameInputStrings: [1] JV;
 X_JcGameInputStrings_f_instance :: 0;
+jck_X_JcGameInputStrings_f_instance :: false;
 jsd_JcGameInputStrings :: () {
     jsv_JcGameInputStrings[0] = JNULL;
 }

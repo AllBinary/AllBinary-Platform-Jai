@@ -99,8 +99,10 @@ i_JcDownloadItemsTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if !jr_jeq(jt1, JNULL) {
                 jt1 = jr_send(jthis, Z_jm__getCommand_0, JV.[]);
                 if jxp break jty1;
-                jss_JcGLOBALS2();
-                if jxp break jty1;
+                #if !jck_X_JcGLOBALS2_f_BACKUP {
+                    jss_JcGLOBALS2();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_BACKUP];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp break jty1;
@@ -108,8 +110,10 @@ i_JcDownloadItemsTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                 if jb1 {
                     jt4 = jr_send(jthis, Z_jm__getCommand_0, JV.[]);
                     if jxp break jty1;
-                    jss_JcGLOBALS2();
-                    if jxp break jty1;
+                    #if !jck_X_JcGLOBALS2_f_RESTORE {
+                        jss_JcGLOBALS2();
+                        if jxp break jty1;
+                    }
                     jt5 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_RESTORE];
                     jt6 = jr_send(jt4, Z_jm__compareTo_1, JV.[jt5]);
                     if jxp break jty1;
@@ -149,8 +153,10 @@ i_JcDownloadItemsTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                     if jxp break jty1;
                     jt1 = jr_send(jthis, Z_jm__getPropertiesHashMap_0, JV.[]);
                     if jxp break jty1;
-                    jss_JcAbTagData();
-                    if jxp break jty1;
+                    #if !jck_X_JcAbTagData_f_PARENT {
+                        jss_JcAbTagData();
+                        if jxp break jty1;
+                    }
                     jt2 = jsv_JcAbTagData[X_JcAbTagData_f_PARENT];
                     jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__parentTag]);
                     if jxp break jty1;
@@ -160,8 +166,10 @@ i_JcDownloadItemsTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                 return jt1;
             }
         }
-        jss_JcTableTag();
-        if jxp break jty1;
+        #if !jck_X_JcTableTag_f_SKIP__BODY {
+            jss_JcTableTag();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcTableTag[X_JcTableTag_f_SKIP__BODY];
         return jt1;
         break jty1;
@@ -176,8 +184,10 @@ i_JcDownloadItemsTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTableTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTableTag_f_SKIP__BODY {
+                jss_JcTableTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTableTag[X_JcTableTag_f_SKIP__BODY];
             return jt1;
         }

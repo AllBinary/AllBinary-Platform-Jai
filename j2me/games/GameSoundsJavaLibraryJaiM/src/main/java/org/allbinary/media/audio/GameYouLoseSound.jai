@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGameYouLoseSound_0
 jsv_JcGameYouLoseSound: [1] JV;
 X_JcGameYouLoseSound_f_soundInterface :: 0;
+jck_X_JcGameYouLoseSound_f_soundInterface :: false;
 jsd_JcGameYouLoseSound :: () {
     jsv_JcGameYouLoseSound[0] = JNULL;
 }

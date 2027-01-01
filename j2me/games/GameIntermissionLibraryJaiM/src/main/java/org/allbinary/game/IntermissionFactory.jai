@@ -8,6 +8,7 @@
 //@fld Q_f__SHOW__HIGH__SCORE__LEVEL__INTERMISSION__GAME__STATE
 jsv_JcIntermissionFactory: [1] JV;
 X_JcIntermissionFactory_f_instance :: 0;
+jck_X_JcIntermissionFactory_f_instance :: false;
 jsd_JcIntermissionFactory :: () {
     jsv_JcIntermissionFactory[0] = JNULL;
 }

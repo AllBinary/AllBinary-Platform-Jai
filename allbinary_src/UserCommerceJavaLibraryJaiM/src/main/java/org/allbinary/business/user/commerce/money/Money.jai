@@ -217,8 +217,10 @@ i_JcMoney_m_jm__isValid_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(jt4, Z_jm__longValue_0, JV.[]);
         if jxp return JNULL;
-        jss_JcLong();
-        if jxp return JNULL;
+        #if !jck_X_JcLong_f_MAX__VALUE {
+            jss_JcLong();
+            if jxp return JNULL;
+        }
         jt6 = jsv_JcLong[X_JcLong_f_MAX__VALUE];
         jb3 = jr_lt(jt5, jt6);
         if jxp return JNULL;

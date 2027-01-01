@@ -7,6 +7,7 @@
 //@sel Z_jm__isFile_1
 jsv_JcFileFactory: [1] JV;
 X_JcFileFactory_f_instance :: 0;
+jck_X_JcFileFactory_f_instance :: false;
 jsd_JcFileFactory :: () {
     jsv_JcFileFactory[0] = JNULL;
 }

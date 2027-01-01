@@ -8,6 +8,7 @@
 //@fld Q_f__URL__LABEL
 jsv_JcHttpData: [1] JV;
 X_JcHttpData_f_instance :: 0;
+jck_X_JcHttpData_f_instance :: false;
 jsd_JcHttpData :: () {
     jsv_JcHttpData[0] = JNULL;
 }

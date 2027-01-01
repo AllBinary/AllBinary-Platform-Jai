@@ -12,6 +12,7 @@
 //@fld Q_f__logUtil
 jsv_JcCustomizerUtil: [1] JV;
 X_JcCustomizerUtil_f_instance :: 0;
+jck_X_JcCustomizerUtil_f_instance :: false;
 jsd_JcCustomizerUtil :: () {
     jsv_JcCustomizerUtil[0] = JNULL;
 }
@@ -118,8 +119,10 @@ i_JcCustomizerUtil_m_jm__getTransformInfoInterfaceToCustomize_2 :: (jthis: JV, a
     v_l__httpTransformInfoInterface: JV;
     v_l__customizedTransformInfoInterface: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -165,8 +168,10 @@ i_JcCustomizerUtil_m_jm__getTransformInfoObjectConfigComponentNodesToCustomize_2
     v_l__httpTransformInfoInterface: JV;
     v_l__customizedTransformInfoInterface: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -210,8 +215,10 @@ i_JcCustomizerUtil_m_jm__getTransformInfoObjectConfigComponentNodes_1 :: (jthis:
     v_l__transformInfoInterface: JV = a1;
     v_l__transformInfoObjectConfigInterface: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -244,8 +251,10 @@ i_JcCustomizerUtil_m_jm__getTransformInfoObjectConfigGroupComponentNodes_1 :: (j
     v_l__transformInfoInterface: JV = a1;
     v_l__transformInfoObjectConfigInterface: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -290,8 +299,10 @@ i_JcCustomizerUtil_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__specifiedTransformInfoInterface: JV;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9: JV;
     jb1: bool;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -332,8 +343,10 @@ i_JcCustomizerUtil_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__stringBuffer = jt1;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -376,8 +389,10 @@ i_JcCustomizerUtil_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         jt1 = jr_send(v_l__transformInfo, Z_jm__getName_0, JV.[]);
         if jxp return JNULL;
         v_l__viewNameOfViewToBeModified = jt1;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -414,8 +429,10 @@ i_JcCustomizerUtil_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         if jxp return JNULL;
         v_l__specifiedTransformInfoInterface = jt3;
         if jr_jeq(v_l__specifiedTransformInfoInterface, JNULL) {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -446,8 +463,10 @@ i_JcCustomizerUtil_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 if jxp return JNULL;
             }
         } else {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -475,8 +494,10 @@ i_JcCustomizerUtil_m_jm__insert_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 jt9 = jr_send(jt1, Z_jm__putF_3, JV.[jt8, jthis, jr_s("insert()")]);
                 if jxp return JNULL;
             }
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -523,8 +544,10 @@ i_JcCustomizerUtil_m_jm__write_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     v_l__documentString: JV = a2;
     v_l__transformInfoEntityInterface: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -570,8 +593,10 @@ i_JcCustomizerUtil_m_jm__getViewDataForComponentsInObjectConfig_1 :: (jthis: JV,
     v_l__specifiedTransformInfoInterface: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jb1: bool;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

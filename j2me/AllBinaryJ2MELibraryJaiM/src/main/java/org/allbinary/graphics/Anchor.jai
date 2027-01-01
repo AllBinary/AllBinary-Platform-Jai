@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAnchor_0
 jsv_JcAnchor: [1] JV;
 X_JcAnchor_f_TOP__LEFT :: 0;
+jck_X_JcAnchor_f_TOP__LEFT :: false;
 jsd_JcAnchor :: () {
     jsv_JcAnchor[0] = jI(0);
 }
@@ -38,11 +39,15 @@ jdisp_JcAnchor :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcAnchor :: () -> JV {
     jt1, jt2, jt3: JV;
-    jss_JcGraphics();
-    if jxp return JNULL;
+    #if !jck_X_JcGraphics_f_TOP {
+        jss_JcGraphics();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGraphics[X_JcGraphics_f_TOP];
-    jss_JcGraphics();
-    if jxp return JNULL;
+    #if !jck_X_JcGraphics_f_LEFT {
+        jss_JcGraphics();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcGraphics[X_JcGraphics_f_LEFT];
     jt3 = jr_op_and_i(jt1, jt2);
     if jxp return JNULL;

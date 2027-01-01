@@ -125,8 +125,10 @@ i_JcStaticPagesEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
     while jty1 := true {
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -154,8 +156,10 @@ i_JcStaticPagesEntity_m_jm__insert_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -203,8 +207,10 @@ i_JcStaticPagesEntity_m_jm__getFile_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__whereHashMap, Z_jm__put_2, JV.[jt2, v_l__keywords]);
     if jxp return JNULL;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_PAGE {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_PAGE];
     jt2 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__getField_2, JV.[v_l__whereHashMap, jt1]);
     if jxp return JNULL;
@@ -295,8 +301,10 @@ i_JcStaticPagesEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt20 = jr_send(jt17, Z_jm__append_1, JV.[jt19]);
     if jxp return JNULL;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_PAGE {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt21 = jsv_JcSearchData[X_JcSearchData_f_PAGE];
     jt22 = jr_send(jt20, Z_jm__append_1, JV.[jt21]);
     if jxp return JNULL;

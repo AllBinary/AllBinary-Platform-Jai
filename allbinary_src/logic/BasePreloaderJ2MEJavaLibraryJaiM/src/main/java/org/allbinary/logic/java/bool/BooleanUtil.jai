@@ -8,6 +8,7 @@
 //@fld Q_f__tsUtil
 jsv_JcBooleanUtil: [1] JV;
 X_JcBooleanUtil_f_instance :: 0;
+jck_X_JcBooleanUtil_f_instance :: false;
 jsd_JcBooleanUtil :: () {
     jsv_JcBooleanUtil[0] = JNULL;
 }

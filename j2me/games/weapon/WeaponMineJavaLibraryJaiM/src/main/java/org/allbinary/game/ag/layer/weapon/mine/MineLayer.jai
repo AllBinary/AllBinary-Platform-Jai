@@ -9,8 +9,10 @@
 //@fld Q_f__viewPositionEventHandler
 jsv_JcMineLayer: [1] JV;
 X_JcMineLayer_f_NAME :: 0;
+jck_X_JcMineLayer_f_NAME :: true;
 jsd_JcMineLayer :: () {
     jsv_JcMineLayer[0] = JNULL;
+    s_JcMineLayer_m_jclinitBlockConst_0();
 }
 jci_JcMineLayer: bool;
 jcf_JcMineLayer: bool;
@@ -86,8 +88,10 @@ i_JcMineLayer_m_jinit__JcMineLayer_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__viewPosition: JV = a1;
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15: JV;
     jt1 = jsv_JcMineLayer[X_JcMineLayer_f_NAME];
-    jss_JcRemoteInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcRemoteInfo_f_REMOTE__INFO {
+        jss_JcRemoteInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcRemoteInfo[X_JcRemoteInfo_f_REMOTE__INFO];
     jt3 = jr_neg(jI(1), #char "i");
     if jxp return JNULL;
@@ -178,6 +182,10 @@ i_JcMineLayer_m_jm__setDestroyed_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__removeListener_1, JV.[jthis]);
         if jxp return JNULL;
     }
+    return JNULL;
+}
+s_JcMineLayer_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcMineLayer[X_JcMineLayer_f_NAME] = jr_s("MineLayer");
     return JNULL;
 }
 

@@ -8,6 +8,7 @@
 //@fld Q_f__SAVED__INPUT__CONFIGURATION__RECORD__ID
 jsv_JcGamePersistanceStrings: [1] JV;
 X_JcGamePersistanceStrings_f_instance :: 0;
+jck_X_JcGamePersistanceStrings_f_instance :: false;
 jsd_JcGamePersistanceStrings :: () {
     jsv_JcGamePersistanceStrings[0] = JNULL;
 }

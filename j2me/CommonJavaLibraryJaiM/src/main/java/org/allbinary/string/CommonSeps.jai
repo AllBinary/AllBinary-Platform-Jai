@@ -30,6 +30,7 @@
 //@fld Q_f__INDENT
 jsv_JcCommonSeps: [1] JV;
 X_JcCommonSeps_f_instance :: 0;
+jck_X_JcCommonSeps_f_instance :: false;
 jsd_JcCommonSeps :: () {
     jsv_JcCommonSeps[0] = JNULL;
 }

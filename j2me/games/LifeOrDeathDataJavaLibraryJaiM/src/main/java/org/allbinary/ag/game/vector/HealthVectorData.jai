@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcHealthVectorData_0
 jsv_JcHealthVectorData: [1] JV;
 X_JcHealthVectorData_f_points :: 0;
+jck_X_JcHealthVectorData_f_points :: false;
 jsd_JcHealthVectorData :: () {
     jsv_JcHealthVectorData[0] = JNULL;
 }

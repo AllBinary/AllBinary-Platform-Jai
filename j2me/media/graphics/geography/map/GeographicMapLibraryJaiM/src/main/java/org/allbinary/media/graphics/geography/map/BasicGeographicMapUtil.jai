@@ -12,6 +12,7 @@
 //@fld Q_f__logUtil
 jsv_JcBasicGeographicMapUtil: [1] JV;
 X_JcBasicGeographicMapUtil_f_instance :: 0;
+jck_X_JcBasicGeographicMapUtil_f_instance :: false;
 jsd_JcBasicGeographicMapUtil :: () {
     jsv_JcBasicGeographicMapUtil[0] = JNULL;
 }

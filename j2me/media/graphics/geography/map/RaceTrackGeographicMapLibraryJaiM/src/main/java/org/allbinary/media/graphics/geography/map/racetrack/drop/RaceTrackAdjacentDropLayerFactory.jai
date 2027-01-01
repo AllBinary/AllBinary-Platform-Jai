@@ -10,6 +10,7 @@
 //@fld Q_f__basicArrayListUtil
 jsv_JcRaceTrackAdjacentDropLayerFactory: [1] JV;
 X_JcRaceTrackAdjacentDropLayerFactory_f_DROP__LAYER__FACTORY :: 0;
+jck_X_JcRaceTrackAdjacentDropLayerFactory_f_DROP__LAYER__FACTORY :: false;
 jsd_JcRaceTrackAdjacentDropLayerFactory :: () {
     jsv_JcRaceTrackAdjacentDropLayerFactory[0] = JNULL;
 }

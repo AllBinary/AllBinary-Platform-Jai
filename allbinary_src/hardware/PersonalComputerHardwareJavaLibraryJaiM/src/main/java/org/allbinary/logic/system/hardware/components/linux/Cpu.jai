@@ -188,8 +188,10 @@ i_JcCpu_m_jm__init_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -267,8 +269,10 @@ i_JcCpu_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jt5 = jr_send(jt1, Z_jm__search_2, JV.[v_l__filePath, jt4]);
             if jxp break jf1;
             v_l__fileVector = jt5;
-            jss_JcLogConfigTypes();
-            if jxp break jf1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jf1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jf1;
@@ -334,8 +338,10 @@ i_JcCpu_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     jt2 = jr_send(v_l__nextLine, Z_jm__substring_2, JV.[v_l__valueIndex, jt1]);
                     if jxp break jf1;
                     v_l__value = jt2;
-                    jss_JcCpuInfo();
-                    if jxp break jf1;
+                    #if !jck_X_JcCpuInfo_f_PROCESSOR {
+                        jss_JcCpuInfo();
+                        if jxp break jf1;
+                    }
                     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_PROCESSOR];
                     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
                     if jxp break jf1;
@@ -346,14 +352,18 @@ i_JcCpu_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     if jb1 {
                         jt1 = jr_getf(jthis, Q_f__cpuHashMap);
                         if jxp break jf1;
-                        jss_JcCpuInfo();
-                        if jxp break jf1;
+                        #if !jck_X_JcCpuInfo_f_PROCESSOR {
+                            jss_JcCpuInfo();
+                            if jxp break jf1;
+                        }
                         jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_PROCESSOR];
                         jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__value]);
                         if jxp break jf1;
                     }
-                    jss_JcCpuInfo();
-                    if jxp break jf1;
+                    #if !jck_X_JcCpuInfo_f_VENDORID {
+                        jss_JcCpuInfo();
+                        if jxp break jf1;
+                    }
                     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_VENDORID];
                     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
                     if jxp break jf1;
@@ -364,14 +374,18 @@ i_JcCpu_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     if jb1 {
                         jt1 = jr_getf(jthis, Q_f__cpuHashMap);
                         if jxp break jf1;
-                        jss_JcCpuInfo();
-                        if jxp break jf1;
+                        #if !jck_X_JcCpuInfo_f_VENDORID {
+                            jss_JcCpuInfo();
+                            if jxp break jf1;
+                        }
                         jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_VENDORID];
                         jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__value]);
                         if jxp break jf1;
                     }
-                    jss_JcCpuInfo();
-                    if jxp break jf1;
+                    #if !jck_X_JcCpuInfo_f_CPUFAMILY {
+                        jss_JcCpuInfo();
+                        if jxp break jf1;
+                    }
                     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_CPUFAMILY];
                     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
                     if jxp break jf1;
@@ -382,14 +396,18 @@ i_JcCpu_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     if jb1 {
                         jt1 = jr_getf(jthis, Q_f__cpuHashMap);
                         if jxp break jf1;
-                        jss_JcCpuInfo();
-                        if jxp break jf1;
+                        #if !jck_X_JcCpuInfo_f_CPUFAMILY {
+                            jss_JcCpuInfo();
+                            if jxp break jf1;
+                        }
                         jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_CPUFAMILY];
                         jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__value]);
                         if jxp break jf1;
                     }
-                    jss_JcCpuInfo();
-                    if jxp break jf1;
+                    #if !jck_X_JcCpuInfo_f_MODEL {
+                        jss_JcCpuInfo();
+                        if jxp break jf1;
+                    }
                     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_MODEL];
                     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
                     if jxp break jf1;
@@ -400,14 +418,18 @@ i_JcCpu_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     if jb1 {
                         jt1 = jr_getf(jthis, Q_f__cpuHashMap);
                         if jxp break jf1;
-                        jss_JcCpuInfo();
-                        if jxp break jf1;
+                        #if !jck_X_JcCpuInfo_f_MODEL {
+                            jss_JcCpuInfo();
+                            if jxp break jf1;
+                        }
                         jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_MODEL];
                         jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__value]);
                         if jxp break jf1;
                     }
-                    jss_JcCpuInfo();
-                    if jxp break jf1;
+                    #if !jck_X_JcCpuInfo_f_MODELNAME {
+                        jss_JcCpuInfo();
+                        if jxp break jf1;
+                    }
                     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_MODELNAME];
                     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
                     if jxp break jf1;
@@ -418,14 +440,18 @@ i_JcCpu_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     if jb1 {
                         jt1 = jr_getf(jthis, Q_f__cpuHashMap);
                         if jxp break jf1;
-                        jss_JcCpuInfo();
-                        if jxp break jf1;
+                        #if !jck_X_JcCpuInfo_f_MODELNAME {
+                            jss_JcCpuInfo();
+                            if jxp break jf1;
+                        }
                         jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_MODELNAME];
                         jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__value]);
                         if jxp break jf1;
                     }
-                    jss_JcCpuInfo();
-                    if jxp break jf1;
+                    #if !jck_X_JcCpuInfo_f_STEPPING {
+                        jss_JcCpuInfo();
+                        if jxp break jf1;
+                    }
                     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_STEPPING];
                     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
                     if jxp break jf1;
@@ -436,14 +462,18 @@ i_JcCpu_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     if jb1 {
                         jt1 = jr_getf(jthis, Q_f__cpuHashMap);
                         if jxp break jf1;
-                        jss_JcCpuInfo();
-                        if jxp break jf1;
+                        #if !jck_X_JcCpuInfo_f_STEPPING {
+                            jss_JcCpuInfo();
+                            if jxp break jf1;
+                        }
                         jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_STEPPING];
                         jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__value]);
                         if jxp break jf1;
                     }
-                    jss_JcCpuInfo();
-                    if jxp break jf1;
+                    #if !jck_X_JcCpuInfo_f_CPUMHZ {
+                        jss_JcCpuInfo();
+                        if jxp break jf1;
+                    }
                     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_CPUMHZ];
                     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
                     if jxp break jf1;
@@ -454,14 +484,18 @@ i_JcCpu_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     if jb1 {
                         jt1 = jr_getf(jthis, Q_f__cpuHashMap);
                         if jxp break jf1;
-                        jss_JcCpuInfo();
-                        if jxp break jf1;
+                        #if !jck_X_JcCpuInfo_f_CPUMHZ {
+                            jss_JcCpuInfo();
+                            if jxp break jf1;
+                        }
                         jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_CPUMHZ];
                         jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__value]);
                         if jxp break jf1;
                     }
-                    jss_JcCpuInfo();
-                    if jxp break jf1;
+                    #if !jck_X_JcCpuInfo_f_CACHESIZE {
+                        jss_JcCpuInfo();
+                        if jxp break jf1;
+                    }
                     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_CACHESIZE];
                     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
                     if jxp break jf1;
@@ -472,8 +506,10 @@ i_JcCpu_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                     if jb1 {
                         jt1 = jr_getf(jthis, Q_f__cpuHashMap);
                         if jxp break jf1;
-                        jss_JcCpuInfo();
-                        if jxp break jf1;
+                        #if !jck_X_JcCpuInfo_f_CACHESIZE {
+                            jss_JcCpuInfo();
+                            if jxp break jf1;
+                        }
                         jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_CACHESIZE];
                         jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__value]);
                         if jxp break jf1;
@@ -504,8 +540,10 @@ i_JcCpu_m_jm__getProcessor_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__cpuHashMap);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_PROCESSOR {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_PROCESSOR];
     jt3 = jr_send(jt1, Z_jm__get_1, JV.[jt2]);
     if jxp return JNULL;
@@ -515,8 +553,10 @@ i_JcCpu_m_jm__getVendorId_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__cpuHashMap);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_VENDORID {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_VENDORID];
     jt3 = jr_send(jt1, Z_jm__get_1, JV.[jt2]);
     if jxp return JNULL;
@@ -526,8 +566,10 @@ i_JcCpu_m_jm__getCpuFamily_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__cpuHashMap);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_CPUFAMILY {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_CPUFAMILY];
     jt3 = jr_send(jt1, Z_jm__get_1, JV.[jt2]);
     if jxp return JNULL;
@@ -537,8 +579,10 @@ i_JcCpu_m_jm__getModel_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__cpuHashMap);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_MODEL {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_MODEL];
     jt3 = jr_send(jt1, Z_jm__get_1, JV.[jt2]);
     if jxp return JNULL;
@@ -548,8 +592,10 @@ i_JcCpu_m_jm__getModelName_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__cpuHashMap);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_MODELNAME {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_MODELNAME];
     jt3 = jr_send(jt1, Z_jm__get_1, JV.[jt2]);
     if jxp return JNULL;
@@ -559,8 +605,10 @@ i_JcCpu_m_jm__getStepping_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__cpuHashMap);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_STEPPING {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_STEPPING];
     jt3 = jr_send(jt1, Z_jm__get_1, JV.[jt2]);
     if jxp return JNULL;
@@ -570,8 +618,10 @@ i_JcCpu_m_jm__getCpuSpeed_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__cpuHashMap);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_CPUMHZ {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_CPUMHZ];
     jt3 = jr_send(jt1, Z_jm__get_1, JV.[jt2]);
     if jxp return JNULL;
@@ -581,8 +631,10 @@ i_JcCpu_m_jm__getCacheSize_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__cpuHashMap);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_CACHESIZE {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCpuInfo[X_JcCpuInfo_f_CACHESIZE];
     jt3 = jr_send(jt1, Z_jm__get_1, JV.[jt2]);
     if jxp return JNULL;
@@ -617,8 +669,10 @@ i_JcCpu_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__stringMaker = jt1;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_PROCESSOR {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_PROCESSOR];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -636,8 +690,10 @@ i_JcCpu_m_jm__toString_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(v_l__stringMaker, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_VENDORID {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_VENDORID];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -655,8 +711,10 @@ i_JcCpu_m_jm__toString_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(v_l__stringMaker, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_CPUFAMILY {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_CPUFAMILY];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -674,8 +732,10 @@ i_JcCpu_m_jm__toString_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(v_l__stringMaker, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_MODEL {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_MODEL];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -693,8 +753,10 @@ i_JcCpu_m_jm__toString_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(v_l__stringMaker, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_MODELNAME {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_MODELNAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -712,8 +774,10 @@ i_JcCpu_m_jm__toString_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(v_l__stringMaker, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_STEPPING {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_STEPPING];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -731,8 +795,10 @@ i_JcCpu_m_jm__toString_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(v_l__stringMaker, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_CPUMHZ {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_CPUMHZ];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -750,8 +816,10 @@ i_JcCpu_m_jm__toString_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(v_l__stringMaker, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcCpuInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcCpuInfo_f_CACHESIZE {
+        jss_JcCpuInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCpuInfo[X_JcCpuInfo_f_CACHESIZE];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;

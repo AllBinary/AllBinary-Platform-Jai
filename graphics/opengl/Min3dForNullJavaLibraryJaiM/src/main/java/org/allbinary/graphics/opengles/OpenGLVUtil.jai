@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcOpenGLVUtil_0
 jsv_JcOpenGLVUtil: [1] JV;
 X_JcOpenGLVUtil_f_instance :: 0;
+jck_X_JcOpenGLVUtil_f_instance :: false;
 jsd_JcOpenGLVUtil :: () {
     jsv_JcOpenGLVUtil[0] = JNULL;
 }

@@ -6,6 +6,7 @@
 //@fld Q_f__MAP
 jsv_JcKeyValueFactory: [1] JV;
 X_JcKeyValueFactory_f_instance :: 0;
+jck_X_JcKeyValueFactory_f_instance :: false;
 jsd_JcKeyValueFactory :: () {
     jsv_JcKeyValueFactory[0] = JNULL;
 }

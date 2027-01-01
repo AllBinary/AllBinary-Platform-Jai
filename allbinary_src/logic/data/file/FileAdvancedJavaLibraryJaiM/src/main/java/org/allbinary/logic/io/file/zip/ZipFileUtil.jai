@@ -8,6 +8,7 @@
 //@fld Q_f__commonStrings
 jsv_JcZipFileUtil: [1] JV;
 X_JcZipFileUtil_f_instance :: 0;
+jck_X_JcZipFileUtil_f_instance :: false;
 jsd_JcZipFileUtil :: () {
     jsv_JcZipFileUtil[0] = JNULL;
 }

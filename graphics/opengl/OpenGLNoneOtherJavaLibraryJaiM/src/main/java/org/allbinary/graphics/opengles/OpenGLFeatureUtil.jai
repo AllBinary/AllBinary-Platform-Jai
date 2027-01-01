@@ -5,6 +5,7 @@
 //@sel Z_jm__isAnyThreed_0
 jsv_JcOpenGLFeatureUtil: [1] JV;
 X_JcOpenGLFeatureUtil_f_instance :: 0;
+jck_X_JcOpenGLFeatureUtil_f_instance :: false;
 jsd_JcOpenGLFeatureUtil :: () {
     jsv_JcOpenGLFeatureUtil[0] = JNULL;
 }

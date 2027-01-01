@@ -26,6 +26,7 @@
 //@fld Q_f__RELEASED__AND__NOT__FIRED
 jsv_JcCurrentlyPressedTouchButtonSingletonDebug: [1] JV;
 X_JcCurrentlyPressedTouchButtonSingletonDebug_f_instanceC :: 0;
+jck_X_JcCurrentlyPressedTouchButtonSingletonDebug_f_instanceC :: false;
 jsd_JcCurrentlyPressedTouchButtonSingletonDebug :: () {
     jsv_JcCurrentlyPressedTouchButtonSingletonDebug[0] = JNULL;
 }

@@ -5,6 +5,7 @@
 //@sel Z_jm__newInstance_0
 jsv_JcE: [1] JV;
 X_JcE_f_e :: 0;
+jck_X_JcE_f_e :: false;
 jsd_JcE :: () {
     jsv_JcE[0] = JNULL;
 }

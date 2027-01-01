@@ -161,8 +161,10 @@ i_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jm__set_1 :: (jthis: JV,
     v_l__transformInfoDomNodeView: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
     jb1, jb2: bool;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -201,8 +203,10 @@ i_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jm__set_1 :: (jthis: JV,
         jb2 = jb1;
     }
     if jb2 {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -236,8 +240,10 @@ i_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jm__set_1 :: (jthis: JV,
         jt4 = jr_send(jt1, Z_jm__appendChild_1, JV.[jt3]);
         if jxp return JNULL;
     } else {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;

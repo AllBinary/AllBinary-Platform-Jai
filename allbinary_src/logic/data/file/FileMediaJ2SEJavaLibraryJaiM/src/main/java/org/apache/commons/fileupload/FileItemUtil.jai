@@ -11,6 +11,7 @@
 //@fld Q_f__DEFAULT__CHARSET
 jsv_JcFileItemUtil: [1] JV;
 X_JcFileItemUtil_f_instance :: 0;
+jck_X_JcFileItemUtil_f_instance :: false;
 jsd_JcFileItemUtil :: () {
     jsv_JcFileItemUtil[0] = JNULL;
 }

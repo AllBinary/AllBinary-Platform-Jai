@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcWaypointInfoHudPaintableSingleton_0
 jsv_JcWaypointInfoHudPaintableSingleton: [1] JV;
 X_JcWaypointInfoHudPaintableSingleton_f_instance :: 0;
+jck_X_JcWaypointInfoHudPaintableSingleton_f_instance :: false;
 jsd_JcWaypointInfoHudPaintableSingleton :: () {
     jsv_JcWaypointInfoHudPaintableSingleton[0] = JNULL;
 }

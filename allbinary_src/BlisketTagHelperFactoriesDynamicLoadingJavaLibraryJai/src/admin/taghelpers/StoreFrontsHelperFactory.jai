@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcStoreFrontsHelperFactory: [2] JV;
 X_JcStoreFrontsHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcStoreFrontsHelperFactory_f_CLASSNAME :: true;
 X_JcStoreFrontsHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcStoreFrontsHelperFactory_f_FACTORYNAME :: true;
 jsd_JcStoreFrontsHelperFactory :: () {
     jsv_JcStoreFrontsHelperFactory[0] = JNULL;
     jsv_JcStoreFrontsHelperFactory[1] = JNULL;
+    s_JcStoreFrontsHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcStoreFrontsHelperFactory: bool;
 jcf_JcStoreFrontsHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcStoreFrontsHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) 
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcStoreFrontsHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcStoreFrontsHelperFactory[X_JcStoreFrontsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.StoreFrontsHelper");
+    jsv_JcStoreFrontsHelperFactory[X_JcStoreFrontsHelperFactory_f_FACTORYNAME] = jr_s("StoreFrontsHelperFactory");
+    return JNULL;
 }
 

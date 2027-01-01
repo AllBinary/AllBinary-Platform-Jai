@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcLocalPlayerBuildingEventHandler: [1] JV;
 X_JcLocalPlayerBuildingEventHandler_f_eventHandler :: 0;
+jck_X_JcLocalPlayerBuildingEventHandler_f_eventHandler :: false;
 jsd_JcLocalPlayerBuildingEventHandler :: () {
     jsv_JcLocalPlayerBuildingEventHandler[0] = JNULL;
 }

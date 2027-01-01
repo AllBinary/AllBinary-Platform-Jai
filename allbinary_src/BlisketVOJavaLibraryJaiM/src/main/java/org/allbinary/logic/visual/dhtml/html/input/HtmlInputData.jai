@@ -13,6 +13,7 @@
 //@fld Q_f__TYPES
 jsv_JcHtmlInputData: [1] JV;
 X_JcHtmlInputData_f_instance :: 0;
+jck_X_JcHtmlInputData_f_instance :: false;
 jsd_JcHtmlInputData :: () {
     jsv_JcHtmlInputData[0] = JNULL;
 }

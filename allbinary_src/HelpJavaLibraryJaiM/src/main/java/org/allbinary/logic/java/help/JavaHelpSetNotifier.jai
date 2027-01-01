@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcJavaHelpSetNotifier_0
 jsv_JcJavaHelpSetNotifier: [1] JV;
 X_JcJavaHelpSetNotifier_f_vector :: 0;
+jck_X_JcJavaHelpSetNotifier_f_vector :: false;
 jsd_JcJavaHelpSetNotifier :: () {
     jsv_JcJavaHelpSetNotifier[0] = JNULL;
 }

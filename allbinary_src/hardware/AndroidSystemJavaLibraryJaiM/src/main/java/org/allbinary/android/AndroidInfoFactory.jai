@@ -6,6 +6,7 @@
 //@fld Q_f__version
 jsv_JcAndroidInfoFactory: [1] JV;
 X_JcAndroidInfoFactory_f_instance :: 0;
+jck_X_JcAndroidInfoFactory_f_instance :: false;
 jsd_JcAndroidInfoFactory :: () {
     jsv_JcAndroidInfoFactory[0] = JNULL;
 }
@@ -79,8 +80,10 @@ i_JcAndroidInfoFactory_m_jinit__JcAndroidInfoFactory_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcBuild();
-    if jxp return JNULL;
+    #if !jck_X_JcBuild_f_VERSION {
+        jss_JcBuild();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBuild[X_JcBuild_f_VERSION];
     jt2 = jr_getf(jt1, Q_f__SDK);
     if jxp return JNULL;

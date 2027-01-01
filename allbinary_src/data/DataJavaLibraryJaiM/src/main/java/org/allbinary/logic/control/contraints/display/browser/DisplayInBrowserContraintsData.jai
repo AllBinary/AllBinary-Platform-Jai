@@ -4,16 +4,22 @@
 //@sel Z_jinit__JcDisplayInBrowserContraintsData_0
 jsv_JcDisplayInBrowserContraintsData: [5] JV;
 X_JcDisplayInBrowserContraintsData_f_NAME :: 0;
+jck_X_JcDisplayInBrowserContraintsData_f_NAME :: true;
 X_JcDisplayInBrowserContraintsData_f_FRAMEABLE :: 1;
+jck_X_JcDisplayInBrowserContraintsData_f_FRAMEABLE :: true;
 X_JcDisplayInBrowserContraintsData_f_MOUNTABLE :: 2;
+jck_X_JcDisplayInBrowserContraintsData_f_MOUNTABLE :: true;
 X_JcDisplayInBrowserContraintsData_f_QUICKFRAMEABLE :: 3;
+jck_X_JcDisplayInBrowserContraintsData_f_QUICKFRAMEABLE :: true;
 X_JcDisplayInBrowserContraintsData_f_MOUNTABLELINK :: 4;
+jck_X_JcDisplayInBrowserContraintsData_f_MOUNTABLELINK :: true;
 jsd_JcDisplayInBrowserContraintsData :: () {
     jsv_JcDisplayInBrowserContraintsData[0] = JNULL;
     jsv_JcDisplayInBrowserContraintsData[1] = JNULL;
     jsv_JcDisplayInBrowserContraintsData[2] = JNULL;
     jsv_JcDisplayInBrowserContraintsData[3] = JNULL;
     jsv_JcDisplayInBrowserContraintsData[4] = JNULL;
+    s_JcDisplayInBrowserContraintsData_m_jclinitBlockConst_0();
 }
 jci_JcDisplayInBrowserContraintsData: bool;
 jcf_JcDisplayInBrowserContraintsData: bool;
@@ -83,6 +89,14 @@ i_JcDisplayInBrowserContraintsData_m_jinit__JcDisplayInBrowserContraintsData_0 :
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcDisplayInBrowserContraintsData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_NAME] = jr_s("DISPLAYBROWSERCONSTRAINTS_NAME");
+    jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_FRAMEABLE] = jr_s("DISPLAYBROWSERCONSTRAINTS_FRAMEABLE");
+    jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_MOUNTABLE] = jr_s("DISPLAYBROWSERCONSTRAINTS_MOUNTABLE");
+    jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_QUICKFRAMEABLE] = jr_s("DISPLAYBROWSERCONSTRAINTS_QUICKFRAMEABLE");
+    jsv_JcDisplayInBrowserContraintsData[X_JcDisplayInBrowserContraintsData_f_MOUNTABLELINK] = jr_s("DISPLAYBROWSERCONSTRAINTS_MOUNTABLELINK");
     return JNULL;
 }
 

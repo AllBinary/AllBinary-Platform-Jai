@@ -109,8 +109,10 @@ i_JcAdvertisementCampaign_m_jm__setComponentName_1 :: (jthis: JV, a1: JV) -> JV 
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__hashMap);
     if jxp return JNULL;
-    jss_JcDynamicObjectData();
-    if jxp return JNULL;
+    #if !jck_X_JcDynamicObjectData_f_NAME {
+        jss_JcDynamicObjectData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME];
     jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__name]);
     if jxp return JNULL;

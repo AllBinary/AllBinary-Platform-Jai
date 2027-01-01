@@ -12,6 +12,7 @@
 //@fld Q_f__immutableInstance
 jsv_JcBasicArrayListUtil: [1] JV;
 X_JcBasicArrayListUtil_f_instance :: 0;
+jck_X_JcBasicArrayListUtil_f_instance :: false;
 jsd_JcBasicArrayListUtil :: () {
     jsv_JcBasicArrayListUtil[0] = JNULL;
 }

@@ -10,6 +10,7 @@
 //@fld Q_f__lastFrame
 jsv_JcSavedCaptureGenericProfileDataWorkerType: [1] JV;
 X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE :: 0;
+jck_X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE :: false;
 jsd_JcSavedCaptureGenericProfileDataWorkerType :: () {
     jsv_JcSavedCaptureGenericProfileDataWorkerType[0] = JNULL;
 }
@@ -55,8 +56,10 @@ jcb_JcSavedCaptureGenericProfileDataWorkerType :: () -> JV {
     if jxp return JNULL;
     jt1 = jr_str(jr_s("Saved "));
     if jxp return JNULL;
-    jss_JcInputImageType();
-    if jxp return JNULL;
+    #if !jck_X_JcInputImageType_f_CAPTURE {
+        jss_JcInputImageType();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcInputImageType[X_JcInputImageType_f_CAPTURE];
     jt3 = jr_send(jt2, Z_jm__getName_0, JV.[]);
     if jxp return JNULL;

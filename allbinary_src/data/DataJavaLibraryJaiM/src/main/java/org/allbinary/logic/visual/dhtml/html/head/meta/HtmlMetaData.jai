@@ -7,6 +7,7 @@
 //@fld Q_f__VALUE
 jsv_JcHtmlMetaData: [1] JV;
 X_JcHtmlMetaData_f_instance :: 0;
+jck_X_JcHtmlMetaData_f_instance :: false;
 jsd_JcHtmlMetaData :: () {
     jsv_JcHtmlMetaData[0] = JNULL;
 }

@@ -171,8 +171,10 @@ i_JcGenericProfile_m_jinit__JcGenericProfile____1_1 :: (jthis: JV, a1: JV) -> JV
         v_l__profileNode = jt1;
         jt1 = jr_send(v_l__profileNode, Z_jm__getNodeName_0, JV.[]);
         if jxp return JNULL;
-        jss_JcGenericProfileDataWorkerData();
-        if jxp return JNULL;
+        #if !jck_X_JcGenericProfileDataWorkerData_f_NAME {
+            jss_JcGenericProfileDataWorkerData();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcGenericProfileDataWorkerData[X_JcGenericProfileDataWorkerData_f_NAME];
         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
         if jxp return JNULL;
@@ -257,8 +259,10 @@ i_JcGenericProfile_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__genericProfileDataWorkerType: JV;
     jt1, jt2, jt3: JV;
     jb1: bool;
-    jss_JcGenericProfileData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileData_f_NAME {
+        jss_JcGenericProfileData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileData[X_JcGenericProfileData_f_NAME];
     jt2 = jr_getf(jthis, Q_f__name);
     if jxp return JNULL;

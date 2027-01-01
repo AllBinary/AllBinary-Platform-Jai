@@ -10,6 +10,7 @@
 //@fld Q_f__pathFindingNodeCostInfoP
 jsv_JcPathFindingNodeCost: [1] JV;
 X_JcPathFindingNodeCost_f_NULL__PATH__FINDING__NODE__COST__ARRAY__ARRAY :: 0;
+jck_X_JcPathFindingNodeCost_f_NULL__PATH__FINDING__NODE__COST__ARRAY__ARRAY :: false;
 jsd_JcPathFindingNodeCost :: () {
     jsv_JcPathFindingNodeCost[0] = JNULL;
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcImageCacheFactory_0
 jsv_JcImageCacheFactory: [1] JV;
 X_JcImageCacheFactory_f_IMAGE__CACHE :: 0;
+jck_X_JcImageCacheFactory_f_IMAGE__CACHE :: false;
 jsd_JcImageCacheFactory :: () {
     jsv_JcImageCacheFactory[0] = JNULL;
 }

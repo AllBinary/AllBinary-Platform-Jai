@@ -6,6 +6,7 @@
 //@fld Q_f__imageUtil
 jsv_JcBufferedImageUtil2: [1] JV;
 X_JcBufferedImageUtil2_f_instance :: 0;
+jck_X_JcBufferedImageUtil2_f_instance :: false;
 jsd_JcBufferedImageUtil2 :: () {
     jsv_JcBufferedImageUtil2[0] = JNULL;
 }

@@ -208,22 +208,28 @@ i_JcAuthenticationRequestHelper_m_jm__newPassword_0 :: (jthis: JV) -> JV {
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__request);
         if jxp break jty1;
-        jss_JcWeblisketSessionData();
-        if jxp break jty1;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLEUSERNAME {
+            jss_JcWeblisketSessionData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEUSERNAME];
         jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
         if jxp break jty1;
         v_l__userName = jt3;
         jt1 = jr_getf(jthis, Q_f__request);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_MAINEMAIL {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcUserData[X_JcUserData_f_MAINEMAIL];
         jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
         if jxp break jty1;
         v_l__email = jt3;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -265,8 +271,10 @@ i_JcAuthenticationRequestHelper_m_jm__newPassword_0 :: (jthis: JV) -> JV {
                 jb1 = !jr_jeq(jt3, jI(0));
             }
             if jb1 {
-                jss_JcLogConfigTypes();
-                if jxp break jty1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jty1;
@@ -301,8 +309,10 @@ i_JcAuthenticationRequestHelper_m_jm__newPassword_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt3 = jr_send(jt2, Z_jm__process_0, JV.[]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -331,8 +341,10 @@ i_JcAuthenticationRequestHelper_m_jm__newPassword_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -373,38 +385,48 @@ i_JcAuthenticationRequestHelper_m_jm__changePassword_0 :: (jthis: JV) -> JV {
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__request);
         if jxp break jty1;
-        jss_JcWeblisketSessionData();
-        if jxp break jty1;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLEUSERNAME {
+            jss_JcWeblisketSessionData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEUSERNAME];
         jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
         if jxp break jty1;
         v_l__userName = jt3;
         jt1 = jr_getf(jthis, Q_f__request);
         if jxp break jty1;
-        jss_JcWeblisketSessionData();
-        if jxp break jty1;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLEPASSWORD {
+            jss_JcWeblisketSessionData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEPASSWORD];
         jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
         if jxp break jty1;
         v_l__passwordString = jt3;
         jt1 = jr_getf(jthis, Q_f__request);
         if jxp break jty1;
-        jss_JcWeblisketSessionData();
-        if jxp break jty1;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLENEWPASSWORD {
+            jss_JcWeblisketSessionData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLENEWPASSWORD];
         jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
         if jxp break jty1;
         v_l__newPassword = jt3;
         jt1 = jr_getf(jthis, Q_f__request);
         if jxp break jty1;
-        jss_JcWeblisketSessionData();
-        if jxp break jty1;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLEREENTERNEWPASSWORD {
+            jss_JcWeblisketSessionData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEREENTERNEWPASSWORD];
         jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
         if jxp break jty1;
         v_l__newReenteredPassword = jt3;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -432,8 +454,10 @@ i_JcAuthenticationRequestHelper_m_jm__changePassword_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__booleanValue_0, JV.[]);
         if jxp break jty1;
         if !(jr_tb(jt2)) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -452,8 +476,10 @@ i_JcAuthenticationRequestHelper_m_jm__changePassword_0 :: (jthis: JV) -> JV {
         jt1 = jr_send(v_l__newPassword, Z_jm__compareTo_1, JV.[v_l__newReenteredPassword]);
         if jxp break jty1;
         if !jr_jeq(jt1, jI(0)) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -483,14 +509,18 @@ i_JcAuthenticationRequestHelper_m_jm__changePassword_0 :: (jthis: JV) -> JV {
         jt1 = jr_send(v_l__userEntityInterface, Z_jm__login_2, JV.[v_l__userName, v_l__passwordString]);
         if jxp break jty1;
         v_l__login = jt1;
-        jss_JcGLOBALS2();
-        if jxp break jty1;
+        #if !jck_X_JcGLOBALS2_f_LOGINSUCCESS {
+            jss_JcGLOBALS2();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINSUCCESS];
         jt2 = jr_send(v_l__login, Z_jm__compareTo_1, JV.[jt1]);
         if jxp break jty1;
         if jr_jeq(jt2, jI(0)) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -519,8 +549,10 @@ i_JcAuthenticationRequestHelper_m_jm__changePassword_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             return jB(true);
         }
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -543,8 +575,10 @@ i_JcAuthenticationRequestHelper_m_jm__changePassword_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -589,8 +623,10 @@ i_JcAuthenticationRequestHelper_m_jm__isRoleValid_3 :: (jthis: JV, a1: JV, a2: J
         jt1 = jr_send(v_l__userInterface, Z_jm__getRole_0, JV.[]);
         if jxp break jty1;
         if jr_jeq(jt1, JNULL) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -656,15 +692,19 @@ i_JcAuthenticationRequestHelper_m_jm__isRoleValid_3 :: (jthis: JV, a1: JV, a2: J
                 if jxp break jty1;
                 jt1 = jr_getf(jthis, Q_f__request);
                 if jxp break jty1;
-                jss_JcWeblisketSessionData();
-                if jxp break jty1;
+                #if !jck_X_JcWeblisketSessionData_f_REMOVABLEUSERNAME {
+                    jss_JcWeblisketSessionData();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEUSERNAME];
                 jt3 = jr_send(jt1, Z_jm__removeAttribute_1, JV.[jt2]);
                 if jxp break jty1;
                 jt1 = jr_getf(jthis, Q_f__request);
                 if jxp break jty1;
-                jss_JcWeblisketSessionData();
-                if jxp break jty1;
+                #if !jck_X_JcWeblisketSessionData_f_REMOVABLEPASSWORD {
+                    jss_JcWeblisketSessionData();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEPASSWORD];
                 jt3 = jr_send(jt1, Z_jm__removeAttribute_1, JV.[jt2]);
                 if jxp break jty1;
@@ -673,8 +713,10 @@ i_JcAuthenticationRequestHelper_m_jm__isRoleValid_3 :: (jthis: JV, a1: JV, a2: J
             v_l__index = jr_inc(v_l__index, #char "i", jI(1));
             if jxp break jty1;
         }
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -716,8 +758,10 @@ i_JcAuthenticationRequestHelper_m_jm__isRoleValid_3 :: (jthis: JV, a1: JV, a2: J
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

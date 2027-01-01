@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcSpecialItemsHelperFactory: [2] JV;
 X_JcSpecialItemsHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcSpecialItemsHelperFactory_f_CLASSNAME :: true;
 X_JcSpecialItemsHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcSpecialItemsHelperFactory_f_FACTORYNAME :: true;
 jsd_JcSpecialItemsHelperFactory :: () {
     jsv_JcSpecialItemsHelperFactory[0] = JNULL;
     jsv_JcSpecialItemsHelperFactory[1] = JNULL;
+    s_JcSpecialItemsHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcSpecialItemsHelperFactory: bool;
 jcf_JcSpecialItemsHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcSpecialItemsHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV)
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcSpecialItemsHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcSpecialItemsHelperFactory[X_JcSpecialItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.SpecialItemsHelper");
+    jsv_JcSpecialItemsHelperFactory[X_JcSpecialItemsHelperFactory_f_FACTORYNAME] = jr_s("SpecialItemsHelperFactory");
+    return JNULL;
 }
 

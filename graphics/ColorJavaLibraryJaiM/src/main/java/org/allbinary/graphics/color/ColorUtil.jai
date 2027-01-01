@@ -6,6 +6,7 @@
 //@sel Z_jm__isDark_1
 jsv_JcColorUtil: [1] JV;
 X_JcColorUtil_f_instance :: 0;
+jck_X_JcColorUtil_f_instance :: false;
 jsd_JcColorUtil :: () {
     jsv_JcColorUtil[0] = JNULL;
 }

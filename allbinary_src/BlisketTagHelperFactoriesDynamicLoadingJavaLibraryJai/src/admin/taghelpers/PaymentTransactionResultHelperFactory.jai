@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcPaymentTransactionResultHelperFactory: [2] JV;
 X_JcPaymentTransactionResultHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcPaymentTransactionResultHelperFactory_f_CLASSNAME :: true;
 X_JcPaymentTransactionResultHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcPaymentTransactionResultHelperFactory_f_FACTORYNAME :: true;
 jsd_JcPaymentTransactionResultHelperFactory :: () {
     jsv_JcPaymentTransactionResultHelperFactory[0] = JNULL;
     jsv_JcPaymentTransactionResultHelperFactory[1] = JNULL;
+    s_JcPaymentTransactionResultHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcPaymentTransactionResultHelperFactory: bool;
 jcf_JcPaymentTransactionResultHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcPaymentTransactionResultHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1:
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcPaymentTransactionResultHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcPaymentTransactionResultHelperFactory[X_JcPaymentTransactionResultHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.PaymentTransactionResultHelper");
+    jsv_JcPaymentTransactionResultHelperFactory[X_JcPaymentTransactionResultHelperFactory_f_FACTORYNAME] = jr_s("PaymentTransactionResultFactory");
+    return JNULL;
 }
 

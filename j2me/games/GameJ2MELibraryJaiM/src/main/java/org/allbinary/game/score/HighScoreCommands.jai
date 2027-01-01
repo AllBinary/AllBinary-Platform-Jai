@@ -7,6 +7,7 @@
 //@fld Q_f__WORLD
 jsv_JcHighScoreCommands: [1] JV;
 X_JcHighScoreCommands_f_instance :: 0;
+jck_X_JcHighScoreCommands_f_instance :: false;
 jsd_JcHighScoreCommands :: () {
     jsv_JcHighScoreCommands[0] = JNULL;
 }
@@ -84,8 +85,10 @@ i_JcHighScoreCommands_m_jinit__JcHighScoreCommands_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Scores"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -95,8 +98,10 @@ i_JcHighScoreCommands_m_jinit__JcHighScoreCommands_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Personal"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -106,8 +111,10 @@ i_JcHighScoreCommands_m_jinit__JcHighScoreCommands_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("World"), jt2, jt3, jI(1));
     if jxp return JNULL;

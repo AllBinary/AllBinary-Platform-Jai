@@ -13,6 +13,7 @@
 //@fld Q_f__randomRotationFactory
 jsv_JcVectorExplosionGenerator: [1] JV;
 X_JcVectorExplosionGenerator_f_instance :: 0;
+jck_X_JcVectorExplosionGenerator_f_instance :: false;
 jsd_JcVectorExplosionGenerator :: () {
     jsv_JcVectorExplosionGenerator[0] = JNULL;
 }

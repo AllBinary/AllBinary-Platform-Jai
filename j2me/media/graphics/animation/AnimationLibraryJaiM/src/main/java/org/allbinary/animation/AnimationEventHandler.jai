@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcAnimationEventHandler_0
 jsv_JcAnimationEventHandler: [2] JV;
 X_JcAnimationEventHandler_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcAnimationEventHandler_f_CLASS__LOCK__OBJECT :: false;
 X_JcAnimationEventHandler_f_eventHandler :: 1;
+jck_X_JcAnimationEventHandler_f_eventHandler :: false;
 jsd_JcAnimationEventHandler :: () {
     jsv_JcAnimationEventHandler[0] = JNULL;
     jsv_JcAnimationEventHandler[1] = JNULL;

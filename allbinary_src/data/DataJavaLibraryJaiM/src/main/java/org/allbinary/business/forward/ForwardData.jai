@@ -7,6 +7,7 @@
 //@fld Q_f__VALUE
 jsv_JcForwardData: [1] JV;
 X_JcForwardData_f_instance :: 0;
+jck_X_JcForwardData_f_instance :: false;
 jsd_JcForwardData :: () {
     jsv_JcForwardData[0] = JNULL;
 }

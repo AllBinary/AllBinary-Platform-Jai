@@ -18,6 +18,7 @@
 //@fld Q_f__progressBarView
 jsv_JcApplicationConfiguration: [1] JV;
 X_JcApplicationConfiguration_f_instance :: 0;
+jck_X_JcApplicationConfiguration_f_instance :: false;
 jsd_JcApplicationConfiguration :: () {
     jsv_JcApplicationConfiguration[0] = JNULL;
 }

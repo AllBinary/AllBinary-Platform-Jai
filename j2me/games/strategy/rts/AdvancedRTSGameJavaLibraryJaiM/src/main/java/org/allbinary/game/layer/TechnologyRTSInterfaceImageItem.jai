@@ -172,8 +172,10 @@ i_JcTechnologyRTSInterfaceImageItem_m_jm__updateMeasurement_1 :: (jthis: JV, a1:
     jt1 = jr_send(jthis, Z_jm__getImage_0, JV.[]);
     if jxp return JNULL;
     v_l__image = jt1;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     if !jr_jeq(v_l__image, jt1) {
         jt1 = jr_send(v_l__image, Z_jm__getHeight_0, JV.[]);

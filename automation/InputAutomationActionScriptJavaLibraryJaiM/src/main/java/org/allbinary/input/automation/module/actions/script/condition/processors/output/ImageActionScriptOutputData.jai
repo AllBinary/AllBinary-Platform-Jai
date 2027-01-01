@@ -4,10 +4,15 @@
 //@sel Z_jinit__JcImageActionScriptOutputData_0
 jsv_JcImageActionScriptOutputData: [5] JV;
 X_JcImageActionScriptOutputData_f_NAME :: 0;
+jck_X_JcImageActionScriptOutputData_f_NAME :: false;
 X_JcImageActionScriptOutputData_f_SAVE :: 1;
+jck_X_JcImageActionScriptOutputData_f_SAVE :: false;
 X_JcImageActionScriptOutputData_f_DISPLAY :: 2;
+jck_X_JcImageActionScriptOutputData_f_DISPLAY :: false;
 X_JcImageActionScriptOutputData_f_TYPE :: 3;
+jck_X_JcImageActionScriptOutputData_f_TYPE :: false;
 X_JcImageActionScriptOutputData_f_TYPES :: 4;
+jck_X_JcImageActionScriptOutputData_f_TYPES :: false;
 jsd_JcImageActionScriptOutputData :: () {
     jsv_JcImageActionScriptOutputData[0] = JNULL;
     jsv_JcImageActionScriptOutputData[1] = JNULL;

@@ -170,15 +170,19 @@ i_JcBaseAdaptiveQuality_m_jm__restore_1 :: (jthis: JV, a1: JV) -> JV {
     jb1, jb2, jb3: bool;
     jr_setf(jthis, Q_f__saved, v_l__saved);
     if jxp return JNULL;
-    jss_JcFrameQuality();
-    if jxp return JNULL;
+    #if !jck_X_JcFrameQuality_f_LEGACY {
+        jss_JcFrameQuality();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFrameQuality[X_JcFrameQuality_f_LEGACY];
     jb1 = jr_ge(v_l__saved, jt1);
     if jxp return JNULL;
     jb3 = jb1;
     if jb3 {
-        jss_JcFrameQuality();
-        if jxp return JNULL;
+        #if !jck_X_JcFrameQuality_f_ULTRA {
+            jss_JcFrameQuality();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcFrameQuality[X_JcFrameQuality_f_ULTRA];
         jb2 = jr_le(v_l__saved, jt2);
         if jxp return JNULL;
@@ -187,8 +191,10 @@ i_JcBaseAdaptiveQuality_m_jm__restore_1 :: (jthis: JV, a1: JV) -> JV {
     if jb3 {
         jt3 = v_l__saved;
     } else {
-        jss_JcFrameQuality();
-        if jxp return JNULL;
+        #if !jck_X_JcFrameQuality_f_ULTRA {
+            jss_JcFrameQuality();
+            if jxp return JNULL;
+        }
         jt4 = jsv_JcFrameQuality[X_JcFrameQuality_f_ULTRA];
         jt3 = jt4;
     }
@@ -210,8 +216,10 @@ i_JcBaseAdaptiveQuality_m_jm__legacy_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = jr_getf(jthis, Q_f__qualityLevel);
     if jxp return JNULL;
-    jss_JcFrameQuality();
-    if jxp return JNULL;
+    #if !jck_X_JcFrameQuality_f_LEGACY {
+        jss_JcFrameQuality();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcFrameQuality[X_JcFrameQuality_f_LEGACY];
     return jB(jr_jeq(jt1, jt2));
 }
@@ -229,8 +237,10 @@ i_JcBaseAdaptiveQuality_m_jm__start_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__reset_0, JV.[]);
     if jxp return JNULL;
-    jss_JcFrameQuality();
-    if jxp return JNULL;
+    #if !jck_X_JcFrameQuality_f_NONE {
+        jss_JcFrameQuality();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFrameQuality[X_JcFrameQuality_f_NONE];
     jr_setf(jthis, Q_f__lastScene, jt1);
     if jxp return JNULL;
@@ -278,20 +288,26 @@ i_JcBaseAdaptiveQuality_m_jm__samplingDemo_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__scene_0, JV.[]);
     if jxp return JNULL;
-    jss_JcFrameQuality();
-    if jxp return JNULL;
+    #if !jck_X_JcFrameQuality_f_DEMO {
+        jss_JcFrameQuality();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcFrameQuality[X_JcFrameQuality_f_DEMO];
     if jr_jeq(jt2, jt3) {
         return jB(true);
     }
     jt1 = jr_getf(jthis, Q_f__lastScene);
     if jxp return JNULL;
-    jss_JcFrameQuality();
-    if jxp return JNULL;
-    jt2 = jsv_JcFrameQuality[X_JcFrameQuality_f_NONE];
-    if !jr_jeq(jt1, jt2) {
+    #if !jck_X_JcFrameQuality_f_NONE {
         jss_JcFrameQuality();
         if jxp return JNULL;
+    }
+    jt2 = jsv_JcFrameQuality[X_JcFrameQuality_f_NONE];
+    if !jr_jeq(jt1, jt2) {
+        #if !jck_X_JcFrameQuality_f_NONE {
+            jss_JcFrameQuality();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcFrameQuality[X_JcFrameQuality_f_NONE];
         jr_setf(jthis, Q_f__lastScene, jt1);
         if jxp return JNULL;
@@ -334,8 +350,10 @@ i_JcBaseAdaptiveQuality_m_jm__measure_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -
         if jxp return JNULL;
         jt1 = jt3;
     } else {
-        jss_JcFrameQuality();
-        if jxp return JNULL;
+        #if !jck_X_JcFrameQuality_f_NONE {
+            jss_JcFrameQuality();
+            if jxp return JNULL;
+        }
         jt4 = jsv_JcFrameQuality[X_JcFrameQuality_f_NONE];
         jt1 = jt4;
     }
@@ -352,8 +370,10 @@ i_JcBaseAdaptiveQuality_m_jm__measure_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -
         jt2 = jr_send(jt1, Z_jm__reset_0, JV.[]);
         if jxp return JNULL;
     }
-    jss_JcFrameQuality();
-    if jxp return JNULL;
+    #if !jck_X_JcFrameQuality_f_DEMO {
+        jss_JcFrameQuality();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFrameQuality[X_JcFrameQuality_f_DEMO];
     if !jr_jeq(v_l__scene, jt1) {
         return jB(false);
@@ -389,8 +409,10 @@ i_JcBaseAdaptiveQuality_m_jm__measure_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -
     }
     jr_setf(jthis, Q_f__reportedStable, v_l__stable);
     if jxp return JNULL;
-    jss_JcFrameQuality();
-    if jxp return JNULL;
+    #if !jck_X_JcFrameQuality_f_LEGACY {
+        jss_JcFrameQuality();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFrameQuality[X_JcFrameQuality_f_LEGACY];
     jr_setf(jthis, Q_f__pendingLegacy, jB((jr_jeq(v_l__result, jt1) && !(jr_tb(v_l__canRestartDemo)))));
     if jxp return JNULL;
@@ -502,19 +524,25 @@ s_JcBaseAdaptiveQuality_m_jm__scaledSize_2 :: (a1: JV, a2: JV) -> JV {
     jb1: bool;
     s_JcBaseAdaptiveQuality_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcFrameQuality();
-    if jxp return JNULL;
+    #if !jck_X_JcFrameQuality_f_LOW {
+        jss_JcFrameQuality();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFrameQuality[X_JcFrameQuality_f_LOW];
     jb1 = jr_jeq(v_l__level, jt1);
     if !jb1 {
-        jss_JcFrameQuality();
-        if jxp return JNULL;
+        #if !jck_X_JcFrameQuality_f_MEDIUM {
+            jss_JcFrameQuality();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcFrameQuality[X_JcFrameQuality_f_MEDIUM];
         jb1 = jr_jeq(v_l__level, jt2);
     }
     if jb1 {
-        jss_JcFrameQuality();
-        if jxp return JNULL;
+        #if !jck_X_JcFrameQuality_f_MEDIUM {
+            jss_JcFrameQuality();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcFrameQuality[X_JcFrameQuality_f_MEDIUM];
         if jr_jeq(v_l__level, jt1) {
             jt2 = jI(3);

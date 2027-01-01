@@ -124,6 +124,7 @@
 //@fld Q_f__ONE__EMPTY__STRING__ARRAY
 jsv_JcStoreFront: [1] JV;
 X_JcStoreFront_f_RESOURCES :: 0;
+jck_X_JcStoreFront_f_RESOURCES :: false;
 jsd_JcStoreFront :: () {
     jsv_JcStoreFront[0] = JNULL;
 }
@@ -841,8 +842,10 @@ i_JcStoreFront_m_jinit__JcStoreFront____1_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__getFormData_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -1105,8 +1108,10 @@ i_JcStoreFront_m_jm__isColumn_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jb1 = jr_jeq(jt3, jI(0));
     if !jb1 {
-        jss_JcUserData();
-        if jxp return JNULL;
+        #if !jck_X_JcUserData_f_MAINEMAIL {
+            jss_JcUserData();
+            if jxp return JNULL;
+        }
         jt4 = jsv_JcUserData[X_JcUserData_f_MAINEMAIL];
         jt5 = jr_send(v_l__columnName, Z_jm__compareTo_1, JV.[jt4]);
         if jxp return JNULL;
@@ -2419,8 +2424,10 @@ i_JcStoreFront_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -3227,8 +3234,10 @@ i_JcStoreFront_m_jm__install_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

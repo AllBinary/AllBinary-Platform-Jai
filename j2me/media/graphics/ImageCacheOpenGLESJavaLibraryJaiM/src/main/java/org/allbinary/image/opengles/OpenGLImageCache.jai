@@ -109,8 +109,10 @@ i_JcOpenGLImageCache_m_jinit__JcOpenGLImageCache_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__preResourceImageUtil, jt1);
     if jxp return JNULL;
-    jss_JcNullGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcNullGL10_f_NULL__GL10 {
+        jss_JcNullGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullGL10[X_JcNullGL10_f_NULL__GL10];
     jr_setf(jthis, Q_f__gl, jt1);
     if jxp return JNULL;
@@ -163,8 +165,10 @@ i_JcOpenGLImageCache_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
         jt3 = jr_aget(jt2, v_l__index);
         if jxp return JNULL;
         v_l__openGLESImage = jt3;
-        jss_JcOpenGLESImage();
-        if jxp return JNULL;
+        #if !jck_X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+            jss_JcOpenGLESImage();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE];
         if !jr_jeq(v_l__openGLESImage, jt1) {
             jt1 = jr_send(v_l__openGLESImage, Z_jm__set_1, JV.[v_l__gl]);
@@ -212,8 +216,10 @@ i_JcOpenGLImageCache_m_jm__createImage_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) 
     v_l__image = jt2;
     jt1 = jr_getf(jthis, Q_f__lock__OpenGLImageCache);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     if !jr_jeq(v_l__image, jt1) {
         jt1 = jr_getf(jthis, Q_f__list);
@@ -246,8 +252,10 @@ i_JcOpenGLImageCache_m_jm__createImageFromInputStream_2 :: (jthis: JV, a1: JV, a
     v_l__image = jt2;
     jt1 = jr_getf(jthis, Q_f__lock__OpenGLImageCache);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     if !jr_jeq(v_l__image, jt1) {
         jt1 = jr_getf(jthis, Q_f__list);

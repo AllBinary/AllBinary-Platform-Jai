@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullAudioFormat_0
 jsv_JcNullAudioFormat: [1] JV;
 X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT :: 0;
+jck_X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT :: false;
 jsd_JcNullAudioFormat :: () {
     jsv_JcNullAudioFormat[0] = JNULL;
 }
@@ -38,8 +39,10 @@ jdisp_JcNullAudioFormat :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcNullAudioFormat :: () -> JV {
     jt1, jt2: JV;
-    jss_JcAudioFormat__Encoding();
-    if jxp return JNULL;
+    #if !jck_X_JcAudioFormat__Encoding_f_PCM__UNSIGNED {
+        jss_JcAudioFormat__Encoding();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAudioFormat__Encoding[X_JcAudioFormat__Encoding_f_PCM__UNSIGNED];
     jt2 = s_JcAudioFormat_m_jnew_7(jt1, jD(0.0), jI(0), jI(0), jI(0), jD(0.0), jB(false));
     if jxp return JNULL;

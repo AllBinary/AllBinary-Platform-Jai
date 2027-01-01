@@ -20,6 +20,7 @@
 //@sel Z_jm__search____3_3
 jsv_JcDirectory: [1] JV;
 X_JcDirectory_f_instance :: 0;
+jck_X_JcDirectory_f_instance :: false;
 jsd_JcDirectory :: () {
     jsv_JcDirectory[0] = JNULL;
 }

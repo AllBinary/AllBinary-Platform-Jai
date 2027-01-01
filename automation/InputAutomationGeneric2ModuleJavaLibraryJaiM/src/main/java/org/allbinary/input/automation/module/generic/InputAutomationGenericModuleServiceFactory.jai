@@ -5,6 +5,7 @@
 //@fld Q_f__logUtil__InputAutomationGenericModuleServiceFactory
 jsv_JcInputAutomationGenericModuleServiceFactory: [1] JV;
 X_JcInputAutomationGenericModuleServiceFactory_f_inputAutomationGenericModuleServiceFactory :: 0;
+jck_X_JcInputAutomationGenericModuleServiceFactory_f_inputAutomationGenericModuleServiceFactory :: false;
 jsd_JcInputAutomationGenericModuleServiceFactory :: () {
     jsv_JcInputAutomationGenericModuleServiceFactory[0] = JNULL;
 }

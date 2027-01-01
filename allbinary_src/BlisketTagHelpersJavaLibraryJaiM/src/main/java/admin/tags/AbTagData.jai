@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcAbTagData_0
 jsv_JcAbTagData: [1] JV;
 X_JcAbTagData_f_PARENT :: 0;
+jck_X_JcAbTagData_f_PARENT :: true;
 jsd_JcAbTagData :: () {
     jsv_JcAbTagData[0] = JNULL;
+    s_JcAbTagData_m_jclinitBlockConst_0();
 }
 jci_JcAbTagData: bool;
 jcf_JcAbTagData: bool;
@@ -71,6 +73,10 @@ i_JcAbTagData_m_jinit__JcAbTagData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbTagData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAbTagData[X_JcAbTagData_f_PARENT] = jr_s("TAG_PARENT");
     return JNULL;
 }
 

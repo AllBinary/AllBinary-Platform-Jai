@@ -4,10 +4,13 @@
 //@sel Z_jinit__JcRemoteInfo_4
 jsv_JcRemoteInfo: [2] JV;
 X_JcRemoteInfo_f_NEW__PLAYER__ID :: 0;
+jck_X_JcRemoteInfo_f_NEW__PLAYER__ID :: true;
 X_JcRemoteInfo_f_REMOTE__INFO :: 1;
+jck_X_JcRemoteInfo_f_REMOTE__INFO :: false;
 jsd_JcRemoteInfo :: () {
     jsv_JcRemoteInfo[0] = jI(0);
     jsv_JcRemoteInfo[1] = JNULL;
+    s_JcRemoteInfo_m_jclinitBlockConst_0();
 }
 jci_JcRemoteInfo: bool;
 jcf_JcRemoteInfo: bool;
@@ -91,6 +94,10 @@ i_JcRemoteInfo_m_jinit__JcRemoteInfo_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcRemoteInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcRemoteInfo[X_JcRemoteInfo_f_NEW__PLAYER__ID] = jI(0);
     return JNULL;
 }
 

@@ -9,6 +9,7 @@
 //@fld Q_f__logUtil
 jsv_JcThreadFactoryUtil: [1] JV;
 X_JcThreadFactoryUtil_f_instance :: 0;
+jck_X_JcThreadFactoryUtil_f_instance :: false;
 jsd_JcThreadFactoryUtil :: () {
     jsv_JcThreadFactoryUtil[0] = JNULL;
 }
@@ -134,13 +135,17 @@ i_JcThreadFactoryUtil_m_jm__getInstanceType_2 :: (jthis: JV, a1: JV, a2: JV) -> 
     jt1 = s_JcJ2MEUtil_m_jm__isHTML_0();
     if jxp return JNULL;
     if jr_tb(jt1) {
-        jss_JcDemoCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcDemoCanvas_f_TYPE {
+            jss_JcDemoCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDemoCanvas[X_JcDemoCanvas_f_TYPE];
         jb1 = jr_jeq(v_l__type, jt1);
         if !jb1 {
-            jss_JcAllBinaryGameCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcAllBinaryGameCanvas_f_TYPE {
+                jss_JcAllBinaryGameCanvas();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcAllBinaryGameCanvas[X_JcAllBinaryGameCanvas_f_TYPE];
             jb1 = jr_jeq(v_l__type, jt2);
         }

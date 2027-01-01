@@ -96,20 +96,26 @@ i_JcEmailServerConfigurationView_m_jinit__JcEmailServerConfigurationView____1_1 
     jt1 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
     v_l__childNodeList = jt1;
-    jss_JcEmailServerConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcEmailServerConfigurationData_f_SERVER {
+        jss_JcEmailServerConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_SERVER];
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(jt1, v_l__childNodeList);
     if jxp return JNULL;
     v_l__server = jt2;
-    jss_JcEmailServerConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcEmailServerConfigurationData_f_ACCOUNT {
+        jss_JcEmailServerConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_ACCOUNT];
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(jt1, v_l__childNodeList);
     if jxp return JNULL;
     v_l__accountName = jt2;
-    jss_JcEmailServerConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcEmailServerConfigurationData_f_PASSWORD {
+        jss_JcEmailServerConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_PASSWORD];
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(jt1, v_l__childNodeList);
     if jxp return JNULL;
@@ -149,8 +155,10 @@ i_JcEmailServerConfigurationView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV 
     jt1 = jr_send(v_l__emailConfigurationMapping, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt1;
-    jss_JcEmailServerConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcEmailServerConfigurationData_f_NAME {
+        jss_JcEmailServerConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_NAME];
     jt2 = s_JcModDomHelper_m_jm__createNodeWithValueNodes_3(v_l__document, jt1, v_l__hashMap);
     if jxp return JNULL;

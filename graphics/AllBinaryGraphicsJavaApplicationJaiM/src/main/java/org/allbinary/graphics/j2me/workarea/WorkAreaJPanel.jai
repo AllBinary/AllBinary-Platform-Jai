@@ -55,6 +55,7 @@
 //@fld Q_f__innerJPanel
 jsv_JcWorkAreaJPanel: [1] JV;
 X_JcWorkAreaJPanel_f_document :: 0;
+jck_X_JcWorkAreaJPanel_f_document :: false;
 jsd_JcWorkAreaJPanel :: () {
     jsv_JcWorkAreaJPanel[0] = JNULL;
 }
@@ -388,8 +389,10 @@ i_JcWorkAreaJPanel_m_jinit__JcWorkAreaJPanel_2 :: (jthis: JV, a1: JV, a2: JV) ->
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLOGGING();
-            if jxp return JNULL;
+            #if !jck_X_JcLOGGING_f_LOADINGERROR {
+                jss_JcLOGGING();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLOGGING[X_JcLOGGING_f_LOADINGERROR];
             jt2 = s_JcLOGGING_m_jm__contains_1(jt1);
             if jxp return JNULL;
@@ -454,8 +457,10 @@ i_JcWorkAreaJPanel_m_jm__initMyComponents_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(v_l__gridBagConstraints, Q_f__gridwidth, jI(1));
     if jxp return JNULL;
-    jss_JcGridBagConstraints();
-    if jxp return JNULL;
+    #if !jck_X_JcGridBagConstraints_f_BOTH {
+        jss_JcGridBagConstraints();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGridBagConstraints[X_JcGridBagConstraints_f_BOTH];
     jr_setf(v_l__gridBagConstraints, Q_f__fill, jt1);
     if jxp return JNULL;
@@ -481,8 +486,10 @@ i_JcWorkAreaJPanel_m_jm__initMyComponents_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(v_l__gridBagConstraints, Q_f__gridwidth, jI(6));
     if jxp return JNULL;
-    jss_JcGridBagConstraints();
-    if jxp return JNULL;
+    #if !jck_X_JcGridBagConstraints_f_BOTH {
+        jss_JcGridBagConstraints();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGridBagConstraints[X_JcGridBagConstraints_f_BOTH];
     jr_setf(v_l__gridBagConstraints, Q_f__fill, jt1);
     if jxp return JNULL;
@@ -507,13 +514,17 @@ i_JcWorkAreaJPanel_m_jm__initMyComponents_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(v_l__gridBagConstraints, Q_f__gridy, jI(0));
     if jxp return JNULL;
-    jss_JcGridBagConstraints();
-    if jxp return JNULL;
+    #if !jck_X_JcGridBagConstraints_f_REMAINDER {
+        jss_JcGridBagConstraints();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGridBagConstraints[X_JcGridBagConstraints_f_REMAINDER];
     jr_setf(v_l__gridBagConstraints, Q_f__gridwidth, jt1);
     if jxp return JNULL;
-    jss_JcGridBagConstraints();
-    if jxp return JNULL;
+    #if !jck_X_JcGridBagConstraints_f_BOTH {
+        jss_JcGridBagConstraints();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGridBagConstraints[X_JcGridBagConstraints_f_BOTH];
     jr_setf(v_l__gridBagConstraints, Q_f__fill, jt1);
     if jxp return JNULL;
@@ -944,15 +955,19 @@ i_JcWorkAreaJPanel_m_jm__toDocument_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jsv_JcWorkAreaJPanel[X_JcWorkAreaJPanel_f_document] = jt2;
     jt1 = jsv_JcWorkAreaJPanel[X_JcWorkAreaJPanel_f_document];
-    jss_JcWorkAreaDom();
-    if jxp return JNULL;
+    #if !jck_X_JcWorkAreaDom_f_WORKAREA {
+        jss_JcWorkAreaDom();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_WORKAREA];
     jt3 = jr_send(jt1, Z_jm__createElement_1, JV.[jt2]);
     if jxp return JNULL;
     v_l__workAreaNode = jt3;
     jt1 = jsv_JcWorkAreaJPanel[X_JcWorkAreaJPanel_f_document];
-    jss_JcWorkAreaDom();
-    if jxp return JNULL;
+    #if !jck_X_JcWorkAreaDom_f_NAME {
+        jss_JcWorkAreaDom();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_NAME];
     jt3 = jr_send(jt1, Z_jm__createElement_1, JV.[jt2]);
     if jxp return JNULL;
@@ -966,8 +981,10 @@ i_JcWorkAreaJPanel_m_jm__toDocument_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__nameNode, Z_jm__appendChild_1, JV.[v_l__nameTextNode]);
     if jxp return JNULL;
     jt1 = jsv_JcWorkAreaJPanel[X_JcWorkAreaJPanel_f_document];
-    jss_JcWorkAreaDom();
-    if jxp return JNULL;
+    #if !jck_X_JcWorkAreaDom_f_FRAMES {
+        jss_JcWorkAreaDom();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWorkAreaDom[X_JcWorkAreaDom_f_FRAMES];
     jt3 = jr_send(jt1, Z_jm__createElement_1, JV.[jt2]);
     if jxp return JNULL;

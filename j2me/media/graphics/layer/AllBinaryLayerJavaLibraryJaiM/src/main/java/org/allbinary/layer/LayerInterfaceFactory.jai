@@ -10,6 +10,7 @@
 //@fld Q_f__HASHTABLE__LABEL
 jsv_JcLayerInterfaceFactory: [1] JV;
 X_JcLayerInterfaceFactory_f_SINGLETON :: 0;
+jck_X_JcLayerInterfaceFactory_f_SINGLETON :: false;
 jsd_JcLayerInterfaceFactory :: () {
     jsv_JcLayerInterfaceFactory[0] = JNULL;
 }
@@ -150,8 +151,10 @@ i_JcLayerInterfaceFactory_m_jm__getNexInstance_4 :: (jthis: JV, a1: JV, a2: JV, 
     if jxp return JNULL;
     jt10 = jr_send(jt1, Z_jm__putF_3, JV.[jt8, jthis, jt9]);
     if jxp return JNULL;
-    jss_JcLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcLayer_f_ID {
+        jss_JcLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLayer[X_JcLayer_f_ID];
     jt2 = jr_send(v_l__hashtable, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;

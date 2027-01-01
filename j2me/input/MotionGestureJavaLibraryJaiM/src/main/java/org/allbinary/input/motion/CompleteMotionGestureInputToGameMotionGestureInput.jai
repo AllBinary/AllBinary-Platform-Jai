@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcCompleteMotionGestureInputToGameMotionGestureInput: [1] JV;
 X_JcCompleteMotionGestureInputToGameMotionGestureInput_f_instance :: 0;
+jck_X_JcCompleteMotionGestureInputToGameMotionGestureInput_f_instance :: false;
 jsd_JcCompleteMotionGestureInputToGameMotionGestureInput :: () {
     jsv_JcCompleteMotionGestureInputToGameMotionGestureInput[0] = JNULL;
 }

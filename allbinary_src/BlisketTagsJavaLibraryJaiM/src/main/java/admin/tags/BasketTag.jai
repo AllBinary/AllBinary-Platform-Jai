@@ -160,8 +160,10 @@ i_JcBasketTag_m_jm__isBasketEmpty_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -229,8 +231,10 @@ i_JcBasketTag_m_jm__addItemToBasket_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to add item from Basket");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -298,8 +302,10 @@ i_JcBasketTag_m_jm__removeItemFromBasket_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to remove item from Basket");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -367,8 +373,10 @@ i_JcBasketTag_m_jm__adjustBasket_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to Adjust Basket");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -418,8 +426,10 @@ i_JcBasketTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jt1 = jr_getf(jthis, Q_f__command);
             if jxp break jty1;
-            jss_JcBasketData();
-            if jxp break jty1;
+            #if !jck_X_JcBasketData_f_INSERT {
+                jss_JcBasketData();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcBasketData[X_JcBasketData_f_INSERT];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp break jty1;
@@ -437,8 +447,10 @@ i_JcBasketTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             } else {
                 jt1 = jr_getf(jthis, Q_f__command);
                 if jxp break jty1;
-                jss_JcBasketData();
-                if jxp break jty1;
+                #if !jck_X_JcBasketData_f_DELETE {
+                    jss_JcBasketData();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcBasketData[X_JcBasketData_f_DELETE];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp break jty1;
@@ -448,8 +460,10 @@ i_JcBasketTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                 } else {
                     jt1 = jr_getf(jthis, Q_f__command);
                     if jxp break jty1;
-                    jss_JcBasketData();
-                    if jxp break jty1;
+                    #if !jck_X_JcBasketData_f_ADJUST {
+                        jss_JcBasketData();
+                        if jxp break jty1;
+                    }
                     jt2 = jsv_JcBasketData[X_JcBasketData_f_ADJUST];
                     jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                     if jxp break jty1;
@@ -459,8 +473,10 @@ i_JcBasketTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                     } else {
                         jt1 = jr_getf(jthis, Q_f__command);
                         if jxp break jty1;
-                        jss_JcBasketData();
-                        if jxp break jty1;
+                        #if !jck_X_JcBasketData_f_ISEMPTY {
+                            jss_JcBasketData();
+                            if jxp break jty1;
+                        }
                         jt2 = jsv_JcBasketData[X_JcBasketData_f_ISEMPTY];
                         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                         if jxp break jty1;
@@ -472,8 +488,10 @@ i_JcBasketTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                                 if jxp break jty1;
                                 return jt1;
                             } else {
-                                jss_JcCustomTagSupport();
-                                if jxp break jty1;
+                                #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                                    jss_JcCustomTagSupport();
+                                    if jxp break jty1;
+                                }
                                 jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
                                 return jt1;
                             }
@@ -482,8 +500,10 @@ i_JcBasketTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                 }
             }
         }
-        jss_JcCustomTagSupport();
-        if jxp break jty1;
+        #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+            jss_JcCustomTagSupport();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
         return jt1;
         break jty1;
@@ -498,8 +518,10 @@ i_JcBasketTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcCustomTagSupport();
-            if jxp return JNULL;
+            #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                jss_JcCustomTagSupport();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
             return jt1;
         } else if jr_catch_match(jex1, string.["JcException"]) {
@@ -510,8 +532,10 @@ i_JcBasketTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcCustomTagSupport();
-            if jxp return JNULL;
+            #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                jss_JcCustomTagSupport();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
             return jt1;
         }

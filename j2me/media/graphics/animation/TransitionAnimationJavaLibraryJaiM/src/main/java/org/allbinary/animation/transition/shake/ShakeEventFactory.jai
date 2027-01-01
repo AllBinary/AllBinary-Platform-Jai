@@ -9,6 +9,7 @@
 //@fld Q_f__LARGE
 jsv_JcShakeEventFactory: [1] JV;
 X_JcShakeEventFactory_f_instance :: 0;
+jck_X_JcShakeEventFactory_f_instance :: false;
 jsd_JcShakeEventFactory :: () {
     jsv_JcShakeEventFactory[0] = JNULL;
 }

@@ -4,12 +4,16 @@
 //@sel Z_jinit__JcAllBinaryMediaManager_0
 jsv_JcAllBinaryMediaManager: [3] JV;
 X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT :: false;
 X_JcAllBinaryMediaManager_f_THIS :: 1;
+jck_X_JcAllBinaryMediaManager_f_THIS :: true;
 X_JcAllBinaryMediaManager_f_mostUsedTotal :: 2;
+jck_X_JcAllBinaryMediaManager_f_mostUsedTotal :: false;
 jsd_JcAllBinaryMediaManager :: () {
     jsv_JcAllBinaryMediaManager[0] = JNULL;
     jsv_JcAllBinaryMediaManager[1] = JNULL;
     jsv_JcAllBinaryMediaManager[2] = jI(0);
+    s_JcAllBinaryMediaManager_m_jclinitBlockConst_0();
 }
 jci_JcAllBinaryMediaManager: bool;
 jcf_JcAllBinaryMediaManager: bool;
@@ -300,16 +304,20 @@ s_JcAllBinaryMediaManager_m_jm__createPlayer_1 :: (a1: JV) -> JV {
                 jt10 = jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS];
                 jt11 = jr_send(v_l__logUtil, Z_jm__put_4, JV.[jt9, jt10, jr_s("createPlayer"), v_l__e]);
                 if jxp return JNULL;
-                jss_JcNoPlayer();
-                if jxp return JNULL;
+                #if !jck_X_JcNoPlayer_f_NO__PLAYER {
+                    jss_JcNoPlayer();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER];
                 return jt1;
             }
         }
         if jxp return JNULL;
     } else {
-        jss_JcNoPlayer();
-        if jxp return JNULL;
+        #if !jck_X_JcNoPlayer_f_NO__PLAYER {
+            jss_JcNoPlayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcNoPlayer[X_JcNoPlayer_f_NO__PLAYER];
         return jt1;
     }
@@ -345,5 +353,9 @@ s_JcAllBinaryMediaManager_m_jm__isInitialized_0 :: () -> JV {
     s_JcAllBinaryMediaManager_m_jclinit_0();
     if jxp return JNULL;
     return jB(true);
+}
+s_JcAllBinaryMediaManager_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAllBinaryMediaManager[X_JcAllBinaryMediaManager_f_THIS] = jr_s("AllBinaryMediaManagerAndroid");
+    return JNULL;
 }
 

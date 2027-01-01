@@ -79,40 +79,50 @@ s_JcCanvasUtil_m_jm__getKeyName_1 :: (a1: JV) -> JV {
     jt1 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
     v_l__commonPhoneStrings = jt1;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
     if jr_jeq(v_l__key, jt1) {
         jt1 = jr_getf(v_l__commonPhoneStrings, Q_f__UP);
         if jxp return JNULL;
         return jt1;
     } else {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_DOWN {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
         if jr_jeq(v_l__key, jt1) {
             jt1 = jr_getf(v_l__commonPhoneStrings, Q_f__DOWN);
             if jxp return JNULL;
             return jt1;
         } else {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_RIGHT {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
             if jr_jeq(v_l__key, jt1) {
                 jt1 = jr_getf(v_l__commonPhoneStrings, Q_f__RIGHT);
                 if jxp return JNULL;
                 return jt1;
             } else {
-                jss_JcCanvas();
-                if jxp return JNULL;
+                #if !jck_X_JcCanvas_f_LEFT {
+                    jss_JcCanvas();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
                 if jr_jeq(v_l__key, jt1) {
                     jt1 = jr_getf(v_l__commonPhoneStrings, Q_f__LEFT);
                     if jxp return JNULL;
                     return jt1;
                 } else {
-                    jss_JcCanvas();
-                    if jxp return JNULL;
+                    #if !jck_X_JcCanvas_f_FIRE {
+                        jss_JcCanvas();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcCanvas[X_JcCanvas_f_FIRE];
                     if jr_jeq(v_l__key, jt1) {
                         jt1 = jr_getf(v_l__commonPhoneStrings, Q_f__FIRE);

@@ -8,6 +8,7 @@
 //@sel Z_jm__onTitleProgressBarSetProgress_1
 jsv_JcNullProgressActivity: [1] JV;
 X_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY :: 0;
+jck_X_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY :: false;
 jsd_JcNullProgressActivity :: () {
     jsv_JcNullProgressActivity[0] = JNULL;
 }

@@ -8,6 +8,7 @@
 //@fld Q_f__logUtil
 jsv_JcCloudStreamUtil: [1] JV;
 X_JcCloudStreamUtil_f_instance :: 0;
+jck_X_JcCloudStreamUtil_f_instance :: false;
 jsd_JcCloudStreamUtil :: () {
     jsv_JcCloudStreamUtil[0] = JNULL;
 }
@@ -113,8 +114,10 @@ i_JcCloudStreamUtil_m_jm__getFile_1 :: (jthis: JV, a1: JV) -> JV {
     jb1 = jr_gt(v_l__available, jI(0));
     if jxp return JNULL;
     if jb1 {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -152,8 +155,10 @@ i_JcCloudStreamUtil_m_jm__getFileAnyWhere_1 :: (jthis: JV, a1: JV) -> JV {
     jb1 = jr_gt(v_l__available, jI(0));
     if jxp return JNULL;
     if jb1 {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -183,8 +188,10 @@ i_JcCloudStreamUtil_m_jm__getFileAnyWhere_1 :: (jthis: JV, a1: JV) -> JV {
         jb1 = jr_gt(v_l__available, jI(0));
         if jxp return JNULL;
         if jb1 {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -223,8 +230,10 @@ i_JcCloudStreamUtil_m_jm__getFileLocal_1 :: (jthis: JV, a1: JV) -> JV {
     jb1 = jr_gt(v_l__available, jI(0));
     if jxp return JNULL;
     if jb1 {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;

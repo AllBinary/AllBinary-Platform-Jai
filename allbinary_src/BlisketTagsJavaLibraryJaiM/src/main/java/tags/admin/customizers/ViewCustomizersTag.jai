@@ -100,8 +100,10 @@ i_JcViewCustomizersTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcStoreValidationTransformTag();
-            if jxp return JNULL;
+            #if !jck_X_JcStoreValidationTransformTag_f_SKIP__BODY {
+                jss_JcStoreValidationTransformTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcStoreValidationTransformTag[X_JcStoreValidationTransformTag_f_SKIP__BODY];
             return jt1;
         }

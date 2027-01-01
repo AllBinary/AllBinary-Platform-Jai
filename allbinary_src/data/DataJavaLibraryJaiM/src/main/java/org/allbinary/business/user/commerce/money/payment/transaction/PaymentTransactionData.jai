@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPaymentTransactionData_0
 jsv_JcPaymentTransactionData: [1] JV;
 X_JcPaymentTransactionData_f_NAME :: 0;
+jck_X_JcPaymentTransactionData_f_NAME :: false;
 jsd_JcPaymentTransactionData :: () {
     jsv_JcPaymentTransactionData[0] = JNULL;
 }

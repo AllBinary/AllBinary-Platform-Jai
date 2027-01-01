@@ -6,6 +6,7 @@
 //@fld Q_f__PATH__START
 jsv_JcFilePathData: [1] JV;
 X_JcFilePathData_f_instance :: 0;
+jck_X_JcFilePathData_f_instance :: false;
 jsd_JcFilePathData :: () {
     jsv_JcFilePathData[0] = JNULL;
 }

@@ -6,6 +6,7 @@
 //@fld Q_f__commonSeps
 jsv_JcFileUnamedUtil: [1] JV;
 X_JcFileUnamedUtil_f_instance :: 0;
+jck_X_JcFileUnamedUtil_f_instance :: false;
 jsd_JcFileUnamedUtil :: () {
     jsv_JcFileUnamedUtil[0] = JNULL;
 }

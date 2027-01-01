@@ -8,6 +8,7 @@
 //@fld Q_f__componentFactory
 jsv_JcPCComponentFactory: [1] JV;
 X_JcPCComponentFactory_f_instance :: 0;
+jck_X_JcPCComponentFactory_f_instance :: false;
 jsd_JcPCComponentFactory :: () {
     jsv_JcPCComponentFactory[0] = JNULL;
 }
@@ -236,8 +237,10 @@ i_JcPCComponentFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
             jt1 = s_JcCommonStrings_m_jm__getInstance_0();
             if jxp return JNULL;
             v_l__commonStrings = jt1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

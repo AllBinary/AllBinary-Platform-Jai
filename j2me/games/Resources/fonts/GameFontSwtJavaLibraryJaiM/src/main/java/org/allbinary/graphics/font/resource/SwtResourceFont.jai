@@ -8,6 +8,7 @@
 //@fld Q_f__INSTALL
 jsv_JcSwtResourceFont: [1] JV;
 X_JcSwtResourceFont_f_instance :: 0;
+jck_X_JcSwtResourceFont_f_instance :: false;
 jsd_JcSwtResourceFont :: () {
     jsv_JcSwtResourceFont[0] = JNULL;
 }

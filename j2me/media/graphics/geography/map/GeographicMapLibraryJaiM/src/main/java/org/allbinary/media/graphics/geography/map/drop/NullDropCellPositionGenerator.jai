@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullDropCellPositionGenerator_0
 jsv_JcNullDropCellPositionGenerator: [1] JV;
 X_JcNullDropCellPositionGenerator_f_instance :: 0;
+jck_X_JcNullDropCellPositionGenerator_f_instance :: false;
 jsd_JcNullDropCellPositionGenerator :: () {
     jsv_JcNullDropCellPositionGenerator[0] = JNULL;
 }

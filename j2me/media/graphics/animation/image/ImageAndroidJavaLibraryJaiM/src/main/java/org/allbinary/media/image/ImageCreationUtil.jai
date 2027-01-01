@@ -6,6 +6,7 @@
 //@sel Z_jm__createImage_4
 jsv_JcImageCreationUtil: [1] JV;
 X_JcImageCreationUtil_f_instance :: 0;
+jck_X_JcImageCreationUtil_f_instance :: false;
 jsd_JcImageCreationUtil :: () {
     jsv_JcImageCreationUtil[0] = JNULL;
 }

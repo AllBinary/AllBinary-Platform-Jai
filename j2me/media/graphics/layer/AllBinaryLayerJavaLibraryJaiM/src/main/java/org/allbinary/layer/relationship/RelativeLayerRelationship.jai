@@ -85,8 +85,10 @@ i_JcRelativeLayerRelationship_m_jinit__JcRelativeLayerRelationship_3 :: (jthis: 
     jt1: JV;
     jt1 = i_JcRelativeRelationship_m_jinit__JcRelativeRelationship_2(jthis, v_l__point, v_l__typesAllowedList);
     if jxp return JNULL;
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
     jr_setf(jthis, Q_f__layer, jt1);
     if jxp return JNULL;

@@ -18,6 +18,7 @@
 //@fld Q_f__unknownSpecificOSAllowed
 jsv_JcOperatingSystems: [1] JV;
 X_JcOperatingSystems_f_instance :: 0;
+jck_X_JcOperatingSystems_f_instance :: false;
 jsd_JcOperatingSystems :: () {
     jsv_JcOperatingSystems[0] = JNULL;
 }

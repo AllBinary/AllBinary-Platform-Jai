@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstance_7
 jsv_JcSimpleGeographicMapCellPositionFactory: [1] JV;
 X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION :: 0;
+jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION :: false;
 jsd_JcSimpleGeographicMapCellPositionFactory :: () {
     jsv_JcSimpleGeographicMapCellPositionFactory[0] = JNULL;
 }

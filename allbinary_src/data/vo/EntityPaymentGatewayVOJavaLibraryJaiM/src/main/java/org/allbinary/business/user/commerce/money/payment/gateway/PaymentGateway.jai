@@ -383,8 +383,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__storeName, jt4);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_NAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -404,8 +406,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__enable, jt5);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_METHOD {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_METHOD];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -415,8 +419,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__paymentMethod, jt4);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_MODE {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_MODE];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -426,8 +432,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__mode, jt4);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_TESTPROTOCOL {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_TESTPROTOCOL];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -437,8 +445,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__testProtocol, jt4);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_TESTSERVER {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_TESTSERVER];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -448,8 +458,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__testServer, jt4);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_TESTPORT {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_TESTPORT];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -459,8 +471,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__testPort, jt4);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_TESTPATH {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_TESTPATH];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -474,8 +488,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__testPath, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SERVERPROTOCOL {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SERVERPROTOCOL];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -489,8 +505,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__serverProtocol, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SERVER {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SERVER];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -504,8 +522,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__server, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SERVERPORT {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SERVERPORT];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -519,8 +539,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__serverPort, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SERVERPATH {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SERVERPATH];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -534,8 +556,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__serverPath, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -549,8 +573,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__userName, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_PASSWORD {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserData[X_JcUserData_f_PASSWORD];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -564,8 +590,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__password, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_TIMEOUT {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_TIMEOUT];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -579,8 +607,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__timeout, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYPROTOCOL {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYPROTOCOL];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -594,8 +624,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__proxyProtocol, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYSERVER {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYSERVER];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -609,8 +641,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__proxyServer, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYPORT {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYPORT];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -624,8 +658,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__proxyPort, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYPATH {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYPATH];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -639,8 +675,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__proxyPath, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYUSERNAME {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYUSERNAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -654,8 +692,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__proxyUserName, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYPASSWORD {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYPASSWORD];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -669,8 +709,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__proxyPassword, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYTIMEOUT {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYTIMEOUT];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -684,8 +726,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__proxyTimeout, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SPECIAL1 {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL1];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -699,8 +743,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__special1, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SPECIAL2 {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL2];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -714,8 +760,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__special2, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SPECIAL3 {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL3];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -729,8 +777,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__special3, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SPECIAL4 {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL4];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -744,8 +794,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__special4, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SPECIAL5 {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL5];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -759,8 +811,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__special5, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SPECIAL6 {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL6];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -774,8 +828,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__special6, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SPECIAL7 {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL7];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -789,8 +845,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__special7, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SPECIAL8 {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL8];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -804,8 +862,10 @@ i_JcPaymentGateway_m_jm__getFormData_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__special8, v_l__empty);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SPECIAL9 {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL9];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1295,8 +1355,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt3, jt4]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_NAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1304,8 +1366,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_METHOD {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_METHOD];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1313,8 +1377,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_MODE {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_MODE];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1322,8 +1388,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_TESTPROTOCOL {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_TESTPROTOCOL];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1331,8 +1399,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_TESTSERVER {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_TESTSERVER];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1340,8 +1410,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_TESTPORT {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_TESTPORT];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1349,8 +1421,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_TESTPATH {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_TESTPATH];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1358,8 +1432,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SERVERPROTOCOL {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SERVERPROTOCOL];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1367,8 +1443,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SERVER {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SERVER];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1376,8 +1454,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SERVERPORT {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SERVERPORT];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1385,8 +1465,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_SERVERPATH {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SERVERPATH];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1395,14 +1477,18 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
     if jr_tb(v_l__isEncrypted) {
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_CRYPTNUM {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_CRYPTNUM];
         jt2 = s_JcSuperCrypt_m_jnew_1(jt1);
         if jxp return JNULL;
         v_l__superCrypt = jt2;
-        jss_JcUserData();
-        if jxp return JNULL;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1412,8 +1498,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt4]);
         if jxp return JNULL;
-        jss_JcUserData();
-        if jxp return JNULL;
+        #if !jck_X_JcUserData_f_PASSWORD {
+            jss_JcUserData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_PASSWORD];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1424,8 +1512,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt4]);
         if jxp return JNULL;
     } else {
-        jss_JcUserData();
-        if jxp return JNULL;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1433,8 +1523,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
         if jxp return JNULL;
-        jss_JcUserData();
-        if jxp return JNULL;
+        #if !jck_X_JcUserData_f_PASSWORD {
+            jss_JcUserData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_PASSWORD];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1443,8 +1535,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
         if jxp return JNULL;
     }
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_TIMEOUT {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_TIMEOUT];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1452,8 +1546,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYPROTOCOL {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYPROTOCOL];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1461,8 +1557,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYSERVER {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYSERVER];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1470,8 +1568,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYPORT {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYPORT];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1479,8 +1579,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYPATH {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYPATH];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1488,8 +1590,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYUSERNAME {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYUSERNAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1497,8 +1601,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYPASSWORD {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYPASSWORD];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1506,8 +1612,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_PROXYTIMEOUT {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_PROXYTIMEOUT];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -1516,14 +1624,18 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
     jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
     if jr_tb(v_l__isEncrypted) {
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_CRYPTNUM {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_CRYPTNUM];
         jt2 = s_JcSuperCrypt_m_jnew_1(jt1);
         if jxp return JNULL;
         v_l__superCrypt = jt2;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL1 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL1];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1533,8 +1645,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt4]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL2 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL2];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1544,8 +1658,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt4]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL3 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL3];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1555,8 +1671,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt4]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL4 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL4];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1566,8 +1684,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt4]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL5 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL5];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1577,8 +1697,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt4]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL6 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL6];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1588,8 +1710,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt4]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL7 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL7];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1599,8 +1723,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt4]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL8 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL8];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1611,8 +1737,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         jt5 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt4]);
         if jxp return JNULL;
     } else {
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL1 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL1];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1620,8 +1748,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL2 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL2];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1629,8 +1759,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL3 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL3];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1638,8 +1770,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL4 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL4];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1647,8 +1781,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL5 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL5];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1656,8 +1792,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL6 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL6];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1665,8 +1803,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL7 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL7];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1674,8 +1814,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL8 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL8];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1683,8 +1825,10 @@ i_JcPaymentGateway_m_jm__toHashMap_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt4 = jr_send(v_l__paymentGatewayHashMap, Z_jm__put_2, JV.[jt2, jt3]);
         if jxp return JNULL;
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_SPECIAL9 {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_SPECIAL9];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp return JNULL;
@@ -1772,8 +1916,10 @@ i_JcPaymentGateway_m_jm__toVector_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_send(v_l__updateVector, Z_jm__add_1, JV.[jt1]);
     if jxp return JNULL;
     if jr_tb(v_l__isEncrypted) {
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_CRYPTNUM {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_CRYPTNUM];
         jt2 = s_JcSuperCrypt_m_jnew_1(jt1);
         if jxp return JNULL;
@@ -1833,8 +1979,10 @@ i_JcPaymentGateway_m_jm__toVector_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_send(v_l__updateVector, Z_jm__add_1, JV.[jt1]);
     if jxp return JNULL;
     if jr_tb(v_l__isEncrypted) {
-        jss_JcPaymentGatewayData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentGatewayData_f_CRYPTNUM {
+            jss_JcPaymentGatewayData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_CRYPTNUM];
         jt2 = s_JcSuperCrypt_m_jnew_1(jt1);
         if jxp return JNULL;

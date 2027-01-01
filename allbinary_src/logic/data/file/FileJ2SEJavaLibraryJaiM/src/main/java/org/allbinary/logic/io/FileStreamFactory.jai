@@ -7,6 +7,7 @@
 //@sel Z_jm__delete_2
 jsv_JcFileStreamFactory: [1] JV;
 X_JcFileStreamFactory_f_SINGLETON :: 0;
+jck_X_JcFileStreamFactory_f_SINGLETON :: false;
 jsd_JcFileStreamFactory :: () {
     jsv_JcFileStreamFactory[0] = JNULL;
 }

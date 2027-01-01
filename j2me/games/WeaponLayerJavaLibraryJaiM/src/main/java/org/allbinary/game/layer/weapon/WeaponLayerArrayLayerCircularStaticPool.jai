@@ -12,6 +12,7 @@
 //@fld Q_f__THREE__WEAPONLAYER__ARRAY
 jsv_JcWeaponLayerArrayLayerCircularStaticPool: [1] JV;
 X_JcWeaponLayerArrayLayerCircularStaticPool_f_instance :: 0;
+jck_X_JcWeaponLayerArrayLayerCircularStaticPool_f_instance :: false;
 jsd_JcWeaponLayerArrayLayerCircularStaticPool :: () {
     jsv_JcWeaponLayerArrayLayerCircularStaticPool[0] = JNULL;
 }

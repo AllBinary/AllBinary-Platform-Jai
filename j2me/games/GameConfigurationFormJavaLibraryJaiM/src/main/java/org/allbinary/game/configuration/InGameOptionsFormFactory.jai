@@ -8,6 +8,7 @@
 //@fld Q_f__SINGLETON
 jsv_JcInGameOptionsFormFactory: [1] JV;
 X_JcInGameOptionsFormFactory_f_instance :: 0;
+jck_X_JcInGameOptionsFormFactory_f_instance :: false;
 jsd_JcInGameOptionsFormFactory :: () {
     jsv_JcInGameOptionsFormFactory[0] = JNULL;
 }

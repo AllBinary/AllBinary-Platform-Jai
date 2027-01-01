@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNoDragVelocityBehavior_0
 jsv_JcNoDragVelocityBehavior: [1] JV;
 X_JcNoDragVelocityBehavior_f_instance :: 0;
+jck_X_JcNoDragVelocityBehavior_f_instance :: false;
 jsd_JcNoDragVelocityBehavior :: () {
     jsv_JcNoDragVelocityBehavior[0] = JNULL;
 }

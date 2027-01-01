@@ -356,8 +356,10 @@ i_JcTransformInfoTag_m_jm__setType_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_send(jt1, Z_jm__put_2, JV.[jt3, jt4]);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -413,8 +415,10 @@ i_JcTransformInfoTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcModifyTag();
-            if jxp return JNULL;
+            #if !jck_X_JcModifyTag_f_SKIP__BODY {
+                jss_JcModifyTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcModifyTag[X_JcModifyTag_f_SKIP__BODY];
             return jt1;
         }

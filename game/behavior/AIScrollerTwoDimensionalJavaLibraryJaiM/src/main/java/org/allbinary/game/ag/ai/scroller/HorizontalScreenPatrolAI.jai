@@ -14,6 +14,7 @@
 //@fld Q_f__sound
 jsv_JcHorizontalScreenPatrolAI: [1] JV;
 X_JcHorizontalScreenPatrolAI_f_SOUND :: 0;
+jck_X_JcHorizontalScreenPatrolAI_f_SOUND :: false;
 jsd_JcHorizontalScreenPatrolAI :: () {
     jsv_JcHorizontalScreenPatrolAI[0] = JNULL;
 }
@@ -103,8 +104,10 @@ i_JcHorizontalScreenPatrolAI_m_jinit__JcHorizontalScreenPatrolAI_3 :: (jthis: JV
     jt1, jt2: JV;
     jt1 = i_JcBasicAI_m_jinit__JcBasicAI_2(jthis, v_l__ownerLayerInterface, v_l__gameInput);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     jr_setf(jthis, Q_f__keyDirection, jt1);
     if jxp return JNULL;
@@ -240,8 +243,10 @@ i_JcHorizontalScreenPatrolAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
             jb3 = jb2;
         }
         if jb3 {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_KEY__NUM1 {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
             jt2 = jr_supsend(jthis, jdesc_JcBasicAI(), Z_jm__processKeyAI_1, JV.[jt1]);
             if jxp return JNULL;
@@ -271,8 +276,10 @@ i_JcHorizontalScreenPatrolAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
             if jb1 {
                 jr_setf(jthis, Q_f__firedIndex, jI(0));
                 if jxp return JNULL;
-                jss_JcInteger();
-                if jxp return JNULL;
+                #if !jck_X_JcInteger_f_MIN__VALUE {
+                    jss_JcInteger();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
                 jr_setf(jthis, Q_f__firingX, jt1);
                 if jxp return JNULL;

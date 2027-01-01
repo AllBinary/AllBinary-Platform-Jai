@@ -5,6 +5,7 @@
 //@fld Q_f__paintable
 jsv_JcFullScreenPaintableFactory: [1] JV;
 X_JcFullScreenPaintableFactory_f_instance :: 0;
+jck_X_JcFullScreenPaintableFactory_f_instance :: false;
 jsd_JcFullScreenPaintableFactory :: () {
     jsv_JcFullScreenPaintableFactory[0] = JNULL;
 }

@@ -7,6 +7,7 @@
 //@fld Q_f__CONFIG
 jsv_JcAdvertisementCampaignData: [1] JV;
 X_JcAdvertisementCampaignData_f_instance :: 0;
+jck_X_JcAdvertisementCampaignData_f_instance :: false;
 jsd_JcAdvertisementCampaignData :: () {
     jsv_JcAdvertisementCampaignData[0] = JNULL;
 }

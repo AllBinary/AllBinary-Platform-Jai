@@ -9,6 +9,7 @@
 //@fld Q_f__list
 jsv_JcGeographicMapEventHandler: [1] JV;
 X_JcGeographicMapEventHandler_f_instance :: 0;
+jck_X_JcGeographicMapEventHandler_f_instance :: false;
 jsd_JcGeographicMapEventHandler :: () {
     jsv_JcGeographicMapEventHandler[0] = JNULL;
 }

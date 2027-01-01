@@ -11,6 +11,7 @@
 //@fld Q_f__CLOSED
 jsv_JcPlayerStateUtil: [1] JV;
 X_JcPlayerStateUtil_f_instance :: 0;
+jck_X_JcPlayerStateUtil_f_instance :: false;
 jsd_JcPlayerStateUtil :: () {
     jsv_JcPlayerStateUtil[0] = JNULL;
 }
@@ -115,40 +116,50 @@ s_JcPlayerStateUtil_m_jm__getInstance_0 :: () -> JV {
 i_JcPlayerStateUtil_m_jm__convert_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__state: JV = a1;
     jt1, jt2: JV;
-    jss_JcPlayer();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayer_f_UNREALIZED {
+        jss_JcPlayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPlayer[X_JcPlayer_f_UNREALIZED];
     if jr_jeq(v_l__state, jt1) {
         jt1 = jr_getf(jthis, Q_f__UNREALIZED);
         if jxp return JNULL;
         return jt1;
     } else {
-        jss_JcPlayer();
-        if jxp return JNULL;
+        #if !jck_X_JcPlayer_f_REALIZED {
+            jss_JcPlayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPlayer[X_JcPlayer_f_REALIZED];
         if jr_jeq(v_l__state, jt1) {
             jt1 = jr_getf(jthis, Q_f__REALIZED);
             if jxp return JNULL;
             return jt1;
         } else {
-            jss_JcPlayer();
-            if jxp return JNULL;
+            #if !jck_X_JcPlayer_f_PREFETCHED {
+                jss_JcPlayer();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcPlayer[X_JcPlayer_f_PREFETCHED];
             if jr_jeq(v_l__state, jt1) {
                 jt1 = jr_getf(jthis, Q_f__PREFETCHED);
                 if jxp return JNULL;
                 return jt1;
             } else {
-                jss_JcPlayer();
-                if jxp return JNULL;
+                #if !jck_X_JcPlayer_f_STARTED {
+                    jss_JcPlayer();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcPlayer[X_JcPlayer_f_STARTED];
                 if jr_jeq(v_l__state, jt1) {
                     jt1 = jr_getf(jthis, Q_f__STARTED);
                     if jxp return JNULL;
                     return jt1;
                 } else {
-                    jss_JcPlayer();
-                    if jxp return JNULL;
+                    #if !jck_X_JcPlayer_f_CLOSED {
+                        jss_JcPlayer();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcPlayer[X_JcPlayer_f_CLOSED];
                     if jr_jeq(v_l__state, jt1) {
                         jt1 = jr_getf(jthis, Q_f__CLOSED);

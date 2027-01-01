@@ -13,6 +13,7 @@
 //@fld Q_f__z
 jsv_JcRelativeRelationship: [1] JV;
 X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP :: 0;
+jck_X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP :: false;
 jsd_JcRelativeRelationship :: () {
     jsv_JcRelativeRelationship[0] = JNULL;
 }

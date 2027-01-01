@@ -7,6 +7,7 @@
 //@fld Q_f__name
 jsv_JcFeature: [1] JV;
 X_JcFeature_f_hashtable :: 0;
+jck_X_JcFeature_f_hashtable :: false;
 jsd_JcFeature :: () {
     jsv_JcFeature[0] = JNULL;
 }

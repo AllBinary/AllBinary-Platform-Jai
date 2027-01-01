@@ -77,8 +77,10 @@ s_JcProfileActionScriptOutputFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
     s_JcProfileActionScriptOutputFactory_m_jclinit_0();
     if jxp return JNULL;
     v_l__profileActionScriptOutputInterface = JNULL;
-    jss_JcImageActionScriptOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcImageActionScriptOutputData_f_NAME {
+        jss_JcImageActionScriptOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageActionScriptOutputData[X_JcImageActionScriptOutputData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;

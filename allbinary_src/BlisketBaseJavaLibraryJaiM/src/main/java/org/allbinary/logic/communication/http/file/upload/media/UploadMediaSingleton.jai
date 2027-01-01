@@ -15,7 +15,9 @@
 //@fld Q_f__writerFileTypesHashMap
 jsv_JcUploadMediaSingleton: [2] JV;
 X_JcUploadMediaSingleton_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcUploadMediaSingleton_f_CLASS__LOCK__OBJECT :: false;
 X_JcUploadMediaSingleton_f_uploadMedia :: 1;
+jck_X_JcUploadMediaSingleton_f_uploadMedia :: false;
 jsd_JcUploadMediaSingleton :: () {
     jsv_JcUploadMediaSingleton[0] = JNULL;
     jsv_JcUploadMediaSingleton[1] = JNULL;
@@ -221,8 +223,10 @@ i_JcUploadMediaSingleton_m_jinit__JcUploadMediaSingleton_0 :: (jthis: JV) -> JV 
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

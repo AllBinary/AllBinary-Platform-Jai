@@ -7,7 +7,9 @@
 //@fld Q_f__hashtable
 jsv_JcInGameFeatureChoiceGroups: [2] JV;
 X_JcInGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsExclusive :: 0;
+jck_X_JcInGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsExclusive :: false;
 X_JcInGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsMultiple :: 1;
+jck_X_JcInGameFeatureChoiceGroups_f_gameFeatureChoiceGroupsMultiple :: false;
 jsd_JcInGameFeatureChoiceGroups :: () {
     jsv_JcInGameFeatureChoiceGroups[0] = JNULL;
     jsv_JcInGameFeatureChoiceGroups[1] = JNULL;

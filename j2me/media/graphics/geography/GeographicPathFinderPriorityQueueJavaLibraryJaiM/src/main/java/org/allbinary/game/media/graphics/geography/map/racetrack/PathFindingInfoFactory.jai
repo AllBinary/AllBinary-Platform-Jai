@@ -10,7 +10,9 @@
 //@fld Q_f__pathFinder
 jsv_JcPathFindingInfoFactory: [2] JV;
 X_JcPathFindingInfoFactory_f_instance :: 0;
+jck_X_JcPathFindingInfoFactory_f_instance :: false;
 X_JcPathFindingInfoFactory_f_MAX :: 1;
+jck_X_JcPathFindingInfoFactory_f_MAX :: false;
 jsd_JcPathFindingInfoFactory :: () {
     jsv_JcPathFindingInfoFactory[0] = JNULL;
     jsv_JcPathFindingInfoFactory[1] = jI(0);

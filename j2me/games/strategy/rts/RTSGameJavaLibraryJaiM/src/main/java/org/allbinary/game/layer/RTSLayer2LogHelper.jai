@@ -14,6 +14,7 @@
 //@sel Z_jm__buildingRight_0
 jsv_JcRTSLayer2LogHelper: [1] JV;
 X_JcRTSLayer2LogHelper_f_instance :: 0;
+jck_X_JcRTSLayer2LogHelper_f_instance :: false;
 jsd_JcRTSLayer2LogHelper :: () {
     jsv_JcRTSLayer2LogHelper[0] = JNULL;
 }

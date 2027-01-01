@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcLogConfigTypes_0
 jsv_JcLogConfigTypes: [1] JV;
 X_JcLogConfigTypes_f_LOGGING :: 0;
+jck_X_JcLogConfigTypes_f_LOGGING :: false;
 jsd_JcLogConfigTypes :: () {
     jsv_JcLogConfigTypes[0] = JNULL;
 }

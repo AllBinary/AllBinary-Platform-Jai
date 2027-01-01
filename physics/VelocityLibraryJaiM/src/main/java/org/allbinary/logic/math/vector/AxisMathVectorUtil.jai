@@ -8,6 +8,7 @@
 //@fld Q_f__noDecimalTrigTable
 jsv_JcAxisMathVectorUtil: [1] JV;
 X_JcAxisMathVectorUtil_f_instance :: 0;
+jck_X_JcAxisMathVectorUtil_f_instance :: false;
 jsd_JcAxisMathVectorUtil :: () {
     jsv_JcAxisMathVectorUtil[0] = JNULL;
 }

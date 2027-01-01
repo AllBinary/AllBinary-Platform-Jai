@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcBoundsChangeEventHandler: [1] JV;
 X_JcBoundsChangeEventHandler_f_SINGLETON :: 0;
+jck_X_JcBoundsChangeEventHandler_f_SINGLETON :: false;
 jsd_JcBoundsChangeEventHandler :: () {
     jsv_JcBoundsChangeEventHandler[0] = JNULL;
 }

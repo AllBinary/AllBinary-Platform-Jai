@@ -4,14 +4,23 @@
 //@sel Z_jinit__JcShippingMethodsData_0
 jsv_JcShippingMethodsData: [9] JV;
 X_JcShippingMethodsData_f_SHIPPINGMETHODSORDERSUMMARIES :: 0;
+jck_X_JcShippingMethodsData_f_SHIPPINGMETHODSORDERSUMMARIES :: true;
 X_JcShippingMethodsData_f_SHIPPINGMETHODORDERSUMMARY :: 1;
+jck_X_JcShippingMethodsData_f_SHIPPINGMETHODORDERSUMMARY :: true;
 X_JcShippingMethodsData_f_SHIPPINGMETHODS :: 2;
+jck_X_JcShippingMethodsData_f_SHIPPINGMETHODS :: true;
 X_JcShippingMethodsData_f_NAME :: 3;
+jck_X_JcShippingMethodsData_f_NAME :: true;
 X_JcShippingMethodsData_f_SHIPPINGCOST :: 4;
+jck_X_JcShippingMethodsData_f_SHIPPINGCOST :: true;
 X_JcShippingMethodsData_f_TAXRATE :: 5;
+jck_X_JcShippingMethodsData_f_TAXRATE :: true;
 X_JcShippingMethodsData_f_SUBTOTAL :: 6;
+jck_X_JcShippingMethodsData_f_SUBTOTAL :: true;
 X_JcShippingMethodsData_f_TAX :: 7;
+jck_X_JcShippingMethodsData_f_TAX :: true;
 X_JcShippingMethodsData_f_TOTAL :: 8;
+jck_X_JcShippingMethodsData_f_TOTAL :: true;
 jsd_JcShippingMethodsData :: () {
     jsv_JcShippingMethodsData[0] = JNULL;
     jsv_JcShippingMethodsData[1] = JNULL;
@@ -22,6 +31,7 @@ jsd_JcShippingMethodsData :: () {
     jsv_JcShippingMethodsData[6] = JNULL;
     jsv_JcShippingMethodsData[7] = JNULL;
     jsv_JcShippingMethodsData[8] = JNULL;
+    s_JcShippingMethodsData_m_jclinitBlockConst_0();
 }
 jci_JcShippingMethodsData: bool;
 jcf_JcShippingMethodsData: bool;
@@ -95,6 +105,18 @@ i_JcShippingMethodsData_m_jinit__JcShippingMethodsData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcShippingMethodsData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODSORDERSUMMARIES] = jr_s("SHIPPINGMETHODS_ORDERSUMMARIES");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODORDERSUMMARY] = jr_s("SHIPPINGMETHOD_ORDERSUMMARY");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODS] = jr_s("SHIPPINGMETHODS");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_NAME] = jr_s("SHIPPINGMETHODS_NAME");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGCOST] = jr_s("SHIPPINGMETHOD_SHIPPINGCOST");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TAXRATE] = jr_s("SHIPPINGMETHOD_TAXRATE");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SUBTOTAL] = jr_s("SHIPPINGMETHOD_SUBTOTAL");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TAX] = jr_s("SHIPPINGMETHOD_TAX");
+    jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TOTAL] = jr_s("SHIPPINGMETHOD_TOTAL");
     return JNULL;
 }
 

@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcTimeIntervalActionScriptConditionData_0
 jsv_JcTimeIntervalActionScriptConditionData: [2] JV;
 X_JcTimeIntervalActionScriptConditionData_f_NAME :: 0;
+jck_X_JcTimeIntervalActionScriptConditionData_f_NAME :: false;
 X_JcTimeIntervalActionScriptConditionData_f_TIME :: 1;
+jck_X_JcTimeIntervalActionScriptConditionData_f_TIME :: false;
 jsd_JcTimeIntervalActionScriptConditionData :: () {
     jsv_JcTimeIntervalActionScriptConditionData[0] = JNULL;
     jsv_JcTimeIntervalActionScriptConditionData[1] = JNULL;

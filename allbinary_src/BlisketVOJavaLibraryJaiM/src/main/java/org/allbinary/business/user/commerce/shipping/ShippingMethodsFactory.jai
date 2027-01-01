@@ -9,10 +9,13 @@
 //@fld Q_f__shippingVector
 jsv_JcShippingMethodsFactory: [2] JV;
 X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILEPATHSTRING :: 0;
+jck_X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILEPATHSTRING :: false;
 X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME :: 1;
+jck_X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME :: true;
 jsd_JcShippingMethodsFactory :: () {
     jsv_JcShippingMethodsFactory[0] = JNULL;
     jsv_JcShippingMethodsFactory[1] = JNULL;
+    s_JcShippingMethodsFactory_m_jclinitBlockConst_0();
 }
 jci_JcShippingMethodsFactory: bool;
 jcf_JcShippingMethodsFactory: bool;
@@ -187,8 +190,10 @@ i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2 :: (jthis: JV, a1
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__document);
     if jxp return JNULL;
-    jss_JcShippingMethodsData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingMethodsData_f_NAME {
+        jss_JcShippingMethodsData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_NAME];
     jt3 = jr_send(jt1, Z_jm__getElementsByTagName_1, JV.[jt2]);
     if jxp return JNULL;
@@ -207,14 +212,18 @@ i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2 :: (jthis: JV, a1
         jt1 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
         if jxp return JNULL;
         v_l__shippingMethodNodeChildren = jt1;
-        jss_JcShippingMethodData();
-        if jxp return JNULL;
+        #if !jck_X_JcShippingMethodData_f_NAME {
+            jss_JcShippingMethodData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcShippingMethodData[X_JcShippingMethodData_f_NAME];
         jt2 = s_JcDomSearchHelper_m_jm__getNode_2(jt1, v_l__shippingMethodNodeChildren);
         if jxp return JNULL;
         v_l__shippingMethodNameNode = jt2;
-        jss_JcDynamicObjectData();
-        if jxp return JNULL;
+        #if !jck_X_JcDynamicObjectData_f_NAME {
+            jss_JcDynamicObjectData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDynamicObjectData[X_JcDynamicObjectData_f_NAME];
         jt2 = jr_send(v_l__shippingMethodNameNode, Z_jm__getChildNodes_0, JV.[]);
         if jxp return JNULL;
@@ -233,8 +242,10 @@ i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2 :: (jthis: JV, a1
         if jxp return JNULL;
         jt2 = jr_send(jt1, Z_jm__add_1, JV.[v_l__shippingMethodInterface]);
         if jxp return JNULL;
-        jss_JcShippingMethodData();
-        if jxp return JNULL;
+        #if !jck_X_JcShippingMethodData_f_DEFAULT {
+            jss_JcShippingMethodData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcShippingMethodData[X_JcShippingMethodData_f_DEFAULT];
         jt2 = jr_send(v_l__shippingMethodNameNode, Z_jm__getChildNodes_0, JV.[]);
         if jxp return JNULL;
@@ -246,8 +257,10 @@ i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2 :: (jthis: JV, a1
         v_l__defaultShippingMethodNameNodeValue = jt1;
         jb1 = !jr_jeq(v_l__defaultShippingMethodNameNodeValue, JNULL);
         if jb1 {
-            jss_JcShippingMethodData();
-            if jxp return JNULL;
+            #if !jck_X_JcShippingMethodData_f_DEFAULT {
+                jss_JcShippingMethodData();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcShippingMethodData[X_JcShippingMethodData_f_DEFAULT];
             jt2 = jr_send(v_l__defaultShippingMethodNameNodeValue, Z_jm__compareTo_1, JV.[jt1]);
             if jxp return JNULL;
@@ -297,5 +310,9 @@ i_JcShippingMethodsFactory_m_jm__getDefaultInstance_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__defaultShippingMethodInterface);
     if jxp return JNULL;
     return jt1;
+}
+s_JcShippingMethodsFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcShippingMethodsFactory[X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME] = jr_s("shippingMethods.xml");
+    return JNULL;
 }
 

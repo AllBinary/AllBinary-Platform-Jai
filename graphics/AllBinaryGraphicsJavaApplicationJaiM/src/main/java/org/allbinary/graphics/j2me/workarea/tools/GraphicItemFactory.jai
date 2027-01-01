@@ -9,6 +9,7 @@
 //@fld Q_f__DEFAULT
 jsv_JcGraphicItemFactory: [1] JV;
 X_JcGraphicItemFactory_f_instance :: 0;
+jck_X_JcGraphicItemFactory_f_instance :: false;
 jsd_JcGraphicItemFactory :: () {
     jsv_JcGraphicItemFactory[0] = JNULL;
 }
@@ -153,8 +154,10 @@ i_JcGraphicItemFactory_m_jm__getInstance____2_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__graphicItemHashMap = jt2;
-    jss_JcLOGGING();
-    if jxp return JNULL;
+    #if !jck_X_JcLOGGING_f_MENUEVENT {
+        jss_JcLOGGING();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLOGGING[X_JcLOGGING_f_MENUEVENT];
     jt2 = s_JcLOGGING_m_jm__contains_1(jt1);
     if jxp return JNULL;

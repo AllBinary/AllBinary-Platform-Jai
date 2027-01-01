@@ -23,6 +23,7 @@
 //@fld Q_f__currentTotalDigits
 jsv_JcUpgradableRTSLayerHudPaintable: [1] JV;
 X_JcUpgradableRTSLayerHudPaintable_f_instance :: 0;
+jck_X_JcUpgradableRTSLayerHudPaintable_f_instance :: false;
 jsd_JcUpgradableRTSLayerHudPaintable :: () {
     jsv_JcUpgradableRTSLayerHudPaintable[0] = JNULL;
 }

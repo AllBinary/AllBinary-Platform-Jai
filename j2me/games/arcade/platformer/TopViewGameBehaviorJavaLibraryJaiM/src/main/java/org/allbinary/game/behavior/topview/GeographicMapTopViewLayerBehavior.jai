@@ -110,8 +110,10 @@ i_JcGeographicMapTopViewLayerBehavior_m_jm__getGeographicMapCellPositionIfNotSol
     v_l__x: JV = a5;
     v_l__y: JV = a6;
     jt1: JV;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     return jt1;
 }
@@ -122,8 +124,10 @@ i_JcGeographicMapTopViewLayerBehavior_m_jm__getGeographicMapCellPositionIfNotSol
     v_l__velocityProperties: JV = a4;
     v_l__layer: JV = a5;
     jt1: JV;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     return jt1;
 }
@@ -134,8 +138,10 @@ i_JcGeographicMapTopViewLayerBehavior_m_jm__getGeographicMapCellPositionFromList
     v_l__velocityProperties: JV = a4;
     v_l__layer: JV = a5;
     jt1: JV;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     return jt1;
 }

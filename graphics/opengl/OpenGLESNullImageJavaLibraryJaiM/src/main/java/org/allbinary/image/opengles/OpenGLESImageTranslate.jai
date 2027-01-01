@@ -6,6 +6,7 @@
 //@sel Z_jm__translate2_2
 jsv_JcOpenGLESImageTranslate: [1] JV;
 X_JcOpenGLESImageTranslate_f_instance :: 0;
+jck_X_JcOpenGLESImageTranslate_f_instance :: false;
 jsd_JcOpenGLESImageTranslate :: () {
     jsv_JcOpenGLESImageTranslate[0] = JNULL;
 }

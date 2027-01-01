@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcRaceTrackRoadsGeographicMapCellHistoryFactory_0
 jsv_JcRaceTrackRoadsGeographicMapCellHistoryFactory: [1] JV;
 X_JcRaceTrackRoadsGeographicMapCellHistoryFactory_f_geographicMapCellHistory :: 0;
+jck_X_JcRaceTrackRoadsGeographicMapCellHistoryFactory_f_geographicMapCellHistory :: false;
 jsd_JcRaceTrackRoadsGeographicMapCellHistoryFactory :: () {
     jsv_JcRaceTrackRoadsGeographicMapCellHistoryFactory[0] = JNULL;
 }

@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcWorkFlowHelperFactory: [2] JV;
 X_JcWorkFlowHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcWorkFlowHelperFactory_f_CLASSNAME :: true;
 X_JcWorkFlowHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcWorkFlowHelperFactory_f_FACTORYNAME :: true;
 jsd_JcWorkFlowHelperFactory :: () {
     jsv_JcWorkFlowHelperFactory[0] = JNULL;
     jsv_JcWorkFlowHelperFactory[1] = JNULL;
+    s_JcWorkFlowHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcWorkFlowHelperFactory: bool;
 jcf_JcWorkFlowHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcWorkFlowHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) -> 
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcWorkFlowHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcWorkFlowHelperFactory[X_JcWorkFlowHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.WorkFlowHelper");
+    jsv_JcWorkFlowHelperFactory[X_JcWorkFlowHelperFactory_f_FACTORYNAME] = jr_s("WorkFlowHelperFactory");
+    return JNULL;
 }
 

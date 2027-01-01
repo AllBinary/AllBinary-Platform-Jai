@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcOpenGLImageCacheFactory_0
 jsv_JcOpenGLImageCacheFactory: [1] JV;
 X_JcOpenGLImageCacheFactory_f_IMAGE__CACHE :: 0;
+jck_X_JcOpenGLImageCacheFactory_f_IMAGE__CACHE :: false;
 jsd_JcOpenGLImageCacheFactory :: () {
     jsv_JcOpenGLImageCacheFactory[0] = JNULL;
 }
@@ -38,8 +39,10 @@ jdisp_JcOpenGLImageCacheFactory :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcOpenGLImageCacheFactory :: () -> JV {
     jt1: JV;
-    jss_JcImageCache();
-    if jxp return JNULL;
+    #if !jck_X_JcImageCache_f_NULL__IMAGE__CACHE {
+        jss_JcImageCache();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageCache[X_JcImageCache_f_NULL__IMAGE__CACHE];
     jsv_JcOpenGLImageCacheFactory[X_JcOpenGLImageCacheFactory_f_IMAGE__CACHE] = jt1;
     return JNULL;

@@ -9,6 +9,7 @@
 //@fld Q_f__HIDE__EVENT
 jsv_JcVirtualKeyboardEventHandler: [1] JV;
 X_JcVirtualKeyboardEventHandler_f_gameKeyEventHandler :: 0;
+jck_X_JcVirtualKeyboardEventHandler_f_gameKeyEventHandler :: false;
 jsd_JcVirtualKeyboardEventHandler :: () {
     jsv_JcVirtualKeyboardEventHandler[0] = JNULL;
 }

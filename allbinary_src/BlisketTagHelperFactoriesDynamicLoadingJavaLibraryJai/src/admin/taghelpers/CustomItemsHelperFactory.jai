@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcCustomItemsHelperFactory: [2] JV;
 X_JcCustomItemsHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcCustomItemsHelperFactory_f_CLASSNAME :: true;
 X_JcCustomItemsHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcCustomItemsHelperFactory_f_FACTORYNAME :: true;
 jsd_JcCustomItemsHelperFactory :: () {
     jsv_JcCustomItemsHelperFactory[0] = JNULL;
     jsv_JcCustomItemsHelperFactory[1] = JNULL;
+    s_JcCustomItemsHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcCustomItemsHelperFactory: bool;
 jcf_JcCustomItemsHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcCustomItemsHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2: JV) 
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcCustomItemsHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcCustomItemsHelperFactory[X_JcCustomItemsHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.CustomItemsHelper");
+    jsv_JcCustomItemsHelperFactory[X_JcCustomItemsHelperFactory_f_FACTORYNAME] = jr_s("CustomItemselperFactory");
+    return JNULL;
 }
 

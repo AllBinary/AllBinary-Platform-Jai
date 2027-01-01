@@ -7,6 +7,7 @@
 //@fld Q_f__waypointLayer
 jsv_JcPrimaryWaypointHelper: [1] JV;
 X_JcPrimaryWaypointHelper_f_instance :: 0;
+jck_X_JcPrimaryWaypointHelper_f_instance :: false;
 jsd_JcPrimaryWaypointHelper :: () {
     jsv_JcPrimaryWaypointHelper[0] = JNULL;
 }
@@ -89,8 +90,10 @@ i_JcPrimaryWaypointHelper_m_jinit__JcPrimaryWaypointHelper_0 :: (jthis: JV) -> J
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     jr_setf(jthis, Q_f__waypointLayer, jt1);
     if jxp return JNULL;

@@ -10,6 +10,7 @@
 //@sel Z_jm__reset_0
 jsv_JcImageModifierUtil: [1] JV;
 X_JcImageModifierUtil_f_instance :: 0;
+jck_X_JcImageModifierUtil_f_instance :: false;
 jsd_JcImageModifierUtil :: () {
     jsv_JcImageModifierUtil[0] = JNULL;
 }

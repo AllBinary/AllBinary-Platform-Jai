@@ -13,6 +13,7 @@
 //@fld Q_f__testInputPaintable
 jsv_JcTestingInputSingleton: [1] JV;
 X_JcTestingInputSingleton_f_instance :: 0;
+jck_X_JcTestingInputSingleton_f_instance :: false;
 jsd_JcTestingInputSingleton :: () {
     jsv_JcTestingInputSingleton[0] = JNULL;
 }
@@ -110,8 +111,10 @@ i_JcTestingInputSingleton_m_jinit__JcTestingInputSingleton_0 :: (jthis: JV) -> J
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcRectangleFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
     jt4 = s_JcViewPosition_m_jm__getInstanceD_0();
     if jxp return JNULL;
@@ -151,8 +154,10 @@ i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1 :: (jthis: JV,
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_UP];
     s_JcGameInputProcessor_m_jclinit_0();
     if jxp return JNULL;
@@ -164,8 +169,10 @@ i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1 :: (jthis: JV,
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
     s_JcGameInputProcessor_m_jclinit_0();
     if jxp return JNULL;
@@ -177,8 +184,10 @@ i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1 :: (jthis: JV,
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     s_JcGameInputProcessor_m_jclinit_0();
     if jxp return JNULL;
@@ -190,8 +199,10 @@ i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1 :: (jthis: JV,
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     s_JcGameInputProcessor_m_jclinit_0();
     if jxp return JNULL;
@@ -203,8 +214,10 @@ i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1 :: (jthis: JV,
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM7];
     s_JcGameInputProcessor_m_jclinit_0();
     if jxp return JNULL;
@@ -216,8 +229,10 @@ i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1 :: (jthis: JV,
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     s_JcGameInputProcessor_m_jclinit_0();
     if jxp return JNULL;
@@ -267,8 +282,10 @@ i_JcTestingInputSingleton_m_jm__processInputList_2 :: (jthis: JV, a1: JV, a2: JV
         if jxp return JNULL;
         jt2 = jr_aget(jt1, v_l__key);
         if jxp return JNULL;
-        jss_JcGameKeyEvent();
-        if jxp return JNULL;
+        #if !jck_X_JcGameKeyEvent_f_NONE {
+            jss_JcGameKeyEvent();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
         jt4 = jr_send(jt2, Z_jm__processEvent_2, JV.[v_l__allbinaryLayerManager, jt3]);
         if jxp return JNULL;

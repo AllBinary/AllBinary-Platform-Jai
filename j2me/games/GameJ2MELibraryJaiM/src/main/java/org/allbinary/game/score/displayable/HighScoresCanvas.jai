@@ -25,8 +25,10 @@
 //@fld Q_f__hasPainted
 jsv_JcHighScoresCanvas: [1] JV;
 X_JcHighScoresCanvas_f_NAME :: 0;
+jck_X_JcHighScoresCanvas_f_NAME :: true;
 jsd_JcHighScoresCanvas :: () {
     jsv_JcHighScoresCanvas[0] = JNULL;
+    s_JcHighScoresCanvas_m_jclinitBlockConst_0();
 }
 jci_JcHighScoresCanvas: bool;
 jcf_JcHighScoresCanvas: bool;
@@ -566,6 +568,10 @@ i_JcHighScoresCanvas_m_jm__setPaintable_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__onChangeRepaint_1, JV.[jthis]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcHighScoresCanvas_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcHighScoresCanvas[X_JcHighScoresCanvas_f_NAME] = jr_s("HighScoresCanvas");
     return JNULL;
 }
 

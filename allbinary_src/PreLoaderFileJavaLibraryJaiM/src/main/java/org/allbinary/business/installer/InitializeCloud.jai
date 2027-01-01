@@ -6,10 +6,13 @@
 //@fld Q_f__logUtil
 jsv_JcInitializeCloud: [2] JV;
 X_JcInitializeCloud_f_CLOUD :: 0;
+jck_X_JcInitializeCloud_f_CLOUD :: true;
 X_JcInitializeCloud_f_CLOUD__UPDATE :: 1;
+jck_X_JcInitializeCloud_f_CLOUD__UPDATE :: true;
 jsd_JcInitializeCloud :: () {
     jsv_JcInitializeCloud[0] = JNULL;
     jsv_JcInitializeCloud[1] = JNULL;
+    s_JcInitializeCloud_m_jclinitBlockConst_0();
 }
 jci_JcInitializeCloud: bool;
 jcf_JcInitializeCloud: bool;
@@ -252,6 +255,11 @@ i_JcInitializeCloud_m_jm__initialize_5 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4
         }
     }
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcInitializeCloud_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInitializeCloud[X_JcInitializeCloud_f_CLOUD] = jr_s("cloud/");
+    jsv_JcInitializeCloud[X_JcInitializeCloud_f_CLOUD__UPDATE] = jr_s("cloudupdate/");
     return JNULL;
 }
 

@@ -12,6 +12,7 @@
 //@fld Q_f__STAIRS__DOWN
 jsv_JcBasicTopViewGeographicMapStrings: [1] JV;
 X_JcBasicTopViewGeographicMapStrings_f_instance :: 0;
+jck_X_JcBasicTopViewGeographicMapStrings_f_instance :: false;
 jsd_JcBasicTopViewGeographicMapStrings :: () {
     jsv_JcBasicTopViewGeographicMapStrings[0] = JNULL;
 }

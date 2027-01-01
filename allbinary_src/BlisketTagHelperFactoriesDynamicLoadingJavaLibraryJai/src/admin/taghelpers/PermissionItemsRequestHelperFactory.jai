@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcPermissionItemsRequestHelperFactory: [2] JV;
 X_JcPermissionItemsRequestHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcPermissionItemsRequestHelperFactory_f_CLASSNAME :: true;
 X_JcPermissionItemsRequestHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcPermissionItemsRequestHelperFactory_f_FACTORYNAME :: true;
 jsd_JcPermissionItemsRequestHelperFactory :: () {
     jsv_JcPermissionItemsRequestHelperFactory[0] = JNULL;
     jsv_JcPermissionItemsRequestHelperFactory[1] = JNULL;
+    s_JcPermissionItemsRequestHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcPermissionItemsRequestHelperFactory: bool;
 jcf_JcPermissionItemsRequestHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcPermissionItemsRequestHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: J
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcPermissionItemsRequestHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcPermissionItemsRequestHelperFactory[X_JcPermissionItemsRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.PermissionItemsRequestHelper");
+    jsv_JcPermissionItemsRequestHelperFactory[X_JcPermissionItemsRequestHelperFactory_f_FACTORYNAME] = jr_s("PermissionItemsRequestHelperFactory");
+    return JNULL;
 }
 

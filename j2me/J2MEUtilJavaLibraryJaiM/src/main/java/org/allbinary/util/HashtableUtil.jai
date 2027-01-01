@@ -8,6 +8,7 @@
 //@fld Q_f__enumerationUtil
 jsv_JcHashtableUtil: [1] JV;
 X_JcHashtableUtil_f_instance :: 0;
+jck_X_JcHashtableUtil_f_instance :: false;
 jsd_JcHashtableUtil :: () {
     jsv_JcHashtableUtil[0] = JNULL;
 }

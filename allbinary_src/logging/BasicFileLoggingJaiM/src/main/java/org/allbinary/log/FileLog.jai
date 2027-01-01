@@ -4,18 +4,31 @@
 //@sel Z_jinit__JcFileLog_0
 jsv_JcFileLog: [13] JV;
 X_JcFileLog_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcFileLog_f_CLASS__LOCK__OBJECT :: false;
 X_JcFileLog_f_stringUtil :: 1;
+jck_X_JcFileLog_f_stringUtil :: false;
 X_JcFileLog_f_logLength :: 2;
+jck_X_JcFileLog_f_logLength :: true;
 X_JcFileLog_f_logPath :: 3;
+jck_X_JcFileLog_f_logPath :: true;
 X_JcFileLog_f_extension :: 4;
+jck_X_JcFileLog_f_extension :: false;
 X_JcFileLog_f_fileName :: 5;
+jck_X_JcFileLog_f_fileName :: false;
 X_JcFileLog_f_backupFileName :: 6;
+jck_X_JcFileLog_f_backupFileName :: false;
 X_JcFileLog_f_ORG__ALLBINARY :: 7;
+jck_X_JcFileLog_f_ORG__ALLBINARY :: true;
 X_JcFileLog_f_firstTime :: 8;
+jck_X_JcFileLog_f_firstTime :: false;
 X_JcFileLog_f_logFile :: 9;
+jck_X_JcFileLog_f_logFile :: false;
 X_JcFileLog_f_logFileBak :: 10;
+jck_X_JcFileLog_f_logFileBak :: false;
 X_JcFileLog_f_fileOut :: 11;
+jck_X_JcFileLog_f_fileOut :: false;
 X_JcFileLog_f_backupIndex :: 12;
+jck_X_JcFileLog_f_backupIndex :: false;
 jsd_JcFileLog :: () {
     jsv_JcFileLog[0] = JNULL;
     jsv_JcFileLog[1] = JNULL;
@@ -30,6 +43,7 @@ jsd_JcFileLog :: () {
     jsv_JcFileLog[10] = JNULL;
     jsv_JcFileLog[11] = JNULL;
     jsv_JcFileLog[12] = jI(0);
+    s_JcFileLog_m_jclinitBlockConst_0();
 }
 jci_JcFileLog: bool;
 jcf_JcFileLog: bool;
@@ -647,5 +661,11 @@ s_JcFileLog_m_jm__getFilePath_0 :: () -> JV {
     jt5 = jr_cat(jt2, jt4);
     if jxp return JNULL;
     return jt5;
+}
+s_JcFileLog_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcFileLog[X_JcFileLog_f_logLength] = jI(33000000);
+    jsv_JcFileLog[X_JcFileLog_f_logPath] = jr_s("g:\\log\\");
+    jsv_JcFileLog[X_JcFileLog_f_ORG__ALLBINARY] = jr_s("org.allbinary: ");
+    return JNULL;
 }
 

@@ -6,6 +6,7 @@
 //@fld Q_f__commonStrings
 jsv_JcShaderInitializer: [1] JV;
 X_JcShaderInitializer_f_instance :: 0;
+jck_X_JcShaderInitializer_f_instance :: false;
 jsd_JcShaderInitializer :: () {
     jsv_JcShaderInitializer[0] = JNULL;
 }

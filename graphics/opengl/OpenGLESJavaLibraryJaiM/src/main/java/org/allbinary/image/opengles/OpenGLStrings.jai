@@ -6,6 +6,7 @@
 //@fld Q_f__SET
 jsv_JcOpenGLStrings: [1] JV;
 X_JcOpenGLStrings_f_instance :: 0;
+jck_X_JcOpenGLStrings_f_instance :: false;
 jsd_JcOpenGLStrings :: () {
     jsv_JcOpenGLStrings[0] = JNULL;
 }

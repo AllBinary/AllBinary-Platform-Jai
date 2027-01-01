@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcScrollMapEventHandler: [1] JV;
 X_JcScrollMapEventHandler_f_SINGLETON :: 0;
+jck_X_JcScrollMapEventHandler_f_SINGLETON :: false;
 jsd_JcScrollMapEventHandler :: () {
     jsv_JcScrollMapEventHandler[0] = JNULL;
 }

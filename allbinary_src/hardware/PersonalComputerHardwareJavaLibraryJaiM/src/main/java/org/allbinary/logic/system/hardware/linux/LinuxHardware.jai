@@ -39,8 +39,10 @@
 //@fld Q_f__MINHARDWARE
 jsv_JcLinuxHardware: [1] JV;
 X_JcLinuxHardware_f_PCIFILE :: 0;
+jck_X_JcLinuxHardware_f_PCIFILE :: true;
 jsd_JcLinuxHardware :: () {
     jsv_JcLinuxHardware[0] = JNULL;
+    s_JcLinuxHardware_m_jclinitBlockConst_0();
 }
 jci_JcLinuxHardware: bool;
 jcf_JcLinuxHardware: bool;
@@ -238,8 +240,10 @@ i_JcLinuxHardware_m_jinit__JcLinuxHardware_0 :: (jthis: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__add_1, JV.[v_l__cpu]);
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -285,8 +289,10 @@ i_JcLinuxHardware_m_jm__init_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -425,8 +431,10 @@ i_JcLinuxHardware_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             }
         }
         if !jr_jeq(v_l__lineNumberReader, JNULL) {
-            jss_JcLogConfigTypes();
-            if jxp break jf1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jf1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jf1;
@@ -465,8 +473,10 @@ i_JcLinuxHardware_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 jt1 = s_JcStringMaker_m_jnew_0();
                 if jxp break jf1;
                 v_l__componentData = jt1;
-                jss_JcLogConfigTypes();
-                if jxp break jf1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jf1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jf1;
@@ -547,8 +557,10 @@ i_JcLinuxHardware_m_jm__init_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 }
             }
         } else {
-            jss_JcLogConfigTypes();
-            if jxp break jf1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jf1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jf1;
@@ -777,5 +789,9 @@ i_JcLinuxHardware_m_jm__isNextHardware_1 :: (jthis: JV, a1: JV) -> JV {
         }
     }
     return jB(false);
+}
+s_JcLinuxHardware_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcLinuxHardware[X_JcLinuxHardware_f_PCIFILE] = jr_s("/proc/pci");
+    return JNULL;
 }
 

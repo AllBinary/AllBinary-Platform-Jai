@@ -84,15 +84,19 @@ i_JcUrlGlobalsView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcUrlGlobalsData();
-    if jxp return JNULL;
+    #if !jck_X_JcUrlGlobalsData_f_WEBAPPPATH {
+        jss_JcUrlGlobalsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_WEBAPPPATH];
     jt2 = s_JcURLGLOBALS_m_jm__getWebappPath_0();
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcUrlGlobalsData();
-    if jxp return JNULL;
+    #if !jck_X_JcUrlGlobalsData_f_NAME {
+        jss_JcUrlGlobalsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUrlGlobalsData[X_JcUrlGlobalsData_f_NAME];
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, v_l__hashMap);
     if jxp return JNULL;

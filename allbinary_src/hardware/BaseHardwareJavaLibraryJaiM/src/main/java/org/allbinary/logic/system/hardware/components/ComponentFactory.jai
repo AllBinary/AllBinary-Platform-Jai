@@ -17,6 +17,7 @@
 //@fld Q_f__UNKNOWN
 jsv_JcComponentFactory: [1] JV;
 X_JcComponentFactory_f_instance :: 0;
+jck_X_JcComponentFactory_f_instance :: false;
 jsd_JcComponentFactory :: () {
     jsv_JcComponentFactory[0] = JNULL;
 }

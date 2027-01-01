@@ -6,6 +6,7 @@
 //@sel Z_jm__setFullScreen_1
 jsv_JcActivityFractureUtilAPI1: [1] JV;
 X_JcActivityFractureUtilAPI1_f_instance :: 0;
+jck_X_JcActivityFractureUtilAPI1_f_instance :: false;
 jsd_JcActivityFractureUtilAPI1 :: () {
     jsv_JcActivityFractureUtilAPI1[0] = JNULL;
 }
@@ -100,13 +101,17 @@ i_JcActivityFractureUtilAPI1_m_jm__setFullScreen_1 :: (jthis: JV, a1: JV) -> JV 
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
     jt1 = jr_send(v_l__activity, Z_jm__getWindow_0, JV.[]);
     if jxp return JNULL;
-    jss_JcWindowManager();
-    if jxp return JNULL;
+    #if !jck_X_JcWindowManager_f_LayoutParams {
+        jss_JcWindowManager();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWindowManager[X_JcWindowManager_f_LayoutParams];
     jt3 = jr_getf(jt2, Q_f__FLAG__FULLSCREEN);
     if jxp return JNULL;
-    jss_JcWindowManager();
-    if jxp return JNULL;
+    #if !jck_X_JcWindowManager_f_LayoutParams {
+        jss_JcWindowManager();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcWindowManager[X_JcWindowManager_f_LayoutParams];
     jt5 = jr_getf(jt4, Q_f__FLAG__FULLSCREEN);
     if jxp return JNULL;

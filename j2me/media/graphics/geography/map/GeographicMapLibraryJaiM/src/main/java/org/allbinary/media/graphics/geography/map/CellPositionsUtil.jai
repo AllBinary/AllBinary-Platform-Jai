@@ -9,6 +9,7 @@
 //@fld Q_f__surroundArray
 jsv_JcCellPositionsUtil: [1] JV;
 X_JcCellPositionsUtil_f_instance :: 0;
+jck_X_JcCellPositionsUtil_f_instance :: false;
 jsd_JcCellPositionsUtil :: () {
     jsv_JcCellPositionsUtil[0] = JNULL;
 }

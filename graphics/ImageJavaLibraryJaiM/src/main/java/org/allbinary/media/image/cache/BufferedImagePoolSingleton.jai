@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcBufferedImagePoolSingleton_0
 jsv_JcBufferedImagePoolSingleton: [1] JV;
 X_JcBufferedImagePoolSingleton_f_poolInterface :: 0;
+jck_X_JcBufferedImagePoolSingleton_f_poolInterface :: false;
 jsd_JcBufferedImagePoolSingleton :: () {
     jsv_JcBufferedImagePoolSingleton[0] = JNULL;
 }

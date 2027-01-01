@@ -9,6 +9,7 @@
 //@sel Z_jm__appendItem_2
 jsv_JcMIDPUtil: [1] JV;
 X_JcMIDPUtil_f_instance :: 0;
+jck_X_JcMIDPUtil_f_instance :: false;
 jsd_JcMIDPUtil :: () {
     jsv_JcMIDPUtil[0] = JNULL;
 }

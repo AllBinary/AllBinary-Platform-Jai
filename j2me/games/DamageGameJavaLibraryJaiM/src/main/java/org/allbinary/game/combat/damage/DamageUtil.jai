@@ -8,6 +8,7 @@
 //@fld Q_f__COLLIDE
 jsv_JcDamageUtil: [1] JV;
 X_JcDamageUtil_f_instance :: 0;
+jck_X_JcDamageUtil_f_instance :: false;
 jsd_JcDamageUtil :: () {
     jsv_JcDamageUtil[0] = JNULL;
 }

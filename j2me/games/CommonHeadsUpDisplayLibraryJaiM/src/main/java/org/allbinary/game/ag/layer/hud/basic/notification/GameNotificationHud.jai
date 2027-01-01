@@ -12,6 +12,7 @@
 //@fld Q_f__lastGameNotificationEvent
 jsv_JcGameNotificationHud: [1] JV;
 X_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION :: 0;
+jck_X_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION :: false;
 jsd_JcGameNotificationHud :: () {
     jsv_JcGameNotificationHud[0] = JNULL;
 }
@@ -118,8 +119,10 @@ i_JcGameNotificationHud_m_jinit__JcGameNotificationHud_4 :: (jthis: JV, a1: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__METHOD__NAME, jr_s("onGameNotificationEvent"));
     if jxp return JNULL;
-    jss_JcGameNotification();
-    if jxp return JNULL;
+    #if !jck_X_JcGameNotification_f_NULL__GAME__NOTIFICATION__EVENT {
+        jss_JcGameNotification();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameNotification[X_JcGameNotification_f_NULL__GAME__NOTIFICATION__EVENT];
     jr_setf(jthis, Q_f__lastGameNotificationEvent, jt1);
     if jxp return JNULL;

@@ -8,6 +8,7 @@
 //@fld Q_f__RESOURCE__4
 jsv_JcPointsResources: [1] JV;
 X_JcPointsResources_f_SINGLETON :: 0;
+jck_X_JcPointsResources_f_SINGLETON :: false;
 jsd_JcPointsResources :: () {
     jsv_JcPointsResources[0] = JNULL;
 }

@@ -81,15 +81,19 @@ i_JcAllBinaryScreenRelationalImageAnimationInterfaceFactory_m_jinit__JcAllBinary
     if jxp return JNULL;
     jt2 = i_JcBaseImageAnimationFactory_m_jinit__JcBaseImageAnimationFactory_7(jthis, v_l__image, jt1, jI(0), jI(0), jI(0), jI(0), v_l__animationBehaviorFactory);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     jr_setf(jthis, Q_f__lastImage, jt1);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__lastImage);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     if !jr_jeq(jt1, jt2) {
         jt1 = jr_getf(jthis, Q_f__lastImage);

@@ -7,6 +7,7 @@
 //@fld Q_f__ACH
 jsv_JcTenderTypeFactory: [1] JV;
 X_JcTenderTypeFactory_f_instance :: 0;
+jck_X_JcTenderTypeFactory_f_instance :: false;
 jsd_JcTenderTypeFactory :: () {
     jsv_JcTenderTypeFactory[0] = JNULL;
 }

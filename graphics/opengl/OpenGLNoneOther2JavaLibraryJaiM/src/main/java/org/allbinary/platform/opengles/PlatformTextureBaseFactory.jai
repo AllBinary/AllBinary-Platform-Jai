@@ -6,6 +6,7 @@
 //@fld Q_f__commonStrings
 jsv_JcPlatformTextureBaseFactory: [1] JV;
 X_JcPlatformTextureBaseFactory_f_NULL__PLATFORM__TEXTURE__BASE__FACTORY :: 0;
+jck_X_JcPlatformTextureBaseFactory_f_NULL__PLATFORM__TEXTURE__BASE__FACTORY :: false;
 jsd_JcPlatformTextureBaseFactory :: () {
     jsv_JcPlatformTextureBaseFactory[0] = JNULL;
 }

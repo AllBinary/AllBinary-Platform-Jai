@@ -9,6 +9,7 @@
 //@fld Q_f__hashtable
 jsv_JcCommandUriAction: [1] JV;
 X_JcCommandUriAction_f_instance :: 0;
+jck_X_JcCommandUriAction_f_instance :: false;
 jsd_JcCommandUriAction :: () {
     jsv_JcCommandUriAction[0] = JNULL;
 }
@@ -171,8 +172,10 @@ i_JcCommandUriAction_m_jm__getIntent_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = s_JcUri_m_jm__parse_1(v_l__url);
     if jxp return JNULL;
     v_l__uri = jt1;
-    jss_JcIntent();
-    if jxp return JNULL;
+    #if !jck_X_JcIntent_f_ACTION__VIEW {
+        jss_JcIntent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcIntent[X_JcIntent_f_ACTION__VIEW];
     jt2 = s_JcIntent_m_jnew_2(jt1, v_l__uri);
     if jxp return JNULL;

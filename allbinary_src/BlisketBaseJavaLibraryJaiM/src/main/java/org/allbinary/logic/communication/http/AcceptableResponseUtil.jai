@@ -9,6 +9,7 @@
 //@fld Q_f__tagNameVector
 jsv_JcAcceptableResponseUtil: [1] JV;
 X_JcAcceptableResponseUtil_f_instance :: 0;
+jck_X_JcAcceptableResponseUtil_f_instance :: false;
 jsd_JcAcceptableResponseUtil :: () {
     jsv_JcAcceptableResponseUtil[0] = JNULL;
 }

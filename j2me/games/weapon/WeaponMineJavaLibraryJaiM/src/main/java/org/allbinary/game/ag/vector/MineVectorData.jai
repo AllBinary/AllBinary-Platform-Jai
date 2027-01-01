@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcMineVectorData_0
 jsv_JcMineVectorData: [1] JV;
 X_JcMineVectorData_f_points :: 0;
+jck_X_JcMineVectorData_f_points :: false;
 jsd_JcMineVectorData :: () {
     jsv_JcMineVectorData[0] = JNULL;
 }

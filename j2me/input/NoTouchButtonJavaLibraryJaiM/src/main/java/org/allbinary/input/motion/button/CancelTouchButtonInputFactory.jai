@@ -6,6 +6,7 @@
 //@fld Q_f__cancelInputArray
 jsv_JcCancelTouchButtonInputFactory: [1] JV;
 X_JcCancelTouchButtonInputFactory_f_instance :: 0;
+jck_X_JcCancelTouchButtonInputFactory_f_instance :: false;
 jsd_JcCancelTouchButtonInputFactory :: () {
     jsv_JcCancelTouchButtonInputFactory[0] = JNULL;
 }

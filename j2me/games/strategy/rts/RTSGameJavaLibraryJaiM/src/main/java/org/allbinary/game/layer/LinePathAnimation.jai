@@ -5,6 +5,7 @@
 //@sel Z_jm__paint_4
 jsv_JcLinePathAnimation: [1] JV;
 X_JcLinePathAnimation_f_instance :: 0;
+jck_X_JcLinePathAnimation_f_instance :: false;
 jsd_JcLinePathAnimation :: () {
     jsv_JcLinePathAnimation[0] = JNULL;
 }

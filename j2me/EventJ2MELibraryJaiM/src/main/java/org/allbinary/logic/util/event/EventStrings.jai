@@ -8,6 +8,7 @@
 //@fld Q_f__FIRE__EVENT
 jsv_JcEventStrings: [1] JV;
 X_JcEventStrings_f_instance :: 0;
+jck_X_JcEventStrings_f_instance :: false;
 jsd_JcEventStrings :: () {
     jsv_JcEventStrings[0] = JNULL;
 }

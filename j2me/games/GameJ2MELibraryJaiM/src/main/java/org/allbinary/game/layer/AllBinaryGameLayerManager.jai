@@ -19,7 +19,9 @@
 //@fld Q_f__playerGameInputCompositeInterface
 jsv_JcAllBinaryGameLayerManager: [2] JV;
 X_JcAllBinaryGameLayerManager_f_NULL__ALLBINARY__LAYER__MANAGER :: 0;
+jck_X_JcAllBinaryGameLayerManager_f_NULL__ALLBINARY__LAYER__MANAGER :: false;
 X_JcAllBinaryGameLayerManager_f_ID :: 1;
+jck_X_JcAllBinaryGameLayerManager_f_ID :: false;
 jsd_JcAllBinaryGameLayerManager :: () {
     jsv_JcAllBinaryGameLayerManager[0] = JNULL;
     jsv_JcAllBinaryGameLayerManager[1] = JNULL;
@@ -126,8 +128,10 @@ s_JcAllBinaryGameLayerManager_m_jm__getNullInstance_0 :: () -> JV {
         if jxp return JNULL;
         jt4 = jr_getf(jt3, Q_f__WHITE);
         if jxp return JNULL;
-        jss_JcGameInfo();
-        if jxp return JNULL;
+        #if !jck_X_JcGameInfo_f_NONE {
+            jss_JcGameInfo();
+            if jxp return JNULL;
+        }
         jt5 = jsv_JcGameInfo[X_JcGameInfo_f_NONE];
         jt6 = s_JcAllBinaryGameLayerManager_m_jnew_3(jt2, jt4, jt5);
         if jxp return JNULL;
@@ -158,8 +162,10 @@ i_JcAllBinaryGameLayerManager_m_jinit__JcAllBinaryGameLayerManager_3 :: (jthis: 
     jt1, jt2: JV;
     jt1 = i_JcAllBinaryLayerManager_m_jinit__JcAllBinaryLayerManager_0(jthis);
     if jxp return JNULL;
-    jss_JcNullPlayerGameInputComposite();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPlayerGameInputComposite_f_NULL__PLAYER__GAME__INPUT__COMPOSITE {
+        jss_JcNullPlayerGameInputComposite();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullPlayerGameInputComposite[X_JcNullPlayerGameInputComposite_f_NULL__PLAYER__GAME__INPUT__COMPOSITE];
     jr_setf(jthis, Q_f__playerGameInputCompositeInterface, jt1);
     if jxp return JNULL;

@@ -182,8 +182,10 @@ s_JcBuildingLayer_m_jm__createSimulated_0 :: () -> JV {
     jt1 = s_JcNullIndexedAnimationFactory_m_jm__getFactoryInstance_0();
     if jxp return JNULL;
     v_l__nullIndexedAnimationInterfaceFactoryInterface = jt1;
-    jss_JcRemoteInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcRemoteInfo_f_REMOTE__INFO {
+        jss_JcRemoteInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcRemoteInfo[X_JcRemoteInfo_f_REMOTE__INFO];
     jt2 = s_JcSimulatedBuildingPropertiesFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -201,15 +203,19 @@ s_JcBuildingLayer_m_jm__createSimulated_0 :: () -> JV {
     if jxp return JNULL;
     jt9 = jr_getf(jt8, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcHealth();
-    if jxp return JNULL;
+    #if !jck_X_JcHealth_f_NULL__HEALTH {
+        jss_JcHealth();
+        if jxp return JNULL;
+    }
     jt10 = jsv_JcHealth[X_JcHealth_f_NULL__HEALTH];
     jt11 = s_JcNullRTSFormInputFactory_m_jm__getInstance_0();
     if jxp return JNULL;
     jt12 = s_JcNullIndexedAnimationFactory_m_jm__getFactoryInstance_0();
     if jxp return JNULL;
-    jss_JcRectangleFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory();
+        if jxp return JNULL;
+    }
     jt13 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
     jt14 = s_JcBuildingLayer_m_jnew_17(jt1, jt2, jt3, jt5, jt7, jt9, jt10, jt11, v_l__nullAnimationInterfaceFactoryInterface, v_l__nullIndexedAnimationInterfaceFactoryInterface, v_l__nullAnimationInterfaceFactoryInterface, v_l__nullAnimationInterfaceFactoryInterface, v_l__nullIndexedAnimationInterfaceFactoryInterface, jt12, jt13, jI(0), jI(0));
     if jxp return JNULL;
@@ -262,8 +268,10 @@ i_JcBuildingLayer_m_jinit__JcBuildingLayer_17 :: (jthis: JV, a1: JV, a2: JV, a3:
     v_l__x: JV = a16;
     v_l__y: JV = a17;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     jt2 = s_JcTileLayerPositionIntoViewPosition_m_jnew_0();
     if jxp return JNULL;

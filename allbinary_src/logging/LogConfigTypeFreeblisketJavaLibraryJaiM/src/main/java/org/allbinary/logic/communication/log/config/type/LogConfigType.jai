@@ -11,6 +11,7 @@
 //@fld Q_f__description
 jsv_JcLogConfigType: [1] JV;
 X_JcLogConfigType_f_availableLogConfigTypes :: 0;
+jck_X_JcLogConfigType_f_availableLogConfigTypes :: false;
 jsd_JcLogConfigType :: () {
     jsv_JcLogConfigType[0] = JNULL;
 }

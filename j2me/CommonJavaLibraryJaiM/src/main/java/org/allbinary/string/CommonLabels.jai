@@ -19,6 +19,7 @@
 //@fld Q_f__COLON__SEP
 jsv_JcCommonLabels: [1] JV;
 X_JcCommonLabels_f_instance :: 0;
+jck_X_JcCommonLabels_f_instance :: false;
 jsd_JcCommonLabels :: () {
     jsv_JcCommonLabels[0] = JNULL;
 }

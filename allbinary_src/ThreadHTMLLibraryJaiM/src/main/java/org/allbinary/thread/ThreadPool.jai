@@ -29,8 +29,10 @@
 //@fld Q_f__currentPriorityRunnable
 jsv_JcThreadPool: [1] JV;
 X_JcThreadPool_f_NORMAL__PRIORITY :: 0;
+jck_X_JcThreadPool_f_NORMAL__PRIORITY :: true;
 jsd_JcThreadPool :: () {
     jsv_JcThreadPool[0] = jI(0);
+    s_JcThreadPool_m_jclinitBlockConst_0();
 }
 jci_JcThreadPool: bool;
 jcf_JcThreadPool: bool;
@@ -456,6 +458,10 @@ i_JcThreadPool_m_jm__startTask_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcThreadPool_m_jm__completedTask_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__task: JV = a1;
+    return JNULL;
+}
+s_JcThreadPool_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY] = jI(5);
     return JNULL;
 }
 

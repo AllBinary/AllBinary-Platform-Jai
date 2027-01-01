@@ -9,6 +9,7 @@
 //@fld Q_f__logFormatUtil
 jsv_JcLogUtil: [1] JV;
 X_JcLogUtil_f_instance :: 0;
+jck_X_JcLogUtil_f_instance :: false;
 jsd_JcLogUtil :: () {
     jsv_JcLogUtil[0] = JNULL;
 }
@@ -161,8 +162,10 @@ i_JcLogUtil_m_jm__putL_1 :: (jthis: JV, a1: JV) -> JV {
             v_l__message = jt2;
             jt1 = jr_getf(jthis, Q_f__logger);
             if jxp break jty1;
-            jss_JcLevel();
-            if jxp break jty1;
+            #if !jck_X_JcLevel_f_INFO {
+                jss_JcLevel();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcLevel[X_JcLevel_f_INFO];
             jt3 = jr_send(jt1, Z_jm__log_2, JV.[jt2, v_l__message]);
             if jxp break jty1;
@@ -215,16 +218,20 @@ i_JcLogUtil_m_jm__put_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
         if !jr_jeq(v_l__exception, JNULL) {
             jt1 = jr_getf(jthis, Q_f__logger);
             if jxp break jty1;
-            jss_JcLevel();
-            if jxp break jty1;
+            #if !jck_X_JcLevel_f_SEVERE {
+                jss_JcLevel();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcLevel[X_JcLevel_f_SEVERE];
             jt3 = jr_send(jt1, Z_jm__log_3, JV.[jt2, v_l__message, v_l__exception]);
             if jxp break jty1;
         } else {
             jt1 = jr_getf(jthis, Q_f__logger);
             if jxp break jty1;
-            jss_JcLevel();
-            if jxp break jty1;
+            #if !jck_X_JcLevel_f_INFO {
+                jss_JcLevel();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcLevel[X_JcLevel_f_INFO];
             jt3 = jr_send(jt1, Z_jm__log_2, JV.[jt2, v_l__message]);
             if jxp break jty1;

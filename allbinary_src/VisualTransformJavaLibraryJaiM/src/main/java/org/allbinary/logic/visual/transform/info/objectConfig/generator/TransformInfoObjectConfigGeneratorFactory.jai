@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcTransformInfoObjectConfigGeneratorFactory: [1] JV;
 X_JcTransformInfoObjectConfigGeneratorFactory_f_instance :: 0;
+jck_X_JcTransformInfoObjectConfigGeneratorFactory_f_instance :: false;
 jsd_JcTransformInfoObjectConfigGeneratorFactory :: () {
     jsv_JcTransformInfoObjectConfigGeneratorFactory[0] = JNULL;
 }
@@ -104,8 +105,10 @@ i_JcTransformInfoObjectConfigGeneratorFactory_m_jm__getInstance_1 :: (jthis: JV,
     jt2 = jr_send(jt1, Z_jm__getOutputTypeName_0, JV.[]);
     if jxp return JNULL;
     v_l__type = jt2;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

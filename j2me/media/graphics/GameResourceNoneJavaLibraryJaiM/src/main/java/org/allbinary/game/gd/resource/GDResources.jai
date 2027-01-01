@@ -6,6 +6,7 @@
 //@fld Q_f__currentLayoutRequiredTotal
 jsv_JcGDResources: [1] JV;
 X_JcGDResources_f_instance :: 0;
+jck_X_JcGDResources_f_instance :: false;
 jsd_JcGDResources :: () {
     jsv_JcGDResources[0] = JNULL;
 }

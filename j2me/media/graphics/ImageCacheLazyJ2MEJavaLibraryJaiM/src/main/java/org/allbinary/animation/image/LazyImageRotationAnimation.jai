@@ -47,8 +47,10 @@
 //@fld Q_f__scaleProperties
 jsv_JcLazyImageRotationAnimation: [1] JV;
 X_JcLazyImageRotationAnimation_f_SET__REAL__ANIMATION :: 0;
+jck_X_JcLazyImageRotationAnimation_f_SET__REAL__ANIMATION :: true;
 jsd_JcLazyImageRotationAnimation :: () {
     jsv_JcLazyImageRotationAnimation[0] = JNULL;
+    s_JcLazyImageRotationAnimation_m_jclinitBlockConst_0();
 }
 jci_JcLazyImageRotationAnimation: bool;
 jcf_JcLazyImageRotationAnimation: bool;
@@ -216,8 +218,10 @@ i_JcLazyImageRotationAnimation_m_jinit__JcLazyImageRotationAnimation_5 :: (jthis
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil__LazyImageRotationAnimation, jt1);
     if jxp return JNULL;
-    jss_JcScaleProperties();
-    if jxp return JNULL;
+    #if !jck_X_JcScaleProperties_f_instance {
+        jss_JcScaleProperties();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcScaleProperties[X_JcScaleProperties_f_instance];
     jr_setf(jthis, Q_f__scaleProperties, jt1);
     if jxp return JNULL;
@@ -730,6 +734,10 @@ i_JcLazyImageRotationAnimation_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt17 = jr_send(jt16, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt17;
+}
+s_JcLazyImageRotationAnimation_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcLazyImageRotationAnimation[X_JcLazyImageRotationAnimation_f_SET__REAL__ANIMATION] = jr_s("setRealAnimation");
+    return JNULL;
 }
 
 //@class JcLazyImageRotationAnimation_ActualRotationAnimation class

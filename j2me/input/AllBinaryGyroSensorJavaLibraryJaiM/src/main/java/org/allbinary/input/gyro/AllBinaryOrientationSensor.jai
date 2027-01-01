@@ -8,6 +8,7 @@
 //@fld Q_f__listener
 jsv_JcAllBinaryOrientationSensor: [1] JV;
 X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR :: 0;
+jck_X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR :: false;
 jsd_JcAllBinaryOrientationSensor :: () {
     jsv_JcAllBinaryOrientationSensor[0] = JNULL;
 }

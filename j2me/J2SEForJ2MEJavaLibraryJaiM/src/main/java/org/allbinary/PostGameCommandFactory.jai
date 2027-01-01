@@ -5,6 +5,7 @@
 //@sel Z_jm__addCommands_1
 jsv_JcPostGameCommandFactory: [1] JV;
 X_JcPostGameCommandFactory_f_instance :: 0;
+jck_X_JcPostGameCommandFactory_f_instance :: false;
 jsd_JcPostGameCommandFactory :: () {
     jsv_JcPostGameCommandFactory[0] = JNULL;
 }

@@ -6,6 +6,7 @@
 //@sel Z_jm__isAnyProgress_0
 jsv_JcGeographicMapCellHistoryProgressBase: [1] JV;
 X_JcGeographicMapCellHistoryProgressBase_f_instance :: 0;
+jck_X_JcGeographicMapCellHistoryProgressBase_f_instance :: false;
 jsd_JcGeographicMapCellHistoryProgressBase :: () {
     jsv_JcGeographicMapCellHistoryProgressBase[0] = JNULL;
 }

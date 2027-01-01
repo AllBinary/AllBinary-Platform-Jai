@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcTestRemoteLogUtil_0
 jsv_JcTestRemoteLogUtil: [1] JV;
 X_JcTestRemoteLogUtil_f_PATH :: 0;
+jck_X_JcTestRemoteLogUtil_f_PATH :: true;
 jsd_JcTestRemoteLogUtil :: () {
     jsv_JcTestRemoteLogUtil[0] = JNULL;
+    s_JcTestRemoteLogUtil_m_jclinitBlockConst_0();
 }
 jci_JcTestRemoteLogUtil: bool;
 jcf_JcTestRemoteLogUtil: bool;
@@ -103,6 +105,10 @@ s_JcTestRemoteLogUtil_m_jm__main_1 :: (a1: JV) -> JV {
     if jxp return JNULL;
     jt1 = s_JcTestRemoteLogUtil_m_jnew_0();
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcTestRemoteLogUtil_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcTestRemoteLogUtil[X_JcTestRemoteLogUtil_f_PATH] = jr_s("G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\");
     return JNULL;
 }
 

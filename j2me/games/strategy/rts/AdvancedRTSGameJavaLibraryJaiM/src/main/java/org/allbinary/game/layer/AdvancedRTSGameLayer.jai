@@ -127,11 +127,15 @@ s_JcAdvancedRTSGameLayer_m_jm__createSimulated_0 :: () -> JV {
     jt1 = s_JcNullIndexedAnimationFactory_m_jm__getFactoryInstance_0();
     if jxp return JNULL;
     v_l__nullIndexedAnimationInterfaceFactoryInterface = jt1;
-    jss_JcRemoteInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcRemoteInfo_f_REMOTE__INFO {
+        jss_JcRemoteInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcRemoteInfo[X_JcRemoteInfo_f_REMOTE__INFO];
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     jt3 = s_JcAdvancedRTSProperties_m_jm__createPropertiesSimulated_0();
     if jxp return JNULL;
@@ -147,15 +151,19 @@ s_JcAdvancedRTSGameLayer_m_jm__createSimulated_0 :: () -> JV {
     if jxp return JNULL;
     jt9 = jr_getf(jt8, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcHealth();
-    if jxp return JNULL;
+    #if !jck_X_JcHealth_f_NULL__HEALTH {
+        jss_JcHealth();
+        if jxp return JNULL;
+    }
     jt10 = jsv_JcHealth[X_JcHealth_f_NULL__HEALTH];
     jt11 = s_JcNullRTSFormInputFactory_m_jm__getInstance_0();
     if jxp return JNULL;
     jt12 = s_JcNullIndexedAnimationFactory_m_jm__getFactoryInstance_0();
     if jxp return JNULL;
-    jss_JcRectangleFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory();
+        if jxp return JNULL;
+    }
     jt13 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
     jt14 = s_JcTileLayerPositionIntoViewPosition_m_jnew_0();
     if jxp return JNULL;
@@ -214,8 +222,10 @@ i_JcAdvancedRTSGameLayer_m_jinit__JcAdvancedRTSGameLayer_18 :: (jthis: JV, a1: J
     jt1, jt2: JV;
     jt1 = i_JcRTSLayer_m_jinit__JcRTSLayer_16(jthis, v_l__remoteInfo, v_l__groupInterface, v_l__rootName, v_l__name, v_l__healthInterface, v_l__rtsFormInput, v_l__animationInterfaceFactoryInterface, v_l__emptyAnimationInterfaceFactoryInterface, v_l__baseAnimationInterfaceFactoryInterface, v_l__buildAnimationInterfaceFactoryInterface, v_l__verticleBuildAnimationInterfaceFactoryInterface, v_l__proceduralAnimationInterfaceFactoryInterface, v_l__rectangle, v_l__x, v_l__y, v_l__viewPosition);
     if jxp return JNULL;
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     jr_setf(jthis, Q_f__parentLayer, jt1);
     if jxp return JNULL;
@@ -391,8 +401,10 @@ i_JcAdvancedRTSGameLayer_m_jm__shouldAddWaypointFromBuilding_0 :: (jthis: JV) ->
     jt1, jt2: JV;
     jt1 = jr_getf(jthis, Q_f__parentLayer);
     if jxp return JNULL;
-    jss_JcNullPathFindingLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcNullPathFindingLayer[X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER];
     if !jr_jeq(jt1, jt2) {
         jt1 = jr_getf(jthis, Q_f__parentLayer);
@@ -481,8 +493,10 @@ i_JcAdvancedRTSGameLayer_m_jm__buildingChase_2 :: (jthis: JV, a1: JV, a2: JV) ->
             if jxp return JNULL;
             jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
             if jxp return JNULL;
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_LEFT {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
             jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
             if jxp return JNULL;
@@ -500,8 +514,10 @@ i_JcAdvancedRTSGameLayer_m_jm__buildingChase_2 :: (jthis: JV, a1: JV, a2: JV) ->
             if jxp return JNULL;
             jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
             if jxp return JNULL;
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_RIGHT {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
             jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
             if jxp return JNULL;
@@ -538,8 +554,10 @@ i_JcAdvancedRTSGameLayer_m_jm__buildingChase_2 :: (jthis: JV, a1: JV, a2: JV) ->
                 if jxp return JNULL;
                 jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
                 if jxp return JNULL;
-                jss_JcCanvas();
-                if jxp return JNULL;
+                #if !jck_X_JcCanvas_f_RIGHT {
+                    jss_JcCanvas();
+                    if jxp return JNULL;
+                }
                 jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
                 jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
                 if jxp return JNULL;
@@ -557,8 +575,10 @@ i_JcAdvancedRTSGameLayer_m_jm__buildingChase_2 :: (jthis: JV, a1: JV, a2: JV) ->
                 if jxp return JNULL;
                 jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
                 if jxp return JNULL;
-                jss_JcCanvas();
-                if jxp return JNULL;
+                #if !jck_X_JcCanvas_f_LEFT {
+                    jss_JcCanvas();
+                    if jxp return JNULL;
+                }
                 jt2 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
                 jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
                 if jxp return JNULL;
@@ -595,8 +615,10 @@ i_JcAdvancedRTSGameLayer_m_jm__buildingChase_2 :: (jthis: JV, a1: JV, a2: JV) ->
                     if jxp return JNULL;
                     jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
                     if jxp return JNULL;
-                    jss_JcCanvas();
-                    if jxp return JNULL;
+                    #if !jck_X_JcCanvas_f_LEFT {
+                        jss_JcCanvas();
+                        if jxp return JNULL;
+                    }
                     jt2 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
                     jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
                     if jxp return JNULL;
@@ -614,8 +636,10 @@ i_JcAdvancedRTSGameLayer_m_jm__buildingChase_2 :: (jthis: JV, a1: JV, a2: JV) ->
                     if jxp return JNULL;
                     jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
                     if jxp return JNULL;
-                    jss_JcCanvas();
-                    if jxp return JNULL;
+                    #if !jck_X_JcCanvas_f_RIGHT {
+                        jss_JcCanvas();
+                        if jxp return JNULL;
+                    }
                     jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
                     jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
                     if jxp return JNULL;
@@ -652,8 +676,10 @@ i_JcAdvancedRTSGameLayer_m_jm__buildingChase_2 :: (jthis: JV, a1: JV, a2: JV) ->
                         if jxp return JNULL;
                         jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
                         if jxp return JNULL;
-                        jss_JcCanvas();
-                        if jxp return JNULL;
+                        #if !jck_X_JcCanvas_f_RIGHT {
+                            jss_JcCanvas();
+                            if jxp return JNULL;
+                        }
                         jt2 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
                         jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
                         if jxp return JNULL;
@@ -671,8 +697,10 @@ i_JcAdvancedRTSGameLayer_m_jm__buildingChase_2 :: (jthis: JV, a1: JV, a2: JV) ->
                         if jxp return JNULL;
                         jt1 = jr_send(jthis, Z_jm__getGameKeyEventList_0, JV.[]);
                         if jxp return JNULL;
-                        jss_JcCanvas();
-                        if jxp return JNULL;
+                        #if !jck_X_JcCanvas_f_LEFT {
+                            jss_JcCanvas();
+                            if jxp return JNULL;
+                        }
                         jt2 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
                         jt3 = jr_send(v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, JV.[jthis, jt2]);
                         if jxp return JNULL;

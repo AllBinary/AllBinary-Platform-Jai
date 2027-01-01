@@ -10,6 +10,7 @@
 //@fld Q_f__surfaceChanged
 jsv_JcRendererStateFactory: [1] JV;
 X_JcRendererStateFactory_f_instance :: 0;
+jck_X_JcRendererStateFactory_f_instance :: false;
 jsd_JcRendererStateFactory :: () {
     jsv_JcRendererStateFactory[0] = JNULL;
 }

@@ -16,6 +16,7 @@
 //@fld Q_f__ON__START__COMMAND
 jsv_JcCommonStateStrings: [1] JV;
 X_JcCommonStateStrings_f_instance :: 0;
+jck_X_JcCommonStateStrings_f_instance :: false;
 jsd_JcCommonStateStrings :: () {
     jsv_JcCommonStateStrings[0] = JNULL;
 }

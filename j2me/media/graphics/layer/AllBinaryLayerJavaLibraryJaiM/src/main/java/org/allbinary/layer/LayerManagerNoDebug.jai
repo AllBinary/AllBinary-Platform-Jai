@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcLayerManagerNoDebug_0
 jsv_JcLayerManagerNoDebug: [1] JV;
 X_JcLayerManagerNoDebug_f_instance :: 0;
+jck_X_JcLayerManagerNoDebug_f_instance :: false;
 jsd_JcLayerManagerNoDebug :: () {
     jsv_JcLayerManagerNoDebug[0] = JNULL;
 }

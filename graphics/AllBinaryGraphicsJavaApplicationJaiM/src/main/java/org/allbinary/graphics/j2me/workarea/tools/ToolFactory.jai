@@ -11,6 +11,7 @@
 //@fld Q_f__SELECTED__LABEL
 jsv_JcToolFactory: [1] JV;
 X_JcToolFactory_f_instance :: 0;
+jck_X_JcToolFactory_f_instance :: false;
 jsd_JcToolFactory :: () {
     jsv_JcToolFactory[0] = JNULL;
 }

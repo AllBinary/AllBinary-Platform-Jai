@@ -7,6 +7,7 @@
 //@fld Q_f__jTreeInterface
 jsv_JcJTreeInterfaceFactory: [1] JV;
 X_JcJTreeInterfaceFactory_f_instance :: 0;
+jck_X_JcJTreeInterfaceFactory_f_instance :: false;
 jsd_JcJTreeInterfaceFactory :: () {
     jsv_JcJTreeInterfaceFactory[0] = JNULL;
 }

@@ -12,6 +12,7 @@
 //@fld Q_f__topViewArray
 jsv_JcViewSwapper: [1] JV;
 X_JcViewSwapper_f_NULL__VIEW__ARRAY :: 0;
+jck_X_JcViewSwapper_f_NULL__VIEW__ARRAY :: false;
 jsd_JcViewSwapper :: () {
     jsv_JcViewSwapper[0] = JNULL;
 }

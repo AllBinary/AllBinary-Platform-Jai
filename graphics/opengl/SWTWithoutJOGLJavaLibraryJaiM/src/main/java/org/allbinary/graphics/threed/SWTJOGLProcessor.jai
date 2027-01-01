@@ -24,6 +24,7 @@
 //@fld Q_f__glHolder
 jsv_JcSWTJOGLProcessor: [1] JV;
 X_JcSWTJOGLProcessor_f_instance :: 0;
+jck_X_JcSWTJOGLProcessor_f_instance :: false;
 jsd_JcSWTJOGLProcessor :: () {
     jsv_JcSWTJOGLProcessor[0] = JNULL;
 }

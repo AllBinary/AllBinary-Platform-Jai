@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcPointHelper_0
 jsv_JcPointHelper: [1] JV;
 X_JcPointHelper_f_two :: 0;
+jck_X_JcPointHelper_f_two :: true;
 jsd_JcPointHelper :: () {
     jsv_JcPointHelper[0] = jD(0.0);
+    s_JcPointHelper_m_jclinitBlockConst_0();
 }
 jci_JcPointHelper: bool;
 jcf_JcPointHelper: bool;
@@ -111,5 +113,9 @@ s_JcPointHelper_m_jm__getCenterPoint_1 :: (a1: JV) -> JV {
     jt3 = s_JcPointFactory_m_jm__getInstance_2(jt1, jt2);
     if jxp return JNULL;
     return jt3;
+}
+s_JcPointHelper_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcPointHelper[X_JcPointHelper_f_two] = jD(2.0);
+    return JNULL;
 }
 

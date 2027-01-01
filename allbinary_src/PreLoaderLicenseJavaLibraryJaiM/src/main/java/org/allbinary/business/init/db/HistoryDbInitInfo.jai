@@ -5,8 +5,10 @@
 //@sel Z_jinit__JcHistoryDbInitInfo_1
 jsv_JcHistoryDbInitInfo: [1] JV;
 X_JcHistoryDbInitInfo_f_INITFILE :: 0;
+jck_X_JcHistoryDbInitInfo_f_INITFILE :: true;
 jsd_JcHistoryDbInitInfo :: () {
     jsv_JcHistoryDbInitInfo[0] = JNULL;
+    s_JcHistoryDbInitInfo_m_jclinitBlockConst_0();
 }
 jci_JcHistoryDbInitInfo: bool;
 jcf_JcHistoryDbInitInfo: bool;
@@ -98,6 +100,10 @@ i_JcHistoryDbInitInfo_m_jinit__JcHistoryDbInitInfo_1 :: (jthis: JV, a1: JV) -> J
     jt1 = jsv_JcHistoryDbInitInfo[X_JcHistoryDbInitInfo_f_INITFILE];
     jt2 = i_JcDbInitInfo_m_jinit__JcDbInitInfo_2(jthis, jt1, v_l__read);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcHistoryDbInitInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcHistoryDbInitInfo[X_JcHistoryDbInitInfo_f_INITFILE] = jr_s("historydbinitdata.dat");
     return JNULL;
 }
 

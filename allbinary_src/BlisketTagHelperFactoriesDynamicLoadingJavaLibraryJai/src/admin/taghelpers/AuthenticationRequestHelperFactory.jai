@@ -7,10 +7,13 @@
 //@sel Z_jm__getInstance____2_2
 jsv_JcAuthenticationRequestHelperFactory: [2] JV;
 X_JcAuthenticationRequestHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcAuthenticationRequestHelperFactory_f_CLASSNAME :: true;
 X_JcAuthenticationRequestHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcAuthenticationRequestHelperFactory_f_FACTORYNAME :: true;
 jsd_JcAuthenticationRequestHelperFactory :: () {
     jsv_JcAuthenticationRequestHelperFactory[0] = JNULL;
     jsv_JcAuthenticationRequestHelperFactory[1] = JNULL;
+    s_JcAuthenticationRequestHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcAuthenticationRequestHelperFactory: bool;
 jcf_JcAuthenticationRequestHelperFactory: bool;
@@ -113,5 +116,10 @@ i_JcAuthenticationRequestHelperFactory_m_jm__getInstance____2_2 :: (jthis: JV, a
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__httpServletRequest);
     if jxp return JNULL;
     return jt3;
+}
+s_JcAuthenticationRequestHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAuthenticationRequestHelperFactory[X_JcAuthenticationRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.AuthenticationRequestHelper");
+    jsv_JcAuthenticationRequestHelperFactory[X_JcAuthenticationRequestHelperFactory_f_FACTORYNAME] = jr_s("AuthenticationRequestHelperFactory");
+    return JNULL;
 }
 

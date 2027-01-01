@@ -12,6 +12,7 @@
 //@fld Q_f__extension
 jsv_JcMediaData: [1] JV;
 X_JcMediaData_f_hashMap :: 0;
+jck_X_JcMediaData_f_hashMap :: false;
 jsd_JcMediaData :: () {
     jsv_JcMediaData[0] = JNULL;
 }

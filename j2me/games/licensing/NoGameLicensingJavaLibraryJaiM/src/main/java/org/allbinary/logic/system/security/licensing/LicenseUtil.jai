@@ -9,6 +9,7 @@
 //@fld Q_f__lockObject
 jsv_JcLicenseUtil: [1] JV;
 X_JcLicenseUtil_f_instance :: 0;
+jck_X_JcLicenseUtil_f_instance :: false;
 jsd_JcLicenseUtil :: () {
     jsv_JcLicenseUtil[0] = JNULL;
 }

@@ -243,22 +243,28 @@ i_JcPayment_m_jinit__JcPayment____1_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__isDefault, jB(false));
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_NAME {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_NAME];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__name, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_TYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TYPE];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__type, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_EXPIRATION {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_EXPIRATION];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -278,8 +284,10 @@ i_JcPayment_m_jinit__JcPayment____1_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt3 = s_JcSuperCrypt_m_jnew_1(jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_NUMBER {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcPaymentData[X_JcPaymentData_f_NUMBER];
     jt5 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt4]);
     if jxp return JNULL;
@@ -287,8 +295,10 @@ i_JcPayment_m_jinit__JcPayment____1_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__number, jt6);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_ID {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_ID];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -318,71 +328,91 @@ i_JcPayment_m_jinit__JcPayment____1_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__isDefault, jB(false));
         if jxp return JNULL;
     }
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_TENDERTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TENDERTYPE];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__tenderType, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_TRANSACTIONTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TRANSACTIONTYPE];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__transactionType, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_ABA {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_ABA];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__aba, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_ACCOUNT {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_ACCOUNT];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__account, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_ACCOUNTTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_ACCOUNTTYPE];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__accountType, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_AUTHORIZATIONCODE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_AUTHORIZATIONCODE];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__authorizationCode, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_CHECKNUMBER {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_CHECKNUMBER];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__checkNumber, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_CHECKTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_CHECKTYPE];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__checkType, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_DRIVERSLICENSE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_DRIVERSLICENSE];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__driversLicense, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_MAGNETICINKCHECKREADER {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_MAGNETICINKCHECKREADER];
     jt2 = jr_send(v_l__payment, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -397,99 +427,127 @@ i_JcPayment_m_jinit__JcPayment____2_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__isDefault, jB(false));
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_NAME {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_NAME];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__name, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_TYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TYPE];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__type, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_EXPIRATION {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_EXPIRATION];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__expiration, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_NUMBER {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_NUMBER];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__number, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_TENDERTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TENDERTYPE];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__tenderType, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_TRANSACTIONTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TRANSACTIONTYPE];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__transactionType, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_ABA {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_ABA];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__aba, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_ACCOUNT {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_ACCOUNT];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__account, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_ACCOUNTTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_ACCOUNTTYPE];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__accountType, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_AUTHORIZATIONCODE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_AUTHORIZATIONCODE];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__authorizationCode, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_CHECKNUMBER {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_CHECKNUMBER];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__checkNumber, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_CHECKTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_CHECKTYPE];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__checkType, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_DRIVERSLICENSE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_DRIVERSLICENSE];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__driversLicense, jt2);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_MAGNETICINKCHECKREADER {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_MAGNETICINKCHECKREADER];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
@@ -589,8 +647,10 @@ i_JcPayment_m_jm__isValid_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__length_0, JV.[]);
     if jxp return JNULL;
-    jss_JcCreditCardType();
-    if jxp return JNULL;
+    #if !jck_X_JcCreditCardType_f_MAXLEN {
+        jss_JcCreditCardType();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCreditCardType[X_JcCreditCardType_f_MAXLEN];
     jb1 = jr_gt(jt2, jt3);
     if jxp return JNULL;
@@ -780,8 +840,10 @@ i_JcPayment_m_jm__getLastFour_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__length_0, JV.[]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_MIN {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcPaymentData[X_JcPaymentData_f_MIN];
     jb1 = jr_gt(jt2, jt3);
     if jxp return JNULL;
@@ -791,8 +853,10 @@ i_JcPayment_m_jm__getLastFour_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
         if jxp return JNULL;
-        jss_JcPaymentData();
-        if jxp return JNULL;
+        #if !jck_X_JcPaymentData_f_MAX {
+            jss_JcPaymentData();
+            if jxp return JNULL;
+        }
         jt6 = jsv_JcPaymentData[X_JcPaymentData_f_MAX];
         jb2 = jr_le(jt5, jt6);
         if jxp return JNULL;
@@ -829,92 +893,118 @@ i_JcPayment_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_NAME {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_NAME];
     jt2 = jr_getf(jthis, Q_f__name);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_TYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TYPE];
     jt2 = jr_getf(jthis, Q_f__type);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_EXPIRATION {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_EXPIRATION];
     jt2 = jr_getf(jthis, Q_f__expiration);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_NUMBER {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_NUMBER];
     jt2 = jr_send(jthis, Z_jm__getLastFour_0, JV.[]);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_TENDERTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TENDERTYPE];
     jt2 = jr_getf(jthis, Q_f__tenderType);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_TRANSACTIONTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_TRANSACTIONTYPE];
     jt2 = jr_getf(jthis, Q_f__transactionType);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_ABA {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_ABA];
     jt2 = jr_getf(jthis, Q_f__aba);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_ACCOUNT {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_ACCOUNT];
     jt2 = jr_getf(jthis, Q_f__account);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_ACCOUNTTYPE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_ACCOUNTTYPE];
     jt2 = jr_getf(jthis, Q_f__accountType);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_AUTHORIZATIONCODE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_AUTHORIZATIONCODE];
     jt2 = jr_getf(jthis, Q_f__authorizationCode);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_CHECKNUMBER {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_CHECKNUMBER];
     jt2 = jr_getf(jthis, Q_f__checkNumber);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_DRIVERSLICENSE {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_DRIVERSLICENSE];
     jt2 = jr_getf(jthis, Q_f__driversLicense);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_MAGNETICINKCHECKREADER {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_MAGNETICINKCHECKREADER];
     jt2 = jr_getf(jthis, Q_f__magneticInkCheckReader);
     if jxp return JNULL;
@@ -955,8 +1045,10 @@ i_JcPayment_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt1;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_PAYMENT {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_PAYMENT];
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, v_l__hashMap);
     if jxp return JNULL;

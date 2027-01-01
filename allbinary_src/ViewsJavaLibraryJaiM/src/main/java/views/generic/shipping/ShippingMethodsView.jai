@@ -131,8 +131,10 @@ i_JcShippingMethodsView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jb1: bool;
     jex1: JV;
     while jty1 := true {
-        jss_JcShippingMethodsData();
-        if jxp break jty1;
+        #if !jck_X_JcShippingMethodsData_f_SHIPPINGMETHODSORDERSUMMARIES {
+            jss_JcShippingMethodsData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODSORDERSUMMARIES];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -175,8 +177,10 @@ i_JcShippingMethodsView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jb1 = jr_lt(jt1, v_l__size);
             if jxp break jty1;
             if !(jb1) break jl2;
-            jss_JcShippingMethodsData();
-            if jxp break jty1;
+            #if !jck_X_JcShippingMethodsData_f_SHIPPINGMETHODORDERSUMMARY {
+                jss_JcShippingMethodsData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGMETHODORDERSUMMARY];
             jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
             if jxp break jty1;
@@ -232,8 +236,10 @@ i_JcShippingMethodsView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp break jty1;
             jt2 = jr_send(v_l__total, Z_jm__add_1, JV.[jt1]);
             if jxp break jty1;
-            jss_JcShippingMethodsData();
-            if jxp break jty1;
+            #if !jck_X_JcShippingMethodsData_f_SHIPPINGCOST {
+                jss_JcShippingMethodsData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SHIPPINGCOST];
             jt2 = jr_send(v_l__shippingCost, Z_jm__toString_0, JV.[]);
             if jxp break jty1;
@@ -241,8 +247,10 @@ i_JcShippingMethodsView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp break jty1;
             jt4 = jr_send(v_l__shippingMethodNode, Z_jm__appendChild_1, JV.[jt3]);
             if jxp break jty1;
-            jss_JcShippingMethodsData();
-            if jxp break jty1;
+            #if !jck_X_JcShippingMethodsData_f_TAXRATE {
+                jss_JcShippingMethodsData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TAXRATE];
             jt2 = jr_send(v_l__taxRate, Z_jm__toString_0, JV.[]);
             if jxp break jty1;
@@ -250,8 +258,10 @@ i_JcShippingMethodsView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp break jty1;
             jt4 = jr_send(v_l__shippingMethodNode, Z_jm__appendChild_1, JV.[jt3]);
             if jxp break jty1;
-            jss_JcShippingMethodsData();
-            if jxp break jty1;
+            #if !jck_X_JcShippingMethodsData_f_SUBTOTAL {
+                jss_JcShippingMethodsData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_SUBTOTAL];
             jt2 = jr_send(v_l__subTotal, Z_jm__toString_0, JV.[]);
             if jxp break jty1;
@@ -259,8 +269,10 @@ i_JcShippingMethodsView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp break jty1;
             jt4 = jr_send(v_l__shippingMethodNode, Z_jm__appendChild_1, JV.[jt3]);
             if jxp break jty1;
-            jss_JcShippingMethodsData();
-            if jxp break jty1;
+            #if !jck_X_JcShippingMethodsData_f_TAX {
+                jss_JcShippingMethodsData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TAX];
             jt2 = jr_send(v_l__tax, Z_jm__toString_0, JV.[]);
             if jxp break jty1;
@@ -268,8 +280,10 @@ i_JcShippingMethodsView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp break jty1;
             jt4 = jr_send(v_l__shippingMethodNode, Z_jm__appendChild_1, JV.[jt3]);
             if jxp break jty1;
-            jss_JcShippingMethodsData();
-            if jxp break jty1;
+            #if !jck_X_JcShippingMethodsData_f_TOTAL {
+                jss_JcShippingMethodsData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcShippingMethodsData[X_JcShippingMethodsData_f_TOTAL];
             jt2 = jr_send(v_l__total, Z_jm__toString_0, JV.[]);
             if jxp break jty1;
@@ -305,8 +319,10 @@ i_JcShippingMethodsView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -357,8 +373,10 @@ i_JcShippingMethodsView_m_jm__view_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to view ShippingMethods");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

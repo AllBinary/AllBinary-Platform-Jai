@@ -8,6 +8,7 @@
 //@sel Z_jm__isScreenChangeCanvas_1
 jsv_JcFullScreenUtil: [1] JV;
 X_JcFullScreenUtil_f_instance :: 0;
+jck_X_JcFullScreenUtil_f_instance :: false;
 jsd_JcFullScreenUtil :: () {
     jsv_JcFullScreenUtil[0] = JNULL;
 }

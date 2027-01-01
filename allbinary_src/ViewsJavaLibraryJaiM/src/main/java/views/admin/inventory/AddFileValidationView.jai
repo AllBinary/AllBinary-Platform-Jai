@@ -13,10 +13,13 @@
 //@fld Q_f__basicItemData__AddFileValidationView
 jsv_JcAddFileValidationView: [2] JV;
 X_JcAddFileValidationView_f_ADDPRODUCT :: 0;
+jck_X_JcAddFileValidationView_f_ADDPRODUCT :: true;
 X_JcAddFileValidationView_f_NEXTSTEP :: 1;
+jck_X_JcAddFileValidationView_f_NEXTSTEP :: false;
 jsd_JcAddFileValidationView :: () {
     jsv_JcAddFileValidationView[0] = JNULL;
     jsv_JcAddFileValidationView[1] = JNULL;
+    s_JcAddFileValidationView_m_jclinitBlockConst_0();
 }
 jci_JcAddFileValidationView: bool;
 jcf_JcAddFileValidationView: bool;
@@ -140,8 +143,10 @@ i_JcAddFileValidationView_m_jm__isValid_0 :: (jthis: JV) -> JV {
     while jty1 := true {
         jt1 = jr_send(jthis, Z_jm__getRequestHashMap_0, JV.[]);
         if jxp break jty1;
-        jss_JcGLOBALS2();
-        if jxp break jty1;
+        #if !jck_X_JcGLOBALS2_f_ADMINCOMMAND {
+            jss_JcGLOBALS2();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_ADMINCOMMAND];
         jt3 = jr_send(jt1, Z_jm__get_1, JV.[jt2]);
         if jxp break jty1;
@@ -165,8 +170,10 @@ i_JcAddFileValidationView_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jb2 = jb1;
         }
         if jb2 {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -213,8 +220,10 @@ i_JcAddFileValidationView_m_jm__isValid_0 :: (jthis: JV) -> JV {
         jt1 = jr_send(v_l__basicItemValidation, Z_jm__isValid_0, JV.[]);
         if jxp break jty1;
         if jr_jeq(jt1, jB(false)) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -284,8 +293,10 @@ i_JcAddFileValidationView_m_jm__isValid_0 :: (jthis: JV) -> JV {
         jt1 = jr_send(v_l__categoryFile, Z_jm__isDirectory_0, JV.[]);
         if jxp break jty1;
         if !(jr_tb(jt1)) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -322,8 +333,10 @@ i_JcAddFileValidationView_m_jm__isValid_0 :: (jthis: JV) -> JV {
         jt5 = jr_send(jt2, Z_jm__getItem_1, JV.[jt4]);
         if jxp break jty1;
         if !jr_jeq(jt5, JNULL) {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -381,8 +394,10 @@ i_JcAddFileValidationView_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -436,8 +451,10 @@ i_JcAddFileValidationView_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         v_l__stringBuffer = jt1;
         jt1 = jr_send(jthis, Z_jm__getRequestHashMap_0, JV.[]);
         if jxp break jty1;
-        jss_JcGLOBALS2();
-        if jxp break jty1;
+        #if !jck_X_JcGLOBALS2_f_ADMINCOMMAND {
+            jss_JcGLOBALS2();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_ADMINCOMMAND];
         jt3 = jr_send(jt1, Z_jm__get_1, JV.[jt2]);
         if jxp break jty1;
@@ -508,8 +525,10 @@ i_JcAddFileValidationView_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         jt9 = jr_send(jt8, Z_jm__toString_0, JV.[]);
         if jxp break jty1;
         v_l__fullCategory = jt9;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -569,8 +588,10 @@ i_JcAddFileValidationView_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
                 jxp = false;
                 jxv = JNULL;
                 v_l__e = jex2;
-                jss_JcLogConfigTypes();
-                if jxp break jty1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jty1;
@@ -625,8 +646,10 @@ i_JcAddFileValidationView_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -706,8 +729,10 @@ i_JcAddFileValidationView_m_jm__isValid_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 }
             }
         } else {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -745,8 +770,10 @@ i_JcAddFileValidationView_m_jm__isValid_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         jt1 = jr_send(jthis, Z_jm__processImageFiles_0, JV.[]);
         if jxp return JNULL;
     } else {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -908,5 +935,9 @@ i_JcAddFileValidationView_m_jm__getTransformInfoInterface_0 :: (jthis: JV) -> JV
     jt1 = jr_supsend(jthis, jdesc_JcInventoryItemView(), Z_jm__getTransformInfoInterface_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcAddFileValidationView_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAddFileValidationView[X_JcAddFileValidationView_f_ADDPRODUCT] = jr_s("Add Product");
+    return JNULL;
 }
 

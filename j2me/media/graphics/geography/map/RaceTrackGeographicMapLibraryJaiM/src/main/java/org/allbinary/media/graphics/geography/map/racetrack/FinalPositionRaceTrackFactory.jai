@@ -4,12 +4,16 @@
 //@sel Z_jinit__JcFinalPositionRaceTrackFactory_0
 jsv_JcFinalPositionRaceTrackFactory: [3] JV;
 X_JcFinalPositionRaceTrackFactory_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcFinalPositionRaceTrackFactory_f_CLASS__LOCK__OBJECT :: false;
 X_JcFinalPositionRaceTrackFactory_f_FIRST__POSITION :: 1;
+jck_X_JcFinalPositionRaceTrackFactory_f_FIRST__POSITION :: true;
 X_JcFinalPositionRaceTrackFactory_f_index :: 2;
+jck_X_JcFinalPositionRaceTrackFactory_f_index :: false;
 jsd_JcFinalPositionRaceTrackFactory :: () {
     jsv_JcFinalPositionRaceTrackFactory[0] = JNULL;
     jsv_JcFinalPositionRaceTrackFactory[1] = jI(0);
     jsv_JcFinalPositionRaceTrackFactory[2] = jI(0);
+    s_JcFinalPositionRaceTrackFactory_m_jclinitBlockConst_0();
 }
 jci_JcFinalPositionRaceTrackFactory: bool;
 jcf_JcFinalPositionRaceTrackFactory: bool;
@@ -99,6 +103,10 @@ s_JcFinalPositionRaceTrackFactory_m_jm__reset_0 :: () -> JV {
     jt1 = jsv_JcFinalPositionRaceTrackFactory[X_JcFinalPositionRaceTrackFactory_f_CLASS__LOCK__OBJECT];
     jt1 = jsv_JcFinalPositionRaceTrackFactory[X_JcFinalPositionRaceTrackFactory_f_FIRST__POSITION];
     jsv_JcFinalPositionRaceTrackFactory[X_JcFinalPositionRaceTrackFactory_f_index] = jt1;
+    return JNULL;
+}
+s_JcFinalPositionRaceTrackFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcFinalPositionRaceTrackFactory[X_JcFinalPositionRaceTrackFactory_f_FIRST__POSITION] = jI(1);
     return JNULL;
 }
 

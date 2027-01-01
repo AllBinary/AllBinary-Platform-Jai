@@ -149,8 +149,10 @@ i_JcInputAutomationModuleConfigurations_m_jinit__JcInputAutomationModuleConfigur
     jt3 = s_JcDomDocumentHelper_m_jm__create_1(jt2);
     if jxp return JNULL;
     v_l__document = jt3;
-    jss_JcNewInputAutomationModulesData();
-    if jxp return JNULL;
+    #if !jck_X_JcNewInputAutomationModulesData_f_NAME {
+        jss_JcNewInputAutomationModulesData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNewInputAutomationModulesData[X_JcNewInputAutomationModulesData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__getElementsByTagName_1, JV.[jt1]);
     if jxp return JNULL;
@@ -160,8 +162,10 @@ i_JcInputAutomationModuleConfigurations_m_jinit__JcInputAutomationModuleConfigur
     jb1 = jr_gt(jt1, jI(0));
     if jxp return JNULL;
     if jb1 {
-        jss_JcInputAutomationModuleData();
-        if jxp return JNULL;
+        #if !jck_X_JcInputAutomationModuleData_f_NAME {
+            jss_JcInputAutomationModuleData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcInputAutomationModuleData[X_JcInputAutomationModuleData_f_NAME];
         jt2 = jr_send(v_l__document, Z_jm__getElementsByTagName_1, JV.[jt1]);
         if jxp return JNULL;
@@ -217,8 +221,10 @@ i_JcInputAutomationModuleConfigurations_m_jinit__JcInputAutomationModuleConfigur
     if jxp return JNULL;
     jt2 = jr_send(jthis, Z_jm__setHashMap_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcInputAutomationModuleData();
-    if jxp return JNULL;
+    #if !jck_X_JcInputAutomationModuleData_f_NAME {
+        jss_JcInputAutomationModuleData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInputAutomationModuleData[X_JcInputAutomationModuleData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__getElementsByTagName_1, JV.[jt1]);
     if jxp return JNULL;

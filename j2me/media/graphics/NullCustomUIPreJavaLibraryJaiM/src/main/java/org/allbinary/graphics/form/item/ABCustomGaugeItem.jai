@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcABCustomGaugeItem_5
 jsv_JcABCustomGaugeItem: [1] JV;
 X_JcABCustomGaugeItem_f_NULL__GAUGE__ITEM :: 0;
+jck_X_JcABCustomGaugeItem_f_NULL__GAUGE__ITEM :: false;
 jsd_JcABCustomGaugeItem :: () {
     jsv_JcABCustomGaugeItem[0] = JNULL;
 }

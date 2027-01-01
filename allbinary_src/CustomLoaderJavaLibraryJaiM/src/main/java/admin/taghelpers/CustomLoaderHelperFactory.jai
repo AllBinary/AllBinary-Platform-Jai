@@ -6,10 +6,13 @@
 //@sel Z_jm__getInstance_1
 jsv_JcCustomLoaderHelperFactory: [2] JV;
 X_JcCustomLoaderHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcCustomLoaderHelperFactory_f_CLASSNAME :: true;
 X_JcCustomLoaderHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcCustomLoaderHelperFactory_f_FACTORYNAME :: true;
 jsd_JcCustomLoaderHelperFactory :: () {
     jsv_JcCustomLoaderHelperFactory[0] = JNULL;
     jsv_JcCustomLoaderHelperFactory[1] = JNULL;
+    s_JcCustomLoaderHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcCustomLoaderHelperFactory: bool;
 jcf_JcCustomLoaderHelperFactory: bool;
@@ -105,5 +108,10 @@ i_JcCustomLoaderHelperFactory_m_jm__getInstance_1 :: (jthis: JV, a1: JV) -> JV {
     jt3 = s_JcHelperFactory_m_jm__getInstance_3(v_l__abeClientInformation, jt1, jt2);
     if jxp return JNULL;
     return jt3;
+}
+s_JcCustomLoaderHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcCustomLoaderHelperFactory[X_JcCustomLoaderHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.CustomLoaderHelper");
+    jsv_JcCustomLoaderHelperFactory[X_JcCustomLoaderHelperFactory_f_FACTORYNAME] = jr_s("CustomLoaderHelperFactory");
+    return JNULL;
 }
 

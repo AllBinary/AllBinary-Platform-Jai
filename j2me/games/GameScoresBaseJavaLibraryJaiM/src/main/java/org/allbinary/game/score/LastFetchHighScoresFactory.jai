@@ -5,6 +5,7 @@
 //@fld Q_f__highScoresArray
 jsv_JcLastFetchHighScoresFactory: [1] JV;
 X_JcLastFetchHighScoresFactory_f_instance :: 0;
+jck_X_JcLastFetchHighScoresFactory_f_instance :: false;
 jsd_JcLastFetchHighScoresFactory :: () {
     jsv_JcLastFetchHighScoresFactory[0] = JNULL;
 }

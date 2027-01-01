@@ -7,6 +7,7 @@
 //@sel Z_jm__onSetDisplayable_1
 jsv_JcNullEmulatorView: [1] JV;
 X_JcNullEmulatorView_f_NULL__EMULATOR__VIEW :: 0;
+jck_X_JcNullEmulatorView_f_NULL__EMULATOR__VIEW :: false;
 jsd_JcNullEmulatorView :: () {
     jsv_JcNullEmulatorView[0] = JNULL;
 }

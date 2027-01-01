@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTouchButtonUpgradeResource_0
 jsv_JcTouchButtonUpgradeResource: [1] JV;
 X_JcTouchButtonUpgradeResource_f_instance :: 0;
+jck_X_JcTouchButtonUpgradeResource_f_instance :: false;
 jsd_JcTouchButtonUpgradeResource :: () {
     jsv_JcTouchButtonUpgradeResource[0] = JNULL;
 }

@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcInventoryRequestHelperFactory: [2] JV;
 X_JcInventoryRequestHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcInventoryRequestHelperFactory_f_CLASSNAME :: true;
 X_JcInventoryRequestHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcInventoryRequestHelperFactory_f_FACTORYNAME :: true;
 jsd_JcInventoryRequestHelperFactory :: () {
     jsv_JcInventoryRequestHelperFactory[0] = JNULL;
     jsv_JcInventoryRequestHelperFactory[1] = JNULL;
+    s_JcInventoryRequestHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcInventoryRequestHelperFactory: bool;
 jcf_JcInventoryRequestHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcInventoryRequestHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV, a2:
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcInventoryRequestHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInventoryRequestHelperFactory[X_JcInventoryRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.InventoryRequestHelper");
+    jsv_JcInventoryRequestHelperFactory[X_JcInventoryRequestHelperFactory_f_FACTORYNAME] = jr_s("InventoryRequestHelperFactory");
+    return JNULL;
 }
 

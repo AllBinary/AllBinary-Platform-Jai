@@ -23,8 +23,10 @@
 //@fld Q_f__numberOfSeps
 jsv_JcAbPath: [1] JV;
 X_JcAbPath_f_NETWORK__SEP :: 0;
+jck_X_JcAbPath_f_NETWORK__SEP :: true;
 jsd_JcAbPath :: () {
     jsv_JcAbPath[0] = JNULL;
+    s_JcAbPath_m_jclinitBlockConst_0();
 }
 jci_JcAbPath: bool;
 jcf_JcAbPath: bool;
@@ -458,6 +460,10 @@ i_JcAbPath_m_jm__setPath_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__path: JV = a1;
     jr_setf(jthis, Q_f__path, v_l__path);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcAbPath_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAbPath[X_JcAbPath_f_NETWORK__SEP] = jr_s(":/");
     return JNULL;
 }
 

@@ -7,6 +7,7 @@
 //@fld Q_f__RED__LIGHT__GAME__STATE
 jsv_JcRaceGameStateFactory: [1] JV;
 X_JcRaceGameStateFactory_f_instance :: 0;
+jck_X_JcRaceGameStateFactory_f_instance :: false;
 jsd_JcRaceGameStateFactory :: () {
     jsv_JcRaceGameStateFactory[0] = JNULL;
 }

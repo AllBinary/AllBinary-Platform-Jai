@@ -148,8 +148,10 @@ i_JcGlobalsValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -193,8 +195,10 @@ i_JcGlobalsValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -231,8 +235,10 @@ i_JcGlobalsValidation_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     v_l__node: JV;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcGlobalsData();
-    if jxp return JNULL;
+    #if !jck_X_JcGlobalsData_f_NAME {
+        jss_JcGlobalsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGlobalsData[X_JcGlobalsData_f_NAME];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;

@@ -19,6 +19,7 @@
 //@fld Q_f__FILE
 jsv_JcApplicationConfiguration: [1] JV;
 X_JcApplicationConfiguration_f_instance :: 0;
+jck_X_JcApplicationConfiguration_f_instance :: false;
 jsd_JcApplicationConfiguration :: () {
     jsv_JcApplicationConfiguration[0] = JNULL;
 }
@@ -286,8 +287,10 @@ i_JcApplicationConfiguration_m_jm__write_0 :: (jthis: JV) -> JV {
     jfe1: bool;
     jfv1: JV;
     jex2: JV;
-    jss_JcNullCloseable();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCloseable_f_NULL__CLOSEABLE {
+        jss_JcNullCloseable();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullCloseable[X_JcNullCloseable_f_NULL__CLOSEABLE];
     v_l__closeable = jt1;
     jfs1 = 0;

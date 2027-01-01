@@ -8,6 +8,7 @@
 //@sel Z_jm__glFrustumf_7
 jsv_JcOpenGLGLU: [1] JV;
 X_JcOpenGLGLU_f_instance :: 0;
+jck_X_JcOpenGLGLU_f_instance :: false;
 jsd_JcOpenGLGLU :: () {
     jsv_JcOpenGLGLU[0] = JNULL;
 }

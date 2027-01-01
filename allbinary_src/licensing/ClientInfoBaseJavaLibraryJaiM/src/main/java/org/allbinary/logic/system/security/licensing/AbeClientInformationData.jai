@@ -20,6 +20,7 @@
 //@fld Q_f__SPECIAL
 jsv_JcAbeClientInformationData: [1] JV;
 X_JcAbeClientInformationData_f_instance :: 0;
+jck_X_JcAbeClientInformationData_f_instance :: false;
 jsd_JcAbeClientInformationData :: () {
     jsv_JcAbeClientInformationData[0] = JNULL;
 }

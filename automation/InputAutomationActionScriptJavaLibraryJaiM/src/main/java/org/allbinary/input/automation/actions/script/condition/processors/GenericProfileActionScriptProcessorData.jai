@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGenericProfileActionScriptProcessorData_0
 jsv_JcGenericProfileActionScriptProcessorData: [1] JV;
 X_JcGenericProfileActionScriptProcessorData_f_NAME :: 0;
+jck_X_JcGenericProfileActionScriptProcessorData_f_NAME :: false;
 jsd_JcGenericProfileActionScriptProcessorData :: () {
     jsv_JcGenericProfileActionScriptProcessorData[0] = JNULL;
 }

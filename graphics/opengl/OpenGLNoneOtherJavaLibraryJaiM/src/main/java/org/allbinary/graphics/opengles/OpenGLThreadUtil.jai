@@ -7,6 +7,7 @@
 //@sel Z_jm__onResume_0
 jsv_JcOpenGLThreadUtil: [1] JV;
 X_JcOpenGLThreadUtil_f_instance :: 0;
+jck_X_JcOpenGLThreadUtil_f_instance :: false;
 jsd_JcOpenGLThreadUtil :: () {
     jsv_JcOpenGLThreadUtil[0] = JNULL;
 }

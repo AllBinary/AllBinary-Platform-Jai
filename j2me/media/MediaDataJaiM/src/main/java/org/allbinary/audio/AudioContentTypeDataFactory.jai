@@ -10,6 +10,7 @@
 //@fld Q_f__MIME__AUDIO__SP__MIDI
 jsv_JcAudioContentTypeDataFactory: [1] JV;
 X_JcAudioContentTypeDataFactory_f_instance :: 0;
+jck_X_JcAudioContentTypeDataFactory_f_instance :: false;
 jsd_JcAudioContentTypeDataFactory :: () {
     jsv_JcAudioContentTypeDataFactory[0] = JNULL;
 }

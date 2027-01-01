@@ -7,6 +7,7 @@
 //@fld Q_f__level
 jsv_JcGameDifficultyFactory: [1] JV;
 X_JcGameDifficultyFactory_f_instance :: 0;
+jck_X_JcGameDifficultyFactory_f_instance :: false;
 jsd_JcGameDifficultyFactory :: () {
     jsv_JcGameDifficultyFactory[0] = JNULL;
 }

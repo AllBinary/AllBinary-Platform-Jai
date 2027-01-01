@@ -160,8 +160,10 @@ i_JcRTSFormInput_m_jinit__JcRTSFormInput_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__newUnconstructedRTSLayerInterfaceArray, jt1);
     if jxp return JNULL;
-    jss_JcSimpleGeographicMapCellPositionFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSimpleGeographicMapCellPositionFactory[X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION];
     jr_setf(jthis, Q_f__selectedGeographicCellPosition, jt1);
     if jxp return JNULL;
@@ -378,8 +380,10 @@ i_JcRTSFormInput_m_jm__getInstance_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> J
     if !jr_jeq(v_l__layerInterfaceFactoryInterface, JNULL) {
         jt1 = jr_getf(jthis, Q_f__hashtable);
         if jxp return JNULL;
-        jss_JcAllBinaryGameLayerManager();
-        if jxp return JNULL;
+        #if !jck_X_JcAllBinaryGameLayerManager_f_ID {
+            jss_JcAllBinaryGameLayerManager();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcAllBinaryGameLayerManager[X_JcAllBinaryGameLayerManager_f_ID];
         jt3 = jr_send(jt1, Z_jm__put_2, JV.[jt2, v_l__layerManager]);
         if jxp return JNULL;

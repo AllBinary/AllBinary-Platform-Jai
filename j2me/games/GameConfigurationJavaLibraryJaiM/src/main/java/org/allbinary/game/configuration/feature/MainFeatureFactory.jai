@@ -9,6 +9,7 @@
 //@fld Q_f__LOAD__ALL
 jsv_JcMainFeatureFactory: [1] JV;
 X_JcMainFeatureFactory_f_instance :: 0;
+jck_X_JcMainFeatureFactory_f_instance :: false;
 jsd_JcMainFeatureFactory :: () {
     jsv_JcMainFeatureFactory[0] = JNULL;
 }

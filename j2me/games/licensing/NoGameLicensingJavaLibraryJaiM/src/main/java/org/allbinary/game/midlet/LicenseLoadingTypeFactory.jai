@@ -8,6 +8,7 @@
 //@fld Q_f__OTHER
 jsv_JcLicenseLoadingTypeFactory: [1] JV;
 X_JcLicenseLoadingTypeFactory_f_instance :: 0;
+jck_X_JcLicenseLoadingTypeFactory_f_instance :: false;
 jsd_JcLicenseLoadingTypeFactory :: () {
     jsv_JcLicenseLoadingTypeFactory[0] = JNULL;
 }

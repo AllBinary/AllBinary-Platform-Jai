@@ -208,15 +208,19 @@ i_JcFileAuthenticationTag_m_jm__makeSessionValid_2 :: (jthis: JV, a1: JV, a2: JV
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_REMOVABLEUSERNAME {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEUSERNAME];
     jt3 = jr_send(jt1, Z_jm__removeAttribute_1, JV.[jt2]);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcWeblisketSessionData();
-    if jxp return JNULL;
+    #if !jck_X_JcWeblisketSessionData_f_REMOVABLEPASSWORD {
+        jss_JcWeblisketSessionData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEPASSWORD];
     jt3 = jr_send(jt1, Z_jm__removeAttribute_1, JV.[jt2]);
     if jxp return JNULL;
@@ -302,32 +306,40 @@ i_JcFileAuthenticationTag_m_jm__changePassword_0 :: (jthis: JV) -> JV {
     while jty1 := true {
         jt1 = jr_getf(jthis, Q_f__request);
         if jxp break jty1;
-        jss_JcWeblisketSessionData();
-        if jxp break jty1;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLEUSERNAME {
+            jss_JcWeblisketSessionData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEUSERNAME];
         jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
         if jxp break jty1;
         v_l__userName = jt3;
         jt1 = jr_getf(jthis, Q_f__request);
         if jxp break jty1;
-        jss_JcWeblisketSessionData();
-        if jxp break jty1;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLEPASSWORD {
+            jss_JcWeblisketSessionData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEPASSWORD];
         jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
         if jxp break jty1;
         v_l__password = jt3;
         jt1 = jr_getf(jthis, Q_f__request);
         if jxp break jty1;
-        jss_JcWeblisketSessionData();
-        if jxp break jty1;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLENEWPASSWORD {
+            jss_JcWeblisketSessionData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLENEWPASSWORD];
         jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
         if jxp break jty1;
         v_l__newPassword = jt3;
         jt1 = jr_getf(jthis, Q_f__request);
         if jxp break jty1;
-        jss_JcWeblisketSessionData();
-        if jxp break jty1;
+        #if !jck_X_JcWeblisketSessionData_f_REMOVABLEREENTERNEWPASSWORD {
+            jss_JcWeblisketSessionData();
+            if jxp break jty1;
+        }
         jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_REMOVABLEREENTERNEWPASSWORD];
         jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
         if jxp break jty1;
@@ -372,8 +384,10 @@ i_JcFileAuthenticationTag_m_jm__changePassword_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -406,8 +420,10 @@ i_JcFileAuthenticationTag_m_jm__invalidateSession_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt2 = jr_send(jt1, Z_jm__clear_0, JV.[]);
         if jxp break jty1;
-        jss_JcTagSupport();
-        if jxp break jty1;
+        #if !jck_X_JcTagSupport_f_EVAL__BODY__INCLUDE {
+            jss_JcTagSupport();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcTagSupport[X_JcTagSupport_f_EVAL__BODY__INCLUDE];
         jt2 = jr_send(jt1, Z_jm__intValue_0, JV.[]);
         if jxp break jty1;
@@ -420,8 +436,10 @@ i_JcFileAuthenticationTag_m_jm__invalidateSession_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -439,8 +457,10 @@ i_JcFileAuthenticationTag_m_jm__invalidateSession_0 :: (jthis: JV) -> JV {
                 jt4 = jr_send(jt1, Z_jm__put_4, JV.[jt3, jthis, jr_s("invalidateSession()"), v_l__e]);
                 if jxp return JNULL;
             }
-            jss_JcTagSupport();
-            if jxp return JNULL;
+            #if !jck_X_JcTagSupport_f_SKIP__BODY {
+                jss_JcTagSupport();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTagSupport[X_JcTagSupport_f_SKIP__BODY];
             return jt1;
         }
@@ -483,8 +503,10 @@ i_JcFileAuthenticationTag_m_jm__isSessionOld_0 :: (jthis: JV) -> JV {
             jb1 = jr_gt(v_l__timeFirst, v_l__timeCreated);
             if jxp break jty1;
             if jb1 {
-                jss_JcLogConfigTypes();
-                if jxp break jty1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jty1;
@@ -520,8 +542,10 @@ i_JcFileAuthenticationTag_m_jm__isSessionOld_0 :: (jthis: JV) -> JV {
                 return jt1;
             }
         } else {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -549,8 +573,10 @@ i_JcFileAuthenticationTag_m_jm__isSessionOld_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -608,8 +634,10 @@ i_JcFileAuthenticationTag_m_jm__isRarelyUsedSession_0 :: (jthis: JV) -> JV {
         jt2 = jr_op_sub_l(jt1, v_l__lastAccess);
         if jxp return JNULL;
         v_l__timeFirst = jt2;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -641,8 +669,10 @@ i_JcFileAuthenticationTag_m_jm__isRarelyUsedSession_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
         }
     } else {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -683,8 +713,10 @@ i_JcFileAuthenticationTag_m_jm__isRoleValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -732,8 +764,10 @@ i_JcFileAuthenticationTag_m_jm__validRole_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to set valid role");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -787,8 +821,10 @@ i_JcFileAuthenticationTag_m_jm__invalidRole_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to set role invalid");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -877,8 +913,10 @@ i_JcFileAuthenticationTag_m_jm__isAuthenticationSessionValid_0 :: (jthis: JV) ->
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -910,8 +948,10 @@ i_JcFileAuthenticationTag_m_jm__processIfNewLogin_0 :: (jthis: JV) -> JV {
     jb1, jb2, jb3: bool;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -993,18 +1033,24 @@ i_JcFileAuthenticationTag_m_jm__processIfNewLogin_0 :: (jthis: JV) -> JV {
             jt3 = jr_send(v_l__installerInfo, Z_jm__isValid_2, JV.[jt1, jt2]);
             if jxp break jty1;
             if jr_tb(jt3) {
-                jss_JcGLOBALS2();
-                if jxp break jty1;
+                #if !jck_X_JcGLOBALS2_f_LOGINSUCCESS {
+                    jss_JcGLOBALS2();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINSUCCESS];
                 v_l__login = jt1;
             } else {
-                jss_JcGLOBALS2();
-                if jxp break jty1;
+                #if !jck_X_JcGLOBALS2_f_LOGINFAILED {
+                    jss_JcGLOBALS2();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINFAILED];
                 v_l__login = jt1;
             }
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_LOGINSUCCESS {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_LOGINSUCCESS];
             jt2 = jr_send(v_l__login, Z_jm__compareTo_1, JV.[jt1]);
             if jxp break jty1;
@@ -1036,8 +1082,10 @@ i_JcFileAuthenticationTag_m_jm__processIfNewLogin_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -1098,8 +1146,10 @@ i_JcFileAuthenticationTag_m_jm__processInvalidation_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -1148,8 +1198,10 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt1 = jr_send(jthis, Z_jm__getFormData_0, JV.[]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -1172,14 +1224,18 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         if !jr_jeq(jt1, JNULL) {
             jt1 = jr_getf(jthis, Q_f__command);
             if jxp break jty1;
-            jss_JcGLOBALS2();
-            if jxp break jty1;
+            #if !jck_X_JcGLOBALS2_f_CHANGEPASSWORD {
+                jss_JcGLOBALS2();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_CHANGEPASSWORD];
             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
             if jxp break jty1;
             if jr_jeq(jt3, jI(0)) {
-                jss_JcLogConfigTypes();
-                if jxp break jty1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jty1;
@@ -1206,8 +1262,10 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                     if jxp break jty1;
                     jt3 = jr_send(jt2, Z_jm__print_1, JV.[jr_s("Password Change Attempt Failed.<p>")]);
                     if jxp break jty1;
-                    jss_JcCustomTagSupport();
-                    if jxp break jty1;
+                    #if !jck_X_JcCustomTagSupport_f_EVAL__BODY__INCLUDE {
+                        jss_JcCustomTagSupport();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_EVAL__BODY__INCLUDE];
                     return jt1;
                 } else {
@@ -1217,22 +1275,28 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                     if jxp break jty1;
                     jt3 = jr_send(jt2, Z_jm__print_1, JV.[jr_s("Password Changed Successfully.<p>")]);
                     if jxp break jty1;
-                    jss_JcCustomTagSupport();
-                    if jxp break jty1;
+                    #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                        jss_JcCustomTagSupport();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
                     return jt1;
                 }
             } else {
                 jt1 = jr_getf(jthis, Q_f__command);
                 if jxp break jty1;
-                jss_JcWeblisketSessionData();
-                if jxp break jty1;
+                #if !jck_X_JcWeblisketSessionData_f_INVALIDATESESSION {
+                    jss_JcWeblisketSessionData();
+                    if jxp break jty1;
+                }
                 jt2 = jsv_JcWeblisketSessionData[X_JcWeblisketSessionData_f_INVALIDATESESSION];
                 jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                 if jxp break jty1;
                 if jr_jeq(jt3, jI(0)) {
-                    jss_JcLogConfigTypes();
-                    if jxp break jty1;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                     if jxp break jty1;
@@ -1260,8 +1324,10 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                         jt1 = jr_send(jthis, Z_jm__processInvalidation_0, JV.[]);
                         if jxp break jty1;
                         if jr_tb(jt1) {
-                            jss_JcLogConfigTypes();
-                            if jxp break jty1;
+                            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                                jss_JcLogConfigTypes();
+                                if jxp break jty1;
+                            }
                             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                             if jxp break jty1;
@@ -1287,25 +1353,33 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                             if jxp break jty1;
                             jt1 = jr_getf(jthis, Q_f__command);
                             if jxp break jty1;
-                            jss_JcGLOBALS2();
-                            if jxp break jty1;
+                            #if !jck_X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                                jss_JcGLOBALS2();
+                                if jxp break jty1;
+                            }
                             jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED];
                             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                             if jxp break jty1;
                             if jr_jeq(jt3, jI(0)) {
-                                jss_JcTagSupport();
-                                if jxp break jty1;
+                                #if !jck_X_JcTagSupport_f_SKIP__BODY {
+                                    jss_JcTagSupport();
+                                    if jxp break jty1;
+                                }
                                 jt1 = jsv_JcTagSupport[X_JcTagSupport_f_SKIP__BODY];
                                 return jt1;
                             } else {
-                                jss_JcTagSupport();
-                                if jxp break jty1;
+                                #if !jck_X_JcTagSupport_f_EVAL__BODY__INCLUDE {
+                                    jss_JcTagSupport();
+                                    if jxp break jty1;
+                                }
                                 jt1 = jsv_JcTagSupport[X_JcTagSupport_f_EVAL__BODY__INCLUDE];
                                 return jt1;
                             }
                         } else {
-                            jss_JcLogConfigTypes();
-                            if jxp break jty1;
+                            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                                jss_JcLogConfigTypes();
+                                if jxp break jty1;
+                            }
                             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                             if jxp break jty1;
@@ -1325,19 +1399,25 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                             }
                             jt1 = jr_getf(jthis, Q_f__command);
                             if jxp break jty1;
-                            jss_JcGLOBALS2();
-                            if jxp break jty1;
+                            #if !jck_X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                                jss_JcGLOBALS2();
+                                if jxp break jty1;
+                            }
                             jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED];
                             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                             if jxp break jty1;
                             if jr_jeq(jt3, jI(0)) {
-                                jss_JcTagSupport();
-                                if jxp break jty1;
+                                #if !jck_X_JcTagSupport_f_SKIP__BODY {
+                                    jss_JcTagSupport();
+                                    if jxp break jty1;
+                                }
                                 jt1 = jsv_JcTagSupport[X_JcTagSupport_f_SKIP__BODY];
                                 return jt1;
                             } else {
-                                jss_JcTagSupport();
-                                if jxp break jty1;
+                                #if !jck_X_JcTagSupport_f_EVAL__BODY__INCLUDE {
+                                    jss_JcTagSupport();
+                                    if jxp break jty1;
+                                }
                                 jt1 = jsv_JcTagSupport[X_JcTagSupport_f_EVAL__BODY__INCLUDE];
                                 return jt1;
                             }
@@ -1384,8 +1464,10 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                         jb5 = jr_tb(jt10);
                     }
                     if jb5 {
-                        jss_JcLogConfigTypes();
-                        if jxp break jty1;
+                        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                            jss_JcLogConfigTypes();
+                            if jxp break jty1;
+                        }
                         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                         if jxp break jty1;
@@ -1405,19 +1487,25 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                         }
                         jt1 = jr_getf(jthis, Q_f__command);
                         if jxp break jty1;
-                        jss_JcGLOBALS2();
-                        if jxp break jty1;
+                        #if !jck_X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                            jss_JcGLOBALS2();
+                            if jxp break jty1;
+                        }
                         jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED];
                         jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                         if jxp break jty1;
                         if jr_jeq(jt3, jI(0)) {
-                            jss_JcTagSupport();
-                            if jxp break jty1;
+                            #if !jck_X_JcTagSupport_f_EVAL__BODY__INCLUDE {
+                                jss_JcTagSupport();
+                                if jxp break jty1;
+                            }
                             jt1 = jsv_JcTagSupport[X_JcTagSupport_f_EVAL__BODY__INCLUDE];
                             return jt1;
                         } else {
-                            jss_JcTagSupport();
-                            if jxp break jty1;
+                            #if !jck_X_JcTagSupport_f_SKIP__BODY {
+                                jss_JcTagSupport();
+                                if jxp break jty1;
+                            }
                             jt1 = jsv_JcTagSupport[X_JcTagSupport_f_SKIP__BODY];
                             return jt1;
                         }
@@ -1437,8 +1525,10 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                         jb2 = jr_tb(jt3);
                     }
                     if jb2 {
-                        jss_JcLogConfigTypes();
-                        if jxp break jty1;
+                        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                            jss_JcLogConfigTypes();
+                            if jxp break jty1;
+                        }
                         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                         if jxp break jty1;
@@ -1459,8 +1549,10 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                         jt1 = jr_send(jthis, Z_jm__isRoleValid_0, JV.[]);
                         if jxp break jty1;
                         if jr_tb(jt1) {
-                            jss_JcLogConfigTypes();
-                            if jxp break jty1;
+                            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                                jss_JcLogConfigTypes();
+                                if jxp break jty1;
+                            }
                             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                             if jxp break jty1;
@@ -1488,25 +1580,33 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                             if jxp break jty1;
                             jt1 = jr_getf(jthis, Q_f__command);
                             if jxp break jty1;
-                            jss_JcGLOBALS2();
-                            if jxp break jty1;
+                            #if !jck_X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                                jss_JcGLOBALS2();
+                                if jxp break jty1;
+                            }
                             jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED];
                             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                             if jxp break jty1;
                             if jr_jeq(jt3, jI(0)) {
-                                jss_JcCustomTagSupport();
-                                if jxp break jty1;
+                                #if !jck_X_JcCustomTagSupport_f_EVAL__BODY__INCLUDE {
+                                    jss_JcCustomTagSupport();
+                                    if jxp break jty1;
+                                }
                                 jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_EVAL__BODY__INCLUDE];
                                 return jt1;
                             } else {
-                                jss_JcCustomTagSupport();
-                                if jxp break jty1;
+                                #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                                    jss_JcCustomTagSupport();
+                                    if jxp break jty1;
+                                }
                                 jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
                                 return jt1;
                             }
                         } else {
-                            jss_JcLogConfigTypes();
-                            if jxp break jty1;
+                            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                                jss_JcLogConfigTypes();
+                                if jxp break jty1;
+                            }
                             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                             if jxp break jty1;
@@ -1534,26 +1634,34 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                             if jxp break jty1;
                             jt1 = jr_getf(jthis, Q_f__command);
                             if jxp break jty1;
-                            jss_JcGLOBALS2();
-                            if jxp break jty1;
+                            #if !jck_X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                                jss_JcGLOBALS2();
+                                if jxp break jty1;
+                            }
                             jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED];
                             jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                             if jxp break jty1;
                             if jr_jeq(jt3, jI(0)) {
-                                jss_JcCustomTagSupport();
-                                if jxp break jty1;
+                                #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                                    jss_JcCustomTagSupport();
+                                    if jxp break jty1;
+                                }
                                 jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
                                 return jt1;
                             } else {
-                                jss_JcCustomTagSupport();
-                                if jxp break jty1;
+                                #if !jck_X_JcCustomTagSupport_f_EVAL__BODY__INCLUDE {
+                                    jss_JcCustomTagSupport();
+                                    if jxp break jty1;
+                                }
                                 jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_EVAL__BODY__INCLUDE];
                                 return jt1;
                             }
                         }
                     } else {
-                        jss_JcLogConfigTypes();
-                        if jxp break jty1;
+                        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                            jss_JcLogConfigTypes();
+                            if jxp break jty1;
+                        }
                         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                         if jxp break jty1;
@@ -1612,8 +1720,10 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                             if jxp break jty1;
                         }
                     }
-                    jss_JcLogConfigTypes();
-                    if jxp break jty1;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                     if jxp break jty1;
@@ -1656,27 +1766,35 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                     }
                     jt1 = jr_getf(jthis, Q_f__command);
                     if jxp break jty1;
-                    jss_JcGLOBALS2();
-                    if jxp break jty1;
+                    #if !jck_X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                        jss_JcGLOBALS2();
+                        if jxp break jty1;
+                    }
                     jt2 = jsv_JcGLOBALS2[X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED];
                     jt3 = jr_send(jt1, Z_jm__compareTo_1, JV.[jt2]);
                     if jxp break jty1;
                     if jr_jeq(jt3, jI(0)) {
-                        jss_JcTagSupport();
-                        if jxp break jty1;
+                        #if !jck_X_JcTagSupport_f_SKIP__BODY {
+                            jss_JcTagSupport();
+                            if jxp break jty1;
+                        }
                         jt1 = jsv_JcTagSupport[X_JcTagSupport_f_SKIP__BODY];
                         return jt1;
                     } else {
-                        jss_JcTagSupport();
-                        if jxp break jty1;
+                        #if !jck_X_JcTagSupport_f_EVAL__BODY__INCLUDE {
+                            jss_JcTagSupport();
+                            if jxp break jty1;
+                        }
                         jt1 = jsv_JcTagSupport[X_JcTagSupport_f_EVAL__BODY__INCLUDE];
                         return jt1;
                     }
                 }
             }
         }
-        jss_JcCustomTagSupport();
-        if jxp break jty1;
+        #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+            jss_JcCustomTagSupport();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
         return jt1;
         break jty1;
@@ -1691,8 +1809,10 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcCustomTagSupport();
-            if jxp return JNULL;
+            #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                jss_JcCustomTagSupport();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
             return jt1;
         } else if jr_catch_match(jex1, string.["JcException"]) {
@@ -1703,8 +1823,10 @@ i_JcFileAuthenticationTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcCustomTagSupport();
-            if jxp return JNULL;
+            #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                jss_JcCustomTagSupport();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
             return jt1;
         }

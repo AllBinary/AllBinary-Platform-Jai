@@ -5,6 +5,7 @@
 //@fld Q_f__CUSTOM__ITEM__ARRAY
 jsv_JcCustomItemUtil: [1] JV;
 X_JcCustomItemUtil_f_instance :: 0;
+jck_X_JcCustomItemUtil_f_instance :: false;
 jsd_JcCustomItemUtil :: () {
     jsv_JcCustomItemUtil[0] = JNULL;
 }

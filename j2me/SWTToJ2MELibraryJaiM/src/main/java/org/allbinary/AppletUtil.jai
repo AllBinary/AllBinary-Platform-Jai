@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAppletUtil_0
 jsv_JcAppletUtil: [1] JV;
 X_JcAppletUtil_f_applet :: 0;
+jck_X_JcAppletUtil_f_applet :: false;
 jsd_JcAppletUtil :: () {
     jsv_JcAppletUtil[0] = jB(false);
 }

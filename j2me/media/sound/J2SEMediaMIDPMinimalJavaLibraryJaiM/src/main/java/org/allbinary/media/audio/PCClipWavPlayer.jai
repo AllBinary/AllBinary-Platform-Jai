@@ -31,8 +31,10 @@
 //@fld Q_f__request
 jsv_JcPCClipWavPlayer: [1] JV;
 X_JcPCClipWavPlayer_f_NORMAL__RATE :: 0;
+jck_X_JcPCClipWavPlayer_f_NORMAL__RATE :: true;
 jsd_JcPCClipWavPlayer :: () {
     jsv_JcPCClipWavPlayer[0] = jI(0);
+    s_JcPCClipWavPlayer_m_jclinitBlockConst_0();
 }
 jci_JcPCClipWavPlayer: bool;
 jcf_JcPCClipWavPlayer: bool;
@@ -271,8 +273,10 @@ i_JcPCClipWavPlayer_m_jinit__JcPCClipWavPlayer_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__clip, jt1);
     if jxp return JNULL;
-    jss_JcNullAudioFormat();
-    if jxp return JNULL;
+    #if !jck_X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT {
+        jss_JcNullAudioFormat();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullAudioFormat[X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT];
     jr_setf(jthis, Q_f__sourceFormat, jt1);
     if jxp return JNULL;
@@ -531,8 +535,10 @@ i_JcPCClipWavPlayer_m_jm__open_1 :: (jthis: JV, a1: JV) -> JV {
                 jt1 = s_JcBoolean_m_jm__getBoolean_1(jr_s("allbinary.test.mute"));
                 if jxp break jty3;
                 if jr_tb(jt1) {
-                    jss_JcBooleanControl__Type();
-                    if jxp break jty3;
+                    #if !jck_X_JcBooleanControl__Type_f_MUTE {
+                        jss_JcBooleanControl__Type();
+                        if jxp break jty3;
+                    }
                     jt1 = jsv_JcBooleanControl__Type[X_JcBooleanControl__Type_f_MUTE];
                     jt2 = jr_send(v_l__opened, Z_jm__isControlSupported_1, JV.[jt1]);
                     if jxp break jty3;
@@ -542,8 +548,10 @@ i_JcPCClipWavPlayer_m_jm__open_1 :: (jthis: JV, a1: JV) -> JV {
                         jr_throw(jt1);
                         if jxp break jty3;
                     }
-                    jss_JcBooleanControl__Type();
-                    if jxp break jty3;
+                    #if !jck_X_JcBooleanControl__Type_f_MUTE {
+                        jss_JcBooleanControl__Type();
+                        if jxp break jty3;
+                    }
                     jt1 = jsv_JcBooleanControl__Type[X_JcBooleanControl__Type_f_MUTE];
                     jt2 = jr_send(v_l__opened, Z_jm__getControl_1, JV.[jt1]);
                     if jxp break jty3;
@@ -775,8 +783,10 @@ i_JcPCClipWavPlayer_m_jm__close_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__samples, jt2);
     if jxp return JNULL;
-    jss_JcPlayer();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayer_f_CLOSED {
+        jss_JcPlayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPlayer[X_JcPlayer_f_CLOSED];
     jt2 = jr_send(jthis, Z_jm__setState_1, JV.[jt1]);
     if jxp return JNULL;
@@ -795,8 +805,10 @@ i_JcPCClipWavPlayer_m_jm__start_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__lockObject);
     if jxp return JNULL;
-    jss_JcPlayer();
-    if jxp return JNULL;
+    #if !jck_X_JcPlayer_f_STARTED {
+        jss_JcPlayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPlayer[X_JcPlayer_f_STARTED];
     jt2 = jr_send(jthis, Z_jm__setState_1, JV.[jt1]);
     if jxp return JNULL;
@@ -825,8 +837,10 @@ i_JcPCClipWavPlayer_m_jm__clipRepeatCount_0 :: (jthis: JV) -> JV {
     jb1 = jr_lt(v_l__count, jI(0));
     if jxp return JNULL;
     if jb1 {
-        jss_JcClip();
-        if jxp return JNULL;
+        #if !jck_X_JcClip_f_LOOP__CONTINUOUSLY {
+            jss_JcClip();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcClip[X_JcClip_f_LOOP__CONTINUOUSLY];
         jt1 = jt2;
     } else {
@@ -850,8 +864,10 @@ i_JcPCClipWavPlayer_m_jm__start2_1 :: (jthis: JV, a1: JV) -> JV {
     if !jb1 {
         jt2 = jr_send(jthis, Z_jm__getState_0, JV.[]);
         if jxp return JNULL;
-        jss_JcPlayer();
-        if jxp return JNULL;
+        #if !jck_X_JcPlayer_f_CLOSED {
+            jss_JcPlayer();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcPlayer[X_JcPlayer_f_CLOSED];
         jb1 = jr_jeq(jt2, jt3);
     }
@@ -935,16 +951,20 @@ i_JcPCClipWavPlayer_m_jm__setVolume_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__clip);
     if jxp return JNULL;
-    jss_JcFloatControl__Type();
-    if jxp return JNULL;
+    #if !jck_X_JcFloatControl__Type_f_BALANCE {
+        jss_JcFloatControl__Type();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcFloatControl__Type[X_JcFloatControl__Type_f_BALANCE];
     jt3 = jr_send(jt1, Z_jm__isControlSupported_1, JV.[jt2]);
     if jxp return JNULL;
     if jr_tb(jt3) {
         jt1 = jr_getf(jthis, Q_f__clip);
         if jxp return JNULL;
-        jss_JcFloatControl__Type();
-        if jxp return JNULL;
+        #if !jck_X_JcFloatControl__Type_f_BALANCE {
+            jss_JcFloatControl__Type();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcFloatControl__Type[X_JcFloatControl__Type_f_BALANCE];
         jt3 = jr_send(jt1, Z_jm__getControl_1, JV.[jt2]);
         if jxp return JNULL;
@@ -972,8 +992,10 @@ i_JcPCClipWavPlayer_m_jm__getVolume_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
     jt1 = jr_getf(jthis, Q_f__clip);
     if jxp return JNULL;
-    jss_JcFloatControl__Type();
-    if jxp return JNULL;
+    #if !jck_X_JcFloatControl__Type_f_MASTER__GAIN {
+        jss_JcFloatControl__Type();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcFloatControl__Type[X_JcFloatControl__Type_f_MASTER__GAIN];
     jt3 = jr_send(jt1, Z_jm__getControl_1, JV.[jt2]);
     if jxp return JNULL;
@@ -1016,8 +1038,10 @@ i_JcPCClipWavPlayer_m_jm__setVolumeF_1 :: (jthis: JV, a1: JV) -> JV {
     }
     jt1 = jr_getf(jthis, Q_f__clip);
     if jxp return JNULL;
-    jss_JcFloatControl__Type();
-    if jxp return JNULL;
+    #if !jck_X_JcFloatControl__Type_f_MASTER__GAIN {
+        jss_JcFloatControl__Type();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcFloatControl__Type[X_JcFloatControl__Type_f_MASTER__GAIN];
     jt3 = jr_send(jt1, Z_jm__getControl_1, JV.[jt2]);
     if jxp return JNULL;
@@ -1075,8 +1099,10 @@ i_JcPCClipWavPlayer_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
     if !jb1 {
         jt3 = jr_send(jthis, Z_jm__getState_0, JV.[]);
         if jxp return JNULL;
-        jss_JcPlayer();
-        if jxp return JNULL;
+        #if !jck_X_JcPlayer_f_CLOSED {
+            jss_JcPlayer();
+            if jxp return JNULL;
+        }
         jt4 = jsv_JcPlayer[X_JcPlayer_f_CLOSED];
         jb1 = jr_jeq(jt3, jt4);
     }
@@ -1085,8 +1111,10 @@ i_JcPCClipWavPlayer_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
     }
     jt1 = jr_send(v_l__event, Z_jm__getType_0, JV.[]);
     if jxp return JNULL;
-    jss_JcLineEvent__Type();
-    if jxp return JNULL;
+    #if !jck_X_JcLineEvent__Type_f_STOP {
+        jss_JcLineEvent__Type();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcLineEvent__Type[X_JcLineEvent__Type_f_STOP];
     jt3 = jr_send(jt1, Z_jm__equals_1, JV.[jt2]);
     if jxp return JNULL;
@@ -1112,8 +1140,10 @@ i_JcPCClipWavPlayer_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
         if jb2 {
             return JNULL;
         }
-        jss_JcPlayer();
-        if jxp return JNULL;
+        #if !jck_X_JcPlayer_f_PREFETCHED {
+            jss_JcPlayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcPlayer[X_JcPlayer_f_PREFETCHED];
         jt2 = jr_send(jthis, Z_jm__setState_1, JV.[jt1]);
         if jxp return JNULL;
@@ -1133,8 +1163,10 @@ i_JcPCClipWavPlayer_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
             jt2 = jr_send(jt1, Z_jm__get_1, JV.[v_l__index]);
             if jxp return JNULL;
             v_l__listener = jt2;
-            jss_JcPlayerListener();
-            if jxp return JNULL;
+            #if !jck_X_JcPlayerListener_f_END__OF__MEDIA {
+                jss_JcPlayerListener();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcPlayerListener[X_JcPlayerListener_f_END__OF__MEDIA];
             jt2 = jr_send(v_l__listener, Z_jm__playerUpdate_3, JV.[jthis, jt1, JNULL]);
             if jxp return JNULL;
@@ -1142,6 +1174,10 @@ i_JcPCClipWavPlayer_m_jm__update_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp return JNULL;
         }
     }
+    return JNULL;
+}
+s_JcPCClipWavPlayer_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcPCClipWavPlayer[X_JcPCClipWavPlayer_f_NORMAL__RATE] = jI(100000);
     return JNULL;
 }
 

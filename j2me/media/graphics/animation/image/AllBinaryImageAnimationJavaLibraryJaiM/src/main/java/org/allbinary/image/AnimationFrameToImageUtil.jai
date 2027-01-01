@@ -6,6 +6,7 @@
 //@sel Z_jm__getInstanceWH_3
 jsv_JcAnimationFrameToImageUtil: [1] JV;
 X_JcAnimationFrameToImageUtil_f_instance :: 0;
+jck_X_JcAnimationFrameToImageUtil_f_instance :: false;
 jsd_JcAnimationFrameToImageUtil :: () {
     jsv_JcAnimationFrameToImageUtil[0] = JNULL;
 }

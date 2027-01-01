@@ -8,6 +8,7 @@
 //@fld Q_f__COLLISION
 jsv_JcCollisionTypeFactory: [1] JV;
 X_JcCollisionTypeFactory_f_SINGLETON :: 0;
+jck_X_JcCollisionTypeFactory_f_SINGLETON :: false;
 jsd_JcCollisionTypeFactory :: () {
     jsv_JcCollisionTypeFactory[0] = JNULL;
 }

@@ -8,6 +8,7 @@
 //@fld Q_f__THIRD__EXPLOSION__RESOURCE
 jsv_JcExplosionResources: [1] JV;
 X_JcExplosionResources_f_instance :: 0;
+jck_X_JcExplosionResources_f_instance :: false;
 jsd_JcExplosionResources :: () {
     jsv_JcExplosionResources[0] = JNULL;
 }

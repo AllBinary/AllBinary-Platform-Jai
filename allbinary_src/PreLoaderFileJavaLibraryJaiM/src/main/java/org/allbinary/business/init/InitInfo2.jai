@@ -7,6 +7,7 @@
 //@fld Q_f__directory
 jsv_JcInitInfo2: [1] JV;
 X_JcInitInfo2_f_instance :: 0;
+jck_X_JcInitInfo2_f_instance :: false;
 jsd_JcInitInfo2 :: () {
     jsv_JcInitInfo2[0] = JNULL;
 }

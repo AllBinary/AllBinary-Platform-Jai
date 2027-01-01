@@ -11,8 +11,10 @@
 //@fld Q_f__inputAutomationModuleConfigurationList
 jsv_JcInputAutomationConfiguration: [1] JV;
 X_JcInputAutomationConfiguration_f_FILENAME :: 0;
+jck_X_JcInputAutomationConfiguration_f_FILENAME :: true;
 jsd_JcInputAutomationConfiguration :: () {
     jsv_JcInputAutomationConfiguration[0] = JNULL;
+    s_JcInputAutomationConfiguration_m_jclinitBlockConst_0();
 }
 jci_JcInputAutomationConfiguration: bool;
 jcf_JcInputAutomationConfiguration: bool;
@@ -179,8 +181,10 @@ i_JcInputAutomationConfiguration_m_jm__save_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__jaxbContext, Z_jm__createMarshaller_0, JV.[]);
     if jxp return JNULL;
     v_l__marshaller = jt1;
-    jss_JcMarshaller();
-    if jxp return JNULL;
+    #if !jck_X_JcMarshaller_f_JAXB__FORMATTED__OUTPUT {
+        jss_JcMarshaller();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMarshaller[X_JcMarshaller_f_JAXB__FORMATTED__OUTPUT];
     jt2 = jr_send(v_l__marshaller, Z_jm__setProperty_2, JV.[jt1, jB(true)]);
     if jxp return JNULL;
@@ -190,6 +194,10 @@ i_JcInputAutomationConfiguration_m_jm__save_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = s_JcDomDocumentFileHelper_m_jm__save_2(jt1, v_l__document);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcInputAutomationConfiguration_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInputAutomationConfiguration[X_JcInputAutomationConfiguration_f_FILENAME] = jr_s("InputAutomationConfig.xml");
     return JNULL;
 }
 

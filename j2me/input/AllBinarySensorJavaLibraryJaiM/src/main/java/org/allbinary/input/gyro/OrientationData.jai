@@ -6,6 +6,7 @@
 //@fld Q_f__ORIENTATION__TYPE
 jsv_JcOrientationData: [1] JV;
 X_JcOrientationData_f_SINGLETON :: 0;
+jck_X_JcOrientationData_f_SINGLETON :: false;
 jsd_JcOrientationData :: () {
     jsv_JcOrientationData[0] = JNULL;
 }

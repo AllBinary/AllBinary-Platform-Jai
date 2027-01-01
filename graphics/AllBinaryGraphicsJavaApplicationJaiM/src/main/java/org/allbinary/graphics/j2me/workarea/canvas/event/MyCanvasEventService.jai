@@ -4,14 +4,23 @@
 //@sel Z_jinit__JcMyCanvasEventService_0
 jsv_JcMyCanvasEventService: [9] JV;
 X_JcMyCanvasEventService_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcMyCanvasEventService_f_CLASS__LOCK__OBJECT :: false;
 X_JcMyCanvasEventService_f_listenerList :: 1;
+jck_X_JcMyCanvasEventService_f_listenerList :: false;
 X_JcMyCanvasEventService_f_DELETE :: 2;
+jck_X_JcMyCanvasEventService_f_DELETE :: false;
 X_JcMyCanvasEventService_f_DUPLICATE :: 3;
+jck_X_JcMyCanvasEventService_f_DUPLICATE :: false;
 X_JcMyCanvasEventService_f_SELECT :: 4;
+jck_X_JcMyCanvasEventService_f_SELECT :: false;
 X_JcMyCanvasEventService_f_ROTATE :: 5;
+jck_X_JcMyCanvasEventService_f_ROTATE :: false;
 X_JcMyCanvasEventService_f_EXPLODE :: 6;
+jck_X_JcMyCanvasEventService_f_EXPLODE :: false;
 X_JcMyCanvasEventService_f_AUTOEXPLODE :: 7;
+jck_X_JcMyCanvasEventService_f_AUTOEXPLODE :: false;
 X_JcMyCanvasEventService_f_CENTER :: 8;
+jck_X_JcMyCanvasEventService_f_CENTER :: false;
 jsd_JcMyCanvasEventService :: () {
     jsv_JcMyCanvasEventService[0] = JNULL;
     jsv_JcMyCanvasEventService[1] = JNULL;

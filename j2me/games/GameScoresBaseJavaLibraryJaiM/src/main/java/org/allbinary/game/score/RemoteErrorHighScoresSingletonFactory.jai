@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcRemoteErrorHighScoresSingletonFactory_0
 jsv_JcRemoteErrorHighScoresSingletonFactory: [1] JV;
 X_JcRemoteErrorHighScoresSingletonFactory_f_SINGLETON :: 0;
+jck_X_JcRemoteErrorHighScoresSingletonFactory_f_SINGLETON :: false;
 jsd_JcRemoteErrorHighScoresSingletonFactory :: () {
     jsv_JcRemoteErrorHighScoresSingletonFactory[0] = JNULL;
 }

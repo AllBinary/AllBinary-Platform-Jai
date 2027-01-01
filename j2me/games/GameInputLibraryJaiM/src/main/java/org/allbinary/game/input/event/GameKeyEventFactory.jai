@@ -12,6 +12,7 @@
 //@fld Q_f__ARRAY
 jsv_JcGameKeyEventFactory: [1] JV;
 X_JcGameKeyEventFactory_f_instance :: 0;
+jck_X_JcGameKeyEventFactory_f_instance :: false;
 jsd_JcGameKeyEventFactory :: () {
     jsv_JcGameKeyEventFactory[0] = JNULL;
 }

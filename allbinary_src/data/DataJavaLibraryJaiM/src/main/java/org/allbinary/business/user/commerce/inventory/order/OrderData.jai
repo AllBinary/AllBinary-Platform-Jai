@@ -4,12 +4,19 @@
 //@sel Z_jinit__JcOrderData_0
 jsv_JcOrderData: [7] JV;
 X_JcOrderData_f_ORDERS :: 0;
+jck_X_JcOrderData_f_ORDERS :: true;
 X_JcOrderData_f_ORDER :: 1;
+jck_X_JcOrderData_f_ORDER :: true;
 X_JcOrderData_f_ID :: 2;
+jck_X_JcOrderData_f_ID :: true;
 X_JcOrderData_f_CUSTOMERCOMMENT :: 3;
+jck_X_JcOrderData_f_CUSTOMERCOMMENT :: true;
 X_JcOrderData_f_CUSTOMERCANCELCOMMENT :: 4;
+jck_X_JcOrderData_f_CUSTOMERCANCELCOMMENT :: true;
 X_JcOrderData_f_STORECOMMENT :: 5;
+jck_X_JcOrderData_f_STORECOMMENT :: true;
 X_JcOrderData_f_STORECANCELCOMMENT :: 6;
+jck_X_JcOrderData_f_STORECANCELCOMMENT :: true;
 jsd_JcOrderData :: () {
     jsv_JcOrderData[0] = JNULL;
     jsv_JcOrderData[1] = JNULL;
@@ -18,6 +25,7 @@ jsd_JcOrderData :: () {
     jsv_JcOrderData[4] = JNULL;
     jsv_JcOrderData[5] = JNULL;
     jsv_JcOrderData[6] = JNULL;
+    s_JcOrderData_m_jclinitBlockConst_0();
 }
 jci_JcOrderData: bool;
 jcf_JcOrderData: bool;
@@ -89,6 +97,16 @@ i_JcOrderData_m_jinit__JcOrderData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcOrderData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcOrderData[X_JcOrderData_f_ORDERS] = jr_s("ORDERS");
+    jsv_JcOrderData[X_JcOrderData_f_ORDER] = jr_s("ORDER");
+    jsv_JcOrderData[X_JcOrderData_f_ID] = jr_s("ORDER_ID");
+    jsv_JcOrderData[X_JcOrderData_f_CUSTOMERCOMMENT] = jr_s("ORDER_CUSTOMER_COMMENT");
+    jsv_JcOrderData[X_JcOrderData_f_CUSTOMERCANCELCOMMENT] = jr_s("ORDER_CUSTOMER_CANCEL_COMMENT");
+    jsv_JcOrderData[X_JcOrderData_f_STORECOMMENT] = jr_s("ORDER_STORE_COMMENT");
+    jsv_JcOrderData[X_JcOrderData_f_STORECANCELCOMMENT] = jr_s("ORDER_STORE_CANCEL_COMMENT");
     return JNULL;
 }
 

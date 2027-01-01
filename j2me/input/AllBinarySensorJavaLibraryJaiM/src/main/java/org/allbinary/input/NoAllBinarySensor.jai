@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNoAllBinarySensor_0
 jsv_JcNoAllBinarySensor: [1] JV;
 X_JcNoAllBinarySensor_f_instance :: 0;
+jck_X_JcNoAllBinarySensor_f_instance :: false;
 jsd_JcNoAllBinarySensor :: () {
     jsv_JcNoAllBinarySensor[0] = JNULL;
 }

@@ -7,6 +7,7 @@
 //@sel Z_jm__reduceY_3
 jsv_JcDragVelocityBehavior: [1] JV;
 X_JcDragVelocityBehavior_f_instance :: 0;
+jck_X_JcDragVelocityBehavior_f_instance :: false;
 jsd_JcDragVelocityBehavior :: () {
     jsv_JcDragVelocityBehavior[0] = JNULL;
 }

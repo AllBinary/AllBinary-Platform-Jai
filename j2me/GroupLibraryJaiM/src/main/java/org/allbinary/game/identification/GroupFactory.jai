@@ -11,6 +11,7 @@
 //@fld Q_f__index
 jsv_JcGroupFactory: [1] JV;
 X_JcGroupFactory_f_instance :: 0;
+jck_X_JcGroupFactory_f_instance :: false;
 jsd_JcGroupFactory :: () {
     jsv_JcGroupFactory[0] = JNULL;
 }

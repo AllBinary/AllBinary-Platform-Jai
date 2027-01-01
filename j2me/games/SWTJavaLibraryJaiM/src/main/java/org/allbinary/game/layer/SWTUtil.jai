@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcSWTUtil_0
 jsv_JcSWTUtil: [2] JV;
 X_JcSWTUtil_f_isSWT :: 0;
+jck_X_JcSWTUtil_f_isSWT :: false;
 X_JcSWTUtil_f_SWT :: 1;
+jck_X_JcSWTUtil_f_SWT :: false;
 jsd_JcSWTUtil :: () {
     jsv_JcSWTUtil[0] = jB(false);
     jsv_JcSWTUtil[1] = JNULL;

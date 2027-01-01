@@ -28,6 +28,7 @@
 //@fld Q_f__LEVEL__UP
 jsv_JcGameKeyFactory: [1] JV;
 X_JcGameKeyFactory_f_instance :: 0;
+jck_X_JcGameKeyFactory_f_instance :: false;
 jsd_JcGameKeyFactory :: () {
     jsv_JcGameKeyFactory[0] = JNULL;
 }
@@ -134,8 +135,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__NONE, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -145,8 +148,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__UP, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -156,8 +161,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__DOWN, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_LEFT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -167,8 +174,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__LEFT, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_RIGHT {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -178,22 +187,28 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__RIGHT, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__POUND {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__POUND];
     jt2 = s_JcGameKey_m_jnew_2(jt1, jr_s("POUND"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__POUND, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__STAR {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__STAR];
     jt2 = s_JcGameKey_m_jnew_2(jt1, jr_s("STAR"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__STAR, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM0 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM0];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -203,8 +218,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__NUM0, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -214,8 +231,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__NUM1, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM2 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM2];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -225,8 +244,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__NUM2, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM3 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM3];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -236,8 +257,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__NUM3, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM4 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM4];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -247,8 +270,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__NUM4, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM5 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM5];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -258,8 +283,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__NUM5, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM6 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM6];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -269,8 +296,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__NUM6, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM7];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -280,8 +309,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__NUM7, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM8 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM8];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -291,8 +322,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__NUM8, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -302,36 +335,46 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__KEY__NUM9, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_GAME__A {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_GAME__A];
     jt2 = s_JcGameKey_m_jnew_2(jt1, jr_s("Game A"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__GAME__A, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_GAME__B {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_GAME__B];
     jt2 = s_JcGameKey_m_jnew_2(jt1, jr_s("Game B"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__GAME__B, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_GAME__C {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_GAME__C];
     jt2 = s_JcGameKey_m_jnew_2(jt1, jr_s("Game C"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__GAME__C, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_GAME__D {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_GAME__D];
     jt2 = s_JcGameKey_m_jnew_2(jt1, jr_s("Game D"));
     if jxp return JNULL;
     jr_setf(jthis, Q_f__GAME__D, jt2);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_FIRE {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_FIRE];
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -341,8 +384,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__FIRE, jt4);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jt2 = jr_op_add_i(jt1, jI(1));
     if jxp return JNULL;
@@ -350,8 +395,10 @@ i_JcGameKeyFactory_m_jinit__JcGameKeyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__LEVEL__DOWN, jt3);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jt2 = jr_op_add_i(jt1, jI(2));
     if jxp return JNULL;

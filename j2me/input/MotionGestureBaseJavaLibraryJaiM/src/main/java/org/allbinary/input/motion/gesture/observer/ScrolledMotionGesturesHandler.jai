@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcScrolledMotionGesturesHandler: [1] JV;
 X_JcScrolledMotionGesturesHandler_f_SINGLETON :: 0;
+jck_X_JcScrolledMotionGesturesHandler_f_SINGLETON :: false;
 jsd_JcScrolledMotionGesturesHandler :: () {
     jsv_JcScrolledMotionGesturesHandler[0] = JNULL;
 }

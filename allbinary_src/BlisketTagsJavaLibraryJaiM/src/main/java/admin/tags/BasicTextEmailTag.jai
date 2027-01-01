@@ -153,8 +153,10 @@ i_JcBasicTextEmailTag_m_jm__send_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to Send Email.");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -191,8 +193,10 @@ i_JcBasicTextEmailTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt4 = jr_send(jt2, Z_jm__print_1, JV.[jt3]);
         if jxp break jty1;
-        jss_JcCustomTagSupport();
-        if jxp break jty1;
+        #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+            jss_JcCustomTagSupport();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
         return jt1;
         break jty1;
@@ -207,8 +211,10 @@ i_JcBasicTextEmailTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcCustomTagSupport();
-            if jxp return JNULL;
+            #if !jck_X_JcCustomTagSupport_f_SKIP__BODY {
+                jss_JcCustomTagSupport();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCustomTagSupport[X_JcCustomTagSupport_f_SKIP__BODY];
             return jt1;
         }

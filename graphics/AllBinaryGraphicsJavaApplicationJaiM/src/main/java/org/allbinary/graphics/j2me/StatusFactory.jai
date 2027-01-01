@@ -9,6 +9,7 @@
 //@fld Q_f__STATUS__LABEL
 jsv_JcStatusFactory: [1] JV;
 X_JcStatusFactory_f_instance :: 0;
+jck_X_JcStatusFactory_f_instance :: false;
 jsd_JcStatusFactory :: () {
     jsv_JcStatusFactory[0] = JNULL;
 }
@@ -106,8 +107,10 @@ s_JcStatusFactory_m_jm__getInstance_0 :: () -> JV {
 i_JcStatusFactory_m_jm__setStatusNoLog_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__status: JV = a1;
     jt1, jt2: JV;
-    jss_JcMyFrame();
-    if jxp return JNULL;
+    #if !jck_X_JcMyFrame_f_statusJLabel {
+        jss_JcMyFrame();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMyFrame[X_JcMyFrame_f_statusJLabel];
     jt2 = jr_send(jt1, Z_jm__setText_1, JV.[v_l__status]);
     if jxp return JNULL;

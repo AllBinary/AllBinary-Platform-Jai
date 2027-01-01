@@ -11,6 +11,7 @@
 //@fld Q_f__ONE__MINUTE__ONE__HUNDRED__MAX
 jsv_JcCachePolicyFactory: [1] JV;
 X_JcCachePolicyFactory_f_instance :: 0;
+jck_X_JcCachePolicyFactory_f_instance :: false;
 jsd_JcCachePolicyFactory :: () {
     jsv_JcCachePolicyFactory[0] = JNULL;
 }
@@ -92,8 +93,10 @@ i_JcCachePolicyFactory_m_jinit__JcCachePolicyFactory_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__NAME);
     if jxp return JNULL;
-    jss_JcLong();
-    if jxp return JNULL;
+    #if !jck_X_JcLong_f_MAX__VALUE {
+        jss_JcLong();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcLong[X_JcLong_f_MAX__VALUE];
     jt3 = s_JcCachePolicy_m_jnew_3(jt1, jt2, jI(1000));
     if jxp return JNULL;

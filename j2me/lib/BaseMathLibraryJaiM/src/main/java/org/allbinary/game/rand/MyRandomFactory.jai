@@ -14,6 +14,7 @@
 //@fld Q_f__rand
 jsv_JcMyRandomFactory: [1] JV;
 X_JcMyRandomFactory_f_instance :: 0;
+jck_X_JcMyRandomFactory_f_instance :: false;
 jsd_JcMyRandomFactory :: () {
     jsv_JcMyRandomFactory[0] = JNULL;
 }
@@ -134,8 +135,10 @@ i_JcMyRandomFactory_m_jm__getNextInt_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__range: JV = a1;
     v_l__div: JV;
     jt1, jt2, jt3: JV;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_op_div_i(jt1, v_l__range);
     if jxp return JNULL;

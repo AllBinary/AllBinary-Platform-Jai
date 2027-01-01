@@ -5,6 +5,7 @@
 //@sel Z_jm__toString_0
 jsv_JcGameKey: [1] JV;
 X_JcGameKey_f_NULL__GAME__KEY :: 0;
+jck_X_JcGameKey_f_NULL__GAME__KEY :: false;
 jsd_JcGameKey :: () {
     jsv_JcGameKey[0] = JNULL;
 }

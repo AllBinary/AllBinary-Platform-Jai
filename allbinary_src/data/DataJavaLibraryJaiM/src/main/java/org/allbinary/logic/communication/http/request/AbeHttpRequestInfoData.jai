@@ -10,6 +10,7 @@
 //@fld Q_f__REQUEST__FILE__PATH
 jsv_JcAbeHttpRequestInfoData: [1] JV;
 X_JcAbeHttpRequestInfoData_f_instance :: 0;
+jck_X_JcAbeHttpRequestInfoData_f_instance :: false;
 jsd_JcAbeHttpRequestInfoData :: () {
     jsv_JcAbeHttpRequestInfoData[0] = JNULL;
 }

@@ -83,8 +83,10 @@ i_JcFlockingAI_m_jinit__JcFlockingAI_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) ->
     jt1, jt2: JV;
     jt1 = i_JcBasicAI_m_jinit__JcBasicAI_2(jthis, v_l__ownerLayerInterface, v_l__gameInput);
     if jxp return JNULL;
-    jss_JcBasePatrolAI();
-    if jxp return JNULL;
+    #if !jck_X_JcBasePatrolAI_f_MAX__DISTANCE {
+        jss_JcBasePatrolAI();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasePatrolAI[X_JcBasePatrolAI_f_MAX__DISTANCE];
     jt2 = jr_send(v_l__hashtable, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -114,8 +116,10 @@ i_JcFlockingAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
         return jt1;
     }
     v_l__maxDistance = jI(0);
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
     v_l__farAllbinaryLayer = jt1;
     jt1 = s_JcGroupLayerManagerListener_m_jm__getInstance_0();
@@ -172,8 +176,10 @@ i_JcFlockingAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
     jb1 = jr_gt(v_l__maxDistance, jt1);
     if jxp return JNULL;
     if jb1 {
-        jss_JcAllBinaryLayer();
-        if jxp return JNULL;
+        #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+            jss_JcAllBinaryLayer();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
         if !jr_jeq(v_l__farAllbinaryLayer, jt1) {
             jt1 = jr_send(jthis, Z_jm__getOwnerLayerInterface_0, JV.[]);
@@ -186,8 +192,10 @@ i_JcFlockingAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
             jb1 = jr_lt(jt1, jt2);
             if jxp return JNULL;
             if jb1 {
-                jss_JcCanvas();
-                if jxp return JNULL;
+                #if !jck_X_JcCanvas_f_LEFT {
+                    jss_JcCanvas();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcCanvas[X_JcCanvas_f_LEFT];
                 jt2 = jr_send(jthis, Z_jm__processKeyAI_1, JV.[jt1]);
                 if jxp return JNULL;
@@ -199,8 +207,10 @@ i_JcFlockingAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
                 jb1 = jr_gt(jt1, jt2);
                 if jxp return JNULL;
                 if jb1 {
-                    jss_JcCanvas();
-                    if jxp return JNULL;
+                    #if !jck_X_JcCanvas_f_RIGHT {
+                        jss_JcCanvas();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcCanvas[X_JcCanvas_f_RIGHT];
                     jt2 = jr_send(jthis, Z_jm__processKeyAI_1, JV.[jt1]);
                     if jxp return JNULL;
@@ -212,8 +222,10 @@ i_JcFlockingAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
                     jb1 = jr_gt(jt1, jt2);
                     if jxp return JNULL;
                     if jb1 {
-                        jss_JcCanvas();
-                        if jxp return JNULL;
+                        #if !jck_X_JcCanvas_f_UP {
+                            jss_JcCanvas();
+                            if jxp return JNULL;
+                        }
                         jt1 = jsv_JcCanvas[X_JcCanvas_f_UP];
                         jt2 = jr_send(jthis, Z_jm__processKeyAI_1, JV.[jt1]);
                         if jxp return JNULL;
@@ -225,8 +237,10 @@ i_JcFlockingAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
                         jb1 = jr_lt(jt1, jt2);
                         if jxp return JNULL;
                         if jb1 {
-                            jss_JcCanvas();
-                            if jxp return JNULL;
+                            #if !jck_X_JcCanvas_f_DOWN {
+                                jss_JcCanvas();
+                                if jxp return JNULL;
+                            }
                             jt1 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
                             jt2 = jr_send(jthis, Z_jm__processKeyAI_1, JV.[jt1]);
                             if jxp return JNULL;

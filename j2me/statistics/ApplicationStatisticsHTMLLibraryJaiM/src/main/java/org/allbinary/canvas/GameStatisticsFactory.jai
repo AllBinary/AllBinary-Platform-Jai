@@ -7,6 +7,7 @@
 //@fld Q_f__stringBuffer
 jsv_JcGameStatisticsFactory: [1] JV;
 X_JcGameStatisticsFactory_f_instance :: 0;
+jck_X_JcGameStatisticsFactory_f_instance :: false;
 jsd_JcGameStatisticsFactory :: () {
     jsv_JcGameStatisticsFactory[0] = JNULL;
 }

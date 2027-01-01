@@ -8,6 +8,7 @@
 //@fld Q_f__screenListenerInterface
 jsv_JcScreenListenerHandler: [1] JV;
 X_JcScreenListenerHandler_f_instance :: 0;
+jck_X_JcScreenListenerHandler_f_instance :: false;
 jsd_JcScreenListenerHandler :: () {
     jsv_JcScreenListenerHandler[0] = JNULL;
 }

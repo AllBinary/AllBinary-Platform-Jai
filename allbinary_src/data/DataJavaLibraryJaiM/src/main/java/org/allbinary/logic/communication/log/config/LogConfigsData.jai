@@ -5,6 +5,7 @@
 //@fld Q_f__NAME
 jsv_JcLogConfigsData: [1] JV;
 X_JcLogConfigsData_f_instance :: 0;
+jck_X_JcLogConfigsData_f_instance :: false;
 jsd_JcLogConfigsData :: () {
     jsv_JcLogConfigsData[0] = JNULL;
 }

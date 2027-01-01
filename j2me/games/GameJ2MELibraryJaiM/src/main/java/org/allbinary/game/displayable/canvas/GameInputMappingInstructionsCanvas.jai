@@ -11,12 +11,16 @@
 //@fld Q_f__anchor
 jsv_JcGameInputMappingInstructionsCanvas: [3] JV;
 X_JcGameInputMappingInstructionsCanvas_f_DISPLAY :: 0;
+jck_X_JcGameInputMappingInstructionsCanvas_f_DISPLAY :: false;
 X_JcGameInputMappingInstructionsCanvas_f_CLOSE :: 1;
+jck_X_JcGameInputMappingInstructionsCanvas_f_CLOSE :: false;
 X_JcGameInputMappingInstructionsCanvas_f_NAME :: 2;
+jck_X_JcGameInputMappingInstructionsCanvas_f_NAME :: true;
 jsd_JcGameInputMappingInstructionsCanvas :: () {
     jsv_JcGameInputMappingInstructionsCanvas[0] = JNULL;
     jsv_JcGameInputMappingInstructionsCanvas[1] = JNULL;
     jsv_JcGameInputMappingInstructionsCanvas[2] = JNULL;
+    s_JcGameInputMappingInstructionsCanvas_m_jclinitBlockConst_0();
 }
 jci_JcGameInputMappingInstructionsCanvas: bool;
 jcf_JcGameInputMappingInstructionsCanvas: bool;
@@ -61,8 +65,10 @@ jcb_JcGameInputMappingInstructionsCanvas :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Help"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -71,8 +77,10 @@ jcb_JcGameInputMappingInstructionsCanvas :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Close"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -133,8 +141,10 @@ i_JcGameInputMappingInstructionsCanvas_m_jinit__JcGameInputMappingInstructionsCa
     jt3 = jr_arr(JV.[jr_s("Add Input Mapping:"), jr_s("1. Select the desired action by generating a currently defined input for a given action."), jr_s("(Example: Press the '1' key to select the Fire action)"), jr_s("2. Make the newly desired input for the selected action."), jr_s("(Example: Press 'f' to add it to the selected action)"), jr_s("Note: If the input is already mapped to another action then it will not be added. You"), jr_s("will need to deleted from the other action before adding it to another."), jr_s("Warning: Not all keys map for a given platform and show as Unknown."), jt2, jr_s("Remove Input Mapping:"), jr_s("1. Select the desired action by generating a currently defined input for a given action."), jr_s("(Example: Press the key '1' to select the Fire action)"), jr_s("2. Select a mapped input for the selected action."), jr_s("(Example: Press the key '1' to select the '1' key input for the selected Fire action)"), jr_s("3. Press the Delete Key.")]);
     jr_setf(jthis, Q_f__instructions, jt3);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;
@@ -236,6 +246,10 @@ i_JcGameInputMappingInstructionsCanvas_m_jm__paint_1 :: (jthis: JV, a1: JV) -> J
     if jxp return JNULL;
     jt1 = jr_supsend(jthis, jdesc_JcGameCommandCanvas(), Z_jm__paint_1, JV.[v_l__graphics]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcGameInputMappingInstructionsCanvas_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcGameInputMappingInstructionsCanvas[X_JcGameInputMappingInstructionsCanvas_f_NAME] = jr_s("GameInputMappingInstructionsCanvas");
     return JNULL;
 }
 

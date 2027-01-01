@@ -105,8 +105,10 @@ i_JcCompoundTransform_m_jinit__JcCompoundTransform_1 :: (jthis: JV, a1: JV) -> J
     jt6 = s_JcCompoundContextTransformInfoObjectConfig_m_jnew_3(jt1, jt2, jt5);
     if jxp return JNULL;
     v_l__objectConfig = jt6;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

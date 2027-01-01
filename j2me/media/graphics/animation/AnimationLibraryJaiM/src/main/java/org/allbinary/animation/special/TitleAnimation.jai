@@ -403,8 +403,10 @@ i_JcTitleAnimation_m_jm__paintXY_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -> JV 
     v_l__x = jI(0);
     jt1 = jr_getf(jthis, Q_f__widthP);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MIN__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
     if !jr_jeq(jt1, jt2) {
         jt1 = jr_getf(jthis, Q_f__displayInfoSingleton);

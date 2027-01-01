@@ -205,8 +205,10 @@ i_JcReplace_m_jinit__JcReplace_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcReplace_m_jm__all_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__replace: JV = a1;
     jt1, jt2: JV;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MIN__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
     jt2 = jr_send(jthis, Z_jm__upTo_2, JV.[v_l__replace, jt1]);
     if jxp return JNULL;
@@ -379,8 +381,10 @@ i_JcReplace_m_jm__upTo_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
                 }
                 v_l__totalNumberOfReplaces = jr_inc(v_l__totalNumberOfReplaces, #char "i", jI(1));
                 if jxp return JNULL;
-                jss_JcInteger();
-                if jxp return JNULL;
+                #if !jck_X_JcInteger_f_MIN__VALUE {
+                    jss_JcInteger();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcInteger[X_JcInteger_f_MIN__VALUE];
                 jb2 = !jr_jeq(v_l__total, jt1);
                 if jb2 {
@@ -401,8 +405,10 @@ i_JcReplace_m_jm__upTo_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jb1 = jr_gt(v_l__totalNumberOfReplaces, jI(0));
     if jxp return JNULL;
     if jb1 {
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -532,8 +538,10 @@ i_JcReplace_m_jm__line_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__index2 = jr_inc(v_l__index2, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

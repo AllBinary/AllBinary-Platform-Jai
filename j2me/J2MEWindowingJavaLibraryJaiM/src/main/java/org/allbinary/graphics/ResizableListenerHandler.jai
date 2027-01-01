@@ -8,6 +8,7 @@
 //@fld Q_f__lockObject
 jsv_JcResizableListenerHandler: [1] JV;
 X_JcResizableListenerHandler_f_instance :: 0;
+jck_X_JcResizableListenerHandler_f_instance :: false;
 jsd_JcResizableListenerHandler :: () {
     jsv_JcResizableListenerHandler[0] = JNULL;
 }

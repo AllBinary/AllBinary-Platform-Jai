@@ -75,6 +75,7 @@
 //@fld Q_f__LAST__HALF
 jsv_JcDisplayInfoSingleton: [1] JV;
 X_JcDisplayInfoSingleton_f_SINGLETON :: 0;
+jck_X_JcDisplayInfoSingleton_f_SINGLETON :: false;
 jsd_JcDisplayInfoSingleton :: () {
     jsv_JcDisplayInfoSingleton[0] = JNULL;
 }

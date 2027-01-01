@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcBuildingEventHandler: [1] JV;
 X_JcBuildingEventHandler_f_eventHandler :: 0;
+jck_X_JcBuildingEventHandler_f_eventHandler :: false;
 jsd_JcBuildingEventHandler :: () {
     jsv_JcBuildingEventHandler[0] = JNULL;
 }

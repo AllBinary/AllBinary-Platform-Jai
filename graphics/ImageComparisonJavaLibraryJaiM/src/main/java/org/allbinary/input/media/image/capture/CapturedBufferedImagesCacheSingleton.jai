@@ -5,6 +5,7 @@
 //@fld Q_f__logUtil
 jsv_JcCapturedBufferedImagesCacheSingleton: [1] JV;
 X_JcCapturedBufferedImagesCacheSingleton_f_cacheInterface :: 0;
+jck_X_JcCapturedBufferedImagesCacheSingleton_f_cacheInterface :: false;
 jsd_JcCapturedBufferedImagesCacheSingleton :: () {
     jsv_JcCapturedBufferedImagesCacheSingleton[0] = JNULL;
 }

@@ -15,6 +15,7 @@
 //@sel Z_jm__setNextUnvisitedPathGeographicMapCellPosition_3
 jsv_JcWaypointLogHelper: [1] JV;
 X_JcWaypointLogHelper_f_instance :: 0;
+jck_X_JcWaypointLogHelper_f_instance :: false;
 jsd_JcWaypointLogHelper :: () {
     jsv_JcWaypointLogHelper[0] = JNULL;
 }

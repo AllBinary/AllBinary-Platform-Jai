@@ -5,6 +5,7 @@
 //@sel Z_jm__paintXY_3
 jsv_JcLocationPaintable: [1] JV;
 X_JcLocationPaintable_f_instance :: 0;
+jck_X_JcLocationPaintable_f_instance :: false;
 jsd_JcLocationPaintable :: () {
     jsv_JcLocationPaintable[0] = JNULL;
 }

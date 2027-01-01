@@ -25,6 +25,7 @@
 //@sel Z_jm__targetMovedSoRetarget_1
 jsv_JcWaypoint2LogHelper: [1] JV;
 X_JcWaypoint2LogHelper_f_instance :: 0;
+jck_X_JcWaypoint2LogHelper_f_instance :: false;
 jsd_JcWaypoint2LogHelper :: () {
     jsv_JcWaypoint2LogHelper[0] = JNULL;
 }

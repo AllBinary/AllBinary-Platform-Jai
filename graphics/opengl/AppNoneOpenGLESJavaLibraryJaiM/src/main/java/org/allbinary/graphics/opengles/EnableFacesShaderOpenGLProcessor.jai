@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcEnableFacesShaderOpenGLProcessor: [1] JV;
 X_JcEnableFacesShaderOpenGLProcessor_f_instance :: 0;
+jck_X_JcEnableFacesShaderOpenGLProcessor_f_instance :: false;
 jsd_JcEnableFacesShaderOpenGLProcessor :: () {
     jsv_JcEnableFacesShaderOpenGLProcessor[0] = JNULL;
 }

@@ -12,6 +12,7 @@
 //@fld Q_f__commonStrings
 jsv_JcAbFileSystem: [1] JV;
 X_JcAbFileSystem_f_instance :: 0;
+jck_X_JcAbFileSystem_f_instance :: false;
 jsd_JcAbFileSystem :: () {
     jsv_JcAbFileSystem[0] = JNULL;
 }

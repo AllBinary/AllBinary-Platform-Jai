@@ -7,6 +7,7 @@
 //@fld Q_f__REQUEST__EXCEPTION
 jsv_JcServletStrings: [1] JV;
 X_JcServletStrings_f_instance :: 0;
+jck_X_JcServletStrings_f_instance :: false;
 jsd_JcServletStrings :: () {
     jsv_JcServletStrings[0] = JNULL;
 }

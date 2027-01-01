@@ -8,6 +8,7 @@
 //@fld Q_f__UNIFORM__ATTRIBUTE__HANDLE
 jsv_JcShaderStrings: [1] JV;
 X_JcShaderStrings_f_instance :: 0;
+jck_X_JcShaderStrings_f_instance :: false;
 jsd_JcShaderStrings :: () {
     jsv_JcShaderStrings[0] = JNULL;
 }

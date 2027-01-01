@@ -143,8 +143,10 @@ i_JcCssPropertyValues_m_jinit__JcCssPropertyValues_1 :: (jthis: JV, a1: JV) -> J
     jt4 = s_JcDomSearchHelper_m_jm__getAllNodes_2(jt2, jt3);
     if jxp return JNULL;
     v_l__cssPropertyNodeVector = jt4;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -178,8 +180,10 @@ i_JcCssPropertyValues_m_jinit__JcCssPropertyValues_1 :: (jthis: JV, a1: JV) -> J
         jt1 = jr_send(v_l__cssPropertyNodeVector, Z_jm__get_1, JV.[v_l__index]);
         if jxp return JNULL;
         v_l__cssPropertyValueNode = jt1;
-        jss_JcDomData();
-        if jxp return JNULL;
+        #if !jck_X_JcDomData_f_VALUE {
+            jss_JcDomData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDomData[X_JcDomData_f_VALUE];
         jt2 = jr_send(v_l__cssPropertyValueNode, Z_jm__getChildNodes_0, JV.[]);
         if jxp return JNULL;
@@ -189,8 +193,10 @@ i_JcCssPropertyValues_m_jinit__JcCssPropertyValues_1 :: (jthis: JV, a1: JV) -> J
         jt1 = s_JcDomNodeHelper_m_jm__getTextNodeValue_1(v_l__valueNode);
         if jxp return JNULL;
         v_l__propertyValue = jt1;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -210,8 +216,10 @@ i_JcCssPropertyValues_m_jinit__JcCssPropertyValues_1 :: (jthis: JV, a1: JV) -> J
             jt5 = jr_send(jt1, Z_jm__putF_3, JV.[jt4, jthis, jr_s("CssProperties()")]);
             if jxp return JNULL;
         }
-        jss_JcDomData();
-        if jxp return JNULL;
+        #if !jck_X_JcDomData_f_INDEX {
+            jss_JcDomData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDomData[X_JcDomData_f_INDEX];
         jt2 = jr_send(v_l__cssPropertyValueNode, Z_jm__getChildNodes_0, JV.[]);
         if jxp return JNULL;
@@ -325,8 +333,10 @@ i_JcCssPropertyValues_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     v_l__hashMap: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

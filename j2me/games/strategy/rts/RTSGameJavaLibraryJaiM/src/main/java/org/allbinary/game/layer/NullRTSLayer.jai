@@ -20,6 +20,7 @@
 //@sel Z_jm__implmentsArtificialIntelligenceCompositeInterface_0
 jsv_JcNullRTSLayer: [1] JV;
 X_JcNullRTSLayer_f_NULL__RTS__LAYER :: 0;
+jck_X_JcNullRTSLayer_f_NULL__RTS__LAYER :: false;
 jsd_JcNullRTSLayer :: () {
     jsv_JcNullRTSLayer[0] = JNULL;
 }

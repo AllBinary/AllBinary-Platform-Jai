@@ -19,6 +19,7 @@
 //@fld Q_f__transformInfoInterface
 jsv_JcCategoryRequestHelper: [1] JV;
 X_JcCategoryRequestHelper_f_categoryRequest :: 0;
+jck_X_JcCategoryRequestHelper_f_categoryRequest :: false;
 jsd_JcCategoryRequestHelper :: () {
     jsv_JcCategoryRequestHelper[0] = JNULL;
 }
@@ -151,8 +152,10 @@ i_JcCategoryRequestHelper_m_jinit__JcCategoryRequestHelper_2 :: (jthis: JV, a1: 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -238,8 +241,10 @@ i_JcCategoryRequestHelper_m_jm__getXmlData_0 :: (jthis: JV) -> JV {
                     break jl2;
                 }
             }
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -263,8 +268,10 @@ i_JcCategoryRequestHelper_m_jm__getXmlData_0 :: (jthis: JV) -> JV {
             jt3 = s_JcDomSearchHelper_m_jm__getNode_2(jt1, jt2);
             if jxp break jty1;
             v_l__requestNode = jt3;
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -312,8 +319,10 @@ i_JcCategoryRequestHelper_m_jm__getXmlData_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             jr_setf(jthis, Q_f__categoryInterface, jt3);
             if jxp break jty1;
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -339,8 +348,10 @@ i_JcCategoryRequestHelper_m_jm__getXmlData_0 :: (jthis: JV) -> JV {
             if jxp break jty1;
             v_l__childCategoryNode = jt3;
             if !jr_jeq(v_l__childCategoryNode, JNULL) {
-                jss_JcLogConfigTypes();
-                if jxp break jty1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jty1;
@@ -362,8 +373,10 @@ i_JcCategoryRequestHelper_m_jm__getXmlData_0 :: (jthis: JV) -> JV {
                 if jxp break jty1;
                 jr_setf(jthis, Q_f__childCategoryInterface, jt3);
                 if jxp break jty1;
-                jss_JcLogConfigTypes();
-                if jxp break jty1;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jty1;
@@ -396,8 +409,10 @@ i_JcCategoryRequestHelper_m_jm__getXmlData_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -492,8 +507,10 @@ i_JcCategoryRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
     jex1: JV;
     while jty1 := true {
         v_l__success = jr_s("Successfully Added the following to the Category table");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -515,8 +532,10 @@ i_JcCategoryRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt4 = jr_send(jt1, Z_jm__insert_2, JV.[jt2, jt3]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -540,8 +559,10 @@ i_JcCategoryRequestHelper_m_jm__insert_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to add item to Category");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -601,8 +622,10 @@ i_JcCategoryRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
         jt13 = jr_cat(jt9, jt12);
         if jxp break jty1;
         v_l__success = jt13;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -624,8 +647,10 @@ i_JcCategoryRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt4 = jr_send(jt1, Z_jm__delete_2, JV.[jt2, jt3]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -660,8 +685,10 @@ i_JcCategoryRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
                 jt5 = jr_cat(jt1, jt4);
                 if jxp break jty2;
                 v_l__error = jt5;
-                jss_JcLogConfigTypes();
-                if jxp break jty2;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp break jty2;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp break jty2;
@@ -689,8 +716,10 @@ i_JcCategoryRequestHelper_m_jm__delete_0 :: (jthis: JV) -> JV {
                     jxv = JNULL;
                     v_l__e2 = jex2;
                     v_l__error = jr_s("Failed to remove category and show the path of the failed category");
-                    jss_JcLogConfigTypes();
-                    if jxp return JNULL;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp return JNULL;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                     if jxp return JNULL;
@@ -735,8 +764,10 @@ i_JcCategoryRequestHelper_m_jm__viewCategory_0 :: (jthis: JV) -> JV {
         jt1 = s_JcXmlDocumentHelper_m_jm__toString_1(v_l__document);
         if jxp break jty1;
         v_l__xmlString = jt1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -760,8 +791,10 @@ i_JcCategoryRequestHelper_m_jm__viewCategory_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to get Category");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -797,8 +830,10 @@ i_JcCategoryRequestHelper_m_jm__viewCategories_0 :: (jthis: JV) -> JV {
         jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
         if jxp break jty1;
         v_l__success = jt2;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -822,8 +857,10 @@ i_JcCategoryRequestHelper_m_jm__viewCategories_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to view Categories table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -855,8 +892,10 @@ i_JcCategoryRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
     jex1: JV;
     while jty1 := true {
         v_l__success = jr_s("New Item Successfully added");
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -880,8 +919,10 @@ i_JcCategoryRequestHelper_m_jm__update_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to add Item");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

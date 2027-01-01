@@ -10,6 +10,7 @@
 //@fld Q_f__list
 jsv_JcAnalogControllerConfigurationEventHandler: [1] JV;
 X_JcAnalogControllerConfigurationEventHandler_f_instance :: 0;
+jck_X_JcAnalogControllerConfigurationEventHandler_f_instance :: false;
 jsd_JcAnalogControllerConfigurationEventHandler :: () {
     jsv_JcAnalogControllerConfigurationEventHandler[0] = JNULL;
 }

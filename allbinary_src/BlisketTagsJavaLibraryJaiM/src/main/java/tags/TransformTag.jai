@@ -88,8 +88,10 @@ i_JcTransformTag_m_jinit__JcTransformTag_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil__TransformTag, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -134,8 +136,10 @@ i_JcTransformTag_m_jinit__JcTransformTag_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil__TransformTag, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -185,8 +189,10 @@ i_JcTransformTag_m_jm__view_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -217,8 +223,10 @@ i_JcTransformTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9: JV;
     jex1: JV;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -246,8 +254,10 @@ i_JcTransformTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             jt9 = jr_send(jt1, Z_jm__putF_3, JV.[jt6, jthis, jt8]);
             if jxp break jty1;
         }
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -292,8 +302,10 @@ i_JcTransformTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt4 = jr_send(jt2, Z_jm__print_1, JV.[jt3]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -311,8 +323,10 @@ i_JcTransformTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             jt4 = jr_send(jt1, Z_jm__putF_3, JV.[jr_s("Tag End"), jthis, jt3]);
             if jxp break jty1;
         }
-        jss_JcTransformInfoTag();
-        if jxp break jty1;
+        #if !jck_X_JcTransformInfoTag_f_SKIP__BODY {
+            jss_JcTransformInfoTag();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcTransformInfoTag[X_JcTransformInfoTag_f_SKIP__BODY];
         return jt1;
         break jty1;
@@ -327,8 +341,10 @@ i_JcTransformTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTransformInfoTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTransformInfoTag_f_SKIP__BODY {
+                jss_JcTransformInfoTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTransformInfoTag[X_JcTransformInfoTag_f_SKIP__BODY];
             return jt1;
         } else if jr_catch_match(jex1, string.["JcException"]) {
@@ -339,8 +355,10 @@ i_JcTransformTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTransformInfoTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTransformInfoTag_f_SKIP__BODY {
+                jss_JcTransformInfoTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTransformInfoTag[X_JcTransformInfoTag_f_SKIP__BODY];
             return jt1;
         }

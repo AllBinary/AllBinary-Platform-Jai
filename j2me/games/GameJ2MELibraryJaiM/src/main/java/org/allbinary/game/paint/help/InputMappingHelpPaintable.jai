@@ -21,12 +21,16 @@
 //@fld Q_f__updateMyFontProperties
 jsv_JcInputMappingHelpPaintable: [3] JV;
 X_JcInputMappingHelpPaintable_f_AND :: 0;
+jck_X_JcInputMappingHelpPaintable_f_AND :: true;
 X_JcInputMappingHelpPaintable_f_SEP :: 1;
+jck_X_JcInputMappingHelpPaintable_f_SEP :: true;
 X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND :: 2;
+jck_X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND :: true;
 jsd_JcInputMappingHelpPaintable :: () {
     jsv_JcInputMappingHelpPaintable[0] = JNULL;
     jsv_JcInputMappingHelpPaintable[1] = JNULL;
     jsv_JcInputMappingHelpPaintable[2] = JNULL;
+    s_JcInputMappingHelpPaintable_m_jclinitBlockConst_0();
 }
 jci_JcInputMappingHelpPaintable: bool;
 jcf_JcInputMappingHelpPaintable: bool;
@@ -967,6 +971,12 @@ i_JcInputMappingHelpPaintable_m_jm__paint_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
+    return JNULL;
+}
+s_JcInputMappingHelpPaintable_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInputMappingHelpPaintable[X_JcInputMappingHelpPaintable_f_AND] = jr_s(" and ");
+    jsv_JcInputMappingHelpPaintable[X_JcInputMappingHelpPaintable_f_SEP] = jr_s(", ");
+    jsv_JcInputMappingHelpPaintable[X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND] = jr_s(", and ");
     return JNULL;
 }
 

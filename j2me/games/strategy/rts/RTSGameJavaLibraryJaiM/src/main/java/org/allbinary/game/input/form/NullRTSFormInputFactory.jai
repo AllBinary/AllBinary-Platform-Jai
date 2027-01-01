@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullRTSFormInputFactory_0
 jsv_JcNullRTSFormInputFactory: [1] JV;
 X_JcNullRTSFormInputFactory_f_SINGLETON :: 0;
+jck_X_JcNullRTSFormInputFactory_f_SINGLETON :: false;
 jsd_JcNullRTSFormInputFactory :: () {
     jsv_JcNullRTSFormInputFactory[0] = JNULL;
 }

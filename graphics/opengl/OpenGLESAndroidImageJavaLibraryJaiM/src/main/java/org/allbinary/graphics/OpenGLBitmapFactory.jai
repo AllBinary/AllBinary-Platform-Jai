@@ -8,6 +8,7 @@
 //@fld Q_f__ARGB__8888
 jsv_JcOpenGLBitmapFactory: [1] JV;
 X_JcOpenGLBitmapFactory_f_instance :: 0;
+jck_X_JcOpenGLBitmapFactory_f_instance :: false;
 jsd_JcOpenGLBitmapFactory :: () {
     jsv_JcOpenGLBitmapFactory[0] = JNULL;
 }
@@ -87,8 +88,10 @@ i_JcOpenGLBitmapFactory_m_jinit__JcOpenGLBitmapFactory_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = i_JcPlatformBitmapBaseFactory_m_jinit__JcPlatformBitmapBaseFactory_0(jthis);
     if jxp return JNULL;
-    jss_JcBitmap();
-    if jxp return JNULL;
+    #if !jck_X_JcBitmap_f_Config {
+        jss_JcBitmap();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBitmap[X_JcBitmap_f_Config];
     jt2 = jr_getf(jt1, Q_f__ARGB__8888);
     if jxp return JNULL;

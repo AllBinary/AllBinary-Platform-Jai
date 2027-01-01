@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcRaceTrackGameFeature_1
 jsv_JcRaceTrackGameFeature: [2] JV;
 X_JcRaceTrackGameFeature_f_MINI__MAP :: 0;
+jck_X_JcRaceTrackGameFeature_f_MINI__MAP :: false;
 X_JcRaceTrackGameFeature_f_AUTO__FINISH__AI :: 1;
+jck_X_JcRaceTrackGameFeature_f_AUTO__FINISH__AI :: false;
 jsd_JcRaceTrackGameFeature :: () {
     jsv_JcRaceTrackGameFeature[0] = JNULL;
     jsv_JcRaceTrackGameFeature[1] = JNULL;

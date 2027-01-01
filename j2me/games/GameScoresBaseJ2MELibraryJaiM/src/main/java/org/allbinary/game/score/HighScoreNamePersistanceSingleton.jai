@@ -18,6 +18,7 @@
 //@fld Q_f__nameBasicArrayList
 jsv_JcHighScoreNamePersistanceSingleton: [1] JV;
 X_JcHighScoreNamePersistanceSingleton_f_SINGLETON :: 0;
+jck_X_JcHighScoreNamePersistanceSingleton_f_SINGLETON :: false;
 jsd_JcHighScoreNamePersistanceSingleton :: () {
     jsv_JcHighScoreNamePersistanceSingleton[0] = JNULL;
 }
@@ -216,8 +217,10 @@ i_JcHighScoreNamePersistanceSingleton_m_jm__delete_3 :: (jthis: JV, a1: JV, a2: 
     jfe1: bool;
     jfv1: JV;
     jex2: JV;
-    jss_JcNullRecordStore();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE];
     v_l__recordStore = jt1;
     jfs1 = 0;
@@ -307,8 +310,10 @@ i_JcHighScoreNamePersistanceSingleton_m_jm__load_2 :: (jthis: JV, a1: JV, a2: JV
     jfv1: JV;
     jex2: JV;
     jex5: JV;
-    jss_JcNullRecordStore();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE];
     v_l__recordStore = jt1;
     jfs1 = 0;
@@ -327,11 +332,15 @@ i_JcHighScoreNamePersistanceSingleton_m_jm__load_2 :: (jthis: JV, a1: JV, a2: JV
                 jt2 = s_JcRecordStore_m_jm__openRecordStore_2(jt1, jB(true));
                 if jxp break jty2;
                 v_l__recordStore = jt2;
-                jss_JcNullRecordFilter();
-                if jxp break jty2;
+                #if !jck_X_JcNullRecordFilter_f_NULL__RECORD__FILTER {
+                    jss_JcNullRecordFilter();
+                    if jxp break jty2;
+                }
                 jt1 = jsv_JcNullRecordFilter[X_JcNullRecordFilter_f_NULL__RECORD__FILTER];
-                jss_JcNullRecordComparator();
-                if jxp break jty2;
+                #if !jck_X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR {
+                    jss_JcNullRecordComparator();
+                    if jxp break jty2;
+                }
                 jt2 = jsv_JcNullRecordComparator[X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR];
                 jt3 = jr_send(v_l__recordStore, Z_jm__enumerateRecords_3, JV.[jt1, jt2, jB(true)]);
                 if jxp break jty2;
@@ -498,8 +507,10 @@ i_JcHighScoreNamePersistanceSingleton_m_jm__save_3 :: (jthis: JV, a1: JV, a2: JV
     jfv1: JV;
     jex2: JV;
     jex3: JV;
-    jss_JcNullRecordStore();
-    if jxp return JNULL;
+    #if !jck_X_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullRecordStore[X_JcNullRecordStore_f_NULL__RECORD__STORE];
     v_l__recordStore = jt1;
     jfs1 = 0;

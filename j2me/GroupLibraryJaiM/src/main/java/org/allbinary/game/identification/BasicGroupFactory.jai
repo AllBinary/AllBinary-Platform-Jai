@@ -14,6 +14,7 @@
 //@fld Q_f__NONE__ARRAY
 jsv_JcBasicGroupFactory: [1] JV;
 X_JcBasicGroupFactory_f_instance :: 0;
+jck_X_JcBasicGroupFactory_f_instance :: false;
 jsd_JcBasicGroupFactory :: () {
     jsv_JcBasicGroupFactory[0] = JNULL;
 }

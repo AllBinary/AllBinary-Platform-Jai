@@ -11,6 +11,7 @@
 //@fld Q_f__totalLaps
 jsv_JcLapInfo: [1] JV;
 X_JcLapInfo_f_NULL__LAP__INFO :: 0;
+jck_X_JcLapInfo_f_NULL__LAP__INFO :: false;
 jsd_JcLapInfo :: () {
     jsv_JcLapInfo[0] = JNULL;
 }

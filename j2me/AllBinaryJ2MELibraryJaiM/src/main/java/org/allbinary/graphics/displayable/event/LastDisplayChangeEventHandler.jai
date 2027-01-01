@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 jsv_JcLastDisplayChangeEventHandler: [1] JV;
 X_JcLastDisplayChangeEventHandler_f_SINGLETON :: 0;
+jck_X_JcLastDisplayChangeEventHandler_f_SINGLETON :: false;
 jsd_JcLastDisplayChangeEventHandler :: () {
     jsv_JcLastDisplayChangeEventHandler[0] = JNULL;
 }

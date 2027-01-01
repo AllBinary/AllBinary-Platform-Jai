@@ -14,8 +14,10 @@
 //@fld Q_f__frameUtil
 jsv_JcAngleIncrementInfo: [1] JV;
 X_JcAngleIncrementInfo_f_INCREMENT :: 0;
+jck_X_JcAngleIncrementInfo_f_INCREMENT :: true;
 jsd_JcAngleIncrementInfo :: () {
     jsv_JcAngleIncrementInfo[0] = JNULL;
+    s_JcAngleIncrementInfo_m_jclinitBlockConst_0();
 }
 jci_JcAngleIncrementInfo: bool;
 jcf_JcAngleIncrementInfo: bool;
@@ -287,5 +289,9 @@ i_JcAngleIncrementInfo_m_jm__getClosestGeneralDirection_1 :: (jthis: JV, a1: JV)
     jt1 = jr_send(v_l__closestDirection, Z_jm__intValue_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcAngleIncrementInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAngleIncrementInfo[X_JcAngleIncrementInfo_f_INCREMENT] = jr_s("Inc: ");
+    return JNULL;
 }
 

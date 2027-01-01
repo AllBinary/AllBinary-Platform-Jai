@@ -7,6 +7,7 @@
 //@sel Z_jm__setForegroundBasicColor_1
 jsv_JcABStringComponent: [1] JV;
 X_JcABStringComponent_f_NULL__STRING__COMPONENT :: 0;
+jck_X_JcABStringComponent_f_NULL__STRING__COMPONENT :: false;
 jsd_JcABStringComponent :: () {
     jsv_JcABStringComponent[0] = JNULL;
 }

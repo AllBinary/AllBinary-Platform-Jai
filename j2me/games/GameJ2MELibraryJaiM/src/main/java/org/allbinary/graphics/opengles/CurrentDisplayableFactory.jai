@@ -28,6 +28,7 @@
 //@fld Q_f__usedRunnable
 jsv_JcCurrentDisplayableFactory: [1] JV;
 X_JcCurrentDisplayableFactory_f_instance :: 0;
+jck_X_JcCurrentDisplayableFactory_f_instance :: false;
 jsd_JcCurrentDisplayableFactory :: () {
     jsv_JcCurrentDisplayableFactory[0] = JNULL;
 }
@@ -201,22 +202,28 @@ i_JcCurrentDisplayableFactory_m_jinit__JcCurrentDisplayableFactory_0 :: (jthis: 
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__DEFAULT__CHILD__NAME__LIST);
     if jxp return JNULL;
-    jss_JcGameInputMappingCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcGameInputMappingCanvas_f_NAME {
+        jss_JcGameInputMappingCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcGameInputMappingCanvas[X_JcGameInputMappingCanvas_f_NAME];
     jt3 = jr_send(jt1, Z_jm__add_1, JV.[jt2]);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__DEFAULT__CHILD__NAME__LIST);
     if jxp return JNULL;
-    jss_JcGameInputMappingInstructionsCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcGameInputMappingInstructionsCanvas_f_NAME {
+        jss_JcGameInputMappingInstructionsCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcGameInputMappingInstructionsCanvas[X_JcGameInputMappingInstructionsCanvas_f_NAME];
     jt3 = jr_send(jt1, Z_jm__add_1, JV.[jt2]);
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__DEFAULT__CHILD__NAME__LIST);
     if jxp return JNULL;
-    jss_JcHighScoresCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcHighScoresCanvas_f_NAME {
+        jss_JcHighScoresCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcHighScoresCanvas[X_JcHighScoresCanvas_f_NAME];
     jt3 = jr_send(jt1, Z_jm__add_1, JV.[jt2]);
     if jxp return JNULL;
@@ -384,8 +391,10 @@ i_JcCurrentDisplayableFactory_m_jm__update_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__stringMaker, Z_jm__append_1, JV.[jt3]);
     if jxp return JNULL;
-    jss_JcSWTUtil();
-    if jxp return JNULL;
+    #if !jck_X_JcSWTUtil_f_isSWT {
+        jss_JcSWTUtil();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT];
     jb1 = jr_tb(jt1);
     if jb1 {
@@ -402,8 +411,10 @@ i_JcCurrentDisplayableFactory_m_jm__update_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jt2 = jr_send(v_l__stringMaker, Z_jm__append_1, JV.[jt1]);
         if jxp return JNULL;
-        jss_JcSWTUtil();
-        if jxp return JNULL;
+        #if !jck_X_JcSWTUtil_f_SWT {
+            jss_JcSWTUtil();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcSWTUtil[X_JcSWTUtil_f_SWT];
         jt4 = jr_send(jt2, Z_jm__append_1, JV.[jt3]);
         if jxp return JNULL;

@@ -9,6 +9,7 @@
 //@fld Q_f__IMAGE
 jsv_JcOpenGLLogUtil: [1] JV;
 X_JcOpenGLLogUtil_f_instance :: 0;
+jck_X_JcOpenGLLogUtil_f_instance :: false;
 jsd_JcOpenGLLogUtil :: () {
     jsv_JcOpenGLLogUtil[0] = JNULL;
 }
@@ -110,8 +111,10 @@ i_JcOpenGLLogUtil_m_jm__logError_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_send(v_l__gl, Z_jm__glGetError_0, JV.[]);
     if jxp return JNULL;
     v_l__error = jt1;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__NO__ERROR {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__NO__ERROR];
     if !jr_jeq(v_l__error, jt1) {
         jt1 = s_JcStringMaker_m_jnew_0();
@@ -133,8 +136,10 @@ i_JcOpenGLLogUtil_m_jm__logError_1 :: (jthis: JV, a1: JV) -> JV {
             jt1 = jr_newarr(JV.[jI(1)], jI(0));
             if jxp return JNULL;
             v_l__maxTextureSize = jt1;
-            jss_JcGL10();
-            if jxp return JNULL;
+            #if !jck_X_JcGL10_f_GL__MAX__TEXTURE__SIZE {
+                jss_JcGL10();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcGL10[X_JcGL10_f_GL__MAX__TEXTURE__SIZE];
             jt2 = jr_send(v_l__gl, Z_jm__glGetIntegerv_3, JV.[jt1, v_l__maxTextureSize, jI(0)]);
             if jxp return JNULL;
@@ -171,8 +176,10 @@ i_JcOpenGLLogUtil_m_jm__logError_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
     jt1 = jr_send(v_l__gl, Z_jm__glGetError_0, JV.[]);
     if jxp return JNULL;
     v_l__error = jt1;
-    jss_JcGL10();
-    if jxp return JNULL;
+    #if !jck_X_JcGL10_f_GL__NO__ERROR {
+        jss_JcGL10();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGL10[X_JcGL10_f_GL__NO__ERROR];
     if !jr_jeq(v_l__error, jt1) {
         jt1 = s_JcStringMaker_m_jnew_0();
@@ -194,8 +201,10 @@ i_JcOpenGLLogUtil_m_jm__logError_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jt1 = jr_newarr(JV.[jI(1)], jI(0));
             if jxp return JNULL;
             v_l__maxTextureSize = jt1;
-            jss_JcGL10();
-            if jxp return JNULL;
+            #if !jck_X_JcGL10_f_GL__MAX__TEXTURE__SIZE {
+                jss_JcGL10();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcGL10[X_JcGL10_f_GL__MAX__TEXTURE__SIZE];
             jt2 = jr_send(v_l__gl, Z_jm__glGetIntegerv_3, JV.[jt1, v_l__maxTextureSize, jI(0)]);
             if jxp return JNULL;

@@ -11,6 +11,7 @@
 //@fld Q_f__RECTANGLE
 jsv_JcShapeTypeFactory: [1] JV;
 X_JcShapeTypeFactory_f_instance :: 0;
+jck_X_JcShapeTypeFactory_f_instance :: false;
 jsd_JcShapeTypeFactory :: () {
     jsv_JcShapeTypeFactory[0] = JNULL;
 }

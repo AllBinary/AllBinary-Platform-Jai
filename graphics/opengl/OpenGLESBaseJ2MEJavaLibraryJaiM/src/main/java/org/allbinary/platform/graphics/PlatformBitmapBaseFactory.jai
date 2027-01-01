@@ -5,6 +5,7 @@
 //@sel Z_jm__createBitmap_1
 jsv_JcPlatformBitmapBaseFactory: [1] JV;
 X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY :: 0;
+jck_X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY :: false;
 jsd_JcPlatformBitmapBaseFactory :: () {
     jsv_JcPlatformBitmapBaseFactory[0] = JNULL;
 }

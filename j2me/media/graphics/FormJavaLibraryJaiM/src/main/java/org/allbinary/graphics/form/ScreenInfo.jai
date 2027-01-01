@@ -8,6 +8,7 @@
 //@fld Q_f__MEDIUM__HEIGHT
 jsv_JcScreenInfo: [1] JV;
 X_JcScreenInfo_f_instance :: 0;
+jck_X_JcScreenInfo_f_instance :: false;
 jsd_JcScreenInfo :: () {
     jsv_JcScreenInfo[0] = JNULL;
 }

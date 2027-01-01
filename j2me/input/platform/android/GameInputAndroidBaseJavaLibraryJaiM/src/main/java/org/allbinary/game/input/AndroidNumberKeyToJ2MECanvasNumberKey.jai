@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAndroidNumberKeyToJ2MECanvasNumberKey_0
 jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey: [1] JV;
 X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap :: 0;
+jck_X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap :: false;
 jsd_JcAndroidNumberKeyToJ2MECanvasNumberKey :: () {
     jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[0] = JNULL;
 }
@@ -64,92 +65,132 @@ s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0 :: () -> JV {
     s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jclinit_0();
     if jxp return JNULL;
     jt1 = jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap];
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__0 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__0];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM0 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM0];
     jr_aset(jt1, jt2, jt3);
     if jxp return JNULL;
     jt1 = jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap];
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__1 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__1];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
     jr_aset(jt1, jt2, jt3);
     if jxp return JNULL;
     jt1 = jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap];
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__2 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__2];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM2 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM2];
     jr_aset(jt1, jt2, jt3);
     if jxp return JNULL;
     jt1 = jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap];
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__3 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__3];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM3 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM3];
     jr_aset(jt1, jt2, jt3);
     if jxp return JNULL;
     jt1 = jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap];
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__4 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__4];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM4 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM4];
     jr_aset(jt1, jt2, jt3);
     if jxp return JNULL;
     jt1 = jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap];
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__5 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__5];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM5 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM5];
     jr_aset(jt1, jt2, jt3);
     if jxp return JNULL;
     jt1 = jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap];
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__6 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__6];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM6 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM6];
     jr_aset(jt1, jt2, jt3);
     if jxp return JNULL;
     jt1 = jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap];
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__7 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__7];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM7];
     jr_aset(jt1, jt2, jt3);
     if jxp return JNULL;
     jt1 = jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap];
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__8 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__8];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM8 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM8];
     jr_aset(jt1, jt2, jt3);
     if jxp return JNULL;
     jt1 = jsv_JcAndroidNumberKeyToJ2MECanvasNumberKey[X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap];
-    jss_JcKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyEvent_f_KEYCODE__9 {
+        jss_JcKeyEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcKeyEvent[X_JcKeyEvent_f_KEYCODE__9];
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jr_aset(jt1, jt2, jt3);
     if jxp return JNULL;

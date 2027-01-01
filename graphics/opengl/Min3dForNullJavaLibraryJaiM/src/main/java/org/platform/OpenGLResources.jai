@@ -11,6 +11,7 @@
 //@sel Z_jm__getPackageName_0
 jsv_JcOpenGLResources: [1] JV;
 X_JcOpenGLResources_f_instance :: 0;
+jck_X_JcOpenGLResources_f_instance :: false;
 jsd_JcOpenGLResources :: () {
     jsv_JcOpenGLResources[0] = JNULL;
 }

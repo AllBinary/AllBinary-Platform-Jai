@@ -14,6 +14,7 @@
 //@fld Q_f__directory
 jsv_JcBlisketBackupFactory: [1] JV;
 X_JcBlisketBackupFactory_f_instance :: 0;
+jck_X_JcBlisketBackupFactory_f_instance :: false;
 jsd_JcBlisketBackupFactory :: () {
     jsv_JcBlisketBackupFactory[0] = JNULL;
 }

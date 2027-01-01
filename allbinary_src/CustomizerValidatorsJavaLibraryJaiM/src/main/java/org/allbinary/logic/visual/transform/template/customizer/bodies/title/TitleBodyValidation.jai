@@ -110,8 +110,10 @@ i_JcTitleBodyValidation_m_jinit__JcTitleBodyValidation_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -180,8 +182,10 @@ i_JcTitleBodyValidation_m_jinit__JcTitleBodyValidation____1_1 :: (jthis: JV, a1:
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -217,8 +221,10 @@ i_JcTitleBodyValidation_m_jinit__JcTitleBodyValidation____1_1 :: (jthis: JV, a1:
         jt1 = jr_send(v_l__nodeList, Z_jm__item_1, JV.[v_l__index]);
         if jxp return JNULL;
         v_l__aBodyNode = jt1;
-        jss_JcDomData();
-        if jxp return JNULL;
+        #if !jck_X_JcDomData_f_VALUE {
+            jss_JcDomData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcDomData[X_JcDomData_f_VALUE];
         jt2 = jr_send(v_l__aBodyNode, Z_jm__getChildNodes_0, JV.[]);
         if jxp return JNULL;
@@ -245,8 +251,10 @@ i_JcTitleBodyValidation_m_jinit__JcTitleBodyValidation____1_1 :: (jthis: JV, a1:
         jb1 = jr_gt(v_l__index, jI(1));
         if jxp return JNULL;
         if jb1 {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -279,8 +287,10 @@ i_JcTitleBodyValidation_m_jinit__JcTitleBodyValidation____2_1 :: (jthis: JV, a1:
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -326,8 +336,10 @@ i_JcTitleBodyValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
     jex1: JV;
     while jty1 := true {
         v_l__isValid = jB(true);
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -353,8 +365,10 @@ i_JcTitleBodyValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt4 = jr_getf(jt3, Q_f__MIN);
         if jxp break jty1;
-        jss_JcAbSqlData();
-        if jxp break jty1;
+        #if !jck_X_JcAbSqlData_f_MAXBLOB {
+            jss_JcAbSqlData();
+            if jxp break jty1;
+        }
         jt5 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
         jt6 = jr_send(jt1, Z_jm__isValidNotRequired_3, JV.[jt2, jt4, jt5]);
         if jxp break jty1;
@@ -370,8 +384,10 @@ i_JcTitleBodyValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
         if !(jr_tb(jt3)) {
             v_l__isValid = jB(false);
         }
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -404,8 +420,10 @@ i_JcTitleBodyValidation_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -448,8 +466,10 @@ i_JcTitleBodyValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt1 = jr_send(v_l__stringBuffer, Z_jm__append_1, JV.[jr_s(" or > ")]);
         if jxp break jty1;
-        jss_JcAbSqlData();
-        if jxp break jty1;
+        #if !jck_X_JcAbSqlData_f_MAXBLOB {
+            jss_JcAbSqlData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcAbSqlData[X_JcAbSqlData_f_MAXBLOB];
         jt2 = jr_send(v_l__stringBuffer, Z_jm__appendint_1, JV.[jt1]);
         if jxp break jty1;
@@ -464,8 +484,10 @@ i_JcTitleBodyValidation_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -502,8 +524,10 @@ i_JcTitleBodyValidation_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     v_l__node: JV;
     jt1, jt2, jt3, jt4, jt5, jt6: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

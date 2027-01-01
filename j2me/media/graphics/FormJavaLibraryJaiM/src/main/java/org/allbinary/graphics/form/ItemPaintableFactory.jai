@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstanceItemPaintable_1
 jsv_JcItemPaintableFactory: [1] JV;
 X_JcItemPaintableFactory_f_instance :: 0;
+jck_X_JcItemPaintableFactory_f_instance :: false;
 jsd_JcItemPaintableFactory :: () {
     jsv_JcItemPaintableFactory[0] = JNULL;
 }

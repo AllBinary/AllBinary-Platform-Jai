@@ -13,6 +13,7 @@
 //@fld Q_f__VECTOR__TO__IMAGE__GRAPHICS
 jsv_JcGraphicsFeatureFactory: [1] JV;
 X_JcGraphicsFeatureFactory_f_instance :: 0;
+jck_X_JcGraphicsFeatureFactory_f_instance :: false;
 jsd_JcGraphicsFeatureFactory :: () {
     jsv_JcGraphicsFeatureFactory[0] = JNULL;
 }

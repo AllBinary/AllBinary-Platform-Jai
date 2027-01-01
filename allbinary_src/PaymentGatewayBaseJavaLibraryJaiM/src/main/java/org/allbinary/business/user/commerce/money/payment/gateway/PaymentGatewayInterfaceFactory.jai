@@ -106,8 +106,10 @@ i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____1_1 :: (jthis: JV, a1: J
     if jxp return JNULL;
     v_l__commonStrings = jt1;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -138,8 +140,10 @@ i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____1_1 :: (jthis: JV, a1: J
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -171,8 +175,10 @@ i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____2_1 :: (jthis: JV, a1: J
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcPaymentGatewayData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_NAME];
     jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -197,8 +203,10 @@ i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____3_1 :: (jthis: JV, a1: J
     if jxp return JNULL;
     v_l__commonStrings = jt1;
     while jty1 := true {
-        jss_JcPaymentGatewayData();
-        if jxp break jty1;
+        #if !jck_X_JcPaymentGatewayData_f_NAME {
+            jss_JcPaymentGatewayData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_NAME];
         jt2 = jr_send(jt1, Z_jm__toString_0, JV.[]);
         if jxp break jty1;
@@ -210,8 +218,10 @@ i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____3_1 :: (jthis: JV, a1: J
         jt2 = jr_send(jt1, Z_jm__get_1, JV.[v_l__gatewayName]);
         if jxp break jty1;
         v_l__paymentType = jt2;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -261,8 +271,10 @@ i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____3_1 :: (jthis: JV, a1: J
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

@@ -5,6 +5,7 @@
 //@sel Z_jm__createFormRectangle_0
 jsv_JcFormUtil: [1] JV;
 X_JcFormUtil_f_instance :: 0;
+jck_X_JcFormUtil_f_instance :: false;
 jsd_JcFormUtil :: () {
     jsv_JcFormUtil[0] = JNULL;
 }

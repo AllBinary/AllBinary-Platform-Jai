@@ -10,7 +10,9 @@
 //@fld Q_f__commonStrings
 jsv_JcInputAutomationBundleActivator: [2] JV;
 X_JcInputAutomationBundleActivator_f_moduleManagementThread :: 0;
+jck_X_JcInputAutomationBundleActivator_f_moduleManagementThread :: false;
 X_JcInputAutomationBundleActivator_f_bundleContext :: 1;
+jck_X_JcInputAutomationBundleActivator_f_bundleContext :: false;
 jsd_JcInputAutomationBundleActivator :: () {
     jsv_JcInputAutomationBundleActivator[0] = JNULL;
     jsv_JcInputAutomationBundleActivator[1] = JNULL;

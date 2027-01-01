@@ -9,6 +9,7 @@
 //@fld Q_f__list
 jsv_JcImageTypeUtil: [1] JV;
 X_JcImageTypeUtil_f_SINGLETON :: 0;
+jck_X_JcImageTypeUtil_f_SINGLETON :: false;
 jsd_JcImageTypeUtil :: () {
     jsv_JcImageTypeUtil[0] = JNULL;
 }

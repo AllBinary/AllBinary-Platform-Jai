@@ -9,10 +9,13 @@
 //@fld Q_f__logFormatUtil
 jsv_JcLogUtil: [2] JV;
 X_JcLogUtil_f_instance :: 0;
+jck_X_JcLogUtil_f_instance :: false;
 X_JcLogUtil_f_LOG__SUCCESS :: 1;
+jck_X_JcLogUtil_f_LOG__SUCCESS :: true;
 jsd_JcLogUtil :: () {
     jsv_JcLogUtil[0] = JNULL;
     jsv_JcLogUtil[1] = JNULL;
+    s_JcLogUtil_m_jclinitBlockConst_0();
 }
 jci_JcLogUtil: bool;
 jcf_JcLogUtil: bool;
@@ -295,6 +298,10 @@ i_JcLogUtil_m_jm__put_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_rt_println_1(jt1);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcLogUtil_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcLogUtil[X_JcLogUtil_f_LOG__SUCCESS] = jr_s("org.allbinary: ");
     return JNULL;
 }
 

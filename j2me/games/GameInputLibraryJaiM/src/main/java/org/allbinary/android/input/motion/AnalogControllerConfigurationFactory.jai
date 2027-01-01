@@ -10,6 +10,7 @@
 //@fld Q_f__analogControllerConfigurationEvent
 jsv_JcAnalogControllerConfigurationFactory: [1] JV;
 X_JcAnalogControllerConfigurationFactory_f_instance :: 0;
+jck_X_JcAnalogControllerConfigurationFactory_f_instance :: false;
 jsd_JcAnalogControllerConfigurationFactory :: () {
     jsv_JcAnalogControllerConfigurationFactory[0] = JNULL;
 }

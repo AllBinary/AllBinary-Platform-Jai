@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcInputAutomationModuleData_0
 jsv_JcInputAutomationModuleData: [2] JV;
 X_JcInputAutomationModuleData_f_NAME :: 0;
+jck_X_JcInputAutomationModuleData_f_NAME :: false;
 X_JcInputAutomationModuleData_f_MODULE__NAME__END :: 1;
+jck_X_JcInputAutomationModuleData_f_MODULE__NAME__END :: false;
 jsd_JcInputAutomationModuleData :: () {
     jsv_JcInputAutomationModuleData[0] = JNULL;
     jsv_JcInputAutomationModuleData[1] = JNULL;

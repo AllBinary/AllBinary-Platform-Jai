@@ -11,8 +11,11 @@
 //@fld Q_f__logUtil
 jsv_JcBasicEmailQueue: [3] JV;
 X_JcBasicEmailQueue_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcBasicEmailQueue_f_CLASS__LOCK__OBJECT :: false;
 X_JcBasicEmailQueue_f_instance :: 1;
+jck_X_JcBasicEmailQueue_f_instance :: false;
 X_JcBasicEmailQueue_f_basicEmailQueue :: 2;
+jck_X_JcBasicEmailQueue_f_basicEmailQueue :: false;
 jsd_JcBasicEmailQueue :: () {
     jsv_JcBasicEmailQueue[0] = JNULL;
     jsv_JcBasicEmailQueue[1] = JNULL;
@@ -210,8 +213,10 @@ i_JcBasicEmailQueue_m_jm__send_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__lockObject);
     if jxp return JNULL;
     while jty1 := true {
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -237,8 +242,10 @@ i_JcBasicEmailQueue_m_jm__send_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp break jty1;
         jt2 = s_JcTransport_m_jm__send_1(jt1);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -269,8 +276,10 @@ i_JcBasicEmailQueue_m_jm__send_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

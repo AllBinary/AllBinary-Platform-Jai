@@ -7,6 +7,7 @@
 //@fld Q_f__stringUtil
 jsv_JcCanvasExpandUtil: [1] JV;
 X_JcCanvasExpandUtil_f_instance :: 0;
+jck_X_JcCanvasExpandUtil_f_instance :: false;
 jsd_JcCanvasExpandUtil :: () {
     jsv_JcCanvasExpandUtil[0] = JNULL;
 }

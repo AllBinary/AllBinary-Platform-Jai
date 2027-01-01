@@ -6,6 +6,7 @@
 //@sel Z_jm__currentTimeMillis_0
 jsv_JcABSystemWrapper: [1] JV;
 X_JcABSystemWrapper_f_instance :: 0;
+jck_X_JcABSystemWrapper_f_instance :: false;
 jsd_JcABSystemWrapper :: () {
     jsv_JcABSystemWrapper[0] = JNULL;
 }

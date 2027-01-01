@@ -151,8 +151,10 @@ i_JcFileJDialog_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__jFileChooser1, jt1);
     if jxp return JNULL;
-    jss_JcWindowConstants();
-    if jxp return JNULL;
+    #if !jck_X_JcWindowConstants_f_DISPOSE__ON__CLOSE {
+        jss_JcWindowConstants();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcWindowConstants[X_JcWindowConstants_f_DISPOSE__ON__CLOSE];
     jt2 = jr_send(jthis, Z_jm__setDefaultCloseOperation_1, JV.[jt1]);
     if jxp return JNULL;
@@ -175,34 +177,48 @@ i_JcFileJDialog_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__setLayout_1, JV.[v_l__layout]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_LEADING];
     jt2 = jr_send(v_l__layout, Z_jm__createParallelGroup_1, JV.[jt1]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_TRAILING {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcGroupLayout[X_JcGroupLayout_f_TRAILING];
     jt4 = jr_send(v_l__layout, Z_jm__createSequentialGroup_0, JV.[]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt5 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt7 = jr_send(jt4, Z_jm__addContainerGap_2, JV.[jt5, jt6]);
     if jxp return JNULL;
     jt8 = jr_getf(jthis, Q_f__jFileChooser1);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt9 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt10 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt11 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt12 = jr_send(jt7, Z_jm__add_4, JV.[jt8, jt9, jt10, jt11]);
     if jxp return JNULL;
@@ -212,8 +228,10 @@ i_JcFileJDialog_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt15 = jr_send(v_l__layout, Z_jm__setHorizontalGroup_1, JV.[jt14]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_LEADING];
     jt2 = jr_send(v_l__layout, Z_jm__createParallelGroup_1, JV.[jt1]);
     if jxp return JNULL;
@@ -223,19 +241,27 @@ i_JcFileJDialog_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_getf(jthis, Q_f__jFileChooser1);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt8 = jr_send(jt4, Z_jm__add_4, JV.[jt5, jt6, jI(357), jt7]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt9 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt10 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt11 = jr_send(jt8, Z_jm__addContainerGap_2, JV.[jt9, jt10]);
     if jxp return JNULL;

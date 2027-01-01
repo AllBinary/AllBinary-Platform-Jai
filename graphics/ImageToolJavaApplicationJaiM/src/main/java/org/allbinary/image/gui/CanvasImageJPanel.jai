@@ -261,29 +261,37 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__setLayout_1, JV.[v_l__jPanel1Layout]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
     jt3 = jr_send(v_l__jPanel1Layout, Z_jm__createParallelGroup_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt5 = jr_send(jt3, Z_jm__addGap_3, JV.[jI(0), jI(0), jt4]);
     if jxp return JNULL;
     jt6 = jr_send(v_l__jPanel1Layout, Z_jm__setHorizontalGroup_1, JV.[jt5]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
     jt3 = jr_send(v_l__jPanel1Layout, Z_jm__createParallelGroup_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt5 = jr_send(jt3, Z_jm__addGap_3, JV.[jI(0), jI(196), jt4]);
     if jxp return JNULL;
@@ -384,8 +392,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__setLayout_1, JV.[v_l__jPanel2Layout]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -399,8 +409,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt7 = jr_send(jt5, Z_jm__addComponent_1, JV.[jt6]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt8 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt9 = jr_getf(jt8, Q_f__RELATED);
     if jxp return JNULL;
@@ -408,16 +420,22 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt11 = jr_getf(jthis, Q_f__widthReductionTextField1);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt12 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt13 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt14 = jr_send(jt10, Z_jm__addComponent_4, JV.[jt11, jt12, jI(41), jt13]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt15 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt16 = jr_getf(jt15, Q_f__RELATED);
     if jxp return JNULL;
@@ -427,8 +445,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt19 = jr_send(jt17, Z_jm__addComponent_1, JV.[jt18]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt20 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt21 = jr_getf(jt20, Q_f__RELATED);
     if jxp return JNULL;
@@ -436,16 +456,22 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt23 = jr_getf(jthis, Q_f__widthReductionTextField);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt24 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt25 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt26 = jr_send(jt22, Z_jm__addComponent_4, JV.[jt23, jt24, jI(41), jt25]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt27 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt28 = jr_getf(jt27, Q_f__RELATED);
     if jxp return JNULL;
@@ -455,8 +481,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt31 = jr_send(jt29, Z_jm__addComponent_1, JV.[jt30]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt32 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt33 = jr_getf(jt32, Q_f__RELATED);
     if jxp return JNULL;
@@ -464,16 +492,22 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt35 = jr_getf(jthis, Q_f__heightReductionTextField1);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt36 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt37 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt38 = jr_send(jt34, Z_jm__addComponent_4, JV.[jt35, jt36, jI(46), jt37]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt39 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt40 = jr_getf(jt39, Q_f__RELATED);
     if jxp return JNULL;
@@ -483,8 +517,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt43 = jr_send(jt41, Z_jm__addComponent_1, JV.[jt42]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt44 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt45 = jr_getf(jt44, Q_f__RELATED);
     if jxp return JNULL;
@@ -492,16 +528,22 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt47 = jr_getf(jthis, Q_f__heightReductionTextField);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt48 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt49 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt50 = jr_send(jt46, Z_jm__addComponent_4, JV.[jt47, jt48, jI(46), jt49]);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt51 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt52 = jr_send(jt50, Z_jm__addContainerGap_2, JV.[jI(140), jt51]);
     if jxp return JNULL;
@@ -509,34 +551,44 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt54 = jr_send(v_l__jPanel2Layout, Z_jm__setHorizontalGroup_1, JV.[jt53]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
     jt3 = jr_send(v_l__jPanel2Layout, Z_jm__createParallelGroup_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt5 = jr_getf(jt4, Q_f__TRAILING);
     if jxp return JNULL;
     jt6 = jr_send(v_l__jPanel2Layout, Z_jm__createSequentialGroup_0, JV.[]);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt8 = jr_send(jt6, Z_jm__addGap_3, JV.[jI(0), jI(16), jt7]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt9 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt10 = jr_getf(jt9, Q_f__LEADING);
     if jxp return JNULL;
     jt11 = jr_send(v_l__jPanel2Layout, Z_jm__createParallelGroup_1, JV.[jt10]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt12 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt13 = jr_getf(jt12, Q_f__BASELINE);
     if jxp return JNULL;
@@ -548,21 +600,29 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt17 = jr_getf(jthis, Q_f__heightReductionTextField);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt18 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt19 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt20 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt21 = jr_send(jt16, Z_jm__addComponent_4, JV.[jt17, jt18, jt19, jt20]);
     if jxp return JNULL;
     jt22 = jr_send(jt11, Z_jm__addGroup_1, JV.[jt21]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt23 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt24 = jr_getf(jt23, Q_f__BASELINE);
     if jxp return JNULL;
@@ -574,11 +634,15 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt28 = jr_getf(jthis, Q_f__widthReductionTextField1);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt29 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt30 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt31 = jr_send(jt27, Z_jm__addComponent_4, JV.[jt28, jt29, jI(22), jt30]);
     if jxp return JNULL;
@@ -588,21 +652,29 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt34 = jr_getf(jthis, Q_f__heightReductionTextField1);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt35 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt36 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt37 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt38 = jr_send(jt33, Z_jm__addComponent_4, JV.[jt34, jt35, jt36, jt37]);
     if jxp return JNULL;
     jt39 = jr_send(jt22, Z_jm__addGroup_1, JV.[jt38]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt40 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt41 = jr_getf(jt40, Q_f__BASELINE);
     if jxp return JNULL;
@@ -614,11 +686,15 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt45 = jr_getf(jthis, Q_f__widthReductionTextField);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt46 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt47 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt48 = jr_send(jt44, Z_jm__addComponent_4, JV.[jt45, jt46, jI(22), jt47]);
     if jxp return JNULL;
@@ -635,8 +711,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     v_l__layout = jt1;
     jt1 = jr_send(jthis, Z_jm__setLayout_1, JV.[v_l__layout]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -646,14 +724,20 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_getf(jthis, Q_f__jPanel2);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt8 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt9 = jr_send(jt4, Z_jm__addComponent_4, JV.[jt5, jt6, jt7, jt8]);
     if jxp return JNULL;
@@ -663,8 +747,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt12 = jr_send(v_l__layout, Z_jm__createSequentialGroup_0, JV.[]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt13 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt14 = jr_getf(jt13, Q_f__LEADING);
     if jxp return JNULL;
@@ -676,14 +762,20 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt18 = jr_getf(jthis, Q_f__jPanel1);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt19 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt20 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt21 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt22 = jr_send(jt17, Z_jm__addComponent_4, JV.[jt18, jt19, jt20, jt21]);
     if jxp return JNULL;
@@ -691,8 +783,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt24 = jr_send(v_l__layout, Z_jm__createSequentialGroup_0, JV.[]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt25 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt26 = jr_getf(jt25, Q_f__LEADING);
     if jxp return JNULL;
@@ -708,8 +802,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt32 = jr_send(jt30, Z_jm__addComponent_1, JV.[jt31]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt33 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt34 = jr_getf(jt33, Q_f__RELATED);
     if jxp return JNULL;
@@ -723,8 +819,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt39 = jr_send(jt24, Z_jm__addGroup_1, JV.[jt38]);
     if jxp return JNULL;
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt40 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt41 = jr_send(jt39, Z_jm__addGap_3, JV.[jI(0), jI(0), jt40]);
     if jxp return JNULL;
@@ -738,8 +836,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt46 = jr_send(v_l__layout, Z_jm__setHorizontalGroup_1, JV.[jt45]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt2 = jr_getf(jt1, Q_f__LEADING);
     if jxp return JNULL;
@@ -749,26 +849,36 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt5 = jr_getf(jthis, Q_f__jPanel2);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt6 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt7 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt8 = jsv_JcGroupLayout[X_JcGroupLayout_f_PREFERRED__SIZE];
     jt9 = jr_send(jt4, Z_jm__addComponent_4, JV.[jt5, jt6, jt7, jt8]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt10 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt11 = jr_getf(jt10, Q_f__RELATED);
     if jxp return JNULL;
     jt12 = jr_send(jt9, Z_jm__addPreferredGap_1, JV.[jt11]);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt13 = jsv_JcGroupLayout[X_JcGroupLayout_f_Alignment];
     jt14 = jr_getf(jt13, Q_f__LEADING);
     if jxp return JNULL;
@@ -784,8 +894,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt20 = jr_send(jt12, Z_jm__addGroup_1, JV.[jt19]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt21 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt22 = jr_getf(jt21, Q_f__RELATED);
     if jxp return JNULL;
@@ -795,8 +907,10 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt25 = jr_send(jt23, Z_jm__addComponent_1, JV.[jt24]);
     if jxp return JNULL;
-    jss_JcLayoutStyle();
-    if jxp return JNULL;
+    #if !jck_X_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle();
+        if jxp return JNULL;
+    }
     jt26 = jsv_JcLayoutStyle[X_JcLayoutStyle_f_ComponentPlacement];
     jt27 = jr_getf(jt26, Q_f__RELATED);
     if jxp return JNULL;
@@ -804,14 +918,20 @@ i_JcCanvasImageJPanel_m_jm__initComponents_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt29 = jr_getf(jthis, Q_f__jPanel1);
     if jxp return JNULL;
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt30 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcGroupLayout();
-    if jxp return JNULL;
+    #if !jck_X_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout();
+        if jxp return JNULL;
+    }
     jt31 = jsv_JcGroupLayout[X_JcGroupLayout_f_DEFAULT__SIZE];
-    jss_JcShort();
-    if jxp return JNULL;
+    #if !jck_X_JcShort_f_MAX__VALUE {
+        jss_JcShort();
+        if jxp return JNULL;
+    }
     jt32 = jsv_JcShort[X_JcShort_f_MAX__VALUE];
     jt33 = jr_send(jt28, Z_jm__addComponent_4, JV.[jt29, jt30, jt31, jt32]);
     if jxp return JNULL;

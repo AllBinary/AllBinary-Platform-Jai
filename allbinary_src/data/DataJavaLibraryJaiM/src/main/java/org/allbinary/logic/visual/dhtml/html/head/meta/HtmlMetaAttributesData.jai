@@ -6,6 +6,7 @@
 //@fld Q_f__HTTP__EQUIV__VALUE
 jsv_JcHtmlMetaAttributesData: [1] JV;
 X_JcHtmlMetaAttributesData_f_instance :: 0;
+jck_X_JcHtmlMetaAttributesData_f_instance :: false;
 jsd_JcHtmlMetaAttributesData :: () {
     jsv_JcHtmlMetaAttributesData[0] = JNULL;
 }

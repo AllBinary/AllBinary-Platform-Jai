@@ -173,8 +173,10 @@ i_JcHorizontalManeuverAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__currentRelativeAngle);
     if jxp return JNULL;
     if jr_jeq(jt1, jI(0)) {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_KEY__NUM0 {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM0];
         jt2 = jr_supsend(jthis, jdesc_JcBasicAI(), Z_jm__processKeyAI_1, JV.[jt1]);
         if jxp return JNULL;
@@ -182,8 +184,10 @@ i_JcHorizontalManeuverAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = jr_getf(jthis, Q_f__currentRelativeAngle);
         if jxp return JNULL;
         if jr_jeq(jt1, jI(180)) {
-            jss_JcCanvas();
-            if jxp return JNULL;
+            #if !jck_X_JcCanvas_f_KEY__POUND {
+                jss_JcCanvas();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__POUND];
             jt2 = jr_supsend(jthis, jdesc_JcBasicAI(), Z_jm__processKeyAI_1, JV.[jt1]);
             if jxp return JNULL;

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcSoundThreadPool_0
 jsv_JcSoundThreadPool: [1] JV;
 X_JcSoundThreadPool_f_instance :: 0;
+jck_X_JcSoundThreadPool_f_instance :: false;
 jsd_JcSoundThreadPool :: () {
     jsv_JcSoundThreadPool[0] = JNULL;
 }
@@ -38,8 +39,10 @@ jdisp_JcSoundThreadPool :: (s: s32, jthis: JV, a: [] JV) -> JV {
 }
 jcb_JcSoundThreadPool :: () -> JV {
     jt1, jt2: JV;
-    jss_JcThreadPool();
-    if jxp return JNULL;
+    #if !jck_X_JcThreadPool_f_NORMAL__PRIORITY {
+        jss_JcThreadPool();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcThreadPool[X_JcThreadPool_f_NORMAL__PRIORITY];
     jt2 = s_JcThreadPool_m_jnew_3(jr_s("Sound"), jI(1), jt1);
     if jxp return JNULL;

@@ -168,8 +168,10 @@ i_JcOnDemandLoader_m_jm__initAll_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__remove_1, JV.[v_l__onDemandIndex]);
         if jxp return JNULL;
         v_l__onDemandResources = jt2;
-        jss_JcOnDemandResources();
-        if jxp return JNULL;
+        #if !jck_X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES {
+            jss_JcOnDemandResources();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcOnDemandResources[X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES];
         if !jr_jeq(v_l__onDemandResources, jt1) {
             jt1 = jr_getf(jthis, Q_f__resourceAnimationInterfaceFactoryInterfaceFactory);
@@ -234,8 +236,10 @@ i_JcOnDemandLoader_m_jm__initLevel_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: 
         jt3 = jr_send(jt1, Z_jm__remove_1, JV.[jt2]);
         if jxp return JNULL;
         v_l__onDemandResources = jt3;
-        jss_JcOnDemandResources();
-        if jxp return JNULL;
+        #if !jck_X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES {
+            jss_JcOnDemandResources();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcOnDemandResources[X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES];
         if !jr_jeq(v_l__onDemandResources, jt1) {
             jt1 = jr_getf(jthis, Q_f__resourceAnimationInterfaceFactoryInterfaceFactory);

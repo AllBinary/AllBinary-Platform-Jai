@@ -9,6 +9,7 @@
 //@fld Q_f__gameAdState
 jsv_JcGameAdStateFactory: [1] JV;
 X_JcGameAdStateFactory_f_instance :: 0;
+jck_X_JcGameAdStateFactory_f_instance :: false;
 jsd_JcGameAdStateFactory :: () {
     jsv_JcGameAdStateFactory[0] = JNULL;
 }

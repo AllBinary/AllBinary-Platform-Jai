@@ -107,8 +107,10 @@ i_JcOrderItemsRequestHelper_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_ID {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcOrderData[X_JcOrderData_f_ID];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -116,8 +118,10 @@ i_JcOrderItemsRequestHelper_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcShippingMethodData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingMethodData_f_GROUP {
+        jss_JcShippingMethodData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcShippingMethodData[X_JcShippingMethodData_f_GROUP];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -125,8 +129,10 @@ i_JcOrderItemsRequestHelper_m_jm__getFormData_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__request);
     if jxp return JNULL;
-    jss_JcOrderHistoryData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderHistoryData_f_STATUS {
+        jss_JcOrderHistoryData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_STATUS];
     jt3 = jr_send(jt1, Z_jm__getParameter_1, JV.[jt2]);
     if jxp return JNULL;
@@ -162,8 +168,10 @@ i_JcOrderItemsRequestHelper_m_jm__setOrderStatus_1 :: (jthis: JV, a1: JV) -> JV 
         if jxp break jty1;
         jt4 = jr_send(jt1, Z_jm__setStatus_3, JV.[jt2, jt3, v_l__newStatus]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -187,8 +195,10 @@ i_JcOrderItemsRequestHelper_m_jm__setOrderStatus_1 :: (jthis: JV, a1: JV) -> JV 
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to view order table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -238,8 +248,10 @@ i_JcOrderItemsRequestHelper_m_jm__setOrderStatus_0 :: (jthis: JV) -> JV {
         if jxp break jty1;
         jt5 = jr_send(jt1, Z_jm__setStatus_3, JV.[jt2, jt3, jt4]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -263,8 +275,10 @@ i_JcOrderItemsRequestHelper_m_jm__setOrderStatus_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to view order table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

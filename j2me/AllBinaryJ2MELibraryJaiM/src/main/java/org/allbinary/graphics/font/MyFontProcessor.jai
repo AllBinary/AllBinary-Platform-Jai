@@ -8,6 +8,7 @@
 //@fld Q_f__fontLoaded
 jsv_JcMyFontProcessor: [1] JV;
 X_JcMyFontProcessor_f_instance :: 0;
+jck_X_JcMyFontProcessor_f_instance :: false;
 jsd_JcMyFontProcessor :: () {
     jsv_JcMyFontProcessor[0] = JNULL;
 }

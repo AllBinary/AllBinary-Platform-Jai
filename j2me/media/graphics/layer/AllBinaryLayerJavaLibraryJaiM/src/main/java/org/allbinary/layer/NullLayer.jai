@@ -5,6 +5,7 @@
 //@sel Z_jm__paint_1
 jsv_JcNullLayer: [1] JV;
 X_JcNullLayer_f_instance :: 0;
+jck_X_JcNullLayer_f_instance :: false;
 jsd_JcNullLayer :: () {
     jsv_JcNullLayer[0] = JNULL;
 }

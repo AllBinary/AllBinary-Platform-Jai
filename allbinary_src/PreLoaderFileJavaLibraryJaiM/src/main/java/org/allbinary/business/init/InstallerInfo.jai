@@ -14,12 +14,19 @@
 //@fld Q_f__logUtil
 jsv_JcInstallerInfo: [7] JV;
 X_JcInstallerInfo_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcInstallerInfo_f_CLASS__LOCK__OBJECT :: false;
 X_JcInstallerInfo_f_instance :: 1;
+jck_X_JcInstallerInfo_f_instance :: false;
 X_JcInstallerInfo_f_INITFILENAME :: 2;
+jck_X_JcInstallerInfo_f_INITFILENAME :: true;
 X_JcInstallerInfo_f_PACKAGE :: 3;
+jck_X_JcInstallerInfo_f_PACKAGE :: false;
 X_JcInstallerInfo_f_userName :: 4;
+jck_X_JcInstallerInfo_f_userName :: false;
 X_JcInstallerInfo_f_password :: 5;
+jck_X_JcInstallerInfo_f_password :: false;
 X_JcInstallerInfo_f_hasRead :: 6;
+jck_X_JcInstallerInfo_f_hasRead :: false;
 jsd_JcInstallerInfo :: () {
     jsv_JcInstallerInfo[0] = JNULL;
     jsv_JcInstallerInfo[1] = JNULL;
@@ -28,6 +35,7 @@ jsd_JcInstallerInfo :: () {
     jsv_JcInstallerInfo[4] = JNULL;
     jsv_JcInstallerInfo[5] = JNULL;
     jsv_JcInstallerInfo[6] = jB(false);
+    s_JcInstallerInfo_m_jclinitBlockConst_0();
 }
 jci_JcInstallerInfo: bool;
 jcf_JcInstallerInfo: bool;
@@ -214,8 +222,10 @@ i_JcInstallerInfo_m_jm__write_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -301,8 +311,10 @@ i_JcInstallerInfo_m_jm__read_0 :: (jthis: JV) -> JV {
             jt3 = jr_send(jthis, Z_jm__setPassword_1, JV.[jt2]);
             if jxp break jty1;
         } else {
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -333,8 +345,10 @@ i_JcInstallerInfo_m_jm__read_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -389,8 +403,10 @@ i_JcInstallerInfo_m_jm__updateIfNeeded_0 :: (jthis: JV) -> JV {
             jb1 = jr_jeq(jt2, JNULL);
         }
         if jb1 {
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -453,5 +469,9 @@ i_JcInstallerInfo_m_jm__isValid_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
         return jB(true);
     }
     return jB(false);
+}
+s_JcInstallerInfo_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcInstallerInfo[X_JcInstallerInfo_f_INITFILENAME] = jr_s("installerdata.dat");
+    return JNULL;
 }
 

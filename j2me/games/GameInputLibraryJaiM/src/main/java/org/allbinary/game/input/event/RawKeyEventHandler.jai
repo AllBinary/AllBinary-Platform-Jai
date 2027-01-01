@@ -16,12 +16,16 @@
 //@fld Q_f__eventListenerInterfaceList
 jsv_JcRawKeyEventHandler: [3] JV;
 X_JcRawKeyEventHandler_f_instance :: 0;
+jck_X_JcRawKeyEventHandler_f_instance :: false;
 X_JcRawKeyEventHandler_f_TOTAL__LISTENERS :: 1;
+jck_X_JcRawKeyEventHandler_f_TOTAL__LISTENERS :: true;
 X_JcRawKeyEventHandler_f_LISTENER__LABEL :: 2;
+jck_X_JcRawKeyEventHandler_f_LISTENER__LABEL :: true;
 jsd_JcRawKeyEventHandler :: () {
     jsv_JcRawKeyEventHandler[0] = JNULL;
     jsv_JcRawKeyEventHandler[1] = JNULL;
     jsv_JcRawKeyEventHandler[2] = JNULL;
+    s_JcRawKeyEventHandler_m_jclinitBlockConst_0();
 }
 jci_JcRawKeyEventHandler: bool;
 jcf_JcRawKeyEventHandler: bool;
@@ -362,5 +366,10 @@ i_JcRawKeyEventHandler_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcRawKeyEventHandler_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcRawKeyEventHandler[X_JcRawKeyEventHandler_f_TOTAL__LISTENERS] = jr_s("Total Listeners: ");
+    jsv_JcRawKeyEventHandler[X_JcRawKeyEventHandler_f_LISTENER__LABEL] = jr_s(" Listener: ");
+    return JNULL;
 }
 

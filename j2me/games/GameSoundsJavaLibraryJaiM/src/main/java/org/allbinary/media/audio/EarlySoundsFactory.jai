@@ -5,6 +5,7 @@
 //@sel Z_jm__getSoundInterfaceArray_0
 jsv_JcEarlySoundsFactory: [1] JV;
 X_JcEarlySoundsFactory_f_instance :: 0;
+jck_X_JcEarlySoundsFactory_f_instance :: false;
 jsd_JcEarlySoundsFactory :: () {
     jsv_JcEarlySoundsFactory[0] = JNULL;
 }

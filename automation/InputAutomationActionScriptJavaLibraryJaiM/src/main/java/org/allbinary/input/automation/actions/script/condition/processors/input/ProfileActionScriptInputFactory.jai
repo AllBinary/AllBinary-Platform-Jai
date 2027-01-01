@@ -77,8 +77,10 @@ s_JcProfileActionScriptInputFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
     s_JcProfileActionScriptInputFactory_m_jclinit_0();
     if jxp return JNULL;
     v_l__profileActionScriptInputInterface = JNULL;
-    jss_JcKeyboardActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcKeyboardActionScriptInputData_f_NAME {
+        jss_JcKeyboardActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcKeyboardActionScriptInputData[X_JcKeyboardActionScriptInputData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -89,8 +91,10 @@ s_JcProfileActionScriptInputFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
         if jxp return JNULL;
         v_l__profileActionScriptInputInterface = jt1;
     } else {
-        jss_JcMouseActionScriptInputData();
-        if jxp return JNULL;
+        #if !jck_X_JcMouseActionScriptInputData_f_NAME {
+            jss_JcMouseActionScriptInputData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcMouseActionScriptInputData[X_JcMouseActionScriptInputData_f_NAME];
         jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
         if jxp return JNULL;

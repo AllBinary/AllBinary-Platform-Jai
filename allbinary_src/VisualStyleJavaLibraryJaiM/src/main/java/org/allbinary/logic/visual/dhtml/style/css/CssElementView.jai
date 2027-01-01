@@ -171,8 +171,10 @@ i_JcCssElementView_m_jinit__JcCssElementView_1 :: (jthis: JV, a1: JV) -> JV {
     jr_setf(jthis, Q_f__DESCRIPTION, jr_s("description"));
     if jxp return JNULL;
     while jty1 := true {
-        jss_JcDomData();
-        if jxp break jty1;
+        #if !jck_X_JcDomData_f_VALUE {
+            jss_JcDomData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcDomData[X_JcDomData_f_VALUE];
         jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
         if jxp break jty1;
@@ -224,8 +226,10 @@ i_JcCssElementView_m_jinit__JcCssElementView_1 :: (jthis: JV, a1: JV) -> JV {
             jr_setf(jthis, Q_f__description, jt2);
             if jxp break jty1;
         }
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -274,8 +278,10 @@ i_JcCssElementView_m_jinit__JcCssElementView_1 :: (jthis: JV, a1: JV) -> JV {
         jt4 = s_JcDomSearchHelper_m_jm__getAllNodes_2(jt2, jt3);
         if jxp break jty1;
         v_l__cssElementStyleNodeVector = jt4;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -316,8 +322,10 @@ i_JcCssElementView_m_jinit__JcCssElementView_1 :: (jthis: JV, a1: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -380,8 +388,10 @@ i_JcCssElementView_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcDomData();
-    if jxp return JNULL;
+    #if !jck_X_JcDomData_f_VALUE {
+        jss_JcDomData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDomData[X_JcDomData_f_VALUE];
     jt2 = jr_getf(jthis, Q_f__value);
     if jxp return JNULL;
@@ -415,8 +425,10 @@ i_JcCssElementView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt1;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

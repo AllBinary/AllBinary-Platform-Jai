@@ -10,6 +10,7 @@
 //@fld Q_f__SOFTWARE__INFORMATION
 jsv_JcGameInfoData: [1] JV;
 X_JcGameInfoData_f_instance :: 0;
+jck_X_JcGameInfoData_f_instance :: false;
 jsd_JcGameInfoData :: () {
     jsv_JcGameInfoData[0] = JNULL;
 }

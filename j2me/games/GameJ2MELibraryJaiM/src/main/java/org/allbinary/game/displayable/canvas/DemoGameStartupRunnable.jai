@@ -8,8 +8,10 @@
 //@fld Q_f__demoCanvas
 jsv_JcDemoGameStartupRunnable: [1] JV;
 X_JcDemoGameStartupRunnable_f_TYPE :: 0;
+jck_X_JcDemoGameStartupRunnable_f_TYPE :: true;
 jsd_JcDemoGameStartupRunnable :: () {
     jsv_JcDemoGameStartupRunnable[0] = jI(0);
+    s_JcDemoGameStartupRunnable_m_jclinitBlockConst_0();
 }
 jci_JcDemoGameStartupRunnable: bool;
 jcf_JcDemoGameStartupRunnable: bool;
@@ -143,5 +145,9 @@ i_JcDemoGameStartupRunnable_m_jm__getType_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = jsv_JcDemoGameStartupRunnable[X_JcDemoGameStartupRunnable_f_TYPE];
     return jt1;
+}
+s_JcDemoGameStartupRunnable_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcDemoGameStartupRunnable[X_JcDemoGameStartupRunnable_f_TYPE] = jI(4);
+    return JNULL;
 }
 

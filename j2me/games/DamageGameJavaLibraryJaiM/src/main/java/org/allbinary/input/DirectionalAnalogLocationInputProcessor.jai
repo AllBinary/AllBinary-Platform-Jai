@@ -106,33 +106,45 @@ i_JcDirectionalAnalogLocationInputProcessor_m_jinit__JcDirectionalAnalogLocation
     if jxp return JNULL;
     jr_setf(jthis, Q_f__gameKeyFactory, jt1);
     if jxp return JNULL;
-    jss_JcGameKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
     jr_setf(jthis, Q_f__leftGameKeyEvent, jt1);
     if jxp return JNULL;
-    jss_JcGameKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
     jr_setf(jthis, Q_f__rightGameKeyEvent, jt1);
     if jxp return JNULL;
-    jss_JcGameKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
     jr_setf(jthis, Q_f__upGameKeyEvent, jt1);
     if jxp return JNULL;
-    jss_JcGameKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
     jr_setf(jthis, Q_f__downGameKeyEvent, jt1);
     if jxp return JNULL;
-    jss_JcGameKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
     jr_setf(jthis, Q_f__leftTriggerGameKeyEvent, jt1);
     if jxp return JNULL;
-    jss_JcGameKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
     jr_setf(jthis, Q_f__rightTriggerGameKeyEvent, jt1);
     if jxp return JNULL;

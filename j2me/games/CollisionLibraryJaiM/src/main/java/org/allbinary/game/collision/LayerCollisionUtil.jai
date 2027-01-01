@@ -6,6 +6,7 @@
 //@fld Q_f__collisionProcessor
 jsv_JcLayerCollisionUtil: [1] JV;
 X_JcLayerCollisionUtil_f_instance :: 0;
+jck_X_JcLayerCollisionUtil_f_instance :: false;
 jsd_JcLayerCollisionUtil :: () {
     jsv_JcLayerCollisionUtil[0] = JNULL;
 }

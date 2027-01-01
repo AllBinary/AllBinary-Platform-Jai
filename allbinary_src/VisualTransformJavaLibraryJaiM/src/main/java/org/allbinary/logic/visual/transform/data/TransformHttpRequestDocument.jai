@@ -12,10 +12,13 @@
 //@fld Q_f__document
 jsv_JcTransformHttpRequestDocument: [2] JV;
 X_JcTransformHttpRequestDocument_f_language :: 0;
+jck_X_JcTransformHttpRequestDocument_f_language :: true;
 X_JcTransformHttpRequestDocument_f_local :: 1;
+jck_X_JcTransformHttpRequestDocument_f_local :: true;
 jsd_JcTransformHttpRequestDocument :: () {
     jsv_JcTransformHttpRequestDocument[0] = JNULL;
     jsv_JcTransformHttpRequestDocument[1] = JNULL;
+    s_JcTransformHttpRequestDocument_m_jclinitBlockConst_0();
 }
 jci_JcTransformHttpRequestDocument: bool;
 jcf_JcTransformHttpRequestDocument: bool;
@@ -149,8 +152,10 @@ i_JcTransformHttpRequestDocument_m_jinit__JcTransformHttpRequestDocument_2 :: (j
         if jxp break jty1;
         jt2 = jr_send(jt1, Z_jm__appendChild_1, JV.[v_l__contentTypeNode]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -178,8 +183,10 @@ i_JcTransformHttpRequestDocument_m_jinit__JcTransformHttpRequestDocument_2 :: (j
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -282,8 +289,10 @@ i_JcTransformHttpRequestDocument_m_jinit__JcTransformHttpRequestDocument_1 :: (j
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -356,5 +365,10 @@ i_JcTransformHttpRequestDocument_m_jm__log_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcTransformHttpRequestDocument_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcTransformHttpRequestDocument[X_JcTransformHttpRequestDocument_f_language] = jr_s("en");
+    jsv_JcTransformHttpRequestDocument[X_JcTransformHttpRequestDocument_f_local] = jr_s("US");
+    return JNULL;
 }
 

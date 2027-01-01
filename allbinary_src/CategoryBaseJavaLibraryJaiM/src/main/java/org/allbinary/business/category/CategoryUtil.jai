@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcCategoryUtil_0
 jsv_JcCategoryUtil: [1] JV;
 X_JcCategoryUtil_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcCategoryUtil_f_CLASS__LOCK__OBJECT :: false;
 jsd_JcCategoryUtil :: () {
     jsv_JcCategoryUtil[0] = JNULL;
 }

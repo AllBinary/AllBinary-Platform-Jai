@@ -13,6 +13,7 @@
 //@fld Q_f__geographicMapCellTypeArray
 jsv_JcGeographicMapCellTypeFactory: [1] JV;
 X_JcGeographicMapCellTypeFactory_f_instance :: 0;
+jck_X_JcGeographicMapCellTypeFactory_f_instance :: false;
 jsd_JcGeographicMapCellTypeFactory :: () {
     jsv_JcGeographicMapCellTypeFactory[0] = JNULL;
 }

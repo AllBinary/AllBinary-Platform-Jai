@@ -8,6 +8,7 @@
 //@fld Q_f__commonStrings
 jsv_JcInputAutomationServiceFactory: [1] JV;
 X_JcInputAutomationServiceFactory_f_inputAutomationServiceFactory :: 0;
+jck_X_JcInputAutomationServiceFactory_f_inputAutomationServiceFactory :: false;
 jsd_JcInputAutomationServiceFactory :: () {
     jsv_JcInputAutomationServiceFactory[0] = JNULL;
 }

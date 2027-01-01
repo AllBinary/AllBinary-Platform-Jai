@@ -75,24 +75,30 @@ s_JcInputImageIOInterfaceFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     s_JcInputImageIOInterfaceFactory_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcInputImageType();
-    if jxp return JNULL;
+    #if !jck_X_JcInputImageType_f_CAPTURE {
+        jss_JcInputImageType();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInputImageType[X_JcInputImageType_f_CAPTURE];
     if jr_jeq(v_l__imageType, jt1) {
         jt1 = s_JcCapturedImageInputOutput_m_jnew_0();
         if jxp return JNULL;
         return jt1;
     } else {
-        jss_JcInputImageType();
-        if jxp return JNULL;
+        #if !jck_X_JcInputImageType_f_COMPARISON {
+            jss_JcInputImageType();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcInputImageType[X_JcInputImageType_f_COMPARISON];
         if jr_jeq(v_l__imageType, jt1) {
             jt1 = s_JcComparisonImageInputOutput_m_jnew_0();
             if jxp return JNULL;
             return jt1;
         } else {
-            jss_JcInputImageType();
-            if jxp return JNULL;
+            #if !jck_X_JcInputImageType_f_MOTION {
+                jss_JcInputImageType();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcInputImageType[X_JcInputImageType_f_MOTION];
             if jr_jeq(v_l__imageType, jt1) {
                 jt1 = s_JcMotionRectanglesImageInputOutput_m_jnew_0();

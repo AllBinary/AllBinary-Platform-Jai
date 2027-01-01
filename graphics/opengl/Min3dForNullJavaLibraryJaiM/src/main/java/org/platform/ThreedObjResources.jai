@@ -6,6 +6,7 @@
 //@fld Q_f__hashtable
 jsv_JcThreedObjResources: [1] JV;
 X_JcThreedObjResources_f_instance :: 0;
+jck_X_JcThreedObjResources_f_instance :: false;
 jsd_JcThreedObjResources :: () {
     jsv_JcThreedObjResources[0] = JNULL;
 }

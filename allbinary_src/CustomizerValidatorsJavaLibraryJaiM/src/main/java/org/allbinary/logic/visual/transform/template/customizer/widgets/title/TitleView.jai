@@ -14,8 +14,10 @@
 //@fld Q_f__title
 jsv_JcTitleView: [1] JV;
 X_JcTitleView_f_NAME :: 0;
+jck_X_JcTitleView_f_NAME :: true;
 jsd_JcTitleView :: () {
     jsv_JcTitleView[0] = JNULL;
+    s_JcTitleView_m_jclinitBlockConst_0();
 }
 jci_JcTitleView: bool;
 jcf_JcTitleView: bool;
@@ -155,8 +157,10 @@ i_JcTitleView_m_jinit__JcTitleView____1_1 :: (jthis: JV, a1: JV) -> JV {
     jt4 = s_JcDomSearchHelper_m_jm__getNode_2(jt2, jt3);
     if jxp return JNULL;
     v_l__titleTextNode = jt4;
-    jss_JcDomData();
-    if jxp return JNULL;
+    #if !jck_X_JcDomData_f_VALUE {
+        jss_JcDomData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcDomData[X_JcDomData_f_VALUE];
     jt2 = jr_send(v_l__titleTextNode, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -178,8 +182,10 @@ i_JcTitleView_m_jinit__JcTitleView____1_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__title, jt1);
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -216,8 +222,10 @@ i_JcTitleView_m_jinit__JcTitleView____2_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__commonStrings, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -302,8 +310,10 @@ i_JcTitleView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt1;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -332,5 +342,9 @@ i_JcTitleView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt2, v_l__hashMap);
     if jxp return JNULL;
     return jt3;
+}
+s_JcTitleView_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcTitleView[X_JcTitleView_f_NAME] = jr_s("None");
+    return JNULL;
 }
 

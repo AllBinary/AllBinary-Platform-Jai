@@ -13,6 +13,7 @@
 //@fld Q_f__commonStrings
 jsv_JcJavaHelpUtil: [1] JV;
 X_JcJavaHelpUtil_f_instance :: 0;
+jck_X_JcJavaHelpUtil_f_instance :: false;
 jsd_JcJavaHelpUtil :: () {
     jsv_JcJavaHelpUtil[0] = JNULL;
 }
@@ -117,8 +118,10 @@ i_JcJavaHelpUtil_m_jinit__JcJavaHelpUtil_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = s_JcJLabel_m_jnew_0();
     if jxp return JNULL;
-    jss_JcActionEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcActionEvent_f_ACTION__FIRST {
+        jss_JcActionEvent();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcActionEvent[X_JcActionEvent_f_ACTION__FIRST];
     jt3 = s_JcActionEvent_m_jnew_3(jt1, jt2, JNULL);
     if jxp return JNULL;

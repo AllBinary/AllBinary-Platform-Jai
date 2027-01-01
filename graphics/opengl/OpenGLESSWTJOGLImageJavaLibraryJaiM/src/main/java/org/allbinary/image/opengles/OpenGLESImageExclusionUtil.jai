@@ -7,6 +7,7 @@
 //@fld Q_f__list
 jsv_JcOpenGLESImageExclusionUtil: [1] JV;
 X_JcOpenGLESImageExclusionUtil_f_instance :: 0;
+jck_X_JcOpenGLESImageExclusionUtil_f_instance :: false;
 jsd_JcOpenGLESImageExclusionUtil :: () {
     jsv_JcOpenGLESImageExclusionUtil[0] = JNULL;
 }

@@ -9,6 +9,7 @@
 //@fld Q_f__points
 jsv_JcScoreable: [1] JV;
 X_JcScoreable_f_ID :: 0;
+jck_X_JcScoreable_f_ID :: false;
 jsd_JcScoreable :: () {
     jsv_JcScoreable[0] = JNULL;
 }

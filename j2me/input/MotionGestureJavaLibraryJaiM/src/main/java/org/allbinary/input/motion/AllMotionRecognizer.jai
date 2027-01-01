@@ -17,7 +17,9 @@
 //@fld Q_f__lastY
 jsv_JcAllMotionRecognizer: [2] JV;
 X_JcAllMotionRecognizer_f_index :: 0;
+jck_X_JcAllMotionRecognizer_f_index :: false;
 X_JcAllMotionRecognizer_f_pointCircularPool :: 1;
+jck_X_JcAllMotionRecognizer_f_pointCircularPool :: false;
 jsd_JcAllMotionRecognizer :: () {
     jsv_JcAllMotionRecognizer[0] = jI(0);
     jsv_JcAllMotionRecognizer[1] = JNULL;

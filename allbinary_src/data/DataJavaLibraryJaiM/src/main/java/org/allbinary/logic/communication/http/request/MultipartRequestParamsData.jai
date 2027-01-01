@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcMultipartRequestParamsData_0
 jsv_JcMultipartRequestParamsData: [1] JV;
 X_JcMultipartRequestParamsData_f_HASHMAP :: 0;
+jck_X_JcMultipartRequestParamsData_f_HASHMAP :: true;
 jsd_JcMultipartRequestParamsData :: () {
     jsv_JcMultipartRequestParamsData[0] = JNULL;
+    s_JcMultipartRequestParamsData_m_jclinitBlockConst_0();
 }
 jci_JcMultipartRequestParamsData: bool;
 jcf_JcMultipartRequestParamsData: bool;
@@ -71,6 +73,10 @@ i_JcMultipartRequestParamsData_m_jinit__JcMultipartRequestParamsData_0 :: (jthis
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcMultipartRequestParamsData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcMultipartRequestParamsData[X_JcMultipartRequestParamsData_f_HASHMAP] = jr_s("MULTIPART_REQUEST_HASHMAP");
     return JNULL;
 }
 

@@ -15,6 +15,7 @@
 //@fld Q_f__features
 jsv_JcImageModifierUtil: [1] JV;
 X_JcImageModifierUtil_f_instance :: 0;
+jck_X_JcImageModifierUtil_f_instance :: false;
 jsd_JcImageModifierUtil :: () {
     jsv_JcImageModifierUtil[0] = JNULL;
 }
@@ -188,8 +189,10 @@ i_JcImageModifierUtil_m_jm__setColor_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4
         v_l__height = jt1;
         jt1 = jr_getf(v_l__imageData, Q_f__depth);
         if jxp return JNULL;
-        jss_JcByte();
-        if jxp return JNULL;
+        #if !jck_X_JcByte_f_SIZE {
+            jss_JcByte();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcByte[X_JcByte_f_SIZE];
         jt3 = jr_op_div_i(jt1, jt2);
         if jxp return JNULL;
@@ -312,8 +315,10 @@ i_JcImageModifierUtil_m_jm__changeColor_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV,
     if jr_tb(jt4) {
         jt1 = jr_send(v_l__image, Z_jm__getType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcOpenGLESImage();
-        if jxp return JNULL;
+        #if !jck_X_JcOpenGLESImage_f_TYPE {
+            jss_JcOpenGLESImage();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_TYPE];
         jb1 = jr_ge(jt1, jt2);
         if jxp return JNULL;
@@ -493,8 +498,10 @@ i_JcImageModifierUtil_m_jm__setAlpha_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4
     if jr_tb(jt4) {
         jt1 = jr_send(v_l__image, Z_jm__getType_0, JV.[]);
         if jxp return JNULL;
-        jss_JcOpenGLESImage();
-        if jxp return JNULL;
+        #if !jck_X_JcOpenGLESImage_f_TYPE {
+            jss_JcOpenGLESImage();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_TYPE];
         jb1 = jr_ge(jt1, jt2);
         if jxp return JNULL;

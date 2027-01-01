@@ -11,6 +11,7 @@
 //@fld Q_f__ONE
 jsv_JcFixedPoint: [1] JV;
 X_JcFixedPoint_f_instance :: 0;
+jck_X_JcFixedPoint_f_instance :: false;
 jsd_JcFixedPoint :: () {
     jsv_JcFixedPoint[0] = JNULL;
 }

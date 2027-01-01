@@ -7,6 +7,7 @@
 //@sel Z_jm__getPickedUpLayerType_0
 jsv_JcPickedUpLayerInterfaceFactoryBase: [1] JV;
 X_JcPickedUpLayerInterfaceFactoryBase_f_NULL__PICKED__UP__LAYER__FACTORY__BASE :: 0;
+jck_X_JcPickedUpLayerInterfaceFactoryBase_f_NULL__PICKED__UP__LAYER__FACTORY__BASE :: false;
 jsd_JcPickedUpLayerInterfaceFactoryBase :: () {
     jsv_JcPickedUpLayerInterfaceFactoryBase[0] = JNULL;
 }

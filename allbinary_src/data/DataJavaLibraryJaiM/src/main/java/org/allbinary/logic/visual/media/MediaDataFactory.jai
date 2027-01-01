@@ -24,6 +24,7 @@
 //@fld Q_f__WMF
 jsv_JcMediaDataFactory: [1] JV;
 X_JcMediaDataFactory_f_instance :: 0;
+jck_X_JcMediaDataFactory_f_instance :: false;
 jsd_JcMediaDataFactory :: () {
     jsv_JcMediaDataFactory[0] = JNULL;
 }

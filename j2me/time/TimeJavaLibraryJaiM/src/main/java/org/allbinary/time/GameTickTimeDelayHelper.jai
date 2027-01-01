@@ -102,8 +102,10 @@ i_JcGameTickTimeDelayHelper_m_jm__loop_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__lastStartTime);
     if jxp return JNULL;
-    jss_JcLong();
-    if jxp return JNULL;
+    #if !jck_X_JcLong_f_MIN__VALUE {
+        jss_JcLong();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcLong[X_JcLong_f_MIN__VALUE];
     if jr_jeq(jt1, jt2) {
         jr_setf(jthis, Q_f__timeDelta, jI(0));

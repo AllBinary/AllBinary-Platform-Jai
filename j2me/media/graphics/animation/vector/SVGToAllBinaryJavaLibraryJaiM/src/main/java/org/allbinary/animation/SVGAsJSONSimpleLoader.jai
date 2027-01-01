@@ -36,6 +36,7 @@
 //@fld Q_f__CIRCLE__SEGMENTS
 jsv_JcSVGAsJSONSimpleLoader: [1] JV;
 X_JcSVGAsJSONSimpleLoader_f_instance :: 0;
+jck_X_JcSVGAsJSONSimpleLoader_f_instance :: false;
 jsd_JcSVGAsJSONSimpleLoader :: () {
     jsv_JcSVGAsJSONSimpleLoader[0] = JNULL;
 }
@@ -479,8 +480,10 @@ i_JcSVGAsJSONSimpleLoader_m_jm__addCircle_2 :: (jthis: JV, a1: JV, a2: JV) -> JV
         jb1 = jr_le(jt1, jt2);
         if jxp return JNULL;
         if !(jb1) break jl1;
-        jss_JcMath();
-        if jxp return JNULL;
+        #if !jck_X_JcMath_f_PI {
+            jss_JcMath();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcMath[X_JcMath_f_PI];
         jt2 = jr_op_mul_d(jt1, jD(2.0));
         if jxp return JNULL;

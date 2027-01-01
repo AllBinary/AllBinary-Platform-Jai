@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcExplosionBasicSound_0
 jsv_JcExplosionBasicSound: [1] JV;
 X_JcExplosionBasicSound_f_soundInterface :: 0;
+jck_X_JcExplosionBasicSound_f_soundInterface :: false;
 jsd_JcExplosionBasicSound :: () {
     jsv_JcExplosionBasicSound[0] = JNULL;
 }

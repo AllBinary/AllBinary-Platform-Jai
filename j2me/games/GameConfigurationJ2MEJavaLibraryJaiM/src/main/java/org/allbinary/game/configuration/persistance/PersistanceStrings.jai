@@ -15,6 +15,7 @@
 //@fld Q_f__GAME__ACTION__INPUT
 jsv_JcPersistanceStrings: [1] JV;
 X_JcPersistanceStrings_f_instance :: 0;
+jck_X_JcPersistanceStrings_f_instance :: false;
 jsd_JcPersistanceStrings :: () {
     jsv_JcPersistanceStrings[0] = JNULL;
 }

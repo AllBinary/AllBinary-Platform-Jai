@@ -7,6 +7,7 @@
 //@sel Z_jm__close_0
 jsv_JcNullOutputStream: [1] JV;
 X_JcNullOutputStream_f_NULL__OUTPUT__STREAM :: 0;
+jck_X_JcNullOutputStream_f_NULL__OUTPUT__STREAM :: false;
 jsd_JcNullOutputStream :: () {
     jsv_JcNullOutputStream[0] = JNULL;
 }

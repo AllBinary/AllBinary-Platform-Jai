@@ -12,10 +12,13 @@
 //@fld Q_f__list
 jsv_JcDownGameKeyEventHandlerBase: [2] JV;
 X_JcDownGameKeyEventHandlerBase_f_TOTAL__LISTENERS :: 0;
+jck_X_JcDownGameKeyEventHandlerBase_f_TOTAL__LISTENERS :: true;
 X_JcDownGameKeyEventHandlerBase_f_LISTENER__LABEL :: 1;
+jck_X_JcDownGameKeyEventHandlerBase_f_LISTENER__LABEL :: true;
 jsd_JcDownGameKeyEventHandlerBase :: () {
     jsv_JcDownGameKeyEventHandlerBase[0] = JNULL;
     jsv_JcDownGameKeyEventHandlerBase[1] = JNULL;
+    s_JcDownGameKeyEventHandlerBase_m_jclinitBlockConst_0();
 }
 jci_JcDownGameKeyEventHandlerBase: bool;
 jcf_JcDownGameKeyEventHandlerBase: bool;
@@ -312,5 +315,10 @@ i_JcDownGameKeyEventHandlerBase_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcDownGameKeyEventHandlerBase_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcDownGameKeyEventHandlerBase[X_JcDownGameKeyEventHandlerBase_f_TOTAL__LISTENERS] = jr_s(" Total PlayerGameInput Listeners: ");
+    jsv_JcDownGameKeyEventHandlerBase[X_JcDownGameKeyEventHandlerBase_f_LISTENER__LABEL] = jr_s(" PlayerGameInput Listener: ");
+    return JNULL;
 }
 

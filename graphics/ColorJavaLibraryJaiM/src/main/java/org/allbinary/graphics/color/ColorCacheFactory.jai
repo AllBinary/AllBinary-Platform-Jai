@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcColorCacheFactory_0
 jsv_JcColorCacheFactory: [1] JV;
 X_JcColorCacheFactory_f_cacheInterface :: 0;
+jck_X_JcColorCacheFactory_f_cacheInterface :: false;
 jsd_JcColorCacheFactory :: () {
     jsv_JcColorCacheFactory[0] = JNULL;
 }

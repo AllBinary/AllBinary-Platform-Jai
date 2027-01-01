@@ -10,6 +10,7 @@
 //@fld Q_f__total
 jsv_JcBasicGameInfoFactory: [1] JV;
 X_JcBasicGameInfoFactory_f_SINGLETON :: 0;
+jck_X_JcBasicGameInfoFactory_f_SINGLETON :: false;
 jsd_JcBasicGameInfoFactory :: () {
     jsv_JcBasicGameInfoFactory[0] = JNULL;
 }

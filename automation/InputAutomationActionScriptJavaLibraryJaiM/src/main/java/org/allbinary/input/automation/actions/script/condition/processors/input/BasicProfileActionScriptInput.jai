@@ -129,8 +129,10 @@ i_JcBasicProfileActionScriptInput_m_jinit__JcBasicProfileActionScriptInput_2 :: 
     if jxp return JNULL;
     jt9 = jr_send(jt1, Z_jm__putF_3, JV.[jt6, jthis, jt8]);
     if jxp return JNULL;
-    jss_JcGenericProfileActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionScriptInputData_f_TYPE {
+        jss_JcGenericProfileActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_TYPE];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -140,8 +142,10 @@ i_JcBasicProfileActionScriptInput_m_jinit__JcBasicProfileActionScriptInput_2 :: 
     jt1 = s_JcDomNodeHelper_m_jm__getTextNodeValue_1(v_l__actionNode);
     if jxp return JNULL;
     v_l__inputTypeString = jt1;
-    jss_JcGenericProfileActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionScriptInputData_f_DELAY {
+        jss_JcGenericProfileActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_DELAY];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -255,8 +259,10 @@ i_JcBasicProfileActionScriptInput_m_jm__BasicProfileActionScriptInput__toHashMap
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcGenericProfileActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionScriptInputData_f_TYPE {
+        jss_JcGenericProfileActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_TYPE];
     jt2 = jr_send(jthis, Z_jm__getInputRobotInterface_0, JV.[]);
     if jxp return JNULL;
@@ -264,8 +270,10 @@ i_JcBasicProfileActionScriptInput_m_jm__BasicProfileActionScriptInput__toHashMap
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt3]);
     if jxp return JNULL;
-    jss_JcGenericProfileActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionScriptInputData_f_DELAY {
+        jss_JcGenericProfileActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_DELAY];
     jt2 = jr_send(jthis, Z_jm__getTime_0, JV.[]);
     if jxp return JNULL;
@@ -296,8 +304,10 @@ i_JcBasicProfileActionScriptInput_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV
         if jxp return JNULL;
         return jt1;
     }
-    jss_JcGenericProfileActionScriptInputData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionScriptInputData_f_NAME {
+        jss_JcGenericProfileActionScriptInputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionScriptInputData[X_JcGenericProfileActionScriptInputData_f_NAME];
     jt2 = jr_send(jthis, Z_jm__BasicProfileActionScriptInput__toHashMap_0, JV.[]);
     if jxp return JNULL;

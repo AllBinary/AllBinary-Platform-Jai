@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcOSGIServiceUtil: [1] JV;
 X_JcOSGIServiceUtil_f_instance :: 0;
+jck_X_JcOSGIServiceUtil_f_instance :: false;
 jsd_JcOSGIServiceUtil :: () {
     jsv_JcOSGIServiceUtil[0] = JNULL;
 }

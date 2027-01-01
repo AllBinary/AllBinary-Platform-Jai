@@ -104,8 +104,10 @@ i_JcGenericProfileAction_m_jinit__JcGenericProfileAction_2 :: (jthis: JV, a1: JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcGenericProfileActionData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionData_f_NAME {
+        jss_JcGenericProfileActionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionData[X_JcGenericProfileActionData_f_NAME];
     jt2 = jr_send(v_l__node, Z_jm__getChildNodes_0, JV.[]);
     if jxp return JNULL;
@@ -182,8 +184,10 @@ i_JcGenericProfileAction_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcGenericProfileActionData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionData_f_NAME {
+        jss_JcGenericProfileActionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionData[X_JcGenericProfileActionData_f_NAME];
     jt2 = jr_getf(jthis, Q_f__name);
     if jxp return JNULL;
@@ -207,8 +211,10 @@ i_JcGenericProfileAction_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     v_l__node: JV;
     jt1, jt2, jt3: JV;
-    jss_JcGenericProfileActionData();
-    if jxp return JNULL;
+    #if !jck_X_JcGenericProfileActionData_f_NAME {
+        jss_JcGenericProfileActionData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGenericProfileActionData[X_JcGenericProfileActionData_f_NAME];
     jt2 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;

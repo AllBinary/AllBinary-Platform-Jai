@@ -5,6 +5,7 @@
 //@fld Q_f__VECTOR__POOL
 jsv_JcPoolTypeFactory: [1] JV;
 X_JcPoolTypeFactory_f_instance :: 0;
+jck_X_JcPoolTypeFactory_f_instance :: false;
 jsd_JcPoolTypeFactory :: () {
     jsv_JcPoolTypeFactory[0] = JNULL;
 }

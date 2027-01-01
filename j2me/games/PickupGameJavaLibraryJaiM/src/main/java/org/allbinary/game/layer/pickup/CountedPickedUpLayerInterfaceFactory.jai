@@ -8,6 +8,7 @@
 //@fld Q_f__id
 jsv_JcCountedPickedUpLayerInterfaceFactory: [1] JV;
 X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY :: 0;
+jck_X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY :: false;
 jsd_JcCountedPickedUpLayerInterfaceFactory :: () {
     jsv_JcCountedPickedUpLayerInterfaceFactory[0] = JNULL;
 }
@@ -53,8 +54,10 @@ jcb_JcCountedPickedUpLayerInterfaceFactory :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__NONE);
     if jxp return JNULL;
-    jss_JcIconLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcIconLayer_f_NULL__ICON__LAYER {
+        jss_JcIconLayer();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcIconLayer[X_JcIconLayer_f_NULL__ICON__LAYER];
     jt4 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0();
     if jxp return JNULL;

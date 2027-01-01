@@ -25,6 +25,7 @@
 //@fld Q_f__gameControlFidelity
 jsv_JcGameConfigurationCentral: [1] JV;
 X_JcGameConfigurationCentral_f_SINGLETON :: 0;
+jck_X_JcGameConfigurationCentral_f_SINGLETON :: false;
 jsd_JcGameConfigurationCentral :: () {
     jsv_JcGameConfigurationCentral[0] = JNULL;
 }

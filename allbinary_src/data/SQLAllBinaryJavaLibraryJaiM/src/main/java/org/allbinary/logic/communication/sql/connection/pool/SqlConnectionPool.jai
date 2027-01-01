@@ -20,6 +20,7 @@
 //@fld Q_f__METHOD__ADD
 jsv_JcSqlConnectionPool: [1] JV;
 X_JcSqlConnectionPool_f_instance :: 0;
+jck_X_JcSqlConnectionPool_f_instance :: false;
 jsd_JcSqlConnectionPool :: () {
     jsv_JcSqlConnectionPool[0] = JNULL;
 }
@@ -171,8 +172,10 @@ i_JcSqlConnectionPool_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jr_setf(jthis, Q_f__connectionHashMap, jt2);
         if jxp return JNULL;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -209,8 +212,10 @@ i_JcSqlConnectionPool_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
             jt1 = s_JcBasicArrayListD_m_jnew_0();
             if jxp return JNULL;
             v_l__connectionVector = jt1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -252,8 +257,10 @@ i_JcSqlConnectionPool_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
             jt1 = jr_send(v_l__connectionVector, Z_jm__size_0, JV.[]);
             if jxp return JNULL;
             if jr_jeq(jt1, jI(0)) {
-                jss_JcLogConfigTypes();
-                if jxp return JNULL;
+                #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes();
+                    if jxp return JNULL;
+                }
                 jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                 if jxp return JNULL;
@@ -311,8 +318,10 @@ i_JcSqlConnectionPool_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
                         if jxp return JNULL;
                         jt2 = jr_send(jt1, Z_jm__put_2, JV.[v_l__url, v_l__connectionVector]);
                         if jxp return JNULL;
-                        jss_JcLogConfigTypes();
-                        if jxp return JNULL;
+                        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                            jss_JcLogConfigTypes();
+                            if jxp return JNULL;
+                        }
                         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                         if jxp return JNULL;
@@ -374,8 +383,10 @@ i_JcSqlConnectionPool_m_jm__get_1 :: (jthis: JV, a1: JV) -> JV {
             }
         }
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -454,8 +465,10 @@ i_JcSqlConnectionPool_m_jm__add_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             jt2 = jr_send(jt1, Z_jm__put_2, JV.[v_l__url, v_l__connectionVector]);
             if jxp return JNULL;
         }
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -509,8 +522,10 @@ i_JcSqlConnectionPool_m_jm__add_2 :: (jthis: JV, a1: JV, a2: JV) -> JV {
             if jxp return JNULL;
         }
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

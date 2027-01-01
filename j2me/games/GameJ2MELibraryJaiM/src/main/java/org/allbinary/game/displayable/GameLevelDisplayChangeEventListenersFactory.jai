@@ -7,6 +7,7 @@
 //@fld Q_f__list
 jsv_JcGameLevelDisplayChangeEventListenersFactory: [1] JV;
 X_JcGameLevelDisplayChangeEventListenersFactory_f_instance :: 0;
+jck_X_JcGameLevelDisplayChangeEventListenersFactory_f_instance :: false;
 jsd_JcGameLevelDisplayChangeEventListenersFactory :: () {
     jsv_JcGameLevelDisplayChangeEventListenersFactory[0] = JNULL;
 }

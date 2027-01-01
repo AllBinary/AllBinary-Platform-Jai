@@ -5,6 +5,7 @@
 //@sel Z_jm__createFakeRTSLayerHashtable_1
 jsv_JcAdvancedRTSLayerUtil: [1] JV;
 X_JcAdvancedRTSLayerUtil_f_instance :: 0;
+jck_X_JcAdvancedRTSLayerUtil_f_instance :: false;
 jsd_JcAdvancedRTSLayerUtil :: () {
     jsv_JcAdvancedRTSLayerUtil[0] = JNULL;
 }
@@ -95,8 +96,10 @@ i_JcAdvancedRTSLayerUtil_m_jm__createFakeRTSLayerHashtable_1 :: (jthis: JV, a1: 
     jt2 = jr_send(jt1, Z_jm__createFakeRTSLayerHashtable_1, JV.[v_l__baseRaceTrackGeographicMap]);
     if jxp return JNULL;
     v_l__hashtable = jt2;
-    jss_JcWorkWaypoint();
-    if jxp return JNULL;
+    #if !jck_X_JcWorkWaypoint_f_ID {
+        jss_JcWorkWaypoint();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcWorkWaypoint[X_JcWorkWaypoint_f_ID];
     jt2 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0();
     if jxp return JNULL;

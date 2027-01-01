@@ -149,22 +149,28 @@ i_JcSearchParams_m_jinit__JcSearchParams_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jr_setf(jthis, Q_f__columnsAndSearchValues, jt2);
     if jxp return JNULL;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_LENGTH {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_LENGTH];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__setLength_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_ORDER {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_ORDER];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__setOrder_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_PAGE {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_PAGE];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
@@ -173,16 +179,20 @@ i_JcSearchParams_m_jinit__JcSearchParams_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_send(jthis, Z_jm__setEndPage_1, JV.[v_l__page]);
     if jxp return JNULL;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_SORTBY {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_SORTBY];
     jt2 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt1]);
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__setSortBy_1, JV.[jt2]);
     if jxp return JNULL;
     v_l__index = jI(0);
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_COLUMNNAME {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_COLUMNNAME];
     jt2 = jr_str(jt1);
     if jxp return JNULL;
@@ -193,8 +203,10 @@ i_JcSearchParams_m_jinit__JcSearchParams_1 :: (jthis: JV, a1: JV) -> JV {
     jt5 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt4]);
     if jxp return JNULL;
     v_l__columnName = jt5;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_COLUMNVALUE {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_COLUMNVALUE];
     jt2 = jr_str(jt1);
     if jxp return JNULL;
@@ -211,8 +223,10 @@ i_JcSearchParams_m_jinit__JcSearchParams_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
-        jss_JcSearchData();
-        if jxp return JNULL;
+        #if !jck_X_JcSearchData_f_COLUMNNAME {
+            jss_JcSearchData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcSearchData[X_JcSearchData_f_COLUMNNAME];
         jt2 = jr_str(jt1);
         if jxp return JNULL;
@@ -235,8 +249,10 @@ i_JcSearchParams_m_jinit__JcSearchParams_1 :: (jthis: JV, a1: JV) -> JV {
         jt11 = jr_send(v_l__request, Z_jm__getParameter_1, JV.[jt10]);
         if jxp return JNULL;
         v_l__columnName = jt11;
-        jss_JcSearchData();
-        if jxp return JNULL;
+        #if !jck_X_JcSearchData_f_COLUMNVALUE {
+            jss_JcSearchData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcSearchData[X_JcSearchData_f_COLUMNVALUE];
         jt2 = jr_str(jt1);
         if jxp return JNULL;
@@ -381,11 +397,15 @@ i_JcSearchParams_m_jm__getParamsNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     v_l__paramsNode: JV;
     jt1, jt2, jt3: JV;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_PARAMS {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_PARAMS];
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_PARAMS {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcSearchData[X_JcSearchData_f_PARAMS];
     jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, jt2);
     if jxp return JNULL;
@@ -419,8 +439,10 @@ i_JcSearchParams_m_jm__getFieldsNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__searchValue: JV;
     jt1, jt2, jt3, jt4, jt5: JV;
     jb1: bool;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_FIELDS {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_FIELDS];
     jt2 = jr_getf(jthis, Q_f__columnsAndSearchValues);
     if jxp return JNULL;
@@ -456,8 +478,10 @@ i_JcSearchParams_m_jm__getFieldsNode_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__get_1, JV.[v_l__key]);
         if jxp return JNULL;
         v_l__searchValue = jt2;
-        jss_JcSearchData();
-        if jxp return JNULL;
+        #if !jck_X_JcSearchData_f_FIELD {
+            jss_JcSearchData();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcSearchData[X_JcSearchData_f_FIELD];
         jt2 = s_JcToDomHelper_m_jm__convertNull_1(v_l__searchValue);
         if jxp return JNULL;
@@ -473,8 +497,10 @@ i_JcSearchParams_m_jm__getFieldsNode_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcSearchParams_m_jm__getOrderNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_ORDER {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_ORDER];
     jt2 = jr_send(jthis, Z_jm__getOrder_0, JV.[]);
     if jxp return JNULL;
@@ -487,8 +513,10 @@ i_JcSearchParams_m_jm__getOrderNode_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcSearchParams_m_jm__getSortByNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_SORTBY {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_SORTBY];
     jt2 = jr_send(jthis, Z_jm__getSortBy_0, JV.[]);
     if jxp return JNULL;
@@ -501,8 +529,10 @@ i_JcSearchParams_m_jm__getSortByNode_1 :: (jthis: JV, a1: JV) -> JV {
 i_JcSearchParams_m_jm__getLengthNode_1 :: (jthis: JV, a1: JV) -> JV {
     v_l__document: JV = a1;
     jt1, jt2, jt3, jt4: JV;
-    jss_JcSearchData();
-    if jxp return JNULL;
+    #if !jck_X_JcSearchData_f_LENGTH {
+        jss_JcSearchData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSearchData[X_JcSearchData_f_LENGTH];
     jt2 = jr_send(jthis, Z_jm__getLength_0, JV.[]);
     if jxp return JNULL;

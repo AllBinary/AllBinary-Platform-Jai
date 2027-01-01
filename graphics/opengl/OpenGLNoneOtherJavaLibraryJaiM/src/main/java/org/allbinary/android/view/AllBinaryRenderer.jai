@@ -6,6 +6,7 @@
 //@sel Z_jm__clearRunnable_0
 jsv_JcAllBinaryRenderer: [1] JV;
 X_JcAllBinaryRenderer_f_instance :: 0;
+jck_X_JcAllBinaryRenderer_f_instance :: false;
 jsd_JcAllBinaryRenderer :: () {
     jsv_JcAllBinaryRenderer[0] = JNULL;
 }

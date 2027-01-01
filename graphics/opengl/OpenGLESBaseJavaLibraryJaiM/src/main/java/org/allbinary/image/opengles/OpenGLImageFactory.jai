@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstance_3
 jsv_JcOpenGLImageFactory: [1] JV;
 X_JcOpenGLImageFactory_f_NULL__OPENGL__IMAGE__FACTORY :: 0;
+jck_X_JcOpenGLImageFactory_f_NULL__OPENGL__IMAGE__FACTORY :: false;
 jsd_JcOpenGLImageFactory :: () {
     jsv_JcOpenGLImageFactory[0] = JNULL;
 }

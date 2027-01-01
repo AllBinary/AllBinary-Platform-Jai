@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcGlobals: [1] JV;
 X_JcGlobals_f_instance :: 0;
+jck_X_JcGlobals_f_instance :: false;
 jsd_JcGlobals :: () {
     jsv_JcGlobals[0] = JNULL;
 }

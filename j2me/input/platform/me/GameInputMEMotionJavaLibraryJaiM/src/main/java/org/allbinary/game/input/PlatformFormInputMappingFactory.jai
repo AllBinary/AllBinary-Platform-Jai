@@ -7,6 +7,7 @@
 //@fld Q_f__inputToGameKeyMapping
 jsv_JcPlatformFormInputMappingFactory: [1] JV;
 X_JcPlatformFormInputMappingFactory_f_instance :: 0;
+jck_X_JcPlatformFormInputMappingFactory_f_instance :: false;
 jsd_JcPlatformFormInputMappingFactory :: () {
     jsv_JcPlatformFormInputMappingFactory[0] = JNULL;
 }

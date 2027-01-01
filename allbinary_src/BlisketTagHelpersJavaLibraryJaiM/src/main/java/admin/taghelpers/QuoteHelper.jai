@@ -182,14 +182,18 @@ i_JcQuoteHelper_m_jm__emailUser_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__abeClientInformation);
     if jxp return JNULL;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_QUOTEREQUEST];
     jt4 = jr_send(jt1, Z_jm__getInstance_3, JV.[jt2, jt3, v_l__user]);
     if jxp return JNULL;
     v_l__userEmailEventHandler = jt4;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_QUOTEREQUEST];
     jt2 = jr_send(v_l__userEmailEventHandler, Z_jm__receiveEmailInfo_2, JV.[jt1, v_l__emailInfo]);
     if jxp return JNULL;
@@ -260,16 +264,20 @@ i_JcQuoteHelper_m_jm__emailAdmins_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__abeClientInformation);
     if jxp return JNULL;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_QUOTEREQUEST];
     jt4 = jr_send(jt1, Z_jm__getInstance_2, JV.[jt2, jt3]);
     if jxp return JNULL;
     v_l__storeAdminUserEmailEventHandler = jt4;
     jt1 = s_JcStoreAdminUserEmailEventHandlerSingletons_m_jm__getInstance_0();
     if jxp return JNULL;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_QUOTEREQUEST];
     jt3 = jr_getf(jthis, Q_f__abeClientInformation);
     if jxp return JNULL;
@@ -278,13 +286,17 @@ i_JcQuoteHelper_m_jm__emailAdmins_1 :: (jthis: JV, a1: JV) -> JV {
     jt5 = jr_send(jt1, Z_jm__getInstance_3, JV.[jt2, jt3, jt4]);
     if jxp return JNULL;
     v_l__adminUserEmailEventHandler = jt5;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_QUOTEREQUEST];
     jt2 = jr_send(v_l__storeAdminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, JV.[jt1, v_l__emailInfo]);
     if jxp return JNULL;
-    jss_JcUserEmailEventNameData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventNameData[X_JcUserEmailEventNameData_f_QUOTEREQUEST];
     jt2 = jr_send(v_l__adminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, JV.[jt1, v_l__emailInfo]);
     if jxp return JNULL;
@@ -363,8 +375,10 @@ i_JcQuoteHelper_m_jm__email_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -402,8 +416,10 @@ i_JcQuoteHelper_m_jm__drop_0 :: (jthis: JV) -> JV {
         jt3 = jr_send(jt2, Z_jm__dropTable_0, JV.[]);
         if jxp break jty1;
         v_l__success = jt3;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -431,8 +447,10 @@ i_JcQuoteHelper_m_jm__drop_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to drop QuoteRequest table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -474,8 +492,10 @@ i_JcQuoteHelper_m_jm__create_0 :: (jthis: JV) -> JV {
         jt3 = jr_send(jt2, Z_jm__createTable_0, JV.[]);
         if jxp break jty1;
         v_l__success = jt3;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -499,8 +519,10 @@ i_JcQuoteHelper_m_jm__create_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to create new QuoteRequest table");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -544,8 +566,10 @@ i_JcQuoteHelper_m_jm__restore_0 :: (jthis: JV) -> JV {
         jt5 = jr_send(jt1, Z_jm__restoreTable_2, JV.[jt3, jt4]);
         if jxp break jty1;
         v_l__result = jt5;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -569,8 +593,10 @@ i_JcQuoteHelper_m_jm__restore_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to restore backup");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -612,8 +638,10 @@ i_JcQuoteHelper_m_jm__backup_0 :: (jthis: JV) -> JV {
         jt4 = jr_send(jt1, Z_jm__backupTable_1, JV.[jt3]);
         if jxp break jty1;
         v_l__result = jt4;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -637,8 +665,10 @@ i_JcQuoteHelper_m_jm__backup_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to make backup");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

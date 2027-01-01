@@ -100,8 +100,10 @@ i_JcUsersValidationView_m_jinit__JcUsersValidationView_1 :: (jthis: JV, a1: JV) 
     v_l__httpTransformInfoInterface = jt1;
     jt1 = jr_send(v_l__httpTransformInfoInterface, Z_jm__getPropertiesHashMap_0, JV.[]);
     if jxp return JNULL;
-    jss_JcUserRoleData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcUserRoleData[X_JcUserRoleData_f_NAME];
     jt3 = jr_send(jt2, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
@@ -144,8 +146,10 @@ i_JcUsersValidationView_m_jm__isValid_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -183,8 +187,10 @@ i_JcUsersValidationView_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;

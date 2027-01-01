@@ -14,6 +14,7 @@
 //@fld Q_f__MOUSE__MOVED__LABEL
 jsv_JcMouseStrings: [1] JV;
 X_JcMouseStrings_f_instance :: 0;
+jck_X_JcMouseStrings_f_instance :: false;
 jsd_JcMouseStrings :: () {
     jsv_JcMouseStrings[0] = JNULL;
 }

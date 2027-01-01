@@ -5,6 +5,7 @@
 //@sel Z_jm__get_0
 jsv_JcModelViewProjection: [1] JV;
 X_JcModelViewProjection_f_instance :: 0;
+jck_X_JcModelViewProjection_f_instance :: false;
 jsd_JcModelViewProjection :: () {
     jsv_JcModelViewProjection[0] = JNULL;
 }

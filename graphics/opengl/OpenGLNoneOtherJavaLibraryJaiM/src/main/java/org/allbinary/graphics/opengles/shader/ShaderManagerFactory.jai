@@ -5,6 +5,7 @@
 //@sel Z_jm__create_0
 jsv_JcShaderManagerFactory: [1] JV;
 X_JcShaderManagerFactory_f_instance :: 0;
+jck_X_JcShaderManagerFactory_f_instance :: false;
 jsd_JcShaderManagerFactory :: () {
     jsv_JcShaderManagerFactory[0] = JNULL;
 }

@@ -112,8 +112,10 @@ i_JcEmailServerConfiguration_m_jinit__JcEmailServerConfiguration_0 :: (jthis: JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -164,8 +166,10 @@ i_JcEmailServerConfiguration_m_jinit__JcEmailServerConfiguration_1 :: (jthis: JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -184,22 +188,28 @@ i_JcEmailServerConfiguration_m_jinit__JcEmailServerConfiguration_1 :: (jthis: JV
         jt3 = jr_send(jt1, Z_jm__putF_3, JV.[jt2, jthis, jr_s("EmailServerConfiguration(HashMap)")]);
         if jxp return JNULL;
     }
-    jss_JcEmailServerConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcEmailServerConfigurationData_f_ACCOUNT {
+        jss_JcEmailServerConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_ACCOUNT];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__setAccountName_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcEmailServerConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcEmailServerConfigurationData_f_PASSWORD {
+        jss_JcEmailServerConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_PASSWORD];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
     jt3 = jr_send(jthis, Z_jm__setPassword_1, JV.[jt2]);
     if jxp return JNULL;
-    jss_JcEmailServerConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcEmailServerConfigurationData_f_SERVER {
+        jss_JcEmailServerConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcEmailServerConfigurationData[X_JcEmailServerConfigurationData_f_SERVER];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;
@@ -235,8 +245,10 @@ i_JcEmailServerConfiguration_m_jinit__JcEmailServerConfiguration_3 :: (jthis: JV
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -303,8 +315,10 @@ i_JcEmailServerConfiguration_m_jm__setPassword_1 :: (jthis: JV, a1: JV) -> JV {
 }
 i_JcEmailServerConfiguration_m_jm__log_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4: JV;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;

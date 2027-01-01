@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPrimaryPlayerQueueFactory_0
 jsv_JcPrimaryPlayerQueueFactory: [1] JV;
 X_JcPrimaryPlayerQueueFactory_f_SINGLETON :: 0;
+jck_X_JcPrimaryPlayerQueueFactory_f_SINGLETON :: false;
 jsd_JcPrimaryPlayerQueueFactory :: () {
     jsv_JcPrimaryPlayerQueueFactory[0] = JNULL;
 }

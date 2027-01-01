@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGameConfigurationPersistanceSingleton_0
 jsv_JcGameConfigurationPersistanceSingleton: [1] JV;
 X_JcGameConfigurationPersistanceSingleton_f_GAME__PERSISTANCE :: 0;
+jck_X_JcGameConfigurationPersistanceSingleton_f_GAME__PERSISTANCE :: false;
 jsd_JcGameConfigurationPersistanceSingleton :: () {
     jsv_JcGameConfigurationPersistanceSingleton[0] = JNULL;
 }

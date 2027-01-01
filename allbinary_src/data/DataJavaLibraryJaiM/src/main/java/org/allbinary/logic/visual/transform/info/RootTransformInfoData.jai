@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcRootTransformInfoData_0
 jsv_JcRootTransformInfoData: [1] JV;
 X_JcRootTransformInfoData_f_NAME :: 0;
+jck_X_JcRootTransformInfoData_f_NAME :: true;
 jsd_JcRootTransformInfoData :: () {
     jsv_JcRootTransformInfoData[0] = JNULL;
+    s_JcRootTransformInfoData_m_jclinitBlockConst_0();
 }
 jci_JcRootTransformInfoData: bool;
 jcf_JcRootTransformInfoData: bool;
@@ -71,6 +73,10 @@ i_JcRootTransformInfoData_m_jinit__JcRootTransformInfoData_0 :: (jthis: JV) -> J
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcRootTransformInfoData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcRootTransformInfoData[X_JcRootTransformInfoData_f_NAME] = jr_s("ROOT_TRANSFORM_INFO_NAME");
     return JNULL;
 }
 

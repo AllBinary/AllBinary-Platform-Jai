@@ -4,10 +4,15 @@
 //@sel Z_jinit__JcKeyboardActionScriptInputData_0
 jsv_JcKeyboardActionScriptInputData: [5] JV;
 X_JcKeyboardActionScriptInputData_f_NAME :: 0;
+jck_X_JcKeyboardActionScriptInputData_f_NAME :: false;
 X_JcKeyboardActionScriptInputData_f_KEY :: 1;
+jck_X_JcKeyboardActionScriptInputData_f_KEY :: false;
 X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS :: 2;
+jck_X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS :: false;
 X_JcKeyboardActionScriptInputData_f_PRESS :: 3;
+jck_X_JcKeyboardActionScriptInputData_f_PRESS :: false;
 X_JcKeyboardActionScriptInputData_f_RELEASE :: 4;
+jck_X_JcKeyboardActionScriptInputData_f_RELEASE :: false;
 jsd_JcKeyboardActionScriptInputData :: () {
     jsv_JcKeyboardActionScriptInputData[0] = JNULL;
     jsv_JcKeyboardActionScriptInputData[1] = JNULL;

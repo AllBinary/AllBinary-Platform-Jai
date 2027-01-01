@@ -6,6 +6,7 @@
 //@fld Q_f__list
 jsv_JcCountedPickedUpLayerInterfaceFactoryPool: [1] JV;
 X_JcCountedPickedUpLayerInterfaceFactoryPool_f_SINGLETON :: 0;
+jck_X_JcCountedPickedUpLayerInterfaceFactoryPool_f_SINGLETON :: false;
 jsd_JcCountedPickedUpLayerInterfaceFactoryPool :: () {
     jsv_JcCountedPickedUpLayerInterfaceFactoryPool[0] = JNULL;
 }

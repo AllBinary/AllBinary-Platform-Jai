@@ -188,8 +188,10 @@ i_JcPlayerGameNotificationHud_m_jinit__JcPlayerGameNotificationHud_4 :: (jthis: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__string, jt1);
     if jxp return JNULL;
-    jss_JcCustomGPoint();
-    if jxp return JNULL;
+    #if !jck_X_JcCustomGPoint_f_NULL__CUSTOM__POINT {
+        jss_JcCustomGPoint();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcCustomGPoint[X_JcCustomGPoint_f_NULL__CUSTOM__POINT];
     jr_setf(jthis, Q_f__point, jt1);
     if jxp return JNULL;

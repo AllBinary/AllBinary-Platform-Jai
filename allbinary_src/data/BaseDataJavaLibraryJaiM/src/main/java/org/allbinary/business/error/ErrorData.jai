@@ -6,6 +6,7 @@
 //@fld Q_f__TEXT
 jsv_JcErrorData: [1] JV;
 X_JcErrorData_f_instance :: 0;
+jck_X_JcErrorData_f_instance :: false;
 jsd_JcErrorData :: () {
     jsv_JcErrorData[0] = JNULL;
 }

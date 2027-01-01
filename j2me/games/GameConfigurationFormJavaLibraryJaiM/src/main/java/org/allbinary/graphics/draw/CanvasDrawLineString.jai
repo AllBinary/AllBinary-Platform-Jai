@@ -11,6 +11,7 @@
 //@fld Q_f__fontHeight
 jsv_JcCanvasDrawLineString: [1] JV;
 X_JcCanvasDrawLineString_f_NULL__CANVAS__DRAW__LINE__STRING :: 0;
+jck_X_JcCanvasDrawLineString_f_NULL__CANVAS__DRAW__LINE__STRING :: false;
 jsd_JcCanvasDrawLineString :: () {
     jsv_JcCanvasDrawLineString[0] = JNULL;
 }

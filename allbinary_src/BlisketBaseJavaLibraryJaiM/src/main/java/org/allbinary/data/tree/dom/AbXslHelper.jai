@@ -8,6 +8,7 @@
 //@sel Z_jm__translate____3_2
 jsv_JcAbXslHelper: [1] JV;
 X_JcAbXslHelper_f_instance :: 0;
+jck_X_JcAbXslHelper_f_instance :: false;
 jsd_JcAbXslHelper :: () {
     jsv_JcAbXslHelper[0] = JNULL;
 }

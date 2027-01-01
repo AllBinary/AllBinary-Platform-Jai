@@ -6,6 +6,7 @@
 //@fld Q_f__basicColorFactory
 jsv_JcColorTemperatureUtil: [1] JV;
 X_JcColorTemperatureUtil_f_instance :: 0;
+jck_X_JcColorTemperatureUtil_f_instance :: false;
 jsd_JcColorTemperatureUtil :: () {
     jsv_JcColorTemperatureUtil[0] = JNULL;
 }

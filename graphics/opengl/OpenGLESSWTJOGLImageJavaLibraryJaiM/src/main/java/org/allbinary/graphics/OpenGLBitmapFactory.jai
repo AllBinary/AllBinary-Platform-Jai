@@ -8,6 +8,7 @@
 //@fld Q_f__ARGB__8888
 jsv_JcOpenGLBitmapFactory: [1] JV;
 X_JcOpenGLBitmapFactory_f_instance :: 0;
+jck_X_JcOpenGLBitmapFactory_f_instance :: false;
 jsd_JcOpenGLBitmapFactory :: () {
     jsv_JcOpenGLBitmapFactory[0] = JNULL;
 }

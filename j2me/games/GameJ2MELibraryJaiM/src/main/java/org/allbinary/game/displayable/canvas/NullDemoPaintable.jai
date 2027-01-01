@@ -5,6 +5,7 @@
 //@sel Z_jm__showGamePaintable_0
 jsv_JcNullDemoPaintable: [1] JV;
 X_JcNullDemoPaintable_f_NULL__DEMO__PAINTABLE :: 0;
+jck_X_JcNullDemoPaintable_f_NULL__DEMO__PAINTABLE :: false;
 jsd_JcNullDemoPaintable :: () {
     jsv_JcNullDemoPaintable[0] = JNULL;
 }

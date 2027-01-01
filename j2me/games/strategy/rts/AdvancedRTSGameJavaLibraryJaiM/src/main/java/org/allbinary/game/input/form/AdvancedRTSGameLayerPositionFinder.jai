@@ -5,6 +5,7 @@
 //@sel Z_jm__getLayerInterface_1
 jsv_JcAdvancedRTSGameLayerPositionFinder: [1] JV;
 X_JcAdvancedRTSGameLayerPositionFinder_f_instance :: 0;
+jck_X_JcAdvancedRTSGameLayerPositionFinder_f_instance :: false;
 jsd_JcAdvancedRTSGameLayerPositionFinder :: () {
     jsv_JcAdvancedRTSGameLayerPositionFinder[0] = JNULL;
 }
@@ -96,8 +97,10 @@ i_JcAdvancedRTSGameLayerPositionFinder_m_jm__getLayerInterface_1 :: (jthis: JV, 
     jt2 = jr_send(jt1, Z_jm__getLayerInterface_1, JV.[v_l__geographicMapCellPosition]);
     if jxp return JNULL;
     v_l__layerInterface = jt2;
-    jss_JcAllBinaryLayer();
-    if jxp return JNULL;
+    #if !jck_X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAllBinaryLayer[X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER];
     if jr_jeq(v_l__layerInterface, jt1) {
         jt1 = s_JcWaypointCellPositionHistory_m_jm__getInstance_0();

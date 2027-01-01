@@ -7,6 +7,7 @@
 //@fld Q_f__gameNotificationHud
 jsv_JcNoGameNotificationHudSingleton: [1] JV;
 X_JcNoGameNotificationHudSingleton_f_instance :: 0;
+jck_X_JcNoGameNotificationHudSingleton_f_instance :: false;
 jsd_JcNoGameNotificationHudSingleton :: () {
     jsv_JcNoGameNotificationHudSingleton[0] = JNULL;
 }
@@ -96,8 +97,10 @@ i_JcNoGameNotificationHudSingleton_m_jinit__JcNoGameNotificationHudSingleton_0 :
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcGameNotificationHud();
-    if jxp return JNULL;
+    #if !jck_X_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION {
+        jss_JcGameNotificationHud();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameNotificationHud[X_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION];
     jr_setf(jthis, Q_f__gameNotificationHud, jt1);
     if jxp return JNULL;

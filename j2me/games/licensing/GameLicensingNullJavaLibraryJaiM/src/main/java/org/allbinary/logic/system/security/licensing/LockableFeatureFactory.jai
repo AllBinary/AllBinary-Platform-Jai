@@ -6,6 +6,7 @@
 //@fld Q_f__list
 jsv_JcLockableFeatureFactory: [1] JV;
 X_JcLockableFeatureFactory_f_instance :: 0;
+jck_X_JcLockableFeatureFactory_f_instance :: false;
 jsd_JcLockableFeatureFactory :: () {
     jsv_JcLockableFeatureFactory[0] = JNULL;
 }

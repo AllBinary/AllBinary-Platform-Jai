@@ -10,6 +10,7 @@
 //@fld Q_f__basicArrayListUtil
 jsv_JcPlacedLayerFactory: [1] JV;
 X_JcPlacedLayerFactory_f_instance :: 0;
+jck_X_JcPlacedLayerFactory_f_instance :: false;
 jsd_JcPlacedLayerFactory :: () {
     jsv_JcPlacedLayerFactory[0] = JNULL;
 }

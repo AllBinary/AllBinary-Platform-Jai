@@ -84,8 +84,10 @@ i_JcTerrainEvent_m_jinit__JcTerrainEvent_1 :: (jthis: JV, a1: JV) -> JV {
     jt1, jt2: JV;
     jt1 = i_JcAllBinaryEventObject_m_jinit__JcAllBinaryEventObject_1(jthis, v_l__basicTerrainInfo);
     if jxp return JNULL;
-    jss_JcBasicTerrainInfo();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicTerrainInfo_f_NULL__BASIC__TERRAIN__INFO {
+        jss_JcBasicTerrainInfo();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicTerrainInfo[X_JcBasicTerrainInfo_f_NULL__BASIC__TERRAIN__INFO];
     jr_setf(jthis, Q_f__basicTerrainInfo, jt1);
     if jxp return JNULL;

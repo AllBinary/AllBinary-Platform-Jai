@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcBuildingSound_0
 jsv_JcBuildingSound: [1] JV;
 X_JcBuildingSound_f_soundInterface :: 0;
+jck_X_JcBuildingSound_f_soundInterface :: false;
 jsd_JcBuildingSound :: () {
     jsv_JcBuildingSound[0] = JNULL;
 }

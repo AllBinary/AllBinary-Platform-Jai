@@ -249,8 +249,10 @@ i_JcOrder_m_jm__isIdValid_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jt7 = jr_send(jt6, Z_jm__length_0, JV.[]);
         if jxp return JNULL;
-        jss_JcOrderHistoryData();
-        if jxp return JNULL;
+        #if !jck_X_JcOrderHistoryData_f_MAXIDLEN {
+            jss_JcOrderHistoryData();
+            if jxp return JNULL;
+        }
         jt8 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_MAXIDLEN];
         jb2 = jr_gt(jt7, jt8);
         if jxp return JNULL;
@@ -299,8 +301,10 @@ i_JcOrder_m_jm__getIdValidationInfo_0 :: (jthis: JV) -> JV {
         if jxp return JNULL;
         jt5 = jr_send(jt4, Z_jm__length_0, JV.[]);
         if jxp return JNULL;
-        jss_JcOrderHistoryData();
-        if jxp return JNULL;
+        #if !jck_X_JcOrderHistoryData_f_MAXIDLEN {
+            jss_JcOrderHistoryData();
+            if jxp return JNULL;
+        }
         jt6 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_MAXIDLEN];
         jb2 = jr_gt(jt5, jt6);
         if jxp return JNULL;
@@ -319,8 +323,10 @@ i_JcOrder_m_jm__getIdValidationInfo_0 :: (jthis: JV) -> JV {
     if jb4 {
         jt1 = jr_str(jr_s("Please enter a valid order Id < "));
         if jxp return JNULL;
-        jss_JcOrderHistoryData();
-        if jxp return JNULL;
+        #if !jck_X_JcOrderHistoryData_f_MAXIDLEN {
+            jss_JcOrderHistoryData();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcOrderHistoryData[X_JcOrderHistoryData_f_MAXIDLEN];
         jt3 = jr_str(jt2);
         if jxp return JNULL;
@@ -472,15 +478,19 @@ i_JcOrder_m_jm__toHashMapOrder_0 :: (jthis: JV) -> JV {
     jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt2;
-    jss_JcPaymentData();
-    if jxp return JNULL;
+    #if !jck_X_JcPaymentData_f_METHOD {
+        jss_JcPaymentData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcPaymentData[X_JcPaymentData_f_METHOD];
     jt2 = jr_getf(jthis, Q_f__paymentMethod);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcShippingMethodData();
-    if jxp return JNULL;
+    #if !jck_X_JcShippingMethodData_f_NAME {
+        jss_JcShippingMethodData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcShippingMethodData[X_JcShippingMethodData_f_NAME];
     jt2 = jr_getf(jthis, Q_f__shippingType);
     if jxp return JNULL;
@@ -502,36 +512,46 @@ i_JcOrder_m_jm__toHashMapOrder_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt2, jt3]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_ID {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_ID];
     jt2 = jr_getf(jthis, Q_f__id);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_CUSTOMERCOMMENT {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_CUSTOMERCOMMENT];
     jt2 = jr_getf(jthis, Q_f__userComment);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_CUSTOMERCANCELCOMMENT {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_CUSTOMERCANCELCOMMENT];
     jt2 = jr_getf(jthis, Q_f__userCancelComment);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_STORECOMMENT {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_STORECOMMENT];
     jt2 = jr_getf(jthis, Q_f__storeComment);
     if jxp return JNULL;
     jt3 = jr_send(v_l__hashMap, Z_jm__put_2, JV.[jt1, jt2]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_STORECANCELCOMMENT {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_STORECANCELCOMMENT];
     jt2 = jr_getf(jthis, Q_f__storeCancelComment);
     if jxp return JNULL;
@@ -563,8 +583,10 @@ i_JcOrder_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_alen(v_l__keyArray);
     if jxp return JNULL;
     v_l__size = jt1;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_ORDER {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcOrderData[X_JcOrderData_f_ORDER];
     jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
     if jxp return JNULL;

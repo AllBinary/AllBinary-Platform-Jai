@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGenericTrackingLayerCircularStaticPool_0
 jsv_JcGenericTrackingLayerCircularStaticPool: [1] JV;
 X_JcGenericTrackingLayerCircularStaticPool_f_SINGLETON :: 0;
+jck_X_JcGenericTrackingLayerCircularStaticPool_f_SINGLETON :: false;
 jsd_JcGenericTrackingLayerCircularStaticPool :: () {
     jsv_JcGenericTrackingLayerCircularStaticPool[0] = JNULL;
 }

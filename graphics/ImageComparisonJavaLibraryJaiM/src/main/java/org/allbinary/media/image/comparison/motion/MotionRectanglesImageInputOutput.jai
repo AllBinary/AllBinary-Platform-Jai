@@ -172,8 +172,10 @@ i_JcMotionRectanglesImageInputOutput_m_jm__save_2 :: (jthis: JV, a1: JV, a2: JV)
     jt1 = s_JcStringMaker_m_jnew_0();
     if jxp return JNULL;
     v_l__filePathStringBuffer = jt1;
-    jss_JcImageOutputData();
-    if jxp return JNULL;
+    #if !jck_X_JcImageOutputData_f_SAVE__PATH {
+        jss_JcImageOutputData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcImageOutputData[X_JcImageOutputData_f_SAVE__PATH];
     jt2 = jr_send(v_l__filePathStringBuffer, Z_jm__append_1, JV.[jt1]);
     if jxp return JNULL;
@@ -403,8 +405,10 @@ i_JcMotionRectanglesImageInputOutput_m_jm__save_2 :: (jthis: JV, a1: JV, a2: JV)
             if !(jb1) break jl4;
             jt1 = jr_aget(v_l__bufferedImageGraphicsArray, v_l__index);
             if jxp return JNULL;
-            jss_JcColor();
-            if jxp return JNULL;
+            #if !jck_X_JcColor_f_ORANGE {
+                jss_JcColor();
+                if jxp return JNULL;
+            }
             jt2 = jsv_JcColor[X_JcColor_f_ORANGE];
             jt3 = jr_send(jt1, Z_jm__setColor_1, JV.[jt2]);
             if jxp return JNULL;

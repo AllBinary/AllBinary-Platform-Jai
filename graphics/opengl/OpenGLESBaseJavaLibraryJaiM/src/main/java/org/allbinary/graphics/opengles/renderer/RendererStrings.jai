@@ -9,6 +9,7 @@
 //@fld Q_f__ON__DRAW__FRAME__2D
 jsv_JcRendererStrings: [1] JV;
 X_JcRendererStrings_f_instance :: 0;
+jck_X_JcRendererStrings_f_instance :: false;
 jsd_JcRendererStrings :: () {
     jsv_JcRendererStrings[0] = JNULL;
 }

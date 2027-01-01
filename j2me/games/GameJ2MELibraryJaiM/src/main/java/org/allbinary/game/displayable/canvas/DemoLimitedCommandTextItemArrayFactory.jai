@@ -6,6 +6,7 @@
 //@fld Q_f__commandTextItemArrayFactory
 jsv_JcDemoLimitedCommandTextItemArrayFactory: [1] JV;
 X_JcDemoLimitedCommandTextItemArrayFactory_f_instance :: 0;
+jck_X_JcDemoLimitedCommandTextItemArrayFactory_f_instance :: false;
 jsd_JcDemoLimitedCommandTextItemArrayFactory :: () {
     jsv_JcDemoLimitedCommandTextItemArrayFactory[0] = JNULL;
 }

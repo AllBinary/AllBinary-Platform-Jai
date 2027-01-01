@@ -38,6 +38,7 @@
 //@sel Z_jm__getSourceId_0
 jsv_JcNullPathFindingLayer: [1] JV;
 X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER :: 0;
+jck_X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER :: false;
 jsd_JcNullPathFindingLayer :: () {
     jsv_JcNullPathFindingLayer[0] = JNULL;
 }

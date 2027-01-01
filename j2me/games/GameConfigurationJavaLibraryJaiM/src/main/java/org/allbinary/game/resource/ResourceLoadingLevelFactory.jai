@@ -12,6 +12,7 @@
 //@fld Q_f__RESOURCE__LOADING__LEVEL__ARRAY
 jsv_JcResourceLoadingLevelFactory: [1] JV;
 X_JcResourceLoadingLevelFactory_f_instance :: 0;
+jck_X_JcResourceLoadingLevelFactory_f_instance :: false;
 jsd_JcResourceLoadingLevelFactory :: () {
     jsv_JcResourceLoadingLevelFactory[0] = JNULL;
 }
@@ -91,15 +92,19 @@ i_JcResourceLoadingLevelFactory_m_jinit__JcResourceLoadingLevelFactory_0 :: (jth
     jt1, jt2, jt3, jt4, jt5, jt6, jt7: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = s_JcResourceLoadingLevel_m_jnew_2(jr_s("Load Early"), jt1);
     if jxp return JNULL;
     jr_setf(jthis, Q_f__LOAD__EARLY, jt2);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_op_sub_i(jt1, jI(1));
     if jxp return JNULL;
@@ -107,8 +112,10 @@ i_JcResourceLoadingLevelFactory_m_jinit__JcResourceLoadingLevelFactory_0 :: (jth
     if jxp return JNULL;
     jr_setf(jthis, Q_f__LOAD__TOUCH, jt3);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_op_sub_i(jt1, jI(2));
     if jxp return JNULL;
@@ -116,8 +123,10 @@ i_JcResourceLoadingLevelFactory_m_jinit__JcResourceLoadingLevelFactory_0 :: (jth
     if jxp return JNULL;
     jr_setf(jthis, Q_f__LOAD__GAME, jt3);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_op_sub_i(jt1, jI(99));
     if jxp return JNULL;
@@ -125,8 +134,10 @@ i_JcResourceLoadingLevelFactory_m_jinit__JcResourceLoadingLevelFactory_0 :: (jth
     if jxp return JNULL;
     jr_setf(jthis, Q_f__LEVEL, jt3);
     if jxp return JNULL;
-    jss_JcInteger();
-    if jxp return JNULL;
+    #if !jck_X_JcInteger_f_MAX__VALUE {
+        jss_JcInteger();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcInteger[X_JcInteger_f_MAX__VALUE];
     jt2 = jr_op_sub_i(jt1, jI(100));
     if jxp return JNULL;

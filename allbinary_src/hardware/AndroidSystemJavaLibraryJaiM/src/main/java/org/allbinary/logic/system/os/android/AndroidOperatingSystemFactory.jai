@@ -7,6 +7,7 @@
 //@fld Q_f__tsUtil
 jsv_JcAndroidOperatingSystemFactory: [1] JV;
 X_JcAndroidOperatingSystemFactory_f_instance :: 0;
+jck_X_JcAndroidOperatingSystemFactory_f_instance :: false;
 jsd_JcAndroidOperatingSystemFactory :: () {
     jsv_JcAndroidOperatingSystemFactory[0] = JNULL;
 }
@@ -166,8 +167,10 @@ i_JcAndroidOperatingSystemFactory_m_jm__getOperatingSystemInstance_0 :: (jthis: 
             if jxp return JNULL;
             jt3 = jr_send(jt1, Z_jm__put_4, JV.[jr_s("Failed to get OperatingSystem returning NoOperatingSystem"), jthis, jt2, v_l__e]);
             if jxp return JNULL;
-            jss_JcNoOperatingSystem();
-            if jxp return JNULL;
+            #if !jck_X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM {
+                jss_JcNoOperatingSystem();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcNoOperatingSystem[X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM];
             return jt1;
         }

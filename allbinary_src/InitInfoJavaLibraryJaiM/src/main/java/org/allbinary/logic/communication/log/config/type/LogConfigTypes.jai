@@ -4,12 +4,16 @@
 //@sel Z_jinit__JcLogConfigTypes_0
 jsv_JcLogConfigTypes: [3] JV;
 X_JcLogConfigTypes_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcLogConfigTypes_f_CLASS__LOCK__OBJECT :: false;
 X_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION :: 1;
+jck_X_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION :: true;
 X_JcLogConfigTypes_f_LOGGING :: 2;
+jck_X_JcLogConfigTypes_f_LOGGING :: false;
 jsd_JcLogConfigTypes :: () {
     jsv_JcLogConfigTypes[0] = JNULL;
     jsv_JcLogConfigTypes[1] = JNULL;
     jsv_JcLogConfigTypes[2] = JNULL;
+    s_JcLogConfigTypes_m_jclinitBlockConst_0();
 }
 jci_JcLogConfigTypes: bool;
 jcf_JcLogConfigTypes: bool;
@@ -197,8 +201,10 @@ s_JcLogConfigTypes_m_jm__getInstance_1 :: (a1: JV) -> JV {
         if jxp return JNULL;
         v_l__description = jt1;
     }
-    jss_JcLogConfigType();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigType_f_availableLogConfigTypes {
+        jss_JcLogConfigType();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigType[X_JcLogConfigType_f_availableLogConfigTypes];
     v_l__availableLogConfigTypes = jt1;
     jt1 = jr_send(v_l__availableLogConfigTypes, Z_jm__size_0, JV.[]);
@@ -234,6 +240,10 @@ s_JcLogConfigTypes_m_jm__getInstance_1 :: (a1: JV) -> JV {
     if jxp return JNULL;
     jr_throw(jt4);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcLogConfigTypes_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION] = jr_s("in JSP Not In Function");
     return JNULL;
 }
 

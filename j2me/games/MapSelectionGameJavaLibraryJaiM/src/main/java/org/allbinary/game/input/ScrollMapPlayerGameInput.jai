@@ -303,8 +303,10 @@ i_JcScrollMapPlayerGameInput_m_jm__scrollY_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = s_JcDisplayInfoSingleton_m_jm__getInstance_0();
     if jxp return JNULL;
     v_l__displayInfo = jt1;
-    jss_JcGraphics();
-    if jxp return JNULL;
+    #if !jck_X_JcGraphics_f_TOP {
+        jss_JcGraphics();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGraphics[X_JcGraphics_f_TOP];
     if jr_jeq(v_l__anchor, jt1) {
         jt1 = jr_getf(jthis, Q_f__logUtil);
@@ -312,8 +314,10 @@ i_JcScrollMapPlayerGameInput_m_jm__scrollY_1 :: (jthis: JV, a1: JV) -> JV {
         jt2 = jr_send(jt1, Z_jm__putF_3, JV.[jr_s("Top"), jthis, jr_s("scrollY")]);
         if jxp return JNULL;
     } else {
-        jss_JcGraphics();
-        if jxp return JNULL;
+        #if !jck_X_JcGraphics_f_BOTTOM {
+            jss_JcGraphics();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGraphics[X_JcGraphics_f_BOTTOM];
         if jr_jeq(v_l__anchor, jt1) {
             jt1 = jr_getf(jthis, Q_f__logUtil);
@@ -330,8 +334,10 @@ i_JcScrollMapPlayerGameInput_m_jm__scrollY_1 :: (jthis: JV, a1: JV) -> JV {
             jt1 = jr_send(jthis, Z_jm__move_2, JV.[jI(0), v_l__diffY]);
             if jxp return JNULL;
         } else {
-            jss_JcGraphics();
-            if jxp return JNULL;
+            #if !jck_X_JcGraphics_f_VCENTER {
+                jss_JcGraphics();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcGraphics[X_JcGraphics_f_VCENTER];
             if jr_jeq(v_l__anchor, jt1) {
                 jt1 = jr_getf(jthis, Q_f__logUtil);
@@ -451,8 +457,10 @@ i_JcScrollMapPlayerGameInput_m_jm__initInputProcessors_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3: JV;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_UP {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_UP];
     jt3 = s_JcScrollMapUpGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -460,8 +468,10 @@ i_JcScrollMapPlayerGameInput_m_jm__initInputProcessors_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_DOWN {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_DOWN];
     jt3 = s_JcScrollMapDownGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -469,8 +479,10 @@ i_JcScrollMapPlayerGameInput_m_jm__initInputProcessors_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM9];
     jt3 = s_JcScrollMapRightGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -478,8 +490,10 @@ i_JcScrollMapPlayerGameInput_m_jm__initInputProcessors_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt1 = jr_getf(jthis, Q_f__inputProcessorArray);
     if jxp return JNULL;
-    jss_JcCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM7];
     jt3 = s_JcScrollMapLeftGameInputProcessor_m_jnew_1(jthis);
     if jxp return JNULL;
@@ -500,8 +514,10 @@ i_JcScrollMapPlayerGameInput_m_jm__processInputKey_1 :: (jthis: JV, a1: JV) -> J
     if jxp return JNULL;
     jt3 = s_JcAllBinaryGameLayerManager_m_jm__getNullInstance_0();
     if jxp return JNULL;
-    jss_JcGameKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent();
+        if jxp return JNULL;
+    }
     jt4 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
     jt5 = jr_send(jt2, Z_jm__processEvent_2, JV.[jt3, jt4]);
     if jxp return JNULL;

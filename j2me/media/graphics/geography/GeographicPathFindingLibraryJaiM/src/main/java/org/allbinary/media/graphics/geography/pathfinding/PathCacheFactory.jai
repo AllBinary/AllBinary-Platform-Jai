@@ -11,6 +11,7 @@
 //@fld Q_f__hashtable
 jsv_JcPathCacheFactory: [1] JV;
 X_JcPathCacheFactory_f_pathFactory :: 0;
+jck_X_JcPathCacheFactory_f_pathFactory :: false;
 jsd_JcPathCacheFactory :: () {
     jsv_JcPathCacheFactory[0] = JNULL;
 }

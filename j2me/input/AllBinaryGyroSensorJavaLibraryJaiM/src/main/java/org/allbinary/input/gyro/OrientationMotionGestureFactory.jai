@@ -10,6 +10,7 @@
 //@fld Q_f__ROLL__RIGHT
 jsv_JcOrientationMotionGestureFactory: [1] JV;
 X_JcOrientationMotionGestureFactory_f_instance :: 0;
+jck_X_JcOrientationMotionGestureFactory_f_instance :: false;
 jsd_JcOrientationMotionGestureFactory :: () {
     jsv_JcOrientationMotionGestureFactory[0] = JNULL;
 }

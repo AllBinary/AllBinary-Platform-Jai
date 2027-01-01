@@ -10,6 +10,7 @@
 //@fld Q_f__MULTIPLY
 jsv_JcMathData: [1] JV;
 X_JcMathData_f_instance :: 0;
+jck_X_JcMathData_f_instance :: false;
 jsd_JcMathData :: () {
     jsv_JcMathData[0] = JNULL;
 }

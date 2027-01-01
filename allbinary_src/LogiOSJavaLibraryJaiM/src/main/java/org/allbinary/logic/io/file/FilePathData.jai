@@ -6,6 +6,7 @@
 //@fld Q_f__PATH__START
 jsv_JcFilePathData: [1] JV;
 X_JcFilePathData_f_instance :: 0;
+jck_X_JcFilePathData_f_instance :: false;
 jsd_JcFilePathData :: () {
     jsv_JcFilePathData[0] = JNULL;
 }
@@ -85,27 +86,37 @@ i_JcFilePathData_m_jinit__JcFilePathData_0 :: (jthis: JV) -> JV {
     jt1, jt2, jt3, jt4, jt5: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
-    jss_JcFile();
-    if jxp return JNULL;
+    #if !jck_X_JcFile_f_separatorChar {
+        jss_JcFile();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFile[X_JcFile_f_separatorChar];
     jr_setf(jthis, Q_f__SEPARATORCHAR, jt1);
     if jxp return JNULL;
-    jss_JcFile();
-    if jxp return JNULL;
+    #if !jck_X_JcFile_f_separator {
+        jss_JcFile();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcFile[X_JcFile_f_separator];
     jr_setf(jthis, Q_f__PATH__START, jt1);
     if jxp return JNULL;
-    jss_JcFile();
-    if jxp return JNULL;
-    jt1 = jsv_JcFile[X_JcFile_f_separatorChar];
-    if jr_jeq(jt1, jI(92)) {
+    #if !jck_X_JcFile_f_separatorChar {
         jss_JcFile();
         if jxp return JNULL;
+    }
+    jt1 = jsv_JcFile[X_JcFile_f_separatorChar];
+    if jr_jeq(jt1, jI(92)) {
+        #if !jck_X_JcFile_f_separator {
+            jss_JcFile();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcFile[X_JcFile_f_separator];
         jt2 = jr_str(jt1);
         if jxp return JNULL;
-        jss_JcFile();
-        if jxp return JNULL;
+        #if !jck_X_JcFile_f_separator {
+            jss_JcFile();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcFile[X_JcFile_f_separator];
         jt4 = jr_str(jt3);
         if jxp return JNULL;

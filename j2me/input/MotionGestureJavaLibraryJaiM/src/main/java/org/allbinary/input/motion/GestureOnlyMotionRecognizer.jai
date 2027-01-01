@@ -9,7 +9,9 @@
 //@fld Q_f__id
 jsv_JcGestureOnlyMotionRecognizer: [2] JV;
 X_JcGestureOnlyMotionRecognizer_f_index :: 0;
+jck_X_JcGestureOnlyMotionRecognizer_f_index :: false;
 X_JcGestureOnlyMotionRecognizer_f_pointCircularPool :: 1;
+jck_X_JcGestureOnlyMotionRecognizer_f_pointCircularPool :: false;
 jsd_JcGestureOnlyMotionRecognizer :: () {
     jsv_JcGestureOnlyMotionRecognizer[0] = jI(0);
     jsv_JcGestureOnlyMotionRecognizer[1] = JNULL;

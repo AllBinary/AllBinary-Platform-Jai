@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullShaderComposite_8
 jsv_JcNullShaderComposite: [1] JV;
 X_JcNullShaderComposite_f_instance :: 0;
+jck_X_JcNullShaderComposite_f_instance :: false;
 jsd_JcNullShaderComposite :: () {
     jsv_JcNullShaderComposite[0] = JNULL;
 }

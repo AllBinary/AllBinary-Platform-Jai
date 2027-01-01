@@ -6,6 +6,7 @@
 //@sel Z_jm__onCompleteMotionGestureInputEvent_1
 jsv_JcNoCompleteMotionGestureInputEventListener: [1] JV;
 X_JcNoCompleteMotionGestureInputEventListener_f_instance :: 0;
+jck_X_JcNoCompleteMotionGestureInputEventListener_f_instance :: false;
 jsd_JcNoCompleteMotionGestureInputEventListener :: () {
     jsv_JcNoCompleteMotionGestureInputEventListener[0] = JNULL;
 }

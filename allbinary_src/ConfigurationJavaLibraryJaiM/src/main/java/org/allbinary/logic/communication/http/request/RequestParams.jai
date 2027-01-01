@@ -255,8 +255,10 @@ i_JcRequestParams_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jb1: bool;
     jex1: JV;
     while jty1 := true {
-        jss_JcRequestData();
-        if jxp break jty1;
+        #if !jck_X_JcRequestData_f_REQUEST {
+            jss_JcRequestData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcRequestData[X_JcRequestData_f_REQUEST];
         jt2 = jr_send(v_l__document, Z_jm__createElement_1, JV.[jt1]);
         if jxp break jty1;
@@ -313,8 +315,10 @@ i_JcRequestParams_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
             if jxp break jty1;
             jt3 = jr_send(jt1, Z_jm__putF_3, JV.[jt2, jthis, jr_s("toXmlNode(document)")]);
             if jxp break jty1;
-            jss_JcRequestData();
-            if jxp break jty1;
+            #if !jck_X_JcRequestData_f_PARAMETER {
+                jss_JcRequestData();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcRequestData[X_JcRequestData_f_PARAMETER];
             jt2 = jr_rt_newString_1(v_l__key);
             if jxp break jty1;

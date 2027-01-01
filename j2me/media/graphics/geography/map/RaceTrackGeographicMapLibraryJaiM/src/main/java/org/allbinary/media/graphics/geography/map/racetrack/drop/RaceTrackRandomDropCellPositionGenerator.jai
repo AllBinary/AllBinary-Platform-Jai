@@ -13,6 +13,7 @@
 //@fld Q_f__cellHeight
 jsv_JcRaceTrackRandomDropCellPositionGenerator: [1] JV;
 X_JcRaceTrackRandomDropCellPositionGenerator_f_SINGLETON :: 0;
+jck_X_JcRaceTrackRandomDropCellPositionGenerator_f_SINGLETON :: false;
 jsd_JcRaceTrackRandomDropCellPositionGenerator :: () {
     jsv_JcRaceTrackRandomDropCellPositionGenerator[0] = JNULL;
 }

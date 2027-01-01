@@ -85,8 +85,10 @@ i_JcGameKeyFromMotionGestureEventListener_m_jinit__JcGameKeyFromMotionGestureEve
     if jxp return JNULL;
     jr_setf(jthis, Q_f__logUtil, jt1);
     if jxp return JNULL;
-    jss_JcGameKeyEvent();
-    if jxp return JNULL;
+    #if !jck_X_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
     jr_setf(jthis, Q_f__previousGameKeyEvent, jt1);
     if jxp return JNULL;
@@ -132,8 +134,10 @@ i_JcGameKeyFromMotionGestureEventListener_m_jm__onCompleteMotionGestureInputEven
         if !jr_jeq(v_l__gameKeyEvent, jt1) {
             jt1 = jr_getf(jthis, Q_f__previousGameKeyEvent);
             if jxp break jty1;
-            jss_JcGameKeyEvent();
-            if jxp break jty1;
+            #if !jck_X_JcGameKeyEvent_f_NONE {
+                jss_JcGameKeyEvent();
+                if jxp break jty1;
+            }
             jt2 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
             if !jr_jeq(jt1, jt2) {
                 jt1 = s_JcUpGameKeyEventHandler_m_jm__getInstance_0();
@@ -147,8 +151,10 @@ i_JcGameKeyFromMotionGestureEventListener_m_jm__onCompleteMotionGestureInputEven
             if jxp break jty1;
             jb1 = !jr_jeq(v_l__gameKeyEvent, JNULL);
             if jb1 {
-                jss_JcGameKeyEvent();
-                if jxp break jty1;
+                #if !jck_X_JcGameKeyEvent_f_NONE {
+                    jss_JcGameKeyEvent();
+                    if jxp break jty1;
+                }
                 jt1 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
                 jb1 = !jr_jeq(v_l__gameKeyEvent, jt1);
             }

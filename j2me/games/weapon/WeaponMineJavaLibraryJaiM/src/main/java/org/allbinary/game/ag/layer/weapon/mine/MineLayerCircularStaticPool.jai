@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcMineLayerCircularStaticPool_0
 jsv_JcMineLayerCircularStaticPool: [1] JV;
 X_JcMineLayerCircularStaticPool_f_WEAPON__LAYER__CIRCULAR__STATIC__POOL :: 0;
+jck_X_JcMineLayerCircularStaticPool_f_WEAPON__LAYER__CIRCULAR__STATIC__POOL :: false;
 jsd_JcMineLayerCircularStaticPool :: () {
     jsv_JcMineLayerCircularStaticPool[0] = JNULL;
 }

@@ -5,6 +5,7 @@
 //@sel Z_jm__isRunning_0
 jsv_JcNullABRunnable: [1] JV;
 X_JcNullABRunnable_f_instance :: 0;
+jck_X_JcNullABRunnable_f_instance :: false;
 jsd_JcNullABRunnable :: () {
     jsv_JcNullABRunnable[0] = JNULL;
 }

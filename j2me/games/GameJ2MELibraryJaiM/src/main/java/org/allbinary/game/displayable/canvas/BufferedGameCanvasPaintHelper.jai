@@ -12,8 +12,10 @@
 //@fld Q_f__anchor
 jsv_JcBufferedGameCanvasPaintHelper: [1] JV;
 X_JcBufferedGameCanvasPaintHelper_f_MAX__IMAGES :: 0;
+jck_X_JcBufferedGameCanvasPaintHelper_f_MAX__IMAGES :: true;
 jsd_JcBufferedGameCanvasPaintHelper :: () {
     jsv_JcBufferedGameCanvasPaintHelper[0] = jI(0);
+    s_JcBufferedGameCanvasPaintHelper_m_jclinitBlockConst_0();
 }
 jci_JcBufferedGameCanvasPaintHelper: bool;
 jcf_JcBufferedGameCanvasPaintHelper: bool;
@@ -91,8 +93,10 @@ i_JcBufferedGameCanvasPaintHelper_m_jinit__JcBufferedGameCanvasPaintHelper_1 :: 
     jt1, jt2, jt3, jt4: JV;
     jt1 = i_JcProcessPaintable_m_jinit__JcProcessPaintable_0(jthis);
     if jxp return JNULL;
-    jss_JcNullCanvas();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCanvas_f_NULL__CANVAS {
+        jss_JcNullCanvas();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullCanvas[X_JcNullCanvas_f_NULL__CANVAS];
     jr_setf(jthis, Q_f__gameCanvas, jt1);
     if jxp return JNULL;
@@ -101,8 +105,10 @@ i_JcBufferedGameCanvasPaintHelper_m_jinit__JcBufferedGameCanvasPaintHelper_1 :: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__offScreenImage, jt2);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     jr_setf(jthis, Q_f__previousImage, jt1);
     if jxp return JNULL;
@@ -119,8 +125,10 @@ i_JcBufferedGameCanvasPaintHelper_m_jinit__JcBufferedGameCanvasPaintHelper_1 :: 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__drawCircularIndexUtil, jt4);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;
@@ -177,6 +185,10 @@ i_JcBufferedGameCanvasPaintHelper_m_jm__paint_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt3 = jr_send(v_l__graphics, Z_jm__drawImage_4, JV.[jt1, jI(0), jI(0), jt2]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcBufferedGameCanvasPaintHelper_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcBufferedGameCanvasPaintHelper[X_JcBufferedGameCanvasPaintHelper_f_MAX__IMAGES] = jI(4);
     return JNULL;
 }
 

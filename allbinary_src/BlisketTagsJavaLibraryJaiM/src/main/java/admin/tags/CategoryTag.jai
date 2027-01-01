@@ -151,8 +151,10 @@ i_JcCategoryTag_m_jm__viewCategory_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to view a Category");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -220,8 +222,10 @@ i_JcCategoryTag_m_jm__viewCategories_0 :: (jthis: JV) -> JV {
             jxv = JNULL;
             v_l__e = jex1;
             v_l__error = jr_s("Failed to view a Categories");
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -279,8 +283,10 @@ i_JcCategoryTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                     jt1 = jr_send(jthis, Z_jm__viewCategory_0, JV.[]);
                     if jxp break jty1;
                     v_l__output = jt1;
-                    jss_JcLogConfigTypes();
-                    if jxp break jty1;
+                    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes();
+                        if jxp break jty1;
+                    }
                     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                     if jxp break jty1;
@@ -309,8 +315,10 @@ i_JcCategoryTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                         jt1 = jr_send(jthis, Z_jm__viewCategories_0, JV.[]);
                         if jxp break jty1;
                         v_l__output = jt1;
-                        jss_JcLogConfigTypes();
-                        if jxp break jty1;
+                        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                            jss_JcLogConfigTypes();
+                            if jxp break jty1;
+                        }
                         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
                         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
                         if jxp break jty1;
@@ -334,8 +342,10 @@ i_JcCategoryTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
                 }
             }
         }
-        jss_JcTableTag();
-        if jxp break jty1;
+        #if !jck_X_JcTableTag_f_SKIP__BODY {
+            jss_JcTableTag();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcTableTag[X_JcTableTag_f_SKIP__BODY];
         return jt1;
         break jty1;
@@ -350,8 +360,10 @@ i_JcCategoryTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTableTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTableTag_f_SKIP__BODY {
+                jss_JcTableTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTableTag[X_JcTableTag_f_SKIP__BODY];
             return jt1;
         } else if jr_catch_match(jex1, string.["JcException"]) {
@@ -362,8 +374,10 @@ i_JcCategoryTag_m_jm__doStartTag_0 :: (jthis: JV) -> JV {
             if jxp return JNULL;
             jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(jt1, v_l__e);
             if jxp return JNULL;
-            jss_JcTableTag();
-            if jxp return JNULL;
+            #if !jck_X_JcTableTag_f_SKIP__BODY {
+                jss_JcTableTag();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcTableTag[X_JcTableTag_f_SKIP__BODY];
             return jt1;
         }

@@ -17,17 +17,29 @@
 //@fld Q_f__latePercent
 jsv_JcFrameQuality: [12] JV;
 X_JcFrameQuality_f_LEGACY :: 0;
+jck_X_JcFrameQuality_f_LEGACY :: true;
 X_JcFrameQuality_f_LOW :: 1;
+jck_X_JcFrameQuality_f_LOW :: true;
 X_JcFrameQuality_f_MEDIUM :: 2;
+jck_X_JcFrameQuality_f_MEDIUM :: true;
 X_JcFrameQuality_f_HIGH :: 3;
+jck_X_JcFrameQuality_f_HIGH :: true;
 X_JcFrameQuality_f_ULTRA :: 4;
+jck_X_JcFrameQuality_f_ULTRA :: true;
 X_JcFrameQuality_f_NONE :: 5;
+jck_X_JcFrameQuality_f_NONE :: true;
 X_JcFrameQuality_f_DEMO :: 6;
+jck_X_JcFrameQuality_f_DEMO :: true;
 X_JcFrameQuality_f_GAME__START :: 7;
+jck_X_JcFrameQuality_f_GAME__START :: true;
 X_JcFrameQuality_f_NAMES :: 8;
+jck_X_JcFrameQuality_f_NAMES :: false;
 X_JcFrameQuality_f_WINDOW__MS :: 9;
+jck_X_JcFrameQuality_f_WINDOW__MS :: true;
 X_JcFrameQuality_f_CLOCK__TOLERANCE__MS :: 10;
+jck_X_JcFrameQuality_f_CLOCK__TOLERANCE__MS :: true;
 X_JcFrameQuality_f_LATE__LIMIT__PERCENT :: 11;
+jck_X_JcFrameQuality_f_LATE__LIMIT__PERCENT :: true;
 jsd_JcFrameQuality :: () {
     jsv_JcFrameQuality[0] = jI(0);
     jsv_JcFrameQuality[1] = jI(0);
@@ -41,6 +53,7 @@ jsd_JcFrameQuality :: () {
     jsv_JcFrameQuality[9] = jI(0);
     jsv_JcFrameQuality[10] = jI(0);
     jsv_JcFrameQuality[11] = jI(0);
+    s_JcFrameQuality_m_jclinitBlockConst_0();
 }
 jci_JcFrameQuality: bool;
 jcf_JcFrameQuality: bool;
@@ -367,5 +380,19 @@ i_JcFrameQuality_m_jm__sample_4 :: (jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -
     jt3 = jr_rt_math__max_2(jt1, jt2);
     if jxp return JNULL;
     return jt3;
+}
+s_JcFrameQuality_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcFrameQuality[X_JcFrameQuality_f_LEGACY] = jI(0);
+    jsv_JcFrameQuality[X_JcFrameQuality_f_LOW] = jI(1);
+    jsv_JcFrameQuality[X_JcFrameQuality_f_MEDIUM] = jI(2);
+    jsv_JcFrameQuality[X_JcFrameQuality_f_HIGH] = jI(3);
+    jsv_JcFrameQuality[X_JcFrameQuality_f_ULTRA] = jI(4);
+    jsv_JcFrameQuality[X_JcFrameQuality_f_NONE] = jI(0);
+    jsv_JcFrameQuality[X_JcFrameQuality_f_DEMO] = jI(1);
+    jsv_JcFrameQuality[X_JcFrameQuality_f_GAME__START] = jI(2);
+    jsv_JcFrameQuality[X_JcFrameQuality_f_WINDOW__MS] = jI(3000);
+    jsv_JcFrameQuality[X_JcFrameQuality_f_CLOCK__TOLERANCE__MS] = jI(1);
+    jsv_JcFrameQuality[X_JcFrameQuality_f_LATE__LIMIT__PERCENT] = jI(20);
+    return JNULL;
 }
 

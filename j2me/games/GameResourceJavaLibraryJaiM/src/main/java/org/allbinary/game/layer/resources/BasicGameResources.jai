@@ -10,6 +10,7 @@
 //@fld Q_f__RESOURCE__DESTROY
 jsv_JcBasicGameResources: [1] JV;
 X_JcBasicGameResources_f_stringBuffer :: 0;
+jck_X_JcBasicGameResources_f_stringBuffer :: false;
 jsd_JcBasicGameResources :: () {
     jsv_JcBasicGameResources[0] = JNULL;
 }

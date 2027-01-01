@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPostLoadPlatformImage_0
 jsv_JcPostLoadPlatformImage: [1] JV;
 X_JcPostLoadPlatformImage_f_instance :: 0;
+jck_X_JcPostLoadPlatformImage_f_instance :: false;
 jsd_JcPostLoadPlatformImage :: () {
     jsv_JcPostLoadPlatformImage[0] = JNULL;
 }

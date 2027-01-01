@@ -105,8 +105,10 @@ i_JcSpinnerAI_m_jm__processAI_1 :: (jthis: JV, a1: JV) -> JV {
         jr_setf(jthis, Q_f__isEven, jB(false));
         if jxp return JNULL;
     } else {
-        jss_JcCanvas();
-        if jxp return JNULL;
+        #if !jck_X_JcCanvas_f_KEY__NUM1 {
+            jss_JcCanvas();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcCanvas[X_JcCanvas_f_KEY__NUM1];
         jt2 = jr_supsend(jthis, jdesc_JcBasicAI(), Z_jm__processKeyAI_1, JV.[jt1]);
         if jxp return JNULL;

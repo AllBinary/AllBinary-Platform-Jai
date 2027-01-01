@@ -10,6 +10,7 @@
 //@fld Q_f__TOTAL
 jsv_JcStoreFrontOrdersHistoryStatisticsData: [1] JV;
 X_JcStoreFrontOrdersHistoryStatisticsData_f_instance :: 0;
+jck_X_JcStoreFrontOrdersHistoryStatisticsData_f_instance :: false;
 jsd_JcStoreFrontOrdersHistoryStatisticsData :: () {
     jsv_JcStoreFrontOrdersHistoryStatisticsData[0] = JNULL;
 }

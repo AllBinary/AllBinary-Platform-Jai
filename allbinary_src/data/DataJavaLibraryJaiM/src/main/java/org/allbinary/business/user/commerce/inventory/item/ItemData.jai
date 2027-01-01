@@ -4,8 +4,10 @@
 //@sel Z_jinit__JcItemData_0
 jsv_JcItemData: [1] JV;
 X_JcItemData_f_ITEM :: 0;
+jck_X_JcItemData_f_ITEM :: true;
 jsd_JcItemData :: () {
     jsv_JcItemData[0] = JNULL;
+    s_JcItemData_m_jclinitBlockConst_0();
 }
 jci_JcItemData: bool;
 jcf_JcItemData: bool;
@@ -71,6 +73,10 @@ i_JcItemData_m_jinit__JcItemData_0 :: (jthis: JV) -> JV {
     jt1: JV;
     jt1 = i_JObject_m_jinit__JObject_0(jthis);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcItemData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcItemData[X_JcItemData_f_ITEM] = jr_s("ITEM");
     return JNULL;
 }
 

@@ -8,6 +8,7 @@
 //@sel Z_jm__difference_1
 jsv_JcNoHardware: [1] JV;
 X_JcNoHardware_f_instance :: 0;
+jck_X_JcNoHardware_f_instance :: false;
 jsd_JcNoHardware :: () {
     jsv_JcNoHardware[0] = JNULL;
 }

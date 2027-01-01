@@ -20,6 +20,7 @@
 //@fld Q_f__DRAGGABLE
 jsv_JcRTSGameStrings: [1] JV;
 X_JcRTSGameStrings_f_instance :: 0;
+jck_X_JcRTSGameStrings_f_instance :: false;
 jsd_JcRTSGameStrings :: () {
     jsv_JcRTSGameStrings[0] = JNULL;
 }

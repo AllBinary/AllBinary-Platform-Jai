@@ -133,8 +133,10 @@ i_JcAndroidTitleProgressBar_m_jinit__JcAndroidTitleProgressBar_3 :: (jthis: JV, 
     if jxp return JNULL;
     jr_setf(jthis, Q_f__progressDialogSetProgressRunnable, jt1);
     if jxp return JNULL;
-    jss_JcNullProgressActivity();
-    if jxp return JNULL;
+    #if !jck_X_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY {
+        jss_JcNullProgressActivity();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullProgressActivity[X_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY];
     jr_setf(jthis, Q_f__progressActivity, jt1);
     if jxp return JNULL;
@@ -152,8 +154,10 @@ i_JcAndroidTitleProgressBar_m_jm__isInitialized_0 :: (jthis: JV) -> JV {
     jt1, jt2: JV;
     jt1 = jr_getf(jthis, Q_f__progressActivity);
     if jxp return JNULL;
-    jss_JcNullProgressActivity();
-    if jxp return JNULL;
+    #if !jck_X_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY {
+        jss_JcNullProgressActivity();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcNullProgressActivity[X_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY];
     if !jr_jeq(jt1, jt2) {
         return jB(true);

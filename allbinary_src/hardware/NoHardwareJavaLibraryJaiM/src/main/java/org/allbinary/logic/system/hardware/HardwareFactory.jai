@@ -6,6 +6,7 @@
 //@fld Q_f__SINGLETON
 jsv_JcHardwareFactory: [1] JV;
 X_JcHardwareFactory_f_instance :: 0;
+jck_X_JcHardwareFactory_f_instance :: false;
 jsd_JcHardwareFactory :: () {
     jsv_JcHardwareFactory[0] = JNULL;
 }

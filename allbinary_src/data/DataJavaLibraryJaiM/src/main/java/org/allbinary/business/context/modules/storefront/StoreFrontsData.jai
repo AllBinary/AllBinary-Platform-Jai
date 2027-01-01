@@ -11,6 +11,7 @@
 //@fld Q_f__FORUM
 jsv_JcStoreFrontsData: [1] JV;
 X_JcStoreFrontsData_f_instance :: 0;
+jck_X_JcStoreFrontsData_f_instance :: false;
 jsd_JcStoreFrontsData :: () {
     jsv_JcStoreFrontsData[0] = JNULL;
 }

@@ -8,6 +8,7 @@
 //@fld Q_f__gameKeyFactory
 jsv_JcCheatGameInputProcessor: [1] JV;
 X_JcCheatGameInputProcessor_f_inputProcessor :: 0;
+jck_X_JcCheatGameInputProcessor_f_inputProcessor :: false;
 jsd_JcCheatGameInputProcessor :: () {
     jsv_JcCheatGameInputProcessor[0] = JNULL;
 }
@@ -46,8 +47,10 @@ jcb_JcCheatGameInputProcessor :: () -> JV {
     jt1: JV;
     jt1 = s_JcPlayerGameInput_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcSpecialGameInputFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcSpecialGameInputFactory_f_NO__SPECIAL__GAME__INPUT {
+        jss_JcSpecialGameInputFactory();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSpecialGameInputFactory[X_JcSpecialGameInputFactory_f_NO__SPECIAL__GAME__INPUT];
     jsv_JcCheatGameInputProcessor[X_JcCheatGameInputProcessor_f_inputProcessor] = jt1;
     return JNULL;
@@ -221,8 +224,10 @@ i_JcCheatGameInputProcessor_m_jm__update_0 :: (jthis: JV) -> JV {
                             if jxp break jty1;
                             if jr_jeq(v_l__key, jt3) {
                                 jt1 = jsv_JcCheatGameInputProcessor[X_JcCheatGameInputProcessor_f_inputProcessor];
-                                jss_JcGameKeyEvent();
-                                if jxp break jty1;
+                                #if !jck_X_JcGameKeyEvent_f_NONE {
+                                    jss_JcGameKeyEvent();
+                                    if jxp break jty1;
+                                }
                                 jt2 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
                                 jt3 = jr_send(jt1, Z_jm__special1_2, JV.[v_l__gameLayerManager, jt2]);
                                 if jxp break jty1;
@@ -236,8 +241,10 @@ i_JcCheatGameInputProcessor_m_jm__update_0 :: (jthis: JV) -> JV {
                                 if jxp break jty1;
                                 if jr_jeq(v_l__key, jt3) {
                                     jt1 = jsv_JcCheatGameInputProcessor[X_JcCheatGameInputProcessor_f_inputProcessor];
-                                    jss_JcGameKeyEvent();
-                                    if jxp break jty1;
+                                    #if !jck_X_JcGameKeyEvent_f_NONE {
+                                        jss_JcGameKeyEvent();
+                                        if jxp break jty1;
+                                    }
                                     jt2 = jsv_JcGameKeyEvent[X_JcGameKeyEvent_f_NONE];
                                     jt3 = jr_send(jt1, Z_jm__special2_2, JV.[v_l__gameLayerManager, jt2]);
                                     if jxp break jty1;

@@ -12,8 +12,10 @@
 //@fld Q_f__index
 jsv_JcSequenceAI: [1] JV;
 X_JcSequenceAI_f_SEQUENCE__AI :: 0;
+jck_X_JcSequenceAI_f_SEQUENCE__AI :: true;
 jsd_JcSequenceAI :: () {
     jsv_JcSequenceAI[0] = JNULL;
+    s_JcSequenceAI_m_jclinitBlockConst_0();
 }
 jci_JcSequenceAI: bool;
 jcf_JcSequenceAI: bool;
@@ -131,8 +133,10 @@ i_JcSequenceAI_m_jm__next_0 :: (jthis: JV) -> JV {
     v_l__artificialIntelligenceInterface = jt1;
     jt1 = jr_send(v_l__artificialIntelligenceInterface, Z_jm__getId_0, JV.[]);
     if jxp return JNULL;
-    jss_JcArtificialIntelligence();
-    if jxp return JNULL;
+    #if !jck_X_JcArtificialIntelligence_f_AI__ID {
+        jss_JcArtificialIntelligence();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcArtificialIntelligence[X_JcArtificialIntelligence_f_AI__ID];
     if jr_jeq(jt1, jt2) {
         v_l__artificialIntelligenceTransitionInterface = v_l__artificialIntelligenceInterface;
@@ -191,5 +195,9 @@ i_JcSequenceAI_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_send(v_l__stringBuffer, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt1;
+}
+s_JcSequenceAI_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcSequenceAI[X_JcSequenceAI_f_SEQUENCE__AI] = jr_s("Sequence AI");
+    return JNULL;
 }
 

@@ -5,6 +5,7 @@
 //@sel Z_jm__isValid_2
 jsv_JcParentInventoryTagHelper: [1] JV;
 X_JcParentInventoryTagHelper_f_instance :: 0;
+jck_X_JcParentInventoryTagHelper_f_instance :: false;
 jsd_JcParentInventoryTagHelper :: () {
     jsv_JcParentInventoryTagHelper[0] = JNULL;
 }

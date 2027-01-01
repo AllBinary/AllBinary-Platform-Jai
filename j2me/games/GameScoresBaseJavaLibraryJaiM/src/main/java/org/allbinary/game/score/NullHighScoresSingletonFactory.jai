@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullHighScoresSingletonFactory_0
 jsv_JcNullHighScoresSingletonFactory: [1] JV;
 X_JcNullHighScoresSingletonFactory_f_SINGLETON :: 0;
+jck_X_JcNullHighScoresSingletonFactory_f_SINGLETON :: false;
 jsd_JcNullHighScoresSingletonFactory :: () {
     jsv_JcNullHighScoresSingletonFactory[0] = JNULL;
 }

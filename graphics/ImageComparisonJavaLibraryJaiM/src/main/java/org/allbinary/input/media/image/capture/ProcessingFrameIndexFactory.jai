@@ -4,7 +4,9 @@
 //@sel Z_jinit__JcProcessingFrameIndexFactory_0
 jsv_JcProcessingFrameIndexFactory: [2] JV;
 X_JcProcessingFrameIndexFactory_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcProcessingFrameIndexFactory_f_CLASS__LOCK__OBJECT :: false;
 X_JcProcessingFrameIndexFactory_f_currentFrame :: 1;
+jck_X_JcProcessingFrameIndexFactory_f_currentFrame :: false;
 jsd_JcProcessingFrameIndexFactory :: () {
     jsv_JcProcessingFrameIndexFactory[0] = JNULL;
     jsv_JcProcessingFrameIndexFactory[1] = jI(0);

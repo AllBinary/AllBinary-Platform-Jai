@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcLicenseRegistrationUtil_0
 jsv_JcLicenseRegistrationUtil: [1] JV;
 X_JcLicenseRegistrationUtil_f_CLASS__LOCK__OBJECT :: 0;
+jck_X_JcLicenseRegistrationUtil_f_CLASS__LOCK__OBJECT :: false;
 jsd_JcLicenseRegistrationUtil :: () {
     jsv_JcLicenseRegistrationUtil[0] = JNULL;
 }

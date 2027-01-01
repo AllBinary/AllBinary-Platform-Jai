@@ -92,13 +92,17 @@ i_JcFakeLayerManager_m_jinit__JcFakeLayerManager_1 :: (jthis: JV, a1: JV) -> JV 
     if jxp return JNULL;
     jt5 = i_JcAllBinaryGameLayerManager_m_jinit__JcAllBinaryGameLayerManager_3(jthis, jt2, jt4, v_l__gameInfo);
     if jxp return JNULL;
-    jss_JcBasicGeographicMap();
-    if jxp return JNULL;
+    #if !jck_X_JcBasicGeographicMap_f_NULL__BASIC__GEOGRAPHIC__MAP__ARRAY {
+        jss_JcBasicGeographicMap();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcBasicGeographicMap[X_JcBasicGeographicMap_f_NULL__BASIC__GEOGRAPHIC__MAP__ARRAY];
     jr_setf(jthis, Q_f__geographicMapInterfaceArray, jt1);
     if jxp return JNULL;
-    jss_JcGeographicMapCellType();
-    if jxp return JNULL;
+    #if !jck_X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY {
+        jss_JcGeographicMapCellType();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcGeographicMapCellType[X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY];
     jr_setf(jthis, Q_f__cachedGeographicMapCellTypes, jt1);
     if jxp return JNULL;

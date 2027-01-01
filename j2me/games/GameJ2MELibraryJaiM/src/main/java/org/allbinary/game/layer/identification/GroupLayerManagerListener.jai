@@ -20,6 +20,7 @@
 //@fld Q_f__list
 jsv_JcGroupLayerManagerListener: [1] JV;
 X_JcGroupLayerManagerListener_f_SINGLETON :: 0;
+jck_X_JcGroupLayerManagerListener_f_SINGLETON :: false;
 jsd_JcGroupLayerManagerListener :: () {
     jsv_JcGroupLayerManagerListener[0] = JNULL;
 }

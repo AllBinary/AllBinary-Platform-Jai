@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPointFactory_0
 jsv_JcPointFactory: [1] JV;
 X_JcPointFactory_f_pointArray :: 0;
+jck_X_JcPointFactory_f_pointArray :: false;
 jsd_JcPointFactory :: () {
     jsv_JcPointFactory[0] = JNULL;
 }

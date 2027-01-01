@@ -82,13 +82,17 @@ i_JcImageMiniMapLayer_m_jinit__JcImageMiniMapLayer_2 :: (jthis: JV, a1: JV, a2: 
     jt1: JV;
     jt1 = i_JcMiniMapLayer_m_jinit__JcMiniMapLayer_2(jthis, v_l__geographicMapInterface, v_l__viewPosition);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     jr_setf(jthis, Q_f__image__ImageMiniMapLayer, jt1);
     if jxp return JNULL;
-    jss_JcAnchor();
-    if jxp return JNULL;
+    #if !jck_X_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcAnchor[X_JcAnchor_f_TOP__LEFT];
     jr_setf(jthis, Q_f__anchor, jt1);
     if jxp return JNULL;

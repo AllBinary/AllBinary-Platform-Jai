@@ -5,8 +5,11 @@
 //@sel Z_jm__initCommands_1
 jsv_JcInGameOptionsForm: [3] JV;
 X_JcInGameOptionsForm_f_DISPLAY :: 0;
+jck_X_JcInGameOptionsForm_f_DISPLAY :: false;
 X_JcInGameOptionsForm_f_SAVE :: 1;
+jck_X_JcInGameOptionsForm_f_SAVE :: false;
 X_JcInGameOptionsForm_f_DEFAULT :: 2;
+jck_X_JcInGameOptionsForm_f_DEFAULT :: false;
 jsd_JcInGameOptionsForm :: () {
     jsv_JcInGameOptionsForm[0] = JNULL;
     jsv_JcInGameOptionsForm[1] = JNULL;
@@ -48,8 +51,10 @@ jcb_JcInGameOptionsForm :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Options In Game"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -58,8 +63,10 @@ jcb_JcInGameOptionsForm :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Save"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -68,8 +75,10 @@ jcb_JcInGameOptionsForm :: () -> JV {
     if jxp return JNULL;
     jt2 = jr_getf(jt1, Q_f__EMPTY__STRING);
     if jxp return JNULL;
-    jss_JcCommand();
-    if jxp return JNULL;
+    #if !jck_X_JcCommand_f_SCREEN {
+        jss_JcCommand();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcCommand[X_JcCommand_f_SCREEN];
     jt4 = s_JcCommand_m_jnew_4(jr_s("Default"), jt2, jt3, jI(1));
     if jxp return JNULL;
@@ -135,8 +144,10 @@ i_JcInGameOptionsForm_m_jinit__JcInGameOptionsForm_4 :: (jthis: JV, a1: JV, a2: 
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__get_0, JV.[]);
     if jxp return JNULL;
-    jss_JcChoice();
-    if jxp return JNULL;
+    #if !jck_X_JcChoice_f_EXCLUSIVE {
+        jss_JcChoice();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcChoice[X_JcChoice_f_EXCLUSIVE];
     jt4 = jr_send(v_l__gameFeatureFormUtil, Z_jm__addChoiceGroup_3, JV.[jthis, jt2, jt3]);
     if jxp return JNULL;
@@ -144,8 +155,10 @@ i_JcInGameOptionsForm_m_jinit__JcInGameOptionsForm_4 :: (jthis: JV, a1: JV, a2: 
     if jxp return JNULL;
     jt2 = jr_send(jt1, Z_jm__get_0, JV.[]);
     if jxp return JNULL;
-    jss_JcChoice();
-    if jxp return JNULL;
+    #if !jck_X_JcChoice_f_MULTIPLE {
+        jss_JcChoice();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcChoice[X_JcChoice_f_MULTIPLE];
     jt4 = jr_send(v_l__gameFeatureFormUtil, Z_jm__addChoiceGroup_3, JV.[jthis, jt2, jt3]);
     if jxp return JNULL;

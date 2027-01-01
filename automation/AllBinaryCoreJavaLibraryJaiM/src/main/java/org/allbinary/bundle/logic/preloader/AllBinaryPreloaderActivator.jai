@@ -9,10 +9,13 @@
 //@fld Q_f__commonStrings
 jsv_JcAllBinaryPreloaderActivator: [2] JV;
 X_JcAllBinaryPreloaderActivator_f_context :: 0;
+jck_X_JcAllBinaryPreloaderActivator_f_context :: false;
 X_JcAllBinaryPreloaderActivator_f_CRYPT__REGISTRY__NAME :: 1;
+jck_X_JcAllBinaryPreloaderActivator_f_CRYPT__REGISTRY__NAME :: true;
 jsd_JcAllBinaryPreloaderActivator :: () {
     jsv_JcAllBinaryPreloaderActivator[0] = JNULL;
     jsv_JcAllBinaryPreloaderActivator[1] = JNULL;
+    s_JcAllBinaryPreloaderActivator_m_jclinitBlockConst_0();
 }
 jci_JcAllBinaryPreloaderActivator: bool;
 jcf_JcAllBinaryPreloaderActivator: bool;
@@ -188,6 +191,10 @@ i_JcAllBinaryPreloaderActivator_m_jm__stop_1 :: (jthis: JV, a1: JV) -> JV {
     if jxp return JNULL;
     jt4 = jr_send(jt1, Z_jm__putF_3, JV.[jt3, jthis, jr_s("stop")]);
     if jxp return JNULL;
+    return JNULL;
+}
+s_JcAllBinaryPreloaderActivator_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcAllBinaryPreloaderActivator[X_JcAllBinaryPreloaderActivator_f_CRYPT__REGISTRY__NAME] = jr_s("bundle.abcs.logic.system.loader.CryptService");
     return JNULL;
 }
 

@@ -7,6 +7,7 @@
 //@sel Z_jm__getSetAsArray_1
 jsv_JcJ2SEUtil: [1] JV;
 X_JcJ2SEUtil_f_instance :: 0;
+jck_X_JcJ2SEUtil_f_instance :: false;
 jsd_JcJ2SEUtil :: () {
     jsv_JcJ2SEUtil[0] = JNULL;
 }

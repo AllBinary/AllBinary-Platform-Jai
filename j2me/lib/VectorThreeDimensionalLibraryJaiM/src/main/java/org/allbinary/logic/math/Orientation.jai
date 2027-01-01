@@ -8,7 +8,9 @@
 //@fld Q_f__roll
 jsv_JcOrientation: [2] JV;
 X_JcOrientation_f_NONE :: 0;
+jck_X_JcOrientation_f_NONE :: false;
 X_JcOrientation_f_SINGLETON :: 1;
+jck_X_JcOrientation_f_SINGLETON :: false;
 jsd_JcOrientation :: () {
     jsv_JcOrientation[0] = JNULL;
     jsv_JcOrientation[1] = JNULL;

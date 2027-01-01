@@ -5,6 +5,7 @@
 //@sel Z_jm__reset_0
 jsv_JcAnimationBehavior: [1] JV;
 X_JcAnimationBehavior_f_instance :: 0;
+jck_X_JcAnimationBehavior_f_instance :: false;
 jsd_JcAnimationBehavior :: () {
     jsv_JcAnimationBehavior[0] = JNULL;
 }

@@ -10,6 +10,7 @@
 //@fld Q_f__VERTICAL__CENTER__FORM
 jsv_JcFormTypeFactory: [1] JV;
 X_JcFormTypeFactory_f_instance :: 0;
+jck_X_JcFormTypeFactory_f_instance :: false;
 jsd_JcFormTypeFactory :: () {
     jsv_JcFormTypeFactory[0] = JNULL;
 }

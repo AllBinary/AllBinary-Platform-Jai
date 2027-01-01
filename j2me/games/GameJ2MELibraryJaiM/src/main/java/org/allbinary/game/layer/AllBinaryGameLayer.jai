@@ -105,8 +105,10 @@ s_JcAllBinaryGameLayer_m_jm__createPaintable_0 :: () -> JV {
     jt1: JV;
     s_JcAllBinaryGameLayer_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcSWTUtil();
-    if jxp return JNULL;
+    #if !jck_X_JcSWTUtil_f_isSWT {
+        jss_JcSWTUtil();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcSWTUtil[X_JcSWTUtil_f_isSWT];
     if jr_tb(jt1) {
         jt1 = s_JcSWTBlackPaintable_m_jnew_0();

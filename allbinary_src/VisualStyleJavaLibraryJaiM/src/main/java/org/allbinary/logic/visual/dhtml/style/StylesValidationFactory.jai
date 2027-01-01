@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcStylesValidationFactory: [1] JV;
 X_JcStylesValidationFactory_f_instance :: 0;
+jck_X_JcStylesValidationFactory_f_instance :: false;
 jsd_JcStylesValidationFactory :: () {
     jsv_JcStylesValidationFactory[0] = JNULL;
 }
@@ -114,8 +115,10 @@ i_JcStylesValidationFactory_m_jm__getInstance_1 :: (jthis: JV, a1: JV) -> JV {
     jt3 = jr_send(v_l__document, Z_jm__getElementsByTagName_1, JV.[jt2]);
     if jxp return JNULL;
     v_l__nodeList = jt3;
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -139,8 +142,10 @@ i_JcStylesValidationFactory_m_jm__getInstance_1 :: (jthis: JV, a1: JV) -> JV {
         jt7 = jr_send(jt1, Z_jm__putF_3, JV.[jt5, jthis, jt6]);
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -184,8 +189,10 @@ i_JcStylesValidationFactory_m_jm__getInstance_1 :: (jthis: JV, a1: JV) -> JV {
         jt4 = s_JcDomSearchHelper_m_jm__getAllNodes_2(jt2, jt3);
         if jxp return JNULL;
         v_l__styleNodeList = jt4;
-        jss_JcLogConfigTypes();
-        if jxp return JNULL;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp return JNULL;
@@ -229,8 +236,10 @@ i_JcStylesValidationFactory_m_jm__getInstance_1 :: (jthis: JV, a1: JV) -> JV {
             jt4 = s_JcDomSearchHelper_m_jm__getAllNodes_2(jt2, jt3);
             if jxp return JNULL;
             v_l__cssElementStyleNodeList = jt4;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -263,8 +272,10 @@ i_JcStylesValidationFactory_m_jm__getInstance_1 :: (jthis: JV, a1: JV) -> JV {
         v_l__index = jr_inc(v_l__index, #char "i", jI(1));
         if jxp return JNULL;
     }
-    jss_JcLogConfigTypes();
-    if jxp return JNULL;
+    #if !jck_X_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
     if jxp return JNULL;
@@ -290,8 +301,10 @@ s_JcStylesValidationFactory_m_jm__getInstance_1 :: (a1: JV) -> JV {
     jt1, jt2: JV;
     s_JcStylesValidationFactory_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcNameSpaceRequestParamData();
-    if jxp return JNULL;
+    #if !jck_X_JcNameSpaceRequestParamData_f_DOCUMENT {
+        jss_JcNameSpaceRequestParamData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNameSpaceRequestParamData[X_JcNameSpaceRequestParamData_f_DOCUMENT];
     jt2 = jr_send(v_l__hashMap, Z_jm__get_1, JV.[jt1]);
     if jxp return JNULL;

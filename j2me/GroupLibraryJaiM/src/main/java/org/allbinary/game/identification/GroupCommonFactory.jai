@@ -9,6 +9,7 @@
 //@fld Q_f__TO__LABEL
 jsv_JcGroupCommonFactory: [1] JV;
 X_JcGroupCommonFactory_f_instance :: 0;
+jck_X_JcGroupCommonFactory_f_instance :: false;
 jsd_JcGroupCommonFactory :: () {
     jsv_JcGroupCommonFactory[0] = JNULL;
 }

@@ -6,37 +6,69 @@
 //@fld Q_f__key
 jsv_JcPaymentGatewayData: [32] JV;
 X_JcPaymentGatewayData_f_CRYPTNUM :: 0;
+jck_X_JcPaymentGatewayData_f_CRYPTNUM :: true;
 X_JcPaymentGatewayData_f_ID :: 1;
+jck_X_JcPaymentGatewayData_f_ID :: false;
 X_JcPaymentGatewayData_f_NAME :: 2;
+jck_X_JcPaymentGatewayData_f_NAME :: false;
 X_JcPaymentGatewayData_f_VALUE :: 3;
+jck_X_JcPaymentGatewayData_f_VALUE :: false;
 X_JcPaymentGatewayData_f_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE :: 4;
+jck_X_JcPaymentGatewayData_f_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE :: false;
 X_JcPaymentGatewayData_f_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE :: 5;
+jck_X_JcPaymentGatewayData_f_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE :: false;
 X_JcPaymentGatewayData_f_MODE :: 6;
+jck_X_JcPaymentGatewayData_f_MODE :: false;
 X_JcPaymentGatewayData_f_SERVERPROTOCOL :: 7;
+jck_X_JcPaymentGatewayData_f_SERVERPROTOCOL :: false;
 X_JcPaymentGatewayData_f_SERVER :: 8;
+jck_X_JcPaymentGatewayData_f_SERVER :: false;
 X_JcPaymentGatewayData_f_SERVERPORT :: 9;
+jck_X_JcPaymentGatewayData_f_SERVERPORT :: false;
 X_JcPaymentGatewayData_f_SERVERPATH :: 10;
+jck_X_JcPaymentGatewayData_f_SERVERPATH :: false;
 X_JcPaymentGatewayData_f_TESTPROTOCOL :: 11;
+jck_X_JcPaymentGatewayData_f_TESTPROTOCOL :: false;
 X_JcPaymentGatewayData_f_TESTSERVER :: 12;
+jck_X_JcPaymentGatewayData_f_TESTSERVER :: false;
 X_JcPaymentGatewayData_f_TESTPORT :: 13;
+jck_X_JcPaymentGatewayData_f_TESTPORT :: false;
 X_JcPaymentGatewayData_f_TESTPATH :: 14;
+jck_X_JcPaymentGatewayData_f_TESTPATH :: false;
 X_JcPaymentGatewayData_f_TIMEOUT :: 15;
+jck_X_JcPaymentGatewayData_f_TIMEOUT :: false;
 X_JcPaymentGatewayData_f_PROXYPROTOCOL :: 16;
+jck_X_JcPaymentGatewayData_f_PROXYPROTOCOL :: false;
 X_JcPaymentGatewayData_f_PROXYSERVER :: 17;
+jck_X_JcPaymentGatewayData_f_PROXYSERVER :: false;
 X_JcPaymentGatewayData_f_PROXYPATH :: 18;
+jck_X_JcPaymentGatewayData_f_PROXYPATH :: false;
 X_JcPaymentGatewayData_f_PROXYUSERNAME :: 19;
+jck_X_JcPaymentGatewayData_f_PROXYUSERNAME :: false;
 X_JcPaymentGatewayData_f_PROXYPASSWORD :: 20;
+jck_X_JcPaymentGatewayData_f_PROXYPASSWORD :: false;
 X_JcPaymentGatewayData_f_PROXYPORT :: 21;
+jck_X_JcPaymentGatewayData_f_PROXYPORT :: false;
 X_JcPaymentGatewayData_f_PROXYTIMEOUT :: 22;
+jck_X_JcPaymentGatewayData_f_PROXYTIMEOUT :: false;
 X_JcPaymentGatewayData_f_SPECIAL1 :: 23;
+jck_X_JcPaymentGatewayData_f_SPECIAL1 :: false;
 X_JcPaymentGatewayData_f_SPECIAL2 :: 24;
+jck_X_JcPaymentGatewayData_f_SPECIAL2 :: false;
 X_JcPaymentGatewayData_f_SPECIAL3 :: 25;
+jck_X_JcPaymentGatewayData_f_SPECIAL3 :: false;
 X_JcPaymentGatewayData_f_SPECIAL4 :: 26;
+jck_X_JcPaymentGatewayData_f_SPECIAL4 :: false;
 X_JcPaymentGatewayData_f_SPECIAL5 :: 27;
+jck_X_JcPaymentGatewayData_f_SPECIAL5 :: false;
 X_JcPaymentGatewayData_f_SPECIAL6 :: 28;
+jck_X_JcPaymentGatewayData_f_SPECIAL6 :: false;
 X_JcPaymentGatewayData_f_SPECIAL7 :: 29;
+jck_X_JcPaymentGatewayData_f_SPECIAL7 :: false;
 X_JcPaymentGatewayData_f_SPECIAL8 :: 30;
+jck_X_JcPaymentGatewayData_f_SPECIAL8 :: false;
 X_JcPaymentGatewayData_f_SPECIAL9 :: 31;
+jck_X_JcPaymentGatewayData_f_SPECIAL9 :: false;
 jsd_JcPaymentGatewayData :: () {
     jsv_JcPaymentGatewayData[0] = jI(0);
     jsv_JcPaymentGatewayData[1] = JNULL;
@@ -70,6 +102,7 @@ jsd_JcPaymentGatewayData :: () {
     jsv_JcPaymentGatewayData[29] = JNULL;
     jsv_JcPaymentGatewayData[30] = JNULL;
     jsv_JcPaymentGatewayData[31] = JNULL;
+    s_JcPaymentGatewayData_m_jclinitBlockConst_0();
 }
 jci_JcPaymentGatewayData: bool;
 jcf_JcPaymentGatewayData: bool;
@@ -240,5 +273,9 @@ i_JcPaymentGatewayData_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt1 = jr_getf(jthis, Q_f__key);
     if jxp return JNULL;
     return jt1;
+}
+s_JcPaymentGatewayData_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcPaymentGatewayData[X_JcPaymentGatewayData_f_CRYPTNUM] = jI(5);
+    return JNULL;
 }
 

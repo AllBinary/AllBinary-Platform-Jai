@@ -6,6 +6,7 @@
 //@sel Z_jm__processt_1
 jsv_JcProcessor: [1] JV;
 X_JcProcessor_f_SINGLETON :: 0;
+jck_X_JcProcessor_f_SINGLETON :: false;
 jsd_JcProcessor :: () {
     jsv_JcProcessor[0] = JNULL;
 }

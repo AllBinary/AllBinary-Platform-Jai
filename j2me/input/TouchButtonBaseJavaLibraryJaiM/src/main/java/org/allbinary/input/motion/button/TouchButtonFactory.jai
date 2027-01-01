@@ -13,6 +13,7 @@
 //@fld Q_f__saved
 jsv_JcTouchButtonFactory: [1] JV;
 X_JcTouchButtonFactory_f_SINGLETON :: 0;
+jck_X_JcTouchButtonFactory_f_SINGLETON :: false;
 jsd_JcTouchButtonFactory :: () {
     jsv_JcTouchButtonFactory[0] = JNULL;
 }

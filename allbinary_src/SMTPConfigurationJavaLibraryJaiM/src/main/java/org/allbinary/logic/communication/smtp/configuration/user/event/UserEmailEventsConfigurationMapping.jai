@@ -95,8 +95,10 @@ i_JcUserEmailEventsConfigurationMapping_m_jm__toHashMap_0 :: (jthis: JV) -> JV {
 }
 i_JcUserEmailEventsConfigurationMapping_m_jm__getKey_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcUserEmailEventsConfigurationData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserEmailEventsConfigurationData_f_NAME {
+        jss_JcUserEmailEventsConfigurationData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcUserEmailEventsConfigurationData[X_JcUserEmailEventsConfigurationData_f_NAME];
     return jt1;
 }

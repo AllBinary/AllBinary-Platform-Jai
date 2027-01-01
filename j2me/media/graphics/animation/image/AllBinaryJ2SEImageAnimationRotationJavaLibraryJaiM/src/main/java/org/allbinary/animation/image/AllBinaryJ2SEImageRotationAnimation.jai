@@ -432,8 +432,10 @@ i_JcAllBinaryJ2SEImageRotationAnimation_m_jm__updateImage_0 :: (jthis: JV) -> JV
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__imageModifierUtil);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     jt4 = jr_getf(jthis, Q_f__twoImages);
     if jxp return JNULL;
@@ -449,8 +451,10 @@ i_JcAllBinaryJ2SEImageRotationAnimation_m_jm__updateImage_0 :: (jthis: JV) -> JV
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__imageModifierUtil);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     jt4 = jr_getf(jthis, Q_f__twoImages);
     if jxp return JNULL;
@@ -466,8 +470,10 @@ i_JcAllBinaryJ2SEImageRotationAnimation_m_jm__updateImage_0 :: (jthis: JV) -> JV
     if jxp return JNULL;
     jt2 = jr_getf(jthis, Q_f__imageModifierUtil);
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
     jt4 = jr_getf(jthis, Q_f__twoImages);
     if jxp return JNULL;

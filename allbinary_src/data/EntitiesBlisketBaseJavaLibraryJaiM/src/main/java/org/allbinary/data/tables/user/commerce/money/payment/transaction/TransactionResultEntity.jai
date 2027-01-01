@@ -121,20 +121,26 @@ i_JcTransactionResultEntity_m_jm__remove_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__whereHashMap = jt2;
-        jss_JcOrderData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderData_f_ID {
+            jss_JcOrderData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderData[X_JcOrderData_f_ID];
         jt2 = jr_send(v_l__whereHashMap, Z_jm__put_2, JV.[jt1, v_l__orderNumber]);
         if jxp break jty1;
-        jss_JcUserData();
-        if jxp break jty1;
+        #if !jck_X_JcUserData_f_USERNAME {
+            jss_JcUserData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcUserData[X_JcUserData_f_USERNAME];
         jt2 = jr_send(v_l__whereHashMap, Z_jm__put_2, JV.[jt1, v_l__userName]);
         if jxp break jty1;
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__deleteWhere_1, JV.[v_l__whereHashMap]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -160,8 +166,10 @@ i_JcTransactionResultEntity_m_jm__remove_2 :: (jthis: JV, a1: JV, a2: JV) -> JV 
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -220,8 +228,10 @@ i_JcTransactionResultEntity_m_jm__add_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -
         if jxp break jty1;
         jt1 = jr_supsend(jthis, jdesc_JcAbSqlBean(), Z_jm__insert_1, JV.[v_l__values]);
         if jxp break jty1;
-        jss_JcLogConfigTypes();
-        if jxp break jty1;
+        #if !jck_X_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
         if jxp break jty1;
@@ -247,8 +257,10 @@ i_JcTransactionResultEntity_m_jm__add_3 :: (jthis: JV, a1: JV, a2: JV, a3: JV) -
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -290,8 +302,10 @@ i_JcTransactionResultEntity_m_jm__getTransactionResultInterface_1 :: (jthis: JV,
         jt2 = jr_send(jt1, Z_jm__createHashMap_0, JV.[]);
         if jxp break jty1;
         v_l__updateKeyAndValue = jt2;
-        jss_JcOrderData();
-        if jxp break jty1;
+        #if !jck_X_JcOrderData_f_ID {
+            jss_JcOrderData();
+            if jxp break jty1;
+        }
         jt1 = jsv_JcOrderData[X_JcOrderData_f_ID];
         jt2 = jr_send(v_l__updateKeyAndValue, Z_jm__put_2, JV.[jt1, v_l__orderNumber]);
         if jxp break jty1;
@@ -302,8 +316,10 @@ i_JcTransactionResultEntity_m_jm__getTransactionResultInterface_1 :: (jthis: JV,
             jt1 = s_JcTransactionResult_m_jnew_1(v_l__resultHashMap);
             if jxp break jty1;
             v_l__transactionResult = jt1;
-            jss_JcLogConfigTypes();
-            if jxp break jty1;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp break jty1;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp break jty1;
@@ -333,8 +349,10 @@ i_JcTransactionResultEntity_m_jm__getTransactionResultInterface_1 :: (jthis: JV,
             jxp = false;
             jxv = JNULL;
             v_l__e = jex1;
-            jss_JcLogConfigTypes();
-            if jxp return JNULL;
+            #if !jck_X_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes();
+                if jxp return JNULL;
+            }
             jt1 = jsv_JcLogConfigTypes[X_JcLogConfigTypes_f_LOGGING];
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0();
             if jxp return JNULL;
@@ -388,8 +406,10 @@ i_JcTransactionResultEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt8 = jr_send(jt5, Z_jm__append_1, JV.[jt7]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_ID {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt9 = jsv_JcOrderData[X_JcOrderData_f_ID];
     jt10 = jr_send(jt8, Z_jm__append_1, JV.[jt9]);
     if jxp return JNULL;
@@ -399,8 +419,10 @@ i_JcTransactionResultEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt13 = jr_send(jt10, Z_jm__append_1, JV.[jt12]);
     if jxp return JNULL;
-    jss_JcUserData();
-    if jxp return JNULL;
+    #if !jck_X_JcUserData_f_USERNAME {
+        jss_JcUserData();
+        if jxp return JNULL;
+    }
     jt14 = jsv_JcUserData[X_JcUserData_f_USERNAME];
     jt15 = jr_send(jt13, Z_jm__append_1, JV.[jt14]);
     if jxp return JNULL;
@@ -704,8 +726,10 @@ i_JcTransactionResultEntity_m_jm__createTableStatement_0 :: (jthis: JV) -> JV {
     if jxp return JNULL;
     jt60 = jr_send(jt57, Z_jm__append_1, JV.[jt59]);
     if jxp return JNULL;
-    jss_JcOrderData();
-    if jxp return JNULL;
+    #if !jck_X_JcOrderData_f_ID {
+        jss_JcOrderData();
+        if jxp return JNULL;
+    }
     jt61 = jsv_JcOrderData[X_JcOrderData_f_ID];
     jt62 = jr_send(jt60, Z_jm__append_1, JV.[jt61]);
     if jxp return JNULL;

@@ -5,10 +5,13 @@
 //@sel Z_jm__getInstance_2
 jsv_JcXmlOptionItemsRequestHelperFactory: [2] JV;
 X_JcXmlOptionItemsRequestHelperFactory_f_CLASSNAME :: 0;
+jck_X_JcXmlOptionItemsRequestHelperFactory_f_CLASSNAME :: true;
 X_JcXmlOptionItemsRequestHelperFactory_f_FACTORYNAME :: 1;
+jck_X_JcXmlOptionItemsRequestHelperFactory_f_FACTORYNAME :: true;
 jsd_JcXmlOptionItemsRequestHelperFactory :: () {
     jsv_JcXmlOptionItemsRequestHelperFactory[0] = JNULL;
     jsv_JcXmlOptionItemsRequestHelperFactory[1] = JNULL;
+    s_JcXmlOptionItemsRequestHelperFactory_m_jclinitBlockConst_0();
 }
 jci_JcXmlOptionItemsRequestHelperFactory: bool;
 jcf_JcXmlOptionItemsRequestHelperFactory: bool;
@@ -89,5 +92,10 @@ i_JcXmlOptionItemsRequestHelperFactory_m_jm__getInstance_2 :: (jthis: JV, a1: JV
     jt3 = s_JcHelperFactory_m_jm__getInstance_4(jt1, jt2, v_l__hashMap, v_l__pageContext);
     if jxp return JNULL;
     return jt3;
+}
+s_JcXmlOptionItemsRequestHelperFactory_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcXmlOptionItemsRequestHelperFactory[X_JcXmlOptionItemsRequestHelperFactory_f_CLASSNAME] = jr_s("admin.taghelpers.XmlOptionItemsRequestHelper");
+    jsv_JcXmlOptionItemsRequestHelperFactory[X_JcXmlOptionItemsRequestHelperFactory_f_FACTORYNAME] = jr_s("XmlOptionHelperFactory");
+    return JNULL;
 }
 

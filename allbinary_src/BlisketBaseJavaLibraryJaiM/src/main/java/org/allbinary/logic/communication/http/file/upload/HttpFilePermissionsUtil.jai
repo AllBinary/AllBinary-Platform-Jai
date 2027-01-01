@@ -5,6 +5,7 @@
 //@sel Z_jm__create_1
 jsv_JcHttpFilePermissionsUtil: [1] JV;
 X_JcHttpFilePermissionsUtil_f_instance :: 0;
+jck_X_JcHttpFilePermissionsUtil_f_instance :: false;
 jsd_JcHttpFilePermissionsUtil :: () {
     jsv_JcHttpFilePermissionsUtil[0] = JNULL;
 }

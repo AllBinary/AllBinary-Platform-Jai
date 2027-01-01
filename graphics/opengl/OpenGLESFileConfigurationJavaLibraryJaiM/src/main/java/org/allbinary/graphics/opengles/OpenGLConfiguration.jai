@@ -28,6 +28,7 @@
 //@fld Q_f__versionSelector
 jsv_JcOpenGLConfiguration: [1] JV;
 X_JcOpenGLConfiguration_f_instance :: 0;
+jck_X_JcOpenGLConfiguration_f_instance :: false;
 jsd_JcOpenGLConfiguration :: () {
     jsv_JcOpenGLConfiguration[0] = JNULL;
 }
@@ -503,8 +504,10 @@ i_JcOpenGLConfiguration_m_jm__write_0 :: (jthis: JV) -> JV {
     jfe1: bool;
     jfv1: JV;
     jex2: JV;
-    jss_JcNullCloseable();
-    if jxp return JNULL;
+    #if !jck_X_JcNullCloseable_f_NULL__CLOSEABLE {
+        jss_JcNullCloseable();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullCloseable[X_JcNullCloseable_f_NULL__CLOSEABLE];
     v_l__closeable = jt1;
     jfs1 = 0;

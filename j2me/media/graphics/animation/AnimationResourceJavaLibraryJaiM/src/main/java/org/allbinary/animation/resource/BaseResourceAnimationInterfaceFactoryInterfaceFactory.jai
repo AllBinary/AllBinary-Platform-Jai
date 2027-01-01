@@ -235,8 +235,10 @@ i_JcBaseResourceAnimationInterfaceFactoryInterfaceFactory_m_jm__getBasicAnimatio
     if jxp return JNULL;
     v_l__basicAnimationInterfaceFactoryInterfaceCanBeNull = jt2;
     if jr_jeq(v_l__basicAnimationInterfaceFactoryInterfaceCanBeNull, JNULL) {
-        jss_JcNullAnimationFactory();
-        if jxp return JNULL;
+        #if !jck_X_JcNullAnimationFactory_f_NULL__NOT__FOR__USE__ANIMATION__FACTORY {
+            jss_JcNullAnimationFactory();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcNullAnimationFactory[X_JcNullAnimationFactory_f_NULL__NOT__FOR__USE__ANIMATION__FACTORY];
         return jt1;
     }
@@ -252,8 +254,10 @@ i_JcBaseResourceAnimationInterfaceFactoryInterfaceFactory_m_jm__getRectangle_1 :
     if jxp return JNULL;
     v_l__rectangleCanBeNull = jt2;
     if jr_jeq(v_l__rectangleCanBeNull, JNULL) {
-        jss_JcRectangleFactory();
-        if jxp return JNULL;
+        #if !jck_X_JcRectangleFactory_f_SINGLETON {
+            jss_JcRectangleFactory();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_SINGLETON];
         return jt1;
     }
@@ -283,8 +287,10 @@ i_JcBaseResourceAnimationInterfaceFactoryInterfaceFactory_m_jm__getRectangleArra
         v_l__rectangleArrayOfArrays = v_l__valueCanBeNull;
         return v_l__rectangleArrayOfArrays;
     } else {
-        jss_JcRectangleFactory();
-        if jxp return JNULL;
+        #if !jck_X_JcRectangleFactory_f_ARRAY__OF__ARRAYS {
+            jss_JcRectangleFactory();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcRectangleFactory[X_JcRectangleFactory_f_ARRAY__OF__ARRAYS];
         return jt1;
     }

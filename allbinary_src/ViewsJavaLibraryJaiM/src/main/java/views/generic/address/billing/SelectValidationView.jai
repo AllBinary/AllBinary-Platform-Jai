@@ -93,8 +93,10 @@ i_JcSelectValidationView_m_jm__isValid_0 :: (jthis: JV) -> JV {
 }
 i_JcSelectValidationView_m_jm__validationInfo_0 :: (jthis: JV) -> JV {
     jt1: JV;
-    jss_JcMESSAGES();
-    if jxp return JNULL;
+    #if !jck_X_JcMESSAGES_f_CONTACTADMIN {
+        jss_JcMESSAGES();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcMESSAGES[X_JcMESSAGES_f_CONTACTADMIN];
     return jt1;
 }

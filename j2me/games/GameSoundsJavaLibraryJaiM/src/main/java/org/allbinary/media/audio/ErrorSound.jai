@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcErrorSound_0
 jsv_JcErrorSound: [1] JV;
 X_JcErrorSound_f_soundInterface :: 0;
+jck_X_JcErrorSound_f_soundInterface :: false;
 jsd_JcErrorSound :: () {
     jsv_JcErrorSound[0] = JNULL;
 }

@@ -19,12 +19,16 @@
 //@fld Q_f__openGLESImageProperties
 jsv_JcOpenGLESImage: [3] JV;
 X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE :: 0;
+jck_X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE :: false;
 X_JcOpenGLESImage_f_texture2dList :: 1;
+jck_X_JcOpenGLESImage_f_texture2dList :: false;
 X_JcOpenGLESImage_f_TYPE :: 2;
+jck_X_JcOpenGLESImage_f_TYPE :: true;
 jsd_JcOpenGLESImage :: () {
     jsv_JcOpenGLESImage[0] = JNULL;
     jsv_JcOpenGLESImage[1] = JNULL;
     jsv_JcOpenGLESImage[2] = jI(0);
+    s_JcOpenGLESImage_m_jclinitBlockConst_0();
 }
 jci_JcOpenGLESImage: bool;
 jcf_JcOpenGLESImage: bool;
@@ -80,14 +84,20 @@ jcb_JcOpenGLESImage :: () -> JV {
     jt1, jt2, jt3, jt4: JV;
     jt1 = s_JcImage_m_jclinit_0();
     if jxp return JNULL;
-    jss_JcNullImage();
-    if jxp return JNULL;
+    #if !jck_X_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcNullImage[X_JcNullImage_f_NULL__IMAGE];
-    jss_JcPlatformBitmapBaseFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY {
+        jss_JcPlatformBitmapBaseFactory();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPlatformBitmapBaseFactory[X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY];
-    jss_JcPlatformTextureBaseFactory();
-    if jxp return JNULL;
+    #if !jck_X_JcPlatformTextureBaseFactory_f_NULL__PLATFORM__TEXTURE__BASE__FACTORY {
+        jss_JcPlatformTextureBaseFactory();
+        if jxp return JNULL;
+    }
     jt3 = jsv_JcPlatformTextureBaseFactory[X_JcPlatformTextureBaseFactory_f_NULL__PLATFORM__TEXTURE__BASE__FACTORY];
     jt4 = s_JcOpenGLESImage_m_jnew_3(jt1, jt2, jt3);
     if jxp return JNULL;
@@ -135,8 +145,10 @@ i_JcOpenGLESImage_m_jinit__JcOpenGLESImage_3 :: (jthis: JV, a1: JV, a2: JV, a3: 
     jt1, jt2, jt3: JV;
     jt1 = jr_send(v_l__image, Z_jm__getName_0, JV.[]);
     if jxp return JNULL;
-    jss_JcPostLoadImageProcessor();
-    if jxp return JNULL;
+    #if !jck_X_JcPostLoadImageProcessor_f_NULL__POST__LOAD__IMAGE__PROCESSOR {
+        jss_JcPostLoadImageProcessor();
+        if jxp return JNULL;
+    }
     jt2 = jsv_JcPostLoadImageProcessor[X_JcPostLoadImageProcessor_f_NULL__POST__LOAD__IMAGE__PROCESSOR];
     jt3 = i_JcImage_m_jinit__JcImage_2(jthis, jt1, jt2);
     if jxp return JNULL;
@@ -235,8 +247,10 @@ i_JcOpenGLESImage_m_jm__initTexture_1 :: (jthis: JV, a1: JV) -> JV {
         jt1 = jr_newarr(JV.[jI(1)], jI(0));
         if jxp return JNULL;
         v_l__textures = jt1;
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
         jt2 = jr_send(v_l__gl, Z_jm__glEnable_1, JV.[jt1]);
         if jxp return JNULL;
@@ -264,8 +278,10 @@ i_JcOpenGLESImage_m_jm__initTexture_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jr_setf(jt1, Q_f__textureID, jt2);
         if jxp return JNULL;
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
         jt2 = jr_getf(jthis, Q_f__openGLESImageProperties);
         if jxp return JNULL;
@@ -273,36 +289,54 @@ i_JcOpenGLESImage_m_jm__initTexture_1 :: (jthis: JV, a1: JV) -> JV {
         if jxp return JNULL;
         jt4 = jr_send(v_l__gl, Z_jm__glBindTexture_2, JV.[jt1, jt3]);
         if jxp return JNULL;
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__MIN__FILTER {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__MIN__FILTER];
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__NEAREST {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcGL10[X_JcGL10_f_GL__NEAREST];
         jt4 = jr_send(v_l__gl, Z_jm__glTexParameterf_3, JV.[jt1, jt2, jt3]);
         if jxp return JNULL;
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__WRAP__S {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__WRAP__S];
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__CLAMP__TO__EDGE {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcGL10[X_JcGL10_f_GL__CLAMP__TO__EDGE];
         jt4 = jr_send(v_l__gl, Z_jm__glTexParameterf_3, JV.[jt1, jt2, jt3]);
         if jxp return JNULL;
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt1 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__2D];
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__TEXTURE__WRAP__T {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt2 = jsv_JcGL10[X_JcGL10_f_GL__TEXTURE__WRAP__T];
-        jss_JcGL10();
-        if jxp return JNULL;
+        #if !jck_X_JcGL10_f_GL__CLAMP__TO__EDGE {
+            jss_JcGL10();
+            if jxp return JNULL;
+        }
         jt3 = jsv_JcGL10[X_JcGL10_f_GL__CLAMP__TO__EDGE];
         jt4 = jr_send(v_l__gl, Z_jm__glTexParameterf_3, JV.[jt1, jt2, jt3]);
         if jxp return JNULL;
@@ -363,5 +397,9 @@ i_JcOpenGLESImage_m_jm__toString_0 :: (jthis: JV) -> JV {
     jt11 = jr_send(jt10, Z_jm__toString_0, JV.[]);
     if jxp return JNULL;
     return jt11;
+}
+s_JcOpenGLESImage_m_jclinitBlockConst_0 :: () -> JV {
+    jsv_JcOpenGLESImage[X_JcOpenGLESImage_f_TYPE] = jI(4);
+    return JNULL;
 }
 

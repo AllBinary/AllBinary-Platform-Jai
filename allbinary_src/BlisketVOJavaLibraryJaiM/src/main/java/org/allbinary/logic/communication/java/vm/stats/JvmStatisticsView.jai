@@ -85,8 +85,10 @@ i_JcJvmStatisticsView_m_jm__toXmlNode_1 :: (jthis: JV, a1: JV) -> JV {
     jt1 = jr_send(jthis, Z_jm__toHashMap_0, JV.[]);
     if jxp return JNULL;
     v_l__hashMap = jt1;
-    jss_JcJvmStatisticsData();
-    if jxp return JNULL;
+    #if !jck_X_JcJvmStatisticsData_f_NAME {
+        jss_JcJvmStatisticsData();
+        if jxp return JNULL;
+    }
     jt1 = jsv_JcJvmStatisticsData[X_JcJvmStatisticsData_f_NAME];
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(v_l__document, jt1, v_l__hashMap);
     if jxp return JNULL;

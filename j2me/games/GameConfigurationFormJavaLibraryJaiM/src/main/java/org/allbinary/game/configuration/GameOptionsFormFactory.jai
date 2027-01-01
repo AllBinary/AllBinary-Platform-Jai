@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 jsv_JcGameOptionsFormFactory: [1] JV;
 X_JcGameOptionsFormFactory_f_instance :: 0;
+jck_X_JcGameOptionsFormFactory_f_instance :: false;
 jsd_JcGameOptionsFormFactory :: () {
     jsv_JcGameOptionsFormFactory[0] = JNULL;
 }

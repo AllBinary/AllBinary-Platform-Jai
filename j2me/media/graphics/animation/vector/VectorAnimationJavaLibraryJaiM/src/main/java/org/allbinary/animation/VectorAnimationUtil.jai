@@ -7,6 +7,7 @@
 //@sel Z_jm__toFrameArrayFromPointBasicArrayList_1
 jsv_JcVectorAnimationUtil: [1] JV;
 X_JcVectorAnimationUtil_f_instance :: 0;
+jck_X_JcVectorAnimationUtil_f_instance :: false;
 jsd_JcVectorAnimationUtil :: () {
     jsv_JcVectorAnimationUtil[0] = JNULL;
 }
